@@ -102,6 +102,33 @@ export default {
     'Switch on Steady stimulus and drag Stimulus strength from 8 to 28 µA/cm². More spikes fire each second, while every peak stays nearly the same height.',
     'Switch Myelin sleeves off and on while firing. Watch the signal shift from a slow creep to fast jumps between gaps.',
   ],
+  predict: {
+    question: 'A steady push keeps a neuron firing. You make that push much stronger. What happens to the spikes?',
+    options: ['Each spike grows much taller', 'More spikes fire each second', 'The spikes stop altogether'],
+    answer: 1,
+    check: 'Switch on “Steady stimulus”, drag “Stimulus strength” from 8 to 28, and compare “Firing rate” and the peaks on the graph.',
+    explain: 'The firing rate climbs from about 60 to about 100 spikes each second. The peaks do not grow taller; they even sink a little. A neuron signals a stronger push by firing more often.',
+  },
+  quiz: [
+    {
+      q: 'A very light touch nudges a touch neuron, but its voltage never reaches the tipping point. What does the neuron do?',
+      options: ['It fires a small, weak spike', 'It does not fire at all', 'It fires once the touch ends'],
+      answer: 1,
+      why: 'A neuron fires completely or not at all. Below the threshold of about −55 mV, its voltage rises a little and then leaks back to about −70 mV, and no spike is sent.',
+    },
+    {
+      q: 'You touch a hot pan and your hand snaps back before you even feel pain. What lets the warning travel so fast?',
+      options: ['Myelin sleeves let it leap between gaps', 'Nerves carry it at the speed of light', 'Your muscles react with no nerve signal'],
+      answer: 0,
+      why: 'Fatty myelin sleeves let the signal leap from gap to gap, at up to about 100 metres per second. That is fast for a body, yet light is millions of times faster.',
+    },
+    {
+      q: 'A neuron is resting and not sending any signal. Which statement about it is true?',
+      options: ['It holds no charge until a signal arrives', 'Sodium slowly leaks in until it is full', 'Its inside is held about 70 millivolts negative'],
+      answer: 2,
+      why: 'Even at rest, protein pumps push sodium out and pull potassium in. That keeps the inside about 70 millivolts more negative than the outside, like a tiny charged battery ready to fire.',
+    },
+  ],
   sources: [
     { title: 'OpenStax Biology 2e, ch. 35 — The Nervous System', url: 'https://openstax.org/books/biology-2e/pages/35-introduction' },
     { title: 'Nobel Prize in Physiology or Medicine 1963 — Eccles, Hodgkin and Huxley', url: 'https://www.nobelprize.org/prizes/medicine/1963/summary/' },
@@ -274,6 +301,8 @@ export default {
       end() {
         triggerPulse(stimStrength, 1.6);
       },
+      // Keyboard: the cell body is the only target; any arrow key sends a pulse, like a click.
+      keys: () => (somaBox ? [{ item: 'soma', x: somaBox.cx, y: somaBox.cy, label: 'Cell body (press an arrow key to send a pulse)' }] : []),
       cursor: 'pointer',
     });
 

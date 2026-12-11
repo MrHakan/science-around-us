@@ -170,6 +170,33 @@ export default {
     'Switch to “Titration” and drag “Base added” from 0 to 50 mL to watch pH leap steeply across 25.0 mL.',
     'Compare “Strong (HCl)” with “Weak (vinegar)” to see the flat buffer zone near pH 4.74 and the match point at pH 8.7.',
   ],
+  predict: {
+    question: 'A solution goes from pH 5 to pH 3. How many acid ions does it hold now, compared with before?',
+    options: ['Only slightly more', 'About twice as many', 'About 100 times as many'],
+    answer: 2,
+    check: 'Move the “pH (scale mode)” slider from 5 to 3 and watch the “Acid ions (H₃O⁺)” readout.',
+    explain: 'The readout jumps from 1.0 × 10⁻⁵ M to 1.0 × 10⁻³ M, which is 100 times more. Each pH step is a factor of ten, so two steps make ten times ten.',
+  },
+  quiz: [
+    {
+      q: 'Heartburn happens when stomach acid creeps up into your throat. Why does swallowing an antacid tablet help?',
+      options: ['It adds acid to balance things out', 'It holds a base that cancels some acid', 'It dilutes the acid with extra water'],
+      answer: 1,
+      why: 'Antacids contain mild bases such as calcium carbonate. A base takes up hydrogen ions from the acid, so much of the acid is turned into water and a salt, and the pH rises.',
+    },
+    {
+      q: 'Surface seawater has gone from about pH 8.2 to about pH 8.1. What does that small-looking change mean?',
+      options: ['About 30 percent more hydrogen ions', 'About 1 percent more hydrogen ions', 'The ocean has turned into an acid'],
+      answer: 0,
+      why: 'Each pH step is a factor of ten, so even a 0.1 drop adds about 30 percent more hydrogen ions. Seawater is still above 7, so it is still basic, just less so than before.',
+    },
+    {
+      q: 'Household bleach has a pH of about 12.5. Does it hold any hydrogen ions at all?',
+      options: ['None at all, since it is a base', 'About the same as pure water', 'A tiny trace, far fewer than water'],
+      answer: 2,
+      why: 'Water molecules keep swapping a few protons, so every water solution holds some hydrogen ions. A strong base pushes their number far below that of pure water, but never down to zero.',
+    },
+  ],
   sources: [
     { title: 'OpenStax Chemistry 2e, ch. 14 — Acid-Base Equilibria', url: 'https://openstax.org/books/chemistry-2e/pages/14-introduction' },
     { title: 'NOAA — What is Ocean Acidification?', url: 'https://oceanservice.noaa.gov/facts/acidification.html' },
@@ -378,6 +405,19 @@ export default {
           baseSlider.value = baseVol;
           updateReadouts();
         }
+      },
+      // Keyboard: the pH pointer on the colour scale, or the current point on the titration curve.
+      keys() {
+        if (mode === 'scale') {
+          return [{ item: 'ruler', x: rulerRect.x + (pH / 14) * rulerRect.w, y: rulerRect.y + rulerRect.h / 2, label: `pH pointer at ${fmt(pH, 1)} (left and right change the pH)` }];
+        }
+        const cur = titrationPH(baseVol, acidType);
+        return [{
+          item: 'curve',
+          x: plotRect.x + (baseVol / 50) * plotRect.w,
+          y: plotRect.y + plotRect.h - (cur / 14) * plotRect.h,
+          label: `Titration point at ${fmt(baseVol, 1, 'mL')} of base (left and right change the amount)`,
+        }];
       },
     });
 

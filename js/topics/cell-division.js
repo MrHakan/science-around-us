@@ -165,6 +165,33 @@ export default {
     'Switch Mode to Tissue and click Make a wound with Brake damage at 0 %. Watch healthy cells fill the gap and stop.',
     'Raise Brake damage past 50 % in Tissue mode. Mutated cells ignore crowding and pile up above the single layer.',
   ],
+  predict: {
+    question: 'A cell with four chromosomes divides by mitosis into two cells. How many chromosomes will each new cell hold?',
+    options: ['Two, because the set is split in half', 'Four, the same as the starting cell', 'Eight, twice as many as before'],
+    answer: 1,
+    check: 'With Mode on “Mitosis”, press “Next stage” until two cells appear. Count the chromosomes in each and read “Chromosomes / cell”.',
+    explain: 'Each new cell holds the same four chromosomes as the starting cell. The cell copied its DNA before splitting, so it shares out two full sets instead of cutting one set in half.',
+  },
+  quiz: [
+    {
+      q: 'You scrape your knee, and a week later new skin has closed the cut. Where did the new skin cells come from?',
+      options: ['Nearby skin cells copied their DNA and split', 'Blood carried in new cells built from food', 'They formed fresh out of the dried scab'],
+      answer: 0,
+      why: 'Every new cell comes from an existing cell splitting in two. Skin cells beside the cut copy their DNA and divide by mitosis until the gap is closed.',
+    },
+    {
+      q: 'Two sisters have the same mother and father, yet they do not look exactly alike. Why not?',
+      options: ['The younger one copied DNA less carefully', 'Each child takes after just one parent', 'Each egg and sperm carries its own shuffled mix'],
+      answer: 2,
+      why: 'Before eggs and sperm form, matching chromosomes swap small pieces and then split up at random. So every egg and sperm holds a unique mix, and each child gets a different combination.',
+    },
+    {
+      q: 'A cut on your hand has fully healed. Why don’t the skin cells keep dividing and grow into a lump?',
+      options: ['They run out of food to divide with', 'Signals tell them there is no more space', 'The scab squashes them flat'],
+      answer: 1,
+      why: 'Healthy cells divide only when signals say there is space and a need. Once the gap closes, they stop. When mutations break these brakes, cells can pile up into a tumour.',
+    },
+  ],
   sources: [
     { title: 'OpenStax Biology 2e, ch. 10 — Cell Reproduction', url: 'https://openstax.org/books/biology-2e/pages/10-introduction' },
     { title: 'OpenStax Biology 2e, ch. 11 — Meiosis and Sexual Reproduction', url: 'https://openstax.org/books/biology-2e/pages/11-introduction' },
