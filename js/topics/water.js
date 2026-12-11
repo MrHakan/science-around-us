@@ -1,0 +1,739 @@
+import { arrow, clamp, fmt, label, lerp, plot, TAU } from '../kit.js';
+
+// Verified hydride boiling points (°C) from docs/curriculum.md
+const GROUP16 = [
+  { period: 2, formula: 'H₂O', bp: 100, shape: 'Bent (104.5°), strong H-bonds' },
+  { period: 3, formula: 'H₂S', bp: -60, shape: 'Bent (92°), weak dipole' },
+  { period: 4, formula: 'H₂Se', bp: -41, shape: 'Bent (91°), heavier cloud' },
+  { period: 5, formula: 'H₂Te', bp: -2, shape: 'Bent (90°), heaviest cloud' },
+];
+
+const GROUP14 = [
+  { period: 2, formula: 'CH₄', bp: -161.5, shape: 'Tetrahedral (109.5°), non-polar' },
+  { period: 3, formula: 'SiH₄', bp: -112, shape: 'Tetrahedral, non-polar' },
+  { period: 4, formula: 'GeH₄', bp: -88, shape: 'Tetrahedral, non-polar' },
+  { period: 5, formula: 'SnH₄', bp: -52, shape: 'Tetrahedral, non-polar' },
+];
+
+const HALF_BEND = (104.5 / 2) * (Math.PI / 180);
+
+function realWaterDensity(tempC) {
+  if (tempC < 0) return 0.917 + clamp(-tempC, 0, 40) * 0.00014;
+  if (tempC >= 100) return 0.0006;
+  // Smooth approximation matching real liquid water: 0.9998 at 0 °C, 1.0000 at 4 °C, 0.9982 at 20 °C, 0.9584 at 100 °C
+  if (tempC <= 4) return 0.99984 + 0.00016 * (1 - ((4 - tempC) / 4) ** 2);
+  const u = (tempC - 4) / 96;
+  return 1.0 - 0.0416 * (u ** 1.75);
+}
+
+export default {
+  id: 'water',
+  title: 'Molecules, polarity and water',
+  field: 'chemistry',
+  sections: [
+    {
+      title: 'Shape decides whether a molecule is lopsided',
+      body: `<p>A water molecule (H<sub>2</sub>O) has two hydrogen atoms covalently bonded to one oxygen atom. You might expect them to line up straight (H–O–H), the way carbon dioxide (O=C=O) does. Instead, oxygen also carries two unshared “lone pairs” of outer electrons. Because all four electron pairs repel one another — a rule known as <span class="term">VSEPR</span> (valence-shell electron-pair repulsion) — they push the two hydrogen atoms into a bent shape with an angle of about 104.5°.</p>
+      <p>That bend changes everything. Oxygen pulls shared electrons much harder than hydrogen does (electronegativity 3.44 versus 2.20), so the oxygen end carries a slight negative charge (δ−) and the two hydrogens carry slight positive charges (δ+). In a straight molecule those pulls would cancel out; in bent water they add up, turning every molecule into a tiny electric <span class="term">dipole</span> — a <span class="term">polar molecule</span>.</p>`,
+    },
+    {
+      title: 'Hydrogen bonds: weak alone, mighty in crowds',
+      body: `<p>Because each water molecule has a positive side and a negative side, neighbouring molecules attract one another. The slightly positive hydrogen of one molecule tugs on the slightly negative oxygen of the next, forming a <span class="term">hydrogen bond</span>. A single hydrogen bond is only about 5 to 10 percent as strong as a covalent O–H bond inside the molecule, yet a glass of water contains an ever-shifting web of trillions of them.</p>
+      <p>The boiling-point chart reveals how dramatic that web is. Among the group 14 hydrides (CH<sub>4</sub>, SiH<sub>4</sub>, GeH<sub>4</sub>, SnH<sub>4</sub>), symmetric non-polar molecules simply boil at higher temperatures as they get heavier. Group 16 hydrides follow the same trend from H<sub>2</sub>Te (−2 °C) down to H<sub>2</sub>Se (−41 °C) and H<sub>2</sub>S (−60 °C). Extending that line predicts that lighter H<sub>2</sub>O should boil near −80 °C — yet it boils at 100 °C. Without hydrogen bonds, Earth’s oceans would be steam.</p>`,
+    },
+    {
+      title: 'Ice floats, oceans calm climate, and salt dissolves',
+      body: `<p>Hydrogen bonding gives liquid water a list of unusual properties that life depends on:</p>
+      <ul>
+        <li><strong>Ice floats</strong> — when water freezes, hydrogen bonds lock the molecules into an open hexagonal lattice with empty space inside the rings. Solid ice is about 9 percent less dense than liquid water, so ponds and polar seas freeze from the top down instead of turning solid from the bottom up.</li>
+        <li><strong>High heat capacity</strong> — warming water requires energy not only to speed molecules up, but also to bend and break hydrogen bonds. Oceans therefore soak up summer heat and release it slowly in winter, moderating coastal climates.</li>
+        <li><strong>Surface tension</strong> — surface molecules have no neighbours above them and pull inward tightly, letting water bead into drops and allowing pond skaters to walk across a stream.</li>
+        <li><strong>A versatile solvent</strong> — polar water molecules crowd around charged ions (such as Na<sup>+</sup> and Cl<sup>−</sup> in salt) and other polar molecules (such as sugars), pulling them apart while leaving non-polar oils separate (“like dissolves like”).</li>
+      </ul>`,
+    },
+    {
+      title: 'How do we know?',
+      body: `<p>In 1920 Wendell Latimer and Worth Rodebush proposed the hydrogen bond to explain why water, ammonia and hydrogen fluoride behave so differently from heavier cousins in the same columns of the periodic table. In 1933 John Desmond Bernal and Ralph Fowler used X-ray diffraction to work out the open tetrahedral arrangement of ice and show that liquid water keeps a broken, constantly rearranging version of that network.</p>
+      <p>Today neutron scattering and ultrafast infrared lasers track individual hydrogen bonds in liquid water forming, stretching and snapping every few picoseconds.</p>`,
+    },
+    {
+      title: 'What the lab leaves out',
+      body: `<p>The particle simulation lives in two flat dimensions, where frozen water forms a flat hexagonal ring lattice with up to three hydrogen bonds per interior molecule rather than three-dimensional ice’s tetrahedral four-neighbour network. Real molecules tumble and swap hydrogen bonds trillions of times a second rather than at slow, watchable speeds. The density readout reports real three-dimensional water values so the numbers stay accurate while the 2-D chamber illustrates the open-lattice expansion visually.</p>`,
+    },
+  ],
+  everyday: [
+    'Ice cubes bob at the top of a glass — and a frozen lake insulates fish underneath — because frozen water’s open lattice is about 9 percent less dense than liquid water.',
+    'A full water bottle left in a freezer can crack as the expanding ice lattice pushes outward.',
+    'Coastal cities have milder summers and winters than inland towns at the same latitude because ocean water absorbs and releases huge amounts of heat.',
+    'Salad dressing separates into oil and vinegar because polar water molecules stick to one another and squeeze non-polar oil molecules out.',
+  ],
+  misconception: {
+    wrong: 'Boiling water breaks the water molecules themselves into hydrogen and oxygen gas.',
+    right: 'Boiling breaks the weaker hydrogen bonds between neighbouring water molecules; each H₂O molecule stays intact as steam.',
+  },
+  relation: {
+    formula: '<i>ρ</i><sub>ice</sub> ≈ 0.917 g/cm³ &nbsp;&lt;&nbsp; <i>ρ</i><sub>water (4 °C)</sub> ≈ 1.000 g/cm³',
+    meaning: 'Liquid water reaches its highest density near 4 °C as the open ice lattice collapses into tighter packing; freezing expands the volume by about 9 percent.',
+  },
+  tryThis: [
+    'Click “Ice (−10 °C)” and watch the water molecules lock into open six-sided rings while the liquid level rises.',
+    'Switch to “Room (20 °C)”. The rings collapse into a denser, shifting crowd whose hydrogen bonds constantly break and reform.',
+    'Push Temperature past 100 °C (or click “Steam”). Hydrogen bonds drop near zero as molecules fly freely across the box.',
+    'Look at the boiling-point chart as you drag Temperature across 20 °C: H₂O is the only one of the eight hydrides that is still liquid at room temperature.',
+  ],
+  sources: [
+    { title: 'OpenStax Chemistry 2e, ch. 10 — Liquids and solids', url: 'https://openstax.org/books/chemistry-2e/pages/10-introduction' },
+    { title: 'OpenStax Chemistry 2e, ch. 7 — Chemical bonding and molecular geometry', url: 'https://openstax.org/books/chemistry-2e/pages/7-introduction' },
+    { title: 'OpenStax Biology 2e, ch. 2 — Chemical foundation of life', url: 'https://openstax.org/books/biology-2e/pages/2-introduction' },
+  ],
+
+  mount(lab) {
+    const view = lab.canvas({
+      aspect: 16 / 10,
+      minHeight: 310,
+      maxHeight: 540,
+      label: 'Hydride boiling-point chart and interactive 2-D water molecule hydrogen-bonding simulation',
+    });
+
+    const rand = lab.rng(91);
+    let tempC = 20;
+    let viewMode = 'both';
+    let showHBonds = true;
+    let showDipoles = true;
+    let selectedMol = 'H₂O';
+
+    // Simulation world (normalised 2-D chamber coordinates: x in [0, WX], y in [0, WY], y=0 is bottom)
+    const WX = 10.4;
+    const WY = 9.0;
+    const N = 24;
+
+    // Build 24 exact regular honeycomb sites (6 staggered rows of 2 A-B pairs = 6 open hexagonal rings)
+    // so every interior molecule has 3 neighbours at exact bond distance d = 1.44.
+    const hx = new Float64Array(N);
+    const hy = new Float64Array(N);
+    const hTheta = new Float64Array(N);
+    const deg = Math.PI / 180;
+    const dHex = 1.44;
+    const dyHex = dHex * Math.sqrt(3) * 0.5;
+    {
+      let idx = 0;
+      for (let row = 0; row < 6; row++) {
+        const rowShift = (row % 2) * 1.5 * dHex;
+        for (let col = 0; col < 2; col++) {
+          const ax = col * 3 * dHex + rowShift;
+          const ay = row * dyHex;
+          // Sublattice A: neighbours at 0°, 120°, 240°
+          hx[idx] = ax;
+          hy[idx] = ay;
+          hTheta[idx] = 60 * deg;
+          idx++;
+          // Sublattice B: neighbours at 180°, 300°, 60°
+          hx[idx] = ax + dHex;
+          hy[idx] = ay;
+          hTheta[idx] = 112.25 * deg;
+          idx++;
+        }
+      }
+      // Recenter lattice cleanly inside the chamber
+      let minX = Infinity, maxX = -Infinity, minY = Infinity;
+      for (let i = 0; i < N; i++) {
+        if (hx[i] < minX) minX = hx[i];
+        if (hx[i] > maxX) maxX = hx[i];
+        if (hy[i] < minY) minY = hy[i];
+      }
+      const shiftX = WX * 0.5 - (minX + maxX) * 0.5;
+      const shiftY = 0.85 - minY;
+      for (let i = 0; i < N; i++) {
+        hx[i] += shiftX;
+        hy[i] += shiftY;
+      }
+    }
+
+    const x = new Float64Array(N);
+    const y = new Float64Array(N);
+    const vx = new Float64Array(N);
+    const vy = new Float64Array(N);
+    const theta = new Float64Array(N);
+    const omega = new Float64Array(N);
+    let draggedIdx = -1;
+    let avgHBonds = 0;
+    let currentBonds = [];
+
+    function initParticles() {
+      for (let i = 0; i < N; i++) {
+        x[i] = hx[i] + rand.range(-0.2, 0.2);
+        y[i] = hy[i] * 0.88 + rand.range(-0.15, 0.15);
+        theta[i] = hTheta[i] + rand.range(-0.6, 0.6);
+        vx[i] = rand.gauss() * 0.4;
+        vy[i] = rand.gauss() * 0.4;
+        omega[i] = rand.gauss() * 0.8;
+      }
+    }
+
+    function hPos(i, side) {
+      const rOH = 0.44;
+      const a = theta[i] + side * HALF_BEND;
+      return { x: x[i] + Math.cos(a) * rOH, y: y[i] + Math.sin(a) * rOH };
+    }
+
+    function computeHBonds() {
+      const bonds = [];
+      const maxHO = 1.38;
+      const maxHO2 = maxHO * maxHO;
+      for (let i = 0; i < N; i++) {
+        for (const side of [-1, 1]) {
+          const h = hPos(i, side);
+          const ohx = h.x - x[i], ohy = h.y - y[i];
+          const ohLen = Math.hypot(ohx, ohy) || 1;
+          let bestJ = -1;
+          let bestD2 = maxHO2;
+          for (let j = 0; j < N; j++) {
+            if (j === i) continue;
+            const dx = x[j] - h.x;
+            const dy = y[j] - h.y;
+            const d2 = dx * dx + dy * dy;
+            if (d2 > bestD2 || d2 < 0.18) continue;
+            // O_i - H_i must point roughly toward O_j (linear H-bond)
+            const d = Math.sqrt(d2);
+            const cosAlign = (ohx * dx + ohy * dy) / (ohLen * d);
+            if (cosAlign < 0.62) continue;
+            // Incoming vector should arrive toward O_j's lone-pair side (away from O_j's bisector)
+            const inX = (h.x - x[j]) / d;
+            const inY = (h.y - y[j]) / d;
+            const bjX = Math.cos(theta[j]);
+            const bjY = Math.sin(theta[j]);
+            if (inX * bjX + inY * bjY > 0.55) continue;
+            bestD2 = d2;
+            bestJ = j;
+          }
+          if (bestJ >= 0) {
+            bonds.push({ from: i, to: bestJ, hx: h.x, hy: h.y });
+          }
+        }
+      }
+      return bonds;
+    }
+
+    function stepSim(dt) {
+      const frozen = tempC < 0;
+      const gas = tempC >= 100;
+      // Target liquid waterline height: ice ~7.0, cold liquid ~6.15 (~9-11% denser), warm liquid ~6.45, gas full box WY
+      const ceiling = frozen ? 7.35 : gas ? WY - 0.55 : lerp(6.2, 6.65, clamp(tempC / 100, 0, 1));
+      const targetSpeed = frozen
+        ? 0.25 + clamp((tempC + 20) / 20, 0, 1) * 0.25
+        : gas
+          ? 2.8 + (tempC - 100) * 0.04
+          : 0.75 + (tempC / 100) * 1.45;
+
+      const fx = new Float64Array(N);
+      const fy = new Float64Array(N);
+      const torq = new Float64Array(N);
+
+      // Pairwise O-O soft repulsion + dipole-guided attraction
+      const rMin = 1.18;
+      for (let i = 0; i < N; i++) {
+        for (let j = i + 1; j < N; j++) {
+          const dx = x[i] - x[j];
+          const dy = y[i] - y[j];
+          const d2 = dx * dx + dy * dy;
+          if (d2 > 5.2 || d2 < 1e-6) continue;
+          const d = Math.sqrt(d2);
+          const nx = dx / d, ny = dy / d;
+
+          if (d < rMin) {
+            const rep = 38 * (rMin - d);
+            fx[i] += nx * rep; fy[i] += ny * rep;
+            fx[j] -= nx * rep; fy[j] -= ny * rep;
+          } else if (!frozen && !gas && d < 2.2) {
+            // Weak cohesive pull in liquid phase (stronger near 0 °C, weaker near 100 °C)
+            const coh = 2.6 * (1 - tempC / 125) * (1 - (d - rMin) / 1.05);
+            fx[i] -= nx * coh; fy[i] -= ny * coh;
+            fx[j] += nx * coh; fy[j] += ny * coh;
+          }
+        }
+      }
+
+      // Gentle dipole torque in liquid so H atoms prefer pointing toward nearby O atoms
+      if (!frozen && !gas) {
+        for (let i = 0; i < N; i++) {
+          for (const side of [-1, 1]) {
+            const h = hPos(i, side);
+            const armX = h.x - x[i], armY = h.y - y[i];
+            for (let j = 0; j < N; j++) {
+              if (j === i) continue;
+              const dx = x[j] - h.x, dy = y[j] - h.y;
+              const d2 = dx * dx + dy * dy;
+              if (d2 > 2.3 || d2 < 0.25) continue;
+              const d = Math.sqrt(d2);
+              const pull = 3.2 * (1 - tempC / 130) / d;
+              const fxH = (dx / d) * pull, fyH = (dy / d) * pull;
+              torq[i] += armX * fyH - armY * fxH;
+            }
+          }
+        }
+      }
+
+      for (let i = 0; i < N; i++) {
+        if (i === draggedIdx) {
+          vx[i] = 0; vy[i] = 0; omega[i] = 0;
+          continue;
+        }
+        if (frozen) {
+          // Open hexagonal ice lattice restoring potential
+          fx[i] += (hx[i] - x[i]) * 26;
+          fy[i] += (hy[i] - y[i]) * 26;
+          let dTh = ((hTheta[i] - theta[i] + Math.PI * 3) % TAU) - Math.PI;
+          torq[i] += dTh * 24;
+          // Small thermal jitter
+          const jAmp = 1.8 + clamp((tempC + 20) / 20, 0, 1) * 2.2;
+          fx[i] += rand.gauss() * jAmp;
+          fy[i] += rand.gauss() * jAmp;
+          torq[i] += rand.gauss() * jAmp * 0.6;
+          vx[i] *= 0.88;
+          vy[i] *= 0.88;
+          omega[i] *= 0.85;
+        } else {
+          // Liquid or gas: gravity settles liquid below ceiling; gas fills box
+          if (!gas) {
+            fy[i] -= 1.8;
+            if (y[i] > ceiling) fy[i] -= (y[i] - ceiling) * 18;
+          }
+          // Gentle random thermal kicks
+          const kick = targetSpeed * 2.4;
+          fx[i] += rand.gauss() * kick;
+          fy[i] += rand.gauss() * kick;
+          torq[i] += rand.gauss() * (gas ? 5.5 : 3.0);
+        }
+
+        vx[i] = clamp(vx[i] + fx[i] * dt, -6, 6);
+        vy[i] = clamp(vy[i] + fy[i] * dt, -6, 6);
+        omega[i] = clamp(omega[i] + torq[i] * dt, -7, 7);
+
+        // Soft thermostat toward targetSpeed in liquid/gas
+        if (!frozen) {
+          const sp = Math.hypot(vx[i], vy[i]) + 1e-4;
+          const damp = lerp(1, targetSpeed / sp, 0.08);
+          vx[i] *= damp;
+          vy[i] *= damp;
+          omega[i] *= 0.94;
+        }
+
+        x[i] += vx[i] * dt;
+        y[i] += vy[i] * dt;
+        theta[i] = (theta[i] + omega[i] * dt) % TAU;
+
+        if (x[i] < 0.65) { x[i] = 0.65; vx[i] = Math.abs(vx[i]); }
+        if (x[i] > WX - 0.65) { x[i] = WX - 0.65; vx[i] = -Math.abs(vx[i]); }
+        if (y[i] < 0.65) { y[i] = 0.65; vy[i] = Math.abs(vy[i]); }
+        if (y[i] > WY - 0.65) { y[i] = WY - 0.65; vy[i] = -Math.abs(vy[i]); }
+      }
+    }
+
+    const tempSlider = lab.slider({
+      label: 'Temperature',
+      min: -20,
+      max: 120,
+      step: 1,
+      value: tempC,
+      unit: '°C',
+      digits: 0,
+      hint: '0 °C melts ice; 100 °C boils water.',
+      onInput: (v) => { tempC = v; syncReadouts(); draw(); },
+    });
+
+    lab.choice({
+      label: 'View',
+      value: viewMode,
+      options: [
+        { value: 'chart', label: 'Boiling points' },
+        { value: 'sim', label: 'Molecules' },
+        { value: 'both', label: 'Side by side' },
+      ],
+      onChange: (v) => { viewMode = v; draw(); },
+    });
+
+    lab.toggle({
+      label: 'Show hydrogen bonds',
+      value: showHBonds,
+      onChange: (v) => { showHBonds = v; draw(); },
+    });
+
+    lab.toggle({
+      label: 'Show δ+ / δ− dipoles',
+      value: showDipoles,
+      onChange: (v) => { showDipoles = v; draw(); },
+    });
+
+    lab.buttons([
+      { label: 'Ice (−10 °C)', onClick: () => tempSlider.set(-10) },
+      { label: 'Dense (4 °C)', onClick: () => tempSlider.set(4) },
+      { label: 'Steam (110 °C)', onClick: () => tempSlider.set(110) },
+      { label: 'Room (20 °C)', kind: 'primary', onClick: () => tempSlider.set(20) },
+    ]);
+
+    const out = lab.readouts([
+      { key: 'phase', label: 'Water phase' },
+      { key: 'density', label: 'Real density' },
+      { key: 'hbonds', label: 'Avg H-bonds / molecule' },
+      { key: 'anomaly', label: 'H₂O vs H₂S boiling pt' },
+    ]);
+
+    const caption = lab.caption('');
+
+    function syncReadouts() {
+      const phase = tempC < 0 ? 'Ice (open lattice)' : tempC >= 100 ? 'Steam (gas)' : 'Liquid water';
+      const dens = realWaterDensity(tempC);
+      out.set('phase', phase);
+      out.set('density', tempC >= 100 ? '~0.0006 g/cm³' : `${fmt(dens, 3, 'g/cm³')}`);
+      out.set('hbonds', `${fmt(avgHBonds, 1)} (2-D model)`);
+      out.set('anomaly', '100 °C vs −60 °C (+160 °C)');
+
+      if (tempC < 0) {
+        caption.set('Below 0 °C: hydrogen bonds lock water into an open six-sided ring lattice — about 9 % less dense than liquid water.');
+      } else if (tempC >= 100) {
+        caption.set('Above 100 °C: thermal motion breaks the hydrogen-bond web and intact H₂O molecules fly apart as steam.');
+      } else {
+        caption.set(`At ${Math.round(tempC)} °C: H₂O is the only hydride in the chart that stays liquid. Drag any molecule to break and reform its hydrogen bonds.`);
+      }
+    }
+
+    // Regions helper for responsive layout (side-by-side on wide screens, single pane on narrow screens)
+    function regions() {
+      const { w, h } = view;
+      const effectiveMode = (viewMode === 'both' && w < 540) ? 'sim' : viewMode;
+      const pad = 12;
+      if (effectiveMode === 'both') {
+        const splitX = Math.round(w * 0.47);
+        return {
+          mode: 'both',
+          chart: { x: pad, y: pad, w: splitX - pad - 10, h: h - pad * 2 },
+          sim: { x: splitX + 10, y: pad, w: w - splitX - pad - 10, h: h - pad * 2 },
+        };
+      }
+      if (effectiveMode === 'chart') {
+        return { mode: 'chart', chart: { x: pad, y: pad, w: w - pad * 2, h: h - pad * 2 }, sim: null };
+      }
+      return { mode: 'sim', chart: null, sim: { x: pad, y: pad, w: w - pad * 2, h: h - pad * 2 } };
+    }
+
+    function simBox(rect) {
+      const topPad = 22;
+      const rightPad = 42; // room for liquid level / density gauge
+      const availW = rect.w - rightPad - 4;
+      const availH = rect.h - topPad - 16;
+      const s = Math.min(availW / WX, availH / WY);
+      const bw = WX * s;
+      const bh = WY * s;
+      const ox = rect.x + (availW - bw) * 0.5;
+      const oy = rect.y + topPad + (availH - bh) * 0.5;
+      return { ox, oy, bw, bh, s };
+    }
+
+    function worldToScreen(wx, wy, box) {
+      return { x: box.ox + wx * box.s, y: box.oy + (WY - wy) * box.s };
+    }
+
+    function screenToWorld(px, py, box) {
+      return { x: (px - box.ox) / box.s, y: WY - (py - box.oy) / box.s };
+    }
+
+    // Store chart point screen positions for click selection
+    let chartHits = [];
+
+    lab.drag(view, {
+      hit(px, py) {
+        const reg = regions();
+        if (reg.sim) {
+          const box = simBox(reg.sim);
+          let best = -1, bestD = 26;
+          for (let i = 0; i < N; i++) {
+            const p = worldToScreen(x[i], y[i], box);
+            const d = Math.hypot(px - p.x, py - p.y);
+            if (d < bestD) { bestD = d; best = i; }
+          }
+          if (best >= 0) {
+            draggedIdx = best;
+            return { type: 'mol', idx: best };
+          }
+        }
+        if (reg.chart) {
+          for (const h of chartHits) {
+            if (Math.hypot(px - h.x, py - h.y) <= 22) {
+              selectedMol = h.formula;
+              draw();
+              return { type: 'chart', formula: h.formula };
+            }
+          }
+        }
+        return null;
+      },
+      move(item, px, py) {
+        if (item.type !== 'mol') return;
+        const reg = regions();
+        if (!reg.sim) return;
+        const box = simBox(reg.sim);
+        const wPos = screenToWorld(px, py, box);
+        x[item.idx] = clamp(wPos.x, 0.7, WX - 0.7);
+        y[item.idx] = clamp(wPos.y, 0.7, WY - 0.7);
+        draw();
+      },
+      end() {
+        draggedIdx = -1;
+      },
+    });
+
+    function drawChart(ctx, c, rect) {
+      chartHits = [];
+      const padL = 44;
+      const padR = 14;
+      const padT = 40;
+      const padB = 34;
+      const px = rect.x + padL;
+      const py = rect.y + padT;
+      const pw = Math.max(80, rect.w - padL - padR);
+      const ph = Math.max(100, rect.h - padT - padB);
+
+      label(ctx, 'Boiling points: why H₂O breaks the trend', rect.x + 2, rect.y + 13, {
+        color: c.ink, size: 12, weight: 600,
+      });
+      const selItem = [...GROUP16, ...GROUP14].find((d) => d.formula === selectedMol) || GROUP16[0];
+      const selState = tempC >= selItem.bp ? 'gas' : (selItem.formula === 'H₂O' && tempC < 0 ? 'solid' : 'liquid/solid');
+      label(ctx, `${selItem.formula}: ${selItem.bp} °C (${selState} at ${Math.round(tempC)} °C)`, rect.x + 2, rect.y + 28, {
+        color: c.muted, size: 11,
+      });
+
+      const { mx, my } = plot(ctx, {
+        x: px, y: py, w: pw, h: ph,
+        xmin: 1.7, xmax: 5.3,
+        ymin: -180, ymax: 125,
+        grid: 5,
+        c,
+        series: [
+          // Extrapolated Group 16 line without hydrogen bonding (H₂O would be around -80 °C)
+          { data: [[2, -80], [3, -60]], color: c.muted, width: 1.5, dash: [4, 4] },
+          // Group 14 non-polar hydrides
+          { data: GROUP14.map((d) => [d.period, d.bp]), color: c.muted, width: 2 },
+          // Group 16 hydrides (with H₂O jump!)
+          { data: GROUP16.map((d) => [d.period, d.bp]), color: c.accent, width: 2.4 },
+        ],
+      });
+
+      // Y-axis tick labels (°C)
+      for (const t of [-150, -100, -50, 0, 50, 100]) {
+        const yy = my(t);
+        label(ctx, `${t}°`, px - 6, yy + 4, { color: c.muted, size: 11, align: 'right', font: 'mono' });
+      }
+      // X-axis period labels
+      for (const p of [2, 3, 4, 5]) {
+        label(ctx, `P${p}`, mx(p), py + ph + 15, { color: c.muted, size: 11, align: 'center', font: 'mono' });
+      }
+      label(ctx, 'Period (heavier →)', px + pw, py + ph + 28, { color: c.faint, size: 11, align: 'right' });
+
+      // Live current temperature horizontal line
+      const yT = my(clamp(tempC, -180, 125));
+      ctx.save();
+      ctx.strokeStyle = tempC < 0 ? c.cold : tempC >= 100 ? c.hot : c.good;
+      ctx.lineWidth = 1.4;
+      ctx.setLineDash([5, 4]);
+      ctx.beginPath();
+      ctx.moveTo(px, yT);
+      ctx.lineTo(px + pw, yT);
+      ctx.stroke();
+      ctx.restore();
+      label(ctx, `T = ${Math.round(tempC)} °C`, px + pw - 2, yT - 5, {
+        color: tempC < 0 ? c.cold : tempC >= 100 ? c.hot : c.good, size: 11, align: 'right', font: 'mono', weight: 600,
+      });
+
+      // Highlight the ~180 °C hydrogen-bond jump at Period 2
+      const x2 = mx(2);
+      arrow(ctx, x2, my(-74), x2, my(92), { color: c.accent, width: 1.8, head: 7 });
+      // Expected point without H-bonds
+      ctx.beginPath();
+      ctx.arc(x2, my(-80), 4, 0, TAU);
+      ctx.fillStyle = c.panel;
+      ctx.fill();
+      ctx.strokeStyle = c.muted;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      label(ctx, 'Expected (~−80 °C)', x2 + 8, my(-80) + 4, { color: c.muted, size: 11 });
+      label(ctx, '+180 °C from H-bonds', mx(2.45), my(62), { color: c.accent, size: 11, weight: 600 });
+
+      // Draw data points and labels
+      for (const list of [GROUP14, GROUP16]) {
+        const is16 = list === GROUP16;
+        for (const d of list) {
+          const sx = mx(d.period), sy = my(d.bp);
+          const isSel = selectedMol === d.formula;
+          ctx.beginPath();
+          ctx.arc(sx, sy, isSel ? 6 : 4.5, 0, TAU);
+          ctx.fillStyle = is16 ? c.accent : c.muted;
+          ctx.fill();
+          ctx.strokeStyle = isSel ? c.ink : c.panel;
+          ctx.lineWidth = isSel ? 2 : 1.2;
+          ctx.stroke();
+
+          chartHits.push({ x: sx, y: sy, formula: d.formula });
+
+          // Position text cleanly so labels never collide
+          const dy = d.formula === 'H₂O' ? -10 : is16 ? -9 : 14;
+          const dx = d.formula === 'H₂O' ? 6 : 0;
+          label(ctx, d.formula, sx + dx, sy + dy, {
+            color: is16 ? c.ink : c.muted, size: 11, align: d.formula === 'H₂O' ? 'left' : 'center', weight: d.formula === 'H₂O' ? 700 : 500, font: 'mono',
+          });
+        }
+      }
+    }
+
+    function drawSim(ctx, c, rect) {
+      const box = simBox(rect);
+      const frozen = tempC < 0;
+      const gas = tempC >= 100;
+
+      label(ctx, frozen ? 'Ice · open hexagonal ring lattice' : gas ? 'Steam · hydrogen bonds broken' : 'Liquid water · shifting H-bond web', box.ox, rect.y + 13, {
+        color: c.ink, size: 12, weight: 600,
+      });
+
+      // Chamber box
+      ctx.strokeStyle = c.rule;
+      ctx.lineWidth = 1;
+      ctx.strokeRect(box.ox + 0.5, box.oy + 0.5, box.bw, box.bh);
+
+      // Subtle condensed-phase level indicator (shows ~9% volume rise on freezing!)
+      if (!gas) {
+        const levelY = frozen ? 7.35 : lerp(6.2, 6.65, clamp(tempC / 100, 0, 1));
+        const sy = worldToScreen(0, levelY, box).y;
+        ctx.save();
+        ctx.strokeStyle = frozen ? c.cold : c.accent;
+        ctx.globalAlpha = 0.45;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(box.ox, sy);
+        ctx.lineTo(box.ox + box.bw, sy);
+        ctx.stroke();
+        ctx.restore();
+
+        // Compact volume/density side gauge
+        const gx = box.ox + box.bw + 10;
+        const gTop = worldToScreen(0, 7.35, box).y;
+        const gLiq = worldToScreen(0, 6.2, box).y;
+        const gBot = box.oy + box.bh;
+        ctx.fillStyle = c.paper;
+        ctx.strokeStyle = c.rule;
+        ctx.fillRect(gx, gTop, 10, gBot - gTop);
+        ctx.strokeRect(gx + 0.5, gTop + 0.5, 10, gBot - gTop);
+        ctx.fillStyle = frozen ? c.cold : c.accent;
+        ctx.globalAlpha = 0.65;
+        ctx.fillRect(gx + 1, sy, 8, gBot - sy);
+        ctx.globalAlpha = 1;
+        label(ctx, 'Ice', gx + 14, gTop + 4, { color: frozen ? c.cold : c.faint, size: 11 });
+        label(ctx, '4°C', gx + 14, gLiq + 4, { color: !frozen ? c.accent : c.faint, size: 11 });
+      }
+
+      // Draw dashed hydrogen bonds first (under molecules)
+      if (showHBonds) {
+        ctx.save();
+        ctx.strokeStyle = c.cold;
+        ctx.lineWidth = 1.6;
+        ctx.setLineDash([3, 3]);
+        for (const b of currentBonds) {
+          const p1 = worldToScreen(b.hx, b.hy, box);
+          const p2 = worldToScreen(x[b.to], y[b.to], box);
+          ctx.beginPath();
+          ctx.moveTo(p1.x, p1.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // Draw every V-shaped H₂O molecule (104.5° bend)
+      const rO = clamp(box.s * 0.27, 6.5, 11.5);
+      const rH = rO * 0.56;
+      for (let i = 0; i < N; i++) {
+        const pO = worldToScreen(x[i], y[i], box);
+        const h1 = hPos(i, -1);
+        const h2 = hPos(i, 1);
+        const p1 = worldToScreen(h1.x, h1.y, box);
+        const p2 = worldToScreen(h2.x, h2.y, box);
+
+        // Covalent O-H sticks
+        ctx.strokeStyle = c.ink;
+        ctx.lineWidth = Math.max(1.8, rO * 0.22);
+        ctx.beginPath();
+        ctx.moveTo(p1.x, p1.y);
+        ctx.lineTo(pO.x, pO.y);
+        ctx.lineTo(p2.x, p2.y);
+        ctx.stroke();
+
+        // Oxygen atom (slightly negative δ−)
+        ctx.beginPath();
+        ctx.arc(pO.x, pO.y, rO, 0, TAU);
+        ctx.fillStyle = c.hot;
+        ctx.fill();
+        ctx.strokeStyle = i === draggedIdx ? c.ink : c.panel;
+        ctx.lineWidth = i === draggedIdx ? 2 : 1;
+        ctx.stroke();
+
+        // Hydrogen atoms (slightly positive δ+)
+        for (const pH of [p1, p2]) {
+          ctx.beginPath();
+          ctx.arc(pH.x, pH.y, rH, 0, TAU);
+          ctx.fillStyle = c.paper;
+          ctx.fill();
+          ctx.strokeStyle = c.ink;
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+        }
+
+        if (showDipoles && rO >= 8) {
+          label(ctx, '−', pO.x, pO.y + 0.5, { color: c.paper, size: 11, align: 'center', baseline: 'middle', weight: 700, font: 'mono' });
+        }
+      }
+
+      // Tiny legend under chamber
+      label(ctx, 'Red = O (δ−) · White = H (δ+) · 104.5° bend', box.ox, box.oy + box.bh + 13, {
+        color: c.muted, size: 11,
+      });
+    }
+
+    function draw() {
+      const c = lab.colors();
+      const { ctx, w, h } = view;
+      ctx.clearRect(0, 0, w, h);
+
+      const reg = regions();
+      if (reg.mode === 'both') {
+        const divX = reg.chart.x + reg.chart.w + 10;
+        ctx.strokeStyle = c.rule;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(divX + 0.5, 10);
+        ctx.lineTo(divX + 0.5, h - 10);
+        ctx.stroke();
+      }
+      if (reg.chart) drawChart(ctx, c, reg.chart);
+      if (reg.sim) drawSim(ctx, c, reg.sim);
+    }
+
+    initParticles();
+    // Run a brief warm-up so molecules start settled rather than overlapping
+    for (let k = 0; k < 25; k++) stepSim(0.02);
+    currentBonds = computeHBonds();
+    avgHBonds = (currentBonds.length * 2) / N;
+    syncReadouts();
+    view.onResize = () => draw();
+
+    let frame = 0;
+    lab.loop((dt) => {
+      const subSteps = lab.reducedMotion ? 1 : 3;
+      const stepDt = Math.min(dt, 0.03) / subSteps;
+      for (let k = 0; k < subSteps; k++) stepSim(stepDt);
+      currentBonds = computeHBonds();
+      // Each H-bond connects two molecules (donor + acceptor), so bonds touching an average molecule = 2 * count / N
+      const instantAvg = (currentBonds.length * 2) / N;
+      avgHBonds = avgHBonds * 0.9 + instantAvg * 0.1;
+      draw();
+      if (frame++ % 8 === 0) syncReadouts();
+    });
+  },
+};
