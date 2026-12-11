@@ -103,6 +103,33 @@ export default {
     'Switch View to Energy pyramid, then drag Energy passed up from 10 % to 20 %. Top-predator energy jumps from 10 kcal to 80 kcal.',
     'Switch back to Predator–prey, raise Fox hunting rate or lower Rabbit birth rate, and watch the balance cross shift.',
   ],
+  predict: {
+    question: 'Plants at the bottom of the pyramid capture 10 000 kcal of energy. Three feeding steps up, how much reaches the top predators?',
+    options: ['Nearly all of it, passed up the chain', 'About a quarter, shared out between the levels', 'About 10 kcal, a tiny fraction'],
+    answer: 2,
+    check: 'Switch “View” to Energy pyramid and read “Top predator energy”.',
+    explain: 'Only about 10 kcal reaches the top. At each step about 90 % leaves as heat, so 10 000 kcal becomes 1 000, then 100, then 10.',
+  },
+  quiz: [
+    {
+      q: 'Every autumn a forest floor fills with fallen leaves. What happens to the carbon in them?',
+      options: ['Decomposers return it to soil and air for reuse', 'It is used up and gone for good', 'It turns into energy that trees take back up'],
+      answer: 0,
+      why: 'Fungi and soil bacteria break dead leaves into carbon dioxide, water and minerals that plants reuse. Matter cycles like this, while energy leaves as heat and never comes back.',
+    },
+    {
+      q: 'Why does a kilogram of beef need far more farmland than a kilogram of beans?',
+      options: ['Cows waste food by trampling it', 'Grass grows more slowly than beans', 'Most energy in a cow’s food is lost as heat'],
+      answer: 2,
+      why: 'Only about 10 percent of the energy in the plants a cow eats ends up as new cow. The rest is burned for movement and warmth, so beef needs many more plants.',
+    },
+    {
+      q: 'Sea otters vanish from a stretch of Pacific coast. What tends to happen to the kelp forest there?',
+      options: ['It grows thicker with fewer animals around', 'Sea urchins multiply and mow it down', 'Nothing changes, since otters do not eat kelp'],
+      answer: 1,
+      why: 'Otters eat sea urchins. Without otters, urchins multiply and graze the kelp away. A keystone species like the otter has an effect far larger than its numbers.',
+    },
+  ],
   sources: [
     { title: 'OpenStax Biology 2e, ch. 46 — Ecosystems', url: 'https://openstax.org/books/biology-2e/pages/46-introduction' },
     { title: 'OpenStax Biology 2e, ch. 45 — Population and Community Ecology', url: 'https://openstax.org/books/biology-2e/pages/45-introduction' },
@@ -233,6 +260,15 @@ export default {
         rInit = clamp(rx * phaseBox.maxR, 4, 260);
         fInit = clamp(ry * phaseBox.maxF, 4, 180);
         recompute();
+      },
+      keys: () => {
+        if (mode !== 'lv' || !phaseBox) return [];
+        return [{
+          item: 'start',
+          x: phaseBox.x + (rInit / phaseBox.maxR) * phaseBox.w,
+          y: phaseBox.y + (1 - fInit / phaseBox.maxF) * phaseBox.h,
+          label: 'hollow start dot (right: more rabbits, up: more foxes)',
+        }];
       },
     });
 

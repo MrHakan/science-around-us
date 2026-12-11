@@ -153,6 +153,33 @@ export default {
     'Drag Temperature up to about 1 540 °C (1 815 K). Iron melts, while tungsten (W) stays solid past 3 690 K.',
     'Click “Mendeleev’s 3” to spotlight scandium, gallium and germanium — the three gaps he predicted before anyone saw them.',
   ],
+  predict: {
+    question: 'Heavier elements hold more protons and electrons. Where on the table do you expect to find the biggest atoms?',
+    options: ['Lower right, where the heaviest elements sit', 'Lower left, among the alkali metals', 'Upper right, near fluorine and neon'],
+    answer: 1,
+    check: 'Set “Colour by” to Atom size. The most strongly coloured boxes are the biggest atoms; click one and read “Radius · Ionisation”.',
+    explain: 'The biggest atoms are caesium and francium in the lower left. Going down a column adds electron shells, so atoms grow; going right, extra protons pull the shells tighter.',
+  },
+  quiz: [
+    {
+      q: 'Sodium reacts fiercely with water. Which element would you expect to behave most like it?',
+      options: ['Potassium, in the same column', 'Magnesium, next door in the same row', 'Neon, which has one proton fewer'],
+      answer: 0,
+      why: 'Elements in one column have the same number of outer electrons, so they behave alike. Sodium and potassium are both fiercely reactive alkali metals in group 1.',
+    },
+    {
+      q: 'Computer chips are built from silicon rather than copper. What makes silicon so useful there?',
+      options: ['It carries electricity better than any metal', 'It never lets any electricity through', 'Tiny impurities can tune how well it conducts'],
+      answer: 2,
+      why: 'Silicon is a metalloid, halfway between conductors and insulators. Adding tiny amounts of impurities tunes how well it conducts, which is exactly what a chip needs.',
+    },
+    {
+      q: 'A friend says the periodic table is just a filing system, like a phone book. What really decides where each element goes?',
+      options: ['The year in which it was discovered', 'Its number of protons and electron shells', 'Whether it is a gas, a liquid or a solid'],
+      answer: 1,
+      why: 'Elements go in order of their proton count, and a new row starts with each new electron shell. That is why elements in the same column behave alike.',
+    },
+  ],
   sources: [
     { title: 'OpenStax Chemistry 2e, ch. 6 — Electronic structure and periodic properties', url: 'https://openstax.org/books/chemistry-2e/pages/6-introduction' },
     { title: 'OpenStax Chemistry 2e, ch. 2 — Atoms, molecules and ions', url: 'https://openstax.org/books/chemistry-2e/pages/2-introduction' },
@@ -315,6 +342,7 @@ export default {
         return el ? { z: el.z } : null;
       },
       move(item, x, y) {
+        if (item === 'key') { stepSelection(x, y); return; }
         const el = hitElement(x, y);
         if (el && el.z !== selectedZ) {
           selectedZ = el.z;
@@ -322,7 +350,32 @@ export default {
           draw();
         }
       },
+      keys: () => {
+        const el = byZ(selectedZ);
+        const r = cellRect(el, layout());
+        return [{ item: 'key', x: r.x + r.w / 2, y: r.y + r.h / 2, label: `${el.name} (${el.symbol})` }];
+      },
     });
+
+    // Keyboard: an arrow press moves the selection to the nearest element in that direction, skipping empty boxes.
+    function stepSelection(x, y) {
+      const cur = byZ(selectedZ);
+      const r = cellRect(cur, layout());
+      const ddx = x - (r.x + r.w / 2);
+      const ddy = y - (r.y + r.h / 2);
+      const dx = Math.abs(ddx) < 1 ? 0 : Math.sign(ddx);
+      const dy = Math.abs(ddy) < 1 ? 0 : Math.sign(ddy);
+      if (!dx && !dy) return;
+      for (let col = cur.x + dx, row = cur.y + dy; col >= 1 && col <= 18 && row >= 1 && row <= 10; col += dx, row += dy) {
+        const next = ELEMENTS.find((e) => e.x === col && e.y === row);
+        if (next) {
+          selectedZ = next.z;
+          syncReadouts();
+          draw();
+          return;
+        }
+      }
+    }
 
     function fillFor(el, c) {
       if (mode === 'category') return { fill: categoryColor(el.block, c.dark), missing: false };

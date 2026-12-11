@@ -103,6 +103,33 @@ export default {
     'Switch between “Atoms” and “Zig-zag” to see the shorthand chemists use to draw long carbon skeletons cleanly.',
     'Drag directly across the boiling-point chart at the bottom to step from natural gas through petrol and diesel to candle wax.',
   ],
+  predict: {
+    question: 'Butane, with 4 carbons, is the gas inside a lighter. Add one more carbon to the chain. What is the new molecule like at room temperature?',
+    options: ['Still a gas, only slightly heavier', 'A liquid, like the fuel in petrol', 'A waxy solid, like candle wax'],
+    answer: 1,
+    check: 'Drag “Carbons in chain” from 4 to 5 and read the “At room temp (25 °C)” readout.',
+    explain: 'Pentane boils at 36.1 °C, above room temperature, so it is a liquid. One extra carbon gives each chain more contact with its neighbours, so they cling together harder.',
+  },
+  quiz: [
+    {
+      q: 'Candle wax and camping gas are both made of carbon and hydrogen. Why is wax a solid at room temperature?',
+      options: ['Its chains are longer, so they cling together harder', 'Its carbon–carbon bonds are much stronger', 'It contains heavier kinds of atoms'],
+      answer: 0,
+      why: 'Wax chains hold about 18 or more carbons, camping gas only 3 or 4. Longer chains touch their neighbours at more spots, so they hold together. Their bonds are no stronger.',
+    },
+    {
+      q: 'Wood, petrol and the DNA in your cells are all built on carbon. What makes carbon such a good builder?',
+      options: ['It is the most common element on Earth', 'Each atom makes four bonds, also to other carbons', 'It is the only element that living things use'],
+      answer: 1,
+      why: 'Each carbon atom forms four strong bonds and links easily to other carbon atoms. That lets it build chains, branches and rings of almost any length.',
+    },
+    {
+      q: 'A plastic shopping bag is made of polyethylene. What is it built from?',
+      options: ['One giant crystal of pure carbon', 'Tiny drops of oil pressed into a sheet', 'Thousands of small carbon units linked in chains'],
+      answer: 2,
+      why: 'Polyethylene is a polymer: thousands of small two-carbon units linked end to end into very long chains. Wood and DNA are built from polymers too.',
+    },
+  ],
   sources: [
     { title: 'OpenStax Chemistry 2e, ch. 20 — Organic Chemistry', url: 'https://openstax.org/books/chemistry-2e/pages/20-introduction' },
     { title: 'OpenStax Chemistry 2e, ch. 7 — Chemical Bonding and Molecular Geometry', url: 'https://openstax.org/books/chemistry-2e/pages/7-introduction' },
@@ -195,11 +222,21 @@ export default {
         if (px >= b.x - 16 && px <= b.x + b.w + 16 && py >= b.y - 16 && py <= b.y + b.h + 22) return 'chart';
         return null;
       },
-      move(_item, px) {
+      move(item, px, _py, e) {
         const b = chartBox();
+        if (item === 'key') {
+          // Keyboard: each left or right press steps one carbon (five with Shift).
+          const dir = Math.sign(Math.round(px - (b.x + ((n - 1) / 19) * b.w)));
+          if (dir) lenCtl.set(clamp(n + dir * (e?.shiftKey ? 5 : 1), 1, 20));
+          return;
+        }
         const frac = clamp((px - b.x) / b.w, 0, 1);
         const nextN = clamp(Math.round(1 + frac * 19), 1, 20);
         if (nextN !== n) lenCtl.set(nextN);
+      },
+      keys: () => {
+        const b = chartBox();
+        return [{ item: 'key', x: b.x + ((n - 1) / 19) * b.w, y: b.y + b.h / 2, label: `chain length on the chart, now ${ALKANES[n - 1].name}` }];
       },
       cursor: 'ew-resize',
     });

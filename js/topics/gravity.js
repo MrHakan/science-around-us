@@ -79,6 +79,33 @@ export default {
     'Click “Oval orbit” (9.40 km/s). The path stretches into an oval, and the craft moves visibly faster near Earth than at the far side.',
     'Drag “Launch speed” past 10.9 km/s (at 400 km altitude) to cross escape velocity. The path opens up and never loops back.',
   ],
+  predict: {
+    question: 'The cannonball circles Earth 400 km up, the height where astronauts float inside the space station. How strong is gravity up there?',
+    options: ['Zero, which is why astronauts float', 'About half as strong as on the ground', 'Almost as strong as on the ground'],
+    answer: 2,
+    check: 'Click “ISS orbit” and read “Gravity here” in the readouts.',
+    explain: 'Gravity reads about 8.7 m/s², 89 % of its strength on the ground. The cannonball stays up only because it moves sideways fast enough to keep missing Earth.',
+  },
+  quiz: [
+    {
+      q: 'You take a 2 kg bag of rice to the Moon. What happens to it there?',
+      options: ['Its mass stays 2 kg, but its weight changes', 'Its mass and its weight both stay the same', 'Its mass and its weight both get smaller'],
+      answer: 0,
+      why: 'Mass is the amount of matter, so the rice still holds 2 kg anywhere. Weight is the pull of gravity on that mass, and the Moon pulls more weakly than Earth.',
+    },
+    {
+      q: 'GPS satellites circle Earth for years without firing their engines. What keeps them up?',
+      options: ['They are too high for Earth’s gravity to reach', 'They fall sideways fast enough to keep missing Earth', 'Thin air up there holds them up like a balloon'],
+      answer: 1,
+      why: 'Gravity still pulls on them. They are falling all the time, but they move sideways so fast that Earth’s surface keeps curving away beneath them.',
+    },
+    {
+      q: 'A seaside town has a high tide one morning. About how many high tides does it get each day?',
+      options: ['One, when the Moon is overhead', 'One, when the Sun is highest in the sky', 'Two, from water bulges on opposite sides of Earth'],
+      answer: 2,
+      why: 'The Moon stretches the oceans into two bulges, one facing it and one on the far side. Earth spins under both, so most coasts get two high tides about every 24 hours 50 minutes.',
+    },
+  ],
   sources: [
     { title: 'OpenStax University Physics Vol. 1, ch. 13 — Gravitation', url: 'https://openstax.org/books/university-physics-volume-1/pages/13-introduction' },
     { title: 'OpenStax University Physics Vol. 1, ch. 5 — Newton’s Laws of Motion', url: 'https://openstax.org/books/university-physics-volume-1/pages/5-introduction' },
@@ -362,6 +389,11 @@ export default {
       },
       end() {
         dragging = false;
+      },
+      keys: () => {
+        const L = layout();
+        const tipX = L.cannonX + (launchSpeedKm / 12) * Math.min(110, view.w * 0.28);
+        return [{ item: 'cannon', x: tipX, y: L.cannonY, label: 'launch speed arrow (left and right)' }];
       },
     });
 
