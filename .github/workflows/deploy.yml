@@ -63,14 +63,12 @@ jobs:
           path: test-results/
           if-no-files-found: ignore
 
-  deploy:
-    name: Deploy
-    needs: verify
+  build:
+    # Builds the site while the checks run. Upload and deploy sit in separate jobs because the
+    # deploy action cannot always see an artifact uploaded a moment earlier in the same job.
+    name: Build
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
 
@@ -88,6 +86,15 @@ jobs:
         with:
           path: _site
 
+  deploy:
+    name: Deploy
+    needs: [verify, build]
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v5
