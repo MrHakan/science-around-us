@@ -21,29 +21,45 @@ export default {
   id: 'pressure-buoyancy',
   title: 'Pressure and buoyancy',
   field: 'physics',
+  simple: [
+    'Pressure is how concentrated a push is. In water, pressure grows deeper down because of the weight of the water above.',
+    'Because water pushes harder on an object’s bottom than on its top, it gives an upward push called buoyancy.',
+    'An object floats if its average density is lower than the liquid’s — which is why a hollow steel ship floats while solid steel sinks.',
+  ],
   sections: [
     {
-      title: 'Pressure grows with depth',
-      body: `<p><span class="term">Pressure</span> is force spread over an area (<i>p</i> = <i>F</i>/<i>A</i>), measured in pascals (newtons per square metre). Push a thumbtack into a corkboard: the same modest force from your thumb produces tiny pressure under the wide head and huge pressure at the sharp point.</p>
-      <p>Fluids — both liquids and gases — push equally in all directions against any surface they touch. In a pool or the ocean, every deeper layer has to support the weight of all the water sitting above it, so <span class="term">hydrostatic pressure</span> increases steadily with depth: <i>p</i> = <i>ρgh</i>, where <i>ρ</i> is the fluid’s density, <i>g</i> is gravity and <i>h</i> is depth. Every 10 metres of water adds about 98 kilopascals — nearly one full extra atmosphere on top of the 101 kilopascals of air pressure at the surface.</p>`,
+      title: 'Why pressure grows with depth',
+      body: `<p>Push a thumbtack into a corkboard. Your thumb gives the same modest force at both ends. The wide head barely presses your skin, while the sharp point easily pushes into the board.</p>
+      <p>The difference is <span class="term" data-def="How concentrated a force is — the force divided by the area it presses on, measured in pascals.">pressure</span>, which is force spread over an area, measured in pascals. A fluid — any liquid or gas — pushes equally in all directions against every surface it touches.</p>
+      <p>Dive to the bottom of a deep pool and you feel <span class="term" data-def="The pressure inside a still fluid caused by the weight of all the fluid sitting above.">hydrostatic pressure</span> squeezing your ears. Every deeper layer must hold up the weight of all the water sitting above it. Every 10 metres of water adds about 98 kilopascals — nearly one full extra atmosphere on top of the 101 kilopascals of air pressure at the surface.</p>`,
     },
     {
-      title: 'Where buoyancy comes from',
-      body: `<p>Drop a block into water. Water pushes inward on its sides, downward on its top face and upward on its bottom face. Because the bottom face sits deeper than the top face, the upward pressure underneath is always stronger than the downward pressure on top.</p>
-      <p>That pressure difference adds up to an upward net push called <span class="term">buoyancy</span>. <span class="term">Archimedes’ principle</span> states the exact result: the buoyant force on any submerged or floating object equals the weight of the fluid it pushes out of the way (displaces). If the object’s average density is lower than the fluid’s density, it sinks only until the displaced water weighs as much as the object itself, and then floats. If its average density is higher, even full submersion cannot match its weight, so it sinks to the floor.</p>`,
+      title: 'Why water pushes things up',
+      body: `<p>Drop a block into water. Water pushes inward on its sides, downward on its top face, and upward on its bottom face. Because the bottom sits deeper than the top, the upward pressure underneath is always stronger than the downward pressure on top.</p>
+      <p>That extra upward push is called <span class="term" data-def="The upward push a fluid gives to any object placed in it, equal to the weight of the displaced fluid.">buoyancy</span>. Its size follows a clean rule: the upward buoyant push equals the weight of the fluid the object pushes out of the way.</p>
+      <p>Whether an object floats depends on its <span class="term" data-def="How much mass is packed into a given space — total mass divided by total volume.">density</span>, how tightly its mass is packed. If an object’s average density is lower than the fluid’s, it sinks only until the displaced water weighs as much as the object, and then floats. If its average density is higher, even full submersion cannot match its weight, so it sinks to the floor.</p>`,
     },
     {
-      title: 'Steel ships, Plimsoll lines and submarines',
-      body: `<p>Solid steel has a density of about 7850 kg/m³ — nearly eight times denser than fresh water (1000 kg/m³) — so a solid steel cube drops straight to the bottom. Shape that exact same mass of steel into a wide, hollow <span class="term">hull</span> filled with air, however, and it displaces far more water. Its <em>average</em> density (total mass divided by enclosed volume) drops below 1000 kg/m³, and the steel ship floats comfortably.</p>
-      <p>Because seawater is denser than fresh water (about 1025 kg/m³ versus 1000 kg/m³), a ship needs to displace slightly less volume to support its weight at sea and therefore rides higher in salt water than in a river. Every large cargo ship carries <span class="term">Plimsoll load lines</span> painted on its side to show the safe maximum draft in fresh water, tropical seawater and cold winter seas. Submarines exploit the same idea in reverse: flooding ballast tanks with seawater raises their average density so they dive, and blowing the tanks clear with compressed air lowers their density so they rise.</p>`,
+      title: 'Why steel ships float and submarines dive',
+      body: `<p>Solid steel has a density of about 7850 kilograms per cubic metre — nearly eight times denser than fresh water (1000 kilograms per cubic metre). A solid steel cube drops straight to the bottom.</p>
+      <p>Shape that exact same mass of steel into a wide, hollow <span class="term" data-def="The watertight outer body of a ship, enclosing air so the ship’s average density drops below water.">hull</span> filled with air, and it displaces far more water. Its average density drops below 1000 kilograms per cubic metre, so the steel ship floats comfortably.</p>
+      <p>Because seawater is denser than fresh water (about 1025 kilograms per cubic metre versus 1000), a ship needs to displace slightly less volume at sea and rides higher than in a river. Every large cargo ship carries <span class="term" data-def="Load-line markings painted on a ship’s side showing the safe maximum depth in fresh or salty water.">Plimsoll load lines</span> painted on its side to show safe depths in fresh water, tropical seawater, and cold winter seas. Submarines use the same idea in reverse: flooding ballast tanks with seawater raises their average density so they dive, and blowing the tanks clear with compressed air lowers it so they rise.</p>`,
     },
     {
-      title: 'How do we know?',
+      title: 'The maths: pressure and Archimedes’ principle',
+      deeper: true,
+      body: `<p>Pressure is written <i>p</i> = <i>F</i>/<i>A</i>, force in newtons divided by area in square metres (pascals). Inside a still liquid, hydrostatic pressure increases with depth as <i>p</i> = <i>ρgh</i>, where <i>ρ</i> is fluid density, <i>g</i> is gravity (about 9.8 m/s²), and <i>h</i> is depth.</p>
+      <p>The exact law of buoyancy is <span class="term" data-def="The rule that the upward buoyant force on any submerged or floating object equals the weight of the fluid it displaces.">Archimedes’ principle</span>: the upward force equals the weight of the displaced fluid, <i>F</i><sub>b</sub> = <i>ρ</i><sub>fluid</sub><i>V</i><sub>disp</sub><i>g</i>. Dividing total mass by enclosed volume gives the object’s average density.</p>`,
+    },
+    {
+      title: 'How we found out',
+      deeper: true,
       body: `<p>Around 250 BCE the Greek mathematician Archimedes of Syracuse worked out the law of buoyancy in his treatise <em>On Floating Bodies</em>. According to the famous account recorded by Vitruvius, Archimedes used water displacement to check whether a royal gold crown had been adulterated with lighter silver without melting it down.</p>
       <p>In the 1640s Blaise Pascal demonstrated with barrels and tall water columns that hydrostatic pressure depends only on depth and fluid density, not on the shape of the container. In the 1870s the British reformer Samuel Plimsoll campaigned for mandatory load-line markings on merchant vessels — enacted in 1876 — after many overloaded, unseaworthy “coffin ships” foundered in heavy seas.</p>`,
     },
     {
       title: 'What the lab leaves out',
+      deeper: true,
       body: `<p>The lab tracks vertical motion only and omits tilting, capsizing stability, water pouring over the rim of a low hull, surface tension, and the slight compressibility of water at extreme ocean depths. Still, it uses real densities and exact Archimedes forces, so the submerged fraction, waterline shift between fresh and salty water, and the hollow-hull contrast match real physics.</p>`,
     },
   ],
@@ -62,10 +78,10 @@ export default {
     meaning: 'The upward buoyant force F<sub>b</sub> equals the fluid density ρ<sub>fluid</sub> times the displaced volume V<sub>disp</sub> times gravitational acceleration g (about 9.8 m/s²).',
   },
   tryThis: [
-    'Click “Steel” with the solid block: it sinks straight to the floor because weight (about 77 kN) far exceeds maximum buoyancy (about 10 kN).',
-    'Leave Steel selected and switch on “Hollow hull (same mass)”: the exact same 7850 kg of steel rises and floats at about 65 % submerged.',
-    'With the steel hull floating, switch the fluid from Fresh water to Seawater to Dead Sea and watch the waterline drop as fluid density rises.',
-    'Drag a floating block underwater and let go: buoyancy exceeds weight below equilibrium, pushing it back up until it settles.',
+    'Click “Steel” while using the solid block. It sinks straight to the floor because its weight (about 77 kN) beats maximum buoyancy (about 10 kN).',
+    'Keep Steel selected and switch on “Hollow hull (same mass)”. The exact same 7850 kg of steel rises and floats about 65 % submerged.',
+    'With the steel hull floating, switch the fluid from Fresh to Seawater to Dead Sea. Watch it ride higher as fluid density rises.',
+    'Drag any floating block underwater and let go. Buoyancy beats weight below the surface, pushing it back up until it settles.',
   ],
   sources: [
     { title: 'OpenStax University Physics Vol. 1, ch. 14 — Fluid Mechanics', url: 'https://openstax.org/books/university-physics-volume-1/pages/14-introduction' },
@@ -186,9 +202,9 @@ export default {
       label: 'Fluid',
       value: fluidKey,
       options: [
-        { value: 'fresh', label: 'Fresh (1000)' },
-        { value: 'sea', label: 'Sea (1025)' },
-        { value: 'deadsea', label: 'Dead Sea (1240)' },
+        { value: 'fresh', label: 'Fresh' },
+        { value: 'sea', label: 'Seawater' },
+        { value: 'deadsea', label: 'Dead Sea' },
       ],
       onChange: (val) => {
         fluidKey = val;
@@ -239,7 +255,7 @@ export default {
       { key: 'pres', label: 'Pressure at base' },
     ]);
 
-    lab.caption('Drag the block or hull up or down and release. Toggle “Hollow hull” with Steel to see how ships float with the same mass.');
+    lab.caption('A block or hollow hull sits in a 5-metre tank, with water pressure plotted on the right. Drag it up or down, or try Steel with “Hollow hull” to see why ships float.');
 
     function geometry() {
       const { w, h } = view;
@@ -319,9 +335,9 @@ export default {
       // Top status line
       const status =
         f.spec.avgRho < f.rhoF
-          ? `Floats · ${fmt((f.spec.avgRho / f.rhoF) * 100, 1, '%')} at equilibrium`
+          ? `Floats · ${fmt((f.spec.avgRho / f.rhoF) * 100, 0, '%')} underwater`
           : Math.abs(f.spec.avgRho - f.rhoF) < 1
-            ? 'Neutrally buoyant'
+            ? 'Hovers (same density)'
             : 'Sinks · denser than fluid';
       label(ctx, `${fluid.name} (${fluid.rho} kg/m³)`, geo.tankX, 18, { color: c.muted, size: 11, weight: 600 });
       label(ctx, status, geo.tankX + geo.tankW, 18, {
@@ -484,11 +500,18 @@ export default {
       const wStartY = clamp(midY - wLen * 0.35, geo.topPad + 8, geo.tankBotY - wLen - 2);
       const wEndY = Math.min(geo.tankBotY - 2, wStartY + wLen);
       arrow(ctx, wX, wStartY, wX, wEndY, { color: c.hot, width: 2.2, head: 8 });
-      label(ctx, `W ${fmt(f.weight / 1000, 1)} kN`, wX - 7, (wStartY + wEndY) * 0.5 + 4, {
+      const wLabelY = clamp((wStartY + wEndY) * 0.5, geo.topPad + 16, geo.tankBotY - 14);
+      label(ctx, 'Weight', wX - 7, wLabelY - 2, {
         color: c.hot,
         size: 11,
         align: 'right',
         weight: 600,
+      });
+      label(ctx, `${fmt(f.weight / 1000, 1)} kN`, wX - 7, wLabelY + 11, {
+        color: c.hot,
+        size: 11,
+        align: 'right',
+        font: 'mono',
       });
 
       // Buoyancy arrow just right of object (pointing up)
@@ -497,11 +520,18 @@ export default {
         const bStartY = clamp(midY + bLen * 0.35, geo.topPad + bLen + 8, geo.tankBotY - 2);
         const bEndY = Math.max(geo.topPad + 8, bStartY - bLen);
         arrow(ctx, bX, bStartY, bX, bEndY, { color: c.good, width: 2.2, head: 8 });
-        label(ctx, `Fb ${fmt(f.buoy / 1000, 1)} kN`, bX + 7, (bStartY + bEndY) * 0.5 + 4, {
+        const bLabelY = clamp((bStartY + bEndY) * 0.5, geo.topPad + 16, geo.tankBotY - 14);
+        label(ctx, 'Buoyancy', bX + 7, bLabelY - 2, {
           color: c.good,
           size: 11,
           align: 'left',
           weight: 600,
+        });
+        label(ctx, `${fmt(f.buoy / 1000, 1)} kN`, bX + 7, bLabelY + 11, {
+          color: c.good,
+          size: 11,
+          align: 'left',
+          font: 'mono',
         });
       }
 

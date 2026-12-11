@@ -34,39 +34,53 @@ export default {
   id: 'waves',
   title: 'Waves carry energy, not matter',
   field: 'physics',
+  simple: [
+    'A wave is a travelling pattern that carries energy and information, while the water or air itself only wobbles in place.',
+    'Every wave has a height, a spacing between crests, and a beat rate that together set how fast it moves.',
+    'When two waves overlap, they add up or cancel out — creating ripple patterns, musical beats, and noise-cancelling headphones.',
+  ],
   sections: [
     {
-      title: 'What moves when a wave passes?',
-      body: `<p>Drop a pebble into a still pond and rings of ripples race outward toward the bank. Yet a cork floating on the water does not ride the ripple ashore. It bobs up and down in almost the same spot and settles back once the rings pass.</p>
-      <p>That is the core idea behind every wave, from ocean swells and earthquake tremors to sound and radio signals. A <span class="term">wave</span> is a travelling disturbance that carries energy and information from one place to another without carrying the medium along with it.</p>`,
+      title: 'What moves when a wave passes',
+      body: `<p>Drop a pebble into a still pond and rings of ripples race toward the bank. Yet a cork floating on the water does not ride the ripple to shore. It bobs up and down in almost the same spot and settles back once the rings pass.</p>
+      <p>Every <span class="term" data-def="A travelling disturbance that carries energy and information without carrying the material along with it.">wave</span> works that way, from ocean swells and earthquake tremors to sound and radio signals. The pattern carries energy and information from place to place, while the material itself stays put.</p>`,
     },
     {
-      title: 'Wavelength, frequency and speed',
-      body: `<p>Every regular wave is described by four numbers that link together cleanly:</p>
+      title: 'Height, spacing, and beat rate',
+      body: `<p>Four plain numbers describe any regular wave:</p>
       <ul>
-        <li><strong>Amplitude</strong> — the maximum distance the medium moves from its resting position. Taller ripples and louder sounds have larger amplitudes.</li>
-        <li><strong>Wavelength (<em>λ</em>)</strong> — the distance from one crest to the next crest (or one compression to the next).</li>
-        <li><strong>Frequency (<em>f</em>)</strong> — how many full cycles pass a point each second, measured in <span class="term">hertz</span> (Hz).</li>
-        <li><strong>Wave speed (<em>v</em>)</strong> — how fast a crest advances, set by the medium itself.</li>
+        <li><strong><span class="term" data-def="The greatest distance the material moves from its resting spot. Taller ripples and louder sounds have larger amplitudes.">Amplitude</span></strong> — how far the material moves from its resting spot. Taller ripples and louder sounds have larger amplitudes.</li>
+        <li><strong><span class="term" data-def="The distance from one wave crest to the next crest, or one squashed zone to the next.">Wavelength</span></strong> — the distance from one crest to the next crest.</li>
+        <li><strong><span class="term" data-def="How many full wave cycles pass a point each second, measured in hertz.">Frequency</span></strong> — how many full cycles pass a point each second, measured in hertz.</li>
+        <li><strong>Wave speed</strong> — how fast a crest moves forward, set by the material carrying it.</li>
       </ul>
-      <p>Because each cycle advances the wave by one wavelength, the speed is always <em>v</em> = <em>fλ</em>. Sound in dry air at room temperature travels at about 343 metres per second. Human ears hear frequencies from about 20 Hz up to 20 000 Hz (20 kHz), which corresponds to sound wavelengths ranging from about 17 metres for a deep bass note down to about 1.7 centimetres for a high whistle.</p>`,
+      <p>Sound in dry air at room temperature travels at about 343 metres per second. Human ears hear frequencies from about 20 hertz up to 20 000 hertz. That corresponds to sound wavelengths from about 17 metres for a deep bass note down to about 1.7 centimetres for a high whistle.</p>`,
     },
     {
-      title: 'Transverse and longitudinal waves',
-      body: `<p>Waves fall into two main patterns depending on how the medium moves compared with the direction the wave travels.</p>
-      <p>In a <span class="term">transverse wave</span>, the medium shakes sideways — perpendicular to the wave’s travel. Ripples on a taut guitar string and light waves are transverse. In a <span class="term">longitudinal wave</span>, the medium pushes and pulls back and forth along the same line the wave travels, creating alternating squashed zones (<span class="term">compressions</span>) and stretched zones (<span class="term">rarefactions</span>). Sound in air is longitudinal: each air molecule jiggles only a tiny distance around its average spot while the pressure pulse crosses the room.</p>`,
+      title: 'Sideways shake or back-and-forth push',
+      body: `<p>Waves shake their material in two main ways. In a <span class="term" data-def="A wave where the material shakes sideways, across the direction the wave is moving.">transverse wave</span>, the material shakes sideways — across the direction the wave travels. Ripples on a taut guitar string and light waves are transverse.</p>
+      <p>In a <span class="term" data-def="A wave where the material pushes and pulls back and forth along the same line the wave travels.">longitudinal wave</span>, the material pushes and pulls back and forth along the travel line. That creates moving squashed zones (compressions) and stretched zones (rarefactions). Sound in air is longitudinal: each air molecule jiggles only a tiny distance around its spot while the pressure pulse crosses the room.</p>`,
     },
     {
-      title: 'Superposition, interference and beats',
-      body: `<p>Unlike solid objects, two waves can occupy the same place at the same time and pass straight through each other. Wherever they overlap, their displacements simply add together — a rule called <span class="term">superposition</span>.</p>
-      <p>When two crests arrive together, they build a taller crest (<span class="term">constructive interference</span>). When a crest meets an equal trough, they cancel to flat calm (<span class="term">destructive interference</span>). In a two-source ripple tank, the places where waves always cancel line up into steady calm streaks called <span class="term">nodal lines</span>. If two sound waves have slightly different frequencies, they drift in and out of step, creating a rhythmic pulsing loudness called <span class="term">beats</span> — the effect musicians listen for when tuning strings, and the same cancellation idea used by noise-cancelling headphones.</p>`,
+      title: 'When waves overlap',
+      body: `<p>Unlike solid objects, two waves can occupy the same place at the same time and pass straight through each other. Wherever they overlap, their heights add together — a rule called <span class="term" data-def="The rule that when two waves meet at the same spot, their heights add together.">superposition</span>.</p>
+      <p>When two crests arrive together, they build a taller crest. When a crest meets an equal trough, they cancel to flat calm. That adding and cancelling is called <span class="term" data-def="The pattern formed when overlapping waves build each other up in some places and cancel out in others.">interference</span>.</p>
+      <p>In a two-source ripple tank, the spots where waves always cancel line up into steady calm streaks called nodal lines. When two sound waves have slightly different frequencies, they drift in and out of step, making a pulsing loudness called beats. Musicians listen for beats when tuning strings, and noise-cancelling headphones use wave cancellation to quiet cabin hum.</p>`,
     },
     {
-      title: 'How do we know?',
+      title: 'Speed, frequency, and wave patterns',
+      deeper: true,
+      body: `<p>Because each full cycle advances a wave by one wavelength, wave speed <i>v</i> always equals frequency <i>f</i> multiplied by wavelength <i>λ</i> (<i>v</i> = <i>fλ</i>). Frequency is measured in hertz (Hz), where 1 Hz is one cycle per second, and 20 000 Hz is 20 kHz.</p>
+      <p>When overlapping crests add to make a taller crest, physicists call it constructive interference. When a crest and an equal trough cancel out, they call it destructive interference.</p>`,
+    },
+    {
+      title: 'How we found out',
+      deeper: true,
       body: `<p>In 1678, Christiaan Huygens explained reflection and refraction by picturing every wave front as a row of overlapping circular ripples. A century later, in 1787, Ernst Chladni dusted metal plates with sand and bowed their edges; the sand collected along quiet nodal lines, making wave interference visible. In 1801, Thomas Young shone light through two narrow slits and observed alternating bright and dark interference bands on a screen — the same geometry as the ripple tank above — proving that light itself behaves as a wave.</p>`,
     },
     {
       title: 'What the lab leaves out',
+      deeper: true,
       body: `<p>Real water ripples weaken quickly as they spread and are damped by viscosity, and their speed actually depends on wavelength and water depth (an effect called dispersion). This ripple tank uses ideal circular waves with a single fixed speed and open walls that do not reflect waves back. In the sound view, the pressure wave is slowed down by thousands of times so individual particle motions can be followed by eye.</p>`,
     },
   ],
@@ -78,17 +92,17 @@ export default {
   ],
   misconception: {
     wrong: 'Sound travels across a room because air blown from the speaker flies all the way to your ear.',
-    right: 'Each air molecule oscillates back and forth around its own spot. Only the pressure disturbance — the wave — travels across the room.',
+    right: 'Each air molecule wobbles back and forth around its own spot. Only the pressure pattern — the wave — travels across the room.',
   },
   relation: {
     formula: '<i>v</i> = <i>f</i><i>λ</i>',
     meaning: 'Wave speed v equals frequency f (cycles per second, Hz) multiplied by wavelength λ (distance between consecutive crests, m).',
   },
   tryThis: [
-    'In “Ripple tank”, drag sources S₁ and S₂ farther apart. Count how extra calm nodal lines fan out across the tank.',
-    'Toggle “Flip phase (180°)” and watch the bright centre line flip straight into a calm destructive nodal line.',
-    'Raise the frequency slider to shrink the wavelength λ, and watch the interference fringes pack closer together on the right-hand intensity strip.',
-    'Switch to “1-D wave” and adjust the spacing d until d / λ equals 1.00 (both corks bob together) and then 0.50 (they bob opposite each other).',
+    'Switch “View” to “Sideways wave” and watch Cork 1. It bobs strictly up and down while the wave crests travel right.',
+    'Switch back to “Ripple tank” and drag Source 1 or Source 2 farther apart. Count how extra calm lines fan out across the tank.',
+    'Turn on “Flip phase (half cycle)” in the ripple tank. Watch the bright centre streak flip into a calm line.',
+    'Raise “Frequency” to shrink the wavelength. Watch the bright and calm bands pack closer together on the right-hand strength strip.',
   ],
   sources: [
     { title: 'OpenStax University Physics Vol. 1, ch. 16 — Waves', url: 'https://openstax.org/books/university-physics-volume-1/pages/16-introduction' },
@@ -131,8 +145,8 @@ export default {
     const modeCtl = lab.choice({
       label: 'View',
       options: [
-        { value: 'string', label: '1-D wave' },
-        { value: 'sound', label: 'Sound' },
+        { value: 'string', label: 'Sideways wave' },
+        { value: 'sound', label: 'Sound wave' },
         { value: 'ripple', label: 'Ripple tank' },
       ],
       value: mode,
@@ -144,7 +158,7 @@ export default {
     });
 
     const freqCtl = lab.slider({
-      label: 'Frequency (f)',
+      label: 'Frequency',
       min: 0.5,
       max: 3.5,
       step: 0.05,
@@ -159,7 +173,7 @@ export default {
     });
 
     const spaceCtl = lab.slider({
-      label: 'Spacing (d)',
+      label: 'Spacing',
       min: 2.0,
       max: 20.0,
       step: 0.5,
@@ -175,7 +189,7 @@ export default {
     });
 
     const phaseCtl = lab.toggle({
-      label: 'Flip phase (180°)',
+      label: 'Flip phase (half cycle)',
       value: flipPhase,
       onChange: (v) => {
         flipPhase = v;
@@ -185,7 +199,7 @@ export default {
     });
 
     lab.toggle({
-      label: 'Show nodal lines & guides',
+      label: 'Show guide lines',
       value: showGuides,
       onChange: (v) => {
         showGuides = v;
@@ -223,10 +237,10 @@ export default {
     pauseBtn = btns[0];
 
     const out = lab.readouts([
-      { key: 'lambda', label: 'Wavelength (λ = v/f)' },
-      { key: 'speed', label: 'Wave speed (v)' },
-      { key: 'ratio', label: 'Spacing (d / λ)' },
-      { key: 'extra', label: 'Interference' },
+      { key: 'lambda', label: 'Wavelength' },
+      { key: 'speed', label: 'Wave speed' },
+      { key: 'ratio', label: 'Spacing (in waves)' },
+      { key: 'extra', label: 'Pattern' },
     ]);
 
     const cap = lab.caption('');
@@ -280,21 +294,21 @@ export default {
       const ratio = spacing / lam;
       out.set('lambda', fmt(lam, 1, 'cm'));
       out.set('speed', fmt(V_WAVE, 1, 'cm/s'));
-      out.set('ratio', `${fmt(ratio, 2)} λ`);
+      out.set('ratio', `${fmt(ratio, 2)} waves`);
       if (mode === 'ripple') {
         const nodes = countNodalLines();
-        out.set('extra', `${nodes} nodal line${nodes === 1 ? '' : 's'}`);
-        cap.set('Drag S₁ or S₂ vertically to change their spacing. The strip on the right plots wave intensity across the far wall.');
+        out.set('extra', `${nodes} calm line${nodes === 1 ? '' : 's'}`);
+        cap.set('Two sources send out water ripples. Dashed lines mark calm streaks where waves cancel. Drag Source 1 or Source 2 up or down; the strip on the right shows wave strength at the far wall.');
       } else if (mode === 'string') {
         const frac = ratio - Math.floor(ratio);
-        const rel = frac < 0.12 || frac > 0.88 ? 'In step (in phase)' : Math.abs(frac - 0.5) < 0.12 ? 'Opposite motion' : 'Partly shifted';
+        const rel = frac < 0.12 || frac > 0.88 ? 'Moving together' : Math.abs(frac - 0.5) < 0.12 ? 'Moving opposite' : 'Partly out of step';
         out.set('extra', rel);
-        cap.set('Each cork moves strictly up and down along its dashed track while wave crests travel to the right. Drag a cork to measure λ.');
+        cap.set('Each cork bobs straight up and down along its dashed line while wave crests travel right. Drag a cork sideways to change their spacing.');
       } else {
         const frac = ratio - Math.floor(ratio);
-        const rel = frac < 0.12 || frac > 0.88 ? 'In step (in phase)' : Math.abs(frac - 0.5) < 0.12 ? 'Opposite motion' : 'Partly shifted';
+        const rel = frac < 0.12 || frac > 0.88 ? 'Moving together' : Math.abs(frac - 0.5) < 0.12 ? 'Moving opposite' : 'Partly out of step';
         out.set('extra', rel);
-        cap.set('Air particles oscillate back and forth around their rest lines while pressure compressions travel right (slowed from 343 m/s).');
+        cap.set('Air particles wobble back and forth around their dashed rest lines while squashed high-pressure zones move right (slowed from 343 m/s).');
       }
     }
 
@@ -428,6 +442,7 @@ export default {
       const lamPx = (lam / TANK_W) * tw;
       const barX = tx + tw - Math.min(lamPx, tw * 0.42);
       const barY = ty - 11;
+      const lamLabel = compact ? `${fmt(lam, 1, 'cm')}` : `Wavelength ${fmt(lam, 1, 'cm')}`;
       if (lamPx <= tw * 0.45 && lamPx >= 14) {
         ctx.strokeStyle = c.ink;
         ctx.lineWidth = 1.4;
@@ -436,9 +451,9 @@ export default {
         ctx.moveTo(barX, barY); ctx.lineTo(barX + lamPx, barY);
         ctx.moveTo(barX + lamPx, barY - 3); ctx.lineTo(barX + lamPx, barY + 3);
         ctx.stroke();
-        label(ctx, `λ = ${fmt(lam, 1, 'cm')}`, barX - 6, ty - 7, { color: c.ink, size: 11, align: 'right' });
+        label(ctx, lamLabel, barX - 6, ty - 7, { color: c.ink, size: 11, align: 'right' });
       } else {
-        label(ctx, `λ = ${fmt(lam, 1, 'cm')}`, tx + tw, ty - 7, { color: c.ink, size: 11, align: 'right' });
+        label(ctx, lamLabel, tx + tw, ty - 7, { color: c.ink, size: 11, align: 'right' });
       }
 
       // Draw sources S1 & S2
@@ -447,7 +462,7 @@ export default {
       const sy2 = ty + (y2Cm / TANK_H) * th;
       geom = { tx, ty, tw, th, x1: sx, y1: sy1, x2: sx, y2: sy2 };
 
-      // Spacing bracket between S1 and S2
+      // Spacing bracket between Source 1 and Source 2
       if (spacing >= 3.5) {
         ctx.strokeStyle = c.ink;
         ctx.lineWidth = 1;
@@ -456,7 +471,7 @@ export default {
         ctx.moveTo(sx - 21, sy1); ctx.lineTo(sx - 15, sy1);
         ctx.moveTo(sx - 21, sy2); ctx.lineTo(sx - 15, sy2);
         ctx.stroke();
-        label(ctx, 'd', sx - 23, (sy1 + sy2) / 2, { color: c.ink, size: 11, align: 'right', baseline: 'middle', weight: 600 });
+        label(ctx, `${fmt(spacing, 0)} cm`, sx - 23, (sy1 + sy2) / 2, { color: c.ink, size: 11, align: 'right', baseline: 'middle', weight: 600 });
       }
 
       const drawSrc = (xPos, yPos, name, isFlipped) => {
@@ -473,10 +488,10 @@ export default {
         ctx.fill();
         label(ctx, name, xPos + 11, yPos, { color: c.ink, size: 11, baseline: 'middle', weight: 600 });
       };
-      drawSrc(sx, sy1, 'S₁', false);
-      drawSrc(sx, sy2, flipPhase ? 'S₂ (−)' : 'S₂', flipPhase);
+      drawSrc(sx, sy1, compact ? '1' : 'Source 1', false);
+      drawSrc(sx, sy2, compact ? (flipPhase ? '2 (−)' : '2') : (flipPhase ? 'Source 2 (flipped)' : 'Source 2'), flipPhase);
 
-      // Right-hand intensity strip at x = TANK_W
+      // Right-hand strength strip at x = TANK_W
       const stripX = tx + tw + 8;
       const stripW = Math.max(28, padR - 18);
       ctx.fillStyle = c.paper;
@@ -484,7 +499,7 @@ export default {
       ctx.strokeStyle = c.rule;
       ctx.lineWidth = 1;
       ctx.strokeRect(stripX + 0.5, ty + 0.5, stripW, th);
-      label(ctx, 'Intensity', stripX + stripW / 2, ty - 7, { color: c.muted, size: 11, align: 'center' });
+      label(ctx, 'Strength', stripX + stripW / 2, ty - 7, { color: c.muted, size: 11, align: 'center' });
 
       ctx.beginPath();
       ctx.moveTo(stripX, ty);
@@ -524,8 +539,9 @@ export default {
       const omega = TAU * freq;
       const phi0 = flipPhase ? Math.PI : 0;
 
+      const compact = w < 440;
       ctx.save();
-      label(ctx, 'Transverse wave — corks bob vertically while crests travel right', tx, 18, { color: c.muted, size: 11, weight: 600 });
+      label(ctx, compact ? 'Sideways wave — corks bob up and down' : 'Sideways wave — corks bob up and down while crests travel right', tx, 18, { color: c.muted, size: 11, weight: 600 });
 
       // Equilibrium midline
       ctx.strokeStyle = c.rule;
@@ -556,7 +572,7 @@ export default {
       // Wave travel direction arrow at top
       const arrY = padT + 10;
       arrow(ctx, tx + tw * 0.38, arrY, tx + tw * 0.62, arrY, { color: c.muted, width: 1.6, head: 7 });
-      label(ctx, `wave moves right at v = ${fmt(V_WAVE, 0, 'cm/s')}`, tx + tw * 0.5, arrY - 6, { color: c.muted, size: 11, align: 'center' });
+      label(ctx, `Wave moves right (${fmt(V_WAVE, 0, 'cm/s')})`, tx + tw * 0.5, arrY - 6, { color: c.muted, size: 11, align: 'center' });
 
       // Clamp cork positions inside view
       const x1Cm = clamp(cork1X, 3, TANK_W - 4);
@@ -599,10 +615,10 @@ export default {
           ctx.moveTo(cx1, by); ctx.lineTo(cx2, by);
           ctx.moveTo(cx2, by - 4); ctx.lineTo(cx2, by + 4);
           ctx.stroke();
-          label(ctx, `λ = ${fmt(lam, 1, 'cm')}`, (cx1 + cx2) / 2, by - 6, { color: c.ink, size: 11, align: 'center', weight: 600 });
+          label(ctx, `Wavelength ${fmt(lam, 1, 'cm')}`, (cx1 + cx2) / 2, by - 6, { color: c.ink, size: 11, align: 'center', weight: 600 });
         }
 
-        // Spacing d bracket below corks
+        // Spacing bracket below corks
         const dY = midY + ampPx + 20;
         ctx.strokeStyle = c.hot;
         ctx.lineWidth = 1.2;
@@ -611,7 +627,7 @@ export default {
         ctx.moveTo(px1, dY); ctx.lineTo(px2, dY);
         ctx.moveTo(px2, dY - 4); ctx.lineTo(px2, dY + 4);
         ctx.stroke();
-        label(ctx, `d = ${fmt(x2Cm - x1Cm, 1, 'cm')} (${fmt((x2Cm - x1Cm) / lam, 2)} λ)`, (px1 + px2) / 2, dY + 14, { color: c.hot, size: 11, align: 'center', weight: 600 });
+        label(ctx, `Spacing ${fmt(x2Cm - x1Cm, 1, 'cm')} (${fmt((x2Cm - x1Cm) / lam, 2)} waves)`, (px1 + px2) / 2, dY + 14, { color: c.hot, size: 11, align: 'center', weight: 600 });
       }
 
       // Draw vertical velocity arrow on Cork 1 and draw both corks
@@ -645,8 +661,9 @@ export default {
       const omega = TAU * freq;
       const phi0 = flipPhase ? Math.PI : 0;
 
+      const compact = w < 440;
       ctx.save();
-      label(ctx, 'Longitudinal wave — air particles oscillate horizontally while compressions move right', tx, 18, { color: c.muted, size: 11, weight: 600 });
+      label(ctx, compact ? 'Sound wave — air particles wobble in place' : 'Sound wave — air particles wobble in place while squashed zones move right', tx, 18, { color: c.muted, size: 11, weight: 600 });
 
       // Air tube background
       ctx.fillStyle = c.paper;
@@ -700,7 +717,7 @@ export default {
         ctx.setLineDash([]);
       }
 
-      for (const [px, col, tag] of [[pPx1, c.hot, 'P₁'], [pPx2, c.good, 'P₂']]) {
+      for (const [px, col, tag] of [[pPx1, c.hot, 'Air 1'], [pPx2, c.good, 'Air 2']]) {
         ctx.fillStyle = col;
         ctx.strokeStyle = c.panel;
         ctx.lineWidth = 2;
@@ -716,7 +733,7 @@ export default {
       const gTop = topY + tubeH + 26;
       const gH = Math.max(58, h - gTop - 22);
       const gMid = gTop + gH / 2;
-      label(ctx, 'Air pressure (high = compression, low = rarefaction)', tx, gTop - 7, { color: c.muted, size: 11 });
+      label(ctx, 'Air pressure (high = squashed, low = stretched)', tx, gTop - 7, { color: c.muted, size: 11 });
 
       ctx.strokeStyle = c.rule;
       ctx.lineWidth = 1;
@@ -742,7 +759,7 @@ export default {
       }
       ctx.stroke();
 
-      label(ctx, `d = ${fmt(x2Cm - x1Cm, 1, 'cm')} (${fmt((x2Cm - x1Cm) / lam, 2)} λ) · drag P₁ or P₂`, tx + tw / 2, gTop + gH + 14, { color: c.muted, size: 11, align: 'center' });
+      label(ctx, `Spacing ${fmt(x2Cm - x1Cm, 1, 'cm')} (${fmt((x2Cm - x1Cm) / lam, 2)} waves) · drag Air 1 or Air 2`, tx + tw / 2, gTop + gH + 14, { color: c.muted, size: 11, align: 'center' });
       ctx.restore();
     }
 

@@ -12,56 +12,78 @@ export default {
   id: 'forces-motion',
   title: 'Forces change motion',
   field: 'physics',
+  simple: [
+    'A force is a push or a pull. Without an unbalanced force, a still object stays still and a moving object keeps moving.',
+    'A bigger unbalanced force changes speed faster. Heavier objects need a bigger push to change speed at the same rate.',
+    'You feel forces every time a bus brakes, a heavy sofa resists your push, or a rolling ball slows down.',
+  ],
   sections: [
     {
-      title: 'Why things seem to stop by themselves',
-      body: `<p>Slide a book across a table and it glides a short way, then stops. Roll a marble across a carpet and it stops even sooner. Everyday experience makes it look as though motion naturally runs out unless something keeps pushing.</p>
-      <p>That impression misled thinkers for almost two thousand years. What actually stops the book is not a fading inner urge to move, but a hidden force acting backward: <span class="term">friction</span> between the book and the table, plus a little air drag. Take away friction, as on smooth ice or in the emptiness of space, and a moving object keeps gliding at the same speed in a straight line forever.</p>`,
+      title: 'Why things stop',
+      body: `<p>Slide a book across a table and it glides a short way, then stops. Roll a marble across a carpet and it stops even sooner. Everyday life makes it look as if motion runs out on its own.</p>
+      <p>What actually stops the book is a hidden backward push called <span class="term" data-def="A force that resists two surfaces sliding past each other.">friction</span>, along with a little air drag. Take friction away, as on smooth ice or in empty space, and a moving object keeps gliding at the same speed in a straight line forever.</p>
+      <p>Objects naturally keep doing whatever they are already doing. Still things stay still, and moving things keep moving steadily. This tendency is called <span class="term" data-def="The tendency of an object to stay still or keep moving steadily unless an unbalanced force acts on it.">inertia</span>.</p>`,
     },
     {
-      title: 'Newton’s three laws of motion',
-      body: `<p>In 1687 Isaac Newton summarised how forces govern motion in three compact rules.</p>
+      title: 'How pushes change motion',
+      body: `<p>Often several forces act on an object at once. What matters is the <span class="term" data-def="The overall force left after all pushes and pulls on an object are added together.">net force</span> — the overall push left after opposing forces cancel out.</p>
+      <p>When the net force is zero, motion does not change. When the net force is not zero, the object speeds up, slows down, or turns. Any change in speed or direction is called <span class="term" data-def="The rate at which an object speeds up, slows down, or changes direction.">acceleration</span>.</p>
+      <p>Two things set how fast an object accelerates: the net force and its mass. Double the net force and you double the acceleration. Double the mass and you cut the acceleration in half.</p>`,
+    },
+    {
+      title: 'Pushes always come in pairs',
+      body: `<p>Forces never act alone. They always come in equal and opposite pairs between two objects. When you push a wall forward, the wall pushes you backward with the exact same strength.</p>
+      <p>That explains how a rocket speeds up in empty space. It does not need air to push against. Its engine throws hot exhaust gas backward at high speed, and the gas pushes the rocket forward just as hard.</p>`,
+    },
+    {
+      title: 'Grip, sliding, and hard-to-stop motion',
+      body: `<p>Try pushing a heavy sofa across a wooden floor. At first it refuses to budge. <span class="term" data-def="The friction holding two surfaces still against a push, growing to match the push up to a limit.">Static friction</span> grows to match your push, keeping the net force at zero.</p>
+      <p>Push hard enough to break that grip and the sofa starts sliding. Once moving, <span class="term" data-def="The friction acting between two surfaces that are already sliding past each other.">kinetic friction</span> is slightly weaker than the maximum static grip. That is why a heavy crate often lurches forward the moment it gives way.</p>
+      <p>Moving objects also carry <span class="term" data-def="How hard a moving object is to stop, equal to its mass multiplied by its velocity.">momentum</span>, which depends on both mass and velocity. A fully loaded cargo ship moving slowly carries enormous momentum. Even after its engines shut off, it can glide for kilometres while water drag slowly bleeds that momentum away.</p>
+      <p>Changing momentum quickly takes a large force. That is why seatbelts and airbags stretch a stop over a longer fraction of a second.</p>`,
+    },
+    {
+      title: 'Newton’s three laws and the maths',
+      deeper: true,
+      body: `<p>In 1687 Isaac Newton summarised how forces govern motion in three compact rules:</p>
       <ul>
-        <li><strong>First law (inertia)</strong> — an object at rest stays at rest, and a moving object keeps moving at constant velocity, unless an unbalanced <span class="term">net force</span> acts on it.</li>
-        <li><strong>Second law (<i>F</i> = <i>ma</i>)</strong> — when a net force acts, the object accelerates in the direction of that force. Double the net force and you double the acceleration; double the mass and you halve the acceleration.</li>
-        <li><strong>Third law (action and reaction)</strong> — forces always come in equal and opposite pairs between two objects. When you push a wall forward, the wall pushes you backward with the exact same strength.</li>
+        <li><strong>First law (inertia)</strong> — an object at rest stays at rest, and a moving object keeps moving at constant velocity, unless an unbalanced net force acts on it.</li>
+        <li><strong>Second law (<i>F</i> = <i>ma</i>)</strong> — when a net force acts, the object accelerates in the direction of that force, with acceleration equal to net force divided by mass.</li>
+        <li><strong>Third law (action and reaction)</strong> — forces always come in equal and opposite pairs between two objects.</li>
       </ul>
-      <p>The third law explains how a rocket works in empty space. It does not need air to push against: the engine throws hot exhaust gas backward at high speed, and the gas pushes the rocket forward just as hard.</p>`,
+      <p>Momentum is written <i>p</i> = <i>mv</i>, mass multiplied by velocity. A force equals the rate at which momentum changes, so doubling the stopping time halves the force needed.</p>`,
     },
     {
-      title: 'Static friction, kinetic friction and momentum',
-      body: `<p>Try pushing a heavy sofa across a wooden floor. At first it refuses to budge: <span class="term">static friction</span> grows to match your push, keeping the net force at zero. Push hard enough to break that grip and the sofa starts sliding. Once moving, <span class="term">kinetic friction</span> is slightly weaker than the maximum static grip, which is why a heavy crate often lurches forward the moment it gives way.</p>
-      <p>Closely linked to force is <span class="term">momentum</span>, an object’s mass multiplied by its velocity (<i>p</i> = <i>mv</i>). A fully loaded cargo ship moving slowly carries enormous momentum, so even after its engines shut off it can glide for kilometres while water drag gradually bleeds that momentum away. Changing momentum quickly requires a large force, which is why seatbelts and airbags stretch a stop over a longer fraction of a second.</p>`,
-    },
-    {
-      title: 'How do we know?',
-      body: `<p>In the early 1600s Galileo Galilei rolled bronze balls down smooth wooden ramps and timed them. He noticed that a ball rolling down one ramp climbed back up an opposite ramp to nearly the same height, no matter how gentle the second slope was. Make the second slope completely flat, Galileo reasoned, and without friction the ball would roll on without end.</p>
+      title: 'How we found out',
+      deeper: true,
+      body: `<p>Everyday friction misled thinkers for almost two thousand years into believing motion needed a constant push. In the early 1600s Galileo Galilei rolled bronze balls down smooth wooden ramps and timed them. He noticed that a ball rolling down one ramp climbed back up an opposite ramp to nearly the same height, no matter how gentle the second slope was. Make the second slope completely flat, Galileo reasoned, and without friction the ball would roll on without end.</p>
       <p>Newton built on Galileo’s insight in his 1687 <em>Principia</em>, uniting motion on Earth with the orbits of the planets. Today, every spacecraft coasting across the Solar System confirms the first law directly: once its engines cut out, probes such as Voyager 1 have cruised for decades without a single push.</p>`,
     },
     {
       title: 'What the lab leaves out',
+      deeper: true,
       body: `<p>The lab keeps motion along one straight line and treats friction with a simple rule proportional to weight, ignoring air drag, rolling resistance, heating of the surfaces, and the slight wobble of real objects. Even so, it captures the core rule: acceleration depends only on the net force divided by mass, and velocity changes only while that net force is not zero.</p>`,
     },
   ],
   everyday: [
     'When a bus brakes suddenly, your body keeps moving forward — that is inertia, and why seatbelts lock.',
     'A cargo ship keeps gliding for kilometres after its engines stop because water drag is small compared with its momentum.',
-    'A rocket accelerates in the vacuum of space by throwing exhaust gas backward and feeling the equal forward push.',
+    'A rocket speeds up in empty space by throwing exhaust gas backward and feeling the equal forward push.',
     'Starting a heavy wardrobe sliding takes a harder shove than keeping it moving, because static friction is stronger than kinetic friction.',
   ],
   misconception: {
-    wrong: 'A moving object needs a steady force to keep it moving.',
-    right: 'A steady velocity needs zero net force. You only have to keep pushing a trolley or pedalling a bike to cancel out friction and air drag.',
+    wrong: 'A moving object needs a steady push to keep moving.',
+    right: 'Steady motion needs zero net force. You only keep pushing a trolley or pedalling a bike to cancel out friction and air drag.',
   },
   relation: {
     formula: '<i>F</i><sub>net</sub> = <i>m</i><i>a</i>',
     meaning: 'The net (unbalanced) force F<sub>net</sub> in newtons equals mass m in kilograms times acceleration a in metres per second squared. One newton accelerates 1 kg by 1 m/s².',
   },
   tryThis: [
-    'With friction at 0.20, slowly raise the applied force from 0 N: the crate stays stuck until your push exceeds static friction (about 24.5 N).',
-    'Once the crate is moving, click “Cut push (0 N)” and watch friction reverse the net force and bring the velocity graph linearly back to zero.',
-    'Turn on “No friction (space)”, give the crate a push, then click “Cut push (0 N)”: the velocity line stays flat forever.',
-    'Double the mass with the same net force and notice that the acceleration readout drops by half.',
+    'Click “Stop pushing (0 N)” while the crate is moving. Watch friction slow it down until the velocity line returns to zero.',
+    'With friction at 0.20, slowly drag “Push force” up from 0 N. The crate stays stuck until your push beats static friction (about 24.5 N).',
+    'Switch on “No friction (space)”, give the crate a push, then click “Stop pushing (0 N)”. The velocity line stays flat forever.',
+    'In space mode with a steady push, double “Crate mass”. The net force stays the same, and acceleration drops by half.',
   ],
   sources: [
     { title: 'OpenStax University Physics Vol. 1, ch. 5 — Newton’s Laws of Motion', url: 'https://openstax.org/books/university-physics-volume-1/pages/5-introduction' },
@@ -164,7 +186,7 @@ export default {
     }
 
     const forceSlider = lab.slider({
-      label: 'Applied force',
+      label: 'Push force',
       min: -60,
       max: 60,
       step: 1,
@@ -201,7 +223,7 @@ export default {
     });
 
     const fricSlider = lab.slider({
-      label: 'Friction (μ)',
+      label: 'Floor friction',
       min: 0,
       max: 0.8,
       step: 0.02,
@@ -238,7 +260,7 @@ export default {
     });
 
     lab.buttons([
-      { label: 'Cut push (0 N)', onClick: () => forceSlider.set(0) },
+      { label: 'Stop pushing (0 N)', onClick: () => forceSlider.set(0) },
       {
         label: 'Stop crate',
         onClick: () => {
@@ -273,7 +295,7 @@ export default {
       { key: 'mom', label: 'Momentum' },
     ]);
 
-    lab.caption('Drag the crate left or right to push it, or use the sliders. Arrows show applied push, friction and net force.');
+    lab.caption('Drag the crate left or right to push it, or use the sliders. Arrows show your push, floor friction, and the net force; the graph tracks velocity (+ right, − left).');
 
     // Direct manipulation: drag horizontally on the crate region to set the applied push.
     function crateGeometry() {
@@ -357,9 +379,9 @@ export default {
         Math.abs(v) < 1e-4
           ? fricMode === 'static'
             ? 'At rest · static friction holds'
-            : 'At rest · net force is zero'
+            : 'At rest · forces balance'
           : Math.abs(fNet) < 0.05
-            ? 'Constant velocity · net force is zero'
+            ? 'Steady speed · forces balance'
             : Math.sign(fNet) === Math.sign(v)
               ? 'Speeding up'
               : 'Slowing down';
@@ -462,7 +484,7 @@ export default {
         const len = Math.max(14, Math.abs(appliedForce) * fScale);
         const endX = startX + dir * len;
         arrow(ctx, startX, cy, endX, cy, { color: c.accent, width: 2.2, head: 8 });
-        const txt = `${compact ? 'Push' : 'Applied'} ${appliedForce > 0 ? '+' : ''}${fmt(appliedForce, 0, 'N')}`;
+        const txt = `Push ${appliedForce > 0 ? '+' : ''}${fmt(appliedForce, 0, 'N')}`;
         const tx = clamp(endX, 58, w - 58);
         label(ctx, txt, tx, cy - 10, {
           color: c.accent,
@@ -480,8 +502,8 @@ export default {
         const len = Math.max(14, Math.abs(fFric) * fScale);
         const endX = startX + dir * len;
         arrow(ctx, startX, fy, endX, fy, { color: c.hot, width: 2.2, head: 8 });
-        const tag = fricMode === 'static' ? 'Static' : 'Friction';
-        const txt = `${tag} ${fmt(Math.abs(fFric), 1, 'N')}`;
+        const tag = fricMode === 'static' ? 'Static friction' : 'Friction';
+        const txt = `${compact ? 'Friction' : tag} ${fmt(Math.abs(fFric), 1, 'N')}`;
         const tx = clamp(endX, 58, w - 58);
         label(ctx, txt, tx, floorY + 16, {
           color: c.hot,
@@ -498,14 +520,14 @@ export default {
         const len = Math.max(16, Math.abs(fNet) * fScale);
         const endX = clamp(cx + dir * len, 14, w - 14);
         arrow(ctx, cx, netY, endX, netY, { color: c.good, width: 2.6, head: 9 });
-        label(ctx, `Net ${fNet > 0 ? '+' : ''}${fmt(fNet, 1, 'N')}`, cx, netY - 7, {
+        label(ctx, `Net force ${fNet > 0 ? '+' : ''}${fmt(fNet, 1, 'N')}`, cx, netY - 7, {
           color: c.good,
           size: 11,
           align: 'center',
           weight: 600,
         });
       } else {
-        label(ctx, 'Net 0 N', cx, netY - 2, {
+        label(ctx, 'Net force 0 N', cx, netY - 2, {
           color: c.muted,
           size: 11,
           align: 'center',

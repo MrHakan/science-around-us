@@ -22,51 +22,62 @@ export default {
   id: 'gravity',
   title: 'Gravity and orbits',
   field: 'physics',
+  simple: [
+    'Every piece of matter pulls on every other piece of matter. Bigger masses pull harder, and distance weakens the pull quickly.',
+    'An orbit is not a place without gravity. A satellite falls toward Earth while moving sideways so fast that it keeps missing the ground.',
+    'Gravity gives you your weight, keeps the Moon and satellites circling Earth, and pulls on the oceans to raise daily tides.',
+  ],
   sections: [
     {
       title: 'One pull everywhere',
-      body: `<p>Drop a stone and it accelerates downward at about 9.8 metres per second squared. Look up at the Moon and you see something that seems completely different: a world gliding silently across the sky without ever falling down. Isaac Newton’s great leap was realising that the stone and the Moon are obeying the exact same force.</p>
-      <p>Every piece of matter attracts every other piece of matter with a force proportional to both masses and inversely proportional to the square of the distance between their centres. Double the distance and the pull drops to a quarter. Near Earth’s surface we call that pull <span class="term">weight</span> — a force measured in newtons — whereas <span class="term">mass</span> is the amount of matter in kilograms, which stays the same whether you stand on Earth, on the Moon or in deep space.</p>`,
+      body: `<p>Drop a stone and it speeds up downward at about 9.8 metres per second squared. Look up at the Moon and it seems completely different, gliding across the sky without ever falling down. In fact, the stone and the Moon obey the exact same force: <span class="term" data-def="The force by which every piece of matter pulls on every other piece of matter.">gravity</span>.</p>
+      <p>Every piece of matter pulls on every other piece of matter. More mass means a stronger pull. Greater distance weakens the pull quickly: double the distance between two centres, and the pull drops to a quarter.</p>
+      <p>Near Earth’s surface, we call Earth’s pull <span class="term" data-def="The pull of gravity on an object, measured as a force in newtons.">weight</span>, a force measured in newtons. Your <span class="term" data-def="The amount of matter in an object, measured in kilograms. It stays the same anywhere in the universe.">mass</span> is the amount of matter in you, measured in kilograms. Your mass stays the same on Earth, on the Moon, or in deep space, even when your weight changes.</p>`,
     },
     {
       title: 'An orbit is falling sideways',
-      body: `<p>To explain how gravity creates orbits, Newton imagined a cannon perched on a very tall mountain above the atmosphere. Fire a cannonball slowly and it arcs downward and hits the ground. Fire it faster and it travels farther before landing, because Earth’s surface curves away beneath it.</p>
-      <p>At one particular sideways speed — about 7.7 kilometres per second at an altitude of 400 kilometres — the cannonball’s downward curve matches the curve of the Earth. It keeps falling toward Earth’s centre, yet it keeps missing the ground. That perpetual sideways fall is an <span class="term">orbit</span>. The International Space Station circles Earth this way once every 92 minutes. Fire faster still and the path stretches into a long ellipse; reach Earth’s <span class="term">escape velocity</span> (about 11.2 km/s from the surface, or about 10.9 km/s from 400 km up) and gravity can never pull the spacecraft back.</p>`,
+      body: `<p>Imagine a cannon on a very tall mountain, high above the air. Fire a cannonball slowly and it curves down and hits the ground. Fire it faster and it travels farther before landing, because Earth’s surface curves away beneath it.</p>
+      <p>At an altitude of 400 kilometres, one special sideways speed is about 7.7 kilometres per second. At that speed, the cannonball’s downward curve matches the curve of the Earth. It keeps falling toward Earth’s centre, yet it keeps missing the ground.</p>
+      <p>That endless sideways fall is an <span class="term" data-def="A curved path around a planet or star, kept going by falling sideways fast enough to miss the surface.">orbit</span>. The International Space Station circles Earth this way once every 92 minutes. Astronauts inside float not because gravity is gone, but because they and the station fall together.</p>
+      <p>Fire faster still and the path stretches into a long oval. Reach Earth’s <span class="term" data-def="The lowest speed needed to break free of a planet’s gravity so you never fall back.">escape velocity</span> — about 11.2 kilometres per second from the surface, or about 10.9 kilometres per second from 400 kilometres up — and gravity can never pull the craft back.</p>`,
     },
     {
-      title: 'Gravity also shapes the oceans',
-      body: `<p>Because gravity weakens with distance, the Moon pulls slightly harder on the side of Earth facing it than on Earth’s centre, and slightly harder on Earth’s centre than on the far side. That tiny difference stretches the oceans along the Earth–Moon line, creating two high-water bulges — one facing the Moon and one on the opposite side.</p>
-      <p>As Earth spins once a day beneath those bulges, most coastlines see two high tides and two low tides roughly every 24 hours and 50 minutes. The Sun adds a smaller tidal stretch of its own, reinforcing the Moon’s pull at full and new moon to produce extra-high spring tides.</p>`,
+      title: 'Gravity pulls the oceans too',
+      body: `<p>Because gravity weakens with distance, the Moon pulls slightly harder on the side of Earth facing it than on Earth’s centre. It also pulls slightly harder on Earth’s centre than on the far side.</p>
+      <p>That small difference stretches the oceans along the Earth–Moon line. It creates two high-water bulges — one facing the Moon and one on the opposite side.</p>
+      <p>As Earth spins once a day beneath those bulges, most coastlines see two high tides and two low tides roughly every 24 hours and 50 minutes. The Sun adds a smaller tidal stretch of its own. At full and new moon, it lines up with the Moon to create extra-high spring tides.</p>`,
     },
     {
-      title: 'How do we know?',
-      body: `<p>In 1687 Newton showed in his <em>Principia</em> that an inverse-square law of gravity reproduces Johannes Kepler’s three laws of planetary motion, which Kepler had worked out from Tycho Brahe’s decades of naked-eye observations. Yet Newton did not know the strength of the gravitational constant <i>G</i>, because everyday objects pull on each other far too weakly to notice.</p>
+      title: 'How we found out',
+      deeper: true,
+      body: `<p>Isaac Newton made the leap that a falling stone and the orbiting Moon obey the same force, and pictured the mountain cannon to explain orbits. In 1687 he showed in his <em>Principia</em> that an inverse-square law of gravity reproduces Johannes Kepler’s three laws of planetary motion, which Kepler had worked out from Tycho Brahe’s decades of naked-eye observations. Yet Newton did not know the strength of the gravitational constant <i>G</i>, because everyday objects pull on each other far too weakly to notice.</p>
       <p>In 1798 Henry Cavendish hung two small lead balls on a delicate torsion wire beside two heavy lead spheres and measured the tiny twist caused by their mutual pull. That experiment weighed the Earth and pinned down <i>G</i>. In 1846 astronomers even predicted the position of the unseen planet Neptune from small gravitational tugs on Uranus before pointing a telescope and finding it there.</p>`,
     },
     {
       title: 'What the lab leaves out',
+      deeper: true,
       body: `<p>The lab treats Earth as a smooth, non-rotating sphere with no air, so the cannonball never burns up or slows down from atmospheric drag. Real low-Earth satellites still brush thin outer air and need occasional boosts, and our model omits the gravitational pulls of the Moon and Sun as well as the tiny corrections from Einstein’s general relativity. Even so, it uses Earth’s real mass and radius, so the orbital speeds, periods and escape threshold match reality.</p>`,
     },
   ],
   everyday: [
     'Weighing groceries on a spring scale measures Earth’s gravitational pull on their mass.',
     'Ocean tides rise and fall twice a day because the Moon pulls slightly harder on the near side of Earth than on the far side.',
-    'GPS and weather satellites stay aloft without burning fuel because they are falling sideways fast enough to keep missing Earth.',
+    'GPS and weather satellites stay up without burning fuel because they fall sideways fast enough to keep missing Earth.',
     'An astronaut floating inside a space station is not free of gravity — both astronaut and station are falling together at the same rate.',
   ],
   misconception: {
     wrong: 'Astronauts float on the International Space Station because there is no gravity in space.',
-    right: 'At the station’s 400 km altitude, Earth’s gravity is still about 89 % as strong as on the ground. Astronauts float because they and the station are in continuous free fall around the Earth.',
+    right: 'At the station’s 400 km altitude, Earth’s gravity is still about 89 % as strong as on the ground. Astronauts float because they and the station are falling together around Earth.',
   },
   relation: {
     formula: '<i>F</i> = <i>G</i> <sup><i>m</i><sub>1</sub><i>m</i><sub>2</sub></sup>⁄<sub><i>r</i><sup>2</sup></sub>',
     meaning: 'The gravitational pull F between two masses m₁ and m₂ separated by centre-to-centre distance r. G is Newton’s gravitational constant, 6.67 × 10⁻¹¹ N·m²/kg².',
   },
   tryThis: [
-    'Start with the ISS preset (7.67 km/s at 400 km): watch the circular orbit close cleanly in about 92 minutes of simulated time, while local gravity stays at 89 % of surface g.',
-    'Lower the launch speed to 5.0 km/s and watch the cannonball curve down and crash into Earth.',
-    'Raise the speed to 9.4 km/s: the orbit stretches into an ellipse, and the cannonball moves visibly faster near Earth than at the far side.',
-    'Push the speed past 10.9 km/s (at 400 km altitude) to cross escape velocity: the path opens up and never loops back.',
+    'Click “Too slow” (5.0 km/s) and watch the cannonball curve down and crash into Earth.',
+    'Click “ISS orbit” (7.67 km/s at 400 km). The orbit closes cleanly in about 92 minutes while gravity stays at 89 % of surface strength.',
+    'Click “Oval orbit” (9.40 km/s). The path stretches into an oval, and the craft moves visibly faster near Earth than at the far side.',
+    'Drag “Launch speed” past 10.9 km/s (at 400 km altitude) to cross escape velocity. The path opens up and never loops back.',
   ],
   sources: [
     { title: 'OpenStax University Physics Vol. 1, ch. 13 — Gravitation', url: 'https://openstax.org/books/university-physics-volume-1/pages/13-introduction' },
@@ -131,7 +142,7 @@ export default {
       if (rMin <= R_EARTH) {
         return {
           kind: 'crash',
-          label: 'Suborbital (crashes)',
+          label: 'Falls back (crashes)',
           eSigned,
           p,
           periodSec: null,
@@ -142,7 +153,7 @@ export default {
       }
       return {
         kind: e < 0.03 ? 'circular' : 'elliptical',
-        label: e < 0.03 ? 'Circular orbit' : 'Elliptical orbit',
+        label: e < 0.03 ? 'Circular orbit' : 'Oval orbit',
         eSigned,
         p,
         periodSec,
@@ -257,7 +268,7 @@ export default {
 
     lab.buttons([
       {
-        label: 'Suborbital',
+        label: 'Too slow',
         onClick: () => {
           launchSpeedKm = 5.0;
           speedSlider.value = 5.0;
@@ -277,7 +288,7 @@ export default {
         },
       },
       {
-        label: 'Elliptical',
+        label: 'Oval orbit',
         onClick: () => {
           launchAltKm = 400;
           altSlider.value = 400;
@@ -309,14 +320,14 @@ export default {
     ]);
 
     const out = lab.readouts([
-      { key: 'status', label: 'Trajectory' },
+      { key: 'status', label: 'Path' },
       { key: 'speed', label: 'Current speed' },
       { key: 'alt', label: 'Altitude' },
       { key: 'grav', label: 'Gravity here' },
-      { key: 'period', label: 'Orbit period' },
+      { key: 'period', label: 'Orbit time' },
     ]);
 
-    lab.caption('Drag sideways from the cannon on the mountain to aim the launch speed, or pick a preset. Dashed curve shows the predicted path.');
+    lab.caption('A cannon on a tall mountain fires sideways around Earth. Drag right from the cannon to set launch speed, or pick a preset; the dashed curve shows the predicted path.');
 
     function layout() {
       const { w, h } = view;
@@ -370,7 +381,7 @@ export default {
       out.set('status', statusText);
       out.set('speed', fmt(spdKm, 2, 'km/s'));
       out.set('alt', fmt(altKm, 0, 'km'));
-      out.set('grav', `${fmt(gHere, 2, 'm/s²')} (${fmt(gPct, 0, '% g')})`);
+      out.set('grav', `${fmt(gHere, 2, 'm/s²')} (${fmt(gPct, 0, '%')} surface)`);
       if (info.periodSec != null) {
         const mins = info.periodSec / 60;
         out.set('period', mins < 180 ? fmt(mins, 1, 'min') : fmt(mins / 60, 2, 'hr'));
@@ -615,7 +626,7 @@ export default {
       });
       label(
         ctx,
-        `v₀ = ${fmt(launchSpeedKm, 2, 'km/s')} · h₀ = ${fmt(launchAltKm, 0, 'km')}`,
+        `Launch ${fmt(launchSpeedKm, 2, 'km/s')} · ${fmt(launchAltKm, 0, 'km')} high`,
         12,
         34,
         { color: c.muted, size: 11, font: 'mono' },
@@ -645,9 +656,12 @@ export default {
       label(ctx, `${barKm} km`, barX + barPx + 6, barY, { color: c.muted, size: 11, font: 'mono' });
 
       // Bottom-right circular/escape reference at current launch altitude
+      const compact = w < 420;
       label(
         ctx,
-        `circ ${fmt(info.vCirc / 1000, 2)} · esc ${fmt(info.vEsc / 1000, 2)} km/s`,
+        compact
+          ? `Circle ${fmt(info.vCirc / 1000, 2)} · Esc ${fmt(info.vEsc / 1000, 2)} km/s`
+          : `Circle ${fmt(info.vCirc / 1000, 2)} · Escape ${fmt(info.vEsc / 1000, 2)} km/s`,
         w - 12,
         h - 12,
         { color: c.muted, size: 11, align: 'right', font: 'mono' },
