@@ -46,7 +46,7 @@ export default {
       title: 'Why a straw looks bent in water',
       body: `<p>Place a straw in a clear glass of water and it looks snapped at the waterline. A swimming pool also looks shallower than it really is. Both tricks happen because light slows down when it enters water or glass.</p>
       <p>When a light ray meets a new material at an angle, one side of the wave slows first and the ray turns. This bending is called <span class="term" data-def="The bending of light as it passes from one transparent material into another at a different speed.">refraction</span>. Water slows light down by a factor of about 1.33, and ordinary glass by about 1.5.</p>
-      <p>Now reverse the path: send light from glass or water back toward air. Above a steep cutoff called the <span class="term" data-def="The steepest angle at which light can leave glass or water into air before bouncing completely back inside.">critical angle</span> — about 42 degrees for glass and about 49 degrees for water — no light escapes at all. Every bit reflects back inside, which is how glass optical fibres trap internet signals for thousands of kilometres.</p>`,
+      <p>Now reverse the path: send light from glass or water back toward air. When the ray meets the surface more slanted than a cutoff called the <span class="term" data-def="The largest angle, measured from the perpendicular line, at which light can still leave glass or water into air. Beyond it, all the light bounces back inside.">critical angle</span> — about 42 degrees for glass and about 49 degrees for water — no light escapes at all. Every bit reflects back inside, which is how glass optical fibres trap internet signals for thousands of kilometres.</p>`,
     },
     {
       title: 'Lenses and how your eye focuses',
@@ -63,7 +63,7 @@ export default {
       title: 'How we found out',
       deeper: true,
       body: `<p>Ancient scholars already knew that a mirror reflects light at equal angles, and noticed that light bends when crossing from air into water. Measuring the exact rule linking the two angles took centuries of careful tables with narrow beams of light.</p>
-      <p>The clean sine rule for refraction explained not only bent straws and shallow pools, but also the exact shape lenses needed for telescopes and microscopes. Shining sunlight through a glass prism showed that white light is a mix of colours that bend by slightly different amounts, which then explained the 42-degree arc of a rainbow inside falling raindrops.</p>`,
+      <p>The clean sine rule for refraction explained not only bent straws and shallow pools, but also the exact shape lenses needed for telescopes and microscopes. Shining sunlight through a glass prism showed that white light is a mix of colours that bend by slightly different amounts, which explained why a rainbow splits into bands of colour. The 42-degree size of the arc itself had already been worked out from the sine rule and one reflection inside each raindrop.</p>`,
     },
     {
       title: 'What the lab leaves out',

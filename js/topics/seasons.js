@@ -89,7 +89,7 @@ export default {
     {
       title: 'How we found out',
       deeper: true,
-      body: `<p>People tracked the Sun’s yearly climb and fall thousands of years ago to know when to plant crops. Stone monuments such as Stonehenge and ancient sundials marked the exact sunrise points of the solstices.</p>
+      body: `<p>People tracked the Sun’s yearly climb and fall thousands of years ago to know when to plant crops. Stone monuments such as Stonehenge lined up with the solstice sunrise and sunset. Ancient sundials tracked the solstices by the length of the noon shadow.</p>
       <p>In the third century BCE, ancient Greek astronomers measured the tilt of Earth’s path from the height of the noon Sun in summer and winter. Later, precise measurements of Earth’s orbit showed that Earth is actually closest to the Sun in early January (about 147.1 million kilometres) and farthest in early July (about 152.1 million kilometres) — a change of only about 3 %. That small change cannot explain the seasons, and it runs opposite to northern summer, confirming that axial tilt is the real cause.</p>`,
     },
     {

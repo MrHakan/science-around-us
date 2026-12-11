@@ -84,7 +84,7 @@ export default {
     {
       title: 'Why scaling up changes how things work',
       body: `<p>Drop an ant off a table and it walks away unharmed. A large animal falling from the same height would be badly hurt. Bigger things are not scaled-up copies of smaller things.</p>
-      <p>The reason is the <span class="term" data-def="When you double a shape's width, its surface area grows four times while its volume and weight grow eight times.">square–cube law</span>. Double the side length of a cube and its surface area grows four times, because area depends on length times width. Its volume and weight grow eight times, because volume depends on length, width and height.</p>
+      <p>The reason is the <span class="term" data-def="When you scale a shape up evenly so every length doubles, its surface area grows four times while its volume and weight grow eight times.">square–cube law</span>. Double the side length of a cube and its surface area grows four times, because area depends on length times width. Its volume and weight grow eight times, because volume depends on length, width and height.</p>
       <p>This simple ratio shapes every living body. Muscle and bone strength grow roughly with cross-sectional area, while body weight grows with volume. An ant is tiny, so its muscles easily lift many times its own weight. An elephant is huge, so it needs thick, pillar-like legs to hold up its heavy body.</p>
       <p>The same rule controls body heat. Heat escapes through an animal’s skin. A tiny mouse has a large surface area for its small volume, so it loses heat rapidly and eats almost constantly. A whale has far less surface per tonne of body, helping it stay warm in cold seas.</p>`,
     },

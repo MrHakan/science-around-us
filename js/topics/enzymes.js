@@ -48,14 +48,14 @@ export default {
   title: 'Enzymes',
   field: 'biology',
   simple: [
-    'Enzymes are folded protein molecules that speed up chemical reactions inside living cells without getting used up.',
+    'Enzymes are folded protein molecules that speed up chemical reactions in living things, inside cells and in places like your gut, without getting used up.',
     'Each enzyme has a shaped pocket that fits one target molecule, helps it react, and releases the finished pieces.',
     'You rely on enzymes to digest food, keep cells running, and even lift stains in biological washing powder.',
   ],
   sections: [
     {
       title: 'Why life needs helpers',
-      body: `<p>Chew a piece of plain bread for thirty seconds and it begins to taste faintly sweet. Inside your mouth, proteins called <span class="term" data-def="A folded protein that speeds up a specific chemical reaction inside a living cell without being used up.">enzymes</span> are already splitting starch into smaller sugars.</p>
+      body: `<p>Chew a piece of plain bread for thirty seconds and it begins to taste faintly sweet. Inside your mouth, proteins called <span class="term" data-def="A folded protein that speeds up a specific chemical reaction in living things (inside cells or, like digestive enzymes, outside them) without being used up.">enzymes</span> are already splitting starch into smaller sugars.</p>
       <p>At body temperature, most chemical reactions inside a cell would crawl far too slowly to keep you alive. Enzymes act as biological <span class="term" data-def="A substance that speeds up a chemical reaction without being consumed by it.">catalysts</span>. They speed reactions up by a million times or more without being used up.</p>
       <p>Every reaction has an energy hurdle called its <span class="term" data-def="The minimum energy colliding molecules need before chemical bonds can break and reform.">activation energy</span>. Colliding molecules must clear that hurdle before bonds can break and reform. An enzyme opens a lower-energy route, letting thousands of reactions happen every second at gentle temperatures.</p>`,
     },

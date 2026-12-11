@@ -42,7 +42,7 @@ export default {
     {
       title: 'Selection versus pure luck',
       body: `<p>Not every evolutionary change is a helpful <span class="term" data-def="A trait shaped by natural selection that helps an organism survive or reproduce in its surroundings.">adaptation</span>. In any finite group, sheer luck also matters — which individuals happen to escape a storm or find a mate.</p>
-      <p>Biologists call this random wandering <span class="term" data-def="Random changes in how common traits are from one generation to the next, caused by chance rather than better survival.">genetic drift</span>. The smaller the population, or the weaker the threat from predators, the bigger a role chance plays.</p>
+      <p>Biologists call this random wandering <span class="term" data-def="Random changes in how common traits are from one generation to the next, caused by chance rather than better survival.">genetic drift</span>. The smaller the population, or the weaker natural selection is (in the lab, how hard birds hunt), the bigger a role chance plays.</p>
       <p>Turn bird hunting strength down to zero in the lab. Watch the average moth shade wander on its own instead of tracking the bark.</p>`,
     },
     {

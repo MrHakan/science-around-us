@@ -135,7 +135,7 @@ export default {
     {
       title: 'How we found out',
       deeper: true,
-      body: `<p>In 1953 James Watson and Francis Crick worked out the double-helix structure of DNA, drawing on X-ray diffraction measurements made by Rosalind Franklin and Maurice Wilkins. Crick, Watson and Wilkins shared the 1962 Nobel Prize in Physiology or Medicine (Franklin had died in 1958). Base pairing showed how DNA copies itself, though the dictionary linking bases to amino acids was still unknown.</p>
+      body: `<p>In 1953 James Watson and Francis Crick worked out the double-helix structure of DNA, drawing on X-ray diffraction measurements made by Rosalind Franklin and Maurice Wilkins. Crick, Watson and Wilkins shared the 1962 Nobel Prize in Physiology or Medicine (Franklin had died in 1958). Base pairing immediately suggested how DNA might copy itself, though the dictionary linking bases to amino acids was still unknown.</p>
       <p>During the 1960s Marshall Nirenberg, Har Gobind Khorana and colleagues cracked the code by feeding synthetic mRNA strings into cell extracts and checking which amino acids linked together. A string of pure UUU produced pure phenylalanine, unlocking the first entry in a table shared, with rare minor variations, by every living organism on Earth.</p>`,
     },
     {

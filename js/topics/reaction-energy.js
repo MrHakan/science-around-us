@@ -20,7 +20,7 @@ export default {
   field: 'chemistry',
   simple: [
     'Every chemical reaction either releases heat into its surroundings or draws heat in from them.',
-    'Breaking old chemical bonds always costs energy, while forming stronger new bonds gives energy back out.',
+    'Breaking old chemical bonds always costs energy, while forming new bonds always gives energy back out.',
     'Fire needs fuel, oxygen and enough starting heat, and goes out as soon as you remove any one.',
   ],
   sections: [
@@ -66,11 +66,11 @@ export default {
     'Pocket hand warmers stay hot for hours because iron powder reacts exothermically with oxygen from the air.',
     'Blowing gently on glowing campfire embers feeds extra oxygen and brings the flame back to life.',
     'Damp logs hiss and smoke before catching because heat must first evaporate the water inside the wood.',
-    'Nutrition labels measure the exact exothermic energy your body can release from fats, proteins and carbohydrates.',
+    'Nutrition labels estimate the energy your body can release from fats, proteins and carbohydrates, using average values for each gram.',
   ],
   misconception: {
     wrong: 'Breaking chemical bonds releases energy.',
-    right: 'Breaking bonds always costs energy. Energy is released only when atoms snap together into new, stronger bonds.',
+    right: 'Breaking bonds always costs energy. Breaking bonds always costs energy. Forming any new bond releases energy. A reaction gives out heat overall when its new bonds are stronger than the old ones.',
   },
   relation: {
     formula: 'Δ<i>H</i> ≈ (energy to break bonds) − (energy released forming bonds)',

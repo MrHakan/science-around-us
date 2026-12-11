@@ -2,10 +2,10 @@ import { clamp, fmt, label, arrow, TAU } from '../kit.js';
 
 // Real molar masses (g/mol) and densities (g/cm³) at room temperature.
 const SUBSTANCES = [
-  { id: 'water',  name: 'Water',      formula: 'H₂O',         M: 18.02,  rho: 1.00,  kind: 'liquid', note: 'About one tablespoon per mole' },
+  { id: 'water',  name: 'Water',      formula: 'H₂O',         M: 18.02,  rho: 1.00,  kind: 'liquid', note: 'Just over a tablespoon per mole' },
   { id: 'carbon', name: 'Carbon',     formula: 'C',           M: 12.01,  rho: 2.26,  kind: 'solid',  note: 'Pencil lead (graphite)' },
   { id: 'iron',   name: 'Iron',       formula: 'Fe',          M: 55.85,  rho: 7.87,  kind: 'metal',  note: 'A couple of large nails per mole' },
-  { id: 'salt',   name: 'Table salt', formula: 'NaCl',        M: 58.44,  rho: 2.16,  kind: 'powder', note: 'About two tablespoons per mole' },
+  { id: 'salt',   name: 'Table salt', formula: 'NaCl',        M: 58.44,  rho: 2.16,  kind: 'powder', note: 'About ten level teaspoons per mole' },
   { id: 'gold',   name: 'Gold',       formula: 'Au',          M: 196.97, rho: 19.32, kind: 'metal',  note: 'Heavy atoms packed tightly' },
   { id: 'sugar',  name: 'Sugar',      formula: 'C₁₂H₂₂O₁₁',   M: 342.30, rho: 1.59,  kind: 'powder', note: 'Huge molecules, 45 atoms each' },
 ];
@@ -45,7 +45,7 @@ export default {
       title: 'How big is a mole?',
       body: `<p>One mole holds about 6 followed by 23 zeros of particles. That number is so large that everyday pictures struggle to hold it.</p>
       <p>A mole of seconds is about 19 million billion years. That is more than a million times the age of the universe.</p>
-      <p>Yet atoms are so tiny that a mole of them fits easily in your hand. One mole of water weighs about 18 grams, which is about one tablespoon. One mole of pencil-lead carbon weighs about 12 grams, and one mole of table salt weighs about 58 grams.</p>`,
+      <p>Yet atoms are so tiny that a mole of them fits easily in your hand. One mole of water weighs about 18 grams, which is a little more than a tablespoon. One mole of pencil-lead carbon weighs about 12 grams, and one mole of table salt weighs about 58 grams.</p>`,
     },
     {
       title: 'Same count, different weights',
@@ -73,8 +73,8 @@ export default {
     },
   ],
   everyday: [
-    'One tablespoon of water (about 18 grams) holds about one mole of water molecules.',
-    'A heaped teaspoon of table salt holds about a tenth of a mole of sodium and chloride ions.',
+    'Just over a tablespoon of water (18 grams) holds one mole of water molecules.',
+    'A level teaspoon of table salt (about 6 grams) holds about a tenth of a mole of salt: a tenth of a mole of sodium ions and a tenth of a mole of chloride ions.',
     'A bicycle pump pushing 24 litres of air at room temperature moves about one mole of gas molecules.',
     'Bakers and chemists both follow recipes by proportion: when one ingredient runs out, no more product can be made.',
   ],

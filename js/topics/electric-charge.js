@@ -38,7 +38,7 @@ export default {
     {
       title: 'From static shocks to flowing current',
       body: `<p>Rub your socks across a dry carpet and you scrape extra electrons from one material onto the other. That charge stays in place — <span class="term" data-def="Extra electric charge sitting in place on a surface until it can jump away.">static electricity</span> — until you reach for a metal doorknob. Even a tiny charge can build up several thousand volts, enough to turn air in a narrow gap conductive and jump across as a brief spark.</p>
-      <p>When charge flows steadily round a closed copper wire, it becomes an <span class="term" data-def="A steady flow of electric charge moving through a closed path such as a wire.">electric current</span>. Three linked ideas describe a simple circuit:</p>
+      <p>When charge flows steadily round a closed copper wire, it becomes an <span class="term" data-def="A flow of electric charge, such as electrons moving along a wire.">electric current</span>. Three linked ideas describe a simple circuit:</p>
       <ul>
         <li><strong>Current</strong> — how much charge passes a point each second, measured in amperes.</li>
         <li><strong>Voltage</strong> — how much energy the electric field gives each unit of charge, measured in volts.</li>
@@ -49,7 +49,7 @@ export default {
     {
       title: 'Units and laws',
       deeper: true,
-      body: `<p>The inverse-square rule between two small charges is called <span class="term" data-def="The rule that electric force equals the product of two charges divided by the square of the distance between them.">Coulomb’s law</span>: multiply the two charges and divide by the square of their separation. The standard unit of charge is the coulomb (C), and a single proton or electron carries about 1.6 × 10<sup>−19</sup> C. Electric field strength is measured in newtons per coulomb, and static shocks often come from a few microcoulombs (millionths of a coulomb).</p>
+      body: `<p>The inverse-square rule between two small charges is called <span class="term" data-def="The rule that electric force grows with the product of two charges and falls with the square of the distance between them.">Coulomb’s law</span>: multiply the two charges and divide by the square of their separation. The standard unit of charge is the coulomb (C), and a single proton or electron carries about 1.6 × 10<sup>−19</sup> C. Electric field strength is measured in newtons per coulomb, and static shocks often come from a few microcoulombs (millionths of a coulomb).</p>
       <p>In circuits, 1 ampere (<em>I</em>) is 1 coulomb per second, voltage (<em>V</em>) is energy per coulomb in volts, and resistance (<em>R</em>) is measured in ohms (Ω). In many materials they follow <span class="term" data-def="The rule V = IR: in many materials, current rises in direct proportion to voltage.">Ohm’s law</span>, written <em>V</em> = <em>IR</em>.</p>`,
     },
     {
@@ -79,7 +79,7 @@ export default {
     meaning: 'The electric force F between two point charges q₁ and q₂ separated by distance r. Coulomb’s constant k is about 8.99 × 10⁹ N·m²/C²; positive F means repulsion, negative means attraction.',
   },
   tryThis: [
-    'Click “Release test” and watch the ringed test charge speed along the field lines toward the negative charge.',
+    'Click “Release test” and watch the ringed test charge speed up in the direction of the green force arrow and curve toward the negative charge.',
     'Drag the red positive and blue negative charges closer together. Watch the field lines crowd tighter and the force climb.',
     'Slide “Test charge” below zero so it turns negative. The field stays the same, but the green force arrow flips round.',
     'Click “Same sign” and look at the calm spot midway between the two positive charges where their fields cancel out.',

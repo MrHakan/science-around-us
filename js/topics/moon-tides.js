@@ -51,7 +51,7 @@ export default {
     },
     {
       title: 'Shadows make eclipses, not phases',
-      body: `<p>Many people guess that a crescent moon is Earth’s shadow falling across the Moon. That only happens during a lunar <span class="term" data-def="An event where Earth’s shadow falls on the Moon, or the Moon blocks the Sun from part of Earth.">eclipse</span>, when the Moon turns dim and copper-red for a few hours.</p>
+      body: `<p>Many people guess that a crescent moon is Earth’s shadow falling across the Moon. That only happens during a lunar <span class="term" data-def="When one body blocks sunlight from another. In a lunar eclipse the Moon passes into Earth’s shadow; in a solar eclipse the Moon hides the Sun from part of Earth.">eclipse</span>, when the Moon turns dim and copper-red for a few hours.</p>
       <p>Eclipses do not happen every month because the Moon’s orbit is tilted by about 5 degrees compared with Earth’s path round the Sun. On most orbits the Moon passes slightly above or below Earth’s shadow, and its own shadow misses Earth.</p>`,
     },
     {
@@ -64,7 +64,7 @@ export default {
       title: 'Spring tides, neap tides and coastlines',
       body: `<p>The Sun is vastly heavier than the Moon, yet it is far away, so its tidal pull on Earth is only about 46 percent as strong as the Moon’s. Even so, it makes a clear difference every two weeks.</p>
       <p>At new moon and full moon, the Sun, Earth and Moon line up. Their tidal pulls add together to produce extra-large <span class="term" data-def="Tides with the largest difference between high and low water, happening near new and full moon when Sun and Moon line up.">spring tides</span>. At first and third quarter, the Sun and Moon pull at right angles, partly cancelling each other to make smaller <span class="term" data-def="Tides with the smallest difference between high and low water, happening near quarter moons when Sun and Moon pull at right angles.">neap tides</span>.</p>
-      <p>Coastline shape decides how big a tide actually gets. Funnel-shaped bays such as the Bay of Fundy in Canada can see water rise and fall by up to about 16 metres. Almost enclosed seas such as the Mediterranean and the Bosphorus see tides of only a few tens of centimetres at most.</p>`,
+      <p>Coastline shape decides how big a tide actually gets. Funnel-shaped bays such as the Bay of Fundy in Canada can see water rise and fall by up to about 16 metres. Almost enclosed seas such as the Mediterranean see tides of only a few tens of centimetres along most coasts. In the Bosphorus the tide is just a few centimetres.</p>`,
     },
     {
       title: 'How we found out',
@@ -80,7 +80,7 @@ export default {
   ],
   everyday: [
     'Harbour boats rest on mud at low tide and float high beside the pier six hours later.',
-    'A bright crescent moon can often be seen in the afternoon sky because the sunlit half is angled toward us while the Sun is still up.',
+    'A half-lit moon is easy to spot in the afternoon sky around first quarter, because it then sits a quarter of the way round the sky from the Sun.',
     'Coastal flood warnings are most common when a storm arrives during a spring high tide at new or full moon.',
     'Tide tables shift about 50 minutes later each day as the Moon advances along its orbit.',
   ],

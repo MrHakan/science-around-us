@@ -25,7 +25,7 @@ export default {
     {
       title: 'Why seawater dehydrates you',
       body: `<p>When a semi-permeable membrane separates two fluids of different saltiness, salt cannot cross to balance the two sides. Water moves instead. <span class="term" data-def="The net flow of water across a semi-permeable membrane toward the side with more dissolved salt or other solutes.">Osmosis</span> is the net diffusion of water toward the saltier side, where free water molecules are less crowded.</p>
-      <p>In an open tank like the lab above, water keeps crossing into the saltier side. Flow stops only when the rising column of water pushes back hard enough to match the pull.</p>
+      <p>In an open tank like the lab above, water keeps crossing into the saltier side. The net flow stops only when the rising column of water pushes back hard enough to match the pull. Water molecules still cross both ways, in equal numbers.</p>
       <p>Your red blood cells hold about 0.9 % dissolved salt and solutes inside. Put a cell into three different fluids and osmosis controls its fate:</p>
       <ul>
         <li><strong>Fresher than 0.9 % (<span class="term" data-def="A fluid with less dissolved salt than the inside of a cell, causing water to rush in.">hypotonic</span>)</strong> — water rushes into the cell; it swells and can burst.</li>

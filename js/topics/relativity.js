@@ -20,7 +20,7 @@ export default {
   field: 'physics',
   simple: [
     'Light always travels at the same top speed in empty space, no matter how fast you or the light source move.',
-    'Because light never speeds up or slows down, time ticks slower and lengths shrink for anything moving fast past you.',
+    'Because everyone measures the same speed of light in empty space, time ticks slower and lengths shrink for anything moving fast past you.',
     'The effect is tiny at everyday speeds, but GPS satellites must correct for it or phone maps would drift every day.',
   ],
   sections: [

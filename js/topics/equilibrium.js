@@ -27,7 +27,7 @@ export default {
   sections: [
     {
       title: 'Reactions that run both ways',
-      body: `<p>Picture a sealed bottle of fizzy water sitting on a table. Gas bubbles escape into the space at the top while gas from that space dissolves back into the drink.</p>
+      body: `<p>Picture a sealed bottle of fizzy water sitting on a table. Carbon dioxide molecules keep escaping from the drink into the space at the top, while gas from that space dissolves back in at the same rate, so the closed bottle looks perfectly still.</p>
       <p>Many chemical reactions work the same way. They are <span class="term" data-def="A reaction that can run both forward (making products) and backward (turning products back into reactants).">reversible</span>: reactants turn into products at the same time as products turn back into reactants.</p>
       <p>Imagine starting with a box full of reactants and no product yet. At first the forward reaction runs fast while the reverse reaction has not started. As reactants get used up, the forward speed slows down. As products build up, the reverse speed picks up, until the two speeds meet.</p>`,
     },

@@ -59,19 +59,19 @@ export default {
       title: 'Three ways heat travels',
       body: `<p>Put a metal spoon in hot soup and the handle soon warms up. Fast particles at the hot end bump into their neighbours, passing energy down the spoon. This is <span class="term" data-def="Heat moving through a material by direct contact as particles knock into their neighbours.">conduction</span>. Metals conduct well: copper conducts roughly two thousand times better than wood, and over ten thousand times better than still air.</p>
       <p>Hold your hand above a warm radiator and you feel rising warm air. When air or water warms, it expands, becomes less dense and rises while cooler fluid sinks to replace it. This circulating flow is <span class="term" data-def="Heat carried along by a moving liquid or gas as warmer fluid rises and cooler fluid sinks.">convection</span>. It drives boiling pots, home radiators and cool sea breezes.</p>
-      <p>Now step into winter sunlight. Space between the Sun and Earth is empty, so conduction and convection cannot cross it. Instead, energy arrives as <span class="term" data-def="Heat travelling as invisible infrared light, needing no air or material to cross.">radiation</span> — invisible infrared light. Every warm object glows with it, and hotter objects radiate much more.</p>`,
+      <p>Now step into winter sunlight. Space between the Sun and Earth is empty, so conduction and convection cannot cross it. Instead, energy arrives as <span class="term" data-def="Energy carried by light, often invisible infrared, that needs no air or material to cross.">radiation</span> — visible light plus invisible infrared light. Every warm object gives off infrared, and hotter objects radiate much more.</p>`,
     },
     {
       title: 'Why metal feels colder than wood',
       body: `<p>Touch a metal spoon and a wooden spoon sitting in the same room. Both are at the exact same room temperature, around 20 °C. Yet the metal feels much colder.</p>
       <p>Your skin sits near 33 °C, so heat leaves your fingers whenever you touch either spoon. Wood conducts heat poorly, so the thin surface layer of wood warms up quickly to near 30 °C. Heat flow slows to a trickle and the wood feels mild.</p>
-      <p>Copper or steel pulls heat away from the surface almost as fast as your skin can supply it. Your skin surface drops straight toward 20 °C, and your nerves read that rapid heat loss as cold. At 60 °C the same rule flips: metal pours heat into your skin fast and burns, while wood feels far gentler.</p>
+      <p>Copper or steel pulls heat away from the surface faster than your skin can supply it. Your skin surface drops straight toward 20 °C, and your nerves read that rapid heat loss as cold. At 60 °C the same rule flips: metal pours heat into your skin fast and burns, while wood feels far gentler.</p>
       <p>Good insulators work by trapping pockets of still air, which conducts very poorly. Wool jumpers, down jackets, polystyrene foam and double-glazed windows all rely on trapped air. A vacuum flask goes further: empty space between its glass walls stops conduction and convection, while silvered surfaces reflect radiation back.</p>`,
     },
     {
       title: 'How we found out',
       deeper: true,
-      body: `<p>Until the nineteenth century, many scientists imagined heat as an invisible weightless fluid called caloric that flowed into warm objects. In 1798, Benjamin Thompson noticed that boring out brass cannon barrels produced endless heat as long as horses kept turning the drill, showing that motion itself could generate heat.</p>
+      body: `<p>Until the mid-1800s, many scientists imagined heat as an invisible weightless fluid called caloric that flowed into warm objects. In 1798, Benjamin Thompson noticed that boring out brass cannon barrels produced endless heat as long as horses kept turning the drill, showing that motion itself could generate heat.</p>
       <p>In the 1840s, James Prescott Joule measured the exact link between mechanical work and temperature rise by churning water with falling weights. Soon after, physicists showed that heat is the random motion of particles, and Josef Stefan and Ludwig Boltzmann found that radiated power rises as the fourth power of absolute temperature.</p>`,
     },
     {

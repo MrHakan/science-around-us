@@ -171,7 +171,7 @@ export default {
       title: 'How we found out',
       deeper: true,
       body: `<p>In 1666, Isaac Newton used two glass prisms to split sunlight into a rainbow and recombine it into white light. In 1800, William Herschel placed a thermometer beyond the red end of a solar rainbow and saw it warm up, discovering infrared light. A year later, Johann Ritter found ultraviolet beyond violet by its darkening effect on silver chloride paper.</p>
-      <p>In 1865, James Clerk Maxwell showed that electric and magnetic fields travel as waves at the measured speed of light, linking wavelength and frequency by <em>c</em> = <em>fλ</em>. In 1887, Heinrich Hertz built a spark transmitter that sent and detected radio waves across his laboratory. Meanwhile, in 1871, Lord Rayleigh worked out the 1 / <em>λ</em><sup>4</sup> scattering law — and with the sunset air path growing roughly as 1 / sin(elevation), this explains both blue skies and red sunsets.</p>`,
+      <p>In 1865, James Clerk Maxwell showed that electric and magnetic fields travel as waves at the measured speed of light, revealing that light itself is an electromagnetic wave. In 1887, Heinrich Hertz built a spark transmitter that sent and detected radio waves across his laboratory. Meanwhile, in 1871, Lord Rayleigh worked out the 1 / <em>λ</em><sup>4</sup> scattering law — and with the sunset air path growing roughly as 1 / sin(elevation), this explains both blue skies and red sunsets.</p>`,
     },
     {
       title: 'What the lab leaves out',

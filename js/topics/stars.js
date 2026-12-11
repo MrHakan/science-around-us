@@ -97,7 +97,7 @@ export default {
     {
       title: 'How we found out',
       deeper: true,
-      body: `<p>In the nineteenth century, astronomers passed starlight through prisms and found dark lines at exact wavelengths. Matching those lines to heated gases in laboratories proved that distant stars are made of the same elements as Earth — mostly hydrogen and helium — and let scientists sort stars by surface temperature.</p>
+      body: `<p>In the nineteenth century, astronomers passed starlight through prisms and found dark lines at exact wavelengths. Matching those lines to heated gases in laboratories proved that distant stars contain the same elements found on Earth, and let scientists sort stars into types by their patterns of lines. In 1925 Cecilia Payne showed that stars are mostly hydrogen and helium, and that the different patterns come mainly from different surface temperatures.</p>
       <p>The Sun’s energy source remained a puzzle until Einstein showed that mass and energy are linked by <i>E</i> = <i>mc</i><sup>2</sup>. Physicists then worked out how nuclear fusion in hot stellar cores turns a small fraction of hydrogen’s mass into light and explains why massive stars burn through their fuel so quickly.</p>`,
     },
     {

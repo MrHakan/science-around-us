@@ -77,7 +77,7 @@ export default {
     },
     {
       title: 'Unstable atoms and half-life',
-      body: `<p>Think of popcorn heating in a pan. You can never tell which kernel will pop next, yet the crowd pops at a steady pace. Unstable nuclei behave the same way.</p>
+      body: `<p>Think of a huge pile of coins. Toss them all, remove every coin that lands heads, then toss the rest again. You can never tell which coin will go next, yet each round removes about half of those left. Unstable nuclei behave in a similar way.</p>
       <p>The number of protons decides which element an atom is — carbon always has 6. The number of neutrons can vary, making different <span class="term" data-def="Versions of the same element with the same number of protons but different numbers of neutrons.">isotopes</span> of the same element. Carbon-12 (6 neutrons) is completely stable. Carbon-14 (8 neutrons) is unstable and eventually turns into nitrogen-14.</p>
       <p>No one can predict when a single unstable nucleus will decay. It has no internal clock and does not age. In a big crowd, however, the average rate is rock-steady. In one <span class="term" data-def="The time it takes for half of the remaining unstable nuclei in a sample to decay.">half-life</span>, half of the remaining unstable nuclei decay. After two half-lives, a quarter remain; after three, an eighth.</p>
       <p>Different isotopes decay at wildly different speeds. Iodine-131 has a half-life of about 8.0 days. Carbon-14 has a half-life of about 5 730 years, and uranium-238 about 4.47 billion years.</p>`,

@@ -36,7 +36,7 @@ export default {
   field: 'physics',
   simple: [
     'A wave is a travelling pattern that carries energy and information, while the water or air itself only wobbles in place.',
-    'Every wave has a height, a spacing between crests, and a beat rate that together set how fast it moves.',
+    'Every wave has a height, a spacing between crests, and a number of crests passing each second. Its speed is set by the material it travels through.',
     'When two waves overlap, they add up or cancel out — creating ripple patterns, musical beats, and noise-cancelling headphones.',
   ],
   sections: [
@@ -46,7 +46,7 @@ export default {
       <p>Every <span class="term" data-def="A travelling disturbance that carries energy and information without carrying the material along with it.">wave</span> works that way, from ocean swells and earthquake tremors to sound and radio signals. The pattern carries energy and information from place to place, while the material itself stays put.</p>`,
     },
     {
-      title: 'Height, spacing, and beat rate',
+      title: 'Height, spacing, and crests per second',
       body: `<p>Four plain numbers describe any regular wave:</p>
       <ul>
         <li><strong><span class="term" data-def="The greatest distance the material moves from its resting spot. Taller ripples and louder sounds have larger amplitudes.">Amplitude</span></strong> — how far the material moves from its resting spot. Taller ripples and louder sounds have larger amplitudes.</li>

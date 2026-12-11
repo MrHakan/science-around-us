@@ -90,7 +90,7 @@ export default {
       deeper: true,
       body: `<p>The physics of heat-trapping gases has been known for more than 160 years. In 1856 Eunice Foote filled glass cylinders with different gases, set them in sunlight, and observed that the jar of carbon dioxide grew noticeably hotter and cooled more slowly than ordinary air.</p>
       <p>In 1859 John Tyndall built a sensitive laboratory tube and measured directly that carbon dioxide and water vapour absorb infrared radiation while nitrogen and oxygen do not. In 1896 Svante Arrhenius made the first calculation of how much Earth would warm if carbon dioxide levels changed.</p>
-      <p>Direct monitoring of the open air began in 1958, when Charles Keeling installed a precision detector high on Mauna Loa in Hawaii. He measured about 315 parts per million in 1958 and recorded its steady climb past 420 parts per million today, alongside tiny yearly dips and rises as northern forests grow leaves in spring and shed them in autumn.</p>`,
+      <p>Continuous, precise monitoring of the open air began in 1958, when Charles Keeling installed a precision detector high on Mauna Loa in Hawaii. He measured about 315 parts per million in 1958. He ran the record until his death in 2005, and the measurements he started have since climbed past 420 parts per million, alongside tiny yearly dips and rises as northern forests grow leaves in spring and shed them in autumn.</p>`,
     },
     {
       title: 'What the lab leaves out',

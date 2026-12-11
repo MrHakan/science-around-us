@@ -68,7 +68,7 @@ export default {
     {
       title: 'Why engines always waste some heat',
       body: `<p>Because heat flows naturally from hot to cold, you can tap that flow to do useful work. That is how a power station spins a turbine or a car engine pushes a piston.</p>
-      <p>Yet no engine working between a hot source and a cold sink can turn all incoming heat into work. Some heat must always leave into cooler surroundings so total entropy does not decrease. Power plants need cooling towers and cars need radiators because waste heat is a tax charged by the second law, not poor engineering.</p>`,
+      <p>Yet no engine working between a hot source and a cold sink can turn all incoming heat into work. Some heat must always leave into cooler surroundings so total entropy does not decrease. Power plants need cooling towers and cars need radiators because some waste heat is a tax charged by the second law, not just poor engineering.</p>`,
     },
     {
       title: 'The arrow of time',
@@ -78,7 +78,7 @@ export default {
     {
       title: 'How we found out',
       deeper: true,
-      body: `<p>The second law grew out of efforts to get more work from steam engines. In 1824, French engineer Sadi Carnot showed that even an ideal, friction-free engine has a maximum efficiency of 1 − <em>T</em><sub>cold</sub> / <em>T</em><sub>hot</sub> (with temperatures in kelvin). In 1850, Rudolf Clausius stated that heat cannot flow spontaneously from cold to hot, and coined “entropy” in 1865. In the 1870s, Ludwig Boltzmann linked entropy to atomic motion with <em>S</em> = <em>k</em><sub>B</sub> ln <em>W</em>, carved on his gravestone in Vienna.</p>
+      body: `<p>The second law grew out of efforts to get more work from steam engines. In 1824, French engineer Sadi Carnot showed that the best possible efficiency of an ideal, friction-free engine depends only on the temperatures of its hot and cold sides. In the 1850s, Lord Kelvin and Rudolf Clausius turned this into the limit 1 − <em>T</em><sub>cold</sub> / <em>T</em><sub>hot</sub> (with temperatures in kelvin). In 1850, Clausius also stated that heat cannot flow spontaneously from cold to hot, and coined “entropy” in 1865. In the 1870s, Ludwig Boltzmann linked entropy to atomic motion with <em>S</em> = <em>k</em><sub>B</sub> ln <em>W</em>, carved on his gravestone in Vienna.</p>
       <p>In a famous 1959 lecture, physicist and novelist C. P. Snow said asking an educated person to describe the second law was like asking if they had ever read Shakespeare. Every heat engine, fridge and chemical reaction obeys it. In recent decades, experiments using laser traps on single microscopic beads have even seen brief, tiny dips in entropy — at the exact rare rates Boltzmann’s statistics predict.</p>`,
     },
     {

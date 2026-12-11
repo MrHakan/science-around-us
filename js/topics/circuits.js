@@ -43,7 +43,7 @@ export default {
     {
       title: 'What the lab leaves out',
       deeper: true,
-      body: `<p>The lab treats each bulb as a fixed resistor and gives the battery and connecting wires zero internal resistance. Real incandescent filaments grow much more resistive as they heat up, batteries sag slightly in voltage under heavy current, and home mains supply alternating current that reverses direction fifty or sixty times a second rather than steady direct current.</p>`,
+      body: `<p>The lab treats each bulb as a fixed resistor and gives the battery and connecting wires zero internal resistance. Real incandescent filaments grow much more resistive as they heat up, batteries sag slightly in voltage under heavy current, and home mains supply alternating current that goes back and forth fifty or sixty times a second (reversing direction 100 or 120 times) rather than steady direct current.</p>`,
     },
   ],
   everyday: [

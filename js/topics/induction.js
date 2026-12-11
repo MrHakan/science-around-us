@@ -20,7 +20,7 @@ export default {
   simple: [
     'Moving a magnet near a coil of wire pushes electric charge along the wire and creates a voltage.',
     'Only change makes electricity. A still magnet does nothing, while faster motion or more loops of wire make a bigger voltage.',
-    'Spinning magnets and coils generate almost all the electricity on the power grid, and also run wireless chargers and induction hobs.',
+    'Spinning magnets and coils generate almost all the electricity on the power grid. The same effect, driven by changing currents instead of spinning parts, also runs wireless chargers and induction hobs.',
   ],
   sections: [
     {

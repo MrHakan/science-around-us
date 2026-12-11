@@ -53,7 +53,7 @@ export default {
     },
     {
       title: 'Height, speed, and moving energy',
-      body: `<p>Two easy-to-see stores appear in the skate-park lab above. Lift an object against gravity and you store <span class="term" data-def="Energy stored by lifting an object against gravity. Higher or heavier objects store more.">potential energy</span> in its height. Let it go and gravity does <span class="term" data-def="Energy transferred by a force pushing or pulling an object across a distance.">work</span>, turning that stored height into motion.</p>
+      body: `<p>Two easy-to-see stores appear in the skate-park lab above. Lift an object against gravity and you store <span class="term" data-def="Stored energy an object has because of its position, such as its height above the ground. Higher or heavier objects store more.">potential energy</span> in its height. Let it go and gravity does <span class="term" data-def="Energy transferred by a force pushing or pulling an object across a distance.">work</span>, turning that stored height into motion.</p>
       <p>The energy of motion is called <span class="term" data-def="Energy an object has because it is moving. Faster or heavier objects have more.">kinetic energy</span>. Speed matters enormously here. Doubling a car’s speed makes its kinetic energy four times larger — and roughly quadruples its braking distance.</p>`,
     },
     {

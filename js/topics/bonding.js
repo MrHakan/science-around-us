@@ -69,7 +69,7 @@ export default {
   field: 'chemistry',
   simple: [
     'Atoms join together by sharing or handing over outer electrons so their outer shells become full.',
-    'How evenly they share decides the bond: equal sharing makes molecules, one-sided pull makes salts, and roaming electrons make metals.',
+    'How evenly they share decides the bond: equal or uneven sharing makes molecules like chlorine and water, a very one-sided pull makes salts, and roaming electrons hold metals together.',
     'Those bonds explain why copper wire bends and carries electricity, while salt crystals shatter if struck.',
   ],
   sections: [

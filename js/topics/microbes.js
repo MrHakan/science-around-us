@@ -43,7 +43,7 @@ export default {
   simple: [
     'Microbes are living things too small to see without a microscope, including bacteria, yeasts and other single-celled organisms.',
     'Most microbes are harmless or helpful: they make bread rise, turn milk into yoghurt, digest fibre in your gut and recycle dead matter.',
-    'Bacteria multiply by splitting in two every twenty minutes in warm, food-rich places, which is why fridges slow food spoilage.',
+    'Bacteria multiply by splitting in two, as often as every twenty minutes in warm, food-rich places, which is why fridges slow food spoilage.',
   ],
   sections: [
     {
@@ -61,7 +61,7 @@ export default {
     {
       title: 'Splitting in two, again and again',
       body: `<p>Leave cooked rice on a warm kitchen counter overnight and it can spoil by morning. Bacteria reproduce by growing and splitting in two. Under warm, food-rich conditions, a gut bacterium can double about every twenty minutes.</p>
-      <p>One cell becomes two, then four, then eight, then sixteen. That pattern is <span class="term" data-def="Growth where a quantity doubles in a fixed time, rising slowly at first and then very steeply.">exponential growth</span>. In a few hours, a single cell can become millions.</p>
+      <p>One cell becomes two, then four, then eight, then sixteen. That pattern is <span class="term" data-def="Growth where a quantity doubles in a fixed time, rising slowly at first and then very steeply.">exponential growth</span>. In about seven hours, a single cell can become two million.</p>
       <p>A growing culture moves through four stages. First comes a short pause while cells adjust, then fast doubling, then a flat stage as food runs out, and finally decline. A fridge at about 4 °C slows bacteria to a crawl without killing them, while thorough cooking above 70 °C kills most of them.</p>`,
     },
     {
@@ -72,7 +72,7 @@ export default {
     {
       title: 'How we found out',
       deeper: true,
-      body: `<p>In the 1670s the Dutch lensmaker Antonie van Leeuwenhoek peered through tiny handmade glass beads at pond water and tooth scrapings, becoming the first person to see bacteria. Two centuries passed before scientists connected microbes to illness.</p>
+      body: `<p>In the 1670s and 1680s the Dutch lensmaker Antonie van Leeuwenhoek peered through tiny handmade glass beads at pond water, pepper water and tooth scrapings, becoming the first person to see bacteria. Two centuries passed before scientists connected microbes to illness.</p>
       <p>Between the 1860s and 1880s, Louis Pasteur and Robert Koch proved the germ theory of disease, showing that specific microbes cause specific infections and spoil food. In 1928 Alexander Fleming noticed that a mould contaminating a petri dish killed nearby bacteria, leading to penicillin, the first widely used antibiotic.</p>
       <p>Modern estimates by Ron Sender, Shai Fuchs and Ron Milo in 2016 revised older claims and found that a typical human body carries about 1.3 bacterial cells for every human cell — roughly equal numbers.</p>`,
     },

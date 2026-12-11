@@ -48,7 +48,7 @@ export default {
     {
       title: 'Speed, echoes and bending round corners',
       body: `<p>Sound needs a material to travel through. In room-temperature air it moves at about 343 metres per second, roughly a kilometre every three seconds. That is why you can count seconds after a lightning flash and divide by three to estimate the storm distance in kilometres.</p>
-      <p>In water, particles sit much closer together, so sound races at about 1 480 metres per second. In solid steel it reaches about 5 000 to 6 000 metres per second. In the empty vacuum of space, there is nothing to push, so sound cannot travel at all.</p>
+      <p>Water is much harder to squash than air, so it passes the push along far faster: sound races at about 1 480 metres per second. In solid steel it reaches about 5 000 to 6 000 metres per second. In the empty vacuum of space, there is nothing to push, so sound cannot travel at all.</p>
       <p>Sound waves bounce off cliffs and seabeds to make echoes. Ships time an underwater ping and halve the round-trip distance to map the seafloor. Sound also bends easily round doorways because its wavelengths, from centimetres to metres, match the width of an opening.</p>`,
     },
     {
@@ -60,7 +60,7 @@ export default {
       title: 'How we found out',
       deeper: true,
       body: `<p>People tested whether sound needs air by placing a ringing bell inside a sealed glass jar and pumping the air out. As the air thinned, the sound faded to silence even though the hammer could still be seen striking the metal. Letting air back in brought the ringing straight back.</p>
-      <p>Timing the gap between seeing a distant flash and hearing its bang over a measured distance gave the first reliable values for the speed of sound in air. Similar underwater tests across lakes showed that sound moves more than four times faster in water. Later, microscopes revealed the delicate bones and hair cells inside the inner ear, explaining how mechanical vibrations become nerve impulses.</p>`,
+      <p>Timing the gap between seeing a distant flash and hearing its bang over a measured distance gave the first reliable values for the speed of sound in air. Similar underwater tests across lakes showed that sound moves more than four times faster in water. Anatomists found the three tiny bones of the middle ear in the 1500s. Later, microscopes revealed the hair cells inside the inner ear, explaining how mechanical vibrations become nerve impulses.</p>`,
     },
     {
       title: 'What the lab leaves out',

@@ -45,7 +45,7 @@ export default {
       deeper: true,
       body: `<p>In 1912 the German scientist Alfred Wegener noticed that continents such as South America and Africa fit together like puzzle pieces. Matching fossils and ancient rock layers also lined up across wide oceans. Wegener proposed continental drift, but many geologists doubted him because he could not show what moved the continents.</p>
       <p>The missing piece came from the ocean floor in the 1960s. Ships towing magnetometers across mid-ocean ridges found matching stripes of reversed magnetism on both sides of each ridge. As hot volcanic rock cools at a ridge, iron minerals lock in the direction of Earth’s magnetic field. Because the field reverses over geological time, symmetrical stripes proved that new seafloor forms at ridges and spreads outward.</p>
-      <p>Today, GPS stations track plate speeds directly to the millimetre, and seismic networks map active faults in detail. Along Turkey’s sliding boundaries, the 17 August 1999 İzmit earthquake (magnitude 7.6) ruptured the North Anatolian Fault south of Istanbul, and the 6 February 2023 Kahramanmaraş earthquakes (magnitudes 7.8 and 7.5) broke the East Anatolian Fault system.</p>`,
+      <p>Today, GPS stations track plate speeds directly to the millimetre, and seismic networks map active faults in detail. Along Turkey’s sliding boundaries, the 17 August 1999 İzmit earthquake (magnitude 7.6) ruptured the North Anatolian Fault about 100 kilometres east of Istanbul, and the 6 February 2023 Kahramanmaraş earthquakes (magnitudes 7.8 and 7.5) broke the East Anatolian Fault system.</p>`,
     },
     {
       title: 'What the lab leaves out',

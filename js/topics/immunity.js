@@ -52,7 +52,7 @@ export default {
   simple: [
     'Tiny germs like bacteria and viruses can make you sick, and your immune system fights them with fast barriers and custom weapons.',
     'After meeting a germ — or a safe vaccine — your body keeps memory cells that stop it much faster next time.',
-    'When enough people in a town are immune, a germ runs out of new hosts and the outbreak dies out, protecting everyone.',
+    'When enough people in a town are immune, each sick person infects fewer than one other, so the outbreak dies out and shields most people who are not protected.',
   ],
   sections: [
     {
@@ -72,7 +72,7 @@ export default {
     {
       title: 'Vaccines and herd immunity',
       body: `<p>A <span class="term" data-def="A safe training dose — such as a weakened, killed or partial germ — that teaches your immune system to fight a disease.">vaccine</span> trains that immune memory safely. It uses a weakened, killed or partial piece of a pathogen, or genetic instructions to make one harmless surface protein. Your body builds antibodies and memory cells without risking full-blown disease.</p>
-      <p>Vaccines also protect people who cannot be vaccinated. How fast a germ spreads depends on how many people one sick person infects when everyone is at risk. Measles passes to about 12 to 18 people on average, while a milder infection might pass to about 2.</p>
+      <p>Vaccines also protect people who cannot be vaccinated. How contagious a germ is can be measured by how many people one sick person infects, on average, when everyone is at risk. Measles passes to about 12 to 18 people on average, while a milder infection might pass to about 2.</p>
       <p>When enough residents are immune, most people a sick person meets are already protected. Once each case causes fewer than one new case on average, chains of spread die out. That tipping point is the <span class="term" data-def="The share of a community that must be immune so an outbreak shrinks and dies out.">herd-immunity threshold</span>.</p>
       <p>The more contagious a germ is, the higher that bar sits. Measles needs about 92 to 95 percent immunity to stop outbreaks. A milder infection that passes to about 2 people needs about 50 percent.</p>`,
     },
@@ -80,7 +80,7 @@ export default {
       title: 'The maths of spread',
       deeper: true,
       body: `<p>Epidemiologists measure how contagious a germ is with its <span class="term" data-def="The average number of people one infected person passes a germ to when nobody is immune.">basic reproduction number</span>, <em>R</em><sub>0</sub>. When a fraction <em>p</em> of the community is immune, effective spread falls to <em>R</em><sub>eff</sub> = <em>R</em><sub>0</sub>(1 − <em>p</em>). Outbreaks die out once <em>R</em><sub>eff</sub> &lt; 1, which sets the herd-immunity threshold at 1 − 1/<em>R</em><sub>0</sub>.</p>
-      <p>Inside the lab, the curves solve an <em>SIR</em> model that tracks Susceptible (at risk), Infected (sick) and Recovered residents alongside Vaccinated people. Elsewhere in the body, rapid bacterial doubling is an example of <em>exponential growth</em>, and some antibiotics also target bacterial ribosomes rather than cell walls.</p>`,
+      <p>Inside the lab, the curves solve an <em>SIR</em> model that tracks Susceptible (at risk), Infected (sick) and Recovered residents alongside Vaccinated people. The rapid doubling of bacteria in ideal lab conditions, described above, is an example of <em>exponential growth</em>, and some antibiotics also target bacterial ribosomes rather than cell walls.</p>`,
     },
     {
       title: 'How we found out',
