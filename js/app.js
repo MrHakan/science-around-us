@@ -70,7 +70,7 @@ function renderHome() {
     <div class="page">
       <section class="intro">
         <div>
-          <p class="kicker">A field guide to the physical world</p>
+          <p class="kicker">A field guide to the world around you</p>
           <h1>The science of <em>everything</em> around you</h1>
           <p class="lede">A cup of tea cooling, a ship floating, a cut healing — most of what happens around you runs on a few dozen ideas from physics, chemistry and biology. Each one here comes with a lab you can play with.</p>
           <div class="intro-actions">

@@ -59,7 +59,8 @@ function layout(graph, W, H) {
       const a = nodes[i];
       for (let j = i + 1; j < nodes.length; j++) {
         const b = nodes[j];
-        let dx = a.x - b.x, dy = a.y - b.y;
+        // Labels are wide, so nodes keep more room side by side than above each other.
+        let dx = (a.x - b.x) / 1.7, dy = a.y - b.y;
         const d2 = Math.max(80, dx * dx + dy * dy);
         const f = (k * k) / d2 * 0.6;
         const d = Math.sqrt(d2);
@@ -127,10 +128,14 @@ export function mountConceptMap(host) {
       ctx.strokeStyle = c.panel; ctx.lineWidth = 2; ctx.stroke();
       ctx.font = `${i === hover ? 700 : 500} 12px ${font}`;
       ctx.fillStyle = c.ink;
+      ctx.strokeStyle = c.panel; ctx.lineWidth = 4; ctx.lineJoin = 'round';
       const right = n.x < W - 110;
       ctx.textAlign = right ? 'left' : 'right';
       ctx.textBaseline = 'middle';
-      ctx.fillText(SHORT[n.id] || n.t.title, n.x + (right ? r + 6 : -r - 6), n.y);
+      const text = SHORT[n.id] || n.t.title;
+      const tx = n.x + (right ? r + 6 : -r - 6);
+      ctx.strokeText(text, tx, n.y); // halo keeps crossing labels and edges readable
+      ctx.fillText(text, tx, n.y);
     });
     ctx.globalAlpha = 1;
   }
