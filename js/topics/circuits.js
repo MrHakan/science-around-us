@@ -66,6 +66,33 @@ export default {
     'Drag Bulb B’s resistance up to 20 Ω in Parallel: Bulb B dims, while Bulb A stays completely unchanged.',
     'Flip “Switch closed” off (or click the switch on screen) to break the loop and halt the flow everywhere at once.',
   ],
+  predict: {
+    question: 'Two bulbs share one series loop with a battery. Compared with the current flowing into Bulb B, how much current flows out of it?',
+    options: ['Less, because the bulb uses some of it up', 'Exactly the same amount', 'More, because the battery pulls it back harder'],
+    answer: 1,
+    check: 'Keep Wiring on “Series”. Compare the current badge on the right-hand wire, before Bulb B, with the badge just after it.',
+    explain: 'Both badges show the same current, and the dots move at the same speed all round the loop. A bulb uses up energy, which becomes light and heat, but never current.',
+  },
+  quiz: [
+    {
+      q: 'You flip a switch and the ceiling lamp lights at once, although electrons drift slowly through the wire. How?',
+      options: ['Electrons race through the wire at nearly light speed', 'The wire is already full of electrons, all pushed at once', 'The switch stores charge and fires it to the lamp'],
+      answer: 1,
+      why: 'Metal wires are packed with mobile electrons. Closing the switch pushes all of them round the loop at once, like water in a full ring of pipe. Each electron drifts slowly, but the push travels almost instantly.',
+    },
+    {
+      q: 'A bedroom lamp burns out, yet the kitchen light and the fridge keep working. Why?',
+      options: ['Each one sits on its own parallel branch', 'They are in series, so current skips the dead lamp', 'The dead lamp passes its spare current to the others'],
+      answer: 0,
+      why: 'Homes are wired in parallel. Each lamp or appliance sits on its own branch across the full supply voltage, so a break in one branch leaves the other branches complete and working.',
+    },
+    {
+      q: 'A damaged cable lets two wires touch, so current bypasses the lamp. Why can this start a fire?',
+      options: ['It raises the supply voltage far above normal', 'It makes the wires’ resistance very high', 'Almost no resistance lets a huge current heat the wires'],
+      answer: 2,
+      why: 'A short circuit gives the current a path with almost no resistance, so the current surges and heats the wires. Fuses and circuit breakers detect the overload and break the loop before a fire starts.',
+    },
+  ],
   sources: [
     { title: 'OpenStax University Physics Vol. 2, ch. 9 — Current and Resistance', url: 'https://openstax.org/books/university-physics-volume-2/pages/9-introduction' },
     { title: 'OpenStax University Physics Vol. 2, ch. 10 — Direct-Current Circuits', url: 'https://openstax.org/books/university-physics-volume-2/pages/10-introduction' },

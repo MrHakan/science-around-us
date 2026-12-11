@@ -92,6 +92,33 @@ export default {
     'Drag the Amount slider up to 3.0 mol and watch the mass, volume and particle count all triple together.',
     'Switch to “Water recipe” and raise Oxygen past half of Hydrogen. Hydrogen runs out first and extra oxygen is left over.',
   ],
+  predict: {
+    question: 'The scale shows 1 mole of water weighing about 18 grams. You swap in 1 mole of gold. What will the scale show?',
+    options: ['The same 18 grams, since a mole is a fixed amount', 'About eleven times more than the water', 'Less, because the gold block is so much smaller'],
+    answer: 1,
+    check: 'Keep Amount at 1.0 mol, switch Substance from Water to Gold, and read Mass on scale.',
+    explain: 'A mole is a count of particles, not a weight. Each gold atom is about eleven times heavier than a water molecule, so the same count weighs about 197 grams instead of 18.',
+  },
+  quiz: [
+    {
+      q: 'Just over a tablespoon of water holds one mole of water molecules. Roughly how many molecules is that?',
+      options: ['About 6 followed by 23 zeros', 'About eight billion, like people on Earth', 'About six hundred thousand'],
+      answer: 0,
+      why: 'One mole is about 6 × 10²³ particles: 6 followed by 23 zeros. Water molecules are so tiny that this vast number fits in about 18 grams of water.',
+    },
+    {
+      q: 'At room temperature, one balloon holds a mole of hydrogen and another holds a mole of oxygen. How do their sizes compare?',
+      options: ['The oxygen balloon is far bigger, as oxygen is heavier', 'The hydrogen balloon is bigger, as hydrogen is lighter', 'They are about the same size, roughly 24 litres each'],
+      answer: 2,
+      why: 'At room temperature and normal air pressure, one mole of almost any gas fills about 24 litres, whether it is light hydrogen or heavy oxygen. The number of particles sets the volume, not their weight.',
+    },
+    {
+      q: 'A fuel cell in a bus combines 2 moles of hydrogen with every mole of oxygen. It gets 10 moles of hydrogen and 6 of oxygen. Which runs out first?',
+      options: ['Oxygen, because there is less of it', 'Hydrogen, because it is needed twice over', 'Both run out at the same moment'],
+      answer: 1,
+      why: 'Ten moles of hydrogen need only 5 moles of oxygen. Hydrogen runs out first, so it is the limiting reactant, and 1 mole of oxygen is left over. The recipe ratio decides, not which pile is smaller.',
+    },
+  ],
   sources: [
     { title: 'OpenStax Chemistry 2e, ch. 3 — Composition of Substances and Solutions', url: 'https://openstax.org/books/chemistry-2e/pages/3-introduction' },
     { title: 'OpenStax Chemistry 2e, ch. 4 — Stoichiometry of Chemical Reactions', url: 'https://openstax.org/books/chemistry-2e/pages/4-introduction' },

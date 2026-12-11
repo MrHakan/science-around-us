@@ -98,6 +98,33 @@ export default {
     'Click “1st quarter” to put the Moon at right angles to the Sun: the Sun’s pull works against the Moon, making a small neap tide.',
     'Switch off “Show Sun’s tidal pull” to compare the combined ocean bulge with the Sun’s smaller dashed oval.',
   ],
+  predict: {
+    question: 'From Earth the Moon looks like a thin crescent. Seen from far above, how much of the Moon is lit by the Sun?',
+    options: ['Just the crescent; Earth’s shadow covers the rest', 'Half of it: the side that faces the Sun', 'Almost none, as it sits between us and the Sun'],
+    answer: 1,
+    check: 'Click “Reset” for a crescent at day 4.5, then compare the Moon in the top-down view with “Moon seen from Earth”.',
+    explain: 'The top-down view always shows half the Moon lit, on the side facing the Sun. The phase is how much of that lit half faces Earth. Earth’s shadow plays no part.',
+  },
+  quiz: [
+    {
+      q: 'The Moon goes round Earth every month. Why is there not a lunar eclipse at every full moon?',
+      options: ['The Moon’s tilted orbit usually carries it past Earth’s shadow', 'Earth’s shadow is too short to reach the Moon most months', 'Lunar eclipses only happen in winter, when nights are long'],
+      answer: 0,
+      why: 'The Moon’s orbit is tilted by about 5 degrees compared with Earth’s path round the Sun. Most months, the full moon passes just above or below Earth’s shadow, so no eclipse happens.',
+    },
+    {
+      q: 'On a coast with two tides a day, high tide comes at 8:00 in the morning. When is the next high tide?',
+      options: ['At about 8:00 tomorrow morning', 'At about 8:25 this evening', 'At exactly 8:00 this evening'],
+      answer: 1,
+      why: 'Earth spins beneath two tidal bulges, but the Moon moves on along its orbit meanwhile. So high tides come about 12 hours and 25 minutes apart, not exactly 12 hours.',
+    },
+    {
+      q: 'Tides along a coast are biggest around new moon and full moon. Why?',
+      options: ['The Moon is always closest to Earth at those times', 'The Moon pulls harder when its face is fully lit', 'The Sun and Moon line up, so their pulls add together'],
+      answer: 2,
+      why: 'At new and full moon, the Sun, Earth and Moon line up. The Sun’s tidal pull, about 46 percent of the Moon’s, adds to it and makes spring tides. At quarter moons the pulls partly cancel.',
+    },
+  ],
   sources: [
     { title: 'OpenStax Astronomy 2e, section 4.5 — Phases and Motions of the Moon', url: 'https://openstax.org/books/astronomy-2e/pages/4-5-phases-and-motions-of-the-moon' },
     { title: 'OpenStax Astronomy 2e, section 4.6 — Ocean Tides and the Moon', url: 'https://openstax.org/books/astronomy-2e/pages/4-6-ocean-tides-and-the-moon' },
@@ -195,6 +222,7 @@ export default {
         const newDay = clamp((ang / TAU) * SYNODIC, 0, 29.5);
         daySlider.set(Math.round(newDay * 10) / 10);
       },
+      keys: () => [{ item: 'moon', x: orbitGeom.moonX, y: orbitGeom.moonY, label: 'Moon' }],
     });
 
     function drawOrbitView(ctx, c, x0, y0, ow, oh, theta, t) {

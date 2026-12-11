@@ -108,6 +108,33 @@ export default {
     'Switch Enzyme to “Pepsin (pH 2)”, then click “Stomach (pH 2)”. Stomach acid activates pepsin while shutting down saliva’s amylase.',
     'Switch on “Blocker molecule (inhibitor)” and watch red triangles plug active sites and cut the product rate.',
   ],
+  predict: {
+    question: 'You heat the enzymes from 37 °C to 75 °C. Molecules now move much faster. What happens to the reaction?',
+    options: ['It speeds up, as molecules collide more often', 'It stops, as the enzymes lose their shape', 'It speeds up at first, then levels off'],
+    answer: 1,
+    check: 'Click “Boil (75 °C)”, then watch the enzyme shapes and the Working speed readout.',
+    explain: 'Heat makes molecules move faster, but above about 37 °C it also shakes the enzymes’ folds apart. The active site is lost, so substrates cannot dock and new products stop forming.',
+  },
+  quiz: [
+    {
+      q: 'You chew a piece of plain bread for thirty seconds, and it starts to taste faintly sweet. Why?',
+      options: ['An enzyme in saliva splits starch into sugars', 'Your tongue tastes better the longer you chew', 'Warmth in your mouth melts the starch into sugar'],
+      answer: 0,
+      why: 'Saliva contains amylase, an enzyme that splits starch into smaller sugars. Without the enzyme, this reaction would crawl far too slowly to taste.',
+    },
+    {
+      q: 'Pepsin digests protein in your stomach, but it stops working once food moves on into the small intestine. Why?',
+      options: ['It is used up after one reaction, like fuel', 'Its shape suits stomach acid near pH 2, not the alkaline gut', 'It has already been killed by the stomach acid'],
+      answer: 1,
+      why: 'Each enzyme is tuned to the acidity of its organ. Pepsin works best near pH 2. In the alkaline small intestine its active site changes and it stops working, while trypsin, which peaks near pH 8, takes over.',
+    },
+    {
+      q: 'Some medicines contain a molecule shaped much like an enzyme’s real target. How can that slow the enzyme down?',
+      options: ['It kills the enzyme, the way bleach kills germs', 'It uses up the enzyme, so the body must make more', 'It sits in the pocket, so the real target cannot get in'],
+      answer: 2,
+      why: 'A competitive inhibitor looks enough like the real substrate to sit in the active site without reacting. While it fills the pocket, genuine substrates cannot bind, so the reaction slows.',
+    },
+  ],
   sources: [
     { title: 'OpenStax Biology 2e, ch. 6 — Metabolism', url: 'https://openstax.org/books/biology-2e/pages/6-introduction' },
     { title: 'OpenStax Chemistry 2e, ch. 12 — Kinetics', url: 'https://openstax.org/books/chemistry-2e/pages/12-introduction' },

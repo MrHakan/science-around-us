@@ -74,6 +74,33 @@ export default {
     'Click “Flip poles” and push the magnet through again. The positive and negative spikes swap places.',
     'Switch to “AC generator” and double the coil turns or motion speed to watch the voltage wave grow taller.',
   ],
+  predict: {
+    question: 'The magnet sits still, right in the middle of the coil, where the magnetic flux is highest. What does the voltmeter show?',
+    options: ['A steady, high voltage', 'A small voltage that slowly fades', 'Zero voltage'],
+    answer: 2,
+    check: 'Click “Stop” to park the magnet inside the coil, then read Induced voltage and watch the meter needle.',
+    explain: 'The flux stays high, but it is not changing, so the voltage is zero. Voltage appears only while the magnet moves, and faster motion makes a taller spike.',
+  },
+  quiz: [
+    {
+      q: 'You wind a coil with twice as many loops and push the same magnet through it at the same speed. What happens to the voltage?',
+      options: ['It stays the same, as the magnet has not changed', 'It doubles, because each loop adds its own push', 'It halves, because the longer wire resists more'],
+      answer: 1,
+      why: 'Every loop of wire feels the same changing magnetic flux, and their voltages add up. Double the turns and the voltage doubles. Moving the magnet twice as fast doubles it too.',
+    },
+    {
+      q: 'Pushing a magnet into a coil feels slightly harder when the coil’s ends are joined into a loop. Why?',
+      options: ['The induced current makes a field that pushes back', 'Copper wire is magnetic and grips the magnet', 'Friction from the wire rubs against the magnet'],
+      answer: 0,
+      why: 'The current in the closed loop makes its own magnetic field, which opposes the change. Your hand does extra work, and that work becomes electrical energy in the wire.',
+    },
+    {
+      q: 'Power lines carry electricity at hundreds of thousands of volts, but your wall socket gives far less. What lowers the voltage?',
+      options: ['Long cables use up most of the voltage on the way', 'A battery bank near your home stores the extra', 'Transformers, which work only with changing current'],
+      answer: 2,
+      why: 'In a transformer, the changing field from one coil induces a voltage in a second coil, scaled by their ratio of turns. It needs a changing current, which is one reason grids use alternating current.',
+    },
+  ],
   sources: [
     { title: 'OpenStax University Physics Vol. 2, ch. 13 — Electromagnetic Induction', url: 'https://openstax.org/books/university-physics-volume-2/pages/13-introduction' },
     { title: 'OpenStax University Physics Vol. 2, ch. 11 — Magnetic Forces and Fields', url: 'https://openstax.org/books/university-physics-volume-2/pages/11-introduction' },
@@ -95,6 +122,7 @@ export default {
     let pushAnim = null;   // { from, to, elapsed, duration }
     let dragging = false;
     let dragTargetX = magX;
+    let nudgeT = 0;        // s left of a keyboard step's hold
 
     let flux = 0;          // Wb (single-turn flux)
     let emf = 0;           // V
@@ -134,6 +162,10 @@ export default {
 
     function step(dt) {
       const safeDt = clamp(dt, 1 / 240, 0.05);
+      if (nudgeT > 0) {
+        nudgeT -= safeDt;
+        if (nudgeT <= 0) dragging = false;
+      }
       if (mode === 'drag') {
         const prevX = magX;
         if (dragging) {
@@ -501,15 +533,22 @@ export default {
         if (sx >= 10 && sx <= L.stageW && Math.abs(sy - L.coilCy) <= 32) return 'magnet';
         return null;
       },
-      move(_, sx) {
+      move(item, sx) {
         const L = layout(view.w, view.h);
         dragging = true;
         pushAnim = null;
         if (speedHz > 0) speedSlider.set(0);
         dragTargetX = clamp((sx - L.coilCx) / L.pxPerM, -TRACK_LIM, TRACK_LIM);
+        // A keyboard step holds the magnet briefly, so the loop sees the motion and the meter kicks.
+        nudgeT = item === 'nudge' ? 0.12 : 0;
       },
-      end() {
-        dragging = false;
+      end(item) {
+        if (item !== 'nudge') dragging = false;
+      },
+      keys() {
+        if (mode !== 'drag') return [];
+        const L = layout(view.w, view.h);
+        return [{ item: 'nudge', x: L.coilCx + magX * L.pxPerM, y: L.coilCy, label: 'Bar magnet' }];
       },
     });
 
