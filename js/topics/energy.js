@@ -39,37 +39,57 @@ export default {
   id: 'energy',
   title: 'Energy is conserved',
   field: 'physics',
+  simple: [
+    'Energy is a single number that tracks every kind of change, from lifting a bag to boiling water.',
+    'Energy is never created or destroyed. It only moves from one store to another, such as from height into speed or warmth.',
+    'You see this when a swing slows down, bicycle brakes get hot, or food fuels your muscles.',
+  ],
   sections: [
     {
-      title: 'A single currency for every change',
-      body: `<p>Lift a suitcase onto a shelf, boil a kettle, pedal a bicycle uphill or light a match: each involves a different kind of change, yet physics tracks all of them with one number called <span class="term">energy</span>, measured in joules (J). Energy is not a physical stuff you can hold in a jar; it is an accounting quantity that nature keeps strictly balanced through every process.</p>
-      <p>The rule is called <span class="term">conservation of energy</span>: the total amount of energy in an isolated system never increases and never shrinks. It only shifts from one store to another — from height into speed, from chemical bonds in food into muscle work, or from motion into warmth.</p>`,
+      title: 'One account for every change',
+      body: `<p>Lift a suitcase onto a shelf, boil a kettle, pedal a bicycle uphill, or light a match. Each event looks completely different. Yet physics tracks all of them with one number called <span class="term" data-def="A number that tracks how much change a system can cause, measured in joules.">energy</span>, measured in joules.</p>
+      <p>Energy is not a stuff you can hold in a jar. It is an accounting number that nature keeps strictly balanced through every change.</p>
+      <p>That rule is called <span class="term" data-def="The rule that total energy in an isolated system never grows or shrinks; it only changes form.">conservation of energy</span>. In an isolated system, the total amount never increases and never shrinks. It only shifts from one store to another — from height into speed, from food into muscle movement, or from motion into warmth.</p>`,
     },
     {
-      title: 'Height, motion, work and power',
-      body: `<p>Two mechanical stores are easy to see in the skate-park lab above. Lift an object of mass <i>m</i> to a height <i>h</i> against gravity and you store <span class="term">gravitational potential energy</span> equal to <i>mgh</i>. Let it go and gravity does <span class="term">work</span> (force multiplied by distance), turning that stored height into <span class="term">kinetic energy</span>, ½<i>mv</i>². Because speed is squared, doubling a car’s speed quadruples its kinetic energy — and roughly quadruples its braking distance.</p>
-      <p>How fast energy is transferred is called <span class="term">power</span>, measured in watts (1 watt = 1 joule per second). A 2000-watt kettle transfers 2000 joules every second into the water. Food labels use kilocalories (often written “Calories” with a capital C): 1 kilocalorie equals about 4184 joules, so a modest 500-kcal meal carries about 2.1 million joules — enough mechanical energy to lift a 70 kg person roughly 3 kilometres straight up if muscles were perfectly efficient.</p>`,
+      title: 'Height, speed, and moving energy',
+      body: `<p>Two easy-to-see stores appear in the skate-park lab above. Lift an object against gravity and you store <span class="term" data-def="Energy stored by lifting an object against gravity. Higher or heavier objects store more.">potential energy</span> in its height. Let it go and gravity does <span class="term" data-def="Energy transferred by a force pushing or pulling an object across a distance.">work</span>, turning that stored height into motion.</p>
+      <p>The energy of motion is called <span class="term" data-def="Energy an object has because it is moving. Faster or heavier objects have more.">kinetic energy</span>. Speed matters enormously here. Doubling a car’s speed makes its kinetic energy four times larger — and roughly quadruples its braking distance.</p>`,
     },
     {
-      title: 'Where “lost” energy actually goes',
-      body: `<p>Without friction, a skater released from the rim of a half-pipe glides down, turns every joule of potential energy into kinetic energy at the bottom, and climbs to the exact same height on the far side. Turn friction on, and each swing falls a little shorter until the skater comes to rest in the trough.</p>
-      <p>No energy has vanished. As the wheels rub against the track and bearings, ordered motion of the whole skater is broken up into random jiggling of atoms in the wheels and ramp — <span class="term">thermal energy</span>. The total bar in the chart never drops by a single joule; energy has merely spread into warmth that is far harder to gather back into useful motion.</p>`,
+      title: 'Where “lost” energy goes',
+      body: `<p>Without friction, a skater released from the rim of a half-pipe glides down, turns every joule of potential energy into kinetic energy at the bottom, and climbs to the exact same height on the far side.</p>
+      <p>Turn friction on, and each swing falls a little shorter until the skater comes to rest in the trough. Yet no energy has vanished.</p>
+      <p>As the wheels rub the track and bearings, the skater’s smooth motion breaks up into random jiggling of atoms in the wheels and ramp — <span class="term" data-def="Energy stored in the random jiggling of atoms, which we feel as warmth or heat.">thermal energy</span>. The total bar in the chart never drops by a single joule. Energy has spread into warmth that is much harder to turn back into useful motion.</p>`,
     },
     {
-      title: 'How do we know?',
+      title: 'Power and food energy',
+      body: `<p>How fast energy moves from one store to another is called <span class="term" data-def="How fast energy is transferred, measured in watts (one joule per second).">power</span>, measured in watts. One watt means one joule every second. A 2000-watt kettle transfers 2000 joules into the water every second.</p>
+      <p>Food labels use kilocalories, often written “Calories” with a capital C. One kilocalorie equals about 4184 joules. A modest 500-kilocalorie meal holds about 2.1 million joules — enough mechanical energy to lift a 70-kilogram person roughly 3 kilometres straight up if muscles were perfectly efficient.</p>`,
+    },
+    {
+      title: 'The formulas',
+      deeper: true,
+      body: `<p>Lifting a mass <i>m</i> to a height <i>h</i> stores gravitational potential energy equal to <i>mgh</i>, where <i>g</i> is gravity (about 9.8 m/s²). Gravity does work equal to force multiplied by distance as the object falls, turning that height into kinetic energy equal to ½<i>mv</i>².</p>
+      <p>Because speed is squared in ½<i>mv</i>², kinetic energy grows four times larger when speed doubles. The lab tracks these exact numbers along with thermal energy from friction so their sum stays constant.</p>`,
+    },
+    {
+      title: 'How we found out',
+      deeper: true,
       body: `<p>In the 1840s, the English brewer and physicist James Prescott Joule rigged falling lead weights to spin a brass paddle wheel submerged in an insulated tub of water. By measuring the tiny temperature rise of the water with a sensitive thermometer, Joule showed that a fixed amount of mechanical work always produced the exact same amount of heat — about 4.184 joules per calorie.</p>
       <p>In 1847 Hermann von Helmholtz unified Joule’s results with mechanics, chemistry and electricity into a single conservation law. Every experiment since — from steam engines to particle colliders — has confirmed it: whenever energy seemed to go missing, physicists eventually found an unseen form carrying it away, including the neutrino particle first proposed in 1930 to balance nuclear decay.</p>`,
     },
     {
       title: 'What the lab leaves out',
+      deeper: true,
       body: `<p>The lab keeps the skater glued to a smooth one-dimensional curve and models friction as a simple sliding drag, ignoring air resistance, wheel rotation, sound waves, and the cooling of the warmed track into the surrounding air. Even with those simplifications, the bookkeeping is exact: kinetic, potential and thermal energy always sum to the starting energy.</p>`,
     },
   ],
   everyday: [
     'Braking a bicycle turns the rider’s kinetic energy into heat in the brake pads and wheel rims.',
     'A playground swing climbs nearly as high on the far side as where you let go, losing a little height each arc to air drag and chain friction.',
-    'A hydroelectric dam turns stored gravitational potential energy of high reservoir water into kinetic energy in turbines and then into electrical energy.',
-    'A 500-kilocalorie lunch stores about 2.1 million joules of chemical energy that your body converts into movement and body warmth.',
+    'A hydroelectric dam turns stored potential energy of high reservoir water into spinning turbines and then into electricity.',
+    'A 500-kilocalorie lunch stores about 2.1 million joules of chemical energy that your body turns into movement and body warmth.',
   ],
   misconception: {
     wrong: 'Cars, appliances and living things use up energy until it is gone.',
@@ -80,10 +100,10 @@ export default {
     meaning: 'Total energy E equals kinetic energy (½mv²) plus gravitational potential energy (mgh) plus thermal energy from friction. Here m is mass, v is speed, g is about 9.8 m/s² and h is height.',
   },
   tryThis: [
-    'With friction at 0.00, drag the skater to 5 m and release: the skater reaches the exact dashed starting height on the far side, while kinetic and potential bars trade places.',
-    'Raise friction to 0.08: watch the thermal bar climb steadily while the total energy bar stays flat.',
-    'Switch the track to “Double dip” and release the skater below 4 m, then above 4 m: the skater can only clear the 4 m middle hill if starting energy exceeds mgh at the crest.',
-    'Double the mass slider while watching the chart: every energy bar doubles, yet the skater’s motion along the track stays the same.',
+    'Watch the skater swing with friction at 0.00. Kinetic and potential bars trade places while the total energy bar stays flat.',
+    'Raise “Track friction” to 0.08. Watch the thermal bar climb as the skater slows down, while total energy still stays level.',
+    'Switch “Track shape” to “Double dip” and drag the skater below 4 m, then above 4 m. Only starts above 4 m clear the middle hill.',
+    'Double “Skater mass”. Every energy bar doubles in height, yet the skater moves along the track in the exact same way.',
   ],
   sources: [
     { title: 'OpenStax University Physics Vol. 1, ch. 8 — Potential Energy and Conservation of Energy', url: 'https://openstax.org/books/university-physics-volume-1/pages/8-introduction' },
@@ -229,7 +249,7 @@ export default {
     });
 
     const fricSlider = lab.slider({
-      label: 'Track friction (μ)',
+      label: 'Track friction',
       min: 0,
       max: 0.25,
       step: 0.01,
@@ -293,14 +313,14 @@ export default {
     ]);
 
     const out = lab.readouts([
-      { key: 'ke', label: 'Kinetic (½mv²)' },
-      { key: 'pe', label: 'Potential (mgh)' },
-      { key: 'th', label: 'Thermal (heat)' },
+      { key: 'ke', label: 'Kinetic (motion)' },
+      { key: 'pe', label: 'Potential (height)' },
+      { key: 'th', label: 'Thermal (warmth)' },
       { key: 'tot', label: 'Total energy' },
       { key: 'spd', label: 'Speed' },
     ]);
 
-    lab.caption('Drag the skater to any starting height on the track and release. Notice how total energy stays level even when friction turns motion into heat.');
+    lab.caption('A skater glides along a curved track beside live energy bars (in kilojoules). Drag the skater to any starting height and watch total energy stay level even with friction.');
 
     function regions() {
       const { w, h } = view;
@@ -310,7 +330,7 @@ export default {
         const chartRect = { x: 44, y: trackRect.y + trackRect.h + 44, w: w - 58, h: h - (trackRect.y + trackRect.h + 70) };
         return { stacked, trackRect, chartRect };
       }
-      const chartW = Math.round(clamp(w * 0.31, 148, 210));
+      const chartW = Math.round(clamp(w * 0.35, 178, 228));
       const trackRect = { x: 42, y: 34, w: w - chartW - 68, h: h - 68 };
       const chartRect = { x: trackRect.x + trackRect.w + 42, y: 34, w: chartW - 14, h: h - 68 };
       return { stacked, trackRect, chartRect };
@@ -404,7 +424,7 @@ export default {
         ctx.stroke();
         ctx.setLineDash([]);
         ctx.globalAlpha = 1;
-        label(ctx, `h₀ = ${fmt(startHeight, 1, 'm')}`, tr.x + tr.w, startSy - 5, {
+        label(ctx, `Start ${fmt(startHeight, 1, 'm')}`, tr.x + tr.w, startSy - 5, {
           color: c.good,
           size: 11,
           align: 'right',
@@ -488,14 +508,14 @@ export default {
       ctx.restore();
 
       // Current height indicator below track
-      label(ctx, `h = ${fmt(e.h, 2, 'm')} · v = ${fmt(Math.abs(vs), 1, 'm/s')}`, tr.x, tr.y + tr.h + 20, {
+      label(ctx, `Height ${fmt(e.h, 1, 'm')} · Speed ${fmt(Math.abs(vs), 1, 'm/s')}`, tr.x, tr.y + tr.h + 20, {
         color: c.muted,
         size: 11,
         font: 'mono',
       });
 
       // --- Energy Bar Chart ---
-      label(ctx, 'Energy stores (kJ)', cr.x, cr.y - 10, { color: c.muted, size: 11, weight: 600 });
+      label(ctx, 'Energy (kilojoules)', cr.x, cr.y - 10, { color: c.muted, size: 11, weight: 600 });
 
       const yMaxJ = Math.max(MAX_BAR_ENERGY, totalEnergy * 1.05);
       const maxKJ = Math.ceil(yMaxJ / 1000);
@@ -536,10 +556,11 @@ export default {
       ctx.stroke();
       ctx.restore();
 
+      const tightBars = cr.w < 190;
       const bars = [
-        { name: stacked ? 'Kin' : 'Kinetic', val: e.ke, color: c.accent },
-        { name: stacked ? 'Pot' : 'Pot.', val: e.pe, color: c.good },
-        { name: stacked ? 'Heat' : 'Therm.', val: e.th, color: c.hot },
+        { name: tightBars ? 'Motion' : 'Kinetic', val: e.ke, color: c.accent },
+        { name: tightBars ? 'Height' : 'Potential', val: e.pe, color: c.good },
+        { name: tightBars ? 'Heat' : 'Thermal', val: e.th, color: c.hot },
         { name: 'Total', val: e.tot, color: c.ink },
       ];
 
