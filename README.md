@@ -1,17 +1,22 @@
 # Around Us — the science of everything around you
 
-An interactive field guide to the ideas from physics, chemistry and biology that explain most of what
-you see in a day: why things fall, float, cool, burn, rust, glow, grow, get sick and get better.
-Every idea has its own page with a hands-on lab.
+An interactive field guide to the ideas from physics, chemistry, biology and Earth science that explain
+most of what you see in a day: why things fall, float, cool, burn, rust, glow, grow, get sick and get
+better — and why there are seasons, tides, rain and earthquakes. Every idea has its own page with a
+hands-on lab, written for readers with no science background.
 
 **Live site:** https://mrhakan.github.io/science-around-us/
 
 ## What is inside
 
-- **34 ideas** in three fields — physics (13), chemistry (10), biology (11) — chosen by comparing the main
+- **56 ideas** in four fields — physics (19), chemistry (14), biology (16), Earth & space (7) — chosen by comparing the main
   "big ideas of science" frameworks (Harlen's *Big Ideas of Science Education*, the NGSS core ideas,
   Atkins' *Galileo's Finger*, the AP course frameworks, Project 2061 and Feynman). The research and the brief
   for every page are in [`docs/curriculum.md`](docs/curriculum.md).
+- **Start with the basics**: 17 foundation ideas in an order where each needs only the ones before it.
+- **Plain words first**: every page opens with three plain sentences, then the lab, then a short
+  explanation. Technical words explain themselves on hover or tap; history, formulas and the fine print sit
+  in a folded "Go deeper" box.
 - **A lab on every page**: a small, honest simulation (particles, orbits, circuits, cells, populations…)
   with controls and live readouts, plus "Try this" prompts.
 - **Everyday questions** that lead into the ideas ("Why does a steel ship float?", "Why is the sky blue?").
