@@ -19,59 +19,75 @@ export default {
   id: 'equilibrium',
   title: 'Dynamic equilibrium',
   field: 'chemistry',
+  simple: [
+    'Many chemical reactions run both ways at once: starting molecules turn into products while products turn back again.',
+    'At equilibrium the forward and reverse speeds match, so overall amounts stop changing even though molecules keep flipping.',
+    'Disturb a settled reaction — by adding ingredients, removing products or changing temperature — and it shifts to counter the push.',
+  ],
   sections: [
     {
       title: 'Reactions that run both ways',
-      body: `<p>Many chemical reactions do not go strictly to completion. Instead, they are <span class="term">reversible</span>: reactants A turn into products B at the same time as B turns back into A. Chemists write them with a double harpoon arrow, A ⇌ B.</p>
-      <p>Start with a flask holding only A. At first, the forward reaction runs briskly because A is abundant, while the reverse reaction has not started because there is no B yet. As A is used up, the forward rate slows down. As B builds up, the reverse rate speeds up. Eventually the two speeds meet.</p>`,
+      body: `<p>Picture a sealed bottle of fizzy water sitting on a table. Gas bubbles escape into the space at the top while gas from that space dissolves back into the drink.</p>
+      <p>Many chemical reactions work the same way. They are <span class="term" data-def="A reaction that can run both forward (making products) and backward (turning products back into reactants).">reversible</span>: reactants turn into products at the same time as products turn back into reactants.</p>
+      <p>Imagine starting with a box full of reactants and no product yet. At first the forward reaction runs fast while the reverse reaction has not started. As reactants get used up, the forward speed slows down. As products build up, the reverse speed picks up, until the two speeds meet.</p>`,
     },
     {
       title: 'Balanced, not stopped',
-      body: `<p>Once the forward and reverse rates become equal, the amounts of A and B stop changing overall — yet the reaction has not stopped. Individual molecules keep switching back and forth every second; they simply convert in each direction at the same rate. That state is <span class="term">dynamic equilibrium</span>, like a shop where three customers walk in every minute and three walk out: the number of people inside stays steady even though the crowd keeps turning over.</p>
-      <p>At equilibrium, the ratio of products to reactants reaches a fixed number called the <span class="term">equilibrium constant</span> (<em>K</em>), which depends only on temperature. Chemists compare it with the current ratio, the <span class="term">reaction quotient</span> (<em>Q</em>). If <em>Q</em> &lt; <em>K</em>, the mixture makes more product; if <em>Q</em> &gt; <em>K</em>, it runs in reverse until <em>Q</em> = <em>K</em> again.</p>`,
+      body: `<p>Once the forward and reverse speeds match, the total amounts stop changing. Yet the reaction has not stopped at all. Individual molecules keep switching back and forth every second, in equal numbers each way.</p>
+      <p>Scientists call this state <span class="term" data-def="A steady balance where a forward reaction and its reverse reaction run at the same speed, so overall amounts stay constant.">dynamic equilibrium</span>. Think of a shop where three customers walk in every minute and three walk out. The number of people inside stays steady, even though the crowd keeps turning over.</p>
+      <p>At any given temperature, the settled mix always reaches the same ratio of products to reactants. That fixed number is the <span class="term" data-def="The fixed ratio of products to reactants once a reversible reaction settles at a given temperature.">equilibrium constant</span>. It does not have to be fifty-fifty — some reactions settle mostly as products, while others settle mostly as reactants.</p>`,
     },
     {
-      title: 'Le Chatelier’s principle',
-      body: `<p>In 1884, the French chemist Henry Louis Le Chatelier summarised how equilibria respond to interference: disturb a system at equilibrium and it shifts in the direction that partly counters the disturbance. There is nothing mysterious behind this — it follows directly from the rates.</p>
+      title: 'Push a balance, and it shifts back',
+      body: `<p>Disturb a reaction at equilibrium and it shifts in the direction that partly counters your push. Nothing mysterious is going on — it follows straight from the forward and reverse speeds.</p>
       <ul>
-        <li><strong>Add more reactant A</strong> — the forward rate jumps immediately because there is more A to react. Extra B forms until the reverse rate catches up at the same ratio <em>K</em>.</li>
-        <li><strong>Remove product B</strong> — the reverse rate drops, so the forward reaction outpaces it and replaces some of the missing B.</li>
-        <li><strong>Change temperature</strong> — unlike adding or removing matter, temperature changes <em>K</em> itself. For a reaction that releases heat in the forward direction (exothermic), warming pushes equilibrium backward toward reactants, while cooling shifts it forward toward products.</li>
+        <li><strong>Add more reactant</strong> — The forward speed jumps right away because there is more reactant to convert. Extra product forms until the reverse speed catches up and restores the same target ratio.</li>
+        <li><strong>Remove product</strong> — The reverse speed drops, so the forward reaction runs ahead and replaces some of the missing product.</li>
+        <li><strong>Change temperature</strong> — Unlike adding or removing matter, temperature changes the target ratio itself. For a reaction that releases heat in the forward direction, warming shifts the balance backward toward reactants, while cooling shifts it forward toward products.</li>
       </ul>`,
     },
     {
       title: 'Equilibrium in fertiliser, blood and oceans',
-      body: `<p>Reversible chemistry underpins both industry and life. The <span class="term">Haber–Bosch process</span> makes ammonia from air and hydrogen (N<sub>2</sub> + 3 H<sub>2</sub> ⇌ 2 NH<sub>3</sub> + heat), producing the nitrogen fertiliser that helps feed about half of the world’s population. Because the forward reaction releases heat, low temperatures give a higher equilibrium yield, yet at low temperatures the reaction runs far too slowly. Engineers compromise around 400–450 °C with high pressure, an iron catalyst, and continuous removal of ammonia so Le Chatelier’s principle keeps pulling the mixture forward.</p>
-      <p>Inside your body, haemoglobin binds oxygen in the lungs where oxygen concentration is high, and releases it in working muscles where oxygen is scarce — the same reversible equilibrium shifting in opposite directions. In both blood and Earth’s oceans, dissolved carbon dioxide sits in equilibrium with carbonic acid and bicarbonate ions, acting as a chemical buffer while gradually acidifying seawater as atmospheric CO<sub>2</sub> rises.</p>`,
+      body: `<p>Reversible chemistry powers both industry and life. Fertiliser plants turn nitrogen from air and hydrogen into ammonia, helping feed about half of the world’s population. Because making ammonia releases heat, low temperatures give a higher yield, yet run far too slowly. Engineers compromise around 400 to 450 °C with high pressure, an iron catalyst and continuous removal of ammonia so the balance keeps pulling forward.</p>
+      <p>Inside your body, haemoglobin binds oxygen in your lungs where oxygen is high, and releases it in working muscles where oxygen is scarce. It is the same reversible equilibrium shifting in opposite directions.</p>
+      <p>In both your blood and Earth’s oceans, dissolved carbon dioxide sits in equilibrium with carbonic acid and bicarbonate ions. That balance acts as a <span class="term" data-def="A mixture that resists sudden swings in acidity by shifting a reversible reaction.">chemical buffer</span>, though rising carbon dioxide in the air is gradually acidifying seawater.</p>`,
     },
     {
-      title: 'How do we know?',
+      title: 'Q, K and Le Chatelier’s principle',
+      deeper: true,
+      body: `<p>Chemists write reversible reactions with a double harpoon arrow, A ⇌ B. They compare the equilibrium constant (<em>K</em>) with the current ratio, called the <span class="term" data-def="The current ratio of products to reactants at any moment; when it equals the equilibrium constant, the mixture is at equilibrium.">reaction quotient</span> (<em>Q</em>). If <em>Q</em> &lt; <em>K</em>, the mixture makes more product; if <em>Q</em> &gt; <em>K</em>, it runs in reverse until <em>Q</em> = <em>K</em> again.</p>
+      <p>In 1884, the French chemist Henry Louis Le Chatelier summarised how settled mixtures counter disturbances — now known as Le Chatelier’s principle. In an <span class="term" data-def="A reaction that gives off heat as it runs forward.">exothermic</span> reaction such as the <span class="term" data-def="The industrial reversible reaction that combines nitrogen from air and hydrogen to make ammonia for fertiliser.">Haber–Bosch process</span> (N<sub>2</sub> + 3 H<sub>2</sub> ⇌ 2 NH<sub>3</sub> + heat), raising temperature lowers <em>K</em> and shifts equilibrium backward.</p>`,
+    },
+    {
+      title: 'How we found out',
+      deeper: true,
       body: `<p>In 1864, Norwegian scientists Cato Maximilian Guldberg and Peter Waage formulated the law of mass action, showing that equilibrium reflects a balance of opposing reaction rates. Later, isotopic labelling proved that settled mixtures are still active: inject a small trace of radioactive or heavy-isotope reactant into a system already at equilibrium, and although total concentrations never budge, the tagged atoms soon show up in the product. Fritz Haber received the 1918 Nobel Prize in Chemistry for turning ammonia equilibrium into a working industrial synthesis.</p>`,
     },
     {
       title: 'What the lab leaves out',
+      deeper: true,
       body: `<p>The model uses a simple one-to-one conversion (A ⇌ B), so pressure and container volume do not shift the balance as they do when the number of gas molecules changes (such as four gas molecules becoming two in the Haber process). It also chooses a moderate heat of reaction (−8 kJ/mol) and fast rate constants so the system settles within seconds using about a hundred particles, which adds small random fluctuations around <em>K</em> that would vanish in a real flask of 10<sup>23</sup> molecules.</p>`,
     },
   ],
   everyday: [
-    'A sealed bottle of fizzy water reaches equilibrium between dissolved CO₂ and the pressurised gas above it; opening the cap drops the pressure and sends gas fizzing out.',
+    'A sealed bottle of fizzy water reaches equilibrium between dissolved carbon dioxide and pressurised gas above it; opening the cap drops the pressure and sends gas fizzing out.',
     'Haemoglobin loads up with oxygen in your lungs and unloads it in oxygen-hungry muscles by shifting one reversible equilibrium.',
-    'In a closed jar with water at the bottom, evaporation and condensation run at equal rates once the air above reaches saturation.',
-    'Ammonia plants continuously cool and condense ammonia out of the gas stream to pull the Haber equilibrium toward more product.',
+    'In a closed jar with water at the bottom, evaporation and condensation run at equal rates once the air above is saturated.',
+    'Ammonia plants continuously cool and remove ammonia from the gas stream to pull the equilibrium toward more product.',
   ],
   misconception: {
     wrong: 'At chemical equilibrium, the reaction has stopped and reactants and products sit in equal 50–50 amounts.',
-    right: 'Equilibrium means the forward and reverse rates are equal, not that the reaction has stopped and not that concentrations are equal. K can favour products heavily or reactants heavily.',
+    right: 'Equilibrium means the forward and reverse speeds are equal, not that the reaction has stopped and not that amounts are 50–50. The ratio K can strongly favour products or reactants.',
   },
   relation: {
     formula: '<i>K</i> = [B]<sub>eq</sub> / [A]<sub>eq</sub> = <i>k</i><sub>f</sub> / <i>k</i><sub>r</sub>',
     meaning: 'At equilibrium, the ratio of product to reactant concentration equals the ratio of the forward and reverse rate constants k<sub>f</sub> and k<sub>r</sub>.',
   },
   tryThis: [
-    'Wait a few seconds at 300 K until [A] and [B] level out. Notice particles keep flashing as they switch both ways while the two rate arrows match.',
-    'Click “Add A (+30)” and watch Q drop below K on the gauge; the net reaction immediately shifts toward B until Q returns to K.',
-    'Click “Remove B (−30)” to see how pulling product out drives more A to convert — the strategy used in ammonia factories.',
-    'Raise temperature toward 500 K. Both reactions speed up, yet K falls below 1 so the exothermic reaction shifts back toward A.',
+    'Wait a few seconds at 27 °C until the two lines flatten out. Particles keep flashing both ways while both speed arrows match.',
+    'Click “Add A (+30)” and watch the dot drop below the target line; extra A turns into B until balance returns.',
+    'Click “Remove B (−30)” to see how taking product out pulls more A into B — the strategy used in ammonia factories.',
+    'Raise Temperature toward 227 °C (500 K). Both speeds rise, yet the target ratio K drops below 1 so the mix shifts back toward A.',
   ],
   sources: [
     { title: 'OpenStax Chemistry 2e, ch. 13 — Fundamental Equilibrium Concepts', url: 'https://openstax.org/books/chemistry-2e/pages/13-introduction' },
@@ -189,8 +205,8 @@ export default {
       max: 500,
       step: 5,
       value: tempK,
-      format: (v) => `${Math.round(v)} K (${Math.round(v - 273)} °C)`,
-      hint: 'A ⇌ B + heat (exothermic forward): warming lowers K.',
+      format: (v) => `${Math.round(v - 273)} °C (${Math.round(v)} K)`,
+      hint: 'Forward reaction releases heat: warming lowers the target ratio K.',
       onInput: (v) => {
         const ratio = Math.sqrt(v / Math.max(tempK, 1));
         tempK = v;
@@ -215,12 +231,12 @@ export default {
 
     const out = lab.readouts([
       { key: 'counts', label: 'Molecules (A / B)' },
-      { key: 'q', label: 'Quotient Q = [B]/[A]' },
-      { key: 'k', label: 'Constant K(T)' },
+      { key: 'q', label: 'Current ratio (B / A)' },
+      { key: 'k', label: 'Target ratio (K)' },
       { key: 'rates', label: 'Forward / reverse' },
     ]);
 
-    lab.caption('Particles move and switch between A (blue) and B (orange). At equilibrium, both rates match even as molecules keep flipping.');
+    lab.caption('Blue (A) and orange (B) molecules keep flipping back and forth. At equilibrium both speed arrows match even while particles keep switching.');
 
     function updateReadouts() {
       const { a, b } = countAB();
@@ -231,7 +247,7 @@ export default {
       out.set('counts', `${a} A · ${b} B`);
       out.set('q', qStr);
       out.set('k', fmt(K, 2));
-      out.set('rates', `${fmt(rf, 1)} / ${fmt(rr, 1)} s⁻¹`);
+      out.set('rates', `${fmt(rf, 1)} / ${fmt(rr, 1)} /s`);
     }
 
     function step(dt) {
@@ -268,7 +284,7 @@ export default {
       const oy = y + (boxAvailH - LY * s) / 2;
       const bw = LX * s, bh = LY * s;
 
-      label(ctx, 'A ⇌ B + heat', ox, oy - 5, { color: c.muted, size: 11, weight: 600 });
+      label(ctx, 'A (blue) ⇌ B (orange) + heat', ox, oy - 5, { color: c.muted, size: 11, weight: 600 });
 
       ctx.fillStyle = c.paper;
       ctx.fillRect(ox, oy, bw, bh);
@@ -365,12 +381,12 @@ export default {
       const { K } = constants(tempK);
       const Q = a === 0 ? 50 : b / a;
 
-      let status = 'At equilibrium (Q ≈ K)';
+      let status = 'Balanced (Q ≈ K)';
       let statusCol = c.good;
-      if (Q < K * 0.85) { status = 'Q < K · shifting toward B →'; statusCol = c.accent; }
-      else if (Q > K * 1.18) { status = 'Q > K · ← shifting toward A'; statusCol = c.cold; }
+      if (Q < K * 0.85) { status = 'Making B →'; statusCol = c.accent; }
+      else if (Q > K * 1.18) { status = '← Making A'; statusCol = c.cold; }
 
-      label(ctx, 'Balance: Q vs K', x, gy, { color: c.muted, size: 11, weight: 600 });
+      label(ctx, w < 260 ? 'Ratio vs target' : 'Ratio (B/A) vs target K', x, gy, { color: c.muted, size: 11, weight: 600 });
       label(ctx, status, x + w, gy, { color: statusCol, size: 11, align: 'right', weight: 600 });
 
       const barY = gy + 32;

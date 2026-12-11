@@ -30,56 +30,73 @@ export default {
   id: 'water',
   title: 'Molecules, polarity and water',
   field: 'chemistry',
+  simple: [
+    'A water molecule is bent like a boomerang, with a slightly negative side and a slightly positive side.',
+    'Those opposite sides pull neighbouring molecules together into a shifting web of weak links called hydrogen bonds.',
+    'That sticky web keeps water liquid at room temperature, calms coastal weather and makes frozen ice float.',
+  ],
   sections: [
     {
-      title: 'Shape decides whether a molecule is lopsided',
-      body: `<p>A water molecule (H<sub>2</sub>O) has two hydrogen atoms covalently bonded to one oxygen atom. You might expect them to line up straight (H–O–H), the way carbon dioxide (O=C=O) does. Instead, oxygen also carries two unshared “lone pairs” of outer electrons. Because all four electron pairs repel one another — a rule known as <span class="term">VSEPR</span> (valence-shell electron-pair repulsion) — they push the two hydrogen atoms into a bent shape with an angle of about 104.5°.</p>
-      <p>That bend changes everything. Oxygen pulls shared electrons much harder than hydrogen does (electronegativity 3.44 versus 2.20), so the oxygen end carries a slight negative charge (δ−) and the two hydrogens carry slight positive charges (δ+). In a straight molecule those pulls would cancel out; in bent water they add up, turning every molecule into a tiny electric <span class="term">dipole</span> — a <span class="term">polar molecule</span>.</p>`,
+      title: 'Why water is bent and lopsided',
+      body: `<p>Watch raindrops cling to a window or ice cubes float in a glass. Both happen because of the shape of a single water molecule.</p>
+      <p>Each water molecule has one oxygen atom joined to two hydrogen atoms. Instead of sitting in a straight line, the molecule bends at an angle of about 104.5 degrees, a little wider than the corner of a square.</p>
+      <p>Oxygen pulls on the shared electrons much harder than hydrogen does. That uneven tug leaves the oxygen side slightly negative and the two hydrogen sides slightly positive.</p>
+      <p>Because the molecule is bent, those pulls do not cancel out. Every water molecule acts like a tiny magnet with opposite ends. Chemists call a lopsided molecule like this a <span class="term" data-def="A molecule with a slightly positive end and a slightly negative end because its atoms share electrons unevenly.">polar molecule</span>.</p>`,
     },
     {
-      title: 'Hydrogen bonds: weak alone, mighty in crowds',
-      body: `<p>Because each water molecule has a positive side and a negative side, neighbouring molecules attract one another. The slightly positive hydrogen of one molecule tugs on the slightly negative oxygen of the next, forming a <span class="term">hydrogen bond</span>. A single hydrogen bond is only about 5 to 10 percent as strong as a covalent O–H bond inside the molecule, yet a glass of water contains an ever-shifting web of trillions of them.</p>
-      <p>The boiling-point chart reveals how dramatic that web is. Among the group 14 hydrides (CH<sub>4</sub>, SiH<sub>4</sub>, GeH<sub>4</sub>, SnH<sub>4</sub>), symmetric non-polar molecules simply boil at higher temperatures as they get heavier. Group 16 hydrides follow the same trend from H<sub>2</sub>Te (−2 °C) down to H<sub>2</sub>Se (−41 °C) and H<sub>2</sub>S (−60 °C). Extending that line predicts that lighter H<sub>2</sub>O should boil near −80 °C — yet it boils at 100 °C. Without hydrogen bonds, Earth’s oceans would be steam.</p>`,
+      title: 'Sticky links between neighbours',
+      body: `<p>Because each water molecule is a polar molecule, neighbours attract one another. The slightly positive hydrogen of one molecule tugs on the slightly negative oxygen of the next. This electrical attraction is a <span class="term" data-def="A weak pull between a slightly positive hydrogen atom on one molecule and a slightly negative atom, such as oxygen, on a neighbour.">hydrogen bond</span>.</p>
+      <p>One hydrogen bond is only about 5 to 10 percent as strong as the tight <span class="term" data-def="A strong chemical link formed when two atoms share electrons inside a molecule.">covalent bond</span> holding a water molecule together. Yet a glass of water holds trillions of hydrogen bonds that snap and reform every instant.</p>
+      <p>That shifting web makes water far harder to boil than similar molecules. Heavier chemical cousins of water boil far below freezing, at −60 °C or colder. Without hydrogen bonds, water would boil near −80 °C and Earth’s oceans would be steam. Instead, water boils at 100 °C.</p>`,
     },
     {
-      title: 'Ice floats, oceans calm climate, and salt dissolves',
-      body: `<p>Hydrogen bonding gives liquid water a list of unusual properties that life depends on:</p>
+      title: 'Why ice floats and salt dissolves',
+      body: `<p>Hydrogen bonds give water four unusual traits that life depends on:</p>
       <ul>
-        <li><strong>Ice floats</strong> — when water freezes, hydrogen bonds lock the molecules into an open hexagonal lattice with empty space inside the rings. Solid ice is about 9 percent less dense than liquid water, so ponds and polar seas freeze from the top down instead of turning solid from the bottom up.</li>
-        <li><strong>High heat capacity</strong> — warming water requires energy not only to speed molecules up, but also to bend and break hydrogen bonds. Oceans therefore soak up summer heat and release it slowly in winter, moderating coastal climates.</li>
-        <li><strong>Surface tension</strong> — surface molecules have no neighbours above them and pull inward tightly, letting water bead into drops and allowing pond skaters to walk across a stream.</li>
-        <li><strong>A versatile solvent</strong> — polar water molecules crowd around charged ions (such as Na<sup>+</sup> and Cl<sup>−</sup> in salt) and other polar molecules (such as sugars), pulling them apart while leaving non-polar oils separate (“like dissolves like”).</li>
+        <li><strong>Ice floats</strong> — When water freezes, hydrogen bonds lock the molecules into open six-sided rings with empty space inside. Solid ice is about 9 percent less dense than liquid water. Ponds and polar seas therefore freeze from the top down instead of turning solid from the bottom up.</li>
+        <li><strong>Oceans calm the climate</strong> — Warming water takes energy to speed molecules up and also to bend and break hydrogen bonds. This high <span class="term" data-def="The amount of heat needed to warm a substance. Water’s hydrogen bonds let it soak up a lot of heat without warming fast.">heat capacity</span> lets oceans soak up summer heat and release it slowly in winter, moderating coastal climates.</li>
+        <li><strong>Water beads into drops</strong> — Surface molecules have no neighbours above them, so they pull inward tightly. This <span class="term" data-def="The inward pull at a liquid’s surface that makes it act like a stretched skin.">surface tension</span> lets water form round drops and lets pond skaters walk across a stream.</li>
+        <li><strong>Salt and sugar dissolve easily</strong> — Polar water molecules crowd around charged salt particles and polar sugar molecules, pulling them apart. Non-polar oils have no charged ends for water to grab, so oil stays separate.</li>
       </ul>`,
     },
     {
-      title: 'How do we know?',
-      body: `<p>In 1920 Wendell Latimer and Worth Rodebush proposed the hydrogen bond to explain why water, ammonia and hydrogen fluoride behave so differently from heavier cousins in the same columns of the periodic table. X-ray studies in the 1920s by William Henry Bragg and William Barnes revealed the open, tetrahedral arrangement of oxygen atoms in ice. In 1933 John Desmond Bernal and Ralph Fowler worked out how the hydrogens sit in that lattice and used X-ray patterns of liquid water to show that the liquid keeps a broken, constantly rearranging version of the same network.</p>
-      <p>Today neutron scattering and ultrafast infrared lasers track individual hydrogen bonds in liquid water forming, stretching and snapping every few picoseconds.</p>`,
+      title: 'Why water bends, and the boiling-point trend',
+      deeper: true,
+      body: `<p>In H<sub>2</sub>O, oxygen shares two electron pairs with hydrogen and also carries two unshared “lone pairs” of outer electrons. All four electron pairs repel one another — a rule called <span class="term" data-def="Valence-shell electron-pair repulsion: electron pairs around an atom push apart as far as possible, setting a molecule’s shape.">VSEPR</span> (valence-shell electron-pair repulsion) — pushing the two hydrogens to about 104.5°. Straight carbon dioxide (O=C=O) has no lone pairs on carbon, so its opposing pulls cancel out.</p>
+      <p>Oxygen’s electronegativity is 3.44 versus hydrogen’s 2.20, giving oxygen a partial negative charge (δ−) and each hydrogen a partial positive charge (δ+). In bent water those pulls add up into an electric <span class="term" data-def="A pair of opposite electric charges separated by a small distance, such as the positive and negative ends of a polar molecule.">dipole</span>. That polarity lets water pull apart charged ions such as Na<sup>+</sup> and Cl<sup>−</sup> in table salt while excluding non-polar oils (“like dissolves like”).</p>
+      <p>The boiling-point chart compares two periodic-table families. Group 14 hydrides (CH<sub>4</sub> at −161.5 °C, SiH<sub>4</sub> at −112 °C, GeH<sub>4</sub> at −88 °C, SnH<sub>4</sub> at −52 °C) are symmetric and non-polar, boiling higher as they get heavier. Group 16 hydrides follow the same trend from H<sub>2</sub>Te (−2 °C) down to H<sub>2</sub>Se (−41 °C) and H<sub>2</sub>S (−60 °C), predicting H<sub>2</sub>O near −80 °C rather than 100 °C.</p>`,
+    },
+    {
+      title: 'How we found out',
+      deeper: true,
+      body: `<p>In 1920 Wendell Latimer and Worth Rodebush proposed the hydrogen bond to explain why water, ammonia and hydrogen fluoride behave so differently from heavier cousins in the same columns of the periodic table. X-ray studies in the 1920s by William Henry Bragg and William Barnes revealed the open, tetrahedral arrangement of oxygen atoms in ice.</p>
+      <p>In 1933 John Desmond Bernal and Ralph Fowler worked out how the hydrogens sit in that lattice and used X-ray patterns of liquid water to show that the liquid keeps a broken, constantly rearranging version of the same network. Today neutron scattering and ultrafast infrared lasers track individual hydrogen bonds in liquid water forming, stretching and snapping every few picoseconds.</p>`,
     },
     {
       title: 'What the lab leaves out',
+      deeper: true,
       body: `<p>The particle simulation lives in two flat dimensions, where frozen water forms a flat hexagonal ring lattice with up to three hydrogen bonds per interior molecule rather than three-dimensional ice’s tetrahedral four-neighbour network. Real molecules tumble and swap hydrogen bonds trillions of times a second rather than at slow, watchable speeds. The density readout reports real three-dimensional water values so the numbers stay accurate while the 2-D chamber illustrates the open-lattice expansion visually.</p>`,
     },
   ],
   everyday: [
-    'Ice cubes bob at the top of a glass — and a frozen lake insulates fish underneath — because frozen water’s open lattice is about 9 percent less dense than liquid water.',
-    'A full water bottle left in a freezer can crack as the expanding ice lattice pushes outward.',
-    'Coastal cities have milder summers and winters than inland towns at the same latitude because ocean water absorbs and releases huge amounts of heat.',
-    'Salad dressing separates into oil and vinegar because polar water molecules stick to one another and squeeze non-polar oil molecules out.',
+    'Ice cubes float in a glass — and a frozen lake shelters fish underneath — because frozen water’s open rings are about 9 percent less dense than liquid water.',
+    'A full water bottle left in a freezer can crack as the expanding ice pushes outward.',
+    'Coastal cities have milder summers and winters than inland towns at the same latitude because oceans soak up and release huge amounts of heat.',
+    'Salad dressing separates into oil and vinegar because polar water molecules stick together and squeeze non-polar oil out.',
   ],
   misconception: {
     wrong: 'Boiling water breaks the water molecules themselves into hydrogen and oxygen gas.',
-    right: 'Boiling breaks the weaker hydrogen bonds between neighbouring water molecules; each H₂O molecule stays intact as steam.',
+    right: 'Boiling only breaks the weaker hydrogen bonds between neighbouring water molecules; each H₂O molecule stays intact as steam.',
   },
   relation: {
     formula: '<i>ρ</i><sub>ice</sub> ≈ 0.917 g/cm³ &nbsp;&lt;&nbsp; <i>ρ</i><sub>water (4 °C)</sub> ≈ 1.000 g/cm³',
     meaning: 'Liquid water reaches its highest density near 4 °C as the open ice lattice collapses into tighter packing; freezing expands the volume by about 9 percent.',
   },
   tryThis: [
-    'Click “Ice (−10 °C)” and watch the water molecules lock into open six-sided rings while the liquid level rises.',
-    'Switch to “Room (20 °C)”. The rings collapse into a denser, shifting crowd whose hydrogen bonds constantly break and reform.',
-    'Push Temperature past 100 °C (or click “Steam”). Hydrogen bonds drop near zero as molecules fly freely across the box.',
-    'Look at the boiling-point chart as you drag Temperature across 20 °C: H₂O is the only one of the eight hydrides that is still liquid at room temperature.',
+    'Click “Ice (−10 °C)” and watch the water molecules lock into open six-sided rings while the level gauge rises.',
+    'Click “Room (20 °C)”. The rings collapse into a denser, shifting crowd whose hydrogen bonds keep breaking and reforming.',
+    'Click “Steam (110 °C)” or drag Temperature past 100 °C. Hydrogen bonds drop near zero as molecules fly freely.',
+    'At 20 °C, check the boiling-point chart: water (H₂O) is the only one of the eight molecules that stays liquid.',
   ],
   sources: [
     { title: 'OpenStax Chemistry 2e, ch. 10 — Liquids and solids', url: 'https://openstax.org/books/chemistry-2e/pages/10-introduction' },
@@ -359,29 +376,29 @@ export default {
     });
 
     lab.toggle({
-      label: 'Show δ+ / δ− dipoles',
+      label: 'Show + and − ends',
       value: showDipoles,
       onChange: (v) => { showDipoles = v; draw(); },
     });
 
     lab.buttons([
       { label: 'Ice (−10 °C)', onClick: () => tempSlider.set(-10) },
-      { label: 'Dense (4 °C)', onClick: () => tempSlider.set(4) },
-      { label: 'Steam (110 °C)', onClick: () => tempSlider.set(110) },
+      { label: 'Densest (4 °C)', onClick: () => tempSlider.set(4) },
       { label: 'Room (20 °C)', kind: 'primary', onClick: () => tempSlider.set(20) },
+      { label: 'Steam (110 °C)', onClick: () => tempSlider.set(110) },
     ]);
 
     const out = lab.readouts([
-      { key: 'phase', label: 'Water phase' },
-      { key: 'density', label: 'Real density' },
-      { key: 'hbonds', label: 'Avg H-bonds / molecule' },
-      { key: 'anomaly', label: 'H₂O vs H₂S boiling pt' },
+      { key: 'phase', label: 'State of water' },
+      { key: 'density', label: 'Water density' },
+      { key: 'hbonds', label: 'Hydrogen bonds / molecule' },
+      { key: 'anomaly', label: 'Boiling point vs H₂S' },
     ]);
 
     const caption = lab.caption('');
 
     function syncReadouts() {
-      const phase = tempC < 0 ? 'Ice (open lattice)' : tempC >= 100 ? 'Steam (gas)' : 'Liquid water';
+      const phase = tempC < 0 ? 'Ice (open rings)' : tempC >= 100 ? 'Steam (gas)' : 'Liquid water';
       const dens = realWaterDensity(tempC);
       out.set('phase', phase);
       out.set('density', tempC >= 100 ? '~0.0006 g/cm³' : `${fmt(dens, 3, 'g/cm³')}`);
@@ -389,11 +406,11 @@ export default {
       out.set('anomaly', '100 °C vs −60 °C (+160 °C)');
 
       if (tempC < 0) {
-        caption.set('Below 0 °C: hydrogen bonds lock water into an open six-sided ring lattice — about 9 % less dense than liquid water.');
+        caption.set('Below 0 °C: hydrogen bonds lock water into open six-sided rings, making ice about 9 % less dense than liquid water.');
       } else if (tempC >= 100) {
-        caption.set('Above 100 °C: thermal motion breaks the hydrogen-bond web and intact H₂O molecules fly apart as steam.');
+        caption.set('Above 100 °C: fast motion breaks the hydrogen bonds and intact water molecules fly apart as steam.');
       } else {
-        caption.set(`At ${Math.round(tempC)} °C: H₂O is the only hydride in the chart that stays liquid. Drag any molecule to break and reform its hydrogen bonds.`);
+        caption.set(`At ${Math.round(tempC)} °C: water (H₂O) is the only molecule on the chart still liquid. Drag any molecule to break and reform its bonds.`);
       }
     }
 
@@ -493,7 +510,7 @@ export default {
       const pw = Math.max(80, rect.w - padL - padR);
       const ph = Math.max(100, rect.h - padT - padB);
 
-      label(ctx, 'Boiling points: why H₂O breaks the trend', rect.x + 2, rect.y + 13, {
+      label(ctx, 'Boiling points: water breaks the trend', rect.x + 2, rect.y + 13, {
         color: c.ink, size: 12, weight: 600,
       });
       const selItem = [...GROUP16, ...GROUP14].find((d) => d.formula === selectedMol) || GROUP16[0];
@@ -523,11 +540,11 @@ export default {
         const yy = my(t);
         label(ctx, `${t}°`, px - 6, yy + 4, { color: c.muted, size: 11, align: 'right', font: 'mono' });
       }
-      // X-axis period labels
+      // X-axis periodic-table row labels
       for (const p of [2, 3, 4, 5]) {
-        label(ctx, `P${p}`, mx(p), py + ph + 15, { color: c.muted, size: 11, align: 'center', font: 'mono' });
+        label(ctx, `Row ${p}`, mx(p), py + ph + 15, { color: c.muted, size: 11, align: 'center', font: 'mono' });
       }
-      label(ctx, 'Period (heavier →)', px + pw, py + ph + 28, { color: c.faint, size: 11, align: 'right' });
+      label(ctx, 'Periodic-table row (heavier →)', px + pw, py + ph + 28, { color: c.faint, size: 11, align: 'right' });
 
       // Live current temperature horizontal line
       const yT = my(clamp(tempC, -180, 125));
@@ -540,7 +557,7 @@ export default {
       ctx.lineTo(px + pw, yT);
       ctx.stroke();
       ctx.restore();
-      label(ctx, `T = ${Math.round(tempC)} °C`, px + pw - 2, yT - 5, {
+      label(ctx, `Now: ${Math.round(tempC)} °C`, px + pw - 2, yT - 5, {
         color: tempC < 0 ? c.cold : tempC >= 100 ? c.hot : c.good, size: 11, align: 'right', font: 'mono', weight: 600,
       });
 
@@ -589,7 +606,7 @@ export default {
       const frozen = tempC < 0;
       const gas = tempC >= 100;
 
-      label(ctx, frozen ? 'Ice · open hexagonal ring lattice' : gas ? 'Steam · hydrogen bonds broken' : 'Liquid water · shifting H-bond web', box.ox, rect.y + 13, {
+      label(ctx, frozen ? 'Ice · open six-sided rings' : gas ? 'Steam · bonds broken' : 'Liquid water · shifting bonds', box.ox, rect.y + 13, {
         color: c.ink, size: 12, weight: 600,
       });
 
@@ -691,7 +708,7 @@ export default {
       }
 
       // Tiny legend under chamber
-      label(ctx, 'Red = O (δ−) · White = H (δ+) · 104.5° bend', box.ox, box.oy + box.bh + 13, {
+      label(ctx, 'Red = oxygen (−) · White = hydrogen (+) · dashed = H-bond', box.ox, box.oy + box.bh + 13, {
         color: c.muted, size: 11,
       });
     }

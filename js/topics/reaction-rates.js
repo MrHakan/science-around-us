@@ -21,59 +21,71 @@ export default {
   id: 'reaction-rates',
   title: 'Reaction rates and catalysts',
   field: 'chemistry',
+  simple: [
+    'Molecules react only when they collide hard enough and at the right angle to break old bonds.',
+    'Warming a mixture, packing more molecules in or grinding a solid into powder makes successful collisions happen more often.',
+    'A catalyst speeds up a reaction by lowering the energy needed to react, without being used up itself.',
+  ],
   sections: [
     {
-      title: 'Why some reactions take milliseconds and others take centuries',
-      body: `<p>Knowing that a reaction can release energy does not tell you how fast it will happen. Paper and oxygen in a room sit next to each other for years without bursting into flame, yet a single spark turns them into ash and smoke in seconds. Even diamond is slightly less stable than pencil graphite at room pressure, though it rearranges so slowly that no diamond turns to dust in a human lifetime.</p>
-      <p>The study of reaction speed is called <span class="term">chemical kinetics</span>. It asks a simple physical question: what has to happen at the scale of individual molecules for old bonds to break and new ones to form?</p>`,
+      title: 'Fast sparks and slow changes',
+      body: `<p>Paper and oxygen sit side by side in a room for years without catching fire. Add one spark, and they turn into ash and smoke in seconds.</p>
+      <p>Even diamond is slightly less stable than pencil graphite at room pressure. Yet diamond rearranges so slowly that no diamond turns to dust in a human lifetime.</p>
+      <p>What decides whether a reaction takes seconds or centuries? The answer lies in what happens when single molecules crash into one another.</p>`,
     },
     {
-      title: 'Collision theory and the energy hill',
-      body: `<p>According to <span class="term">collision theory</span>, molecules can react only when they collide, and most collisions simply bounce off harmlessly. For a collision to rearrange atoms, it must meet two conditions: the molecules have to hit with the right orientation, and their impact must carry at least a minimum energy called the <span class="term">activation energy</span> (<em>E</em><sub>a</sub>).</p>
-      <p>Think of activation energy as a hill between reactants and products. Even if the valley on the product side sits much lower than the starting point, molecules still need enough energy to climb the ridge first so existing bonds can stretch and break. Only the fastest, hardest-hitting fraction of collisions clears the hill.</p>`,
+      title: 'Collisions and the energy hill',
+      body: `<p>According to <span class="term" data-def="The idea that molecules react only when they bump into each other with enough energy and at the right angle.">collision theory</span>, molecules can react only when they collide. Most collisions are too gentle, so the molecules bounce off unchanged.</p>
+      <p>For a collision to rearrange atoms, the molecules must hit at the right angle and with at least a minimum energy. That minimum is the <span class="term" data-def="The minimum collision energy needed to stretch and break old bonds so a reaction can start.">activation energy</span>.</p>
+      <p>Picture activation energy as a hill between reactants and products. Even if the product valley sits much lower, molecules still need enough energy to climb the ridge first. Only the fastest, hardest collisions clear the hill.</p>`,
     },
     {
-      title: 'Temperature, concentration and surface area',
-      body: `<p>Three everyday levers speed up or slow down a reaction by changing how often effective collisions occur:</p>
+      title: 'Three ways to speed a reaction up',
+      body: `<p>Three everyday levers change how often collisions clear the hill:</p>
       <ul>
-        <li><strong>Temperature</strong> — Molecules in any gas or liquid have a spread of speeds described by the <span class="term">Maxwell–Boltzmann distribution</span>. Warming a mixture shifts and flattens that curve, sending a much larger fraction of molecules into the high-speed tail above <em>E</em><sub>a</sub>. Even a modest 10 °C rise roughly doubles the rate of many room-temperature reactions, which is why a fridge slows food spoilage while a hot oven cooks it in minutes.</li>
-        <li><strong>Concentration</strong> — Packing more reactant molecules into the same volume increases how often they bump into one another, raising the rate proportionally.</li>
-        <li><strong>Surface area</strong> — For a solid reacting with a liquid or gas, collisions happen only at the surface. Crushing a lump into fine powder exposes far more atoms at once: a wood log smoulders slowly, whereas fine sawdust suspended in air can ignite all at once.</li>
+        <li><strong>Temperature</strong> — Molecules in any gas or liquid move at a spread of speeds. Warming a mixture pushes far more molecules above the activation energy. A 10 °C rise roughly doubles the rate of many room-temperature reactions, which is why a fridge slows food spoilage while a hot oven cooks food in minutes.</li>
+        <li><strong>Concentration</strong> — Packing more reactant molecules into the same space increases how often they bump into one another. Raising the <span class="term" data-def="How many molecules of a substance are packed into a given volume.">concentration</span> raises the reaction rate in step.</li>
+        <li><strong>Surface area</strong> — A solid can react only where its outside meets a liquid or gas. Crushing a lump into fine powder exposes far more atoms at once: a wood log smoulders slowly, whereas fine sawdust suspended in air can ignite all at once.</li>
       </ul>`,
     },
     {
-      title: 'Catalysts: a lower path through the mountain',
-      body: `<p>Raising the temperature is not always practical — living cells would cook long before their chemistry ran fast enough on its own. Instead, both industry and biology rely on <span class="term">catalysts</span>. A catalyst provides an alternative sequence of steps with a lower activation energy, letting a far bigger share of ordinary collisions succeed at the same temperature.</p>
-      <p>Crucially, a catalyst is not used up: it helps reactants form products and emerges ready for the next pair. Platinum and rhodium coatings inside a car’s catalytic converter turn toxic exhaust gases into nitrogen, water and carbon dioxide; iron catalyses ammonia production in fertiliser plants; and protein <span class="term">enzymes</span> run thousands of reactions inside every cell at body temperature.</p>`,
+      title: 'Catalysts: a lower path through the hill',
+      body: `<p>Heating a mixture is not always safe or practical. Living cells would cook long before their chemistry ran fast enough on its own.</p>
+      <p>Instead, both industry and living things rely on a <span class="term" data-def="A substance that speeds up a reaction by offering a route with a lower activation energy, without being used up.">catalyst</span>. A catalyst provides an alternative sequence of steps with a lower activation energy, so a much larger share of ordinary collisions succeed at the same temperature.</p>
+      <p>Crucially, a catalyst is not used up. It helps reactants become products and comes out ready for the next pair.</p>
+      <p>Platinum and rhodium coatings inside a car’s catalytic converter turn toxic exhaust gases into nitrogen, water and carbon dioxide. Iron catalyses ammonia production in fertiliser plants. Inside every cell, protein <span class="term" data-def="A protein catalyst that speeds up a specific chemical reaction inside a living cell.">enzymes</span> run thousands of reactions at body temperature.</p>`,
     },
     {
-      title: 'How do we know?',
-      body: `<p>In the 1860s and 1870s, James Clerk Maxwell and Ludwig Boltzmann calculated the exact spread of molecular speeds in a gas from mechanics and probability. In 1889, Svante Arrhenius compared measurements of how fast cane sugar breaks down at different temperatures and showed that the rate constant follows an exponential law, <em>k</em> = <em>A</em><em>e</em><sup>−<em>E</em><sub>a</sub>/<em>RT</em></sup>. Today, ultrafast laser spectroscopy can watch individual bonds stretch and snap over femtoseconds (10<sup>−15</sup> s), directly observing the brief transition state at the top of the energy hill.</p>`,
+      title: 'The speed curve and how we found out',
+      deeper: true,
+      body: `<p>The study of reaction speed is called <span class="term" data-def="The branch of chemistry that studies how fast reactions run and what controls their speed.">chemical kinetics</span>. In the 1860s and 1870s, James Clerk Maxwell and Ludwig Boltzmann calculated the exact spread of molecular speeds in a gas from mechanics and probability — the <span class="term" data-def="The curve showing how molecular speeds are spread out at a given temperature, with a high-speed tail above the activation energy.">Maxwell–Boltzmann distribution</span>. Warming shifts and flattens that curve, expanding the high-speed tail above <em>E</em><sub>a</sub>.</p>
+      <p>In 1889, Svante Arrhenius compared measurements of how fast cane sugar breaks down at different temperatures and showed that the rate constant follows an exponential law, <em>k</em> = <em>A</em><em>e</em><sup>−<em>E</em><sub>a</sub>/<em>RT</em></sup>. Today, ultrafast laser spectroscopy watches individual bonds stretch and snap over femtoseconds (10<sup>−15</sup> s), directly observing the brief transition state at the top of the energy hill.</p>`,
     },
     {
       title: 'What the lab leaves out',
+      deeper: true,
       body: `<p>The simulation runs in two dimensions with simple round disks, so every collision has the same geometry; real molecules must also meet at the right angle (a steric factor). It uses a scaled-down activation energy (11 kJ/mol, compared with about 50–100 kJ/mol for many room-temperature reactions) so a box of a few dozen particles converts in seconds rather than hours. The catalyst is modelled as a uniform lowering of the barrier rather than molecules landing on a metal surface or fitting into an enzyme’s active site.</p>`,
     },
   ],
   everyday: [
     'Food lasts days longer in a 4 °C fridge than on a 22 °C kitchen counter because far fewer collisions clear the spoilage barrier.',
-    'Kindling catches fire faster than a thick log of the same wood because its surface area exposed to oxygen is much larger.',
-    'A car’s catalytic converter uses a thin layer of precious metals to clear exhaust pollutants without being consumed.',
-    'Glow sticks shine brighter — and run out faster — if you warm them in a mug of hot water.',
+    'Kindling catches fire faster than a thick log of the same wood because far more of its surface touches oxygen.',
+    'A car’s catalytic converter uses a thin layer of precious metals to clear exhaust pollutants without being used up.',
+    'Glow sticks shine brighter — and run out faster — when warmed in a mug of hot water.',
   ],
   misconception: {
     wrong: 'Warming a reaction speeds it up mainly because molecules collide much more often.',
-    right: 'Collision frequency rises only modestly with temperature. The dominant effect is exponential: a much larger fraction of those collisions now exceeds the activation energy.',
+    right: 'Collisions happen only a little more often when warmed. The huge boost happens because a much larger share of those collisions now clears the activation energy.',
   },
   relation: {
     formula: '<i>k</i> = <i>A</i> <i>e</i><sup>−<i>E</i><sub>a</sub> / <i>RT</i></sup>',
     meaning: 'The rate constant k grows exponentially as temperature T rises or activation energy E<sub>a</sub> drops. R is the gas constant (8.314 J/(mol·K)) and A captures collision frequency and orientation.',
   },
   tryThis: [
-    'Pull temperature down to 200 K. Almost none of the speed curve lies past Eₐ, and A and B mostly bounce off each other.',
-    'Turn on “Add catalyst” at 300 K. Watch the Eₐ line jump left, expanding the shaded tail and steepening the product curve.',
-    'Click “Reset reactants” after toggling the catalyst to compare the new product trace against the dashed curve from your previous run.',
-    'Raise the concentration slider and notice collisions — and product formation — pick up immediately without moving Eₐ.',
+    'Turn on “Add catalyst” and watch the barrier line shift left, expanding the shaded tail and speeding up the reaction.',
+    'Click “Reset reactants” to compare the new green product curve against the dashed line from your earlier run.',
+    'Drag Temperature down to −73 °C (200 K). Almost none of the speed curve lies past the barrier, so particles mostly bounce.',
+    'Raise the Concentration slider and watch collisions and product formation pick up even though the barrier does not move.',
   ],
   sources: [
     { title: 'OpenStax Chemistry 2e, ch. 12 — Kinetics', url: 'https://openstax.org/books/chemistry-2e/pages/12-introduction' },
@@ -291,7 +303,7 @@ export default {
       max: 600,
       step: 5,
       value: tempK,
-      format: (v) => `${Math.round(v)} K (${Math.round(v - 273)} °C)`,
+      format: (v) => `${Math.round(v - 273)} °C (${Math.round(v)} K)`,
       onInput: (v) => {
         rescaleTemperature(tempK, v);
         tempK = v;
@@ -300,7 +312,7 @@ export default {
     });
 
     lab.slider({
-      label: 'Concentration (pairs)',
+      label: 'Concentration',
       min: 12,
       max: 60,
       step: 2,
@@ -311,7 +323,7 @@ export default {
     });
 
     lab.toggle({
-      label: 'Add catalyst (lower Eₐ)',
+      label: 'Add catalyst (lowers barrier)',
       value: false,
       onChange: (v) => {
         catalyst = v;
@@ -343,13 +355,13 @@ export default {
     void tempSlider;
 
     const out = lab.readouts([
-      { key: 'ea', label: 'Activation energy' },
-      { key: 'frac', label: 'Collisions ≥ Eₐ' },
-      { key: 'prod', label: 'Product AB' },
-      { key: 'rate', label: 'Recent rate' },
+      { key: 'ea', label: 'Energy barrier (Eₐ)' },
+      { key: 'frac', label: 'Hits hard enough' },
+      { key: 'prod', label: 'Product made' },
+      { key: 'rate', label: 'Reaction rate' },
     ]);
 
-    lab.caption('A (orange) and B (blue) only form AB (paired) when they collide harder than the activation energy Eₐ.');
+    lab.caption('Orange (A) and blue (B) particles join into paired product (AB) only when they collide harder than the energy barrier.');
 
     function updateReadouts() {
       const ea = currentEa();
@@ -359,7 +371,7 @@ export default {
       while (recentTimes.length && simTime - recentTimes[0] > 4.0) recentTimes.shift();
       const rate = recentTimes.length / Math.max(1.5, Math.min(4.0, simTime || 1.5));
 
-      out.set('ea', `${fmt(ea, 1, 'kJ/mol')}${catalyst ? ' (cat.)' : ''}`);
+      out.set('ea', `${fmt(ea, 1, 'kJ/mol')}${catalyst ? ' (catalyst)' : ''}`);
       out.set('frac', frac < 1 ? `${fmt(frac, 2)} %` : `${fmt(frac, 1)} %`);
       out.set('prod', `${ab} / ${totalInitialPairs} (${pct} %)`);
       out.set('rate', `${fmt(rate, 2, '/s')}`);
@@ -372,7 +384,7 @@ export default {
       const vMax = 18.5;
       const yMax = 0.24;
 
-      label(ctx, 'Molecular speed distribution', x, y - 5, { color: c.muted, size: 11, weight: 600 });
+      label(ctx, 'Particle speeds (shaded = fast enough)', x, y - 5, { color: c.muted, size: 11, weight: 600 });
 
       const mx = (v) => x + clamp(v / vMax, 0, 1) * w;
       const my = (p) => y + h - clamp(p / yMax, 0, 1) * h;
@@ -447,8 +459,8 @@ export default {
       ctx.setLineDash([]);
       ctx.restore();
 
-      const eaLabel = catalyst ? 'Eₐ (cat.)' : 'Eₐ';
-      label(ctx, eaLabel, clamp(tx + 4, x + 4, x + w - 46), y + 12, {
+      const eaLabel = catalyst ? 'lower barrier' : 'barrier';
+      label(ctx, eaLabel, clamp(tx + 4, x + 4, x + w - 74), y + 12, {
         color: catalyst ? c.good : c.hot,
         size: 11,
         weight: 700,
@@ -456,7 +468,7 @@ export default {
     }
 
     function drawProductChart(ctx, x, y, w, h, c) {
-      label(ctx, 'Product AB over time', x, y - 5, { color: c.muted, size: 11, weight: 600 });
+      label(ctx, 'Product made over time', x, y - 5, { color: c.muted, size: 11, weight: 600 });
       const xmax = Math.max(15, simTime, prevHistory.length ? prevHistory[prevHistory.length - 1][0] : 0);
       const series = [];
       if (prevHistory.length > 1) {
@@ -467,8 +479,8 @@ export default {
         x, y, w, h,
         xmin: 0, xmax, ymin: 0, ymax: 100,
         series,
-        xlabel: 'time',
-        ylabel: '% AB',
+        xlabel: 'time (s)',
+        ylabel: '% made',
         c,
         grid: 3,
       });
@@ -497,7 +509,7 @@ export default {
         ctx.restore();
       }
 
-      label(ctx, `Reaction vessel · ${Math.round(tempK)} K`, ox, oy - 5, { color: c.muted, size: 11, weight: 600 });
+      label(ctx, `Reaction box · ${Math.round(tempK - 273)} °C (${Math.round(tempK)} K)`, ox, oy - 5, { color: c.muted, size: 11, weight: 600 });
 
       // Reaction flashes
       for (const fl of flashes) {
