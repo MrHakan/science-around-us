@@ -1,0 +1,487 @@
+import { clamp, fmt, label, plot, TAU } from '../kit.js';
+
+// Straight-chain n-alkanes C1–C20: boiling points (°C) from docs/curriculum.md.
+const ALKANES = [
+  { n: 1,  name: 'Methane',     bp: -161.5, use: 'Natural gas' },
+  { n: 2,  name: 'Ethane',      bp: -88.6,  use: 'Natural gas component' },
+  { n: 3,  name: 'Propane',     bp: -42.1,  use: 'Camping gas (LPG)' },
+  { n: 4,  name: 'Butane',      bp: -0.5,   use: 'Lighter and camping gas' },
+  { n: 5,  name: 'Pentane',     bp: 36.1,   use: 'Light petrol fraction' },
+  { n: 6,  name: 'Hexane',      bp: 68.7,   use: 'Solvent and petrol' },
+  { n: 7,  name: 'Heptane',     bp: 98.4,   use: 'Petrol (gasoline)' },
+  { n: 8,  name: 'Octane',      bp: 125.6,  use: 'Petrol (gasoline)' },
+  { n: 9,  name: 'Nonane',      bp: 150.8,  use: 'Petrol / kerosene border' },
+  { n: 10, name: 'Decane',      bp: 174.1,  use: 'Kerosene / jet fuel' },
+  { n: 11, name: 'Undecane',    bp: 195.9,  use: 'Kerosene / jet fuel' },
+  { n: 12, name: 'Dodecane',    bp: 216.3,  use: 'Kerosene and diesel' },
+  { n: 13, name: 'Tridecane',   bp: 235.4,  use: 'Diesel and kerosene' },
+  { n: 14, name: 'Tetradecane', bp: 253.6,  use: 'Diesel fuel' },
+  { n: 15, name: 'Pentadecane', bp: 270.6,  use: 'Diesel fuel' },
+  { n: 16, name: 'Hexadecane',  bp: 286.9,  use: 'Diesel fuel' },
+  { n: 17, name: 'Heptadecane', bp: 302.0,  use: 'Heavy oil / soft wax' },
+  { n: 18, name: 'Octadecane',  bp: 316.3,  use: 'Paraffin wax' },
+  { n: 19, name: 'Nonadecane',  bp: 329.9,  use: 'Paraffin wax' },
+  { n: 20, name: 'Icosane',     bp: 343.0,  use: 'Candle and paraffin wax' },
+];
+
+const SUB = '₀₁₂₃₄₅₆₇₈₉';
+const toSub = (num) => String(num).replace(/\d/g, (d) => SUB[Number(d)]);
+const formulaOf = (n) => `C${n === 1 ? '' : toSub(n)}H${toSub(2 * n + 2)}`;
+const molarMass = (n) => n * 12.011 + (2 * n + 2) * 1.008;
+// Room temperature taken as 25 °C: C1–C4 gas, C5–C17 liquid, C18+ waxy solid.
+const roomState = (n) => (n <= 4 ? 'Gas' : n <= 17 ? 'Liquid' : 'Waxy solid');
+
+export default {
+  id: 'carbon',
+  title: 'Carbon: chains, rings and life',
+  field: 'chemistry',
+  sections: [
+    {
+      title: 'Why carbon builds almost everything alive',
+      body: `<p>Every living cell, every drop of petrol and nearly every plastic object around you is built on a skeleton of carbon. Carbon has four electrons in its outer shell and needs four more to fill it, so each carbon atom forms four strong covalent bonds. Crucially, carbon bonds just as happily to other carbon atoms as to hydrogen, oxygen or nitrogen.</p>
+      <p>That single fact unlocks immense architectural variety. Carbon atoms link into straight chains, branched trees and closed rings, and they can share one, two or three pairs of electrons to make single, double or triple bonds. Because carbon–carbon bonds are sturdy at ordinary temperatures, those skeletons stay together instead of falling apart. Chemists have catalogued tens of millions of <span class="term">organic</span> (carbon-based) compounds — far more than for all other elements combined.</p>`,
+    },
+    {
+      title: 'Longer chains mean higher boiling points',
+      body: `<p>The simplest carbon molecules are <span class="term">hydrocarbons</span>, made of carbon and hydrogen alone. In the <span class="term">alkane</span> family, every carbon makes four single bonds, giving the formula C<sub><i>n</i></sub>H<sub>2<i>n</i>+2</sub>. Because carbon and hydrogen share electrons fairly evenly, alkane molecules carry no permanent electrical poles.</p>
+      <p>Instead, neighbouring chains attract one another through <span class="term">dispersion forces</span> — brief, synchronised shifts in their electron clouds. A tiny molecule like methane (CH<sub>4</sub>) has almost no surface to grip its neighbours, so it boils at −161.5 °C and is a gas. As you lengthen the chain, neighbouring molecules touch at more points and cling together more firmly. The boiling point climbs steadily: propane (−42.1 °C) and butane (−0.5 °C) are gases that liquefy under modest pressure in camping canisters; octane (125.6 °C) is a liquid in petrol; C<sub>12</sub>–C<sub>16</sub> chains sit in kerosene and diesel; and from about C<sub>18</sub> upward the chains pack into soft solids such as candle wax. Oil refineries separate crude oil into these fuels simply by boiling it in a tall column and collecting each chain length at the height where it condenses.</p>`,
+    },
+    {
+      title: 'Functional groups and giant polymers',
+      body: `<p>A plain hydrocarbon chain is relatively unreactive until you burn it. Swap even one hydrogen for a small cluster of other atoms — a <span class="term">functional group</span> — and the molecule’s behaviour changes completely:</p>
+      <ul>
+        <li><strong>Alcohol (−OH)</strong> — dissolves in water through hydrogen bonding, as in ethanol.</li>
+        <li><strong>Carboxylic acid (−COOH)</strong> — donates a hydrogen ion, giving vinegar (acetic acid) its sharp tang.</li>
+        <li><strong>Amine (−NH<sub>2</sub>)</strong> — acts as a weak base and forms one end of every amino acid.</li>
+      </ul>
+      <p>Link thousands of small carbon units end to end and you form a <span class="term">polymer</span>. Repeating two-carbon units make polyethylene plastic; repeating glucose rings build the cellulose in wood and paper; chains of amino acids fold into proteins; and a sugar–phosphate–base chain forms DNA.</p>`,
+    },
+    {
+      title: 'How do we know?',
+      body: `<p>Into the early nineteenth century, many chemists believed organic compounds could only be assembled inside living organisms by a mysterious “vital force”. In 1828 Friedrich Wöhler ended that idea by heating ammonium cyanate — an ordinary inorganic salt — and producing urea, a molecule previously known only from urine. Thirty years later, in 1858, August Kekulé and Archibald Scott Couper independently proposed that carbon always forms four bonds and links to itself in chains. In 1865 Kekulé added closed rings to explain the stable six-carbon structure of benzene (C<sub>6</sub>H<sub>6</sub>), laying the foundation for modern structural chemistry.</p>`,
+    },
+    {
+      title: 'What the lab leaves out',
+      body: `<p>The lab builds only unbranched, single-bonded alkanes. Real fuels contain many branched isomers (molecules with the same formula but side branches, which pack less tightly and have slightly lower boiling points than straight chains), as well as rings and double bonds. Real carbon bonds also sit in three dimensions at about 109.5° tetrahedral angles, and long chains bend, rotate and tangle constantly in thermal motion rather than lying flat in a rigid zig-zag.</p>`,
+    },
+  ],
+  everyday: [
+    'Methane (C<sub>1</sub>) pipes into kitchen stoves as natural gas; propane (C<sub>3</sub>) and butane (C<sub>4</sub>) fuel camping burners.',
+    'Octane (C<sub>8</sub>) and similar liquid chains power petrol engines, while longer C<sub>12</sub>–C<sub>16</sub> chains make diesel and jet fuel.',
+    'Candle wax consists mainly of long solid alkane chains of 20 or more carbons.',
+    'Polyethylene shopping bags are essentially alkane chains stretched to tens of thousands of carbons long.',
+  ],
+  misconception: {
+    wrong: 'Longer hydrocarbons have higher boiling points because their carbon–carbon bonds are harder to break when boiling.',
+    right: 'Boiling does not break the covalent bonds inside a molecule. It pulls whole intact molecules apart from their neighbours — and longer chains have more contact points, so dispersion attractions between chains are stronger.',
+  },
+  relation: {
+    formula: 'C<sub><i>n</i></sub>H<sub>2<i>n</i>+2</sub>',
+    meaning: 'In a straight or branched alkane with n carbon atoms and only single bonds, every internal carbon holds two hydrogens and the two end carbons hold three, giving 2n + 2 hydrogens in total.',
+  },
+  tryThis: [
+    'Drag the chain-length slider from 1 to 20 and watch the boiling point cross room temperature (25 °C) between C4 (butane) and C5 (pentane).',
+    'Switch on “Show neighbour attraction” and slide from C2 to C16. Longer chains line up with many more contact points, explaining why they need higher heat to boil.',
+    'Switch between “Ball-and-stick” and “Skeletal” to see the zig-zag shorthand chemists use to draw large carbon skeletons cleanly.',
+    'Drag directly across the boiling-point chart at the bottom to step through methane, petrol, diesel and wax.',
+  ],
+  sources: [
+    { title: 'OpenStax Chemistry 2e, ch. 20 — Organic Chemistry', url: 'https://openstax.org/books/chemistry-2e/pages/20-introduction' },
+    { title: 'OpenStax Chemistry 2e, ch. 7 — Chemical Bonding and Molecular Geometry', url: 'https://openstax.org/books/chemistry-2e/pages/7-introduction' },
+    { title: 'OpenStax Biology 2e, ch. 2 — The Chemical Foundation of Life', url: 'https://openstax.org/books/biology-2e/pages/2-introduction' },
+  ],
+
+  mount(lab) {
+    const view = lab.canvas({
+      aspect: 16 / 10,
+      minHeight: 320,
+      maxHeight: 540,
+      label: 'Alkane chain builder showing molecular structure and boiling point versus carbon chain length from C1 to C20',
+    });
+
+    let n = 8;
+    let style = 'ball'; // 'ball' | 'skeletal'
+    let showDispersion = false;
+
+    const lenCtl = lab.slider({
+      label: 'Carbon chain length (n)',
+      min: 1,
+      max: 20,
+      step: 1,
+      value: n,
+      format: (v) => `C${Math.round(v)} (${ALKANES[Math.round(v) - 1].name})`,
+      onInput: (v) => { n = clamp(Math.round(v), 1, 20); syncReadouts(); draw(); },
+    });
+
+    lab.choice({
+      label: 'Drawing style',
+      options: [
+        { value: 'ball', label: 'Ball-and-stick' },
+        { value: 'skeletal', label: 'Skeletal' },
+      ],
+      value: style,
+      onChange: (v) => { style = v; draw(); },
+    });
+
+    lab.toggle({
+      label: 'Show neighbour attraction',
+      value: showDispersion,
+      onChange: (v) => { showDispersion = v; draw(); },
+    });
+
+    lab.buttons([
+      { label: 'Natural gas (C1)', onClick: () => lenCtl.set(1) },
+      { label: 'Camping gas (C3)', onClick: () => lenCtl.set(3) },
+      { label: 'Diesel (C14)', onClick: () => lenCtl.set(14) },
+      { label: 'Wax (C20)', onClick: () => lenCtl.set(20) },
+      { label: 'Petrol (C8)', kind: 'primary', onClick: () => lenCtl.set(8) },
+    ]);
+
+    const out = lab.readouts([
+      { key: 'name', label: 'Alkane' },
+      { key: 'mass', label: 'Molar mass' },
+      { key: 'bp', label: 'Boiling point' },
+      { key: 'state', label: 'State at 25 °C' },
+      { key: 'use', label: 'Everyday match' },
+    ]);
+
+    const cap = lab.caption('Slide chain length or drag along the boiling-point graph. Each carbon forms four single bonds.');
+
+    function syncReadouts() {
+      const a = ALKANES[n - 1];
+      out.set('name', `${a.name} (${formulaOf(n)})`);
+      out.set('mass', fmt(molarMass(n), 1, 'g/mol'));
+      out.set('bp', fmt(a.bp, 1, '°C'));
+      out.set('state', roomState(n));
+      out.set('use', a.use);
+      const st = roomState(n);
+      cap.set(
+        `${a.name} (${formulaOf(n)}): ${n} carbon${n === 1 ? '' : 's'} and ${2 * n + 2} hydrogens — ${st.toLowerCase()} at 25 °C, boiling at ${a.bp.toFixed(1)} °C (${a.use.toLowerCase()}).`
+      );
+    }
+
+    // Chart bounds shared by draw() and pointer scrubbing
+    function chartBox() {
+      const { w, h } = view;
+      const splitY = Math.round(h * 0.50);
+      const x = clamp(w * 0.12, 42, 62);
+      const y = splitY + 18;
+      const cw = w - x - 18;
+      const ch = h - y - 30;
+      return { splitY, x, y, w: cw, h: ch };
+    }
+
+    lab.drag(view, {
+      hit(px, py) {
+        const b = chartBox();
+        if (px >= b.x - 16 && px <= b.x + b.w + 16 && py >= b.y - 16 && py <= b.y + b.h + 22) return 'chart';
+        return null;
+      },
+      move(_item, px) {
+        const b = chartBox();
+        const frac = clamp((px - b.x) / b.w, 0, 1);
+        const nextN = clamp(Math.round(1 + frac * 19), 1, 20);
+        if (nextN !== n) lenCtl.set(nextN);
+      },
+      cursor: 'ew-resize',
+    });
+
+    function drawChain(ctx, cx, cy, count, maxW, maxH, c, opts = {}) {
+      const { faded = false, drawStyle = style } = opts;
+      ctx.save();
+      if (faded) ctx.globalAlpha = 0.36;
+
+      // Special clean layout for methane (n = 1)
+      if (count === 1) {
+        const rC = clamp(Math.min(maxW, maxH) * 0.14, 10, 15);
+        const rH = rC * 0.58;
+        const bond = rC * 2.6;
+        if (drawStyle === 'skeletal') {
+          ctx.fillStyle = c.ink;
+          ctx.beginPath(); ctx.arc(cx, cy, 4.5, 0, TAU); ctx.fill();
+          label(ctx, 'CH₄', cx + 12, cy + 4, { color: c.ink, size: 13, weight: 600, font: 'mono' });
+        } else {
+          const dirs = [
+            [0, -1],
+            [0.94, 0.34],
+            [-0.94, 0.34],
+            [0, 1],
+          ];
+          ctx.strokeStyle = c.muted;
+          ctx.lineWidth = 2.2;
+          for (const [dx, dy] of dirs) {
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(cx + dx * bond, cy + dy * bond);
+            ctx.stroke();
+          }
+          for (const [dx, dy] of dirs) {
+            const hx = cx + dx * bond, hy = cy + dy * bond;
+            ctx.fillStyle = c.panel;
+            ctx.strokeStyle = c.ink;
+            ctx.lineWidth = 1.4;
+            ctx.beginPath(); ctx.arc(hx, hy, rH, 0, TAU); ctx.fill(); ctx.stroke();
+            label(ctx, 'H', hx, hy + 0.5, { color: c.muted, size: 11, align: 'center', baseline: 'middle', weight: 600 });
+          }
+          ctx.fillStyle = c.ink;
+          ctx.beginPath(); ctx.arc(cx, cy, rC, 0, TAU); ctx.fill();
+          label(ctx, 'C', cx, cy + 0.5, { color: c.paper, size: 12, align: 'center', baseline: 'middle', weight: 700 });
+        }
+        ctx.restore();
+        return [{ x: cx, y: cy }];
+      }
+
+      // Zig-zag geometry for n >= 2
+      const angle = (30 * Math.PI) / 180; // 120° between C-C bonds
+      const cosA = Math.cos(angle);
+      const sinA = Math.sin(angle);
+      const padH = drawStyle === 'ball' ? 28 : 16;
+      const stepXMax = (maxW - padH * 2) / Math.max(1, count - 1);
+      const bondLen = clamp(Math.min(stepXMax / cosA, maxH * 0.42), 11, 36);
+      const dx = bondLen * cosA;
+      const dy = bondLen * sinA;
+      const chainW = (count - 1) * dx;
+      const x0 = cx - chainW / 2;
+
+      const pts = [];
+      for (let i = 0; i < count; i++) {
+        pts.push({
+          x: x0 + i * dx,
+          y: cy + (i % 2 === 0 ? dy * 0.5 : -dy * 0.5),
+          peak: i % 2 === 1, // true = upper vertex, false = lower vertex
+        });
+      }
+
+      if (drawStyle === 'skeletal') {
+        ctx.strokeStyle = c.ink;
+        ctx.lineWidth = 2.4;
+        ctx.lineJoin = 'round';
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        pts.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
+        ctx.stroke();
+
+        // Subtle vertex dots & first/last numbering so user can count carbons
+        for (let i = 0; i < count; i++) {
+          const p = pts[i];
+          ctx.fillStyle = c.accent;
+          ctx.beginPath(); ctx.arc(p.x, p.y, 2.5, 0, TAU); ctx.fill();
+          if (!faded && (count <= 10 || i === 0 || i === count - 1 || (i + 1) % 5 === 0)) {
+            const ly = p.peak ? p.y - 10 : p.y + 16;
+            label(ctx, String(i + 1), p.x, ly, { color: c.muted, size: 11, align: 'center', font: 'mono' });
+          }
+        }
+        ctx.restore();
+        return pts;
+      }
+
+      // Ball-and-stick style
+      const rC = clamp(bondLen * 0.28, 4.4, 9.5);
+      const rH = clamp(rC * 0.56, 2.8, 5.5);
+      const hLen = bondLen * 0.62;
+
+      // Hydrogens first so carbon atoms sit crisply in front
+      const hPositions = [];
+      for (let i = 0; i < count; i++) {
+        const p = pts[i];
+        const outDir = p.peak ? -1 : 1; // up for peaks, down for valleys
+        // Two hydrogens splayed symmetrically outside the bend
+        const splay = count > 12 ? 0.24 : 0.36;
+        hPositions.push([p, p.x - hLen * splay, p.y + outDir * hLen * 0.92]);
+        hPositions.push([p, p.x + hLen * splay, p.y + outDir * hLen * 0.92]);
+        // End-cap third hydrogen on C1 and Cn
+        if (i === 0) {
+          hPositions.push([p, p.x - hLen * 0.92, p.y + outDir * hLen * 0.18]);
+        }
+        if (i === count - 1) {
+          hPositions.push([p, p.x + hLen * 0.92, p.y + outDir * hLen * 0.18]);
+        }
+      }
+
+      ctx.strokeStyle = c.muted;
+      ctx.lineWidth = clamp(bondLen * 0.06, 1.1, 2);
+      for (const [p, hx, hy] of hPositions) {
+        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(hx, hy); ctx.stroke();
+      }
+      for (const [, hx, hy] of hPositions) {
+        ctx.fillStyle = c.panel;
+        ctx.strokeStyle = c.muted;
+        ctx.lineWidth = 1.1;
+        ctx.beginPath(); ctx.arc(hx, hy, rH, 0, TAU); ctx.fill(); ctx.stroke();
+      }
+
+      // Carbon-carbon backbone bonds
+      ctx.strokeStyle = c.ink;
+      ctx.lineWidth = clamp(bondLen * 0.11, 1.8, 3.2);
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      pts.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
+      ctx.stroke();
+
+      // Carbon atoms
+      for (let i = 0; i < count; i++) {
+        const p = pts[i];
+        ctx.fillStyle = c.ink;
+        ctx.beginPath(); ctx.arc(p.x, p.y, rC, 0, TAU); ctx.fill();
+        if (rC >= 7.5 && !faded) {
+          label(ctx, 'C', p.x, p.y + 0.5, { color: c.paper, size: 11, align: 'center', baseline: 'middle', weight: 700 });
+        }
+      }
+
+      ctx.restore();
+      return pts;
+    }
+
+    function draw() {
+      const c = lab.colors();
+      const { ctx, w, h } = view;
+      ctx.clearRect(0, 0, w, h);
+
+      const compact = w < 430;
+      const a = ALKANES[n - 1];
+      const b = chartBox();
+
+      // Header row in upper zone
+      const state = roomState(n);
+      const stateCol = state === 'Gas' ? c.cold : state === 'Liquid' ? c.accent : c.good;
+      label(ctx, `${a.name} · ${formulaOf(n)}`, 14, 22, { color: c.ink, size: compact ? 13 : 15, weight: 700 });
+      label(ctx, compact ? `${state} · ${a.bp.toFixed(0)} °C` : `${state} at 25 °C · ${a.use}`, w - 14, 22, { color: stateCol, size: 11, align: 'right', weight: 600 });
+
+      // Molecule drawing area
+      const molTop = 34;
+      const molH = b.splitY - molTop - 8;
+      if (showDispersion) {
+        const y1 = molTop + molH * 0.30;
+        const y2 = molTop + molH * 0.72;
+        const topPts = drawChain(ctx, w / 2, y1, n, w - 28, molH * 0.42, c, { drawStyle: style });
+        const botPts = drawChain(ctx, w / 2, y2, n, w - 28, molH * 0.42, c, { faded: true, drawStyle: style });
+        // Dashed dispersion attraction lines between aligned carbons
+        ctx.save();
+        ctx.strokeStyle = c.accent;
+        ctx.lineWidth = 1.2;
+        ctx.setLineDash([3, 3]);
+        for (let i = 0; i < topPts.length; i++) {
+          ctx.beginPath();
+          ctx.moveTo(topPts[i].x, topPts[i].y + 8);
+          ctx.lineTo(botPts[i].x, botPts[i].y - 8);
+          ctx.stroke();
+        }
+        ctx.restore();
+        label(ctx, `${n} contact point${n === 1 ? '' : 's'} → ${n <= 4 ? 'weak' : n <= 12 ? 'moderate' : 'strong'} dispersion pull`, w / 2, b.splitY - 4, {
+          color: c.accent, size: 11, align: 'center', weight: 600,
+        });
+      } else {
+        drawChain(ctx, w / 2, molTop + molH * 0.50, n, w - 28, molH * 0.85, c, { drawStyle: style });
+        if (style === 'ball') {
+          label(ctx, 'Dark = carbon (4 bonds) · Light = hydrogen (1 bond)', w / 2, b.splitY - 4, {
+            color: c.muted, size: 11, align: 'center',
+          });
+        } else {
+          label(ctx, 'Skeletal shorthand: each bend and end is a carbon with hydrogens implied', w / 2, b.splitY - 4, {
+            color: c.muted, size: 11, align: 'center',
+          });
+        }
+      }
+
+      // Divider line between molecule and boiling-point chart
+      ctx.strokeStyle = c.rule;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(12, b.splitY + 4.5);
+      ctx.lineTo(w - 12, b.splitY + 4.5);
+      ctx.stroke();
+
+      // Boiling point vs carbon chain length chart
+      const data = ALKANES.map((item) => [item.n, item.bp]);
+      const { mx, my } = plot(ctx, {
+        x: b.x,
+        y: b.y,
+        w: b.w,
+        h: b.h,
+        xmin: 1,
+        xmax: 20,
+        ymin: -200,
+        ymax: 400,
+        grid: 3,
+        series: [{ data, color: c.accent, width: 2.2 }],
+        ylabel: 'Boiling point (°C)',
+        c,
+      });
+
+      // Y-axis tick numbers (−200, 0, 200, 400 °C)
+      for (const yv of [-200, 0, 200, 400]) {
+        label(ctx, String(yv), b.x - 6, my(yv) + 3.5, {
+          color: c.muted, size: 11, align: 'right', font: 'mono',
+        });
+      }
+
+      // X-axis ticks (1, 5, 10, 15, 20)
+      for (const xv of [1, 5, 10, 15, 20]) {
+        const tx = mx(xv);
+        ctx.strokeStyle = c.rule;
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(tx, b.y + b.h); ctx.lineTo(tx, b.y + b.h + 4); ctx.stroke();
+        label(ctx, `C${xv}`, tx, b.y + b.h + 14, {
+          color: c.muted, size: 11, align: xv === 20 ? 'right' : 'center', font: 'mono',
+        });
+      }
+      label(ctx, 'Carbon chain length (n) — drag chart to scrub', b.x + b.w / 2, b.y + b.h + 27, {
+        color: c.muted, size: 11, align: 'center',
+      });
+
+      // Room temperature (25 °C) reference line
+      const yRoom = my(25);
+      ctx.save();
+      ctx.strokeStyle = c.cold;
+      ctx.lineWidth = 1.2;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(b.x, yRoom);
+      ctx.lineTo(b.x + b.w, yRoom);
+      ctx.stroke();
+      ctx.restore();
+      label(ctx, '25 °C (room)', b.x + b.w - 4, yRoom - 5, {
+        color: c.cold, size: 11, align: 'right',
+      });
+
+      // Small dots for every alkane along curve
+      for (const item of ALKANES) {
+        ctx.fillStyle = item.n === n ? c.accent : c.panel;
+        ctx.strokeStyle = c.accent;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(mx(item.n), my(item.bp), item.n === n ? 5.5 : 2.5, 0, TAU);
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      // Active drop-line & value callout
+      const px = mx(a.n);
+      const py = my(a.bp);
+      ctx.save();
+      ctx.strokeStyle = c.accent;
+      ctx.lineWidth = 1;
+      ctx.setLineDash([2, 3]);
+      ctx.beginPath();
+      ctx.moveTo(px, b.y + b.h);
+      ctx.lineTo(px, py);
+      ctx.stroke();
+      ctx.restore();
+
+      // Place callout in open space off the rising curve: below-right for C1–C5, above-left for C6–C20
+      const aboveLeft = a.n >= 6;
+      const lblX = aboveLeft ? px - 10 : px + 10;
+      const lblY = aboveLeft
+        ? clamp(py - 10, b.y + 14, b.y + b.h - 10)
+        : clamp(py + 15, b.y + 18, b.y + b.h - 6);
+      label(ctx, `C${a.n}: ${a.bp.toFixed(1)} °C`, lblX, lblY, {
+        color: c.ink, size: 11, align: aboveLeft ? 'right' : 'left', weight: 700, font: 'mono',
+      });
+    }
+
+    view.onResize = () => draw();
+    syncReadouts();
+    draw();
+  },
+};
