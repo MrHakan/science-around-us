@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { FIELDS, TOPICS, QUESTIONS, START_PATH, topicById } from '../js/topics.js';
+import { FIELDS, TOPICS, QUESTIONS, START_PATH, SEA_PATH, topicById } from '../js/topics.js';
 
 const allowMissing = process.env.ALLOW_MISSING === '1';
 // ONLY=atoms,energy checks just those modules (used while several people work on different topics).
@@ -31,6 +31,7 @@ test('catalogue ids are unique, fields are known and links resolve', () => {
   }
   for (const q of QUESTIONS) for (const id of q.path) assert.ok(topicById(id), `question "${q.q}": ${id} missing`);
   for (const id of START_PATH) assert.ok(topicById(id), `start path: ${id} missing`);
+  for (const id of SEA_PATH) assert.ok(topicById(id), `sea path: ${id} missing`);
 });
 
 for (const t of TOPICS) {
@@ -79,7 +80,40 @@ for (const t of TOPICS) {
     assert.ok(mod.relation?.formula && mod.relation?.meaning, 'key relation');
     assert.ok(Array.isArray(mod.sources) && mod.sources.length >= 2, 'at least two sources');
     for (const s of mod.sources) assert.match(s.url, /^https:\/\//, `source ${s.title} must be https`);
+    // Predict-then-test and check-yourself questions (docs/topic-modules.md, "Predict and check yourself").
+    const wc = (x) => plainWords(x).length;
+    const choiceRules = (where, { options, answer }, min, max) => {
+      assert.ok(Array.isArray(options) && options.length >= min && options.length <= max, `${where}: ${min}–${max} options`);
+      assert.ok(Number.isInteger(answer) && answer >= 0 && answer < options.length, `${where}: answer must index an option`);
+      assert.equal(new Set(options.map((o) => o.trim().toLowerCase())).size, options.length, `${where}: duplicate options`);
+      for (const o of options) {
+        assert.ok(wc(o) >= 1 && wc(o) <= 16, `${where}: option too long (${wc(o)} words): ${o}`);
+        assert.ok(!/all of the above|none of the above/i.test(o), `${where}: no "all/none of the above"`);
+        assert.ok(!/<(?!\/?(i|sub|sup)>)/.test(o), `${where}: only <i>, <sub>, <sup> allowed in options`);
+      }
+      const len = (o) => o.replace(/<[^>]+>/g, '').length;
+      const others = options.filter((_, i) => i !== answer).map(len);
+      assert.ok(len(options[answer]) <= Math.max(...others) * 1.6 + 8, `${where}: the right option is much longer than the others`);
+    };
+    const pr = mod.predict;
+    assert.ok(pr && pr.question && pr.check && pr.explain, 'predict needs question, options, answer, check, explain');
+    assert.ok(wc(pr.question) <= 35, `predict question has ${wc(pr.question)} words (max 35)`);
+    assert.ok(wc(pr.check) <= 30, `predict check has ${wc(pr.check)} words (max 30)`);
+    assert.ok(wc(pr.explain) <= 45, `predict explain has ${wc(pr.explain)} words (max 45)`);
+    choiceRules('predict', pr, 2, 4);
+    assert.ok(Array.isArray(mod.quiz) && mod.quiz.length === 3, 'quiz must hold exactly three questions');
+    mod.quiz.forEach((x, i) => {
+      assert.ok(x.q && x.why, `quiz ${i + 1}: needs q, options, answer, why`);
+      assert.ok(wc(x.q) <= 35, `quiz ${i + 1}: question has ${wc(x.q)} words (max 35)`);
+      assert.ok(wc(x.why) <= 45, `quiz ${i + 1}: why has ${wc(x.why)} words (max 45)`);
+      choiceRules(`quiz ${i + 1}`, x, 3, 4);
+    });
+    assert.ok(new Set(mod.quiz.map((x) => x.answer)).size >= 2, 'quiz: put the right answers in different positions');
+
     const src = readFileSync(file(t.id), 'utf8');
+    const drags = (src.match(/lab\.drag\(/g) || []).length;
+    const keyed = (src.match(/\bkeys\s*(:|\()/g) || []).length;
+    assert.ok(keyed >= drags, `every lab.drag needs keys() for keyboard users (${drags} drag, ${keyed} keys)`);
     assert.ok(!/console\.log\(/.test(src), 'no console.log left in module');
     assert.ok(!/\bfetch\(|XMLHttpRequest|import\(\s*['"`]https?:/.test(src), 'labs must run offline (no network calls)');
     for (const line of src.match(/^import .+$/gm) || []) {

@@ -82,6 +82,33 @@ export default {
     'Push it past 1.2 and the liquid boils: atoms fly free and fill the box.',
     'Switch on “Colour by speed”. Even in the solid, some atoms are always faster than others.',
   ],
+  predict: {
+    question: 'The atoms are packed into a solid. You turn the temperature right up. What happens to the atoms themselves?',
+    options: ['They swell up and get bigger', 'They move faster and spread out', 'They break into smaller pieces'],
+    answer: 1,
+    check: 'Press “Boil”, or drag the temperature past 1.2, and watch the size and the speed of the atoms.',
+    explain: 'Every atom keeps exactly the same size. Heat only makes them move faster, so they shake loose from their neighbours and fill the box.',
+  },
+  quiz: [
+    {
+      q: 'A puddle dries up on a cool day, long before the water could ever boil. How is that possible?',
+      options: ['The fastest molecules escape from the surface', 'The Sun breaks the water into hydrogen and oxygen', 'The ground soaks up all of the water'],
+      answer: 0,
+      why: 'Speeds vary: even in cool water, a few molecules at the surface move fast enough to break free. That is evaporation, and it happens at any temperature.',
+    },
+    {
+      q: 'You cool the air in a sealed bottle from 20 °C to 0 °C. What happens to its molecules?',
+      options: ['They stop moving completely', 'They shrink a little', 'They move more slowly on average'],
+      answer: 2,
+      why: 'Temperature measures how fast particles move. At 0 °C the air molecules still fly around at hundreds of metres per second, a little more slowly than before.',
+    },
+    {
+      q: 'Why does a smell spread through a room even when the air seems perfectly still?',
+      options: ['Your nose pulls the smell molecules toward it', 'Moving air molecules bump the smell molecules along', 'Smell molecules rise and then fall like dust'],
+      answer: 1,
+      why: 'Air molecules are always moving and colliding. They knock the smell molecules in random directions, and over time this spreads them through the room.',
+    },
+  ],
   sources: [
     { title: 'Feynman Lectures on Physics, Vol. I, ch. 1 — Atoms in Motion', url: 'https://www.feynmanlectures.caltech.edu/I_01.html' },
     { title: 'OpenStax Chemistry 2e, ch. 10 — Liquids and Solids', url: 'https://openstax.org/books/chemistry-2e/pages/10-introduction' },

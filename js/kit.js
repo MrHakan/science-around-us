@@ -157,6 +157,10 @@ export function createLab({ stage, controls, field }) {
   const loops = new Set();
   let visible = true;
   let disposed = false;
+  // Readers who ask their device for reduced motion get every lab paused at first; one frame is
+  // still drawn, and every control change or keyboard move draws another.
+  let paused = prefersReducedMotion();
+  const redraw = () => { if (paused && !disposed) loops.forEach((l) => l.step(1 / 60)); };
 
   const onDispose = (fn) => { disposers.push(fn); };
   const on = (target, type, fn, opts) => {
@@ -174,12 +178,39 @@ export function createLab({ stage, controls, field }) {
     onDispose(() => io.disconnect());
   }
   on(document, 'visibilitychange', () => loops.forEach((l) => l.sync()));
+  // Clicks and taps handled by a module redraw a paused lab too.
+  on(stage, 'pointerup', () => requestAnimationFrame(redraw));
+
+  // Screen readers hear the readouts ("Temperature: 0.8; State: liquid") shortly after the
+  // reader changes something, instead of every animation frame.
+  const readoutLists = [];
+  let sayTimer = 0;
+  const sayReadouts = () => {
+    clearTimeout(sayTimer);
+    sayTimer = setTimeout(() => {
+      if (disposed) return;
+      const text = readoutLists.flatMap((dl) => [...dl.children].map((r) => `${r.children[0].textContent}: ${r.children[1].textContent}`)).join('; ');
+      if (text) lab.announce(text);
+    }, 900);
+  };
+  on(controls, 'input', sayReadouts);
+  on(controls, 'click', sayReadouts);
+  onDispose(() => clearTimeout(sayTimer));
 
   const lab = {
     stage, controls, field,
     reducedMotion: prefersReducedMotion(),
     onDispose,
     on,
+    /** True once the lab has an animation loop (the page then shows a Pause button). */
+    get hasMotion() { return loops.size > 0; },
+    get paused() { return paused; },
+    /** Pause or resume every animation loop in this lab (the page's Pause button). */
+    setPaused(v) { paused = Boolean(v); loops.forEach((l) => l.sync()); redraw(); },
+    /** Draw one frame of every loop now if the lab is paused (after a change made in code). */
+    redraw,
+    /** Read a short message to screen-reader users (polite live region). */
+    announce(text) { live.textContent = ''; requestAnimationFrame(() => { live.textContent = text; }); },
     colors: () => colors(field),
     rng,
 
@@ -233,7 +264,7 @@ export function createLab({ stage, controls, field }) {
         fn(dt, t);
         if (running()) raf = requestAnimationFrame(frame);
       };
-      const running = () => wanted && visible && !document.hidden && !disposed;
+      const running = () => wanted && !paused && visible && !document.hidden && !disposed;
       const handle = {
         get playing() { return wanted; },
         start() { wanted = true; handle.sync(); },
@@ -249,6 +280,7 @@ export function createLab({ stage, controls, field }) {
       loops.add(handle);
       onDispose(() => { if (raf) cancelAnimationFrame(raf); loops.delete(handle); });
       handle.sync();
+      if (paused) requestAnimationFrame(() => { if (!disposed) fn(1 / 60, t); }); // paused: show one frame
       return handle;
     },
 
@@ -267,14 +299,14 @@ export function createLab({ stage, controls, field }) {
       Object.assign(input, { min, max, step, value });
       const sync = () => { out.textContent = show(Number(input.value)); input.style.setProperty('--fill', `${((input.value - min) / (max - min || 1)) * 100}%`); };
       sync();
-      input.addEventListener('input', () => { sync(); onInput?.(Number(input.value)); });
+      input.addEventListener('input', () => { sync(); onInput?.(Number(input.value)); redraw(); });
       host.append(wrap);
       return {
         el: wrap, input,
         get value() { return Number(input.value); },
         set value(v) { input.value = v; sync(); },
         /** Set and fire onInput, as if the reader moved it. */
-        set(v) { input.value = v; sync(); onInput?.(Number(input.value)); },
+        set(v) { input.value = v; sync(); onInput?.(Number(input.value)); redraw(); },
       };
     },
 
@@ -287,7 +319,7 @@ export function createLab({ stage, controls, field }) {
       wrap.querySelector('label').textContent = text;
       const input = wrap.querySelector('input');
       input.checked = value;
-      input.addEventListener('change', () => onChange?.(input.checked));
+      input.addEventListener('change', () => { onChange?.(input.checked); redraw(); });
       host.append(wrap);
       return { el: wrap, input, get value() { return input.checked; }, set value(v) { input.checked = v; } };
     },
@@ -312,7 +344,7 @@ export function createLab({ stage, controls, field }) {
         b.textContent = o.label;
         b.dataset.value = String(o.value);
         b.setAttribute('role', 'radio');
-        b.addEventListener('click', () => { api.value = o.value; onChange?.(o.value); });
+        b.addEventListener('click', () => { api.value = o.value; onChange?.(o.value); redraw(); });
         group.append(b);
         return b;
       });
@@ -339,7 +371,7 @@ export function createLab({ stage, controls, field }) {
         b.type = 'button';
         b.className = `btn${item.kind === 'primary' ? ' btn-primary' : ''}`;
         b.textContent = item.label;
-        b.addEventListener('click', () => item.onClick?.(b));
+        b.addEventListener('click', () => { item.onClick?.(b); redraw(); });
         wrap.append(b);
         return b;
       });
@@ -363,6 +395,7 @@ export function createLab({ stage, controls, field }) {
         map[item.key] = dd;
       }
       host.append(dl);
+      readoutLists.push(dl);
       return { el: dl, set(key, text) { if (map[key] && map[key].textContent !== text) map[key].textContent = text; } };
     },
 
@@ -386,8 +419,12 @@ export function createLab({ stage, controls, field }) {
     /**
      * Pointer dragging on a canvas view. hit(x, y) returns the grabbed item or null;
      * move(item, x, y) updates it; end(item) is optional. Works with mouse, pen and touch.
+     * keys() makes the same drags work from the keyboard: it returns the draggable items as
+     * [{ item, x, y, label }] with their current canvas position (CSS px). The canvas becomes
+     * focusable; arrow keys call move(item, x ± 4, y ± 4) (Shift: 20 px) without a hit() first,
+     * and N picks the next item. A ring marks the selected item.
      */
-    drag(view, { hit, move, end, cursor = 'grab' }) {
+    drag(view, { hit, move, end, cursor = 'grab', keys }) {
       let item = null, pointerId = null;
       const el = view.el;
       el.style.touchAction = 'none';
@@ -399,11 +436,12 @@ export function createLab({ stage, controls, field }) {
         el.setPointerCapture(e.pointerId);
         el.style.cursor = 'grabbing';
         move(item, p.x, p.y, e);
+        redraw();
         e.preventDefault();
       });
       on(el, 'pointermove', (e) => {
         const p = view.point(e);
-        if (item != null && e.pointerId === pointerId) { move(item, p.x, p.y, e); return; }
+        if (item != null && e.pointerId === pointerId) { move(item, p.x, p.y, e); redraw(); return; }
         el.style.cursor = hit(p.x, p.y) != null ? cursor : '';
       });
       const release = (e) => {
@@ -414,10 +452,13 @@ export function createLab({ stage, controls, field }) {
       };
       on(el, 'pointerup', release);
       on(el, 'pointercancel', release);
+      el.dataset.drag = keys ? 'keys' : 'pointer';
+      if (keys) keyboardDrag(view, { move, end, keys });
     },
 
     dispose() {
       if (disposed) return;
+      live.remove();
       disposed = true;
       loops.forEach((l) => l.sync());
       while (disposers.length) {
@@ -425,5 +466,53 @@ export function createLab({ stage, controls, field }) {
       }
     },
   };
+  const live = document.createElement('p');
+  live.className = 'visually-hidden';
+  live.setAttribute('aria-live', 'polite');
+  stage.after(live);
+
+  function keyboardDrag(view, { move, end, keys }) {
+    const el = view.el;
+    const host = el.parentElement;
+    el.tabIndex = 0;
+    el.setAttribute('aria-label', `${el.getAttribute('aria-label') || 'Interactive simulation'}. Keyboard: arrow keys move the selected item (hold Shift for bigger steps); N selects the next item.`);
+    if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+    const ring = document.createElement('div');
+    ring.className = 'drag-ring';
+    ring.hidden = true;
+    host.append(ring);
+    onDispose(() => ring.remove());
+    let sel = 0;
+    const current = () => { const list = keys() || []; if (!list.length) return null; sel %= list.length; return list[sel]; };
+    const place = (say) => {
+      const k = current();
+      ring.hidden = !k || document.activeElement !== el;
+      if (!k) return;
+      ring.style.left = `${el.offsetLeft + k.x}px`;
+      ring.style.top = `${el.offsetTop + k.y}px`;
+      if (say) lab.announce(`Selected: ${k.label}`);
+    };
+    on(el, 'focus', () => place(true));
+    on(el, 'blur', () => { ring.hidden = true; });
+    on(el, 'keydown', (e) => {
+      const step = e.shiftKey ? 20 : 4;
+      const d = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[e.key];
+      if (d) {
+        const k = current();
+        if (!k) return;
+        e.preventDefault();
+        move(k.item, clamp(k.x + d[0], 0, view.w), clamp(k.y + d[1], 0, view.h), e);
+        end?.(k.item);
+        redraw();
+        sayReadouts();
+        requestAnimationFrame(() => place(false));
+      } else if (e.key === 'n' || e.key === 'N') {
+        e.preventDefault();
+        sel += 1;
+        place(true);
+      }
+    });
+  }
+
   return lab;
 }

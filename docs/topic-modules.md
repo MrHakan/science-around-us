@@ -23,6 +23,17 @@ export default {
   misconception: { wrong: '…', right: '…' },
   relation: { formula: '<i>E</i> = …', meaning: '…' },   // HTML; use <i>, <sub>, <sup>
   tryThis: ['…', '…', '…'],              // 3–5 lab instructions with the expected observation
+  predict: {                             // "Before you try": a guess shown just above the lab
+    question: 'You lift the box higher up the ramp. What happens to its energy when it slides down?',
+    options: ['…', '…', '…'],            // 2–4 options; one is right
+    answer: 1,                           // index of the right option
+    check: 'Raise the start height and read the speed at the bottom.',  // how to test it in the lab
+    explain: '…',                        // what the lab shows and why, ≤ 45 words
+  },
+  quiz: [                                // "Check yourself": exactly three questions at the end
+    { q: '…', options: ['…', '…', '…'], answer: 2, why: '…' },   // 3–4 options; why ≤ 45 words
+    // …
+  ],
   sources: [{ title: '…', url: 'https://…' }],          // 2–5, verified URLs (see docs/curriculum.md)
   mount(lab) { /* build the lab, see below */ },
 };
@@ -53,6 +64,39 @@ sections, then a folded **Go deeper** box holding the key relation and every `de
 - **Lab**: the default state already shows the main idea without touching anything. Plain-word labels on the
   canvas, units on readouts, a caption saying what is on screen, and no more than about four controls.
 
+## Predict and check yourself
+
+Readers remember more when they guess first and then test the guess, and when they have to pull an idea
+back out of memory a little later. Every page therefore has one **predict** question and a three-question
+**quiz**. The site stores answers only in the reader's browser (`localStorage`) and brings a topic back
+for review after 1, 7 and 30 days.
+
+- **predict**: a question about what will happen in *this lab*, answerable by doing one thing in it.
+  The reader picks an option before touching the lab, then `check` tells them what to do, and `explain`
+  appears when they ask for the answer. A good predict question has a tempting wrong option that matches a
+  common belief (often the page's `misconception`).
+- **quiz**: three questions on the main sections (not the deeper ones), in everyday situations rather than
+  definitions: "Your phone says 5 °C but it feels colder in the wind. Why?" beats "What is wind chill?".
+  - Wrong options are real beliefs people hold, not jokes or obviously silly answers.
+  - All options are about the same length and in the same grammatical form; the right one must not stand out
+    by being longer or more careful. Avoid "all of the above", "none of the above" and trick negatives.
+  - The right answer is in different positions across the three questions.
+  - `why` explains the right answer in plain words and, where it helps, why the tempting wrong one is wrong.
+  - Questions ≤ 35 words, options ≤ 16 words, no HTML except `<i>`, `<sub>`, `<sup>`.
+
+## Keyboard and screen readers
+
+- Every `lab.drag` call passes `keys()`, so the same drag works from the keyboard: it returns the draggable
+  items with their *current* canvas position and a short name,
+  `keys: () => [{ item: 'left', x: ball.x, y: ball.y, label: 'left ball' }]`. Arrow keys then call
+  `move(item, x ± 4, y ± 4)`; Shift gives 20 px steps; N picks the next item. Items that move along one line
+  should simply ignore the other coordinate in `move`.
+- Readouts are read out to screen readers a moment after the reader changes something; keep their labels
+  short and include units in the value.
+- Give the canvas a `label` that says what is on screen ("Side view of a ship heeling in water").
+- The page adds a Pause button to every lab with an animation loop; readers who ask for reduced motion get
+  the lab paused at first. Do not start your own timers or loops outside `lab.loop`.
+
 `npm test` checks the measurable parts of these rules.
 
 ## The `lab` object
@@ -70,7 +114,9 @@ Everything created through `lab` is cleaned up automatically when the reader lea
 | `lab.readouts([{ key, label }])` | `{ set(key, text) }` — small table of live values. |
 | `lab.caption(text)` | `{ set(text), html(h) }` — one line under the stage (legend / what you are looking at). |
 | `lab.element(tag, className)` | plain element in the stage, for HTML/SVG-based labs. |
-| `lab.drag(view, { hit(x, y) → item|null, move(item, x, y), end(item) })` | pointer dragging (mouse, pen, touch). |
+| `lab.drag(view, { hit(x, y) → item|null, move(item, x, y), end(item), keys() → [{ item, x, y, label }] })` | pointer dragging (mouse, pen, touch) and the same moves from the keyboard (see below). |
+| `lab.announce(text)` | read a short message to screen readers (e.g. "The ship capsized"). |
+| `lab.redraw()` | draw one frame now if the lab is paused (after changing state outside a control). |
 | `lab.on(target, type, fn)` | auto-removed event listener. |
 | `lab.colors()` | theme colours: `paper panel ink muted faint rule accent physics chemistry biology earth hot cold good bad warn dark`. Call it inside your draw function each frame so dark mode switches live. |
 | `lab.rng(seed)` | seeded random: `rand()`, `rand.range(a, b)`, `rand.int(a, b)`, `rand.gauss()`, `rand.pick(list)`. |

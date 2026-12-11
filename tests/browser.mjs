@@ -106,6 +106,14 @@ try {
           await page.mouse.click(box.x + box.width * 0.5, box.y + box.height * 0.5);
         }
       }
+      // Keyboard: every draggable canvas is focusable and moves with the arrow keys.
+      const dragCanvases = page.locator('.lab-stage canvas[data-drag]');
+      for (let i = 0; i < await dragCanvases.count(); i++) {
+        const c = dragCanvases.nth(i);
+        assert.equal(await c.getAttribute('data-drag'), 'keys', 'draggable canvas has no keyboard support (pass keys() to lab.drag)');
+        await c.focus();
+        for (const key of ['ArrowRight', 'ArrowRight', 'Shift+ArrowUp', 'n', 'ArrowLeft', 'ArrowDown']) await page.keyboard.press(key);
+      }
       await page.waitForTimeout(T(400));
       assert.ok(await labDrew(page), 'lab blank after interaction');
       if (shots) {
