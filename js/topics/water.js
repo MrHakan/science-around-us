@@ -98,6 +98,33 @@ export default {
     'Click “Steam (110 °C)” or drag Temperature past 100 °C. Hydrogen bonds drop near zero as molecules fly freely.',
     'At 20 °C, check the boiling-point chart: water (H₂O) is the only one of the eight molecules that stays liquid.',
   ],
+  predict: {
+    question: 'You cool liquid water below 0 °C so it freezes into ice. What happens to the space the water takes up?',
+    options: ['It shrinks, so the level drops', 'It grows, so the level rises', 'It stays the same, so the level holds'],
+    answer: 1,
+    check: 'Click “Ice (−10 °C)”, then watch the level gauge beside the molecules and the Water density readout.',
+    explain: 'Hydrogen bonds lock the molecules into open six-sided rings with empty space inside. The ice takes up more room, so its density drops to about 0.92 g/cm³ and it floats on liquid water.',
+  },
+  quiz: [
+    {
+      q: 'Ice cubes bob at the top of a glass of water instead of sinking. Why?',
+      options: ['Air bubbles trapped inside the ice hold it up', 'Its molecules lock into open rings with gaps', 'Solids always float on top of liquids'],
+      answer: 1,
+      why: 'When water freezes, hydrogen bonds hold the molecules in open six-sided rings with empty space inside. Ice is therefore less dense than liquid water, so it floats even when it has no bubbles.',
+    },
+    {
+      q: 'A pan of water reaches a rolling boil and big bubbles rise. What is inside those bubbles?',
+      options: ['Air that was dissolved in the water', 'Hydrogen and oxygen gas from split molecules', 'Whole water molecules that broke free as steam'],
+      answer: 2,
+      why: 'Boiling breaks only the weak hydrogen bonds between neighbouring molecules. Each H₂O molecule stays whole and escapes as steam. Splitting the molecules into hydrogen and oxygen needs far more energy than boiling does.',
+    },
+    {
+      q: 'You shake oil and vinegar together for a salad, but they soon separate again. Why?',
+      options: ['Water molecules cling together and leave the oil out', 'Oil molecules are too big to fit between water molecules', 'Oil and water push each other away like two magnets'],
+      answer: 0,
+      why: 'Vinegar is mostly water. Polar water molecules pull on each other through hydrogen bonds. Non-polar oil has no charged ends for water to grab, so the water holds together and the oil gathers in its own layer.',
+    },
+  ],
   sources: [
     { title: 'OpenStax Chemistry 2e, ch. 10 — Liquids and solids', url: 'https://openstax.org/books/chemistry-2e/pages/10-introduction' },
     { title: 'OpenStax Chemistry 2e, ch. 7 — Chemical bonding and molecular geometry', url: 'https://openstax.org/books/chemistry-2e/pages/7-introduction' },
@@ -496,6 +523,15 @@ export default {
       },
       end() {
         draggedIdx = -1;
+      },
+      keys() {
+        const reg = regions();
+        if (!reg.sim) return [];
+        const box = simBox(reg.sim);
+        return Array.from({ length: N }, (_, i) => {
+          const p = worldToScreen(x[i], y[i], box);
+          return { item: { type: 'mol', idx: i }, x: p.x, y: p.y, label: `Water molecule ${i + 1}` };
+        });
       },
     });
 

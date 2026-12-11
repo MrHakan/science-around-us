@@ -83,6 +83,33 @@ export default {
     'With the steel hull floating, switch the fluid from Fresh to Seawater to Dead Sea. Watch it ride higher as fluid density rises.',
     'Drag any floating block underwater and let go. Buoyancy beats weight below the surface, pushing it back up until it settles.',
   ],
+  predict: {
+    question: 'A solid steel block sinks to the floor. You reshape the same steel into a hollow hull. What does the hull do?',
+    options: ['It still sinks, because steel is too heavy', 'It floats, about two-thirds under water', 'It floats right on top of the water'],
+    answer: 1,
+    check: 'Click “Steel”, then switch on “Hollow hull (same mass)” and read the Submerged and Average density readouts.',
+    explain: 'The hull holds the same 7850 kg of steel but encloses 12 m³, so its average density is about 654 kg/m³. That is less than water, so it floats about 65 % submerged.',
+  },
+  quiz: [
+    {
+      q: 'At the bottom of a deep pool your ears hurt, but near the surface they feel fine. Why?',
+      options: ['The colder water at the bottom squeezes harder', 'More water above you presses down with its weight', 'Deep water pushes only downward, onto your head'],
+      answer: 1,
+      why: 'Each deeper layer holds up the weight of all the water above it, so pressure grows with depth. Every 10 metres adds about 98 kilopascals, and the water pushes on you from every direction.',
+    },
+    {
+      q: 'A big wooden log floats on a lake, yet a small pebble sinks. What decides which one floats?',
+      options: ['Which one weighs less in total', 'Which one has the bigger flat underside', 'How tightly each one packs its mass'],
+      answer: 2,
+      why: 'Floating depends on density, not total weight. The log packs its mass loosely, so it is less dense than water. Stone is denser than water, so even a tiny pebble sinks.',
+    },
+    {
+      q: 'A loaded cargo ship sails from a river out into the sea. What happens to how deep it sits?',
+      options: ['It rises a little higher in the water', 'It sinks deeper, because seawater is heavier', 'It stays at exactly the same depth'],
+      answer: 0,
+      why: 'Seawater is denser than river water, about 1025 versus 1000 kilograms per cubic metre. The ship needs to push aside slightly less of it to match its weight, so it rides higher.',
+    },
+  ],
   sources: [
     { title: 'OpenStax University Physics Vol. 1, ch. 14 — Fluid Mechanics', url: 'https://openstax.org/books/university-physics-volume-1/pages/14-introduction' },
     { title: 'OpenStax University Physics Vol. 1, ch. 5 — Newton’s Laws of Motion', url: 'https://openstax.org/books/university-physics-volume-1/pages/5-introduction' },
@@ -307,6 +334,11 @@ export default {
       },
       end() {
         dragging = false;
+      },
+      // Keyboard: the ring sits at the centre of the block; offsetY keeps the same grip as a pointer.
+      keys() {
+        const r = objRect(geometry());
+        return [{ item: { offsetY: -r.h / 2 }, x: r.cx, y: r.botY - r.h / 2, label: hollow ? 'Hollow hull' : 'Block' }];
       },
     });
 

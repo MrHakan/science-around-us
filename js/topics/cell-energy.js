@@ -113,6 +113,33 @@ export default {
     'Set Light to 90 % and Temperature to 25 °C, then raise carbon dioxide from 420 to 900 ppm. The flat plateau lifts as carbon dioxide stops limiting growth.',
     'Push Temperature past 38 °C. The plant’s enzymes lose shape and photosynthesis collapses even in bright light.',
   ],
+  predict: {
+    question: 'The pondweed is releasing oxygen bubbles in bright light. You switch the light off completely. What happens to its oxygen?',
+    options: ['Everything pauses: it neither makes nor uses oxygen', 'It keeps using oxygen, so net oxygen turns negative', 'It keeps releasing oxygen it stored during the day'],
+    answer: 1,
+    check: 'Click “Night”, or slide Light brightness to 0 %, and read the Net oxygen readout.',
+    explain: 'With no light, photosynthesis stops, but the plant still respires day and night. It keeps using oxygen, so net oxygen drops below zero and the bubbles stop.',
+  },
+  quiz: [
+    {
+      q: 'In the last seconds of an all-out sprint, your leg muscles start to burn. What is going on inside them?',
+      options: ['They have used up every bit of their sugar', 'They switch partly to fermentation, as oxygen runs short', 'Their muscle fibres are tearing under the strain'],
+      answer: 1,
+      why: 'When oxygen cannot arrive fast enough, muscles fall back on fermentation. It releases only 2 ATP per glucose instead of about 30 to 32, and it leaves lactic acid behind.',
+    },
+    {
+      q: 'A grower turns up the lamps in a sunny glasshouse, but the tomato plants grow no faster. What is the most likely reason?',
+      options: ['The plants can only use real sunlight, not lamp light', 'The plants already hold all the sugar they can store', 'Another need, such as carbon dioxide, is now in short supply'],
+      answer: 2,
+      why: 'Photosynthesis runs only as fast as its scarcest ingredient. Once light is plentiful, carbon dioxide or temperature becomes the limiting factor, so extra light adds nothing. Growers often add carbon dioxide as well.',
+    },
+    {
+      q: 'Why do most leaves look green to us?',
+      options: ['Chlorophyll reflects green light and absorbs mostly blue and red', 'Chlorophyll absorbs green light, the colour plants use most', 'Leaves are full of green sap that carries water'],
+      answer: 0,
+      why: 'Chlorophyll in the chloroplasts absorbs mostly blue and red light to power photosynthesis. It reflects much of the green light, and that reflected light is what reaches your eyes.',
+    },
+  ],
   sources: [
     { title: 'OpenStax Biology 2e, ch. 8 — Photosynthesis', url: 'https://openstax.org/books/biology-2e/pages/8-introduction' },
     { title: 'OpenStax Biology 2e, ch. 7 — Cellular Respiration', url: 'https://openstax.org/books/biology-2e/pages/7-introduction' },
@@ -207,6 +234,12 @@ export default {
         if (!plotBox) return;
         const frac = clamp((x - plotBox.x) / plotBox.w, 0, 1);
         sLight.set(Math.round(frac * 100));
+      },
+      // Keyboard: the handle dot on the graph (same mapping as drawGraph, y axis 0–48).
+      keys() {
+        if (!plotBox) return [];
+        const g = clamp(grossRate(light, co2, temp) / 48, 0, 1);
+        return [{ item: 'light', x: plotBox.x + (light / 100) * plotBox.w, y: plotBox.y + plotBox.h * (1 - g), label: 'Light level on the graph' }];
       },
     });
 

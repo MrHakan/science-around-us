@@ -131,6 +131,33 @@ export default {
     'Click Match heart to exercise at different exercise levels to see how a healthy heart raises both speed and squeeze size together.',
     'Look at the red blood cells entering and leaving the lungs: they turn bright red after picking up oxygen and darken after feeding the muscles.',
   ],
+  predict: {
+    question: 'You start a steady run, but your heart rate and blood per beat stay the same. Breathing speeds up. Do the muscles get enough oxygen?',
+    options: ['Yes: faster breathing alone keeps them supplied', 'No: they run short until the heart pumps more blood', 'Yes: working muscles need less oxygen once warm'],
+    answer: 1,
+    check: 'Slide Exercise level to 6 (Steady run) without moving the other sliders, then read Muscle supply and the oxygen bar.',
+    explain: 'Breathing speeds up, but blood must carry the oxygen to the muscles. With the same heart rate and blood per beat, supply falls behind demand. Raise both, or click “Match heart to exercise”.',
+  },
+  quiz: [
+    {
+      q: 'Blood coming back from your toes enters the right side of your heart. Where does that side pump it next?',
+      options: ['Straight back out round the body', 'To the lungs, to pick up oxygen', 'To the liver, to be cleaned and refilled'],
+      answer: 1,
+      why: 'Your heart is two pumps side by side. The right side sends oxygen-poor blood a short way to the lungs. The left side then pumps the oxygen-rich blood from the lungs round your whole body.',
+    },
+    {
+      q: 'Compared with the air you breathe in, what does the air you breathe out contain?',
+      options: ['Still about 16 percent oxygen, and more carbon dioxide', 'Only carbon dioxide, with no oxygen left', 'The same mix of gases, just warmer and damper'],
+      answer: 0,
+      why: 'Your lungs take only part of the oxygen. Air breathed in is about 21 percent oxygen; air breathed out still has about 16 percent oxygen and about 4 percent carbon dioxide.',
+    },
+    {
+      q: 'You hold your breath, and after a while the urge to breathe becomes very strong. What mainly causes that urge?',
+      options: ['Your blood running completely out of oxygen', 'Your lungs slowly shrinking as air leaks out', 'Carbon dioxide building up in your blood'],
+      answer: 2,
+      why: 'Rising carbon dioxide in your blood is the main signal that tells your brain to breathe. It builds up quickly while you hold your breath, well before your blood runs short of oxygen.',
+    },
+  ],
   sources: [
     { title: 'OpenStax Biology 2e, ch. 40 — The Circulatory System', url: 'https://openstax.org/books/biology-2e/pages/40-introduction' },
     { title: 'OpenStax Biology 2e, ch. 39 — The Respiratory System', url: 'https://openstax.org/books/biology-2e/pages/39-introduction' },
