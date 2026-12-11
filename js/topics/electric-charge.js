@@ -17,57 +17,72 @@ export default {
   id: 'electric-charge',
   title: 'Charges and fields',
   field: 'physics',
+  simple: [
+    'Atoms contain tiny particles with electric charge: positive protons and negative electrons. Opposites pull together and matching charges push apart.',
+    'Every charge fills the space around it with an invisible electric field that pushes or pulls on other charges.',
+    'Electric forces hold matter together, keep you from falling through the floor, cause static shocks and push current through wires.',
+  ],
   sections: [
     {
       title: 'The hidden glue of matter',
-      body: `<p>Every atom is built from particles that carry <span class="term">electric charge</span>: positively charged protons in the centre and negatively charged electrons moving around them. Charge comes in just two kinds, positive and negative. Opposite charges pull together; like charges push apart.</p>
-      <p>Electric forces are enormously strong compared with gravity. Between two protons, electric repulsion is roughly 10<sup>36</sup> times stronger than their gravitational pull. The only reason you do not notice gigantic electric forces everywhere is that ordinary objects hold almost equal numbers of protons and electrons, so the pushes and pulls cancel out from a distance. Up close, though, those forces hold every atom together, bind atoms into molecules and keep your feet from sinking through the floor. What feels like solid contact is the electric repulsion between the outer electrons of your shoes and the outer electrons of the ground.</p>`,
+      body: `<p>Stand up and feel the solid floor under your shoes. What keeps you from sinking straight through it is an electric push, not solid walls touching.</p>
+      <p>Every atom is built from particles carrying <span class="term" data-def="A basic property of protons (positive) and electrons (negative) that makes them attract or repel each other.">electric charge</span>. Protons in the centre are positive, and electrons moving around them are negative. Opposite charges attract, while matching charges push apart.</p>
+      <p>Between two protons, electric repulsion is roughly 10<sup>36</sup> times stronger than their gravitational pull. Ordinary objects feel neutral from afar because they hold almost equal numbers of protons and electrons, so the forces cancel out. Up close, electric forces hold every atom together, bind atoms into molecules, and push the outer electrons of your shoes away from the outer electrons of the ground.</p>`,
     },
     {
-      title: 'Inverse-square pushes and invisible fields',
-      body: `<p>The force between two small charges follows <span class="term">Coulomb’s law</span>: multiply the two charges together and divide by the square of the distance between them. Double the separation and the force drops to a quarter; triple it and it falls to a ninth. The standard unit of charge is the coulomb (C), and a single proton or electron carries about 1.6 × 10<sup>−19</sup> C.</p>
-      <p>Rather than imagining charges reaching instantaneously across empty space, physicists describe each charge as creating an <span class="term">electric field</span> around itself. The field at any point tells you the force that a tiny positive test charge would feel if placed there, divided by its charge (measured in newtons per coulomb). In a diagram, field lines point away from positive charges and toward negative ones, crowding tightly where the field is strong and spreading out where it is weak.</p>`,
+      title: 'How charges push across space',
+      body: `<p>The push or pull between two small charges fades fast with distance. Double the gap between them and the force drops to a quarter. Triple the gap and it falls to a ninth.</p>
+      <p>Instead of picturing charges reaching across empty space, physicists describe each charge as creating an <span class="term" data-def="The invisible region around a charge where another charge feels a push or pull.">electric field</span> around itself. The field at any spot tells you which way and how hard a tiny positive test charge would be pushed there.</p>
+      <p>In the lab above, field lines point away from positive charges and toward negative ones. They crowd tightly where the field is strong and spread out where it is weak.</p>`,
     },
     {
       title: 'From static shocks to flowing current',
-      body: `<p>Rub your socks across a dry carpet and you scrape a small surplus of electrons from one material onto the other. That charge sits in place — <span class="term">static electricity</span> — until you reach for a metal doorknob. Even a tiny charge of a few microcoulombs can build up several thousand volts, strong enough to ionise the air in a narrow gap and jump across as a brief spark.</p>
-      <p>When charge flows steadily through a closed path such as a copper wire, it is an <span class="term">electric current</span>. Three linked quantities describe a simple circuit:</p>
+      body: `<p>Rub your socks across a dry carpet and you scrape extra electrons from one material onto the other. That charge stays in place — <span class="term" data-def="Extra electric charge sitting in place on a surface until it can jump away.">static electricity</span> — until you reach for a metal doorknob. Even a tiny charge can build up several thousand volts, enough to turn air in a narrow gap conductive and jump across as a brief spark.</p>
+      <p>When charge flows steadily round a closed copper wire, it becomes an <span class="term" data-def="A steady flow of electric charge moving through a closed path such as a wire.">electric current</span>. Three linked ideas describe a simple circuit:</p>
       <ul>
-        <li><strong>Current (<em>I</em>)</strong> — how much charge passes a point each second, measured in amperes (1 A is 1 coulomb per second).</li>
-        <li><strong>Voltage (<em>V</em>)</strong> — how much energy the electric field gives to each coulomb of charge, measured in volts.</li>
-        <li><strong>Resistance (<em>R</em>)</strong> — how strongly the material impedes the flow as moving electrons collide with vibrating atoms, measured in ohms (Ω).</li>
+        <li><strong>Current</strong> — how much charge passes a point each second, measured in amperes.</li>
+        <li><strong>Voltage</strong> — how much energy the electric field gives each unit of charge, measured in volts.</li>
+        <li><strong>Resistance</strong> — how strongly a material slows the flow as moving electrons bump into vibrating atoms, measured in ohms.</li>
       </ul>
-      <p>In many materials, doubling the voltage doubles the current: <span class="term">Ohm’s law</span>, written <em>V</em> = <em>IR</em>. That same pushing of charge powers everything from a torch bulb to the nerves carrying signals in your brain.</p>`,
+      <p>In many materials, doubling the voltage doubles the current. That steady pushing of charge powers everything from a torch bulb to the nerves carrying signals in your brain.</p>`,
     },
     {
-      title: 'How do we know?',
-      body: `<p>People noticed over two thousand years ago that rubbing amber (<em>elektron</em> in Greek) made it attract bits of straw. In the 1740s and 1750s, Benjamin Franklin realised that rubbing does not create charge from nothing — it transfers a fixed amount from one object to another — and labelled the two kinds positive and negative. Because electrons were not discovered until 1897, Franklin’s arbitrary sign choice left them with a minus sign.</p>
-      <p>In 1785, Charles-Augustin de Coulomb hung a charged sphere from a thin wire inside a glass case and measured how much the wire twisted as another charged sphere approached. That torsion balance proved the inverse-square law. Half a century later, Michael Faraday pictured electric and magnetic fields as physical lines of force filling space, an idea James Clerk Maxwell turned into the equations that unified electricity, magnetism and light.</p>`,
+      title: 'Units and laws',
+      deeper: true,
+      body: `<p>The inverse-square rule between two small charges is called <span class="term" data-def="The rule that electric force equals the product of two charges divided by the square of the distance between them.">Coulomb’s law</span>: multiply the two charges and divide by the square of their separation. The standard unit of charge is the coulomb (C), and a single proton or electron carries about 1.6 × 10<sup>−19</sup> C. Electric field strength is measured in newtons per coulomb, and static shocks often come from a few microcoulombs (millionths of a coulomb).</p>
+      <p>In circuits, 1 ampere (<em>I</em>) is 1 coulomb per second, voltage (<em>V</em>) is energy per coulomb in volts, and resistance (<em>R</em>) is measured in ohms (Ω). In many materials they follow <span class="term" data-def="The rule V = IR: in many materials, current rises in direct proportion to voltage.">Ohm’s law</span>, written <em>V</em> = <em>IR</em>.</p>`,
+    },
+    {
+      title: 'How we found out',
+      deeper: true,
+      body: `<p>Over two thousand years ago, people noticed that rubbing amber (<em>elektron</em> in Greek) made it attract bits of straw. In the 1740s and 1750s, Benjamin Franklin realised rubbing does not create charge from nothing — it transfers a fixed amount from one object to another — and labelled the two kinds positive and negative. Because electrons were not discovered until 1897, Franklin’s choice left them with a minus sign.</p>
+      <p>In 1785, Charles-Augustin de Coulomb hung a charged sphere from a thin wire inside a glass case and measured how much the wire twisted as another charged sphere approached, proving the inverse-square law. Half a century later, Michael Faraday pictured electric and magnetic fields as physical lines of force filling space, an idea James Clerk Maxwell turned into the equations unifying electricity, magnetism and light.</p>`,
     },
     {
       title: 'What the lab leaves out',
+      deeper: true,
       body: `<p>The lab works in two flat dimensions rather than three, and treats each source charge as fixed unless you drag it. Real charges also push on one another and move unless pinned down, and accelerating charges radiate electromagnetic waves. To keep the simulation smooth when the test charge comes very close to a source charge, the force is softened inside the drawn circle and the test charge is captured on contact rather than shooting off to infinite speed.</p>`,
     },
   ],
   everyday: [
-    'A shock from a car door or doorknob in dry winter air is excess charge leaping a millimetre of air to rebalance.',
+    'A shock from a car door or doorknob in dry winter air is extra charge leaping a millimetre of air to rebalance.',
     'Cling film sticks to a bowl and hair stands up after pulling off a wool jumper because transferred electrons leave opposite charges behind.',
-    'You do not fall through a chair because the electrons in your clothes repel the electrons in the seat.',
-    'Flipping a light switch establishes an electric field down the wire almost at the speed of light, nudging the copper’s free electrons into motion at once.',
+    'You do not fall through a chair because electrons in your clothes repel electrons in the seat.',
+    'Flipping a light switch sends an electric field down the wire almost at the speed of light, nudging copper’s free electrons into motion at once.',
   ],
   misconception: {
     wrong: 'Static electricity and the electricity from a wall socket are two different things.',
-    right: 'Both are the same electric charge. Static is charge sitting in place on an insulator, while current is charge flowing continuously around a conducting loop.',
+    right: 'Both are the same electric charge. Static is charge sitting in place on an insulator, while current is charge flowing continuously round a conducting loop.',
   },
   relation: {
     formula: '<i>F</i> = <i>k</i> <i>q</i><sub>1</sub><i>q</i><sub>2</sub> / <i>r</i><sup>2</sup>',
     meaning: 'The electric force F between two point charges q₁ and q₂ separated by distance r. Coulomb’s constant k is about 8.99 × 10⁹ N·m²/C²; positive F means repulsion, negative means attraction.',
   },
   tryThis: [
-    'Drag the positive and negative charges closer together and watch the field lines tighten and the force on the test charge climb.',
-    'Click “Release test” to let the test charge accelerate along the field, then drag it to a new starting spot.',
-    'Slide the test charge from positive to negative: the electric field stays the same, but the force arrow flips around.',
-    'Switch to “Same sign” and look at the calm spot directly between the two positive charges where their fields cancel out.',
+    'Click “Release test” and watch the ringed test charge speed along the field lines toward the negative charge.',
+    'Drag the red positive and blue negative charges closer together. Watch the field lines crowd tighter and the force climb.',
+    'Slide “Test charge” below zero so it turns negative. The field stays the same, but the green force arrow flips round.',
+    'Click “Same sign” and look at the calm spot midway between the two positive charges where their fields cancel out.',
   ],
   sources: [
     { title: 'OpenStax University Physics Vol. 2, ch. 5 — Electric Charges and Fields', url: 'https://openstax.org/books/university-physics-volume-2/pages/5-introduction' },
@@ -418,7 +433,7 @@ export default {
         const len = clamp(24 + 26 * Math.log10(fMag / 0.002 + 1), 22, Math.min(90, L.bw * 0.25));
         const ux = fx / fMag, uy = -fy / fMag;
         arrow(ctx, tp.x, tp.y, tp.x + ux * len, tp.y + uy * len, { color: c.good, width: 2.5, head: 9 });
-        label(ctx, 'F', tp.x + ux * (len + 10), tp.y + uy * (len + 10), { color: c.good, size: 12, align: 'center', baseline: 'middle', weight: 700 });
+        label(ctx, 'force', tp.x + ux * (len + 16), tp.y + uy * (len + 12), { color: c.good, size: 11, align: 'center', baseline: 'middle', weight: 700 });
       }
 
       const rTest = 11;
@@ -444,7 +459,7 @@ export default {
       label: 'Field display',
       options: [
         { value: 'lines', label: 'Field lines' },
-        { value: 'vectors', label: 'Vector grid' },
+        { value: 'vectors', label: 'Arrow grid' },
       ],
       value: fieldMode,
       onChange: (v) => { fieldMode = v; draw(); },
@@ -508,11 +523,11 @@ export default {
 
     const out = lab.readouts([
       { key: 'force', label: 'Force on test charge' },
-      { key: 'field', label: 'Electric field at test' },
+      { key: 'field', label: 'Field strength at test' },
       { key: 'status', label: 'Test charge' },
     ]);
 
-    lab.caption('Red circles are positive (+2 µC), blue are negative (−2 µC), and the ringed dot is a movable test charge with its green force arrow.');
+    lab.caption('Red circles are positive (+2 µC) and blue are negative (−2 µC). Drag any charge, or release the ringed test charge to follow the green force arrow.');
 
     lab.drag(view, {
       hit(sx, sy) {

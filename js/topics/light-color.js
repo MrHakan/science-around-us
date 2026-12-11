@@ -131,61 +131,73 @@ export default {
   id: 'light-color',
   title: 'Light and color',
   field: 'physics',
+  simple: [
+    'Light is a wave of electric and magnetic fields that travels through empty space from the Sun to Earth.',
+    'Its colour depends on the spacing between wave crests. Radio waves, microwaves and X-rays are the same kind of wave with different spacings.',
+    'Air scatters short blue light waves much more than long red ones, which is why the daytime sky is blue and sunsets turn red.',
+  ],
   sections: [
     {
-      title: 'Light is an electromagnetic wave',
-      body: `<p>Light is a travelling ripple of electric and magnetic fields moving through empty space at about 300 000 kilometres per second. Unlike sound or water ripples, it needs no material medium to travel through — that is how sunlight crosses 150 million kilometres of empty space to warm Earth.</p>
-      <p>What our eyes call “visible light” is only a narrow slice of wavelengths, from about 380 nanometres (violet) to about 750 nanometres (red). A nanometre is one billionth of a metre, so roughly one to two hundred waves of green light fit across the width of a human hair.</p>`,
+      title: 'Light is a travelling wave',
+      body: `<p>Step outside on a sunny day and you feel warmth from a star 150 million kilometres away. That sunlight crosses empty space at about 300 000 kilometres per second.</p>
+      <p>Unlike sound or water ripples, light needs no air or material to move through. It is an <span class="term" data-def="A travelling ripple of electric and magnetic fields that moves through empty space at the speed of light.">electromagnetic wave</span> made of electric and magnetic fields rippling forward together.</p>
+      <p>The colour of light depends on its <span class="term" data-def="The distance from one wave crest to the next.">wavelength</span>. Our eyes see only a narrow slice, from about 380 nanometres for violet to about 750 nanometres for red. A nanometre is one billionth of a metre, so roughly one to two hundred waves of green light fit across a human hair.</p>`,
     },
     {
-      title: 'One spectrum, from radio to gamma rays',
-      body: `<p>Radio waves, microwaves, infrared heat, visible light, ultraviolet, X-rays and gamma rays are all the exact same physical phenomenon — <span class="term">electromagnetic waves</span> — differing only in wavelength and frequency. Because every electromagnetic wave travels at the same speed <em>c</em> in a vacuum, shorter wavelengths always mean higher frequencies (<em>c</em> = <em>fλ</em>) and more energetic photons.</p>
+      title: 'One family of waves, from radio to gamma rays',
+      body: `<p>Radio waves, microwaves, infrared, visible light, ultraviolet, X-rays and gamma rays are all the exact same kind of wave. They differ only in wavelength and <span class="term" data-def="How many wave crests pass a point each second.">frequency</span>.</p>
+      <p>Every electromagnetic wave travels at the same speed in empty space. Shorter waves therefore pack more crests into each second, and each packet of light, called a <span class="term" data-def="A single tiny packet of light energy.">photon</span>, carries more energy.</p>
       <ul>
-        <li><strong>Radio and microwaves</strong> — wavelengths from kilometres down to millimetres; carry broadcast signals, Wi-Fi and mobile data.</li>
-        <li><strong>Infrared</strong> — longer than red light; felt as radiant warmth from a radiator, a toaster or your own skin.</li>
-        <li><strong>Visible</strong> — 380 to 750 nm; the band where sunlight is brightest and Earth’s atmosphere is mostly transparent.</li>
-        <li><strong>Ultraviolet, X-rays and gamma rays</strong> — shorter than violet; carry enough energy per photon to trigger chemical reactions such as sunburn or pass through soft tissue.</li>
+        <li><strong>Radio and microwaves</strong> — wavelengths from kilometres down to millimetres. They carry broadcast signals, Wi-Fi and mobile data.</li>
+        <li><strong>Infrared</strong> — waves longer than red light. You feel them as warmth from a radiator, a toaster or your own skin.</li>
+        <li><strong>Visible light</strong> — 380 to 750 nanometres. This is the band where sunlight is brightest and Earth’s air is mostly clear.</li>
+        <li><strong>Ultraviolet, X-rays and gamma rays</strong> — waves shorter than violet. Each photon packs enough energy to cause sunburn or pass through soft tissue.</li>
       </ul>`,
     },
     {
-      title: 'White light and colour',
-      body: `<p>Sunlight looks white because it is a smooth blend of all visible wavelengths together. When Isaac Newton passed a narrow beam of sunlight through a glass prism in 1666, the glass bent shorter wavelengths slightly more than longer ones, fanning the white beam into a rainbow. Passing that rainbow through a second prism recombined it into white light — proving that colour belongs to the light itself, not to the glass.</p>
-      <p>Everyday objects look coloured because their pigments absorb some wavelengths and reflect or scatter the rest. A green leaf absorbs red and blue light for photosynthesis and reflects green. Inside your eye, three types of light-sensitive cone cells compare the incoming mix of short (blue), medium (green) and long (red) wavelengths to produce every colour you see.</p>`,
+      title: 'White light and why objects look coloured',
+      body: `<p>Sunlight looks white because it blends all visible wavelengths together. Pass a narrow beam of sunlight through a glass prism and the glass bends shorter waves slightly more than longer ones, fanning the white beam into a rainbow. Send that rainbow through a second prism and it merges back into white light, showing that colour belongs to the light, not the glass.</p>
+      <p>Everyday objects look coloured because their pigments soak up some wavelengths and bounce back the rest. A green leaf absorbs red and blue light to make food and reflects green to your eyes.</p>
+      <p>Inside your eye, three kinds of light-sensitive cone cells compare the incoming mix of short (blue), medium (green) and long (red) wavelengths. Your brain turns that mix into every colour you see.</p>`,
     },
     {
       title: 'Why the sky is blue and sunsets are red',
-      body: `<p>Nitrogen and oxygen molecules in air are far smaller than a wavelength of light. When sunlight hits them, they scatter short wavelengths much more strongly than long ones — a rule called <span class="term">Rayleigh scattering</span>, whose strength goes as 1 / <em>λ</em><sup>4</sup>. Because of that fourth power, violet light at 400 nm scatters about 9 times more strongly than red light at 700 nm, and blue light at 450 nm scatters about 6 times more.</p>
-      <p>During the day, that scattered short-wavelength light bounces around the atmosphere and reaches your eyes from every direction in the sky. The sky looks blue rather than violet for two reasons: sunlight itself contains less violet than blue, and human eyes are much less sensitive to violet.</p>
-      <p>Near sunset, the Sun sits low on the horizon, so its beam must slice through a much thicker slant of air — roughly proportional to 1 / sin(elevation), reaching nearly 38 times the overhead thickness right at the horizon. Along that long path, most of the blue and green light gets scattered sideways before the beam reaches you, leaving warm orange and red wavelengths to light up the Sun and low clouds.</p>`,
+      body: `<p>Nitrogen and oxygen molecules in the air are far smaller than a wavelength of light. When sunlight hits them, they bounce short wavelengths sideways much more strongly than long ones. Scientists call this <span class="term" data-def="The scattering of light by particles much smaller than a wavelength, which sends short blue waves sideways far more strongly than red ones.">Rayleigh scattering</span>.</p>
+      <p>Violet light at 400 nanometres scatters about 9 times more strongly than red light at 700 nanometres. Blue light at 450 nanometres scatters about 6 times more. During the day, that scattered blue light bounces across the sky and reaches your eyes from every direction.</p>
+      <p>Why is the sky blue rather than violet? Two reasons: sunlight contains less violet than blue, and human eyes are much less sensitive to violet.</p>
+      <p>Near sunset, the Sun sits low on the horizon, so its light crosses a much thicker slant of air — nearly 38 times thicker right at the horizon than straight overhead. Along that long path, most blue and green light scatters sideways before reaching you, leaving warm orange and red light for the Sun and low clouds.</p>`,
     },
     {
-      title: 'How do we know?',
-      body: `<p>After Newton’s prism experiments in 1666, William Herschel placed a thermometer just past the red end of a solar spectrum in 1800 and saw it warm up, discovering infrared light. A year later, Johann Ritter found ultraviolet beyond violet by its darkening effect on silver chloride paper. In 1865, James Clerk Maxwell showed that electric and magnetic fields travel as waves at the measured speed of light, and in 1887 Heinrich Hertz built a spark transmitter that generated and detected radio waves across his laboratory. Meanwhile, in 1871, Lord Rayleigh worked out the 1 / <em>λ</em><sup>4</sup> scattering law that explains sky colour.</p>`,
+      title: 'How we found out',
+      deeper: true,
+      body: `<p>In 1666, Isaac Newton used two glass prisms to split sunlight into a rainbow and recombine it into white light. In 1800, William Herschel placed a thermometer beyond the red end of a solar rainbow and saw it warm up, discovering infrared light. A year later, Johann Ritter found ultraviolet beyond violet by its darkening effect on silver chloride paper.</p>
+      <p>In 1865, James Clerk Maxwell showed that electric and magnetic fields travel as waves at the measured speed of light, linking wavelength and frequency by <em>c</em> = <em>fλ</em>. In 1887, Heinrich Hertz built a spark transmitter that sent and detected radio waves across his laboratory. Meanwhile, in 1871, Lord Rayleigh worked out the 1 / <em>λ</em><sup>4</sup> scattering law — and with the sunset air path growing roughly as 1 / sin(elevation), this explains both blue skies and red sunsets.</p>`,
     },
     {
       title: 'What the lab leaves out',
+      deeper: true,
       body: `<p>The sky simulator models pure molecular Rayleigh scattering from an ideal 5 778 K blackbody Sun and single scattering along each line of sight. Real skies also include ozone absorption (which deepens blue twilight), multiple scattering, and larger dust, salt and water droplets (Mie scattering), which scatter all wavelengths more equally and turn humid or dusty skies paler white.</p>`,
     },
   ],
   everyday: [
-    'On the Moon, where there is almost no atmosphere to scatter light, the daytime sky stays pitch black even with the Sun overhead.',
-    'Distant mountain ridges look hazy and bluish because air between you and the peaks scatters blue sunlight into your line of sight.',
-    'A glass of milk looks white because fat droplets are larger than light wavelengths and scatter all visible colours roughly equally.',
-    'A microwave oven heats food using 12 cm electromagnetic waves — the same family of waves as visible light, just 200 000 times longer.',
+    'On the Moon, where there is almost no air to scatter light, the daytime sky stays pitch black even with the Sun overhead.',
+    'Distant mountain ridges look hazy and bluish because the air between you and the peaks scatters blue sunlight toward you.',
+    'A glass of milk looks white because fat droplets are larger than light waves and scatter all visible colours roughly equally.',
+    'A microwave oven heats food with 12 cm electromagnetic waves — the same family as visible light, about 200 000 times longer.',
   ],
   misconception: {
     wrong: 'The sky is blue because it reflects the blue colour of the oceans.',
-    right: 'Air molecules scatter short blue wavelengths of sunlight in all directions. The sky is just as blue over deserts far from any ocean, and oceans look blue partly because water absorbs red light and partly because they reflect the sky.',
+    right: 'Air molecules scatter blue sunlight in all directions. The sky is equally blue over deserts far from any ocean, and oceans look blue partly because water absorbs red light and partly because they reflect the sky.',
   },
   relation: {
     formula: '<i>c</i> = <i>f</i><i>λ</i>',
     meaning: 'Every electromagnetic wave travels in a vacuum at speed c ≈ 2.998 × 10⁸ m/s, equal to its frequency f times its wavelength λ. Molecular scattering scales as 1 / λ⁴.',
   },
   tryThis: [
-    'Drag the Sun down toward the horizon (or slide Sun elevation below 10°). Watch the blue and violet bars drop sharply while red light survives.',
-    'Click “No air (Moon)” to set atmosphere thickness to 0. The sky turns black and the spectrum reaches the ground unchanged.',
-    'Compare noon (70°) with golden hour (8°): check how optical air mass jumps from about 1.1 to nearly 7.',
-    'Switch to “EM spectrum” and drag along the ruler from radio waves to gamma rays to see how tiny the visible band really is.',
+    'Click “Sunset (2°)” and watch the Sun turn orange-red as the blue and violet bars drop sharply.',
+    'Drag the Sun up and down in the sky. Watch how a lower angle makes light cross much more air.',
+    'Click “No air (Moon)” to remove the air. The sky turns black and sunlight reaches the ground unchanged.',
+    'Switch to “EM spectrum” and drag along the ruler to see how tiny visible light is compared with radio waves and X-rays.',
   ],
   sources: [
     { title: 'OpenStax University Physics Vol. 3, ch. 1 — The Nature of Light', url: 'https://openstax.org/books/university-physics-volume-3/pages/1-introduction' },
@@ -266,13 +278,13 @@ export default {
     });
 
     const lamCtl = lab.slider({
-      label: 'Wavelength (λ)',
+      label: 'Wavelength',
       min: -13,
       max: 3,
       step: 0.04,
       value: logLam,
       format: (v) => formatWavelength(Math.pow(10, v)),
-      hint: 'Logarithmic scale across 16 powers of ten.',
+      hint: 'Steps by powers of ten, from radio waves to gamma rays.',
       onInput: (v) => {
         logLam = v;
         updateReadouts();
@@ -313,7 +325,7 @@ export default {
     ]);
 
     const out = lab.readouts([
-      { key: 'r1', label: 'Air mass' },
+      { key: 'r1', label: 'Air path thickness' },
       { key: 'r2', label: 'Blue (450 nm) left' },
       { key: 'r3', label: 'Red (700 nm) left' },
       { key: 'r4', label: 'Violet vs red scatter' },
@@ -329,15 +341,15 @@ export default {
       // Update readout row labels to match active mode
       const dts = out.el.querySelectorAll('dt');
       if (isSky) {
-        dts[0].textContent = 'Air mass (path)';
+        dts[0].textContent = 'Air path thickness';
         dts[1].textContent = 'Blue (450 nm) left';
         dts[2].textContent = 'Red (700 nm) left';
-        dts[3].textContent = '400 vs 700 nm scatter';
+        dts[3].textContent = 'Violet vs red scatter';
       } else {
-        dts[0].textContent = 'Spectrum band';
-        dts[1].textContent = 'Frequency (f = c/λ)';
-        dts[2].textContent = 'Photon energy';
-        dts[3].textContent = 'Size comparison';
+        dts[0].textContent = 'Wave type';
+        dts[1].textContent = 'Frequency';
+        dts[2].textContent = 'Energy per photon';
+        dts[3].textContent = 'Roughly the size of';
       }
     }
 
@@ -373,11 +385,11 @@ export default {
         const m = airMass(elevDeg);
         const tBlue = Math.exp(-m * rayleighTau(450, airScale)) * 100;
         const tRed = Math.exp(-m * rayleighTau(700, airScale)) * 100;
-        out.set('r1', airScale === 0 ? '0 (vacuum)' : `${fmt(m * airScale, 1)}× zenith`);
+        out.set('r1', airScale === 0 ? '0 (no air)' : `${fmt(m * airScale, 1)}× overhead`);
         out.set('r2', `${fmt(tBlue, 0)} %`);
         out.set('r3', `${fmt(tRed, 0)} %`);
-        out.set('r4', airScale === 0 ? 'None (no air)' : '9.4× (1/λ⁴)');
-        cap.set('Drag the Sun up or down in the sky. Bars below show how much sunlight survives at each wavelength after Rayleigh scattering.');
+        out.set('r4', airScale === 0 ? 'None (no air)' : '9.4× stronger');
+        cap.set('Drag the Sun up or down in the sky. The bars below show how much of each colour reaches the ground after scattering.');
       } else {
         const lam = Math.pow(10, logLam);
         const f = C_LIGHT / lam;
@@ -391,7 +403,7 @@ export default {
           : `${eEV.toExponential(1)} eV`;
         out.set('r3', eStr);
         out.set('r4', b.scale);
-        cap.set('Drag along the electromagnetic spectrum ruler. All bands travel at c = 299 792 km/s; only wavelength and frequency change.');
+        cap.set('Drag along the ruler to explore the whole wave family. Every band travels at 299 792 km/s in space; only wavelength changes.');
       }
     }
 
@@ -510,9 +522,9 @@ export default {
       ctx.fill();
 
       // Elevation angle badge inside sky
-      const badgeText = `Sun ${Math.round(elevDeg)}° · air mass ${airScale === 0 ? '0' : fmt(mSun * airScale, 1)}×`;
+      const badgeText = `Sun ${Math.round(elevDeg)}° · ${airScale === 0 ? 'no air' : `${fmt(mSun * airScale, 1)}× air`}`;
       ctx.fillStyle = 'rgba(20, 20, 24, 0.58)';
-      const bw = Math.min(skyW - 16, compact ? 168 : 190);
+      const bw = Math.min(skyW - 16, compact ? 148 : 168);
       ctx.fillRect(skyX + skyW - bw - 8, skyY + 8, bw, 22);
       label(ctx, badgeText, skyX + skyW - 14, skyY + 23, { color: '#f5f2ea', size: 11, align: 'right', weight: 500 });
 
@@ -597,7 +609,7 @@ export default {
       const rx = padX;
 
       ctx.save();
-      label(ctx, 'The electromagnetic spectrum (16 orders of magnitude in wavelength)', rx, 22, { color: c.muted, size: 11, weight: 600 });
+      label(ctx, compact ? 'Electromagnetic waves: long → short' : 'All electromagnetic waves, from longest (left) to shortest (right)', rx, 22, { color: c.muted, size: 11, weight: 600 });
 
       // Animated schematic wave showing relative wavelength compression
       const waveTop = Math.round(clamp(h * 0.11, 34, 52));
@@ -635,7 +647,7 @@ export default {
 
       // Current band + example summary line
       const curBand = bandForLog(logLam);
-      const summary = `${curBand.name} · λ = ${formatWavelength(lamM)} · ${curBand.use}`;
+      const summary = `${curBand.name} · ${formatWavelength(lamM)} · ${curBand.use}`;
       label(ctx, summary, rx + rw / 2, waveTop + waveH + 22, { color: c.ink, size: compact ? 11 : 12, align: 'center', weight: 600 });
 
       // Main logarithmic ruler bar
