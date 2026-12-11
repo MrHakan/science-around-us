@@ -199,6 +199,33 @@ export default {
     'Click “No air (Moon)” to remove the air. The sky turns black and sunlight reaches the ground unchanged.',
     'Switch to “EM spectrum” and drag along the ruler to see how tiny visible light is compared with radio waves and X-rays.',
   ],
+  predict: {
+    question: 'You take away all the air, as on the Moon, and keep the Sun high in the sky. What colour will the daytime sky be?',
+    options: ['Still blue, just a little paler', 'Black, even with the Sun up', 'White, like a cloudy day'],
+    answer: 1,
+    check: 'Click “No air (Moon)” and look at the sky around the Sun.',
+    explain: 'With no air, nothing scatters sunlight sideways toward you, so the sky turns black. The blue sky comes from air molecules scattering blue light, not from the oceans.',
+  },
+  quiz: [
+    {
+      q: 'A leaf looks green in sunlight. What is the leaf doing with the light?',
+      options: ['Soaking up green light and giving it off', 'Reflecting green and absorbing red and blue', 'Making green light inside its cells'],
+      answer: 1,
+      why: 'Sunlight holds every colour. The leaf soaks up red and blue light to make food and bounces the green back to your eyes.',
+    },
+    {
+      q: 'Why does the setting Sun look orange-red when it looked white-yellow at noon?',
+      options: ['Its light crosses more air, which scatters blue away', 'The Sun itself cools down every evening', 'Evening air adds a red tint to sunlight'],
+      answer: 0,
+      why: 'Near the horizon, sunlight crosses many times more air. Most blue and green light scatters sideways on the way, leaving mainly orange and red. The Sun itself does not change.',
+    },
+    {
+      q: 'Your Wi-Fi router and a desk lamp both send out waves. What is the real difference between them?',
+      options: ['Wi-Fi uses sound waves, the lamp uses light', 'Wi-Fi waves travel much faster than light', 'Same kind of wave, much longer wavelength'],
+      answer: 2,
+      why: 'Wi-Fi and visible light are both electromagnetic waves and travel at the same speed. Wi-Fi waves are centimetres long, while light waves are less than a thousandth of a millimetre.',
+    },
+  ],
   sources: [
     { title: 'OpenStax University Physics Vol. 3, ch. 1 — The Nature of Light', url: 'https://openstax.org/books/university-physics-volume-3/pages/1-introduction' },
     { title: 'OpenStax University Physics Vol. 2, ch. 16 — Electromagnetic Waves', url: 'https://openstax.org/books/university-physics-volume-2/pages/16-introduction' },
@@ -377,6 +404,16 @@ export default {
           const nextLog = 3 - frac * 16;
           lamCtl.set(clamp(Math.round(nextLog * 25) / 25, -13, 3));
         }
+      },
+      // Keyboard: the Sun moves up and down for elevation; the ruler cursor moves left and right.
+      // Positions invert move() so each arrow press nudges the current setting.
+      keys() {
+        if (mode === 'sky') {
+          const y = skyGeom.y + skyGeom.h - (elevDeg / 90) * skyGeom.h * 0.86;
+          return [{ item: 'sun', x: skyGeom.sunX, y, label: `Sun at ${Math.round(elevDeg)}° (up or down)` }];
+        }
+        const x = rulerGeom.x + ((3 - logLam) / 16) * rulerGeom.w;
+        return [{ item: 'ruler', x, y: rulerGeom.y + rulerGeom.h / 2, label: 'wavelength cursor (left or right)' }];
       },
     });
 

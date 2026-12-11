@@ -160,6 +160,33 @@ export default {
     'Switch Trait to “ABO blood”. Two parents with types A and B can have children with all four blood types: A, B, AB and O.',
     'Switch to “2 pea genes” to see the 16-box grid and watch the 9 : 3 : 3 : 1 ratio appear as you add offspring.',
   ],
+  predict: {
+    question: 'Two yellow pea plants that each carry a hidden green allele have just 10 offspring. Will exactly 3 in every 4 be yellow?',
+    options: ['Yes, exactly 3 : 1 every time', 'Probably not: small groups wander', 'No, it will be nearer 1 : 1'],
+    answer: 1,
+    check: 'Click “Clear”, then “10 offspring”. Compare the solid bars with the hollow expected outlines.',
+    explain: 'A 3 : 1 ratio is a chance for each offspring, not a quota. With only ten, the counts often wander far from it; with hundreds, they settle close to it.',
+  },
+  quiz: [
+    {
+      q: 'Two pea plants with yellow seeds produce some offspring with green seeds. How is that possible?',
+      options: ['Both parents carry a hidden green allele', 'The yellow colour faded as it passed down', 'The green seeds grew a brand-new gene'],
+      answer: 0,
+      why: 'Yellow is dominant, so a plant with one yellow and one green allele looks yellow. An offspring that gets the green allele from both parents has green seeds.',
+    },
+    {
+      q: 'Two carrier parents have a 1-in-4 chance of a child with a recessive trait. Their first child has it. What is the chance for their next child?',
+      options: ['Zero, because the 1 in 4 is used up', 'Still 1 in 4, the same as before', 'Higher, because it runs in the family'],
+      answer: 1,
+      why: 'Each child is an independent draw from the parents’ alleles, like a fresh coin toss. Earlier children do not change the odds, so the chance stays 1 in 4.',
+    },
+    {
+      q: 'One parent has type A blood and the other has type B. Could their child have type O blood?',
+      options: ['No, type O needs a type O parent', 'No, the child must be A, B or AB', 'Yes, if both parents carry an O allele'],
+      answer: 2,
+      why: 'A type A parent can carry a hidden O allele, and so can a type B parent. A child who inherits an O allele from each parent has type O blood.',
+    },
+  ],
   sources: [
     { title: 'OpenStax Biology 2e, ch. 12 — Mendel’s Experiments and Heredity', url: 'https://openstax.org/books/biology-2e/pages/12-introduction' },
     { title: 'OpenStax Biology 2e, ch. 10 — Cell Reproduction', url: 'https://openstax.org/books/biology-2e/pages/10-introduction' },

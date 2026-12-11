@@ -96,6 +96,33 @@ export default {
     'Set both metals to the same element. The voltage drops to 0.00 V and electrons stop flowing because both sides pull equally.',
     'Switch off “Switch closed” or drag either dot along the bottom scale. Opening the switch keeps the voltage but halts the current.',
   ],
+  predict: {
+    question: 'A steel ship hull (iron) is joined to a block of zinc in seawater. Which metal will slowly dissolve away?',
+    options: ['The iron hull', 'The zinc block', 'Both, at the same rate'],
+    answer: 1,
+    check: 'Click “Ship hull (Iron + Zinc)” and read which metal “Loses electrons”.',
+    explain: 'Zinc gives up electrons more easily than iron, so the zinc becomes the anode and dissolves. Electrons flow into the iron, which stays protected.',
+  },
+  quiz: [
+    {
+      q: 'An alkaline battery works inside a sealed case with no air. How can its zinc still be oxidised?',
+      options: ['Oxidation means losing electrons, not adding oxygen', 'A little oxygen always leaks in through the seal', 'The zinc makes its own oxygen as it dissolves'],
+      answer: 0,
+      why: 'Oxidation is the loss of electrons. Inside the battery, zinc hands electrons to manganese dioxide through the circuit, so it is oxidised with no air at all.',
+    },
+    {
+      q: 'Old gold coins stay bright for centuries, while an iron nail left outside soon rusts. Why?',
+      options: ['Gold has a thin clear coating on it', 'Gold holds its electrons far more tightly', 'Gold is too dense for water to get in'],
+      answer: 1,
+      why: 'Rusting is iron giving up electrons to oxygen. Gold holds onto its electrons so tightly that air and water cannot take them, so it stays bright.',
+    },
+    {
+      q: 'A painted steel gate stays rust-free for years, but then rust starts at a scratch. Why there?',
+      options: ['The scratch heats the metal underneath', 'The paint itself turns into rust there', 'Water and air can reach the bare iron'],
+      answer: 2,
+      why: 'Rust needs iron, water and oxygen together. Paint blocks water and air, but a scratch exposes bare iron, so the electron transfer starts again.',
+    },
+  ],
   sources: [
     { title: 'OpenStax Chemistry 2e, ch. 17 — Electrochemistry', url: 'https://openstax.org/books/chemistry-2e/pages/17-introduction' },
     { title: 'OpenStax Chemistry 2e, ch. 4 — Stoichiometry of Chemical Reactions', url: 'https://openstax.org/books/chemistry-2e/pages/4-introduction' },
@@ -256,8 +283,16 @@ export default {
         if (dR <= 24) return 'right';
         return null;
       },
-      move(which, x) {
+      move(which, x, _y, e) {
         const g = scaleGeom();
+        if (e?.type === 'keydown') {
+          // Keyboard: each left or right press steps to the next metal along the scale.
+          const idx = which === 'left' ? leftIdx : rightIdx;
+          const dir = Math.sign(x - g.ex(METALS[idx].e0));
+          const next = clamp(idx + dir, 0, METALS.length - 1);
+          if (dir && next !== idx) (which === 'left' ? leftCtl : rightCtl).set(next);
+          return;
+        }
         const targetE = g.xe(x);
         let best = 0, bestD = Infinity;
         for (let i = 0; i < METALS.length; i++) {
@@ -266,6 +301,13 @@ export default {
         }
         if (which === 'left' && best !== leftIdx) leftCtl.set(best);
         if (which === 'right' && best !== rightIdx) rightCtl.set(best);
+      },
+      keys() {
+        const g = scaleGeom();
+        return [
+          { item: 'left', x: g.ex(METALS[leftIdx].e0), y: g.sy, label: `left metal, ${METALS[leftIdx].name}` },
+          { item: 'right', x: g.ex(METALS[rightIdx].e0), y: g.sy, label: `right metal, ${METALS[rightIdx].name}` },
+        ];
       },
     });
 

@@ -114,6 +114,33 @@ export default {
     'Switch Disease preset to Measles. Notice how high the immunity bar jumps — about 93 % must be immune to halt spread.',
     'Drag left or right across the graph to step through the outbreak day by day.',
   ],
+  predict: {
+    question: 'A COVID-like germ reaches a town. How many people must be vaccinated before the outbreak fades on its own?',
+    options: ['Every single person', 'About two in three people', 'About one in ten people'],
+    answer: 1,
+    check: 'Click “Reach herd immunity” and watch the red curve and the “Ever infected” readout.',
+    explain: 'At about 68 % vaccinated, each case infects fewer than one other on average. The red wave stays flat, and most unvaccinated people never get sick.',
+  },
+  quiz: [
+    {
+      q: 'You have a cold caused by a virus. Will a course of antibiotics help you get better faster?',
+      options: ['Yes, antibiotics kill all kinds of germs', 'No, they attack parts that viruses lack', 'Yes, if you start taking them early'],
+      answer: 1,
+      why: 'Antibiotics attack parts that bacteria have and human cells lack, such as cell walls. Viruses have no such parts, so antibiotics cannot cure a cold, and overuse breeds resistant bacteria.',
+    },
+    {
+      q: 'Why does a germ you fought off years ago usually not make you ill a second time?',
+      options: ['Memory cells recognise it and react fast', 'The germ has grown weaker over the years', 'Your skin now stops that germ getting in'],
+      answer: 0,
+      why: 'Long-lived memory cells stay behind after an infection. When the same germ returns, they recognise it and mount a fast, strong defence before you feel ill.',
+    },
+    {
+      q: 'Measles spreads far more easily than a mild infection. How much of a town must be immune to stop measles outbreaks?',
+      options: ['About half, as for a mild infection', 'Fewer people, since measles is rarer', 'About 92 to 95 in every 100 people'],
+      answer: 2,
+      why: 'The more people one case infects, the higher the bar. One measles case infects about 12 to 18 others, so about 92 to 95 percent must be immune.',
+    },
+  ],
   sources: [
     { title: 'OpenStax Biology 2e, ch. 42 — The Immune System', url: 'https://openstax.org/books/biology-2e/pages/42-introduction' },
     { title: 'OpenStax Biology 2e, ch. 21 — Viruses', url: 'https://openstax.org/books/biology-2e/pages/21-introduction' },
@@ -256,6 +283,12 @@ export default {
         playing = false;
         day = clamp(((x - plotBox.x) / plotBox.w) * T_MAX, 0, T_MAX);
         draw();
+      },
+      // Keyboard: the day marker moves left and right along the graph.
+      keys() {
+        if (!plotBox) return [];
+        const x = plotBox.x + (day / T_MAX) * plotBox.w;
+        return [{ item: 'day', x, y: plotBox.y + plotBox.h / 2, label: `day marker, day ${Math.round(day)}` }];
       },
     });
 
