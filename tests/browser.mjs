@@ -15,7 +15,11 @@ const args = process.argv.slice(2).filter((a) => !a.startsWith('-'));
 const only = args.length ? new Set(args) : process.env.ONLY ? new Set(process.env.ONLY.split(',')) : null;
 const allowMissing = process.env.ALLOW_MISSING === '1' || Boolean(only);
 const shots = process.env.SCREENSHOTS !== '0';
-const topics = TOPICS.filter((t) => (!only || only.has(t.id)) && (!allowMissing || existsSync(new URL(`../js/topics/${t.id}.js`, import.meta.url))));
+// SHARD=1/2 runs every second topic, starting with the first (CI splits the labs over two jobs).
+const [shard, shards] = (process.env.SHARD || '1/1').split('/').map(Number);
+const topics = TOPICS
+  .filter((t) => (!only || only.has(t.id)) && (!allowMissing || existsSync(new URL(`../js/topics/${t.id}.js`, import.meta.url))))
+  .filter((_, i) => i % shards === shard - 1);
 const CI = Boolean(process.env.CI);
 const T = (ms) => ms * (CI ? 3 : 1);
 

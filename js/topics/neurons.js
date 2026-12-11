@@ -98,8 +98,8 @@ export default {
   },
   tryThis: [
     'Click Send pulse (or click the cell body) and watch an electrical spike shoot down the axon and peak near +35 mV on the graph.',
-    'Click Weak pulse (4 µA/cm²). The voltage nudges toward −62 mV, misses the −55 mV threshold, and falls back without firing.',
-    'Switch on Steady stimulus and drag Stimulus strength from 8 to 28 µA/cm². More spikes fire each second, while every peak stays nearly the same height.',
+    'Click Weak pulse (4 µA/cm²). The voltage nudges up to about −65 mV, misses the −55 mV threshold, and falls back without firing.',
+    'Switch on Steady stimulus and drag Stimulus strength from 8 to 28 µA/cm². More spikes fire each second, and each still shoots above 0 mV.',
     'Switch Myelin sleeves off and on while firing. Watch the signal shift from a slow creep to fast jumps between gaps.',
   ],
   predict: {

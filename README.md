@@ -47,6 +47,7 @@ npm test                                     # catalogue, topic-module and pre-b
 npm ci --ignore-scripts && npx playwright install chromium
 npm run test:browser                         # opens every page and drives every lab
 npm run test:browser -- atoms energy         # a subset
+SHARD=1/2 npm run test:browser              # every second lab (CI runs 1/2 and 2/2 side by side)
 ```
 
 CI builds the site and runs both (the browser test against the built site) on every push and pull request;

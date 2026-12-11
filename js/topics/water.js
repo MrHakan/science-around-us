@@ -53,7 +53,7 @@ export default {
       title: 'Why ice floats and salt dissolves',
       body: `<p>Hydrogen bonds give water four unusual traits that life depends on:</p>
       <ul>
-        <li><strong>Ice floats</strong> — When water freezes, hydrogen bonds lock the molecules into open six-sided rings with empty space inside. Solid ice is about 9 percent less dense than liquid water. Ponds and polar seas therefore freeze from the top down instead of turning solid from the bottom up.</li>
+        <li><strong>Ice floats</strong> — When water freezes, hydrogen bonds lock the molecules into open six-sided rings with empty space inside. Solid ice is about 8 percent less dense than liquid water. Ponds and polar seas therefore freeze from the top down instead of turning solid from the bottom up.</li>
         <li><strong>Oceans calm the climate</strong> — Warming water takes energy to speed molecules up and also to bend and break hydrogen bonds. This high <span class="term" data-def="The amount of heat needed to raise a substance’s temperature by one degree. Water’s hydrogen bonds let it soak up a lot of heat without warming fast.">heat capacity</span> lets oceans soak up summer heat and release it slowly in winter, moderating coastal climates.</li>
         <li><strong>Water beads into drops</strong> — Surface molecules have no neighbours above them, so they pull inward tightly. This <span class="term" data-def="The inward pull at a liquid’s surface that makes it act like a stretched skin.">surface tension</span> lets water form round drops and lets pond skaters walk across a stream.</li>
         <li><strong>Salt and sugar dissolve easily</strong> — Polar water molecules crowd around charged salt particles and polar sugar molecules, pulling them apart. Non-polar oils have no charged ends for water to grab, so oil stays separate.</li>
@@ -79,7 +79,7 @@ export default {
     },
   ],
   everyday: [
-    'Ice cubes float in a glass — and a frozen lake shelters fish underneath — because frozen water’s open rings are about 9 percent less dense than liquid water.',
+    'Ice cubes float in a glass — and a frozen lake shelters fish underneath — because frozen water’s open rings are about 8 percent less dense than liquid water.',
     'A full water bottle left in a freezer can crack as the expanding ice pushes outward.',
     'Coastal cities have milder summers and winters than inland towns at the same latitude because oceans soak up and release huge amounts of heat.',
     'Salad dressing separates into oil and vinegar because polar water molecules stick together and squeeze non-polar oil out.',
@@ -433,7 +433,7 @@ export default {
       out.set('anomaly', '100 °C vs −60 °C (+160 °C)');
 
       if (tempC < 0) {
-        caption.set('Below 0 °C: hydrogen bonds lock water into open six-sided rings, making ice about 9 % less dense than liquid water.');
+        caption.set('Below 0 °C: hydrogen bonds lock water into open six-sided rings, making ice about 8 % less dense than liquid water.');
       } else if (tempC >= 100) {
         caption.set('Above 100 °C: fast motion breaks the hydrogen bonds and intact water molecules fly apart as steam.');
       } else {

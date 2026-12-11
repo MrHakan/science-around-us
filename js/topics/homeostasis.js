@@ -1,6 +1,6 @@
 import { clamp, fmt, label, arrow, plot, TAU } from '../kit.js';
 
-// Lab model: coupled blood-glucose, insulin and glucagon negative-feedback simulator over a 24-hour window.
+// Lab model: coupled blood-glucose, insulin and glucagon negative-feedback simulator over a 12-hour window.
 // Time is in hours; glucose in mmol/L (healthy fasting ~4–7 mmol/L). Meals enter a gut pool and absorb
 // into blood; insulin pushes glucose into muscle/liver; glucagon triggers liver release when glucose falls.
 
@@ -113,7 +113,7 @@ export default {
       aspect: 16 / 10,
       minHeight: 320,
       maxHeight: 540,
-      label: 'Blood glucose and insulin feedback simulator over 24 hours showing healthy range, meals and hormone activity',
+      label: 'Blood glucose and insulin feedback simulator over 12 hours showing healthy range, meals and hormone activity',
     });
 
     let insulinStrength = 100;

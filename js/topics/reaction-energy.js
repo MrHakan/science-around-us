@@ -70,7 +70,7 @@ export default {
   ],
   misconception: {
     wrong: 'Breaking chemical bonds releases energy.',
-    right: 'Breaking bonds always costs energy. Breaking bonds always costs energy. Forming any new bond releases energy. A reaction gives out heat overall when its new bonds are stronger than the old ones.',
+    right: 'Breaking bonds always costs energy. Forming any new bond releases energy. A reaction gives out heat overall when its new bonds are stronger than the old ones.',
   },
   relation: {
     formula: 'Δ<i>H</i> ≈ (energy to break bonds) − (energy released forming bonds)',

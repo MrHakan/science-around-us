@@ -17,7 +17,7 @@ const START = [
   { name: 'Electric heater', watts: 2000, hours: 2, on: false },
   { name: 'Air conditioner', watts: 1000, hours: 0, on: false },
   { name: 'Washing machine', watts: 500, hours: 1, on: false, avg: true },
-  { name: 'Fridge', watts: 120, hours: 24, on: true, avg: true },
+  { name: 'Fridge', watts: 50, hours: 24, on: true, avg: true },
   { name: 'TV', watts: 100, hours: 3, on: true },
   { name: 'Laptop', watts: 50, hours: 4, on: true },
   { name: 'LED bulb', watts: 8, hours: 5, on: true },
@@ -97,11 +97,11 @@ export default {
     'Raise the price of 1 kWh and watch the cost per month grow in step.',
   ],
   predict: {
-    question: 'A 2000 W kettle runs for 15 minutes a day. A fridge uses about 120 W on average, all day long. Which uses more energy in a day?',
+    question: 'A 2000 W kettle runs for 15 minutes a day. A fridge uses about 50 W on average, all day long. Which uses more energy in a day?',
     options: ['The kettle, because its power is much higher', 'The fridge, because it runs for 24 hours', 'They use about the same'],
     answer: 1,
     check: 'Compare the kettle and fridge bars under “Energy a day”.',
-    explain: 'The kettle uses 2 kW for a quarter of an hour: 0.5 kWh. The fridge uses 0.12 kW for 24 hours: about 2.9 kWh. Energy is power times time, so the fridge uses more.',
+    explain: 'The kettle uses 2 kW for a quarter of an hour: 0.5 kWh. The fridge uses 0.05 kW for 24 hours: 1.2 kWh. Energy is power times time, so the fridge uses more.',
   },
   quiz: [
     {

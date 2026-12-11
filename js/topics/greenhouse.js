@@ -113,8 +113,8 @@ export default {
     meaning: 'The extra trapped heat per square metre (radiative forcing ΔF) grows with the natural logarithm of carbon dioxide concentration C compared with its pre-industrial level C₀ (280 ppm). Every doubling of CO₂ adds about 3.7 W/m², warming Earth by about 3 °C at equilibrium.',
   },
   tryThis: [
-    'Click “1850 (280 ppm)”, “Today (420 ppm)” and “Doubled (560 ppm)” to see how equilibrium warming climbs roughly 3 °C per doubling.',
-    'Switch off “Greenhouse gases”: infrared rays escape straight to space and Earth’s average temperature plunges to about −18.6 °C.',
+    'Click “1850 (280)”, “Today (420)” and “Doubled (560)” to see how equilibrium warming climbs roughly 3 °C per doubling.',
+    'Switch off “Greenhouse gases in air”: infrared rays escape straight to space and Earth’s average temperature plunges to about −18.6 °C.',
     'Lower “Sunlight reflected” from 30 % to 27 % (less snow and ice): watch absorbed sunlight rise and push temperature sharply higher.',
     'Notice the curve on the right: each extra 100 ppm still warms Earth, though the steepest rise happens at lower concentrations.',
   ],

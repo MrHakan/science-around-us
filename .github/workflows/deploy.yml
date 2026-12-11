@@ -20,9 +20,14 @@ concurrency:
 
 jobs:
   verify:
-    name: Verify
+    # The labs are split over two jobs that run side by side (each takes about half the time).
+    name: Verify (${{ matrix.shard }})
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ['1/2', '2/2']
     steps:
       - uses: actions/checkout@v7
 
@@ -48,12 +53,13 @@ jobs:
         env:
           CI: '1'
           SITE_DIR: _site
+          SHARD: ${{ matrix.shard }}
 
       - name: Keep lab screenshots
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: lab-screenshots
+          name: lab-screenshots-${{ strategy.job-index }}
           path: test-results/
           if-no-files-found: ignore
 

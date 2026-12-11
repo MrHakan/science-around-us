@@ -103,7 +103,7 @@ export default {
   sections: [
     {
       title: 'A four-letter recipe book',
-      body: `<p>Your skin, muscles and digestive enzymes are all built from proteins, and every cell knows how to make them. Every cell in your body carries the same instruction manual, stored in <span class="term" data-def="The twisted-ladder molecule inside cells that stores genetic instructions using four chemical letters.">DNA</span>. It looks like a twisted ladder whose rungs are pairs of four chemical letters called <span class="term" data-def="The four chemical letters of DNA — adenine (A), thymine (T), cytosine (C) and guanine (G) — that pair up across the ladder.">bases</span>: A, T, C and G.</p>
+      body: `<p>Your skin, muscles and digestive enzymes are all built from proteins, and every cell knows how to make them. Almost every cell in your body carries the same instruction manual, stored in <span class="term" data-def="The twisted-ladder molecule inside cells that stores genetic instructions using four chemical letters.">DNA</span>. It looks like a twisted ladder whose rungs are pairs of four chemical letters called <span class="term" data-def="The four chemical letters of DNA — adenine (A), thymine (T), cytosine (C) and guanine (G) — that pair up across the ladder.">bases</span>: A, T, C and G.</p>
       <p>The pairing rules are strict: A always pairs with T, and C always pairs with G. Because each side fixes the exact letters of its partner, a cell can unzip the ladder and build two identical copies when it divides. The human genome holds about 3.1 billion base pairs, including roughly 20,000 protein-coding <span class="term" data-def="A stretch of DNA carrying the recipe to build a specific protein or functional RNA molecule.">genes</span>.</p>`,
     },
     {
@@ -177,7 +177,7 @@ export default {
       q: 'A skin cell and a muscle cell from your arm do very different jobs. How does their DNA compare?',
       options: ['Each holds only the genes for its own job', 'They carry the same full set of instructions', 'Muscle cells hold more DNA because they work harder'],
       answer: 1,
-      why: 'Every cell carries the same instruction manual. Cells differ because they use different genes from it, not because they hold different DNA.',
+      why: 'Almost every cell carries the same instruction manual. Cells differ because they use different genes from it, not because they hold different DNA.',
     },
     {
       q: 'An mRNA vaccine delivers the recipe for one virus protein into your cells. What reads that recipe?',
