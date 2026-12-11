@@ -16,42 +16,54 @@ export default {
   id: 'evolution',
   title: 'Evolution by natural selection',
   field: 'biology',
+  simple: [
+    'Living things vary from one individual to the next, and parents pass many of those differences to their offspring.',
+    'Individuals whose traits fit their surroundings better tend to leave more offspring, so helpful traits become more common each generation.',
+    'This slow filtering explains camouflage in nature, why bacteria become resistant to antibiotics, and why flu vaccines change every year.',
+  ],
   sections: [
     {
-      title: 'A recipe with four ingredients',
-      body: `<p>Natural selection is not a plan or a goal. It is the inevitable outcome whenever four ordinary conditions hold in a population:</p>
+      title: 'How natural selection works',
+      body: `<p>Look closely at a flock of birds or a litter of puppies and no two are identical. When surroundings change, some individuals have a slight edge over the rest. <span class="term" data-def="The process by which individuals with traits better suited to their surroundings leave more surviving offspring, shifting the population over generations.">Natural selection</span> is not a plan or a goal. It is the inevitable outcome whenever four ordinary conditions hold:</p>
       <ul>
-        <li><strong>Variation</strong> — individuals in a species are not identical; they differ in size, colour, chemistry and behaviour.</li>
-        <li><strong>Inheritance</strong> — many of those differences are passed from parents to offspring through DNA.</li>
+        <li><strong>Variation</strong> — individuals in a species differ in size, colour, chemistry and behaviour.</li>
+        <li><strong>Inheritance</strong> — parents pass many of those differences to their offspring through DNA.</li>
         <li><strong>Overproduction</strong> — more offspring are born than the environment can feed or shelter.</li>
-        <li><strong>Differential survival</strong> — individuals whose traits fit local conditions slightly better leave more surviving offspring on average.</li>
+        <li><strong>Unequal survival</strong> — individuals whose traits fit local conditions slightly better leave more surviving offspring on average.</li>
       </ul>
-      <p>Repeat those four steps over many generations and useful traits spread through the population, while poorly suited ones dwindle. No individual chooses to change; the population’s average shifts automatically.</p>`,
+      <p>Repeat those four steps over many generations. Useful traits spread through the population, while poorly suited ones dwindle. No individual chooses to change, yet the population’s average shifts automatically.</p>`,
     },
     {
-      title: 'Mutation supplies the raw material',
-      body: `<p>Selection can only sort variation that already exists. New variation enters a population through <span class="term">mutation</span> — random copying changes in DNA — and is shuffled into fresh combinations by sexual reproduction. Most mutations are neutral or harmful, but every so often one improves camouflage, speed or resistance to a toxin. If you set the mutation rate to zero in the lab, variation gradually shrinks until selection has nothing left to work with.</p>`,
+      title: 'Where new traits come from',
+      body: `<p>Natural selection can only sort variation that already exists. New variation enters a population through <span class="term" data-def="A random copying change in DNA that can create a new version of a trait.">mutation</span> — random copying changes in DNA.</p>
+      <p>Sexual reproduction then shuffles those differences into fresh combinations. Most mutations are neutral or harmful. Every so often, one improves camouflage, speed or resistance to a toxin.</p>
+      <p>If you set the mutation rate to zero in the lab, variation gradually shrinks. Eventually, natural selection has nothing left to sort.</p>`,
     },
     {
-      title: 'Selection versus chance: genetic drift',
-      body: `<p>Not every evolutionary change is an adaptation. In a finite population, sheer luck — which individuals happen to escape a storm or find a mate — causes traits to wander from generation to generation. Biologists call this random drift <span class="term">genetic drift</span>. The smaller the population, or the weaker the selection pressure, the bigger a role chance plays. Turn predation down to zero in the lab and watch the average colour meander without tracking the bark.</p>`,
+      title: 'Selection versus pure luck',
+      body: `<p>Not every evolutionary change is a helpful <span class="term" data-def="A trait shaped by natural selection that helps an organism survive or reproduce in its surroundings.">adaptation</span>. In any finite group, sheer luck also matters — which individuals happen to escape a storm or find a mate.</p>
+      <p>Biologists call this random wandering <span class="term" data-def="Random changes in how common traits are from one generation to the next, caused by chance rather than better survival.">genetic drift</span>. The smaller the population, or the weaker the threat from predators, the bigger a role chance plays.</p>
+      <p>Turn bird hunting strength down to zero in the lab. Watch the average moth shade wander on its own instead of tracking the bark.</p>`,
     },
     {
-      title: 'Evolution you can watch in a lifetime',
-      body: `<p>During the 19th-century Industrial Revolution in Britain, coal soot blackened birch trunks and killed pale lichen. The <span class="term">peppered moth</span> (<em>Biston betularia</em>), previously mostly speckled white, shifted within decades to mostly dark forms because birds easily spotted pale moths against dark bark. After clean-air laws reduced soot in the late 20th century, pale moths became common again.</p>
-      <p>The same mechanism drives <span class="term">antibiotic resistance</span> today. Inside a population of millions of bacteria, a few mutants survive a course of medicine. With their competitors gone, those resistant survivors multiply rapidly until the drug no longer works.</p>`,
+      title: 'Evolution you can watch happen',
+      body: `<p>Evolution does not always take millions of years. When coal soot darkened birch trunks in Britain and killed pale lichen, birds easily spotted pale <span class="term" data-def="A moth species (Biston betularia) famous for shifting from pale to dark and back again as tree bark darkened with soot and later cleared.">peppered moths</span>. Within decades, dark moths became far more common. When cleaner air returned pale bark, pale moths became common again.</p>
+      <p>The same mechanism drives <span class="term" data-def="The ability of bacteria to survive a medicine that used to kill them, spreading as sensitive bacteria die off.">antibiotic resistance</span> today. Inside a population of millions of bacteria, a few mutants survive a course of medicine. With their competitors gone, those resistant survivors multiply rapidly until the drug no longer works.</p>`,
     },
     {
-      title: 'How do we know?',
-      body: `<p>In 1858 Charles Darwin and Alfred Russel Wallace presented independent papers laying out natural selection, followed by Darwin’s <em>On the Origin of Species</em> in 1859. Since then, independent lines of evidence have converged on <span class="term">common ancestry</span>: dated fossils showing transitional forms, shared bone patterns across vertebrate limbs, similarities in early embryos, the geographic distribution of island species, and DNA comparisons revealing that every living organism shares the same genetic code.</p>`,
+      title: 'How we found out',
+      deeper: true,
+      body: `<p>In 1858 Charles Darwin and Alfred Russel Wallace presented independent papers laying out natural selection, followed by Darwin’s <em>On the Origin of Species</em> in 1859. During the 19th-century Industrial Revolution in Britain, coal soot blackened birch trunks and killed pale lichen, shifting the peppered moth (<em>Biston betularia</em>) from mostly speckled white to mostly dark within decades — a shift that reversed after clean-air laws reduced soot in the late 20th century.</p>
+      <p>Since Darwin and Wallace, independent lines of evidence have converged on <span class="term" data-def="The shared family tree linking all living species back to earlier ancestors.">common ancestry</span>: dated fossils showing transitional forms, shared bone patterns across vertebrate limbs, similarities in early embryos, the geographic distribution of island species, and DNA comparisons revealing that every living organism shares the same genetic code.</p>`,
     },
     {
       title: 'What the lab leaves out',
+      deeper: true,
       body: `<p>In real peppered moths, dark colour was controlled mainly by a single dominant allele rather than a smooth continuous dial, and sexual reproduction shuffles and combines alleles from two parents instead of cloning one survivor. The model also keeps population size fixed at 48 moths, ignores migration between nearby woodlands, and tracks only one trait rather than the trade-offs and speciation that unfold over thousands of generations.</p>`,
     },
   ],
   everyday: [
-    'Using antibiotics only when they are needed, and exactly as prescribed, limits the selection pressure that lets resistant bacteria take over.',
+    'Using antibiotics only when needed, and as prescribed, limits the selection pressure that lets resistant bacteria take over.',
     'Seasonal flu vaccines are updated each year because influenza viruses mutate quickly and strains that evade existing immunity spread.',
     'Weeds sprayed repeatedly with the same herbicide evolve resistance within a few growing seasons.',
     'Dog breeds, cabbages and modern wheat show how strong selection — guided by humans instead of predators — reshapes a species over generations.',
@@ -65,10 +77,10 @@ export default {
     meaning: 'The breeder’s equation: the evolutionary shift R in one generation equals heritability h² (the fraction of variation due to genes) times selection S (how strongly survivors differ from the population average).',
   },
   tryThis: [
-    'Click “Pollution” to darken the bark, then watch (or click “+10 gens”) as birds eat pale moths and dark ones take over.',
-    'Click “Clean air” to lighten the bark again and watch the population evolve back toward pale.',
-    'Drag predation strength down to 0. Survival becomes pure chance (genetic drift), so the mean wanders instead of tracking the bark.',
-    'Set mutation rate to 0 and darken the bark after moths are uniform — without variation, evolution stalls.',
+    'Click “Pollution” to darken the bark. Watch birds eat pale moths as dark moths take over across generations.',
+    'Click “Clean air” to lighten the bark again, then click “+10 generations” to watch pale moths bounce back.',
+    'Drag “Bird hunting strength” down to 0%. Survival becomes pure chance, so the average shade wanders instead of tracking the bark.',
+    'Set “Mutation rate” to 0% once the moths look uniform, then click “Pollution” — without variety, evolution stalls.',
   ],
   sources: [
     { title: 'OpenStax Biology 2e, ch. 18 — Evolution and the Origin of Species', url: 'https://openstax.org/books/biology-2e/pages/18-introduction' },
@@ -172,7 +184,7 @@ export default {
     }
 
     const bgSlider = lab.slider({
-      label: 'Background shade',
+      label: 'Tree bark shade',
       min: 0.05,
       max: 0.95,
       step: 0.01,
@@ -182,13 +194,13 @@ export default {
     });
 
     lab.slider({
-      label: 'Predation strength',
+      label: 'Bird hunting strength',
       min: 0,
       max: 1,
       step: 0.05,
       value: predation,
-      digits: 2,
-      hint: 'At 0, survival is pure chance (genetic drift).',
+      format: (v) => fmt(v * 100, 0, '%'),
+      hint: 'At 0%, survival is pure chance (genetic drift).',
       onInput: (v) => { predation = v; draw(); },
     });
 
@@ -198,7 +210,7 @@ export default {
       max: 0.15,
       step: 0.005,
       value: mutation,
-      digits: 3,
+      format: (v) => fmt(v * 100, 1, '%'),
       hint: 'Random shade shift per generation.',
       onInput: (v) => { mutation = v; },
     });
@@ -220,7 +232,7 @@ export default {
         onClick: () => bgSlider.set(0.86),
       },
       {
-        label: '+10 gens',
+        label: '+10 generations',
         kind: 'primary',
         onClick: () => {
           for (let k = 0; k < 10; k++) stepGeneration(k === 9);
@@ -232,12 +244,12 @@ export default {
 
     const out = lab.readouts([
       { key: 'gen', label: 'Generation' },
-      { key: 'mean', label: 'Mean moth shade' },
-      { key: 'sd', label: 'Variation (SD)' },
-      { key: 'bg', label: 'Bark shade' },
+      { key: 'mean', label: 'Average moth shade' },
+      { key: 'sd', label: 'Shade spread' },
+      { key: 'bg', label: 'Tree bark shade' },
     ]);
 
-    lab.caption('Click any moth on the bark to play the predator and remove it, or watch birds select moths across generations.');
+    lab.caption('Moths rest on tree bark above a chart of their average shade over time. Click any moth to eat it like a bird, or watch generations pass.');
 
     function updateReadouts() {
       const { mean, sd } = stats();
@@ -371,7 +383,7 @@ export default {
       const xMax = Math.max(xMin + 20, history.length ? history[history.length - 1].gen : 20);
 
       // Legend above plot
-      label(ctx, pw < 340 ? 'Mean (±1 SD)' : 'Mean moth shade (±1 SD band)', px, py - 8, { color: c.accent, size: 11, weight: 600 });
+      label(ctx, pw < 340 ? 'Average (shaded = spread)' : 'Average moth shade (shaded = spread)', px, py - 8, { color: c.accent, size: 11, weight: 600 });
       label(ctx, pw < 340 ? 'Dashed = bark' : 'Dashed = bark shade', px + pw, py - 8, { color: c.muted, size: 11, align: 'right' });
 
       // Shaded ±1 SD polygon under the mean curve

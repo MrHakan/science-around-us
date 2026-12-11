@@ -14,32 +14,45 @@ export default {
   id: 'homeostasis',
   title: 'Homeostasis and feedback',
   field: 'biology',
+  simple: [
+    'Your body keeps internal conditions — such as temperature, blood acidity and blood sugar — inside narrow safe limits even as the outside world changes.',
+    'It works like a home thermostat: whenever a level drifts too high or too low, the body senses the drift and pushes back.',
+    'You feel this balancing act whenever you sweat on a hot day, shiver in a cold breeze, or feel shaky after skipping lunch.',
+  ],
   sections: [
     {
-      title: 'Stability inside a changing world',
-      body: `<p>Every enzyme in your body works best within a narrow comfort zone. Core body temperature hovers near 37 °C, blood pH stays between 7.35 and 7.45, and blood glucose stays roughly between 4 and 7 mmol/L even as you eat a large dinner, sprint for a bus or sleep all night. Keeping internal conditions steady despite outside swings is called <span class="term">homeostasis</span>.</p>
-      <p>Homeostasis is not frozen stillness. Blood sugar climbs after lunch and dips during a long walk, then slides back toward its target. The body stays stable because it constantly measures where it is and pushes back against drift.</p>`,
+      title: 'Steady inside a changing world',
+      body: `<p>You can eat a large dinner, sprint for a bus, or sleep all night, yet your insides stay remarkably steady. Core body temperature hovers near 37 °C, blood pH stays between 7.35 and 7.45, and blood glucose stays roughly between 4 and 7 mmol/L.</p>
+      <p>Every enzyme in your body works best inside a narrow comfort zone. Keeping internal conditions steady despite outside swings is called <span class="term" data-def="The body's active process of keeping internal conditions, such as temperature and blood sugar, within narrow healthy limits.">homeostasis</span>.</p>
+      <p>Homeostasis is not frozen stillness. Blood sugar climbs after lunch and dips during a long walk, then slides back toward its target. Your body stays stable because it constantly measures where it is and pushes back against drift.</p>`,
     },
     {
-      title: 'How negative feedback works',
-      body: `<p>The engine behind homeostasis is <span class="term">negative feedback</span>: when a variable strays from its set point, the system triggers a response that moves it back in the opposite direction. A household thermostat works the same way — when a room cools below the setting, the heater turns on; once the room warms back up, the heater shuts off.</p>
-      <p>Your brain uses negative feedback to regulate body temperature. If you overheat during a run, blood vessels near your skin widen and sweat glands release water that cools you as it evaporates. If you step into freezing wind, skin vessels narrow to keep heat in your core and muscles shiver to generate warmth.</p>`,
+      title: 'How negative feedback pushes back',
+      body: `<p>The engine behind homeostasis is <span class="term" data-def="A control loop where any drift away from a target triggers a response that pushes the level back toward the target.">negative feedback</span>. When a level strays from its set point, the body triggers a push in the opposite direction.</p>
+      <p>A household thermostat works the same way. When a room cools below its setting, the heater turns on. Once the room warms back up, the heater shuts off.</p>
+      <p>Your brain uses negative feedback to regulate body temperature. If you overheat during a run, blood vessels near your skin widen and sweat glands release water that cools you as it evaporates. Step into freezing wind, and skin vessels narrow to keep heat in your core while muscles shiver to generate warmth.</p>`,
     },
     {
       title: 'Insulin, glucagon and diabetes',
-      body: `<p>Blood sugar is controlled by two opposing hormones made in the pancreas. After a carbohydrate-rich meal, glucose enters the bloodstream from the gut. Beta cells in the pancreas sense the rise and release <span class="term">insulin</span>, which signals muscle, fat and liver cells to take glucose in and store the surplus as <span class="term">glycogen</span>. As blood sugar falls back toward about 5 mmol/L, insulin secretion slows down.</p>
-      <p>Hours later, or during exercise, blood sugar starts to dip. Alpha cells in the pancreas release <span class="term">glucagon</span>, which tells the liver to break glycogen back down into glucose and release it into the blood. In <span class="term">type 1 diabetes</span>, the immune system destroys the insulin-making beta cells, so insulin must be supplied from outside. In <span class="term">type 2 diabetes</span>, body cells respond weakly to insulin (<span class="term">insulin resistance</span>) and the pancreas gradually struggles to keep up, leaving blood sugar elevated for hours after meals.</p>`,
+      body: `<p>Blood sugar is controlled by two opposing hormones made in the pancreas. After a carbohydrate-rich meal, glucose enters the bloodstream from the gut. Cells in the pancreas sense the rise and release <span class="term" data-def="A hormone made by the pancreas that signals muscle, fat and liver cells to absorb glucose from the blood.">insulin</span>.</p>
+      <p>Insulin signals muscle, fat and liver cells to take glucose in and store the surplus as <span class="term" data-def="A stored form of glucose packed inside the liver and muscles for later use.">glycogen</span>. As blood sugar falls back toward about 5 mmol/L, insulin release slows down.</p>
+      <p>Hours later, or during exercise, blood sugar starts to dip. Other pancreas cells release <span class="term" data-def="A hormone made by the pancreas that tells the liver to break down stored glycogen and release glucose into the blood.">glucagon</span>. It tells the liver to turn glycogen back into glucose and release it into the blood.</p>
+      <p>Diabetes happens when this control loop breaks down. In <span class="term" data-def="A condition in which the immune system destroys the pancreas cells that make insulin, so insulin must be supplied from outside.">type 1 diabetes</span>, the immune system destroys the insulin-making cells, so insulin must be supplied from outside. In <span class="term" data-def="A condition in which body cells respond weakly to insulin and the pancreas struggles to keep blood sugar down.">type 2 diabetes</span>, body cells respond weakly to insulin — called <span class="term" data-def="When muscle, fat and liver cells stop responding strongly to insulin, leaving blood sugar high after meals.">insulin resistance</span>. The pancreas gradually struggles to keep up, leaving blood sugar elevated for hours after meals.</p>`,
     },
     {
       title: 'When feedback amplifies instead',
-      body: `<p>A few biological processes use <span class="term">positive feedback</span>, where a change triggers more of the same change until an event finishes. When a blood vessel tears, platelets stick to the wound and release chemical signals that attract even more platelets until a clot seals the leak. During childbirth, contractions trigger the hormone oxytocin, which drives stronger contractions until the baby is born.</p>`,
+      body: `<p>A few body processes do the opposite. In <span class="term" data-def="A feedback loop where a change triggers even more of the same change until an event finishes.">positive feedback</span>, a change triggers even more of the same change until an event finishes.</p>
+      <p>When a blood vessel tears, platelets stick to the wound and release chemical signals that attract even more platelets until a clot seals the leak. During childbirth, contractions trigger the hormone oxytocin, which drives stronger contractions until the baby is born.</p>`,
     },
     {
-      title: 'How do we know?',
-      body: `<p>In 1865 the French physiologist Claude Bernard argued that free, independent life depends on a stable internal environment — what he called the <em>milieu intérieur</em>. In 1926 the American physiologist Walter Cannon gave this active balancing act the name “homeostasis”. Just a few years earlier, in 1921 and 1922, Frederick Banting, Charles Best, James Collip and John Macleod isolated insulin in Toronto and showed that injecting it could rapidly bring dangerously high blood sugar back down in people with type 1 diabetes.</p>`,
+      title: 'How we found out',
+      deeper: true,
+      body: `<p>Inside the pancreas, specialised beta cells sense rising blood glucose and release insulin, while neighbouring alpha cells sense falling glucose and release glucagon.</p>
+      <p>In 1865 the French physiologist Claude Bernard argued that free, independent life depends on a stable internal environment — what he called the <em>milieu intérieur</em>. In 1926 the American physiologist Walter Cannon gave this active balancing act the name “homeostasis”. A few years earlier, in 1921 and 1922, Frederick Banting, Charles Best, James Collip and John Macleod isolated insulin in Toronto and showed that injecting it could rapidly bring dangerously high blood sugar back down in people with type 1 diabetes.</p>`,
     },
     {
       title: 'What the lab leaves out',
+      deeper: true,
       body: `<p>The lab uses a simplified three-compartment model of gut absorption, blood glucose and pancreatic hormones. It leaves out stress hormones such as adrenaline and cortisol that raise blood sugar, assumes liver glycogen stores never run dry, and treats every meal as having the same absorption speed rather than distinguishing slow whole grains from fast sugary drinks.</p>`,
     },
   ],
@@ -58,10 +71,10 @@ export default {
     meaning: 'In negative feedback, the corrective push opposes the error (G − G₀) between current glucose G and its set point G₀ (about 5 mmol/L); k is the feedback strength.',
   },
   tryThis: [
-    'Click Eat meal in Healthy mode. Watch glucose rise briefly above 7 mmol/L while insulin surges and brings it smoothly back to 5 mmol/L.',
-    'Switch the preset to Type 2, then click Eat meal again. Notice the higher peak and how slowly blood glucose comes back down.',
-    'Switch to Type 1 and eat a meal. Glucose climbs high and stays there — now click Insulin dose to watch an external injection pull it back into the healthy band.',
-    'Click Exercise in Healthy mode. Glucose dips slightly, glucagon rises, and the liver steadies the level.',
+    'Click “Eat meal” in Healthy mode. Watch glucose climb past 7 mmol/L while insulin surges and brings it smoothly back to 5 mmol/L.',
+    'Click “Exercise” in Healthy mode. Glucose dips slightly, glucagon rises, and the liver steadies the level.',
+    'Switch Condition to “Type 2”, then click “Eat meal” again. Notice the higher peak and how slowly blood glucose comes back down.',
+    'Switch to “Type 1” and click “Eat meal”. Glucose stays high — now click “Insulin dose” to pull it back into the green band.',
   ],
   sources: [
     { title: 'OpenStax Biology 2e, ch. 33 — The Animal Body: Basic Form and Function', url: 'https://openstax.org/books/biology-2e/pages/33-introduction' },
@@ -183,7 +196,7 @@ export default {
     });
 
     const sMeal = lab.slider({
-      label: 'Meal carbohydrate size', min: 20, max: 100, step: 5, value: mealSize, unit: 'g',
+      label: 'Meal size (carbs)', min: 20, max: 100, step: 5, value: mealSize, unit: 'g',
       hint: 'Applied each time you click Eat meal.',
       onInput: (v) => { mealSize = v; },
     });
@@ -216,13 +229,13 @@ export default {
       { key: 'ins', label: 'Active insulin' },
       { key: 'gluc', label: 'Glucagon' },
     ]);
-    lab.caption('Green band marks the healthy range (4–7 mmol/L). Dashed line tracks insulin rising after meals to pull glucose back down. Drag on the graph to inspect.');
+    lab.caption('Green band marks the healthy blood sugar range (4–7 mmol/L). Dashed blue line shows insulin rising after meals to pull sugar back down. Drag on the graph to inspect.');
 
     function glucoseStatus(val) {
-      if (val < 3.6) return 'Low (hypoglycaemia)';
+      if (val < 3.6) return 'Low blood sugar';
       if (val <= 7.0) return 'Healthy (4–7)';
-      if (val <= 10.0) return 'Elevated';
-      return 'High (hyperglycaemia)';
+      if (val <= 10.0) return 'Above healthy';
+      return 'High blood sugar';
     }
 
     function activePoint() {
@@ -242,8 +255,8 @@ export default {
       const pt = activePoint();
       out.set('g', fmt(pt.G, 1, 'mmol/L'));
       out.set('status', glucoseStatus(pt.G));
-      out.set('ins', fmt(pt.I, 1, '× basal'));
-      out.set('gluc', fmt(pt.U, 1, '× basal'));
+      out.set('ins', fmt(pt.I, 1, '× normal'));
+      out.set('gluc', fmt(pt.U, 1, '× normal'));
     }
 
     lab.drag(view, {
@@ -300,7 +313,7 @@ export default {
       ctx.strokeStyle = gColor;
       ctx.lineWidth = 1.6;
       ctx.strokeRect(x + 0.5, boxY + 0.5, leftW, boxH);
-      label(ctx, `Glucose ${fmt(pt.G, 1)}`, x + leftW / 2, boxY + boxH / 2 + 4, {
+      label(ctx, compact ? `${fmt(pt.G, 1)} mmol/L` : `Glucose ${fmt(pt.G, 1)} mmol/L`, x + leftW / 2, boxY + boxH / 2 + 4, {
         color: gColor, size: compact ? 11 : 12, align: 'center', weight: 600, font: 'mono',
       });
 
@@ -314,7 +327,7 @@ export default {
       ctx.strokeStyle = c.rule;
       ctx.lineWidth = 1;
       ctx.strokeRect(x1 + 0.5, boxY + 0.5, rightW, boxH);
-      label(ctx, compact ? `Insulin ↓G` : `Insulin → cells store`, x1 + 8, boxY + 14, { color: c.cold, size: 11, weight: 600 });
+      label(ctx, compact ? 'Insulin ↓' : 'Insulin: cells store', x1 + 8, boxY + 14, { color: c.cold, size: 11, weight: 600 });
       label(ctx, `${fmt(pt.I, 1)}×`, x1 + rightW - 8, boxY + boxH - 7, { color: c.ink, size: 11, align: 'right', font: 'mono' });
 
       // Glucagon bar box
@@ -326,7 +339,7 @@ export default {
       ctx.globalAlpha = 1;
       ctx.strokeStyle = c.rule;
       ctx.strokeRect(x2 + 0.5, boxY + 0.5, rightW, boxH);
-      label(ctx, compact ? `Glucagon ↑G` : `Glucagon → liver release`, x2 + 8, boxY + 14, { color: c.hot, size: 11, weight: 600 });
+      label(ctx, compact ? 'Glucagon ↑' : 'Glucagon: liver adds', x2 + 8, boxY + 14, { color: c.hot, size: 11, weight: 600 });
       label(ctx, `${fmt(pt.U, 1)}×`, x2 + rightW - 8, boxY + boxH - 7, { color: c.ink, size: 11, align: 'right', font: 'mono' });
 
       // Subtle connecting arrows from Glucose box
@@ -410,7 +423,7 @@ export default {
         if (ev.t < xmin || ev.t > xmax) continue;
         const exX = mx(ev.t);
         const col = ev.kind === 'meal' ? c.warn : ev.kind === 'ex' ? c.accent : c.cold;
-        const tag = ev.kind === 'meal' ? 'M' : ev.kind === 'ex' ? 'E' : 'I';
+        const tag = ev.kind === 'meal' ? 'Meal' : ev.kind === 'ex' ? (pw < 360 ? 'Ex' : 'Exercise') : (pw < 360 ? 'Ins' : 'Dose');
         ctx.save();
         ctx.strokeStyle = col;
         ctx.globalAlpha = 0.45;

@@ -5,9 +5,9 @@ const MODES = {
   single: {
     name: 'Pea seed colour (1 gene)',
     parents: [
-      { value: 'YY', label: 'YY', gametes: ['Y', 'Y'] },
-      { value: 'Yy', label: 'Yy', gametes: ['Y', 'y'] },
-      { value: 'yy', label: 'yy', gametes: ['y', 'y'] },
+      { value: 'YY', label: 'YY (yellow)', gametes: ['Y', 'Y'] },
+      { value: 'Yy', label: 'Yy (yellow)', gametes: ['Y', 'y'] },
+      { value: 'yy', label: 'yy (green)', gametes: ['y', 'y'] },
     ],
     defaultP1: 'Yy',
     defaultP2: 'Yy',
@@ -94,38 +94,55 @@ export default {
   id: 'inheritance',
   title: 'Genes and inheritance',
   field: 'biology',
+  simple: [
+    'You inherit two copies of almost every gene — one from each parent — and each gene can come in different versions.',
+    'Some versions mask others, and each child gets a fresh random mix from both parents.',
+    'These rules explain why family traits can skip a generation, how blood types pass down, and how plant breeders create new varieties.',
+  ],
   sections: [
     {
-      title: 'Two copies of every recipe',
-      body: `<p>Most cells in animals and plants carry two copies of every chromosome — one inherited from each parent. A gene can exist in different versions called <span class="term">alleles</span>, such as the yellow and green seed alleles in garden peas.</p>
-      <p>The pair of alleles an organism carries is its <span class="term">genotype</span> (for example, <em>Yy</em>). The trait that actually shows up is its <span class="term">phenotype</span> (yellow seeds). An individual with two matching alleles (<em>YY</em> or <em>yy</em>) is <span class="term">homozygous</span>; one with two different alleles (<em>Yy</em>) is <span class="term">heterozygous</span>.</p>`,
+      title: 'Why children resemble both parents',
+      body: `<p>You might have your mother’s nose and your father’s curls, or a trait that skipped your parents completely. That happens because most cells in animals and plants carry two copies of every chromosome — one from each parent.</p>
+      <p>Each gene can come in different versions called <span class="term" data-def="One version of a gene, such as the yellow or green seed version in garden peas.">alleles</span>. In garden peas, for example, one allele makes yellow seeds and another makes green seeds.</p>
+      <p>The pair of alleles an organism carries is its <span class="term" data-def="The pair of gene versions an organism carries, even if one is hidden.">genotype</span>. The trait that actually shows up is its <span class="term" data-def="The visible trait that shows up, such as yellow seeds or type A blood.">phenotype</span>. Two plants can look identical while carrying different hidden alleles.</p>`,
     },
     {
-      title: 'Dominant, recessive and Punnett squares',
-      body: `<p>When a heterozygous plant carries both a yellow allele (<em>Y</em>) and a green allele (<em>y</em>), the seeds are yellow because <em>Y</em> is <span class="term">dominant</span> and <em>y</em> is <span class="term">recessive</span>. The recessive allele is not erased — it is simply masked, and can pass unchanged to the next generation.</p>
-      <p>When parents make egg or pollen cells (<span class="term">gametes</span>), each gamete receives only one allele from each pair at random. A <span class="term">Punnett square</span> lists every equally likely combination. Crossing two <em>Yy</em> parents gives genotypes <em>YY</em>, <em>Yy</em>, <em>Yy</em> and <em>yy</em> — a 3 : 1 ratio of yellow to green phenotypes. Tracking two independent genes at once (<em>RrYy</em> × <em>RrYy</em>) produces 16 squares and the classic 9 : 3 : 3 : 1 ratio.</p>`,
+      title: 'Hidden traits and the Punnett square',
+      body: `<p>When a pea plant carries one yellow allele and one green allele, its seeds are yellow. The yellow allele is <span class="term" data-def="A gene version that shows up in the trait even when only one copy is present.">dominant</span>, while the green allele is <span class="term" data-def="A gene version that is masked by a dominant one and only shows up when both copies match.">recessive</span>. The recessive allele is not erased. It is only masked, and it can pass unchanged to the next generation.</p>
+      <p>When parents make egg or pollen cells — called <span class="term" data-def="An egg, sperm or pollen cell that carries one random copy of each gene.">gametes</span> — each gamete gets only one allele from each pair at random. A <span class="term" data-def="A grid that lists every equally likely combination of alleles a child could inherit from two parents.">Punnett square</span> lists every equally likely combination.</p>
+      <p>Cross two yellow pea plants that each carry a hidden green allele. Three of the four boxes give yellow seeds and one gives green — a 3 : 1 ratio. Look in the lab above to see that four-box grid in action.</p>`,
     },
     {
-      title: 'Probability resets with every child',
-      body: `<p>A Punnett square gives probabilities, not quotas. Each fertilisation is an independent draw from the parents’ alleles, much like flipping coins. With only four or ten offspring, random chance often pulls the observed counts well away from 3 : 1. Over a hundred or a thousand offspring, the law of large numbers takes over and the observed bars settle tightly onto the expected ratios.</p>`,
+      title: 'Chance resets with every child',
+      body: `<p>A Punnett square gives probabilities, not quotas. Each fertilisation is an independent draw from the parents’ alleles, much like flipping coins.</p>
+      <p>With only four or ten offspring, random chance often pulls the counts far from 3 : 1. Over a hundred or a thousand offspring, random swings average out and the observed bars settle tightly onto the expected ratios.</p>`,
     },
     {
-      title: 'Co-dominance and many-gene traits',
-      body: `<p>Not every gene follows simple dominance. Human ABO blood types use three alleles: I<sup>A</sup>, I<sup>B</sup> and i. Both I<sup>A</sup> and I<sup>B</sup> are dominant over i, but they are <span class="term">co-dominant</span> with each other: a person with genotype I<sup>A</sup>I<sup>B</sup> produces both sugar markers on their red blood cells and has type AB blood.</p>
-      <p>Even more commonly, traits such as height, skin tone and blood pressure are <span class="term">polygenic</span> — shaped by dozens or thousands of genes acting together alongside nutrition and environment, producing smooth variation rather than a few neat categories.</p>`,
+      title: 'Beyond simple dominant and recessive',
+      body: `<p>Not every gene has one allele that hides the other. Human ABO blood types use three alleles: A, B and O. Both A and B are dominant over O, but they are <span class="term" data-def="When two different gene versions both show up side by side instead of one hiding the other.">co-dominant</span> with each other. Someone who inherits both puts both sugar markers on their red blood cells and has type AB blood.</p>
+      <p>Even more commonly, traits such as height, skin tone and blood pressure are <span class="term" data-def="Shaped by many genes working together alongside environment, rather than a single gene.">polygenic</span>. Dozens or thousands of genes act together alongside nutrition and environment, producing smooth variation rather than a few neat categories.</p>`,
     },
     {
-      title: 'How do we know?',
+      title: 'Genotype symbols and two-gene crosses',
+      deeper: true,
+      body: `<p>Geneticists write a dominant allele with a capital letter (<em>Y</em>) and a recessive allele with a lowercase letter (<em>y</em>). An individual with two matching alleles (<em>YY</em> or <em>yy</em>) is <span class="term" data-def="Carrying two matching versions of a gene, such as YY or yy.">homozygous</span>; one with two different alleles (<em>Yy</em>) is <span class="term" data-def="Carrying two different versions of a gene, such as Yy.">heterozygous</span>.</p>
+      <p>Crossing two <em>Yy</em> parents gives genotypes <em>YY</em>, <em>Yy</em>, <em>Yy</em> and <em>yy</em> — a 3 : 1 ratio of yellow to green phenotypes. Tracking two independent genes at once (<em>RrYy</em> × <em>RrYy</em>) produces 16 squares and the classic 9 : 3 : 3 : 1 ratio. Over many offspring, the law of large numbers brings observed counts tightly onto these expected ratios.</p>
+      <p>In standard blood-group notation, the three ABO alleles are written I<sup>A</sup>, I<sup>B</sup> and i. A person with genotype I<sup>A</sup>I<sup>B</sup> produces both sugar markers and has type AB blood, while type O (ii) carries neither.</p>`,
+    },
+    {
+      title: 'How we found out',
+      deeper: true,
       body: `<p>Between 1856 and 1863, Gregor Mendel bred about 28,000 pea plants in a monastery garden in Brno and published his findings in 1866. By counting thousands of seeds across generations, he showed that traits are passed on as discrete particles rather than blended fluids — long before anyone knew what chromosomes or DNA did. His work was overlooked until 1900, when Hugo de Vries, Carl Correns and Erich von Tschermak independently rediscovered his ratios, and Reginald Punnett soon introduced the square grid still used today.</p>`,
     },
     {
       title: 'What the lab leaves out',
+      deeper: true,
       body: `<p>Genes located close together on the same chromosome tend to travel as a linked package rather than sorting independently, unless chromosome segments swap during meiosis. The model also leaves out sex-linked genes on the X and Y chromosomes, incomplete dominance (where heterozygotes show an intermediate blend), new mutations, and the environment’s role in shaping how genes are expressed.</p>`,
     },
   ],
   everyday: [
     'Two brown-eyed parents can have a blue-eyed child if both carry a hidden recessive allele.',
-    'Blood banks match ABO types because I<sup>A</sup> and I<sup>B</sup> put different sugar markers on red blood cells while type O (ii) carries neither.',
+    'Blood banks match ABO types because the I<sup>A</sup> and I<sup>B</sup> alleles put different sugar markers on red blood cells while type O (ii) carries neither.',
     'Red-green colour blindness is much more common in men because the gene sits on the X chromosome, where men have only one copy.',
     'Plant breeders cross varieties to combine traits such as disease resistance and yield using the same rules Mendel found in peas.',
   ],
@@ -138,10 +155,10 @@ export default {
     meaning: 'For independent alleles, the probability of inheriting one specific allele from each parent is the product of their individual chances — giving ½ × ½ = ¼ for each box of a 2 × 2 square.',
   },
   tryThis: [
-    'With Yy × Yy selected, click “1 offspring” a few times, then “10 offspring”. Notice how far small samples wander from 3 : 1.',
-    'Click “100 offspring” a couple of times and watch the solid observed bars converge onto the expected outlines.',
-    'Switch to “ABO blood” with Iᴬi × Iᴮi. Two parents with types A and B can produce all four blood types: A, B, AB and O.',
-    'Switch to “2 genes” (RrYy × RrYy) to see the 16-box grid and the 9 : 3 : 3 : 1 ratio emerge.',
+    'Click “1 offspring” a few times, then “10 offspring”. Notice how small groups wander far from the expected 3 : 1 ratio.',
+    'Click “100 offspring” twice and watch the solid bars settle onto the hollow expected outlines.',
+    'Switch Trait to “ABO blood”. Two parents with types A and B can have children with all four blood types: A, B, AB and O.',
+    'Switch to “2 pea genes” to see the 16-box grid and watch the 9 : 3 : 3 : 1 ratio appear as you add offspring.',
   ],
   sources: [
     { title: 'OpenStax Biology 2e, ch. 12 — Mendel’s Experiments and Heredity', url: 'https://openstax.org/books/biology-2e/pages/12-introduction' },
@@ -258,9 +275,9 @@ export default {
     lab.choice({
       label: 'Trait',
       options: [
-        { value: 'single', label: '1 gene' },
+        { value: 'single', label: 'Pea colour' },
         { value: 'abo', label: 'ABO blood' },
-        { value: 'dihybrid', label: '2 genes' },
+        { value: 'dihybrid', label: '2 pea genes' },
       ],
       value: modeKey,
       onChange: (v) => {
@@ -300,10 +317,10 @@ export default {
     ]);
 
     const out = lab.readouts([
-      { key: 'cross', label: 'Cross' },
+      { key: 'cross', label: 'Parents crossed' },
       { key: 'ratio', label: 'Expected ratio' },
       { key: 'n', label: 'Simulated offspring' },
-      { key: 'err', label: 'Max gap from expected' },
+      { key: 'err', label: 'Biggest gap' },
     ]);
 
     const cap = lab.caption('Click any cell in the Punnett square to highlight all combinations that produce that phenotype.');
@@ -418,9 +435,9 @@ export default {
       // Titles
       label(ctx, `Punnett square · ${m.name}`, sqX - 24, 20, { color: c.muted, size: 12, weight: 600 });
       if (!stacked) {
-        label(ctx, `Expected vs observed (n = ${total})`, chX, 20, { color: c.muted, size: 12, weight: 600 });
+        label(ctx, `Expected vs simulated (${total} offspring)`, chX, 20, { color: c.muted, size: 12, weight: 600 });
       } else {
-        label(ctx, `Expected vs observed (n = ${total})`, chX, chY - 8, { color: c.muted, size: 11, weight: 600 });
+        label(ctx, `Expected vs simulated (${total} offspring)`, chX, chY - 8, { color: c.muted, size: 11, weight: 600 });
       }
 
       // Draw Punnett square
@@ -496,7 +513,7 @@ export default {
         label(ctx, 'Expected %', chX + 20, chY + 4, { color: c.muted, size: 11 });
         ctx.fillStyle = c.accent;
         ctx.fillRect(chX + 96, chY - 4, 14, 8);
-        label(ctx, 'Observed %', chX + 116, chY + 4, { color: c.muted, size: 11 });
+        label(ctx, 'Simulated %', chX + 116, chY + 4, { color: c.muted, size: 11 });
       }
 
       const startY = stacked ? chY + 4 : chY + 24;
@@ -515,8 +532,8 @@ export default {
           color: dimmed ? c.faint : c.ink, size: 12, weight: 600,
         });
         const statText = total > 0
-          ? `exp ${fmt(expFrac * 100, 0, '%')} · obs ${fmt(obsFrac * 100, 1, '%')} (${obsCount})`
-          : `exp ${fmt(expFrac * 100, 0, '%')} · obs —`;
+          ? `exp ${fmt(expFrac * 100, 0, '%')} · got ${fmt(obsFrac * 100, 0, '%')} (${obsCount})`
+          : `exp ${fmt(expFrac * 100, 0, '%')} · got —`;
         label(ctx, statText, chX + barWMax, y0 + 9, {
           color: c.muted, size: 11, align: 'right', font: 'mono',
         });
