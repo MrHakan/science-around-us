@@ -133,6 +133,33 @@ export default {
     'Click 10 Suns: surface temperature jumps above 17 000 K, the peak shifts into ultraviolet, and lifetime drops to tens of millions of years.',
     'Slide all the way to 40 Suns to see a fierce blue giant whose life ends in a supernova and a black hole.',
   ],
+  predict: {
+    question: 'A star with 10 times the Sun’s mass has 10 times as much fuel. Compared with the Sun, how long will it shine?',
+    options: ['About 10 times longer', 'Hundreds of times shorter', 'About as long as the Sun'],
+    answer: 1,
+    check: 'Click “10 Suns” and read the Lifetime readout, then click “Sun” to compare.',
+    explain: 'The heavy star has more fuel but shines thousands of times brighter, so it burns through it far faster. It lasts tens of millions of years instead of about 10 billion.',
+  },
+  quiz: [
+    {
+      q: 'What actually makes the Sun shine?',
+      options: ['Gas burning with oxygen, like a fire', 'Hydrogen nuclei fusing into helium', 'Heat left over from when it formed'],
+      answer: 1,
+      why: 'Gravity squeezes the Sun’s core to about 15 million °C, where hydrogen nuclei join into helium. Ordinary burning would have used up the Sun in a few thousand years.',
+    },
+    {
+      q: 'On a dark night you see one orange-red star and one blue-white star. Which has the hotter surface?',
+      options: ['The blue-white star', 'The orange-red star', 'Both are equally hot'],
+      answer: 0,
+      why: 'Like heated iron going from red to white, hotter surfaces glow bluer. Cool stars near 3 000 kelvin look red; stars above 10 000 kelvin look blue-white.',
+    },
+    {
+      q: 'Where did the iron in your blood first come from?',
+      options: ['It formed deep inside the hot Earth', 'It was all made in the Big Bang', 'It was forged inside earlier stars'],
+      answer: 2,
+      why: 'Stars fuse light elements into heavier ones, up to iron. When those stars died, they scattered that iron into space, where it later became part of Earth and of you.',
+    },
+  ],
   sources: [
     { title: 'OpenStax Astronomy 2e, section 16.1 — Sources of Sunshine', url: 'https://openstax.org/books/astronomy-2e/pages/16-1-sources-of-sunshine-thermal-and-gravitational-energy' },
     { title: 'OpenStax Astronomy 2e, section 17.3 — The Spectra of Stars', url: 'https://openstax.org/books/astronomy-2e/pages/17-3-the-spectra-of-stars-and-brown-dwarfs' },

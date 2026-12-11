@@ -119,6 +119,33 @@ export default {
     'Click “Sodium ion” and look at its electron shells (2, 8). It matches the full shells of neutral neon (10 protons, 10 electrons).',
     'Drag a proton, neutron or electron from the bottom tray onto the atom, or drag an outer electron away to remove it.',
   ],
+  predict: {
+    question: 'The atom on screen is carbon, with 6 protons. You add one more proton to its nucleus. What will the atom be?',
+    options: ['A heavier kind of carbon', 'A different element, nitrogen', 'Still carbon, with a charge'],
+    answer: 1,
+    check: 'Click “+ Proton” once and read the Element readout.',
+    explain: 'The number of protons alone decides the element. With 7 protons the atom is nitrogen. It still has 6 electrons, so it is also a +1 ion.',
+  },
+  quiz: [
+    {
+      q: 'Carbon-12 and carbon-14 are both carbon, yet carbon-14 is radioactive. What is different about them?',
+      options: ['The number of neutrons in the nucleus', 'The number of protons in the nucleus', 'The number of electron shells'],
+      answer: 0,
+      why: 'Both have 6 protons, which is what makes them carbon. Carbon-14 has 8 neutrons instead of 6, so it is heavier and its nucleus is unstable.',
+    },
+    {
+      q: 'In table salt, each sodium atom carries a positive charge. How did it get that charge?',
+      options: ['It gained an extra proton', 'It lost one of its electrons', 'It lost one of its neutrons'],
+      answer: 1,
+      why: 'Losing a negative electron leaves one more proton than electrons, so the sodium becomes a positive ion. Its protons, and so its element, stay the same.',
+    },
+    {
+      q: 'The neon gas inside a glowing sign does not react with the glass or metal around it. Why not?',
+      options: ['Neon is a gas, and gases do not react', 'Neon atoms carry no electric charge', 'Neon has a full outer shell of electrons'],
+      answer: 2,
+      why: 'Only the outer electrons take part in reactions. Neon’s shells hold 2 and 8 electrons, both full, so it barely gains, loses or shares electrons.',
+    },
+  ],
   sources: [
     { title: 'OpenStax Chemistry 2e, ch. 2 — Atoms, molecules and ions', url: 'https://openstax.org/books/chemistry-2e/pages/2-introduction' },
     { title: 'OpenStax University Physics Vol. 3, ch. 8 — Atomic structure', url: 'https://openstax.org/books/university-physics-volume-3/pages/8-introduction' },
@@ -252,6 +279,21 @@ export default {
       return pts;
     }
 
+    // Keyboard items: one particle per tray well plus one outer electron. Each stays where the
+    // arrow keys leave it, and joins the atom (or leaves it) once it gets there.
+    const kbItems = [
+      { from: 'tray', kind: 'proton', name: 'proton from the tray', kb: true, held: false, x: 0, y: 0 },
+      { from: 'tray', kind: 'neutron', name: 'neutron from the tray', kb: true, held: false, x: 0, y: 0 },
+      { from: 'tray', kind: 'electron', name: 'electron from the tray', kb: true, held: false, x: 0, y: 0 },
+      { from: 'shell', kind: 'electron', name: 'outer electron (move it away to remove it)', kb: true, held: false, x: 0, y: 0 },
+    ];
+
+    function kbHome(item, g) {
+      if (item.from === 'tray') return g.wells.find((well) => well.kind === item.kind);
+      const outerShell = shellCounts(electrons).length - 1;
+      return electronPositions(g).find((p) => p.shell === outerShell) || null;
+    }
+
     lab.drag(view, {
       hit(x, y) {
         const g = geometry();
@@ -271,6 +313,10 @@ export default {
         return null;
       },
       move(item, x, y) {
+        if (item.kb) {
+          for (const other of kbItems) if (other !== item) other.held = false;
+          item.held = true;
+        }
         item.x = x;
         item.y = y;
         dragState = item;
@@ -279,19 +325,39 @@ export default {
       end(item) {
         const g = geometry();
         const dist = Math.hypot(item.x - g.cx, item.y - g.cy);
+        let done = false;
         if (item.from === 'tray') {
           if (item.y < view.h - g.trayH && dist < g.maxR * 1.25) {
             if (item.kind === 'proton') setCounts(protons + 1, neutrons, electrons);
             else if (item.kind === 'neutron') setCounts(protons, neutrons + 1, electrons);
             else if (item.kind === 'electron') setCounts(protons, neutrons, electrons + 1);
+            done = true;
           }
         } else if (item.from === 'shell') {
           if (dist > g.maxR * 1.05 || item.y > view.h - g.trayH) {
             setCounts(protons, neutrons, electrons - 1);
+            done = true;
           }
         }
+        // A keyboard particle stays where it is until it reaches its target.
+        if (item.kb && !done) return;
+        if (item.kb) item.held = false;
         dragState = null;
         draw();
+      },
+      keys() {
+        const g = geometry();
+        const list = [];
+        for (const item of kbItems) {
+          if (!item.held) {
+            const home = kbHome(item, g);
+            if (!home) continue;
+            item.x = home.x;
+            item.y = home.y;
+          }
+          list.push({ item, x: item.x, y: item.y, label: item.name });
+        }
+        return list;
       },
     });
 

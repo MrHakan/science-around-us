@@ -73,6 +73,33 @@ export default {
     'Slide Expansion rate from 30 to 120 km/s per Mpc and watch the arrows lengthen and the graph line tilt steeper.',
     'Press Play (or drag Stretch space) to watch the grid swell and galaxies drift farther apart over time.',
   ],
+  predict: {
+    question: 'You move from the centre galaxy to a galaxy near the edge of the sheet. Which way will the arrows on the other galaxies point?',
+    options: ['Back toward the old centre galaxy', 'Away from your new home galaxy', 'Nowhere: the edge galaxies stand still'],
+    answer: 1,
+    check: 'Click any galaxy near the edge of the sheet, then look at the arrows and the graph.',
+    explain: 'Every arrow flips to point away from your new home, and the dots stay on one straight line. Expansion looks the same from every galaxy, so there is no centre.',
+  },
+  quiz: [
+    {
+      q: 'You spot the Andromeda galaxy with binoculars on a dark night. What are you really seeing?',
+      options: ['Andromeda exactly as it looks tonight', 'Light that left it 2.5 million years ago', 'Light that left it a few years ago'],
+      answer: 1,
+      why: 'Andromeda is about 2.5 million light-years away, so its light has travelled for about 2.5 million years. You see the galaxy as it was back then.',
+    },
+    {
+      q: 'Galaxy A is twice as far from us as galaxy B. How fast does A move away compared with B?',
+      options: ['About twice as fast', 'At the same speed', 'More slowly, being farther'],
+      answer: 0,
+      why: 'Twice the distance means twice as much stretching space in between, like raisins in rising dough. So galaxy A moves away about twice as fast.',
+    },
+    {
+      q: 'Almost every distant galaxy is moving away from us. Does that put the Milky Way at the centre of the universe?',
+      options: ['Yes, the Big Bang started right here', 'Yes, since they all move away from us', 'No, every galaxy sees the same thing'],
+      answer: 2,
+      why: 'Space is stretching everywhere at once. From any galaxy, all the others move away and the farthest move fastest, so there is no centre.',
+    },
+  ],
   sources: [
     { title: 'OpenStax Astronomy 2e, section 26.5 — The Expanding Universe', url: 'https://openstax.org/books/astronomy-2e/pages/26-5-the-expanding-universe' },
     { title: 'OpenStax Astronomy 2e, section 29.1 — The Age of the Universe', url: 'https://openstax.org/books/astronomy-2e/pages/29-1-the-age-of-the-universe' },
@@ -219,12 +246,35 @@ export default {
         }
         return best;
       },
-      move(idx) {
+      move(idx, x, y, e) {
+        if (e?.type === 'keydown') {
+          // Keyboard: hop to the nearest galaxy in the direction of the arrow key.
+          const from = screenPts.find((p) => p.idx === homeIdx);
+          if (!from) return;
+          const dx = Math.sign(x - from.x);
+          const dy = Math.sign(y - from.y);
+          let best = null;
+          let bestScore = Infinity;
+          for (const p of screenPts) {
+            const along = (p.x - from.x) * dx + (p.y - from.y) * dy;
+            const across = Math.abs((p.x - from.x) * dy - (p.y - from.y) * dx);
+            if (p.idx === homeIdx || along <= 0) continue;
+            const score = along + 2 * across;
+            if (score < bestScore) { bestScore = score; best = p.idx; }
+          }
+          if (best === null) return;
+          idx = best;
+        }
         if (idx !== homeIdx) {
           homeIdx = idx;
           updateReadouts();
           draw();
         }
+      },
+      keys() {
+        const home = screenPts.find((p) => p.idx === homeIdx);
+        if (!home) return [];
+        return [{ item: homeIdx, x: home.x, y: home.y, label: `home galaxy #${galaxies[homeIdx].id} (arrows hop to a neighbour)` }];
       },
       cursor: 'pointer',
     });

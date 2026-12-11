@@ -130,6 +130,33 @@ export default {
     'Drag the “Half-life” slider left and right to make the dashed curve steepen or flatten right away.',
     'Switch between Carbon-14, Iodine-131 and Uranium-238 to see the same half-life pattern across days, thousands of years and billions of years.',
   ],
+  predict: {
+    question: 'A sample of unstable nuclei waits for two half-lives. How much of the sample is still undecayed?',
+    options: ['None: every nucleus has decayed', 'About a quarter of the nuclei', 'About half of the nuclei'],
+    answer: 1,
+    check: 'Click “+1 half-life” twice, then read “Still undecayed” next to “Half-lives passed”.',
+    explain: 'Each half-life halves whatever is left: about 50 % after one and about 25 % after two. Chance moves the count a little, but the sample does not run out.',
+  },
+  quiz: [
+    {
+      q: 'You could watch one single carbon-14 nucleus. When would it decay?',
+      options: ['Exactly 5 730 years from now', 'At a random moment no one can predict', 'Only once it has grown old enough'],
+      answer: 1,
+      why: 'A single unstable nucleus has no internal clock and does not age, so its moment of decay is random. Only the average rate of a big crowd is steady.',
+    },
+    {
+      q: 'You pick up a stone. Where in its atoms does nearly all of its weight sit?',
+      options: ['In the electrons around the edge', 'Spread evenly through each atom', 'In the tiny nucleus at the centre'],
+      answer: 2,
+      why: 'More than 99.9 percent of an atom’s mass sits in its nucleus, which is about one hundred-thousandth of the atom’s width. The rest is mostly empty space.',
+    },
+    {
+      q: 'Sunlight warms your skin. Where does that energy first come from?',
+      options: ['Hydrogen nuclei joining into helium', 'Gas burning with oxygen, like a fire', 'Heavy uranium nuclei splitting apart'],
+      answer: 0,
+      why: 'Deep in the Sun’s core, hydrogen nuclei fuse into helium. The helium weighs slightly less, and that missing mass is released as energy.',
+    },
+  ],
   sources: [
     { title: 'OpenStax University Physics Vol. 3, ch. 10 — Nuclear Physics', url: 'https://openstax.org/books/university-physics-volume-3/pages/10-introduction' },
     { title: 'OpenStax Chemistry 2e, ch. 21 — Nuclear Chemistry', url: 'https://openstax.org/books/chemistry-2e/pages/21-introduction' },

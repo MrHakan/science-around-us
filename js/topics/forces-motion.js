@@ -85,6 +85,33 @@ export default {
     'Switch on “No friction (space)”, give the crate a push, then click “Stop pushing (0 N)”. The velocity line stays flat forever.',
     'In space mode with a steady push, double “Crate mass”. The net force stays the same, and acceleration drops by half.',
   ],
+  predict: {
+    question: 'In space, with no friction at all, the crate is gliding along. You stop pushing. What happens to the crate?',
+    options: ['It slows down and soon stops', 'It keeps gliding at the same speed', 'It speeds up a little more'],
+    answer: 1,
+    check: 'Switch on “No friction (space)”, let the crate get moving, then click “Stop pushing (0 N)” and watch the velocity line.',
+    explain: 'With no push and no friction, the net force is zero, so nothing changes the motion. The velocity line stays flat: the crate keeps gliding at the same speed.',
+  },
+  quiz: [
+    {
+      q: 'A bus brakes hard and your body lurches forward. What makes you lurch?',
+      options: ['A forward push from the brakes', 'Your body keeps moving as the bus slows', 'Air in the bus rushes forward'],
+      answer: 1,
+      why: 'No forward force acts on you. Your body simply keeps moving at the old speed (inertia) while the bus slows beneath you, until a seatbelt or seat stops you.',
+    },
+    {
+      q: 'You give an empty shopping trolley and a full one the same push. Which one speeds up faster?',
+      options: ['The empty trolley', 'The full trolley', 'Both speed up equally'],
+      answer: 0,
+      why: 'The same net force gives a smaller mass a bigger acceleration. Double the mass and the same push gives only half the speed-up.',
+    },
+    {
+      q: 'In empty space there is no air to push against. How does a rocket speed up there?',
+      options: ['It pushes against empty space', 'The Sun’s gravity pulls it along', 'Its exhaust gas pushes it forward'],
+      answer: 2,
+      why: 'Forces come in pairs. The engine throws hot gas backward, and the gas pushes the rocket forward just as hard. No air is needed.',
+    },
+  ],
   sources: [
     { title: 'OpenStax University Physics Vol. 1, ch. 5 — Newton’s Laws of Motion', url: 'https://openstax.org/books/university-physics-volume-1/pages/5-introduction' },
     { title: 'OpenStax University Physics Vol. 1, ch. 7 — Work and Kinetic Energy', url: 'https://openstax.org/books/university-physics-volume-1/pages/7-introduction' },
@@ -326,6 +353,12 @@ export default {
       },
       end() {
         dragging = false;
+      },
+      // Keyboard: the push handle sits where a pointer drag would set the current push.
+      keys() {
+        const g = crateGeometry();
+        const span = Math.max(60, view.w * 0.32);
+        return [{ item: 'crate', x: g.cx + (appliedForce / 60) * span, y: g.cy, label: 'crate push (left or right)' }];
       },
     });
 

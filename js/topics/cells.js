@@ -181,6 +181,33 @@ export default {
     'Click “Bacterium”. The scale bar shrinks to 0.5 µm, and the DNA sits as a loose loop with no nucleus.',
     'Click the circles along the bottom size strip to compare a 2 µm bacterium, a 20 µm human cell and a 100 µm egg.',
   ],
+  predict: {
+    question: 'Plant cells have chloroplasts to capture sunlight. Switch from the animal cell to the plant cell: will it also have mitochondria?',
+    options: ['No, chloroplasts take their place', 'Yes, it has both kinds', 'Only root cells, which get no light'],
+    answer: 1,
+    check: 'Click “Plant” and look for a mitochondrion. “Next part” steps through every part of the cell.',
+    explain: 'The plant cell holds chloroplasts and a mitochondrion side by side. Chloroplasts build sugar from sunlight, and mitochondria break that sugar down into usable energy, day and night.',
+  },
+  quiz: [
+    {
+      q: 'A sore throat is caused by bacteria. How are those bacterial cells different from your own cells?',
+      options: ['They are much bigger than human cells', 'Their DNA sits loose, with no nucleus', 'They have no DNA inside them at all'],
+      answer: 1,
+      why: 'Bacteria are prokaryotes. They are about ten times narrower than most human cells, and their DNA sits as a loose loop with no separate nucleus around it.',
+    },
+    {
+      q: 'Every person started out as a single cell. How did that one cell become trillions of cells?',
+      options: ['Cells copied themselves and divided again and again', 'The first cell kept growing bigger and bigger', 'New cells formed out of the food you ate'],
+      answer: 0,
+      why: 'Every new cell comes from an earlier cell dividing. Your roughly 30 trillion cells all came from copying and dividing, again and again.',
+    },
+    {
+      q: 'You sprint for a bus. Which part of your muscle cells turns sugar into the extra energy you need?',
+      options: ['The nucleus', 'The ribosomes', 'The mitochondria'],
+      answer: 2,
+      why: 'Mitochondria break down sugar with oxygen to make ATP, the cell’s usable energy. The nucleus stores DNA, and ribosomes build proteins.',
+    },
+  ],
   sources: [
     { title: 'OpenStax Biology 2e, ch. 4 — Cell Structure', url: 'https://openstax.org/books/biology-2e/pages/4-introduction' },
     { title: 'OpenStax Biology 2e, ch. 22 — Prokaryotes: Bacteria and Archaea', url: 'https://openstax.org/books/biology-2e/pages/22-introduction' },
