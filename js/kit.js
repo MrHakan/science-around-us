@@ -39,7 +39,7 @@ export function colors(field) {
   const accent = field ? v(`--${field}`) : v('--ink');
   return {
     paper: v('--paper'), panel: v('--panel'), ink: v('--ink'), muted: v('--muted'), faint: v('--faint'), rule: v('--rule'),
-    accent, physics: v('--physics'), chemistry: v('--chemistry'), biology: v('--biology'),
+    accent, physics: v('--physics'), chemistry: v('--chemistry'), biology: v('--biology'), earth: v('--earth'),
     hot: v('--hot'), cold: v('--cold'), good: v('--good'), bad: v('--bad'), warn: v('--warn'),
     dark: document.documentElement.dataset.theme === 'dark',
   };

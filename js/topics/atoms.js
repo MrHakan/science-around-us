@@ -15,37 +15,50 @@ export default {
   id: 'atoms',
   title: 'Everything is made of atoms',
   field: 'physics',
+  simple: [
+    'Everything around you — air, water, rock and your own body — is made of tiny particles called atoms.',
+    'Atoms pull on each other when they are close, push apart when squeezed together, and never stop jiggling.',
+    'How fast they jiggle is what we feel as temperature. It decides whether something is a solid, a liquid or a gas.',
+  ],
   sections: [
     {
-      title: 'The most useful sentence in science',
-      body: `<p>Richard Feynman once asked what single sentence he would pass on if all scientific knowledge were about to be lost. His answer: <em>all things are made of atoms — little particles that move around in perpetual motion, attracting each other when they are a little distance apart, but repelling upon being squeezed into one another.</em></p>
-      <p>That sentence hides a surprising amount. Atoms attract, so matter holds together. They repel when pushed close, so a table does not let your hand through. And they never stop moving, which is what we feel as heat. The lab above is nothing more than that sentence turned into code: about a hundred particles, one rule for how they push and pull, and a dial for how fast they jiggle.</p>`,
+      title: 'Tiny particles that never stop moving',
+      body: `<p>The physicist Richard Feynman was once asked which single sentence he would save if all of science were about to be lost. He chose this one: <em>all things are made of atoms — little particles that move around in perpetual motion, attracting each other when they are a little distance apart, but repelling upon being squeezed into one another.</em></p>
+      <p>That sentence explains a lot. Atoms attract each other, so matter holds together. They repel when pushed too close, so your hand does not sink into a table. And they never stop moving.</p>
+      <p>Often atoms are joined in small groups called <span class="term" data-def="A group of atoms held together. A water molecule is two hydrogen atoms joined to one oxygen atom.">molecules</span>. A water molecule, for example, is one oxygen atom with two hydrogen atoms. On this page, “particles” means atoms or molecules.</p>
+      <p>The lab above is that sentence turned into a program. It has about a hundred particles, one rule for how they push and pull, and a dial for how fast they move.</p>`,
     },
     {
       title: 'How small is small?',
-      body: `<p>A typical atom is about a tenth to a third of a nanometre across. A human hair is several hundred thousand atoms wide, and a single drop of water holds around 1.7 × 10<sup>21</sup> water molecules — more than the number of grains of sand on all Earth’s beaches, by most estimates. Atoms are so small that everyday objects behave like smooth, continuous stuff, even though they are mostly empty space with particles buzzing through it.</p>`,
+      body: `<p>Atoms are far too small to see, even with an ordinary microscope. A single atom is about a ten-millionth of a millimetre across. A human hair is several hundred thousand atoms wide.</p>
+      <p>A single drop of water holds about 1 700 000 000 000 000 000 000 water molecules. That is more than the number of grains of sand on all the beaches on Earth, by most estimates.</p>
+      <p>Because atoms are so small and so many, everyday things look smooth and solid. In fact they are made of countless separate particles.</p>`,
     },
     {
       title: 'Temperature is motion',
-      body: `<p>Temperature measures how fast, on average, the particles are moving. The nitrogen molecules in the air around you travel at about 500 metres per second at room temperature, colliding with one another billions of times a second. Heat something and you are making its particles move faster; cool it and they slow down. At absolute zero (−273.15 °C) that motion would be as small as quantum physics allows.</p>
-      <p>This one idea explains a lot: why a bike tyre is firmer on a hot day (faster molecules hit the walls harder), why smells spread across a room, and why sugar dissolves faster in hot tea.</p>`,
+      body: `<p><span class="term" data-def="A measure of how fast, on average, the particles in something are moving.">Temperature</span> tells you how fast the particles in something are moving, on average. The molecules in the air around you fly at about 500 metres per second. They bump into each other billions of times every second.</p>
+      <p>Heat something and its particles move faster. Cool it and they slow down. At the coldest possible temperature, called <span class="term" data-def="The lowest possible temperature, −273.15 °C, where particles move as little as nature allows.">absolute zero</span> (−273.15 °C), they would almost stop.</p>
+      <p>This one idea explains many everyday things. A bike tyre gets firmer on a hot day, because faster molecules hit its walls harder. A smell spreads across a room, because the molecules drift and bounce through the air. Sugar dissolves faster in hot tea than in cold.</p>`,
     },
     {
       title: 'Solid, liquid, gas: a tug of war',
-      body: `<p>Whether a substance is solid, liquid or gas comes down to a contest between <strong>attraction</strong>, which pulls particles together, and <strong>thermal motion</strong>, which shakes them apart.</p>
+      body: `<p>Whether something is a solid, a liquid or a gas is a tug of war. On one side, attraction pulls the particles together. On the other side, their motion shakes them apart.</p>
       <ul>
-        <li><strong>Solid</strong> — motion is weak compared with attraction. Particles vibrate around fixed places, often in a neat repeating pattern called a crystal.</li>
-        <li><strong>Liquid</strong> — particles still touch and attract, but they have enough energy to slide past one another. The liquid keeps its volume but takes the shape of its container.</li>
-        <li><strong>Gas</strong> — motion wins. Particles fly freely and fill whatever space they are given.</li>
+        <li><strong>Solid</strong> — attraction wins. Particles stay in fixed places and only wobble. Often they line up in a neat repeating pattern called a <span class="term" data-def="A solid whose particles sit in a regular, repeating pattern, like salt or ice.">crystal</span>.</li>
+        <li><strong>Liquid</strong> — a draw. Particles still touch, but they can slide past each other. A liquid keeps its volume but takes the shape of its container.</li>
+        <li><strong>Gas</strong> — motion wins. Particles fly freely and spread out to fill any space.</li>
       </ul>
-      <p>While ice melts, its temperature stays at 0 °C even though you keep heating it. The energy is going into breaking the attractions that hold the crystal together, not into making the particles move faster. That hidden energy is called <span class="term">latent heat</span>, and it is why sweating cools you: evaporating water carries energy away.</p>`,
+      <p>While ice melts, it stays at 0 °C, even though you keep heating it. The energy goes into pulling the particles out of the crystal, not into making them faster. The same thing explains why sweating cools you: when water <span class="term" data-def="Changes from a liquid into a gas.">evaporates</span> from your skin, the fastest molecules escape and carry energy away.</p>`,
     },
     {
-      title: 'How do we know?',
-      body: `<p>Atoms were an idea for over two thousand years before they were a fact. The turning point was <span class="term">Brownian motion</span>: pollen grains in water jitter randomly under a microscope. In 1905 Albert Einstein showed that the jitter is exactly what you would expect if invisible water molecules were constantly knocking the grains about, and predicted how far they should wander. Jean Perrin measured it, worked out the number of molecules in a given amount of matter, and won the 1926 Nobel Prize in Physics. Since the 1980s, scanning tunnelling microscopes have let us see and even move individual atoms.</p>`,
+      title: 'How we found out',
+      deeper: true,
+      body: `<p>Atoms were an idea for over two thousand years before they were a fact. The turning point was <span class="term" data-def="The random jiggling of tiny grains floating in water or air, caused by molecules knocking into them.">Brownian motion</span>: pollen grains in water jitter randomly under a microscope. In 1905 Albert Einstein showed that the jitter is exactly what you would expect if invisible water molecules were constantly knocking the grains about, and predicted how far they should wander.</p>
+      <p>Jean Perrin measured that wandering in 1908 and used it to count molecules. His numbers matched values found in completely different ways, and the remaining doubters gave in. Perrin won the 1926 Nobel Prize in Physics. Today, scanning tunnelling microscopes can image single atoms on a surface.</p>`,
     },
     {
       title: 'What the lab leaves out',
+      deeper: true,
       body: `<p>The lab is flat (two dimensions instead of three), uses a single idealised force law, exaggerates gravity so the phases settle quickly, and has only about a hundred particles instead of 10<sup>20</sup>. The temperatures are in simulation units, not degrees. Even so, it shows the real mechanism: the same rule produces a crystal, a liquid and a gas, depending only on how fast the particles move.</p>`,
     },
   ],
@@ -64,7 +77,7 @@ export default {
     meaning: 'For a gas, the average kinetic energy of a particle is proportional to the absolute temperature T. k<sub>B</sub> is Boltzmann’s constant, 1.38 × 10⁻²³ J/K.',
   },
   tryThis: [
-    'Drag the temperature down slowly to about 0.2. Watch the atoms lock into a hexagonal crystal.',
+    'Drag the temperature down to about 0.2 and watch the atoms lock into a neat crystal.',
     'Raise it to around 0.5. The crystal melts into a puddle that still holds together.',
     'Push it past 1.2 and the liquid boils: atoms fly free and fill the box.',
     'Switch on “Colour by speed”. Even in the solid, some atoms are always faster than others.',
@@ -195,7 +208,7 @@ export default {
       // Box
       ctx.strokeStyle = c.rule; ctx.lineWidth = 1;
       ctx.strokeRect(ox + 0.5, oy + 0.5, LX * s, LY * s);
-      label(ctx, `${N} atoms · 2-D Lennard-Jones model`, ox, oy - 4, { color: c.muted, size: 11 });
+      label(ctx, `${N} atoms in a box (seen from the side)`, ox, oy - 4, { color: c.muted, size: 11 });
       const r = 0.5 * s;
       for (let i = 0; i < N; i++) {
         const px = ox + x[i] * s, py = oy + (LY - y[i]) * s;

@@ -1,8 +1,8 @@
 // Router and page rendering. Routes (hash-based so GitHub Pages needs no rewrites):
-//   #/            home            #/physics | #/chemistry | #/biology   field pages
+//   #/            home            #/physics | #/chemistry | #/biology | #/earth   field pages
 //   #/questions   everyday questions        #/about   how topics were chosen
 //   #/<topic-id>  a topic page with its lab
-import { FIELDS, TOPICS, QUESTIONS, START_PATH, topicById, topicsIn, indexInField } from './topics.js';
+import { FIELDS, TOPICS, QUESTIONS, START_PATH, isBasic, topicById, topicsIn, indexInField } from './topics.js';
 import { createLab } from './kit.js';
 import { mountConceptMap } from './graph.js';
 
@@ -52,12 +52,12 @@ function renderHome() {
   const s = seen();
   const total = TOPICS.length;
   const done = TOPICS.filter((t) => s.has(t.id)).length;
+  const badge = (t) => (isBasic(t.id) ? '<span class="badge">Basics</span>' : '');
   const fieldCol = (key) => {
     const f = FIELDS[key];
-    const items = topicsIn(key).map((t, i) => `
+    const items = topicsIn(key).map((t) => `
       <li><a href="#/${t.id}">
-        <span class="num">${pad(i + 1)}</span><span class="t">${esc(t.title)}</span>${s.has(t.id) ? '<span class="seen" title="Explored">● explored</span>' : '<span></span>'}
-        <span class="s">${esc(t.short)}</span>
+        <span class="t">${esc(t.title)}</span>${badge(t)}${s.has(t.id) ? '<span class="seen" title="Explored">✓</span>' : ''}
       </a></li>`).join('');
     return `<section class="field-col" data-field="${key}" aria-labelledby="col-${key}">
       <h3 id="col-${key}"><a href="#/${key}">${f.name}</a></h3>
@@ -65,29 +65,51 @@ function renderHome() {
       <ol class="toc">${items}</ol>
     </section>`;
   };
-  const questions = QUESTIONS.slice(0, 8).map(questionItem).join('');
+  const basics = START_PATH.map((id, i) => {
+    const t = topicById(id);
+    return `<li data-field="${t.field}"><a href="#/${t.id}">
+      <span class="step">${i + 1}</span>
+      <span class="t">${esc(t.title)}${s.has(t.id) ? ' <span class="seen" title="Explored">✓</span>' : ''}</span>
+      <span class="s">${esc(t.short)}</span>
+    </a></li>`;
+  }).join('');
+  const questions = QUESTIONS.slice(0, 6).map(questionItem).join('');
   main.innerHTML = `
     <div class="page">
       <section class="intro">
         <div>
           <p class="kicker">A field guide to the world around you</p>
           <h1>The science of <em>everything</em> around you</h1>
-          <p class="lede">A cup of tea cooling, a ship floating, a cut healing — most of what happens around you runs on a few dozen ideas from physics, chemistry and biology. Each one here comes with a lab you can play with.</p>
+          <p class="lede">Why do ships float? Why is the sky blue? What happens to the food you eat? A few dozen big ideas explain most of what you see every day. Each one gets a short, plain explanation and a lab you can play with.</p>
           <div class="intro-actions">
-            <a class="btn btn-primary" href="#/${START_PATH[0]}">Start with atoms →</a>
+            <a class="btn btn-primary" href="#/${START_PATH[0]}">Start with the basics →</a>
             <a class="btn" href="#/questions">Start from a question</a>
           </div>
         </div>
-        <blockquote class="quote">
-          <p>“If, in some cataclysm, all of scientific knowledge were to be destroyed, and only one sentence passed on … I believe it is the atomic hypothesis: that all things are made of atoms.”</p>
-          <footer>Richard Feynman, <a href="https://www.feynmanlectures.caltech.edu/I_01.html"><cite>The Feynman Lectures on Physics</cite>, Vol. I, ch. 1</a></footer>
-        </blockquote>
+        <aside class="how" aria-label="How each page works">
+          <h2>How each page works</h2>
+          <ol>
+            <li><strong>In plain words</strong> — the idea in three short sentences.</li>
+            <li><strong>Lab</strong> — move the sliders and watch what happens.</li>
+            <li><strong>Explanation</strong> — the idea step by step, with everyday examples.</li>
+            <li><strong>Go deeper</strong> — history, the maths and the fine print, folded away until you want it.</li>
+          </ol>
+          <p>Words with a dotted underline explain themselves when you hover over or tap them.</p>
+        </aside>
+      </section>
+
+      <section class="section" aria-labelledby="basics-title">
+        <div class="section-head">
+          <h2 id="basics-title">Start here: the basics</h2>
+          <p>${START_PATH.length} foundation ideas, in an order where each one needs only the ones before it. Everything else on the site builds on these.</p>
+        </div>
+        <ol class="basics">${basics}</ol>
       </section>
 
       <section class="section" aria-labelledby="q-title">
         <div class="section-head">
-          <h2 id="q-title">Questions you can answer by the end</h2>
-          <p>Each question is a short trail through the ideas it needs.</p>
+          <h2 id="q-title">Or start from a question</h2>
+          <p>Each question is a short trail: the first idea answers it, the rest explain why.</p>
         </div>
         <ul class="questions">${questions}</ul>
         <p style="margin-top:20px"><a class="btn" href="#/questions">All ${QUESTIONS.length} questions</a></p>
@@ -95,27 +117,19 @@ function renderHome() {
 
       <section class="section" aria-labelledby="contents-title">
         <div class="section-head">
-          <h2 id="contents-title">Contents</h2>
-          <p class="progress-line">${total} ideas · ${done ? `${done} explored on this device` : 'pick any — each page stands on its own'}</p>
+          <h2 id="contents-title">All ${total} ideas</h2>
+          <p class="progress-line">Sorted from basic to advanced in each field${done ? ` · ${done} explored on this device` : ''}.</p>
         </div>
-        <div class="contents">${fieldCol('physics')}${fieldCol('chemistry')}${fieldCol('biology')}</div>
+        <div class="contents">${Object.keys(FIELDS).map(fieldCol).join('')}</div>
       </section>
 
       <section class="section" aria-labelledby="map-title">
         <div class="section-head">
           <h2 id="map-title">How the ideas connect</h2>
-          <p>Physics explains how atoms behave, chemistry how they combine, biology what the combinations do when they come alive. Hover to trace links; click to open.</p>
+          <p>Each dot is an idea; lines join ideas that depend on each other. Hover to trace links; click to open.</p>
         </div>
         <div class="map-wrap" id="concept-map"></div>
-        <p class="map-legend"><span data-field="physics">Physics</span><span data-field="chemistry">Chemistry</span><span data-field="biology">Biology</span></p>
-      </section>
-
-      <section class="section" aria-labelledby="path-title">
-        <div class="section-head">
-          <h2 id="path-title">A first walk through</h2>
-          <p>Nine ideas in an order where each needs only the ones before it.</p>
-        </div>
-        <ol class="path">${START_PATH.map((id) => `<li>${chip(id)}</li>`).join('')}</ol>
+        <p class="map-legend">${Object.keys(FIELDS).map((k) => `<span data-field="${k}">${FIELDS[k].name}</span>`).join('')}</p>
       </section>
     </div>`;
   const stop = mountConceptMap(document.getElementById('concept-map'));
@@ -144,11 +158,11 @@ function renderField(key) {
   const f = FIELDS[key];
   setTitle(f.name);
   const items = topicsIn(key).map((t, i) => `
-    <li><a href="#/${t.id}"><span class="num">${pad(i + 1)}</span><span class="t">${esc(t.title)}</span><span class="s">${esc(t.short)}</span></a></li>`).join('');
+    <li><a href="#/${t.id}"><span class="num">${pad(i + 1)}</span><span class="t">${esc(t.title)}${isBasic(t.id) ? ' <span class="badge">Basics</span>' : ''}</span><span class="s">${esc(t.short)}</span></a></li>`).join('');
   main.innerHTML = `
     <div class="page" data-field="${key}">
       <header class="field-hero">
-        <p class="kicker">${topicsIn(key).length} ideas</p>
+        <p class="kicker">${topicsIn(key).length} ideas, from basic to advanced</p>
         <h1>${f.name}</h1>
         <p>${esc(f.blurb)}</p>
       </header>
@@ -193,10 +207,11 @@ async function renderTopic(topic) {
     <article class="page" data-field="${topic.field}">
       <header class="topic-head">
         <nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Home</a><span aria-hidden="true">/</span><a href="#/${topic.field}">${fieldName}</a><span aria-hidden="true">/</span><span>${pad(indexInField(topic))}</span></nav>
-        <p class="kicker">${fieldName} · ${pad(indexInField(topic))} of ${pad(list.length)}</p>
+        <p class="kicker">${fieldName} · ${pad(indexInField(topic))} of ${pad(list.length)}${isBasic(topic.id) ? ' · <span class="badge">Basics</span>' : ''}</p>
         <h1>${esc(topic.title)}</h1>
         <p class="big-idea">${esc(topic.short)}</p>
       </header>
+      <section class="plain" aria-label="In plain words" hidden></section>
       <section class="lab" aria-label="Interactive lab">
         <div class="lab-stage"><p class="lab-loading">Loading the lab…</p></div>
         <div class="lab-side">
@@ -205,9 +220,10 @@ async function renderTopic(topic) {
         </div>
       </section>
       <div class="topic-body"><div class="article"></div><aside class="aside"></aside></div>
+      <details class="deeper" hidden><summary><span>Go deeper</span><small>How we found out, the maths, and what the lab leaves out</small></summary><div class="deeper-body"></div></details>
       <footer class="connections">
         <div><h3>Builds on and leads to</h3><div class="chips">${topic.related.map(chip).join('')}</div></div>
-        <div><h3>Go deeper</h3><ul class="sources"></ul></div>
+        <div><h3>Sources and further reading</h3><ul class="sources"></ul></div>
         <nav class="pager" aria-label="Previous and next topic">
           ${prev ? `<a class="prev" href="#/${prev.id}"><small>← Previous</small><strong>${esc(prev.title)}</strong></a>` : ''}
           ${next ? `<a class="next" href="#/${next.id}"><small>Next →</small><strong>${esc(next.title)}</strong></a>` : `<a class="next" href="#/${nextFieldStart(topic.field)}"><small>Next field →</small><strong>${esc(topicById(nextFieldStart(topic.field)).title)}</strong></a>`}
@@ -227,12 +243,24 @@ async function renderTopic(topic) {
   }
   if (location.hash.slice(2) !== topic.id) return; // reader navigated away while loading
 
-  // Text
-  const article = main.querySelector('.article');
-  article.innerHTML = mod.sections.map((s) => `<h2>${esc(s.title)}</h2>${s.body}`).join('');
+  // Text: the plain-words summary, the basic sections, then everything marked `deeper` folded away.
+  if (mod.simple?.length) {
+    const plain = main.querySelector('.plain');
+    plain.innerHTML = `<h2>In plain words</h2><ul>${mod.simple.map((x) => `<li>${x}</li>`).join('')}</ul>`;
+    plain.hidden = false;
+  }
+  const section = (s) => `<h2>${esc(s.title)}</h2>${s.body}`;
+  main.querySelector('.article').innerHTML = mod.sections.filter((s) => !s.deeper).map(section).join('');
+  const deeper = mod.sections.filter((s) => s.deeper);
+  if (deeper.length || mod.relation) {
+    const box = main.querySelector('.deeper');
+    box.querySelector('.deeper-body').innerHTML = `
+      ${mod.relation ? `<section class="relation"><h2>The key relation</h2><p class="formula">${mod.relation.formula}</p><p>${mod.relation.meaning}</p></section>` : ''}
+      ${deeper.map(section).join('')}`;
+    box.hidden = false;
+  }
   const aside = main.querySelector('.aside');
   aside.innerHTML = `
-    ${mod.relation ? `<section class="relation"><h3>Key relation</h3><p class="formula">${mod.relation.formula}</p><p>${mod.relation.meaning}</p></section>` : ''}
     ${mod.everyday?.length ? `<section><h3>You meet it when…</h3><ul>${mod.everyday.map((e) => `<li>${e}</li>`).join('')}</ul></section>` : ''}
     ${mod.misconception ? `<section class="myth"><h3>Common misconception</h3><p class="wrong">${mod.misconception.wrong}</p><p class="right">${mod.misconception.right}</p></section>` : ''}`;
   main.querySelector('.sources').innerHTML = (mod.sources || []).map((s) => `<li><a href="${esc(s.url)}">${esc(s.title)}</a></li>`).join('');
@@ -286,6 +314,50 @@ function route() {
 }
 
 window.addEventListener('hashchange', route);
+
+// ---------- glossary terms ----------
+// <span class="term" data-def="…"> explains itself on hover, keyboard focus or tap.
+function setupTerms() {
+  const pop = document.createElement('div');
+  pop.className = 'def-pop';
+  pop.setAttribute('role', 'tooltip');
+  pop.id = 'def-pop';
+  pop.hidden = true;
+  document.body.append(pop);
+  let current = null;
+  const show = (el) => {
+    current = el;
+    pop.textContent = el.dataset.def;
+    pop.hidden = false;
+    el.setAttribute('aria-describedby', 'def-pop');
+    const r = el.getBoundingClientRect();
+    const w = pop.offsetWidth, h = pop.offsetHeight;
+    const left = Math.max(8, Math.min(window.innerWidth - w - 8, r.left + r.width / 2 - w / 2));
+    const below = r.bottom + 8 + h < window.innerHeight;
+    pop.style.left = `${left + window.scrollX}px`;
+    pop.style.top = `${(below ? r.bottom + 8 : r.top - h - 8) + window.scrollY}px`;
+  };
+  const hide = () => { if (current) current.removeAttribute('aria-describedby'); current = null; pop.hidden = true; };
+  const termOf = (e) => e.target.closest?.('.term[data-def]');
+  document.addEventListener('pointerover', (e) => { const t = termOf(e); if (t && e.pointerType === 'mouse') show(t); });
+  document.addEventListener('pointerout', (e) => { if (termOf(e) && e.pointerType === 'mouse') hide(); });
+  document.addEventListener('focusin', (e) => { const t = termOf(e); if (t) show(t); });
+  document.addEventListener('focusout', (e) => { if (termOf(e)) hide(); });
+  let pointer = 'mouse';
+  document.addEventListener('pointerdown', (e) => { pointer = e.pointerType; });
+  document.addEventListener('click', (e) => {
+    const t = termOf(e);
+    if (!t) hide();
+    else if (current === t && pointer !== 'mouse') hide(); // a second tap closes it
+    else show(t);
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
+  window.addEventListener('hashchange', hide);
+  // Make terms reachable by keyboard once they are on the page.
+  new MutationObserver(() => {
+    main.querySelectorAll('.term[data-def]:not([tabindex])').forEach((el) => el.setAttribute('tabindex', '0'));
+  }).observe(main, { childList: true, subtree: true });
+}
 
 // ---------- search ----------
 
@@ -365,5 +437,6 @@ function setupTheme() {
 
 setupTheme();
 setupSearch();
+setupTerms();
 route();
 window.__AROUND_US__ = { TOPICS, ready: true };

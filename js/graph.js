@@ -1,6 +1,6 @@
 // Home-page concept map: every topic is a node, every `related` link an edge.
-// Physics sits on the left, chemistry in the middle, biology on the right, so the
-// picture reads as "atoms → molecules → life". Layout is a seeded force simulation,
+// Fields sit in bands from left to right — physics, chemistry, biology, Earth & space — so
+// the picture reads as "atoms → molecules → life → planet". Layout is a seeded force simulation,
 // recomputed on resize so it always fits the box.
 import { TOPICS } from './topics.js';
 import { rng, colors, fontFamily } from './kit.js';
@@ -14,8 +14,13 @@ const SHORT = {
   redox: 'Redox', carbon: 'Carbon', cells: 'Cells', membranes: 'Osmosis', 'dna-protein': 'DNA',
   inheritance: 'Inheritance', evolution: 'Evolution', enzymes: 'Enzymes', 'cell-energy': 'Photosynthesis',
   homeostasis: 'Homeostasis', neurons: 'Neurons', immunity: 'Immunity', ecosystems: 'Ecosystems',
+  scale: 'Scale', heat: 'Heat', circuits: 'Circuits', magnetism: 'Magnets', sound: 'Sound', optics: 'Lenses',
+  mixtures: 'Mixtures', 'reaction-energy': 'Fire', mole: 'The mole', polymers: 'Plastics',
+  microbes: 'Microbes', digestion: 'Digestion', circulation: 'Heart & lungs', 'cell-division': 'Cell division',
+  'tree-of-life': 'Tree of life', seasons: 'Seasons', 'moon-tides': 'Moon & tides', 'water-cycle': 'Weather',
+  greenhouse: 'Climate', 'plate-tectonics': 'Plates', stars: 'Stars', universe: 'Universe',
 };
-const BAND = { physics: 0.17, chemistry: 0.5, biology: 0.83 };
+const BAND = { physics: 0.12, chemistry: 0.37, biology: 0.63, earth: 0.88 };
 
 function buildGraph() {
   const nodes = TOPICS.map((t) => ({ id: t.id, field: t.field, t, x: 0, y: 0, vx: 0, vy: 0, deg: 0 }));
@@ -77,8 +82,8 @@ function layout(graph, W, H) {
     }
     for (const n of nodes) {
       const h = home(n);
-      if (narrow) { n.vy += (h.y - n.y) * 0.05; n.vx += (h.x - n.x) * 0.004; }
-      else { n.vx += (h.x - n.x) * 0.05; n.vy += (h.y - n.y) * 0.004; }
+      if (narrow) { n.vy += (h.y - n.y) * 0.09; n.vx += (h.x - n.x) * 0.004; }
+      else { n.vx += (h.x - n.x) * 0.09; n.vy += (h.y - n.y) * 0.004; }
       n.x += Math.max(-12, Math.min(12, n.vx)) * cool;
       n.y += Math.max(-12, Math.min(12, n.vy)) * cool;
       n.vx *= 0.5; n.vy *= 0.5;

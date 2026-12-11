@@ -58,7 +58,7 @@ try {
   assert.equal(await page.locator('.toc li').count(), TOPICS.length, 'home lists every topic');
   await page.waitForTimeout(300);
   if (shots) await page.screenshot({ path: 'test-results/home.png', fullPage: true });
-  for (const route of ['physics', 'chemistry', 'biology', 'questions', 'about']) {
+  for (const route of ['physics', 'chemistry', 'biology', 'earth', 'questions', 'about']) {
     where = route;
     await page.goto(`${base}#/${route}`);
     await page.waitForSelector('main h1');
@@ -72,7 +72,15 @@ try {
       await page.waitForFunction(() => !document.querySelector('.lab-loading'), null, { timeout: T(8000) });
       await page.waitForTimeout(T(700));
       assert.ok(await labDrew(page), 'lab drew nothing');
-      assert.ok(await page.locator('.article h2').count() >= 4, 'article rendered');
+      assert.ok(await page.locator('.article h2').count() >= 2, 'article rendered');
+      assert.equal(await page.locator('.plain:visible li').count(), 3, '"In plain words" box shows three points');
+      assert.ok(await page.locator('.deeper:visible').count() === 1, '"Go deeper" box rendered');
+      // Glossary terms explain themselves on click/tap.
+      const term = page.locator('.term[data-def]:visible').first();
+      assert.ok(await term.count(), 'no glossary term visible');
+      await term.click();
+      assert.ok(await page.locator('.def-pop:visible').count() === 1, 'term definition did not appear');
+      await page.keyboard.press('Escape');
       // Drive every control once: sliders to both ends, every toggle, every choice and button.
       const ranges = page.locator('.lab-controls input[type=range]');
       for (let i = 0; i < await ranges.count(); i++) {
