@@ -48,57 +48,64 @@ export default {
   id: 'entropy',
   title: 'Heat flows and disorder grows',
   field: 'physics',
+  simple: [
+    'Heat always spreads from warm things to cooler ones on its own, and never gathers back into a hot spot by itself.',
+    'This happens because there are vastly more ways for particles and energy to spread out evenly than to stay bunched up.',
+    'It explains why coffee cools, ice melts, engines always waste some heat, and everyday time runs in one direction.',
+  ],
   sections: [
     {
       title: 'Why heat only goes one way',
-      body: `<p>Leave a mug of hot coffee on a table and it cools down to room temperature. Drop an ice cube into water and it melts. Neither process ever runs in reverse on its own: a lukewarm mug never steals warmth from the room to boil itself, even though energy conservation alone would allow it.</p>
-      <p>That one-way rule is the <span class="term">second law of thermodynamics</span>. It says that in any isolated system, thermal energy spreads from warmer places to cooler ones, and a quantity called <span class="term">entropy</span> increases until everything reaches a steady balance called <span class="term">thermal equilibrium</span>.</p>`,
+      body: `<p>Leave a mug of hot coffee on a table and it cools to room temperature. Drop an ice cube into water and it melts. Neither ever runs backwards on its own. A lukewarm mug never steals warmth from the room to boil itself, even though energy conservation alone would allow it.</p>
+      <p>That one-way rule is the <span class="term" data-def="The rule of physics that heat spreads from hot to cold on its own and total entropy never drops in an isolated system.">second law of thermodynamics</span>. In any isolated system, heat spreads from warmer places to cooler ones. A quantity called <span class="term" data-def="A measure of how many microscopic arrangements of particles look the same from the outside.">entropy</span> climbs until everything reaches a steady balance called <span class="term" data-def="The steady state when two touching objects reach the same temperature and no net heat flows between them.">thermal equilibrium</span>.</p>`,
     },
     {
-      title: 'Counting microscopic arrangements',
-      body: `<p>Entropy is often described as “disorder”, but it has a sharper meaning: it measures how many microscopic arrangements of particles look the same from the outside. Think of gas molecules bouncing inside a box split into two halves.</p>
-      <p>With 10 particles, there is only 1 arrangement where all 10 happen to be on the left, out of 2<sup>10</sup> = 1 024 equally likely ways to assign them left or right. With 60 particles, the chance of finding all of them on the left at any instant drops to 1 in about 1.2 × 10<sup>18</sup>. A real room holds roughly 10<sup>27</sup> air molecules, so the number of ways for them to sit evenly across the room dwarfs the single crowded arrangement by a margin too huge to write down.</p>
-      <p>Heat conduction works for the same statistical reason. When fast molecules on the hot side strike the dividing wall, they set the wall’s atoms jiggling harder, which kicks the slower molecules on the cold side. Sharing energy broadly across all molecules can be done in vastly more ways than hoarding it on one side, so the two temperatures converge.</p>`,
+      title: 'Why spreading out wins by sheer numbers',
+      body: `<p>People often call entropy “disorder”, but a clearer picture is counting arrangements. Imagine gas molecules bouncing inside a box split into a left half and a right half.</p>
+      <p>With 10 particles, there is only 1 arrangement where all 10 sit on the left out of 1 024 equally likely ways. With 60 particles, the chance of finding all of them on the left drops to 1 in about 1.2 × 10<sup>18</sup> — over a billion billion. A real room holds roughly 10<sup>27</sup> air molecules, so evenly spread arrangements outnumber the crowded one by a margin too huge to write down.</p>
+      <p>Heat flows for the same reason. Fast molecules on the hot side strike the dividing wall and make its atoms jiggle harder, which kicks slower molecules on the cold side. Sharing energy broadly across all molecules can happen in vastly more ways than hoarding it on one side, so the two temperatures meet.</p>`,
     },
     {
-      title: 'Heat engines and the Carnot limit',
-      body: `<p>Because heat flows naturally from hot to cold, you can tap that flow to do useful mechanical work — turning a turbine in a power station or pushing a piston in a car engine. In 1824, the French engineer Sadi Carnot showed that no engine operating between a hot source and a cold sink can convert all of the incoming heat into work.</p>
-      <p>Some heat must always be dumped into the cooler surroundings so that total entropy does not decrease. Even an ideal, friction-free engine has a maximum efficiency of 1 − <em>T</em><sub>cold</sub> / <em>T</em><sub>hot</sub> (with temperatures measured in kelvin). That is why power plants need cooling towers and car engines need radiators: the waste heat is not just poor engineering, it is a tax charged by the second law.</p>`,
+      title: 'Why engines always waste some heat',
+      body: `<p>Because heat flows naturally from hot to cold, you can tap that flow to do useful work. That is how a power station spins a turbine or a car engine pushes a piston.</p>
+      <p>Yet no engine working between a hot source and a cold sink can turn all incoming heat into work. Some heat must always leave into cooler surroundings so total entropy does not decrease. Power plants need cooling towers and cars need radiators because waste heat is a tax charged by the second law, not poor engineering.</p>`,
     },
     {
       title: 'The arrow of time',
-      body: `<p>Every individual collision between two atoms works just as well played backward as forward. Yet the large-scale world has a clear <span class="term">arrow of time</span>: smoke disperses, eggs scramble, perfume spreads across a room, and people grow older. That direction comes from probability and from the fact that our universe began in a remarkably low-entropy state.</p>
-      <p>In a famous 1959 lecture, the physicist and novelist C. P. Snow argued that asking an educated person to describe the second law of thermodynamics was the scientific equivalent of asking whether they had ever read a work of Shakespeare. It sets the boundary between what can happen spontaneously and what requires work from outside.</p>`,
+      body: `<p>Every single collision between two atoms works equally well played backwards or forwards. Yet the everyday world has a clear <span class="term" data-def="The one-way direction of everyday events, from neat and concentrated toward mixed and spread out.">arrow of time</span>: smoke disperses, eggs scramble, perfume fills a room and people grow older.</p>
+      <p>That one-way direction comes from probability and from our universe starting in a remarkably low-entropy state. The second law draws the line between what can happen on its own and what needs work from outside.</p>`,
     },
     {
-      title: 'How do we know?',
-      body: `<p>The second law grew out of practical attempts to get more work out of steam engines. Sadi Carnot framed the efficiency limit in 1824, Rudolf Clausius stated in 1850 that heat cannot flow spontaneously from cold to hot and coined the word “entropy” in 1865, and Ludwig Boltzmann connected entropy to atomic motion in the 1870s with the formula <em>S</em> = <em>k</em><sub>B</sub> ln <em>W</em>, which is carved on his gravestone in Vienna.</p>
-      <p>Every heat engine, refrigerator and chemical reaction ever measured obeys the law. In recent decades, experiments using laser traps on single microscopic beads have even observed tiny, brief fluctuations where entropy dips for a fraction of a second — exactly at the rare rates Boltzmann’s statistics predict.</p>`,
+      title: 'How we found out',
+      deeper: true,
+      body: `<p>The second law grew out of efforts to get more work from steam engines. In 1824, French engineer Sadi Carnot showed that even an ideal, friction-free engine has a maximum efficiency of 1 − <em>T</em><sub>cold</sub> / <em>T</em><sub>hot</sub> (with temperatures in kelvin). In 1850, Rudolf Clausius stated that heat cannot flow spontaneously from cold to hot, and coined “entropy” in 1865. In the 1870s, Ludwig Boltzmann linked entropy to atomic motion with <em>S</em> = <em>k</em><sub>B</sub> ln <em>W</em>, carved on his gravestone in Vienna.</p>
+      <p>In a famous 1959 lecture, physicist and novelist C. P. Snow said asking an educated person to describe the second law was like asking if they had ever read Shakespeare. Every heat engine, fridge and chemical reaction obeys it. In recent decades, experiments using laser traps on single microscopic beads have even seen brief, tiny dips in entropy — at the exact rare rates Boltzmann’s statistics predict.</p>`,
     },
     {
       title: 'What the lab leaves out',
+      deeper: true,
       body: `<p>The simulation models gas as flat hard discs in two dimensions, with at most 100 particles instead of the roughly 10<sup>23</sup> molecules in a real container. With so few particles, random fluctuations around equilibrium stay clearly visible. Real molecules also rotate, vibrate and attract one another, and a real box slowly exchanges heat with the room outside, whereas this box is completely insulated from its surroundings.</p>`,
     },
   ],
   everyday: [
     'A hot pan left on a stove cools while warming the air around it until both reach the same temperature.',
-    'A drop of food colouring in still water spreads into a uniform tint and never gathers back into a neat drop.',
+    'A drop of food colouring in still water spreads into an even tint and never gathers back into a neat drop.',
     'A fridge cools food inside only by using electricity to pump even more heat out through the warm coils at the back.',
-    'Opening a perfume bottle lets scent molecules wander throughout the room by random collisions alone.',
+    'Opening a perfume bottle lets scent molecules wander across the room through random collisions alone.',
   ],
   misconception: {
     wrong: 'Living things build ordered bodies and cells, so life violates the second law of thermodynamics.',
-    right: 'Living things are not isolated systems. They take in concentrated energy from sunlight or food and export more entropy as heat and waste into their surroundings, so total entropy still goes up.',
+    right: 'Living things are not isolated systems. They take in concentrated energy from sunlight or food and release more entropy as heat and waste into their surroundings, so total entropy still rises.',
   },
   relation: {
     formula: '<i>S</i> = <i>k</i><sub>B</sub> ln <i>W</i>',
     meaning: 'Boltzmann’s entropy formula: entropy S grows with the logarithm of W, the number of microscopic particle arrangements that match the same large-scale state. k<sub>B</sub> is Boltzmann’s constant, 1.38 × 10⁻²³ J/K.',
   },
   tryThis: [
-    'In “Heat flow”, watch the red hot particles strike the vibrating centre wall and transfer energy until both temperature curves meet.',
-    'Switch to “Spreading out” and lower the particle count to 10. Notice how the left/right split fluctuates noticeably around 5 / 5.',
-    'Raise the particle count to 80 and press “Wait for return”. Check the odds readout to see why the gas never goes back on its own.',
-    'In “Spreading out”, drag the centre partition gate up or down to trap whatever particles happen to be on each side.',
+    'Watch the red hot particles hit the vibrating middle wall until both temperature lines meet in the graph below.',
+    'Switch to “Spreading out” and lower “Number of particles” to 10. Notice how the left and right counts wobble around 5 / 5.',
+    'Raise “Number of particles” to 80 and click “Wait for return”. Check the odds readout to see why the gas stays mixed.',
+    'In “Spreading out”, drag the centre gate down to trap whatever particles happen to be on each side.',
   ],
   sources: [
     { title: 'OpenStax University Physics Vol. 2, ch. 4 — The Second Law of Thermodynamics', url: 'https://openstax.org/books/university-physics-volume-2/pages/4-introduction' },
@@ -379,13 +386,13 @@ export default {
     });
 
     lab.slider({
-      label: 'Particles (N)',
+      label: 'Number of particles',
       min: 10,
       max: 100,
       step: 2,
       value: count,
       digits: 0,
-      hint: 'More particles make spontaneous reversal astronomically rarer.',
+      hint: 'More particles make spontaneous un-mixing vastly rarer.',
       onInput: (v) => {
         count = Math.round(v);
         reset();
@@ -401,7 +408,7 @@ export default {
       step: 0.1,
       value: hotTemp,
       digits: 1,
-      hint: 'Sets initial hot-chamber energy (or gas speed when spreading).',
+      hint: 'Sets how hot the left side starts (or gas speed when spreading).',
       onInput: (v) => {
         hotTemp = v;
         reset();
@@ -451,10 +458,10 @@ export default {
     ]);
 
     const out = lab.readouts([
-      { key: 'split', label: 'Particles (L / R)' },
-      { key: 'temps', label: 'Temp (L / R)' },
-      { key: 'entropy', label: 'Entropy (S / k_B)' },
-      { key: 'odds', label: 'Chance all return (½)^N' },
+      { key: 'split', label: 'Left / right particles' },
+      { key: 'temps', label: 'Left / right temp (sim units)' },
+      { key: 'entropy', label: 'Entropy (sim units)' },
+      { key: 'odds', label: 'Odds all return to left' },
     ]);
 
     const cap = lab.caption('');
@@ -499,9 +506,9 @@ export default {
       if (statusNote) {
         cap.set(statusNote);
       } else if (mode === 'heat') {
-        cap.set('Red particles are fast (hot), blue are slow (cold). The vibrating centre wall conducts heat without letting particles cross.');
+        cap.set('Red dots are fast (hot) and blue dots are slow (cold). The vibrating centre wall passes heat across without letting particles through.');
       } else {
-        cap.set('All particles start on the left. Drag the centre gate up or down to close or reopen the divider.');
+        cap.set('All particles start on the left and spread into the empty half. Drag the centre gate up or down to close or reopen it.');
       }
     }
 
@@ -641,7 +648,7 @@ export default {
             { data: history.map((d) => [d.t, d.tR]), color: c.cold, width: 2 },
           ],
         });
-        label(ctx, 'equilibrium', chartX + chartW - 4, py0 + chartH * (1 - tEq / yMax) - 4, { color: c.faint, size: 11, align: 'right' });
+        label(ctx, 'equilibrium', chartX + chartW - 4, py0 + chartH * (1 - tEq / yMax) - 4, { color: c.muted, size: 11, align: 'right' });
       } else {
         plot(ctx, {
           x: chartX,
@@ -661,7 +668,7 @@ export default {
             { data: history.map((d) => [d.t, d.fracL * 100]), color: c.accent, width: 2 },
           ],
         });
-        label(ctx, '50 % (balanced)', chartX + chartW - 4, py0 + chartH * (1 - 50 / 120) - 4, { color: c.faint, size: 11, align: 'right' });
+        label(ctx, '50 % (balanced)', chartX + chartW - 4, py0 + chartH * (1 - 50 / 120) - 4, { color: c.muted, size: 11, align: 'right' });
       }
       ctx.restore();
     }

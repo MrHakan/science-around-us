@@ -17,50 +17,62 @@ export default {
   id: 'induction',
   title: 'Moving magnets make electricity',
   field: 'physics',
+  simple: [
+    'Moving a magnet near a coil of wire pushes electric charge along the wire and creates a voltage.',
+    'Only change makes electricity. A still magnet does nothing, while faster motion or more loops of wire make a bigger voltage.',
+    'Spinning magnets and coils generate almost all the electricity on the power grid, and also run wireless chargers and induction hobs.',
+  ],
   sections: [
     {
-      title: 'Electricity and magnetism are linked',
-      body: `<p>Electricity and magnetism look like separate phenomena until something moves. In 1820, Danish physicist Hans Christian Ørsted showed that an electric current flowing through a wire makes a nearby compass needle swing: moving electric charges create a magnetic field.</p>
-      <p>That raised the mirror-image question: can a magnetic field make an electric current? For more than a decade, scientists tried placing strong magnets beside coils of wire and saw nothing at all. The missing ingredient was <strong>change</strong>. A steady magnet produces zero voltage, no matter how powerful it is. Move the magnet, spin the coil or change the field’s strength, and electrons in the wire are pushed into motion. That process is called <span class="term">electromagnetic induction</span>.</p>`,
+      title: 'Change is what makes electricity',
+      body: `<p>Place a fridge magnet next to a piece of wire and nothing happens. Even the strongest magnet held completely still inside a coil produces zero voltage.</p>
+      <p>Electricity and magnetism link up as soon as something moves. Electric current flowing through a wire makes a magnetic field around it, strong enough to swing a nearby compass needle. The reverse works too, but only when the magnetic field changes.</p>
+      <p>Move the magnet, spin the coil or change the magnet’s strength, and electrons in the wire start moving. That process is called <span class="term" data-def="Creating a voltage and electric current in a wire by changing the magnetic field passing through it.">electromagnetic induction</span>.</p>`,
     },
     {
-      title: 'Faraday’s law and Lenz’s pushback',
-      body: `<p>The voltage induced in a coil — its <span class="term">electromotive force</span> (EMF) — depends on two things: how many loops of wire the coil has, and how fast the <span class="term">magnetic flux</span> through those loops is changing. Think of magnetic flux as the amount of magnetic field threading through the open face of the coil. Push a bar magnet in slowly and you get a small voltage; plunge it in twice as fast, or double the number of turns in the coil, and the voltage doubles.</p>
-      <p>Pull the magnet back out and the voltage reverses sign, pushing current the opposite way. That direction follows <span class="term">Lenz’s law</span>: the induced current always creates its own magnetic field opposing the change that caused it. Pushing the magnet into the coil feels slightly harder when the circuit is closed because the coil pushes back. That resistance is conservation of energy in disguise — the mechanical work your hand does against the magnetic pushback is what turns into electrical energy in the wire.</p>`,
+      title: 'Faster motion, more loops, and pushback',
+      body: `<p>How much voltage appears in a coil depends on two things: how many wire loops the coil has, and how fast the <span class="term" data-def="The amount of magnetic field passing through the open face of a loop or coil of wire.">magnetic flux</span> through those loops changes.</p>
+      <p>Push a bar magnet into a coil slowly and you get a small voltage. Plunge it in twice as fast, or double the number of wire turns, and the voltage doubles. Pull the magnet back out and the voltage reverses, pushing current the opposite way.</p>
+      <p>When the wire forms a closed loop, that induced current makes its own magnetic field that pushes back against the change. Pushing the magnet in feels slightly harder because the coil resists you. That pushback is conservation of energy in disguise: the work your hand does turns into electrical energy in the wire.</p>`,
     },
     {
-      title: 'Generators, transformers and the grid',
-      body: `<p>Nearly all the electricity that arrives at wall sockets comes from spinning generators built on Faraday’s discovery. Whether a power station burns fuel, splits uranium, taps falling water or catches the wind, the turbine’s job is the same: keep magnets and coils rotating past one another. Because the magnetic flux through the coils swings smoothly from positive to negative and back each turn, generators naturally produce <span class="term">alternating current</span> (AC) — current that runs through 50 or 60 full back-and-forth cycles a second, reversing direction 100 or 120 times.</p>
-      <p>Alternating current unlocks a second triumph of induction: the <span class="term">transformer</span>. Two coils wound around the same iron core need no electrical wire connecting them; the changing magnetic field from the first coil induces a voltage in the second, scaled up or down by the ratio of their turns. That lets power grids step voltage up to hundreds of thousands of volts for low-loss cross-country lines, then step it safely back down near your home. Run the generator idea in reverse — feed current into a coil sitting in a magnetic field — and the magnetic force makes it spin, which is how every electric motor works.</p>`,
+      title: 'Power stations, transformers and motors',
+      body: `<p>Nearly all the electricity arriving at wall sockets comes from spinning generators. Whether a power station burns fuel, splits uranium, drops water or catches the wind, the turbine’s job is the same: keep magnets and coils spinning past each other.</p>
+      <p>As the magnet spins, the magnetic field through the coils swings smoothly back and forth every turn. Generators therefore make <span class="term" data-def="Electric current that smoothly reverses direction back and forth many times each second.">alternating current</span> (AC), running through 50 or 60 full cycles a second and reversing direction 100 or 120 times.</p>
+      <p>Alternating current makes the <span class="term" data-def="Two coils wound on the same iron core that step alternating voltage up or down without wires joining them.">transformer</span> possible. Two coils share an iron core with no wire connecting them; the changing magnetic field from the first coil induces a voltage in the second, scaled by their ratio of turns. Power grids step voltage up to hundreds of thousands of volts for low-loss cross-country lines, then step it safely down near your home.</p>
+      <p>Run a generator in reverse — send current into a coil sitting inside a magnetic field — and magnetic force makes it spin. That is how every electric motor works.</p>`,
     },
     {
-      title: 'How do we know?',
-      body: `<p>In August 1831, Michael Faraday wound two separate coils of insulated wire around opposite sides of an iron ring in London. Whenever he connected or disconnected a battery to the first coil, a galvanometer needle wired to the second coil kicked briefly, then fell back to zero. Two months later he pushed a bar magnet into a hollow coil of copper wire and saw the same kick — and the opposite kick when he pulled it out. American physicist Joseph Henry independently found the same effect around the same time, and in 1834 Heinrich Lenz stated the rule for the current’s direction.</p>`,
+      title: 'How we found out',
+      deeper: true,
+      body: `<p>In 1820, Danish physicist Hans Christian Ørsted showed that an electric current in a wire makes a nearby compass needle swing. For more than a decade afterward, scientists placed strong magnets beside coils of wire and saw nothing because nothing was changing.</p>
+      <p>In August 1831, Michael Faraday wound two insulated coils around opposite sides of an iron ring in London. Whenever he connected or disconnected a battery to the first coil, a galvanometer needle on the second coil kicked briefly, then fell back to zero. Two months later he pushed a bar magnet into a hollow copper coil and saw the same kick — and the opposite kick when pulling it out. American physicist Joseph Henry independently found the same effect around the same time, and in 1834 Heinrich Lenz stated the direction rule (<span class="term" data-def="The rule that an induced current always creates a magnetic field opposing the change that caused it.">Lenz’s law</span>). The induced voltage is also called <span class="term" data-def="The voltage created by a battery or a changing magnetic field that pushes charge around a circuit.">electromotive force</span> (EMF).</p>`,
     },
     {
       title: 'What the lab leaves out',
+      deeper: true,
       body: `<p>The lab models the magnetic flux with an idealised on-axis formula and treats the coil as connected to a high-resistance voltmeter, so you see the open-circuit voltage without the magnetic drag of a heavy load current. Real generators also have coil resistance, iron cores that concentrate flux and warm up from eddy currents, and three-phase windings that deliver steady power rather than a single pulsing sine wave.</p>`,
     },
   ],
   everyday: [
-    'Power-station turbines, wind turbines and bicycle dynamos all turn motion into electricity by spinning magnets and coils past one another.',
-    'An induction hob creates a rapidly oscillating magnetic field beneath the glass, inducing currents directly inside a steel pan so the pan heats up while the cooktop stays cooler.',
-    'Wireless phone chargers are miniature transformers split in half: a coil in the pad generates a changing magnetic field that induces a charging current in a coil inside the phone.',
-    'Electric cars recover energy during regenerative braking by switching their traction motor into a generator, turning motion back into battery charge.',
+    'Power-station turbines, wind turbines and bicycle dynamos all turn motion into electricity by spinning magnets and coils past each other.',
+    'An induction hob creates a rapidly oscillating magnetic field under the glass, inducing currents straight inside a steel pan so the pan heats while the glass stays cooler.',
+    'Wireless phone chargers are split transformers: a coil in the pad makes a changing magnetic field that induces a charging current in the phone.',
+    'Electric cars recover energy during braking by switching their motor into a generator, turning motion back into battery charge.',
   ],
   misconception: {
-    wrong: 'A strong magnet sitting motionless inside a coil of wire generates a steady electric current.',
-    right: 'A stationary magnet produces zero voltage. Current flows only while the magnetic field passing through the coil is changing.',
+    wrong: 'A strong magnet sitting motionless inside a coil of wire makes a steady electric current.',
+    right: 'A still magnet produces zero voltage. Current flows only while the magnetic field passing through the coil is changing.',
   },
   relation: {
     formula: '<i>ℰ</i> = −<i>N</i> (Δ<i>Φ</i><sub>B</sub> / Δ<i>t</i>)',
     meaning: 'The induced voltage ℰ equals the number of turns N multiplied by how fast the magnetic flux ΦB through each turn is changing. The minus sign expresses Lenz’s law: the induced current opposes the change.',
   },
   tryThis: [
-    'Drag the bar magnet slowly through the coil, then swiftly: notice that faster motion gives a much taller voltage spike.',
-    'Click “Stop” while the magnet sits directly inside the coil. The magnetic flux is near its maximum, yet the induced voltage drops to zero.',
-    'Click “Flip poles” and push the magnet through again: the positive and negative peaks swap places.',
-    'Switch to “AC generator” and double the coil turns or motion speed to watch the sine wave grow in amplitude.',
+    'Click “Stop” while the magnet sits inside the coil. The magnetic flux stays high, yet the induced voltage drops to zero.',
+    'Click “Push through” or drag the magnet slowly, then swiftly, across the coil. Faster motion makes a much taller voltage spike.',
+    'Click “Flip poles” and push the magnet through again. The positive and negative spikes swap places.',
+    'Switch to “AC generator” and double the coil turns or motion speed to watch the voltage wave grow taller.',
   ],
   sources: [
     { title: 'OpenStax University Physics Vol. 2, ch. 13 — Electromagnetic Induction', url: 'https://openstax.org/books/university-physics-volume-2/pages/13-introduction' },
@@ -238,7 +250,7 @@ export default {
       ctx.strokeStyle = c.rule;
       ctx.lineWidth = 1;
       ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
-      label(ctx, 'Galvanometer', cx, y + 18, { color: c.muted, size: 11, align: 'center', weight: 600 });
+      label(ctx, 'Voltage meter', cx, y + 18, { color: c.muted, size: 11, align: 'center', weight: 600 });
 
       // Semi-circular scale
       ctx.strokeStyle = c.rule;
@@ -369,7 +381,7 @@ export default {
       // Rescale flux to sit nicely inside the same plot box for visual slope comparison
       const fluxScaled = fluxHist.map((f) => (f / (maxFlux / turns || 1)) * (yScale * 0.72));
 
-      label(ctx, 'Induced voltage (solid) & magnetic flux (dashed)', L.plotX, L.plotY - 6, { color: c.muted, size: 11 });
+      label(ctx, L.narrow ? 'Voltage (solid) & flux (dashed)' : 'Induced voltage (solid) & magnetic flux (dashed)', L.plotX, L.plotY - 6, { color: c.muted, size: 11 });
 
       // Clip plot area so curves never bleed
       ctx.save();
@@ -435,7 +447,7 @@ export default {
 
     const speedSlider = lab.slider({
       label: 'Motion speed', min: 0, max: 2.5, step: 0.1, value: speedHz, unit: 'Hz', digits: 1,
-      hint: 'Set to 0 Hz to hold the magnet still and drag it by hand.',
+      hint: 'Set to 0 Hz to stop the magnet and drag it by hand.',
       onInput: (v) => { speedHz = v; pushAnim = null; draw(); },
     });
 
@@ -471,12 +483,12 @@ export default {
     ]);
 
     const out = lab.readouts([
-      { key: 'emf', label: 'Induced voltage (EMF)' },
-      { key: 'flux', label: 'Flux per turn' },
+      { key: 'emf', label: 'Induced voltage' },
+      { key: 'flux', label: 'Magnetic flux per turn' },
       { key: 'dir', label: 'Current direction' },
     ]);
 
-    lab.caption('Voltage appears only while the magnetic flux through the coil is changing: it peaks where the dashed flux curve is steepest.');
+    lab.caption('Voltage appears only while the magnet moves. Watch the meter kick as the magnet enters or leaves the coil, and fall to zero when it stops.');
 
     lab.drag(view, {
       hit(sx, sy) {

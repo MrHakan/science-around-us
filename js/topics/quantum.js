@@ -93,8 +93,8 @@ function hydrogenTransition(nFrom, nTo) {
   const nm = 1 / (R_H_AIR * (1 / (lo * lo) - 1 / (hi * hi)));
   const emit = nFrom > nTo;
   let band = 'Visible';
-  if (nm < 380) band = 'Ultraviolet (Lyman)';
-  else if (nm > 750) band = lo === 3 ? 'Infrared (Paschen)' : 'Infrared';
+  if (nm < 380) band = 'Ultraviolet (invisible)';
+  else if (nm > 750) band = 'Infrared (invisible)';
   else if (nm >= 620) band = 'Visible (red)';
   else if (nm >= 585) band = 'Visible (orange-yellow)';
   else if (nm >= 495) band = 'Visible (green-cyan)';
@@ -107,51 +107,66 @@ export default {
   id: 'quantum',
   title: 'Quantum jumps and atomic light',
   field: 'physics',
+  simple: [
+    'Electrons inside an atom can only sit on fixed energy steps, like rungs on a ladder, never halfway in between.',
+    'When an electron jumps down a step, it gives off a packet of light whose colour matches the size of the drop.',
+    'Each element has its own ladder, so every element glows with a unique colour barcode — from neon signs to distant stars.',
+  ],
   sections: [
     {
       title: 'Atoms are ladders, not ramps',
-      body: `<p>If you heat a piece of iron until it glows, it gives off a smooth rainbow of light. Pass electricity through a glass tube of hydrogen or neon gas, though, and something completely different happens: the gas shines only at a handful of sharp, isolated colours, with darkness in between.</p>
-      <p>The reason lies in quantum physics. An electron bound inside an atom cannot have just any energy. It is restricted to a set of fixed <span class="term">energy levels</span>, like rungs on a ladder with uneven spacing. For hydrogen, the simplest atom, the rungs sit at <em>E<sub>n</sub></em> = −13.6 eV / <em>n</em><sup>2</sup>, where <em>n</em> = 1 is the lowest (ground) state and eV stands for electron-volts, a convenient unit of energy at the atomic scale. An electron can sit on rung 2 or rung 3, never halfway in between.</p>`,
+      body: `<p>Heat a bar of iron until it glows and it gives off a smooth rainbow of light. Pass electricity through a glass tube of hydrogen or neon gas, and you see something completely different. The gas shines only at a handful of sharp, bright colours, with darkness in between.</p>
+      <p>The reason lies in quantum physics. An electron bound inside an atom cannot hold any energy it likes. It must sit on fixed <span class="term" data-def="The fixed energy steps an electron is allowed to have inside an atom, with no values permitted in between.">energy levels</span>, like rungs on a ladder with uneven spacing. It can sit on step 2 or step 3, never halfway in between.</p>`,
     },
     {
-      title: 'Photons and quantum jumps',
-      body: `<p>To move from a higher rung to a lower one, an electron makes a sudden jump and gives off the exact energy difference as a single packet of light called a <span class="term">photon</span>. Each photon’s energy fixes its frequency through Planck’s relation <em>E</em> = <em>hf</em>, which in turn fixes its wavelength and colour. Big energy drops produce short-wavelength blue or ultraviolet photons; smaller drops produce longer-wavelength red or infrared photons.</p>
-      <p>The process runs in reverse as well. An atom can <span class="term">absorb</span> a passing photon only if the photon’s energy matches the gap between two of its rungs. In hydrogen, jumps ending on <em>n</em> = 1 emit ultraviolet light (the Lyman series), jumps ending on <em>n</em> = 3 emit infrared light, and jumps down to <em>n</em> = 2 produce the four visible <span class="term">Balmer lines</span>: 656.3 nm (red), 486.1 nm (cyan-blue), 434.0 nm (blue-violet) and 410.2 nm (violet).</p>`,
+      title: 'Quantum jumps and packets of light',
+      body: `<p>To move from a higher step to a lower one, an electron makes a sudden jump. It releases the exact energy difference as one tiny packet of light called a <span class="term" data-def="A single packet of light energy whose energy sets its wavelength and colour.">photon</span>.</p>
+      <p>The size of the energy drop sets the photon’s wavelength and colour. Big drops make short-wavelength blue or invisible ultraviolet light. Smaller drops make longer-wavelength red or invisible infrared light.</p>
+      <p>The process runs backwards as well. An atom can <span class="term" data-def="Take in a passing photon, using its energy to lift an electron to a higher energy level.">absorb</span> a passing photon only if the photon’s energy matches the gap between two of its steps. In hydrogen, jumps down to the second step make four visible colours: red, cyan-blue, blue-violet and violet. Jumps all the way to the bottom step make ultraviolet light, while jumps to the third step make infrared light.</p>`,
     },
     {
-      title: 'Every element’s light fingerprint',
-      body: `<p>Each chemical element has a different nuclear charge and a different crowd of electrons, so every element has its own unique ladder of energy levels — and its own barcode of spectral lines. Neon packs a cluster of bright red-orange lines, giving neon signs their unmistakable glow. Sodium vapor pours almost all its visible light into a tight yellow doublet at 589.0 and 589.6 nm, once familiar from street lamps. Mercury lamps shine strongly in green (546.1 nm) and blue-violet (435.8 nm).</p>
-      <p>The same principle explains fireworks (strontium salts glow red, barium green, copper blue) and modern <span class="term">light-emitting diodes</span> (LEDs), where engineers tune the energy gap of a semiconductor crystal so every falling electron emits the exact colour they want. Even more remarkably, spectra let us analyse the chemistry of objects trillions of kilometres away: when starlight passes through a star’s cooler outer gas, atoms absorb their signature wavelengths, leaving dark absorption lines in the rainbow.</p>`,
+      title: 'Every element’s light barcode',
+      body: `<p>Each chemical element has a different charge in its centre and a different crowd of electrons. That gives every element its own unique ladder of energy levels — and its own barcode of coloured lines.</p>
+      <p>Neon packs a cluster of bright red-orange lines, giving neon signs their glow. Sodium vapour pours almost all its visible light into a tight yellow pair once familiar from street lamps. Mercury lamps shine strongly in green and blue-violet.</p>
+      <p>The same idea powers fireworks (strontium salts glow red, barium green, copper blue) and modern <span class="term" data-def="Semiconductor chips (LEDs) whose energy gap is tuned so falling electrons emit one chosen colour of light.">light-emitting diodes</span> (LEDs). Spectra even tell us what stars trillions of kilometres away are made of: cooler gas around a star absorbs its signature wavelengths, leaving dark lines in the star’s rainbow.</p>`,
     },
     {
-      title: 'How do we know?',
-      body: `<p>In 1868, astronomers Pierre Janssen and Norman Lockyer examined the Sun’s spectrum during a solar eclipse and noticed a bright yellow line at 587.6 nm that matched no element known on Earth. Lockyer named the mystery element <span class="term">helium</span>, after the Greek sun god Helios — twenty-seven years before helium was ever isolated in a laboratory on Earth.</p>
-      <p>In 1885, Swiss schoolteacher Johann Balmer spotted a neat mathematical pattern linking hydrogen’s four visible wavelengths, though nobody knew why it worked. In 1913, Danish physicist Niels Bohr proposed that electrons occupy quantised energy levels and radiate only when jumping between them, deriving Balmer’s formula from first principles and earning the 1922 Nobel Prize in Physics. A decade later, Erwin Schrödinger and Werner Heisenberg replaced Bohr’s neat circular orbits with quantum wavefunctions that explained multi-electron atoms as well.</p>`,
+      title: 'The hydrogen numbers',
+      deeper: true,
+      body: `<p>For hydrogen, the simplest atom, the rungs sit at <em>E<sub>n</sub></em> = −13.6 eV / <em>n</em><sup>2</sup>, where <em>n</em> = 1 is the lowest (ground) state and eV stands for electron-volts, an energy unit at the atomic scale. Each photon’s energy fixes its frequency through Planck’s relation <em>E</em> = <em>hf</em>.</p>
+      <p>Jumps ending on <em>n</em> = 1 emit ultraviolet light (the Lyman series), jumps ending on <em>n</em> = 3 emit infrared light, and jumps down to <em>n</em> = 2 produce the four visible <span class="term" data-def="The four visible coloured lines emitted when a hydrogen electron jumps down to energy level n = 2.">Balmer lines</span>: 656.3 nm (red), 486.1 nm (cyan-blue), 434.0 nm (blue-violet) and 410.2 nm (violet). Other famous lines include sodium’s yellow doublet at 589.0 and 589.6 nm, and mercury’s green (546.1 nm) and blue-violet (435.8 nm) lines.</p>`,
+    },
+    {
+      title: 'How we found out',
+      deeper: true,
+      body: `<p>In 1868, astronomers Pierre Janssen and Norman Lockyer examined the Sun’s spectrum during a solar eclipse and noticed a bright yellow line at 587.6 nm matching no element known on Earth. Lockyer named the mystery element <span class="term" data-def="The second lightest chemical element, first spotted in sunlight before it was ever found on Earth.">helium</span>, after the Greek sun god Helios — twenty-seven years before helium was isolated in a laboratory on Earth.</p>
+      <p>In 1885, Swiss schoolteacher Johann Balmer spotted a neat mathematical pattern linking hydrogen’s four visible wavelengths. In 1913, Danish physicist Niels Bohr proposed that electrons occupy quantised energy levels and radiate only when jumping between them, deriving Balmer’s formula from first principles and earning the 1922 Nobel Prize in Physics. A decade later, Erwin Schrödinger and Werner Heisenberg replaced Bohr’s circular orbits with quantum wavefunctions that explained multi-electron atoms as well.</p>`,
     },
     {
       title: 'What the lab leaves out',
+      deeper: true,
       body: `<p>The diagram draws Bohr-style rings to make the energy rungs easy to picture, whereas real atomic electrons live in three-dimensional probability clouds called orbitals. The lab also omits fine splitting caused by electron spin, selection rules that make some jumps far rarer than others, and the broad thermal glow of dense solids. Still, the wavelengths shown for hydrogen and the NIST element lines are the real measured colours of those atoms.</p>`,
     },
   ],
   everyday: [
-    'Neon shop signs glow red-orange because electricity knocks neon electrons up to higher rungs, and they fall back emitting neon’s red-orange lines.',
+    'Neon shop signs glow red-orange because electricity knocks neon electrons up to higher steps, and they fall back emitting neon’s red-orange lines.',
     'Yellow sodium street lamps and green-white fluorescent tubes (which start from mercury vapour) owe their colour directly to atomic energy gaps.',
-    'The bright colours in fireworks come from heating metal salts — sodium for yellow, strontium for red, copper for blue — until their atoms jump and glow.',
-    'LEDs in phone screens and household bulbs are solid-state quantum jumps engineered so electrons drop across a tailored energy gap.',
+    'Firework colours come from heating metal salts — sodium for yellow, strontium for red, copper for blue — until their atoms jump and glow.',
+    'LEDs in phone screens and household bulbs make electrons drop across a tuned energy gap inside a semiconductor crystal.',
   ],
   misconception: {
     wrong: 'Atoms glow with a single colour because each element reflects that colour from white light.',
-    right: 'Glowing gases make their own light at discrete wavelengths set by the gaps between their electron energy levels, and absorb those exact same wavelengths from passing white light.',
+    right: 'Glowing gases make their own light at fixed wavelengths set by their electron energy gaps, and absorb those exact same wavelengths from passing white light.',
   },
   relation: {
     formula: 'Δ<i>E</i> = <i>hf</i> = <i>hc</i> / <i>λ</i>',
     meaning: 'A photon’s energy equals the gap ΔE between two atomic energy levels. Here h is Planck’s constant (about 6.63 × 10⁻³⁴ J·s), f is frequency, c is the speed of light and λ is wavelength.',
   },
   tryThis: [
-    'Click rung n = 3 and then rung n = 2 on the hydrogen diagram to emit the red 656.3 nm Balmer-alpha photon.',
-    'Now try jumping down to n = 1 (for example 2 → 1): the energy drop is over five times bigger, pushing the photon into invisible ultraviolet light.',
-    'Click “Show Balmer series” to collect all four visible hydrogen lines, then toggle “Absorption spectrum” to see how a star’s atmosphere leaves dark fingerprints.',
-    'Switch the element selector between H, He, Ne, Na and Hg to compare each element’s real NIST barcode.',
+    'Click “Show all 4 visible lines” to fill the hydrogen colour strip with its four visible lines.',
+    'Click step 3 and then step 2 on the hydrogen ladder to release the red 656.3 nm photon.',
+    'Jump down to step 1 (such as 2 to 1). The energy drop is over five times bigger, pushing the photon into invisible ultraviolet.',
+    'Switch between H, He, Ne, Na and Hg to compare barcodes, then toggle “Absorption spectrum” to see dark starlight lines.',
   ],
   sources: [
     { title: 'OpenStax University Physics Vol. 3, ch. 6 — Photons and Matter Waves', url: 'https://openstax.org/books/university-physics-volume-3/pages/6-introduction' },
@@ -243,8 +258,8 @@ export default {
     function drawSpectrumStrip(ctx, L, c) {
       const { stripX: x, stripY: y, stripW: w, stripH: h } = L;
       const title = elementKey === 'H'
-        ? (absorption ? 'Hydrogen absorption strip (dark lines collected)' : 'Hydrogen emission strip (builds up as you jump)')
-        : `${ELEMENTS[elementKey].name} — ${absorption ? 'absorption' : 'emission'} spectrum (NIST)`;
+        ? (absorption ? 'Hydrogen dark-line strip (collected jumps)' : 'Hydrogen colour strip (builds up as you jump)')
+        : `${ELEMENTS[elementKey].name} — ${absorption ? 'absorption' : 'emission'} barcode (NIST)`;
       label(ctx, title, x, y - 6, { color: c.muted, size: 11 });
 
       // Background: continuous rainbow in absorption mode, deep dark box in emission mode
@@ -317,8 +332,8 @@ export default {
 
     function drawHydrogen(ctx, L, c) {
       const hint = pendingLevel
-        ? `Picked n = ${pendingLevel} — click a second rung to jump`
-        : (L.narrow ? 'Tap two energy levels to jump' : 'Click any two energy rungs to emit or absorb a photon');
+        ? `Picked step ${pendingLevel} — click a second step to jump`
+        : (L.narrow ? 'Tap two energy steps to jump' : 'Click any two energy steps to release or absorb a photon');
       label(ctx, hint, L.ladderX, 16, { color: pendingLevel ? c.accent : c.muted, size: 11, weight: pendingLevel ? 600 : 500 });
 
       // Ladder frame
@@ -326,20 +341,19 @@ export default {
       ctx.lineWidth = 1;
       ctx.strokeRect(L.ladderX + 0.5, L.topY + 0.5, L.ladderW - 1, L.topH - 1);
 
-      // Ionisation line (n = ∞, 0 eV)
+      // Ionisation line (free electron, 0 eV)
       const yInf = L.topY + 12;
+      const lineL = L.ladderX + 52;
+      const lineR = L.ladderX + L.ladderW - 76;
       ctx.save();
       ctx.strokeStyle = c.faint;
       ctx.setLineDash([4, 4]);
-      ctx.beginPath(); ctx.moveTo(L.ladderX + 46, yInf); ctx.lineTo(L.ladderX + L.ladderW - 76, yInf); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(lineL, yInf); ctx.lineTo(lineR, yInf); ctx.stroke();
       ctx.restore();
-      label(ctx, 'n = ∞', L.ladderX + 8, yInf + 3, { color: c.faint, size: 11, font: 'mono' });
+      label(ctx, 'Free', L.ladderX + 8, yInf + 3, { color: c.faint, size: 11, font: 'mono' });
       label(ctx, '0 eV', L.ladderX + L.ladderW - 8, yInf + 3, { color: c.faint, size: 11, align: 'right', font: 'mono' });
 
-      const lineL = L.ladderX + 46;
-      const lineR = L.ladderX + L.ladderW - 76;
-
-      // Energy rungs n = 1..6
+      // Energy rungs 1..6
       for (let n = 1; n <= 6; n++) {
         const y = rungY(n, L);
         const isPending = pendingLevel === n;
@@ -348,7 +362,7 @@ export default {
         ctx.lineWidth = isPending ? 2.6 : isActive ? 2.0 : 1.25;
         ctx.beginPath(); ctx.moveTo(lineL, y); ctx.lineTo(lineR, y); ctx.stroke();
 
-        label(ctx, `n = ${n}`, L.ladderX + 8, y + 4, { color: isPending || isActive ? c.ink : c.muted, size: 11, font: 'mono', weight: isPending || isActive ? 700 : 500 });
+        label(ctx, `Step ${n}`, L.ladderX + 8, y + 4, { color: isPending || isActive ? c.ink : c.muted, size: 11, font: 'mono', weight: isPending || isActive ? 700 : 500 });
         label(ctx, `${hydrogenEnergy(n).toFixed(2)} eV`, L.ladderX + L.ladderW - 8, y + 4, { color: c.muted, size: 11, align: 'right', font: 'mono' });
       }
 
@@ -404,7 +418,7 @@ export default {
       // Bohr schematic rings on right (when viewport has space)
       if (!L.narrow && L.bohrMaxR > 35) {
         const bx = L.bohrCx, by = L.bohrCy;
-        label(ctx, 'Orbit view (schematic)', bx, L.topY + 13, { color: c.muted, size: 11, align: 'center' });
+        label(ctx, 'Atom view (sketch)', bx, L.topY + 13, { color: c.muted, size: 11, align: 'center' });
         for (let n = 1; n <= 6; n++) {
           const r = (n / 6) * L.bohrMaxR;
           ctx.strokeStyle = (n === nStart || n === nEnd) ? c.muted : c.rule;
@@ -446,7 +460,7 @@ export default {
       ctx.strokeStyle = c.ink;
       ctx.lineWidth = 1.2;
       ctx.strokeRect(tubeX, tubeY, tubeW, tubeH);
-      label(ctx, 'Blended gas-discharge lamp glow', tubeX + tubeW / 2, tubeY + tubeH / 2 + 1, { color: '#1a1714', size: 12, align: 'center', baseline: 'middle', weight: 600 });
+      label(ctx, 'Colour of glowing gas', tubeX + tubeW / 2, tubeY + tubeH / 2 + 1, { color: '#1a1714', size: 12, align: 'center', baseline: 'middle', weight: 600 });
 
       label(ctx, el.note, boxX + 16, tubeY + tubeH + 22, { color: c.ink, size: 12 });
 
@@ -481,12 +495,12 @@ export default {
       if (elementKey === 'H') {
         const tr = hydrogenTransition(nStart, nEnd);
         if (!tr) {
-          out.set('jump', `n = ${nStart} (no jump)`);
+          out.set('jump', `Step ${nStart} (no jump)`);
           out.set('energy', '0.00 eV');
           out.set('wave', '—');
-          out.set('band', 'Same level');
+          out.set('band', 'Same step');
         } else {
-          out.set('jump', `n = ${tr.nFrom} → ${tr.nTo} (${tr.emit ? 'emit' : 'absorb'})`);
+          out.set('jump', `Step ${tr.nFrom} → ${tr.nTo} (${tr.emit ? 'emit' : 'absorb'})`);
           out.set('energy', fmt(tr.dE, 2, 'eV'));
           out.set('wave', fmt(tr.nm, 1, 'nm'));
           out.set('band', tr.band);
@@ -498,7 +512,7 @@ export default {
         out.set('jump', `${elementKey} · ${ln.tag}`);
         out.set('energy', fmt(dE, 2, 'eV'));
         out.set('wave', fmt(ln.nm, 1, 'nm'));
-        out.set('band', 'Visible (NIST)');
+        out.set('band', 'Visible light');
       }
     }
 
@@ -537,7 +551,7 @@ export default {
     });
 
     const fromSlider = lab.slider({
-      label: 'Start level (H)', min: 1, max: 6, step: 1, value: nStart, digits: 0,
+      label: 'Start step (hydrogen)', min: 1, max: 6, step: 1, value: nStart, digits: 0,
       onInput: (v) => {
         if (elementKey !== 'H') { elementKey = 'H'; elChoice.value = 'H'; }
         pendingLevel = null;
@@ -547,7 +561,7 @@ export default {
     });
 
     const toSlider = lab.slider({
-      label: 'End level (H)', min: 1, max: 6, step: 1, value: nEnd, digits: 0,
+      label: 'End step (hydrogen)', min: 1, max: 6, step: 1, value: nEnd, digits: 0,
       onInput: (v) => {
         if (elementKey !== 'H') { elementKey = 'H'; elChoice.value = 'H'; }
         pendingLevel = null;
@@ -568,7 +582,7 @@ export default {
         onClick: () => { collectedH.clear(); draw(); },
       },
       {
-        label: 'Show Balmer series', kind: 'primary',
+        label: 'Show all 4 visible lines', kind: 'primary',
         onClick: () => {
           elementKey = 'H';
           elChoice.value = 'H';
@@ -586,13 +600,13 @@ export default {
     ]);
 
     const out = lab.readouts([
-      { key: 'jump', label: 'Transition / line' },
+      { key: 'jump', label: 'Jump / line' },
       { key: 'energy', label: 'Photon energy' },
       { key: 'wave', label: 'Wavelength' },
-      { key: 'band', label: 'Spectrum region' },
+      { key: 'band', label: 'Light type' },
     ]);
 
-    lab.caption('Each jump emits or absorbs one photon of exact colour. Collect hydrogen’s four visible Balmer lines or switch elements to compare NIST fingerprints.');
+    lab.caption('Click two steps on the hydrogen ladder to release or absorb a photon. Switch elements to compare their real colour barcodes.');
 
     // Direct clicking on energy rungs (H mode) or spectral lines (other elements)
     lab.on(view.el, 'pointerdown', (e) => {
