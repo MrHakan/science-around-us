@@ -104,6 +104,33 @@ export default {
     'Turn on “Flip phase (half cycle)” in the ripple tank. Watch the bright centre streak flip into a calm line.',
     'Raise “Frequency” to shrink the wavelength. Watch the bright and calm bands pack closer together on the right-hand strength strip.',
   ],
+  predict: {
+    question: 'Wave crests travel to the right along a string with a cork on it. What does the cork do as the crests pass?',
+    options: ['It rides along to the right with the crests', 'It bobs up and down in the same spot', 'It is pushed slowly toward the right edge'],
+    answer: 1,
+    check: 'Set “View” to “Sideways wave” and watch Cork 1 against its dashed line while the crests move right.',
+    explain: 'Cork 1 only bobs straight up and down along its dashed line. The crests keep moving right, but no part of the string travels with them. The wave carries energy, not the material.',
+  },
+  quiz: [
+    {
+      q: 'At a stadium, fans stand up and sit down in turn, and a “wave” races around the stands. What actually travels around the stadium?',
+      options: ['The fans themselves, seat by seat', 'The pattern of standing and sitting', 'A gust of air above the crowd'],
+      answer: 1,
+      why: 'Each fan stays in their own seat and only stands and sits. The pattern passes from fan to fan, just as a water wave moves on while the water bobs in place.',
+    },
+    {
+      q: 'A singer slides from a deep note to a high note in the same room. What happens to the sound waves?',
+      options: ['Their wavelength gets shorter', 'They travel faster through the air', 'They carry more air to your ear'],
+      answer: 0,
+      why: 'The air sets the speed, so every note travels at about 343 metres per second. A high note sends more waves each second, so each wave must be shorter to keep the same speed.',
+    },
+    {
+      q: 'Two guitar strings are almost in tune. Played together, the sound swells and fades in a slow wah-wah. What causes this?',
+      options: ['The strings brush against each other', 'The sound bounces back off the walls', 'The two waves drift in and out of step'],
+      answer: 2,
+      why: 'The two notes have slightly different frequencies, so their waves keep sliding in and out of step. In step they add up to a loud sound, and out of step they cancel. That pulsing is called beats.',
+    },
+  ],
   sources: [
     { title: 'OpenStax University Physics Vol. 1, ch. 16 — Waves', url: 'https://openstax.org/books/university-physics-volume-1/pages/16-introduction' },
     { title: 'OpenStax University Physics Vol. 1, ch. 17 — Sound', url: 'https://openstax.org/books/university-physics-volume-1/pages/17-introduction' },
@@ -258,13 +285,17 @@ export default {
         if (Math.hypot(px - geom.x2, py - geom.y2) <= 24) return 'c2';
         return null;
       },
-      move(item, px, py) {
+      move(item, px, py, e) {
+        // Keyboard steps are only a few pixels, which can round back to the same
+        // half-centimetre spacing; then step one half-centimetre in the key's direction.
+        const nudge = (nextD, wanted) => (e?.type === 'keydown' && nextD === spacing && Math.abs(wanted - spacing) > 0.01
+          ? clamp(spacing + 0.5 * Math.sign(wanted - spacing), 2, 20) : nextD);
         if (mode === 'ripple') {
           const midY = geom.ty + geom.th / 2;
           const distPx = Math.abs(py - midY);
           const halfCm = (distPx / geom.th) * TANK_H;
           const nextD = clamp(Math.round(halfCm * 4) / 2, 2, 20);
-          spaceCtl.set(nextD);
+          spaceCtl.set(nudge(nextD, halfCm * 2));
         } else {
           const cmX = ((px - geom.tx) / geom.tw) * TANK_W;
           if (item === 'c1') {
@@ -272,9 +303,25 @@ export default {
             draw();
           } else {
             const nextD = clamp(Math.round((cmX - cork1X) * 2) / 2, 2, 20);
-            spaceCtl.set(nextD);
+            spaceCtl.set(nudge(nextD, cmX - cork1X));
           }
         }
+      },
+      // Keyboard: the two sources, or the two marked corks / air particles at their rest spots.
+      keys() {
+        if (mode === 'ripple') {
+          return [
+            { item: 's1', x: geom.x1, y: geom.y1, label: 'Source 1 (up and down changes the spacing)' },
+            { item: 's2', x: geom.x2, y: geom.y2, label: 'Source 2 (up and down changes the spacing)' },
+          ];
+        }
+        const x1Cm = clamp(cork1X, 3, TANK_W - 4);
+        const x2Cm = clamp(x1Cm + spacing, x1Cm + 1.5, TANK_W - 2);
+        const name = mode === 'sound' ? 'Air' : 'Cork';
+        return [
+          { item: 'c1', x: geom.tx + (x1Cm / TANK_W) * geom.tw, y: geom.y1, label: `${name} 1 (left and right moves it)` },
+          { item: 'c2', x: geom.tx + (x2Cm / TANK_W) * geom.tw, y: geom.y2, label: `${name} 2 (left and right changes the spacing)` },
+        ];
       },
     });
 

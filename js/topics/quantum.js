@@ -168,6 +168,33 @@ export default {
     'Jump down to step 1 (such as 2 to 1). The energy drop is over five times bigger, pushing the photon into invisible ultraviolet.',
     'Switch between H, He, Ne, Na and Hg to compare barcodes, then toggle “Absorption spectrum” to see dark starlight lines.',
   ],
+  predict: {
+    question: 'Hydrogen gives off four bright visible colours. White light then shines through cool hydrogen gas. Where will the dark, missing colours appear?',
+    options: ['At exactly the same places as the bright lines', 'At completely different colours from the bright lines', 'Spread evenly across the whole rainbow'],
+    answer: 0,
+    check: 'Click “Show all 4 visible lines”, then switch on “Absorption spectrum (dark lines)” and compare where the lines sit.',
+    explain: 'The dark lines sit at exactly the same wavelengths as the bright ones. An atom absorbs only photons that match a gap on its own ladder, the same gaps it uses to give off light.',
+  },
+  quiz: [
+    {
+      q: 'A neon shop sign glows red-orange at night. Where does that colour come from?',
+      options: ['The glass tube is painted red-orange', 'Neon atoms give off light at fixed colours', 'The gas reflects red-orange from room light'],
+      answer: 1,
+      why: 'Electricity knocks neon’s electrons up to higher steps. As they jump back down, each drop gives off a photon of one exact colour. Neon’s strongest drops happen to be red-orange.',
+    },
+    {
+      q: 'Firework makers add strontium for red and copper for blue. Why do different metals glow in different colours?',
+      options: ['Each element has its own ladder of steps', 'Hotter metals always burn with bluer flames', 'Each metal reflects the colour of the flame'],
+      answer: 0,
+      why: 'Every element has its own ladder of energy steps. Heat lifts electrons up, and as they fall back they give off light only at that element’s own colours, like a barcode.',
+    },
+    {
+      q: 'Electricity makes a tube of hydrogen gas glow. Why do you see only a few sharp colours instead of a smooth rainbow?',
+      options: ['The glass tube blocks the other colours', 'The gas is too cool to make a rainbow', 'Electrons drop only between fixed steps'],
+      answer: 2,
+      why: 'An electron in an atom can sit only on fixed energy steps. Each drop between two steps has one exact size, so it makes one exact colour. A few possible drops give a few sharp lines.',
+    },
+  ],
   sources: [
     { title: 'OpenStax University Physics Vol. 3, ch. 6 — Photons and Matter Waves', url: 'https://openstax.org/books/university-physics-volume-3/pages/6-introduction' },
     { title: 'OpenStax University Physics Vol. 3, ch. 8 — Atomic Structure', url: 'https://openstax.org/books/university-physics-volume-3/pages/8-introduction' },

@@ -74,6 +74,33 @@ export default {
     'Increase Plate speed to 10 cm/yr and watch earthquakes strike much more frequently on the stress graph.',
     'Switch Model to Plate boundaries and drag Time from 0 to 40 million years across all three boundary types.',
   ],
+  predict: {
+    question: 'You make the rock along the fault rougher, so it grips harder. What happens to the earthquakes?',
+    options: ['They stop, because the rock holds tight', 'They come more often but stay small', 'They come less often but are bigger'],
+    answer: 2,
+    check: 'Drag “Rock friction” up to about 0.9. Watch how often the stress graph drops and the magnitude in “Last earthquake”.',
+    explain: 'Rougher rock holds on longer, so the spring stretches further before the block slips. Quakes come less often, but each jump is bigger and reaches a higher magnitude.',
+  },
+  quiz: [
+    {
+      q: 'A friend says the continents float on a sea of molten lava. What really lies under the plates?',
+      options: ['A sea of molten lava, as they say', 'Hot, solid rock that creeps very slowly', 'Liquid metal from Earth’s core'],
+      answer: 1,
+      why: 'The mantle under the plates is almost entirely solid rock. Under huge heat and pressure it bends and creeps very slowly. Molten rock forms only in small pockets.',
+    },
+    {
+      q: 'The Himalaya are the highest mountains on Earth. How did plate motion build them?',
+      options: ['An ocean plate sank and built volcanoes', 'Two plates pulled apart and lifted rock', 'Two continents collided and crumpled upward'],
+      answer: 2,
+      why: 'India pushed into Asia. Continents are too light to sink easily, so the rock crumpled and piled up into high mountains. They are still rising slowly today.',
+    },
+    {
+      q: 'A fault in an earthquake zone has had no earthquakes for 150 years. What is most likely going on?',
+      options: ['Stress keeps building until the rock slips', 'The fault is now safe for good', 'The plates there have stopped moving'],
+      answer: 0,
+      why: 'Away from the fault the plates keep moving every year, while the stuck rock bends and stores stress. When the pull finally beats friction, the rock jumps forward in a sudden earthquake.',
+    },
+  ],
   sources: [
     { title: 'USGS — This Dynamic Earth: The Story of Plate Tectonics', url: 'https://pubs.usgs.gov/gip/dynamic/dynamic.html' },
     { title: 'USGS — The Science of Earthquakes', url: 'https://www.usgs.gov/programs/earthquake-hazards/science-earthquakes' },
@@ -400,6 +427,10 @@ export default {
       end() {
         draggingDriver = false;
       },
+      // Keyboard: the plate handle; right pulls the spring tighter, left eases it back.
+      keys: () => (mode === 'quake'
+        ? [{ item: { startX: driverHandle.x, startDriver: driverPos }, x: driverHandle.x, y: driverHandle.y, label: 'Plate handle (right pulls the spring, left eases it)' }]
+        : []),
     });
 
     // --- Drawing helpers ---

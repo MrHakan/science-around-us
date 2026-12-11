@@ -89,6 +89,33 @@ export default {
     'Click “Remove B (−30)” to see how taking product out pulls more A into B — the strategy used in ammonia factories.',
     'Raise Temperature toward 227 °C (500 K). Both speeds rise, yet the target ratio K drops below 1 so the mix shifts back toward A.',
   ],
+  predict: {
+    question: 'The box starts with mostly A. You wait until the amounts of A and B stop changing. What are the molecules doing then?',
+    options: ['They have stopped reacting altogether', 'They keep flipping both ways at equal speeds', 'They have split into exactly half A, half B'],
+    answer: 1,
+    check: 'Press “Restart (mostly A)”, wait until both graph lines flatten, then watch the flashing particles and the “Forward / reverse” readout.',
+    explain: 'Particles keep flashing as they flip, and the forward and reverse speeds stay about equal. The mix settles at about two B for every A, not half and half, because the target ratio K is 2 at 27 °C.',
+  },
+  quiz: [
+    {
+      q: 'A sealed bottle of fizzy water sits still on a shelf. What is happening to the carbon dioxide inside?',
+      options: ['Nothing, because the gas has stopped moving', 'Gas leaves and dissolves back at equal rates', 'Gas slowly escapes until the drink is flat'],
+      answer: 1,
+      why: 'In the closed bottle, carbon dioxide keeps leaving the drink and dissolving back in at the same rate. The amounts stay steady, so the bottle looks still, but molecules keep moving both ways.',
+    },
+    {
+      q: 'Ammonia factories keep cooling the gas and taking ammonia out as soon as it forms. Why does that help?',
+      options: ['The reaction makes more to replace it', 'It makes the iron catalyst work harder', 'Cold gas makes every reaction run faster'],
+      answer: 0,
+      why: 'Taking product away slows the reverse reaction, so the forward reaction runs ahead and replaces some of the missing ammonia. The balance keeps being pulled toward more product.',
+    },
+    {
+      q: 'Making ammonia from nitrogen and hydrogen gives off heat. What would running the reaction at a lower temperature do?',
+      options: ['Give less ammonia, but much faster', 'Give the same amount, just more slowly', 'Give more ammonia, but far too slowly'],
+      answer: 2,
+      why: 'Because the forward reaction releases heat, cooling shifts the balance toward ammonia. But cold molecules react slowly, so factories settle on about 400 to 450 °C as a compromise.',
+    },
+  ],
   sources: [
     { title: 'OpenStax Chemistry 2e, ch. 13 — Fundamental Equilibrium Concepts', url: 'https://openstax.org/books/chemistry-2e/pages/13-introduction' },
     { title: 'Nobel Prize in Chemistry 1918 — Fritz Haber', url: 'https://www.nobelprize.org/prizes/chemistry/1918/haber/facts/' },

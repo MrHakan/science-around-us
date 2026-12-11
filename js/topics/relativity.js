@@ -88,6 +88,33 @@ export default {
     'Click “99% speed”. The diagonal beam flattens out, the ship shrinks to 14% width, and 10 Earth years shrink to about 1.4 years.',
     'Switch “Show distance triangle” off and on to see how the longer diagonal path slows each bounce.',
   ],
+  predict: {
+    question: 'The ship speeds up from rest to 87% of light speed. Seen from Earth, how fast does the ship’s light clock tick now?',
+    options: ['At the same rate as Earth’s clock', 'About half as fast as Earth’s clock', 'About twice as fast as Earth’s clock'],
+    answer: 1,
+    check: 'Drag “Ship speed” to 87%, press “Reset clocks”, then compare the two numbers in “Ticks (Earth / ship)”.',
+    explain: 'Earth’s clock counts about two ticks for every ship tick. The ship’s light pulse runs a longer zig-zag path at the same speed, so each of its ticks takes about twice as long.',
+  },
+  quiz: [
+    {
+      q: 'A car drives toward you at 100 kilometres per hour with its headlights on. Compared with light from a parked car, how fast does its light reach you?',
+      options: ['Faster, by the car’s own speed', 'At exactly the same speed', 'Faster at first, then slowing down'],
+      answer: 1,
+      why: 'Light’s speed does not depend on how fast its source moves. Everyone measures the same value, about 299 792 kilometres per second in empty space. Speeds of people and trains add up; light’s speed does not.',
+    },
+    {
+      q: 'One twin stays on Earth while the other makes a long trip on a spaceship moving close to light speed. When they meet again, what is true?',
+      options: ['They are exactly the same age', 'The traveller has aged more', 'The traveller has aged less'],
+      answer: 2,
+      why: 'On the fast ship every process runs slow, from atomic vibrations to heartbeats and ageing. The traveller really has lived through less time. It is not an illusion: atomic clocks flown on aircraft show the same effect.',
+    },
+    {
+      q: 'Your phone’s map relies on clocks inside GPS satellites. What would happen if engineers ignored relativity?',
+      options: ['Positions would drift by kilometres each day', 'Nothing, since the effect is far too small', 'The satellites would slowly fall out of orbit'],
+      answer: 0,
+      why: 'The satellite clocks gain about 38 microseconds a day. Light travels 300 metres in one microsecond, so the position error would grow by roughly 10 kilometres every day.',
+    },
+  ],
   sources: [
     { title: 'OpenStax University Physics Vol. 3, ch. 5 — Relativity', url: 'https://openstax.org/books/university-physics-volume-3/pages/5-introduction' },
     { title: 'Richard Pogge (Ohio State) — Real-World Relativity: The GPS Navigation System', url: 'https://www.astronomy.ohio-state.edu/pogge.1/Ast162/Unit5/gps.html' },
@@ -187,10 +214,22 @@ export default {
         }
         return null;
       },
-      move(_item, px) {
+      move(_item, px, _py, e) {
         const frac = clamp((px - trackGeom.x) / trackGeom.w, 0, 1);
-        speedCtl.set(Math.round(frac * 99) / 100);
+        let next = Math.round(frac * 99) / 100;
+        // A small keyboard step can round back to the same speed; then move by 1 %.
+        if (e?.type === 'keydown' && Math.abs(next - beta) < 0.005 && Math.abs(frac * 0.99 - beta) > 0.001) {
+          next = clamp(Math.round((beta + 0.01 * Math.sign(frac * 0.99 - beta)) * 100) / 100, 0, 0.99);
+        }
+        speedCtl.set(next);
       },
+      // Keyboard: one marker on the track; left and right change the ship speed.
+      keys: () => [{
+        item: 'speed',
+        x: trackGeom.x + (beta / 0.99) * trackGeom.w,
+        y: trackGeom.y + trackGeom.h / 2,
+        label: `Ship speed, ${Math.round(beta * 100)}% of light speed (left and right change it)`,
+      }],
     });
 
     function updateReadouts() {

@@ -118,6 +118,33 @@ export default {
     'Lower “Sunlight reflected” from 30 % to 27 % (less snow and ice): watch absorbed sunlight rise and push temperature sharply higher.',
     'Notice the curve on the right: each extra 100 ppm still warms Earth, though the steepest rise happens at lower concentrations.',
   ],
+  predict: {
+    question: 'Greenhouse gases are only a small share of the air. If you took them all away, what would happen to Earth’s average temperature?',
+    options: ['It would barely change', 'It would drop far below freezing', 'It would rise as more sunlight gets in'],
+    answer: 1,
+    check: 'Switch off “Greenhouse gases in air” and read “Equilibrium temperature”. Then switch it back on.',
+    explain: 'The temperature plunges from about 16 °C to about −19 °C. Without these gases, the infrared heat escapes straight to space. A small share of the air keeps the whole planet liveable.',
+  },
+  quiz: [
+    {
+      q: 'In a dry desert, hot days often turn into bitterly cold nights once the Sun sets. Why does the heat escape so fast?',
+      options: ['Dry air holds little heat-trapping water vapour', 'The sand reflects its heat back toward the Sun', 'Desert winds blow all the warm air away'],
+      answer: 0,
+      why: 'Water vapour is a greenhouse gas. Dry desert air holds very little of it, so the infrared heat from the warm ground escapes to space instead of being sent back down.',
+    },
+    {
+      q: 'A friend says global warming happens because the ozone hole lets in more sunlight. What mainly causes it?',
+      options: ['More sunlight passing through the ozone hole', 'Gases such as carbon dioxide trapping outgoing heat', 'Heat given off directly by cars and factories'],
+      answer: 1,
+      why: 'The ozone layer blocks ultraviolet light, and its damage is a separate problem. Warming comes from extra carbon dioxide and other greenhouse gases that trap outgoing infrared heat and send part of it back down.',
+    },
+    {
+      q: 'Arctic sea ice melts and leaves dark open ocean in its place. What does that do to warming?',
+      options: ['It slows warming, as the water cools the air', 'It makes no difference to the sunlight absorbed', 'It speeds warming, as dark water soaks up sunlight'],
+      answer: 2,
+      why: 'Bright ice reflects much of the sunlight back to space. Dark ocean soaks it up instead, which warms the water and melts more ice. That chain reaction is a feedback.',
+    },
+  ],
   sources: [
     { title: 'NASA Earth Observatory — Climate and Earth’s Energy Budget', url: 'https://earthobservatory.nasa.gov/features/EnergyBalance' },
     { title: 'NOAA Global Monitoring Laboratory — Trends in Atmospheric Carbon Dioxide', url: 'https://gml.noaa.gov/ccgg/trends/' },
