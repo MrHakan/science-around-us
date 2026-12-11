@@ -77,6 +77,33 @@ export default {
     'Lower Starch and Protein to 0 g and raise Fat to 40 g. Fat stays clumped until bile arrives in the small intestine, yet supplies 360 kcal.',
     'Try the “Bread & oil” and “Beans & veg” meal buttons to compare total energy and how much reaches the large gut.',
   ],
+  predict: {
+    question: 'Food chains enter at the mouth and move along the gut. Where will most of them cross into the blood?',
+    options: ['In the stomach, where the acid is', 'In the small intestine, through the villi', 'In the large intestine, near the end'],
+    answer: 1,
+    check: 'Watch the lab for a few seconds and see where single dots drop into the “Bloodstream” channel below the gut.',
+    explain: 'In the stomach the chains are only mixed and partly cut, and none cross. They are snipped into single units that cross the villi in the small intestine. Only fibre carries on to the large intestine.',
+  },
+  quiz: [
+    {
+      q: 'You chew a piece of plain bread slowly, and after a while it starts to taste a little sweet. Why?',
+      options: ['An enzyme in saliva cuts starch into sugars', 'Chewing squeezes out sugar the baker added', 'Your tongue stops noticing the salt in it'],
+      answer: 0,
+      why: 'Saliva carries an enzyme called amylase. It snips long starch chains, which do not taste sweet, into shorter sugars that do. This is the first step of chemical digestion.',
+    },
+    {
+      q: 'Your stomach has been churning a big lunch for two hours. How much of that lunch has reached your blood so far?',
+      options: ['Most of it, because the stomach absorbs food', 'About half, with the rest absorbed later', 'Very little, because absorption happens further on'],
+      answer: 2,
+      why: 'The stomach mixes food with acid and starts cutting proteins, but it absorbs very little. Nearly all absorption happens later, in the small intestine, where villi pass small molecules into the blood.',
+    },
+    {
+      q: 'A spoonful of olive oil and a spoonful of sugar weigh the same. Which gives your body more energy?',
+      options: ['The sugar, because sugar is pure energy', 'The oil, with more than twice the energy per gram', 'Both the same, because they weigh the same'],
+      answer: 1,
+      why: 'Each gram of fat gives about 9 kilocalories, while each gram of sugar or other carbohydrate gives about 4. So the oil packs more than twice the energy at the same weight.',
+    },
+  ],
   sources: [
     { title: 'OpenStax Biology 2e, ch. 34 — Animal Nutrition and the Digestive System', url: 'https://openstax.org/books/biology-2e/pages/34-introduction' },
     { title: 'NIDDK — Your Digestive System & How It Works', url: 'https://www.niddk.nih.gov/health-information/digestive-diseases/digestive-system-how-it-works' },

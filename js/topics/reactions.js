@@ -175,6 +175,33 @@ export default {
     'Try Propane or Photosynthesis until a green check mark appears on every row of the atom count.',
     'Double every number in a balanced reaction: atoms still match, though chemists use the smallest whole numbers.',
   ],
+  predict: {
+    question: 'Hydrogen burns in oxygen to make water. Once the equation is balanced, how will the number of atoms after compare with before?',
+    options: ['Fewer after, because burning destroys some', 'Exactly the same on both sides', 'More after, because new water has been made'],
+    answer: 1,
+    check: 'Choose Water and click “Show balanced”. Then compare “Atoms before” with “Atoms after”.',
+    explain: '2 H₂ + O₂ → 2 H₂O: six atoms go in and six come out, four hydrogen and two oxygen on each side. Atoms only change partners, so none is created or destroyed and the mass stays the same.',
+  },
+  quiz: [
+    {
+      q: 'A campfire log burns down to a small heap of ash. Where did most of the log’s mass go?',
+      options: ['It was destroyed by the heat of the fire', 'It became gases like carbon dioxide and water vapour', 'It sank into the ground below the fire'],
+      answer: 1,
+      why: 'Burning joins the log’s carbon and hydrogen with oxygen from the air, making carbon dioxide and water vapour that float away. Trap those gases with the ash and the total equals the log plus the oxygen used.',
+    },
+    {
+      q: 'An iron gate rusts over many years. If you weighed all its metal and rust together, how would that compare with the new gate?',
+      options: ['Heavier, because oxygen from the air has bonded on', 'Lighter, because rust eats the metal away', 'The same, because no atoms can ever be added'],
+      answer: 0,
+      why: 'Rust forms when oxygen atoms from the air bond onto the iron. Those extra atoms add mass, so metal plus rust weighs more than the iron alone. Mass is still conserved: the air lost exactly that much.',
+    },
+    {
+      q: 'A student writes H₂ + O₂ → H₂O and sees one oxygen too few on the right. How should she balance it?',
+      options: ['Change H₂O to H₂O₂ so both oxygens fit', 'Take one oxygen atom away from the left side', 'Put a 2 in front of H₂O and in front of H₂'],
+      answer: 2,
+      why: 'You may only change how many whole molecules take part. 2 H₂ + O₂ → 2 H₂O has four hydrogens and two oxygens on each side. Writing H₂O₂ would make hydrogen peroxide, a different substance.',
+    },
+  ],
   sources: [
     { title: 'OpenStax Chemistry 2e, ch. 4 — Stoichiometry of Chemical Reactions', url: 'https://openstax.org/books/chemistry-2e/pages/4-introduction' },
     { title: 'OpenStax Chemistry 2e, ch. 2 — Atoms, Molecules, and Ions', url: 'https://openstax.org/books/chemistry-2e/pages/2-introduction' },

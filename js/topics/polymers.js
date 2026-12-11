@@ -81,6 +81,33 @@ export default {
     'With Cross-links still at 0, raise Temperature to 120 °C and pull again. Heat weakens chain grip so the thermoplastic softens and flows.',
     'Lower Chain length to 2 and pull. Short chains cannot hold together and flow apart with almost no recovery.',
   ],
+  predict: {
+    question: 'The sample starts as rubber, with cross-links between its long chains. You remove every cross-link, then stretch it and let go. What happens?',
+    options: ['It springs back fully, because long chains are elastic', 'It stays partly stretched, because the chains slide apart', 'It breaks into short pieces and falls apart'],
+    answer: 1,
+    check: 'Set “Cross-links” to 0, click “Pull and release”, and compare “Recovery after pull” with the starting settings.',
+    explain: 'Without cross-links, the tangled chains slide past one another while stretched, so they only partly recover, like a plastic bag. Cross-links tie every chain back to its place, so rubber springs back.',
+  },
+  quiz: [
+    {
+      q: 'A cotton T-shirt, a wooden spoon and a slice of bread lie on the table. What do they have in common?',
+      options: ['They are built from natural polymers made of sugar units', 'They contain no polymers, because they are natural', 'They contain plastic fibres added in factories'],
+      answer: 0,
+      why: 'Cotton and wood are built largely from cellulose, and bread is rich in starch. Both are long chains of glucose sugar units. Polymers are not only factory-made: nature built them first.',
+    },
+    {
+      q: 'Candle wax crumbles and melts easily, yet a thin plastic bag holds heavy shopping. Both are carbon chains. What makes the bag strong?',
+      options: ['Its carbon atoms are packed much more tightly', 'Its chains are much longer, so they tangle and cling', 'Its chains are tied together by sulfur, like a tyre'],
+      answer: 1,
+      why: 'Wax chains are short and slide past each other easily. Bag chains are thousands of units long, so they tangle like spaghetti and cling along their length. Pulling them apart takes real force.',
+    },
+    {
+      q: 'A plastic drink bottle can be melted and remoulded into new things, but an old car tyre cannot. Why?',
+      options: ['Tyre rubber would melt too, but only at a far higher heat', 'Tyre rubber is natural, while bottle plastic is factory-made', 'Cross-links tie the tyre’s chains into one net that does not melt'],
+      answer: 2,
+      why: 'A bottle is a thermoplastic: its separate chains are held only by weak attractions, so heat lets them slide and be reshaped. Tyre rubber is cross-linked into one giant net, so it does not melt.',
+    },
+  ],
   sources: [
     { title: 'OpenStax Organic Chemistry, ch. 31 — Synthetic Polymers', url: 'https://openstax.org/books/organic-chemistry/pages/31-why-this-chapter' },
     { title: 'Nobel Prize in Chemistry 1953 — Hermann Staudinger', url: 'https://www.nobelprize.org/prizes/chemistry/1953/staudinger/facts/' },
@@ -456,6 +483,10 @@ export default {
       },
       end() {
         dragging = false;
+      },
+      keys: () => {
+        const L = layout(view.w, view.h);
+        return [{ item: 'grip', x: L.toX(gripX), y: (L.toY(Y_MIN) + L.toY(Y_MAX)) / 2, label: 'Right clamp (right arrow pulls)' }];
       },
     });
 
