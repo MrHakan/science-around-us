@@ -47,30 +47,50 @@ function solveSIR(r0, vaccFrac, recDays) {
 
 export default {
   id: 'immunity',
-  title: 'Microbes, immunity and epidemics',
+  title: 'Immunity and epidemics',
   field: 'biology',
+  simple: [
+    'Tiny germs like bacteria and viruses can make you sick, and your immune system fights them with fast barriers and custom weapons.',
+    'After meeting a germ — or a safe vaccine — your body keeps memory cells that stop it much faster next time.',
+    'When enough people in a town are immune, a germ runs out of new hosts and the outbreak dies out, protecting everyone.',
+  ],
   sections: [
     {
-      title: 'Bacteria, viruses and rapid growth',
-      body: `<p>Most of the microbes living on and inside you are harmless or helpful, but a small fraction cause disease. Two major groups work in very different ways. <span class="term">Bacteria</span> are complete, self-contained single cells that feed and divide on their own; under ideal laboratory conditions, <em>E. coli</em> can divide roughly every 20 minutes, turning one cell into millions in a single day through exponential growth. <span class="term">Viruses</span> are far smaller packages of genetic material inside a protein coat. They cannot reproduce alone — they must hijack a living host cell and turn it into a virus factory.</p>
-      <p>That difference matters for medicine. Antibiotics target structures that bacteria have and human cells lack, such as bacterial cell walls or bacterial ribosomes. Because viruses do not have those structures, antibiotics cannot cure a viral cold or flu — and overusing antibiotics accelerates the evolution of drug-resistant bacteria.</p>`,
+      title: 'Bacteria and viruses work very differently',
+      body: `<p>Most microbes living on and inside you are harmless or helpful, yet a small fraction cause disease. Two main kinds of germ work in very different ways.</p>
+      <p><span class="term" data-def="Tiny, complete single-celled living things that feed and divide on their own.">Bacteria</span> are complete single cells that feed and divide on their own. Under ideal lab conditions, <em>E. coli</em> can divide about every 20 minutes. That rapid doubling turns one cell into millions in a single day.</p>
+      <p><span class="term" data-def="A tiny package of genetic instructions inside a protein coat that must hijack a living cell to copy itself.">Viruses</span> are far smaller packages of genetic material inside a protein coat. They cannot reproduce alone. A virus must hijack a living host cell and turn it into a virus factory.</p>
+      <p>That difference matters when you feel ill. Antibiotics attack parts that bacteria have and human cells lack, such as bacterial cell walls. Viruses do not have those parts, so antibiotics cannot cure a viral cold or flu. Overusing antibiotics also speeds up the evolution of drug-resistant bacteria.</p>`,
     },
     {
-      title: 'Innate and adaptive defence',
-      body: `<p>Your immune system fights infections in two overlapping layers. The <span class="term">innate immune system</span> acts within minutes: skin and mucus block entry, fever slows some pathogens, and white blood cells swallow intruders on sight. It responds the same way to every threat.</p>
-      <p>If a pathogen gets past those walls, the <span class="term">adaptive immune system</span> builds a custom response over several days. B cells produce Y-shaped proteins called <span class="term">antibodies</span> that latch onto specific shapes on the microbe and flag it for destruction, while T cells hunt down body cells already hijacked by viruses. Once the infection clears, long-lived <span class="term">memory cells</span> remain behind. If the same germ returns years later, the adaptive system recognises it and mounts a faster, stronger defence before you feel ill.</p>`,
+      title: 'Two layers of defence',
+      body: `<p>A scraped knee gets red and warm within minutes, while a cold takes days to clear. That is because your immune system fights infections in two overlapping layers.</p>
+      <p>The <span class="term" data-def="Your body’s fast, built-in first line of defence, including skin, mucus, fever and patrolling white blood cells.">innate immune system</span> acts within minutes. Skin and mucus block germs from entering, fever slows some pathogens, and white blood cells swallow intruders on sight. It responds the same way to every threat.</p>
+      <p>If a germ gets past those walls, the <span class="term" data-def="The slower, custom-built branch of your immune system that targets a specific germ and remembers it afterward.">adaptive immune system</span> builds a custom response over several days. B cells make Y-shaped proteins called <span class="term" data-def="Y-shaped proteins made by B cells that latch onto a specific germ and flag it for destruction.">antibodies</span>. Antibodies latch onto specific shapes on the microbe and flag it for destruction. Meanwhile, T cells hunt down body cells already hijacked by viruses.</p>
+      <p>Once the infection clears, long-lived <span class="term" data-def="Long-lived immune cells left behind after an infection or vaccine, ready to respond fast if the germ returns.">memory cells</span> remain behind. If the same germ returns years later, your body recognises it right away. It mounts a faster, stronger defence before you feel ill.</p>`,
     },
     {
       title: 'Vaccines and herd immunity',
-      body: `<p>A <span class="term">vaccine</span> trains that adaptive memory safely, using a weakened, killed or partial piece of a pathogen (or genetic instructions to make one harmless surface protein) so your body builds antibodies and memory cells without risking full-blown disease.</p>
-      <p>Vaccines also protect people who cannot be vaccinated. Epidemiologists measure how contagious a germ is with its <span class="term">basic reproduction number</span>, <em>R</em><sub>0</sub>: the average number of people one infected person passes the germ to when everyone is susceptible. When enough residents are immune that each case causes fewer than one new case on average (<em>R</em><sub>eff</sub> &lt; 1), chains of transmission die out. That tipping point is the <span class="term">herd-immunity threshold</span>, equal to 1 − 1/<em>R</em><sub>0</sub>. Measles, with an <em>R</em><sub>0</sub> of about 12 to 18, needs roughly 92 to 95 percent immunity to stop outbreaks; a milder infection with <em>R</em><sub>0</sub> around 2 needs about 50 percent.</p>`,
+      body: `<p>A <span class="term" data-def="A safe training dose — such as a weakened, killed or partial germ — that teaches your immune system to fight a disease.">vaccine</span> trains that immune memory safely. It uses a weakened, killed or partial piece of a pathogen, or genetic instructions to make one harmless surface protein. Your body builds antibodies and memory cells without risking full-blown disease.</p>
+      <p>Vaccines also protect people who cannot be vaccinated. How fast a germ spreads depends on how many people one sick person infects when everyone is at risk. Measles passes to about 12 to 18 people on average, while a milder infection might pass to about 2.</p>
+      <p>When enough residents are immune, most people a sick person meets are already protected. Once each case causes fewer than one new case on average, chains of spread die out. That tipping point is the <span class="term" data-def="The share of a community that must be immune so an outbreak shrinks and dies out.">herd-immunity threshold</span>.</p>
+      <p>The more contagious a germ is, the higher that bar sits. Measles needs about 92 to 95 percent immunity to stop outbreaks. A milder infection that passes to about 2 people needs about 50 percent.</p>`,
     },
     {
-      title: 'How do we know?',
-      body: `<p>In 1796 the English physician Edward Jenner tested the countryside observation that milkmaids who caught mild cowpox rarely got smallpox; inoculating a young boy with cowpox fluid protected him against smallpox and launched vaccination. In the late 1800s Louis Pasteur and Robert Koch proved that specific microbes cause specific diseases. In 1927 William Kermack and Anderson McKendrick wrote down the SIR differential equations used in this lab to explain why epidemics peak and fade even while many people remain uninfected. Global vaccination campaigns led the World Health Organization to declare smallpox eradicated in 1980.</p>`,
+      title: 'The maths of spread',
+      deeper: true,
+      body: `<p>Epidemiologists measure how contagious a germ is with its <span class="term" data-def="The average number of people one infected person passes a germ to when nobody is immune.">basic reproduction number</span>, <em>R</em><sub>0</sub>. When a fraction <em>p</em> of the community is immune, effective spread falls to <em>R</em><sub>eff</sub> = <em>R</em><sub>0</sub>(1 − <em>p</em>). Outbreaks die out once <em>R</em><sub>eff</sub> &lt; 1, which sets the herd-immunity threshold at 1 − 1/<em>R</em><sub>0</sub>.</p>
+      <p>Inside the lab, the curves solve an <em>SIR</em> model that tracks Susceptible (at risk), Infected (sick) and Recovered residents alongside Vaccinated people. Elsewhere in the body, rapid bacterial doubling is an example of <em>exponential growth</em>, and some antibiotics also target bacterial ribosomes rather than cell walls.</p>`,
+    },
+    {
+      title: 'How we found out',
+      deeper: true,
+      body: `<p>In 1796 the English physician Edward Jenner tested the countryside observation that milkmaids who caught mild cowpox rarely got smallpox. Inoculating a young boy with cowpox fluid protected him against smallpox and launched vaccination.</p>
+      <p>In the late 1800s Louis Pasteur and Robert Koch proved that specific microbes cause specific diseases. In 1927 William Kermack and Anderson McKendrick wrote down the SIR differential equations used in this lab to explain why epidemics peak and fade even while many people remain uninfected. Global vaccination campaigns led the World Health Organization to declare smallpox eradicated in 1980.</p>`,
     },
     {
       title: 'What the lab leaves out',
+      deeper: true,
       body: `<p>The classic SIR model assumes every person in the town mixes evenly with everyone else, vaccines give complete sterilising immunity that never fades, and nobody changes behaviour or stays home when cases rise. Real epidemics also have an incubation period before people become contagious, vary across age groups, and often spread in bursts through crowded events.</p>`,
     },
   ],
@@ -81,18 +101,18 @@ export default {
     'Washing hands with soap breaks apart the fatty outer envelope of many viruses and rinses microbes away.',
   ],
   misconception: {
-    wrong: 'Herd immunity means every single person in a community has to be vaccinated before an outbreak can stop.',
-    right: 'Outbreaks shrink once the immune fraction passes 1 − 1/R₀, because each infected person passes the germ to fewer than one susceptible neighbour on average.',
+    wrong: 'Every single person in a community has to be vaccinated before an outbreak can stop.',
+    right: 'Outbreaks shrink once enough people are immune that each sick person passes the germ to fewer than one neighbour on average.',
   },
   relation: {
     formula: '<i>p</i><sub>c</sub> = 1 − <sup>1</sup>⁄<sub><i>R</i><sub>0</sub></sub>',
     meaning: 'The herd-immunity threshold p_c is the fraction of a population that must be immune so that effective spread R_eff = R₀(1 − p) drops below 1.',
   },
   tryThis: [
-    'Start at R₀ = 3.0 and 20 % vaccinated. Watch the orange infection wave sweep across the town and infect more than half the residents.',
-    'Slowly drag Vaccinated up past 67 % (or click Hit herd immunity). The infection curve flattens and unvaccinated neighbours stay largely untouched.',
-    'Switch the preset to Measles (R₀ = 15). Notice how high the herd-immunity bar jumps — roughly 93 % must be immune to halt spread.',
-    'Drag along the SIR graph to scrub back and forth through the outbreak day by day.',
+    'Click Reach herd immunity and watch the red infection wave flatten so most unvaccinated neighbours stay healthy.',
+    'Click Reset, then slowly drag Vaccinated up past 67 %. The outbreak fades once you cross the threshold mark on the bar.',
+    'Switch Disease preset to Measles. Notice how high the immunity bar jumps — about 93 % must be immune to halt spread.',
+    'Drag left or right across the graph to step through the outbreak day by day.',
   ],
   sources: [
     { title: 'OpenStax Biology 2e, ch. 42 — The Immune System', url: 'https://openstax.org/books/biology-2e/pages/42-introduction' },
@@ -144,14 +164,14 @@ export default {
     }
 
     const sR0 = lab.slider({
-      label: 'Contagiousness (R₀)', min: 0.8, max: 16, step: 0.2, value: r0, digits: 1,
-      hint: 'Average people one case infects if nobody is immune.',
+      label: 'Spread per case', min: 0.8, max: 16, step: 0.2, value: r0, digits: 1,
+      hint: 'Average people one sick person infects when nobody is immune (R₀).',
       onInput: (v) => { r0 = v; recompute(); },
     });
 
     const sVacc = lab.slider({
       label: 'Vaccinated', min: 0, max: 98, step: 1, value: vacc, unit: '%',
-      hint: 'Protected before the first case arrives.',
+      hint: 'Already protected before the first case arrives.',
       onInput: (v) => { vacc = v; recompute(); },
     });
 
@@ -161,11 +181,11 @@ export default {
     });
 
     const preset = lab.choice({
-      label: 'Pathogen preset',
+      label: 'Disease preset',
       options: [
-        { value: 'flu', label: 'Flu-like (1.8)' },
-        { value: 'covid', label: 'COVID-like (3.0)' },
-        { value: 'measles', label: 'Measles (15)' },
+        { value: 'flu', label: 'Flu-like' },
+        { value: 'covid', label: 'COVID-like' },
+        { value: 'measles', label: 'Measles' },
       ],
       value: 'covid',
       onChange: (v) => {
@@ -180,7 +200,7 @@ export default {
     lab.buttons([
       { label: 'Replay outbreak', kind: 'primary', onClick: () => { day = 0; playing = true; } },
       {
-        label: 'Hit herd immunity',
+        label: 'Reach herd immunity',
         onClick: () => {
           const hit = r0 > 1 ? Math.min(98, Math.ceil((1 - 1 / r0) * 100) + 1) : 0;
           sVacc.set(hit);
@@ -201,12 +221,12 @@ export default {
     ]);
 
     const out = lab.readouts([
-      { key: 'reff', label: 'Effective R (start)' },
-      { key: 'hit', label: 'Herd-immunity threshold' },
-      { key: 'peak', label: 'Peak infected' },
+      { key: 'reff', label: 'Spread at start' },
+      { key: 'hit', label: 'Immunity needed' },
+      { key: 'peak', label: 'Peak sick at once' },
       { key: 'total', label: 'Ever infected' },
     ]);
-    lab.caption('Each dot is a resident: blue susceptible, red infected, green recovered, muted vaccinated. Drag across the graph to scrub days.');
+    lab.caption('Left: 200 people in a town (blue at risk, red sick, green recovered, grey vaccinated). Right: how each group changes over 120 days. Drag the graph to pick any day.');
 
     function stateAt(d) {
       const idx = clamp(Math.round(d / DT), 0, model.series.length - 1);
@@ -217,7 +237,7 @@ export default {
       const reff = r0 * (1 - vacc / 100);
       const hit = r0 > 1 ? (1 - 1 / r0) * 100 : 0;
       out.set('reff', `${fmt(reff, 2)} ${reff < 1 ? '(fades)' : '(grows)'}`);
-      out.set('hit', hit > 0 ? fmt(hit, 0, '%') : '0 % (R₀ ≤ 1)');
+      out.set('hit', hit > 0 ? fmt(hit, 0, '%') : '0 % (does not grow)');
       out.set('peak', `${fmt(model.peakI * 100, 0, '%')} (day ${Math.round(model.peakDay)})`);
       out.set('total', fmt(model.finalInfected * 100, 0, '% of town'));
     }
@@ -254,7 +274,7 @@ export default {
       const hitPct = r0 > 1 ? (1 - 1 / r0) * 100 : 0;
       const aboveHit = vacc >= hitPct;
 
-      label(ctx, `Town of ${N_DOTS} · Day ${Math.round(day)}`, x, y + 12, { color: c.muted, size: 11, weight: 600 });
+      label(ctx, `Town of ${N_DOTS} people · Day ${Math.round(day)}`, x, y + 12, { color: c.muted, size: 11, weight: 600 });
 
       // Herd immunity bar at bottom of town panel.
       const barH = 38;
@@ -328,17 +348,17 @@ export default {
       ctx.lineTo(tx, by + bh + 4);
       ctx.stroke();
 
-      label(ctx, aboveHit ? 'Herd immunity reached' : `Threshold: ${Math.round(hitPct)}%`, x, by + bh + 15, {
+      label(ctx, aboveHit ? 'Herd immunity reached' : `Need ${Math.round(hitPct)}% immune`, x, by + bh + 15, {
         color: aboveHit ? c.good : c.muted, size: 11, weight: 600,
       });
-      label(ctx, `Vacc: ${vacc}%`, x + w, by + bh + 15, { color: c.ink, size: 11, align: 'right', font: 'mono' });
+      label(ctx, `Vaccinated: ${vacc}%`, x + w, by + bh + 15, { color: c.ink, size: 11, align: 'right', font: 'mono' });
       ctx.restore();
     }
 
     function drawCurves(ctx, x, y, w, h, c) {
       const padL = 34;
       const padR = 10;
-      const padT = 26;
+      const padT = 38;
       const padB = 28;
       const px = x + padL;
       const py = y + padT;
@@ -346,7 +366,22 @@ export default {
       const ph = Math.max(90, h - padT - padB);
       plotBox = { x: px, y: py, w: pw, h: ph };
 
-      label(ctx, 'SIR curves (% of population)', x + 4, y + 12, { color: c.muted, size: 11, weight: 600 });
+      label(ctx, 'Outbreak over time (% of town)', x + 4, y + 12, { color: c.muted, size: 11, weight: 600 });
+
+      // Plain-word legend row above the plot so it never covers curves.
+      const legItems = [
+        { tag: 'At risk', col: c.cold, w: 56 },
+        { tag: 'Sick', col: c.hot, w: 42 },
+        { tag: 'Recovered', col: c.good, w: 72 },
+      ];
+      let lx = px;
+      const ly = y + 29;
+      for (const item of legItems) {
+        ctx.fillStyle = item.col;
+        ctx.fillRect(lx, ly - 7, 8, 8);
+        label(ctx, item.tag, lx + 11, ly + 1, { color: c.muted, size: 11, weight: 600 });
+        lx += item.w;
+      }
 
       const sData = model.series.map((p) => [p.t, p.S * 100]);
       const iData = model.series.map((p) => [p.t, p.I * 100]);
@@ -368,21 +403,6 @@ export default {
       // Y ticks.
       for (const v of [0, 50, 100]) {
         label(ctx, `${v}`, px - 6, my(v) + 4, { color: c.muted, size: 11, align: 'right', font: 'mono' });
-      }
-
-      // Legend inside top-right corner of plot.
-      const legItems = [
-        { tag: 'S', col: c.cold },
-        { tag: 'I', col: c.hot },
-        { tag: 'R', col: c.good },
-      ];
-      let lx = px + pw - 96;
-      const ly = py + 12;
-      for (const item of legItems) {
-        ctx.fillStyle = item.col;
-        ctx.fillRect(lx, ly - 7, 8, 8);
-        label(ctx, item.tag, lx + 11, ly + 1, { color: c.muted, size: 11, weight: 600 });
-        lx += 30;
       }
 
       // Live day cursor line + dot on I(t).

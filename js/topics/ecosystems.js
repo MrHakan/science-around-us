@@ -46,50 +46,62 @@ export default {
   id: 'ecosystems',
   title: 'Ecosystems and energy flow',
   field: 'biology',
+  simple: [
+    'An ecosystem is a web of living things and their surroundings, powered by sunlight and linked by who eats whom.',
+    'Matter like carbon and water cycles round and round, while energy flows one way and loses about 90 percent as heat at each feeding step.',
+    'That energy loss explains why eagles are far scarcer than plants, and why beef takes far more farmland than beans.',
+  ],
   sections: [
     {
-      title: 'Who eats whom, and what flows where',
-      body: `<p>Every ecosystem runs on two intertwined rules: <strong>energy flows one way</strong> while <strong>matter cycles round and round</strong>. Sunlight enters through <span class="term">producers</span> — plants, algae and photosynthetic bacteria — that capture light to build organic molecules. <span class="term">Consumers</span> (herbivores and carnivores) eat those molecules, and <span class="term">decomposers</span> such as fungi and soil bacteria break dead remains back into carbon dioxide, water and minerals that producers can reuse.</p>
-      <p>The carbon atoms in an apple you eat may once have been part of a dinosaur or a leaf a century ago. The energy that held those molecules together, however, can never be recycled: at every step, cellular respiration releases most of it into the surroundings as low-grade heat.</p>`,
+      title: 'Energy flows one way; matter goes in circles',
+      body: `<p>Picture a fallen leaf rotting into soil under an oak tree. Its carbon atoms may later build a blade of grass, a rabbit, or an apple you eat. Some carbon atoms in your food may have been part of a leaf a century ago — or even a dinosaur.</p>
+      <p>Every ecosystem runs on two linked rules. Matter cycles round and round, while energy flows only one way.</p>
+      <p>Sunlight enters through <span class="term" data-def="Living things — plants, algae and photosynthetic bacteria — that capture sunlight to build food.">producers</span>: plants, algae and photosynthetic bacteria that capture light to build organic molecules. <span class="term" data-def="Animals (herbivores and carnivores) that get energy by eating plants or other animals.">Consumers</span> eat those molecules. When organisms die, <span class="term" data-def="Fungi and soil bacteria that break dead remains back into carbon dioxide, water and minerals for producers to reuse.">decomposers</span> such as fungi and soil bacteria break their remains back into carbon dioxide, water and minerals that producers can reuse.</p>
+      <p>Energy cannot make that return trip. At every step, cellular respiration releases most of that stored energy into the surroundings as low-grade heat. Once energy escapes as warmth, the ecosystem needs fresh sunlight to keep going.</p>`,
     },
     {
-      title: 'The ten-percent rule and energy pyramids',
-      body: `<p>When a rabbit eats grass, only a small slice of the plant’s stored energy becomes new rabbit tissue. Most is burned for movement and warmth, and some passes undigested. On average across ecosystems, only about <strong>10 percent</strong> of the energy at one feeding level (<span class="term">trophic level</span>) is passed up to the next; roughly 90 percent leaves as heat and waste.</p>
-      <p>Stack the energy available at each level and you get a steep <span class="term">energy pyramid</span>: 10 000 units of plant energy support roughly 1 000 units of herbivores, 100 units of small carnivores, and only about 10 units of top predators. That sharp drop explains why ecosystems rarely have more than four or five trophic levels and why large predators like eagles or tigers are always far scarcer than the plants beneath them.</p>`,
+      title: 'Why predators are rare: the ten-percent rule',
+      body: `<p>When a rabbit eats grass, only a small slice of the plant’s stored energy becomes new rabbit tissue. Most is burned for movement and warmth, and some passes undigested.</p>
+      <p>On average across ecosystems, only about <strong>10 percent</strong> of the energy at one feeding step — a <span class="term" data-def="One feeding step in a food chain, such as plants, plant-eaters or top predators.">trophic level</span> — passes up to the next. Roughly 90 percent leaves as heat and waste.</p>
+      <p>Stack the energy available at each level and you get a steep <span class="term" data-def="A stacked chart showing how much less energy is available at each higher feeding level.">energy pyramid</span>. Start with 10 000 units of plant energy. That supports about 1 000 units of herbivores, about 100 units of small carnivores, and only about 10 units of top predators.</p>
+      <p>That sharp drop explains why ecosystems rarely have more than four or five trophic levels. It is also why large predators like eagles or tigers are always far scarcer than the plants beneath them.</p>`,
     },
     {
-      title: 'Predator–prey cycles and keystone species',
-      body: `<p>Populations in a food web constantly pull on one another. When rabbits are abundant, foxes find plenty of food and raise more cubs. More foxes then eat rabbits faster than they can breed, causing the rabbit population to fall. With fewer rabbits to catch, foxes starve and decline — which gives the rabbits breathing room to bounce back. The two populations chase each other in delayed waves.</p>
-      <p>Some organisms have an outsized effect on the whole web, far larger than their numbers suggest. Ecologists call them <span class="term">keystone species</span>. Sea otters along the Pacific coast, for instance, eat sea urchins; remove the otters and urchins multiply and mow down entire underwater kelp forests.</p>`,
+      title: 'Chasing waves and key players',
+      body: `<p>Populations in a food web constantly pull on one another. Imagine a meadow shared by rabbits and foxes.</p>
+      <p>When rabbits are abundant, foxes find plenty of food and raise more cubs. More foxes then eat rabbits faster than they can breed, so the rabbit population falls. With fewer rabbits to catch, foxes starve and decline. That gives the rabbits breathing room to bounce back, so both groups chase each other in delayed waves.</p>
+      <p>Some organisms have an outsized effect on the whole web, far larger than their numbers suggest. Ecologists call them <span class="term" data-def="A species whose effect on an ecosystem is far larger than its population size would suggest.">keystone species</span>. Sea otters along the Pacific coast, for instance, eat sea urchins. Remove the otters, and urchins multiply and mow down entire underwater kelp forests.</p>`,
     },
     {
-      title: 'How do we know?',
+      title: 'How we found out',
+      deeper: true,
       body: `<p>More than a century of Hudson’s Bay Company fur-trapping records from northern Canada revealed dramatic, roughly ten-year cycles in snowshoe hares followed closely by Canada lynx. In 1925 and 1926 Alfred Lotka and Vito Volterra independently wrote down the pair of coupled differential equations used in this lab, showing that simple birth, predation and death rates naturally produce self-sustaining cycles without any outside clock. In 1942 Raymond Lindeman quantified energy transfers in Cedar Bog Lake, Minnesota, laying the groundwork for modern trophic pyramids.</p>`,
     },
     {
       title: 'What the lab leaves out',
+      deeper: true,
       body: `<p>The Lotka–Volterra equations assume foxes eat only rabbits, rabbits never run out of grass (apart from a very high cap to keep the simulation stable), and winters, disease, hiding places and migration do not exist. Real ecosystems are tangled food webs rather than neat chains, and real trophic transfer efficiencies vary roughly from 5 to 20 percent depending on whether the animals are warm-blooded or cold-blooded.</p>`,
     },
   ],
   everyday: [
-    'Producing a kilogram of beef takes far more farmland and plant calories than producing a kilogram of beans because of energy lost at each trophic step.',
+    'Producing a kilogram of beef takes far more farmland and plant calories than producing a kilogram of beans because energy is lost at each feeding step.',
     'Garden compost bins rely on decomposer fungi and bacteria to recycle fallen leaves back into soil nutrients.',
     'When wolves were reintroduced to Yellowstone in 1995, changes in elk grazing allowed riverbank willows and beavers to recover.',
     'A single oak tree supports thousands of caterpillars, dozens of songbirds, and only a fraction of a hawk’s hunting territory.',
   ],
   misconception: {
-    wrong: 'Energy cycles through an ecosystem just like carbon and water do.',
-    right: 'Matter cycles endlessly through producers, consumers and decomposers, but energy enters as sunlight and leaves as heat — it never goes back to the Sun.',
+    wrong: 'Energy cycles through an ecosystem the same way carbon and water do.',
+    right: 'Matter cycles endlessly through producers, consumers and decomposers, while energy enters as sunlight and leaves as heat — it never goes back to the Sun.',
   },
   relation: {
     formula: '<i>E</i><sub><i>n</i>+1</sub> ≈ 0.10 <i>E</i><sub><i>n</i></sub>',
     meaning: 'Each trophic level stores only about 10 % of the chemical energy captured by the level below it; the remaining ~90 % dissipates as heat and waste.',
   },
   tryThis: [
-    'Watch the Predator–prey waves: notice that fox peaks always lag behind rabbit peaks.',
-    'Drag the starting dot inside the phase plot farther from the centre crosshair. Both populations swing in wider boom-and-bust cycles.',
-    'Raise Predation rate or lower Rabbit birth rate and see how the equilibrium crosshair shifts.',
-    'Switch View to Energy pyramid, then drag Transfer efficiency from 10 % to 20 % to see how dramatically top-predator energy changes.',
+    'Watch the waves on the left: notice that each fox peak arrives after a rabbit peak.',
+    'Click Big boom–bust (or drag the hollow dot farther from the cross on the right). Both populations swing in wider cycles.',
+    'Switch View to Energy pyramid, then drag Energy passed up from 10 % to 20 %. Top-predator energy jumps from 10 kcal to 80 kcal.',
+    'Switch back to Predator–prey, raise Fox hunting rate or lower Rabbit birth rate, and watch the balance cross shift.',
   ],
   sources: [
     { title: 'OpenStax Biology 2e, ch. 46 — Ecosystems', url: 'https://openstax.org/books/biology-2e/pages/46-introduction' },
@@ -129,27 +141,27 @@ export default {
         { value: 'pyramid', label: 'Energy pyramid' },
       ],
       value: mode,
-      onChange: (v) => { mode = v; updateReadouts(); draw(); },
+      onChange: (v) => { mode = v; syncCaption(); updateReadouts(); draw(); },
     });
 
     const sAlpha = lab.slider({
-      label: 'Rabbit birth rate (α)', min: 0.25, max: 1.4, step: 0.05, value: alpha, digits: 2,
+      label: 'Rabbit birth rate', min: 0.25, max: 1.4, step: 0.05, value: alpha, digits: 2,
       onInput: (v) => { alpha = v; recompute(); },
     });
 
     const sBeta = lab.slider({
-      label: 'Predation rate (β)', min: 0.008, max: 0.040, step: 0.002, value: beta, digits: 3,
+      label: 'Fox hunting rate', min: 0.008, max: 0.040, step: 0.002, value: beta, digits: 3,
       onInput: (v) => { beta = v; recompute(); },
     });
 
     const sGamma = lab.slider({
-      label: 'Fox death rate (γ)', min: 0.15, max: 1.0, step: 0.05, value: gamma, digits: 2,
+      label: 'Fox death rate', min: 0.15, max: 1.0, step: 0.05, value: gamma, digits: 2,
       onInput: (v) => { gamma = v; recompute(); },
     });
 
     const sEff = lab.slider({
-      label: 'Transfer efficiency', min: 5, max: 25, step: 1, value: effPct, unit: '%',
-      hint: 'Energy passed to the next trophic level (~10 % typical).',
+      label: 'Energy passed up', min: 5, max: 25, step: 1, value: effPct, unit: '%',
+      hint: 'Share of energy reaching the next feeding level (about 10 % typical).',
       onInput: (v) => { effPct = v; recompute(); },
     });
 
@@ -159,6 +171,7 @@ export default {
         onClick: () => {
           rInit = 115; fInit = 10;
           mode = 'lv'; vChoice.value = 'lv';
+          syncCaption();
           recompute();
         },
       },
@@ -169,18 +182,25 @@ export default {
           alpha = 0.80; beta = 0.020; gamma = 0.45; effPct = 10;
           rInit = 70; fInit = 20; simT = 0;
           sAlpha.value = alpha; sBeta.value = beta; sGamma.value = gamma; sEff.value = effPct;
+          syncCaption();
           recompute();
         },
       },
     ]);
 
     const out = lab.readouts([
-      { key: 'curR', label: 'Rabbits (now / eq.)' },
-      { key: 'curF', label: 'Foxes (now / eq.)' },
+      { key: 'curR', label: 'Rabbits (now / balance)' },
+      { key: 'curF', label: 'Foxes (now / balance)' },
       { key: 'topE', label: 'Top predator energy' },
       { key: 'loss', label: 'Heat lost per step' },
     ]);
-    lab.caption('Drag the hollow start dot inside the phase plot to change initial rabbits and foxes. Switch to Energy pyramid to explore the 10 % rule.');
+    const cap = lab.caption('');
+    function syncCaption() {
+      cap.set(mode === 'lv'
+        ? 'Left: rabbits (green) and foxes (red) chase each other in delayed waves. Right: the same cycle as a loop around the balance cross — drag the hollow dot to change the start.'
+        : 'Each bar shows energy left at that feeding level, starting from 10 000 kcal in plants. Most leaves as heat at every step, while matter cycles round.');
+    }
+    syncCaption();
 
     function stateAt(t) {
       const idx = clamp(Math.round((t % T_MAX) / (DT * 2)), 0, model.series.length - 1);
@@ -243,7 +263,7 @@ export default {
       const p1w = Math.max(90, w1 - 46), p1h = Math.max(80, h1 - 54);
       const yMaxPop = Math.max(60, Math.ceil(Math.max(model.maxR, model.maxF) * 1.15 / 10) * 10);
 
-      label(ctx, 'Populations over time', x1 + 4, y1 + 12, { color: c.muted, size: 11, weight: 600 });
+      label(ctx, 'Rabbits and foxes over time', x1 + 4, y1 + 12, { color: c.muted, size: 11, weight: 600 });
       const rData = model.series.map((p) => [p.t, p.R]);
       const fData = model.series.map((p) => [p.t, p.F]);
 
@@ -251,7 +271,7 @@ export default {
         x: p1x, y: p1y, w: p1w, h: p1h,
         xmin: 0, xmax: T_MAX, ymin: 0, ymax: yMaxPop,
         xlabel: 'Time (years)',
-        ylabel: 'Count',
+        ylabel: 'Animals',
         c, grid: 4,
         series: [
           { data: rData, color: c.accent, width: 2.3 },
@@ -262,7 +282,8 @@ export default {
       for (const v of [0, Math.round(yMaxPop / 2), yMaxPop]) {
         label(ctx, String(v), p1x - 6, m1.my(v) + 4, { color: c.muted, size: 11, align: 'right', font: 'mono' });
       }
-      label(ctx, '— Rabbits   — Foxes', p1x + p1w, p1y - 6, { color: c.muted, size: 11, align: 'right' });
+      label(ctx, '— Foxes', p1x + p1w, p1y - 6, { color: c.hot, size: 11, align: 'right', weight: 600 });
+      label(ctx, '— Rabbits', p1x + p1w - 58, p1y - 6, { color: c.accent, size: 11, align: 'right', weight: 600 });
 
       // Live vertical cursor & dots on population curves.
       const cx1 = m1.mx(st.t);
@@ -293,7 +314,7 @@ export default {
       const maxF = Math.max(80, Math.ceil(Math.max(model.maxF, fInit) * 1.18 / 10) * 10);
       phaseBox = { x: p2x, y: p2y, w: p2w, h: p2h, maxR, maxF };
 
-      label(ctx, 'Phase orbit (drag start)', x2 + 4, y2 + 12, { color: c.muted, size: 11, weight: 600 });
+      label(ctx, 'Cycle loop (drag hollow dot)', x2 + 4, y2 + 12, { color: c.muted, size: 11, weight: 600 });
       const phaseData = model.series.map((p) => [p.R, p.F]);
 
       const m2 = plot(ctx, {
@@ -344,15 +365,15 @@ export default {
       const f = effPct / 100;
       const lossPct = 100 - effPct;
 
-      label(ctx, `Trophic energy pyramid · ${effPct}% transfer per level`, pad, pad + 10, {
+      label(ctx, `Energy pyramid · ${effPct}% passed to next level`, pad, pad + 10, {
         color: c.muted, size: 11, weight: 600,
       });
 
       const levels = [
         { name: 'Producers (plants)', energy: 10000, col: c.accent },
-        { name: 'Primary (rabbits)', energy: 10000 * f, col: c.good },
-        { name: 'Secondary (foxes)', energy: 10000 * f * f, col: c.warn },
-        { name: 'Tertiary (eagles)', energy: 10000 * f * f * f, col: c.hot },
+        { name: 'Plant-eaters (rabbits)', energy: 10000 * f, col: c.good },
+        { name: 'Predators (foxes)', energy: 10000 * f * f, col: c.warn },
+        { name: 'Top predators (eagles)', energy: 10000 * f * f * f, col: c.hot },
       ];
 
       const pyrAreaW = wide ? (w - pad * 3) * 0.68 : w - pad * 2;
@@ -360,8 +381,8 @@ export default {
       const botY = h - pad - 34;
       const totalH = Math.max(120, botY - topY);
       const tierH = (totalH - 18) / 4;
-      const cx = pad + pyrAreaW * (wide ? 0.44 : 0.42);
-      const maxBarW = pyrAreaW * 0.80;
+      const cx = pad + pyrAreaW * (wide ? 0.46 : 0.40);
+      const maxBarW = pyrAreaW * (wide ? 0.70 : 0.76);
 
       ctx.save();
       // Draw from bottom (producers, i=0) to top (eagles, i=3).
@@ -383,8 +404,9 @@ export default {
 
         const eText = lv.energy >= 100 ? `${Math.round(lv.energy).toLocaleString()} kcal`
           : `${fmt(lv.energy, lv.energy < 10 ? 1 : 0, 'kcal')}`;
-        const labelX = bw > 140 ? cx : bx + bw + 8;
-        const labelAlign = bw > 140 ? 'center' : 'left';
+        const inside = bw > 155;
+        const labelX = inside ? cx : bx + bw + 10;
+        const labelAlign = inside ? 'center' : 'left';
         label(ctx, `${lv.name}`, labelX, y + tierH * 0.44, {
           color: c.ink, size: 11, align: labelAlign, weight: 600,
         });
@@ -392,13 +414,15 @@ export default {
           color: lv.col, size: 11, align: labelAlign, font: 'mono', weight: 600,
         });
 
-        // Heat loss arrow escaping to the right on every consumer transition.
+        // Heat loss arrows escaping to the left so they never collide with right-side labels.
         if (wide && i < 3) {
-          const ax1 = cx + bw / 2 + 6;
-          const ax2 = Math.min(pad + pyrAreaW - 8, ax1 + 36);
-          if (ax2 - ax1 > 14) {
+          const ax1 = bx - 6;
+          const ax2 = Math.max(pad + 6, ax1 - 30);
+          if (ax1 - ax2 > 14) {
             arrow(ctx, ax1, y + tierH * 0.35, ax2, y + tierH * 0.15, { color: c.hot, width: 1.4, head: 5 });
-            if (i === 0) label(ctx, `${lossPct}% heat`, ax2 + 4, y + tierH * 0.25, { color: c.hot, size: 11 });
+            if (i === 1) {
+              label(ctx, `${lossPct}% heat`, ax2 - 4, y + tierH * 0.28, { color: c.hot, size: 11, align: 'right', weight: 600 });
+            }
           }
         }
       }
@@ -416,7 +440,7 @@ export default {
         ctx.strokeRect(mx + 0.5, topY + 0.5, mw, totalH);
 
         label(ctx, 'Matter cycles', mx + mw / 2, topY + 18, { color: c.ink, size: 12, align: 'center', weight: 600 });
-        label(ctx, 'C, N, H₂O reused', mx + mw / 2, topY + 34, { color: c.muted, size: 11, align: 'center' });
+        label(ctx, 'Carbon, nitrogen & water', mx + mw / 2, topY + 34, { color: c.muted, size: 11, align: 'center' });
 
         const rx = mx + mw / 2;
         const ry = topY + totalH * 0.52;
@@ -431,7 +455,10 @@ export default {
         label(ctx, 'Consumers', rx, ry + 4, { color: c.ink, size: 11, align: 'center' });
         label(ctx, 'Decomposers', rx, ry + rad + 16, { color: c.muted, size: 11, align: 'center', weight: 600 });
 
-        label(ctx, `Eq. ${Math.round(model.rEq)} R : ${Math.round(model.fEq)} F`, mx + mw / 2, topY + totalH - 10, {
+        const balText = mw >= 185
+          ? `Balance: ${Math.round(model.rEq)} rabbits, ${Math.round(model.fEq)} foxes`
+          : `Balance: ${Math.round(model.rEq)} R, ${Math.round(model.fEq)} F`;
+        label(ctx, balText, mx + mw / 2, topY + totalH - 10, {
           color: c.muted, size: 11, align: 'center', font: 'mono',
         });
       }
