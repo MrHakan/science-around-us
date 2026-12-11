@@ -3,6 +3,7 @@
 // the picture reads as "atoms → molecules → life → planet". Layout is a seeded force simulation,
 // recomputed on resize so it always fits the box.
 import { TOPICS } from './topics.js';
+import { go } from './nav.js';
 import { rng, colors, fontFamily } from './kit.js';
 
 const SHORT = {
@@ -198,7 +199,7 @@ export function mountConceptMap(host) {
     const moved = downAt ? Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y) : 99;
     const i = downAt?.i ?? -1;
     drag = -1; downAt = null;
-    if (moved < 6 && i >= 0) location.hash = `#/${graph.nodes[i].id}`;
+    if (moved < 6 && i >= 0) go(graph.nodes[i].id);
   };
   const onLeave = () => { if (drag < 0) { hover = -1; draw(); showTip(-1); } };
   canvas.addEventListener('pointermove', onMove);

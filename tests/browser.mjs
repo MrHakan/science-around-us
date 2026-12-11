@@ -58,16 +58,27 @@ try {
   assert.equal(await page.locator('.toc li').count(), TOPICS.length, 'home lists every topic');
   await page.waitForTimeout(300);
   if (shots) await page.screenshot({ path: 'test-results/home.png', fullPage: true });
+  // Links switch pages without reloading; old #/ links move to the new address.
+  where = 'navigation';
+  await page.evaluate(() => { window.__noReload = true; });
+  await page.locator('.basics a').first().click();
+  await page.waitForFunction(() => document.querySelector('.topic-head h1'));
+  assert.ok(await page.evaluate(() => window.__noReload === true), 'clicking a link reloaded the page');
+  assert.ok(!(await page.evaluate(() => location.hash)), 'topic address still uses #/');
+  const old = topics[0]?.id || 'atoms';
+  await page.goto(`${base}#/${old}`);
+  await page.waitForFunction((id) => location.pathname.endsWith(`/${id}/`) && document.querySelector('.topic-head h1'), old);
   for (const route of ['physics', 'chemistry', 'biology', 'earth', 'questions', 'about']) {
     where = route;
-    await page.goto(`${base}#/${route}`);
+    await page.goto(`${base}${route}/`);
     await page.waitForSelector('main h1');
+    assert.equal(await page.locator('.nav a[aria-current="page"]').count(), 1, 'navigation marks the current section');
   }
-  console.log('PASS: home, field pages, questions, about');
+  console.log('PASS: home, field pages, questions, about, addresses');
 
   for (const t of topics) {
     where = t.id;
-    await page.goto(`${base}#/${t.id}`);
+    await page.goto(`${base}${t.id}/`);
     try {
       await page.waitForFunction(() => !document.querySelector('.lab-loading'), null, { timeout: T(8000) });
       await page.waitForTimeout(T(700));
@@ -81,6 +92,16 @@ try {
       await term.click();
       assert.ok(await page.locator('.def-pop:visible').count() === 1, 'term definition did not appear');
       await page.keyboard.press('Escape');
+      // Guess first: pick, then reveal. Check yourself: answer all three, then see the score.
+      assert.equal(await page.locator('.predict:visible').count(), 1, '"Guess first" box rendered');
+      await page.locator('.predict .opt').first().click();
+      await page.locator('.predict .reveal').click();
+      assert.equal(await page.locator('.predict-answer:visible').count(), 1, 'predict answer did not appear');
+      assert.equal(await page.locator('.quiz-q').count(), 3, 'quiz has three questions');
+      for (let i = 0; i < 3; i++) await page.locator('.quiz-q').nth(i).locator('.opt').first().click();
+      assert.equal(await page.locator('.quiz-score:visible').count(), 1, 'quiz score did not appear');
+      const pause = page.locator('.lab-pause');
+      if (await pause.count()) { await pause.click(); await pause.click(); }
       // Drive every control once: sliders to both ends, every toggle, every choice and button.
       const ranges = page.locator('.lab-controls input[type=range]');
       for (let i = 0; i < await ranges.count(); i++) {
@@ -129,19 +150,35 @@ try {
   }
   await context.close();
 
+  // Readers who ask for reduced motion get moving labs paused, still drawn, and still interactive.
+  const calm = await browser.newContext({ viewport: { width: 1200, height: 860 }, reducedMotion: 'reduce' });
+  const cp = await calm.newPage();
+  watch(cp, () => `reduced motion ${where}`);
+  for (const t of topics.slice(0, 4)) {
+    where = t.id;
+    await cp.goto(`${base}${t.id}/`);
+    await cp.waitForFunction(() => !document.querySelector('.lab-loading'), null, { timeout: T(8000) });
+    await cp.waitForTimeout(T(300));
+    const pause = cp.locator('.lab-pause');
+    if (await pause.count()) assert.equal(await pause.getAttribute('aria-pressed'), 'true', `${t.id}: lab should start paused for reduced motion`);
+    if (!(await labDrew(cp))) failures.push(`reduced motion ${t.id}: paused lab drew nothing`);
+  }
+  await calm.close();
+  console.log('PASS: reduced motion');
+
   // Phone layout: nothing may overflow sideways.
   const phone = await browser.newContext({ ...devices['Pixel 7'] });
   const mp = await phone.newPage();
   watch(mp, () => `phone ${where}`);
   for (const route of ['', ...topics.map((t) => t.id)]) {
     where = route || 'home';
-    await mp.goto(`${base}#/${route}`);
+    await mp.goto(`${base}${route ? `${route}/` : ''}`);
     await mp.waitForFunction(() => !document.querySelector('.lab-loading'), null, { timeout: T(8000) }).catch(() => {});
     await mp.waitForTimeout(150);
     const over = await mp.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     if (over > 1) failures.push(`phone ${where}: page is ${over}px wider than the screen`);
   }
-  if (shots) { await mp.goto(`${base}#/${topics[0]?.id || ''}`); await mp.waitForTimeout(500); await mp.screenshot({ path: 'test-results/phone-topic.png', fullPage: false }); }
+  if (shots) { await mp.goto(`${base}${topics[0] ? `${topics[0].id}/` : ''}`); await mp.waitForTimeout(500); await mp.screenshot({ path: 'test-results/phone-topic.png', fullPage: false }); }
   await phone.close();
   console.log('PASS: phone layout checked');
 } finally {

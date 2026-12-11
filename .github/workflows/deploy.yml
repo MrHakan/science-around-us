@@ -40,10 +40,14 @@ jobs:
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
 
-      - name: Open every page and drive every lab
+      - name: Build the pre-rendered pages
+        run: npm run build
+
+      - name: Open every page and drive every lab (on the built site)
         run: npm run test:browser
         env:
           CI: '1'
+          SITE_DIR: _site
 
       - name: Keep lab screenshots
         if: always()
@@ -64,11 +68,19 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      # Copies the site files and writes one HTML page per address, plus sitemap.xml, robots.txt
+      # and 404.html. Needs no npm packages.
+      - name: Build
+        run: npm run build
+
       - name: Upload site
         uses: actions/upload-pages-artifact@v5
         with:
-          # No build step: the repository is the site. .git and .github are excluded by the action.
-          path: .
+          path: _site
 
       - name: Deploy
         id: deployment

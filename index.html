@@ -8,6 +8,7 @@
   <meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#151411" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <!--seo-->
   <link rel="stylesheet" href="css/style.css">
   <script>
     // Apply the saved theme before first paint so the page never flashes the wrong colours.
@@ -16,6 +17,7 @@
       try { saved = localStorage.getItem('around-us:theme'); } catch (e) {}
       var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
       document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      document.documentElement.classList.add('js');
     })();
   </script>
   <script type="module" src="js/app.js"></script>
@@ -24,14 +26,14 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="masthead">
     <div class="masthead-inner">
-      <a class="wordmark" href="#/" aria-label="Around Us, home">Around<span>Us</span></a>
+      <a class="wordmark" href="./" data-route="" aria-label="Around Us, home">Around<span>Us</span></a>
       <nav class="nav" aria-label="Sections">
-        <a href="#/physics" data-field="physics">Physics</a>
-        <a href="#/chemistry" data-field="chemistry">Chemistry</a>
-        <a href="#/biology" data-field="biology">Biology</a>
-        <a href="#/earth" data-field="earth">Earth &amp; space</a>
-        <a href="#/questions">Questions</a>
-        <a href="#/about">About</a>
+        <a href="physics/" data-route="physics" data-field="physics">Physics</a>
+        <a href="chemistry/" data-route="chemistry" data-field="chemistry">Chemistry</a>
+        <a href="biology/" data-route="biology" data-field="biology">Biology</a>
+        <a href="earth/" data-route="earth" data-field="earth">Earth &amp; space</a>
+        <a href="questions/" data-route="questions">Questions</a>
+        <a href="about/" data-route="about">About</a>
       </nav>
       <div class="search" role="search">
         <label class="visually-hidden" for="search-input">Search concepts</label>
@@ -47,11 +49,12 @@
   </header>
   <main id="main" tabindex="-1">
     <noscript><p class="noscript">This guide's labs run in your browser and need JavaScript turned on.</p></noscript>
+    <!--prerender-->
   </main>
   <footer class="site-footer">
     <div class="footer-inner">
       <p>Around Us is an open, ad-free field guide. Text and code are MIT licensed; element data comes from <a href="https://pubchem.ncbi.nlm.nih.gov/periodic-table/">PubChem</a>.</p>
-      <p><a href="#/about">How the topics were chosen</a> · <a href="https://github.com/MrHakan/science-around-us">Source on GitHub</a></p>
+      <p><a href="about/" data-route="about">How the topics were chosen</a> · <a href="https://github.com/MrHakan/science-around-us">Source on GitHub</a></p>
     </div>
   </footer>
 </body>
