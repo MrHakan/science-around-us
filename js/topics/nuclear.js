@@ -10,7 +10,9 @@ const T_WINDOW = 24; // fixed time span in the active isotope's unit (kyr, days,
 
 const ISOTOPES = {
   c14: {
-    label: 'C-14',
+    label: 'Carbon-14',
+    name: 'Carbon-14',
+    daughterName: 'Nitrogen-14',
     parent: '¹⁴C',
     daughter: '¹⁴N',
     halfLife: 5.73,
@@ -24,7 +26,9 @@ const ISOTOPES = {
     note: 'Beta decay · used in radiocarbon dating',
   },
   i131: {
-    label: 'I-131',
+    label: 'Iodine-131',
+    name: 'Iodine-131',
+    daughterName: 'Xenon-131',
     parent: '¹³¹I',
     daughter: '¹³¹Xe',
     halfLife: 8.0,
@@ -38,16 +42,18 @@ const ISOTOPES = {
     note: 'Beta decay · used in medical thyroid treatment',
   },
   u238: {
-    label: 'U-238',
+    label: 'Uranium-238',
+    name: 'Uranium-238',
+    daughterName: 'Lead-206',
     parent: '²³⁸U',
     daughter: '²⁰⁶Pb',
     halfLife: 4.47,
-    unitShort: 'Gyr',
+    unitShort: 'billion yr',
     formatTime(v) {
-      return fmt(v, 2, 'Gyr');
+      return fmt(v, 2, 'billion yr');
     },
     formatAxis(v) {
-      return `${Math.round(v)} Gyr`;
+      return `${Math.round(v)}B yr`;
     },
     note: 'Alpha decay chain · dates ancient rocks',
   },
@@ -57,39 +63,57 @@ export default {
   id: 'nuclear',
   title: 'The atomic nucleus',
   field: 'physics',
+  simple: [
+    'Every atom has a tiny, heavy core called the nucleus, packed with protons and neutrons.',
+    'Some nuclei are unstable and break down at random, losing half of what is left every half-life.',
+    'Joining or splitting nuclei turns a tiny bit of mass into huge energy, powering the Sun and nuclear power.',
+  ],
   sections: [
     {
-      title: 'A speck holding almost everything',
-      body: `<p>Almost all of an atom is empty space occupied by electrons. Packed at the very centre sits the <span class="term">nucleus</span>: roughly one hundred-thousandth of the atom’s width, yet holding more than 99.9 % of its mass. If an atom were scaled up to the size of a football stadium, the nucleus would be about the size of a pea on the centre spot.</p>
-      <p>The nucleus is built from positively charged protons and uncharged neutrons. Because protons repel one another electrically, a nucleus ought to fly apart at once. What binds it together is the <span class="term">strong nuclear force</span> — an attraction far stronger than electric repulsion, but acting only over tiny distances of a few femtometres (10<sup>−15</sup> m). Neutrons help supply extra strong-force attraction without adding electric repulsion, acting as a kind of nuclear glue.</p>`,
+      title: 'A tiny, heavy core',
+      body: `<p>Pick up a stone and feel its weight. Almost all of that weight sits in tiny specks at the centres of its atoms. Nearly the whole atom is empty space filled by electrons, while more than 99.9 percent of its mass sits in the central <span class="term" data-def="The tiny, dense core at the centre of an atom, made of protons and neutrons.">nucleus</span>.</p>
+      <p>The nucleus is about one hundred-thousandth of the atom’s width. If you scaled an atom up to the size of a football stadium, the nucleus would be about the size of a pea on the centre spot.</p>
+      <p>Inside sit positively charged protons and uncharged neutrons. Positive charges push each other apart, so a nucleus ought to fly to pieces at once. What holds it together is the <span class="term" data-def="The powerful, short-range pull that binds protons and neutrons together inside a nucleus.">strong nuclear force</span>. It beats electric push easily, but only works when particles are almost touching. Neutrons add extra strong-force pull without adding electric push, acting as glue.</p>`,
     },
     {
-      title: 'Isotopes, random decay and half-life',
-      body: `<p>The number of protons decides which element an atom is (carbon always has 6), while the number of neutrons can vary, giving different <span class="term">isotopes</span> of the same element. Carbon-12 (6 neutrons) is completely stable; carbon-14 (8 neutrons) is unstable and eventually transforms into nitrogen-14 by emitting an electron (beta decay). Other heavy nuclei shed a cluster of two protons and two neutrons (alpha decay) or release high-energy gamma photons.</p>
-      <p>Quantum physics makes it impossible to predict when a single unstable nucleus will decay — it has no internal clock and does not age. Yet for a large crowd of nuclei, the average rate is rock-steady. In one <span class="term">half-life</span> (<em>t</em><sub>½</sub>), half of the remaining unstable nuclei decay; after two half-lives, a quarter remain; after three, an eighth. Iodine-131 has a half-life of about 8.0 days, carbon-14 about 5 730 years, and uranium-238 about 4.47 billion years.</p>`,
+      title: 'Unstable atoms and half-life',
+      body: `<p>Think of popcorn heating in a pan. You can never tell which kernel will pop next, yet the crowd pops at a steady pace. Unstable nuclei behave the same way.</p>
+      <p>The number of protons decides which element an atom is — carbon always has 6. The number of neutrons can vary, making different <span class="term" data-def="Versions of the same element with the same number of protons but different numbers of neutrons.">isotopes</span> of the same element. Carbon-12 (6 neutrons) is completely stable. Carbon-14 (8 neutrons) is unstable and eventually turns into nitrogen-14.</p>
+      <p>No one can predict when a single unstable nucleus will decay. It has no internal clock and does not age. In a big crowd, however, the average rate is rock-steady. In one <span class="term" data-def="The time it takes for half of the remaining unstable nuclei in a sample to decay.">half-life</span>, half of the remaining unstable nuclei decay. After two half-lives, a quarter remain; after three, an eighth.</p>
+      <p>Different isotopes decay at wildly different speeds. Iodine-131 has a half-life of about 8.0 days. Carbon-14 has a half-life of about 5 730 years, and uranium-238 about 4.47 billion years.</p>`,
     },
     {
-      title: 'Mass into energy: fission and fusion',
-      body: `<p>Weigh a helium nucleus carefully and you find a surprise: it weighs slightly less than the two protons and two neutrons it is made from. That missing mass has not vanished — it was released as energy when the particles bound tightly together, following Einstein’s equation <em>E</em> = <em>mc</em><sup>2</sup>. Because the speed of light squared (<em>c</em><sup>2</sup>) is enormous, even a tiny loss of mass liberates a vast amount of energy.</p>
+      title: 'Turning mass into energy',
+      body: `<p>Step into sunlight and feel the warmth on your skin. That energy comes from nuclei changing deep inside the Sun. Weigh a helium nucleus carefully and you find a surprise: it weighs slightly less than the two protons and two neutrons that build it.</p>
+      <p>That missing mass did not vanish. It was released as energy when those particles locked tightly together. Even a tiny loss of mass frees a vast amount of energy.</p>
       <ul>
-        <li><strong>Nuclear fusion</strong> joins light nuclei such as hydrogen into heavier ones like helium, releasing energy. Deep in the Sun’s core, fusion turns about 4 million tonnes of mass into radiant energy every second, powering sunlight and life on Earth.</li>
-        <li><strong>Nuclear fission</strong> splits very heavy nuclei such as uranium-235 when struck by a neutron, producing lighter fragments, extra neutrons that sustain a chain reaction, and heat used to spin turbines in nuclear power stations.</li>
+        <li><strong><span class="term" data-def="Joining light nuclei, such as hydrogen, into heavier ones like helium, which releases energy.">Nuclear fusion</span></strong> joins light nuclei such as hydrogen into heavier ones like helium. Deep in the Sun’s core, fusion turns about 4 million tonnes of mass into radiant energy every second, powering sunlight and life on Earth.</li>
+        <li><strong><span class="term" data-def="Splitting a very heavy nucleus, such as uranium-235, into lighter pieces when struck by a neutron.">Nuclear fission</span></strong> splits very heavy nuclei such as uranium-235 when a neutron strikes them. Splitting makes lighter fragments, extra neutrons that sustain a chain reaction, and heat used to spin turbines in nuclear power stations.</li>
       </ul>`,
     },
     {
-      title: 'How do we know?',
-      body: `<p>In 1896, Henri Becquerel discovered that uranium salts fogged photographic plates wrapped in black paper, and Marie and Pierre Curie isolated the intensely radioactive elements polonium and radium. In 1902 and 1903, Ernest Rutherford and Frederick Soddy proved that radioactive decay actually turns one element into another at a constant fractional rate. In 1909 Hans Geiger and Ernest Marsden, working under Rutherford, fired alpha particles at ultra-thin gold foil; almost all passed straight through, but roughly one in several thousand bounced sharply back. In 1911 Rutherford explained the result: almost all of the atom’s mass sits in a tiny, dense nucleus at its centre. In the late 1940s, Willard Libby turned carbon-14’s slow decay into radiocarbon dating (he used a half-life of about 5 570 years; today’s measured value is 5 730), letting archaeologists measure the age of ancient wood, bone and cloth.</p>`,
+      title: 'Decay types and E = mc²',
+      deeper: true,
+      body: `<p>The strong nuclear force reaches only a few femtometres (10<sup>−15</sup> m). When an unstable nucleus decays, it sheds particles or light to become steadier. Carbon-14 transforms into nitrogen-14 by emitting an electron (beta decay). Heavy nuclei can shed a cluster of two protons and two neutrons (alpha decay) or release high-energy gamma photons.</p>
+      <p>The link between missing mass and released energy is Albert Einstein’s equation <em>E</em> = <em>mc</em><sup>2</sup>. Because the speed of light squared (<em>c</em><sup>2</sup>) is enormous, even a tiny loss of mass releases huge energy. Quantum physics explains why decay is strictly random, while the half-life <em>t</em><sub>½</sub> fixes the crowd’s average rate.</p>`,
+    },
+    {
+      title: 'How we found out',
+      deeper: true,
+      body: `<p>In 1896, Henri Becquerel discovered that uranium salts fogged photographic plates wrapped in black paper, and Marie and Pierre Curie isolated the intensely radioactive elements polonium and radium. In 1902 and 1903, Ernest Rutherford and Frederick Soddy proved that radioactive decay actually turns one element into another at a constant fractional rate.</p>
+      <p>In 1909 Hans Geiger and Ernest Marsden, working under Rutherford, fired alpha particles at ultra-thin gold foil; almost all passed straight through, but roughly one in several thousand bounced sharply back. In 1911 Rutherford explained the result: almost all of the atom’s mass sits in a tiny, dense nucleus at its centre. In the late 1940s, Willard Libby turned carbon-14’s slow decay into radiocarbon dating (he used a half-life of about 5 570 years; today’s measured value is 5 730), letting archaeologists measure the age of ancient wood, bone and cloth.</p>`,
     },
     {
       title: 'What the lab leaves out',
+      deeper: true,
       body: `<p>The lab simulates at most 400 nuclei instead of the 10<sup>20</sup> or more found in a real sample, which is why you can see visible random jitter around the smooth exponential curve. It also models a single one-step decay to a stable daughter nucleus; real heavy elements such as uranium-238 pass through a whole chain of intermediate radioactive isotopes before ending at stable lead-206. Time is sped up by many orders of magnitude so you can watch days, millennia and billions of years unfold in seconds.</p>`,
     },
   ],
   everyday: [
-    'Sunlight starts as nuclear fusion in the Sun’s core, converting hydrogen into helium and turning about 4 million tonnes of mass into energy every second.',
-    'Archaeologists date ancient timber, textiles and fossils up to roughly 50 000 years old by measuring how much carbon-14 remains.',
-    'Hospitals use short-lived isotopes such as iodine-131 (half-life 8.0 days) for medical imaging and targeted thyroid treatments.',
-    'Traces of naturally radioactive potassium-40 sit inside bananas, soil and your own body, decaying harmlessly all the time.',
+    'Sunlight starts as nuclear fusion in the Sun’s core, turning about 4 million tonnes of mass into energy every second.',
+    'Archaeologists date ancient wood, cloth and fossils up to about 50 000 years old by measuring how much carbon-14 remains.',
+    'Hospitals use short-lived iodine-131 (half-life 8.0 days) for medical imaging and targeted thyroid treatments.',
+    'Tiny traces of naturally radioactive potassium-40 sit in bananas, soil and your own body, decaying harmlessly all the time.',
   ],
   misconception: {
     wrong: 'After two half-lives, a radioactive sample has completely disappeared.',
@@ -100,10 +124,11 @@ export default {
     meaning: 'The expected number of undecayed nuclei N(t) remaining from an initial sample N₀ after elapsed time t, where t½ is the isotope’s half-life.',
   },
   tryThis: [
-    'Watch the solid curve follow the dashed exponential: individual nuclei pop at random, yet the crowd stays close to the mathematical prediction.',
-    'Slide “Sample size” down to 25 and reset: with few nuclei, random chance makes the curve jagged and staircase-like. Raise it to 400 to watch the law of large numbers smooth it out.',
-    'Drag the half-life slider left and right to see the theoretical curve steepen or flatten immediately.',
-    'Switch between C-14, I-131 and U-238 and click “+1 half-life” twice to verify that roughly a quarter of the nuclei remain.',
+    'Click “+1 half-life” once. About half the dots turn hollow and the solid line drops near the ½ mark.',
+    'Click “+1 half-life” a second time. Roughly a quarter of the nuclei remain — it does not hit zero.',
+    'Slide “Sample size” down to 25 and watch the curve turn jagged. Raise it to 400 to watch it hug the smooth dashed line.',
+    'Drag the “Half-life” slider left and right to make the dashed curve steepen or flatten right away.',
+    'Switch between Carbon-14, Iodine-131 and Uranium-238 to see the same half-life pattern across days, thousands of years and billions of years.',
   ],
   sources: [
     { title: 'OpenStax University Physics Vol. 3, ch. 10 — Nuclear Physics', url: 'https://openstax.org/books/university-physics-volume-3/pages/10-introduction' },
@@ -206,7 +231,10 @@ export default {
 
     function drawGrid(ctx, L, c) {
       const iso = ISOTOPES[isoKey];
-      label(ctx, `${iso.parent} → ${iso.daughter} · ${totalN} nuclei`, L.gridX, L.gridY - 7, { color: c.muted, size: 11, weight: 600 });
+      const titleText = L.gridW > 220
+        ? `${iso.name} → ${iso.daughterName} · ${totalN} nuclei`
+        : `${iso.parent} → ${iso.daughter} · ${totalN} nuclei`;
+      label(ctx, titleText, L.gridX, L.gridY - 7, { color: c.muted, size: 11, weight: 600 });
 
       ctx.strokeStyle = c.rule;
       ctx.lineWidth = 1;
@@ -275,7 +303,7 @@ export default {
 
     function drawChart(ctx, L, c) {
       const iso = ISOTOPES[isoKey];
-      label(ctx, 'Remaining nuclei vs time (dashed = exact law)', L.plotX, L.plotY - 8, { color: c.muted, size: 11 });
+      label(ctx, 'Undecayed nuclei vs time (dashed = average)', L.plotX, L.plotY - 8, { color: c.muted, size: 11 });
 
       // Theoretical exponential curve
       const theory = [];
@@ -316,7 +344,7 @@ export default {
         ctx.fillStyle = c.muted;
         ctx.beginPath(); ctx.arc(xk, yk, 3, 0, TAU); ctx.fill();
         if (L.plotW > 180 || k <= 2) {
-          label(ctx, `${k}t½`, xk, L.plotY + L.plotH - 5, { color: c.muted, size: 11, align: 'center', font: 'mono' });
+          label(ctx, k === 1 && L.plotW > 220 ? '1 half-life' : `${k}×`, xk, L.plotY + L.plotH - 5, { color: c.muted, size: 11, align: 'center', font: 'mono' });
           label(ctx, fracs[k - 1], xk + 4, yk - 4, { color: c.muted, size: 11, font: 'mono' });
         }
       }
@@ -354,11 +382,11 @@ export default {
 
     // Controls
     lab.choice({
-      label: 'Isotope preset',
+      label: 'Isotope',
       options: [
-        { value: 'c14', label: 'C-14' },
-        { value: 'i131', label: 'I-131' },
-        { value: 'u238', label: 'U-238' },
+        { value: 'c14', label: 'Carbon-14' },
+        { value: 'i131', label: 'Iodine-131' },
+        { value: 'u238', label: 'Uranium-238' },
       ],
       value: isoKey,
       onChange: (v) => {
@@ -373,7 +401,7 @@ export default {
     const hlSlider = lab.slider({
       label: 'Half-life', min: 1.0, max: 10.0, step: 0.01, value: halfLife,
       format: (v) => ISOTOPES[isoKey].formatTime(v),
-      hint: 'Each preset scales time to that isotope’s real half-life.',
+      hint: 'Time for half of the remaining nuclei to decay.',
       onInput: (v) => {
         halfLife = v;
         updateReadouts();
@@ -382,8 +410,8 @@ export default {
     });
 
     lab.slider({
-      label: 'Sample size', min: 25, max: 400, step: 25, value: totalN, digits: 0,
-      hint: 'Small samples look jagged; large samples hug the exponential curve.',
+      label: 'Sample size', min: 25, max: 400, step: 25, value: totalN, digits: 0, unit: 'nuclei',
+      hint: 'Small samples look jagged; large samples follow the smooth dashed line.',
       onInput: (v) => {
         totalN = v;
         resetSample(true);
@@ -423,12 +451,12 @@ export default {
 
     const out = lab.readouts([
       { key: 'time', label: 'Elapsed time' },
-      { key: 'rem', label: 'Remaining' },
-      { key: 'exp', label: 'Expected by formula' },
+      { key: 'rem', label: 'Still undecayed' },
+      { key: 'exp', label: 'Average expected' },
       { key: 'hl', label: 'Half-lives passed' },
     ]);
 
-    lab.caption('Each dot is an unstable nucleus decaying at random. The solid curve counts survivors; the dashed curve is N₀ (½)^(t / t½).');
+    lab.caption('Each dot is an unstable nucleus decaying at random. The solid line counts how many are left; the dashed line shows the average drop by half each half-life.');
 
     resetSample(true);
     view.onResize = () => draw();

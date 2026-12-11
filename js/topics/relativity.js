@@ -18,59 +18,75 @@ export default {
   id: 'relativity',
   title: 'Space, time and the speed of light',
   field: 'physics',
+  simple: [
+    'Light always travels at the same top speed in empty space, no matter how fast you or the light source move.',
+    'Because light never speeds up or slows down, time ticks slower and lengths shrink for anything moving fast past you.',
+    'The effect is tiny at everyday speeds, but GPS satellites must correct for it or phone maps would drift every day.',
+  ],
   sections: [
     {
       title: 'One speed limit for everyone',
-      body: `<p>If you walk forward at 5 kilometres per hour inside a train travelling at 100 kilometres per hour, someone on the platform sees you moving at 105 kilometres per hour. Everyday speeds simply add together.</p>
-      <p>Light refuses to obey that rule. Whether you shine a torch from a parked car, a jet plane or a spacecraft racing at half the speed of light, every observer measuring that beam in a vacuum gets the exact same speed: <em>c</em> = 299 792 kilometres per second (about 3.00 × 10<sup>8</sup> metres per second). In 1905, Albert Einstein took that stubborn fact seriously and worked out what had to give way: space and time themselves.</p>`,
+      body: `<p>Walk forward at 5 kilometres per hour inside a train travelling at 100 kilometres per hour. Someone standing on the platform sees you moving at 105 kilometres per hour. Everyday speeds add together.</p>
+      <p>Light refuses to obey that rule. Shine a torch from a parked car, a jet plane or a spacecraft racing at half the speed of light. Every person who measures that beam in empty space gets the exact same speed: about 299 792 kilometres per second.</p>
+      <p>If light’s speed can never change, something else has to give way. That something is space and time themselves.</p>`,
     },
     {
       title: 'Why moving clocks run slow',
-      body: `<p>The lab above uses Einstein’s simplest thought experiment: a <span class="term">light clock</span>. A single pulse of light bounces back and forth between two parallel mirrors separated by a height <em>L</em>. Each bounce counts one tick.</p>
-      <p>For the stationary clock on Earth, the pulse travels straight up and down, covering distance <em>L</em> per tick at speed <em>c</em>. Now watch an identical clock gliding sideways at speed <em>v</em>. Because the mirrors move while the light is in flight, someone on Earth sees the pulse trace a longer diagonal zig-zag path. Light cannot speed up to compensate — its speed along that diagonal is still <em>c</em> — so each bounce must take longer.</p>
-      <p>Pythagoras’s theorem gives the exact slowdown factor, called the <span class="term">Lorentz factor</span>: <em>γ</em> = 1 / √(1 − <em>v</em><sup>2</sup>/<em>c</em><sup>2</sup>). At everyday speeds, <em>γ</em> is indistinguishable from 1. At 87 % of light speed, <em>γ</em> reaches 2, so the moving clock ticks at half speed. This <span class="term">time dilation</span> is not a flaw in the mirrors — every physical process on the ship, from atomic vibrations to heartbeats and ageing, slows by the exact same factor.</p>`,
+      body: `<p>Look at the lab above. Each clock is a <span class="term" data-def="An imaginary clock made of two parallel mirrors with a pulse of light bouncing back and forth between them.">light clock</span>: a pulse of light bouncing between two flat mirrors. Each bounce counts one tick.</p>
+      <p>In the stationary clock on Earth, the pulse goes straight up and down. Now watch an identical clock glide sideways on a fast spaceship. While the light is in flight, the mirrors move sideways too. From Earth, you see the pulse trace a longer diagonal zig-zag path.</p>
+      <p>Light cannot speed up to make up for the extra distance. Because it covers a longer path at the exact same speed, each bounce takes longer. At everyday speeds this slowdown is far too small to notice. At 87 percent of light speed, the moving clock runs at half speed.</p>
+      <p>This slowdown is called <span class="term" data-def="The slowing down of time on a moving object compared with a clock at rest.">time dilation</span>. It is not a flaw in the mirrors. Every process on the ship — atomic vibrations, heartbeats and ageing — slows down by the exact same amount.</p>`,
     },
     {
-      title: 'Shrinking lengths and E = mc²',
-      body: `<p>Time is not the only quantity that adjusts to keep <em>c</em> constant. An object moving past you is measured shorter along its direction of motion by the same factor <em>γ</em> — an effect called <span class="term">length contraction</span>. Its height perpendicular to the motion stays unchanged, which is why the two mirrors remain the same distance <em>L</em> apart.</p>
-      <p>The same equations show that accelerating a massive object closer to <em>c</em> demands more and more energy without bound, so nothing with mass can ever reach light speed. Out of this energy calculation fell the most famous equation in physics, <em>E</em> = <em>mc</em><sup>2</sup>: mass itself is a concentrated store of energy, tapped in nuclear reactors and in the core of the Sun.</p>`,
+      title: 'Shrinking lengths and a cosmic speed limit',
+      body: `<p>Time is not the only thing that bends to keep light’s speed constant. Any object moving past you also measures shorter along its direction of motion — an effect called <span class="term" data-def="The shortening of a moving object along its direction of travel, as measured by someone at rest.">length contraction</span>. Its height across the motion does not change, so the two mirrors stay the same distance apart.</p>
+      <p>Pushing anything with mass closer to light speed takes more and more energy without limit. Nothing with mass can ever reach the speed of light. That same energy link shows that mass itself is a concentrated store of energy, tapped in nuclear reactors and in the core of the Sun.</p>`,
     },
     {
-      title: 'Cosmic muons and GPS in your pocket',
-      body: `<p>Special relativity shows up far outside thought experiments:</p>
+      title: 'Where it shows up in real life',
+      body: `<p>This is not only about imaginary spaceships. Time dilation shows up in nature and in your pocket:</p>
       <ul>
-        <li><strong>Cosmic-ray muons</strong> — high-energy particles hitting the upper atmosphere create unstable particles called <span class="term">muons</span> about 10 to 15 kilometres above the ground. At rest, a muon decays in about 2.2 microseconds — enough time to travel only about 660 metres even near light speed. Yet about 10 000 of them reach every square metre at sea level each minute. Moving at roughly 0.995<em>c</em>, their internal clocks run about 10 times slower from Earth’s point of view, giving them time to complete the trip (and from the muon’s own point of view, the atmosphere is length-contracted to a thin layer).</li>
-        <li><strong>GPS navigation</strong> — GPS satellites orbit about 20 200 kilometres up at nearly 3.9 kilometres per second. Special relativity slows their onboard atomic clocks by about 7 microseconds per day compared with clocks on the ground. Meanwhile, weaker gravity up in orbit speeds them up by about 45 microseconds per day (an effect of Einstein’s 1915 <span class="term">general relativity</span>). That leaves a net gain of about 38 microseconds per day. Because light travels 300 metres in a single microsecond, ignoring relativity would cause GPS locations to drift by roughly 10 kilometres every day.</li>
+        <li><strong>Particles from space</strong> — High-energy particles hitting the upper atmosphere create unstable <span class="term" data-def="Tiny, short-lived particles created when high-energy space radiation hits Earth’s upper atmosphere.">muons</span> about 10 to 15 kilometres above the ground. At rest, a muon lasts about 2.2 microseconds — enough time to travel only about 660 metres even near light speed. Yet about 10 000 of them reach every square metre at sea level each minute. Moving at roughly 99.5 percent of light speed, their internal clocks run about 10 times slower from Earth’s view, giving them time to finish the trip. From the muon’s own view, the atmosphere shrinks to a thin layer.</li>
+        <li><strong>GPS in your phone</strong> — GPS satellites orbit about 20 200 kilometres up at nearly 3.9 kilometres per second. Their speed slows their atomic clocks by about 7 microseconds each day. Meanwhile, weaker gravity up in orbit speeds them up by about 45 microseconds each day — an effect of <span class="term" data-def="Einstein’s theory of gravity, showing that clocks tick slightly faster where gravity is weaker.">general relativity</span>. That leaves a net gain of about 38 microseconds per day. Because light travels 300 metres in a single microsecond, ignoring relativity would make GPS positions drift by roughly 10 kilometres every day.</li>
       </ul>`,
     },
     {
-      title: 'How do we know?',
-      body: `<p>In 1887, Albert Michelson and Edward Morley built a delicate optical interferometer to detect Earth’s motion through light’s supposed medium, and found no difference in light speed in any direction. After Einstein published special relativity in 1905, Bruno Rossi and David Hall measured cosmic-ray muon survival at different altitudes on Mount Evans and in Denver, Colorado, in 1940–41, and confirmed time dilation directly. In 1971, Joseph Hafele and Richard Keating flew caesium atomic clocks around the world on commercial jets and matched both special and general relativistic predictions. Today, particle accelerators and satellite navigation test relativity to many decimal places every day.</p>`,
+      title: 'The maths: Lorentz factor and E = mc²',
+      deeper: true,
+      body: `<p>In empty space, the speed of light is written <em>c</em> = 299 792 kilometres per second (about 3.00 × 10<sup>8</sup> metres per second). In the light clock, the mirrors sit a height <em>L</em> apart, so a stationary tick takes <em>L</em> / <em>c</em>. When the clock moves sideways at speed <em>v</em>, Pythagoras’s theorem on the diagonal light path gives the slowdown factor, called the <span class="term" data-def="The factor γ = 1 / √(1 − v²/c²) that sets how much moving clocks slow down and moving lengths shrink.">Lorentz factor</span>: <em>γ</em> = 1 / √(1 − <em>v</em><sup>2</sup>/<em>c</em><sup>2</sup>).</p>
+      <p>At everyday speeds, <em>γ</em> is indistinguishable from 1; at 87 % of light speed, <em>γ</em> reaches 2. Moving lengths shrink along the motion by the same factor <em>γ</em>. Out of the energy needed to accelerate a massive object came Einstein’s famous equation <em>E</em> = <em>mc</em><sup>2</sup>, linking mass directly to stored energy.</p>`,
+    },
+    {
+      title: 'How we found out',
+      deeper: true,
+      body: `<p>In 1887, Albert Michelson and Edward Morley built a delicate optical interferometer to detect Earth’s motion through light’s supposed medium, and found no difference in light speed in any direction. In 1905, Albert Einstein took that stubborn fact seriously and published special relativity, followed in 1915 by general relativity.</p>
+      <p>In 1940–41, Bruno Rossi and David Hall measured cosmic-ray muon survival at different altitudes on Mount Evans and in Denver, Colorado, confirming time dilation directly. In 1971, Joseph Hafele and Richard Keating flew caesium atomic clocks around the world on commercial jets and matched both special and general relativistic predictions. Today, particle accelerators and satellite navigation test relativity to many decimal places every day.</p>`,
     },
     {
       title: 'What the lab leaves out',
+      deeper: true,
       body: `<p>The lab shows special relativity in flat space for a clock moving at constant speed, without acceleration or gravity. It leaves out general relativity (the curved-spacetime effect responsible for the +45 µs/day gravitational clock shift on GPS satellites) and relativistic colour shifts (Doppler effect). It also draws both clocks from Earth’s viewpoint: from inside the spaceship, the ship’s own photon bounces straight up and down while Earth’s clock appears to zig-zag and run slow.</p>`,
     },
   ],
   everyday: [
-    'Your phone’s map stays accurate to a few metres only because GPS satellite clocks are tuned for a 38 microsecond per day relativistic offset.',
-    'Cosmic-ray muons pass through your hand right now because time dilation stretches their brief 2.2 microsecond lifetime.',
-    'Gold gets its yellow tint partly because inner electrons in heavy gold atoms move fast enough for relativity to shift the energies of light they absorb.',
+    'Your phone’s map stays accurate to a few metres only because GPS satellite clocks correct for a 38 microsecond per day shift.',
+    'Cosmic-ray muons pass through your hand right now because time dilation stretches their 2.2 microsecond lifetime.',
+    'Gold gets its yellow tint partly because inner electrons in heavy gold atoms move fast enough for relativity to shift the light they absorb.',
     'Hospital PET scanners detect pairs of gamma photons produced when antimatter electrons annihilate via E = mc².',
   ],
   misconception: {
     wrong: 'Time dilation is an optical illusion caused by light taking time to reach your eyes.',
-    right: 'Even after you subtract all light-travel delays, the moving clock genuinely ticks fewer times. Atomic clocks flown on aircraft and GPS satellites really do accumulate a different elapsed time.',
+    right: 'Even after you account for light-travel delays, the moving clock genuinely ticks fewer times. Atomic clocks flown on aircraft and GPS satellites really do record a different elapsed time.',
   },
   relation: {
     formula: '<i>γ</i> = 1 / √(1 − <i>v</i><sup>2</sup>/<i>c</i><sup>2</sup>)',
     meaning: 'The Lorentz factor γ compares elapsed time in the rest frame to elapsed time on a clock moving at speed v, where c ≈ 299 792 km/s is the speed of light in a vacuum.',
   },
   tryThis: [
-    'Set ship speed to 0.00 c. Both photons bounce in lockstep and γ equals 1.00.',
-    'Click “0.87 c (γ = 2)” and count bounces: the Earth clock completes two full ticks for every single tick on the spaceship.',
-    'Slide speed up to 0.99 c. Watch the diagonal light beam stretch nearly horizontal, the ship contract to 14 % of its rest width, and 10 Earth years shrink to about 1.4 years for the traveller.',
-    'Toggle “Show right triangle” to inspect the three sides L, vΔt and cΔt that link Pythagoras to γ.',
+    'Click “87% (half rate)” and count bounces. Earth’s clock finishes two full ticks for every single tick on the spaceship.',
+    'Drag “Ship speed” down to 0%. Both pulses bounce straight up and down in lockstep, with a slowdown factor of 1.00×.',
+    'Click “99% speed”. The diagonal beam flattens out, the ship shrinks to 14% width, and 10 Earth years shrink to about 1.4 years.',
+    'Switch “Show distance triangle” off and on to see how the longer diagonal path slows each bounce.',
   ],
   sources: [
     { title: 'OpenStax University Physics Vol. 3, ch. 5 — Relativity', url: 'https://openstax.org/books/university-physics-volume-3/pages/5-introduction' },
@@ -114,13 +130,13 @@ export default {
     }
 
     const speedCtl = lab.slider({
-      label: 'Ship speed (v)',
+      label: 'Ship speed',
       min: 0,
       max: 0.99,
       step: 0.01,
       value: beta,
-      format: (v) => `${v.toFixed(2)}\u2009c`,
-      hint: 'Fraction of the speed of light c (299 792 km/s).',
+      format: (v) => `${Math.round(v * 100)}%\u2009light speed`,
+      hint: '100% is the speed of light (299 792 km/s).',
       onInput: (v) => {
         beta = clamp(v, 0, 0.99);
         trail = [{ xL: shipPassX, yFrac: triangleWave(shipTicks) }];
@@ -130,7 +146,7 @@ export default {
     });
 
     lab.toggle({
-      label: 'Show right triangle (cΔt)',
+      label: 'Show distance triangle',
       value: showTriangle,
       onChange: (v) => {
         showTriangle = v;
@@ -139,9 +155,9 @@ export default {
     });
 
     lab.buttons([
-      { label: '0.60 c', onClick: () => speedCtl.set(0.60) },
-      { label: '0.87 c (2×)', onClick: () => speedCtl.set(0.87) },
-      { label: '0.99 c', onClick: () => speedCtl.set(0.99) },
+      { label: '60% speed', onClick: () => speedCtl.set(0.60) },
+      { label: '87% (half rate)', onClick: () => speedCtl.set(0.87) },
+      { label: '99% speed', onClick: () => speedCtl.set(0.99) },
       {
         label: 'Reset clocks',
         kind: 'primary',
@@ -154,14 +170,14 @@ export default {
     ]);
 
     const out = lab.readouts([
-      { key: 'gamma', label: 'Lorentz factor (γ)' },
-      { key: 'rate', label: 'Ship clock rate (1/γ)' },
+      { key: 'gamma', label: 'Slowdown factor' },
+      { key: 'rate', label: 'Ship clock speed' },
       { key: 'ticks', label: 'Ticks (Earth / ship)' },
-      { key: 'age', label: '10 Earth yrs → ship' },
-      { key: 'len', label: 'Ship length (1/γ)' },
+      { key: 'age', label: '10 Earth yr → ship' },
+      { key: 'len', label: 'Ship width' },
     ]);
 
-    lab.caption('Both photons travel at the exact same speed c. Drag across the moving track to change the spaceship’s speed.');
+    lab.caption('Both light pulses travel at the exact same speed. The moving pulse takes a longer zig-zag path, so the ship’s clock ticks slower. Drag across the track to change speed.');
 
     // Direct manipulation: drag horizontally on the moving track to scrub ship speed
     lab.drag(view, {
@@ -180,11 +196,11 @@ export default {
     function updateReadouts() {
       const g = gamma();
       const invG = 1 / g;
-      out.set('gamma', fmt(g, 2));
-      out.set('rate', `${fmt(invG * 100, 1)} %`);
+      out.set('gamma', `${fmt(g, 2)}×`);
+      out.set('rate', `${fmt(invG * 100, 1)}% of normal`);
       out.set('ticks', `${fmt(earthTicks, 1)} / ${fmt(shipTicks, 1)}`);
       out.set('age', fmt(10 * invG, 2, 'yr'));
-      out.set('len', `${fmt(invG * 100, 1)} %`);
+      out.set('len', `${fmt(invG * 100, 1)}% of rest`);
     }
 
     function drawClockMirrors(ctx, cx, topY, mirrorH, widthPx, restWidthPx, flash, c, showRestGhost) {
@@ -242,7 +258,7 @@ export default {
       // 1. EARTH CLOCK PANEL (top)
       const topLabelY = 18;
       const earthTop = topLabelY + 12;
-      label(ctx, 'Clock at rest (Earth frame)', padX, topLabelY, { color: c.muted, size: 11, weight: 600 });
+      label(ctx, 'Clock at rest (Earth)', padX, topLabelY, { color: c.muted, size: 11, weight: 600 });
       label(ctx, `Earth ticks: ${fmt(earthTicks, 1)}`, w - padX, topLabelY, { color: c.ink, size: 11, align: 'right', font: 'mono', weight: 600 });
 
       const earthPanelH = mirrorH + 22;
@@ -279,20 +295,20 @@ export default {
       ctx.moveTo(lx, eMirTop); ctx.lineTo(lx, eMirTop + mirrorH);
       ctx.moveTo(lx - 3, eMirTop + mirrorH); ctx.lineTo(lx + 3, eMirTop + mirrorH);
       ctx.stroke();
-      label(ctx, 'L', lx + 7, eMirTop + mirrorH / 2, { color: c.muted, size: 11, baseline: 'middle', weight: 600 });
+      label(ctx, 'Height', lx + 7, eMirTop + mirrorH / 2, { color: c.muted, size: 11, baseline: 'middle', weight: 600 });
 
       // Concise note inside right side of Earth panel
-      const noteX = lx + 26;
-      if (w - padX - noteX > 110) {
-        label(ctx, 'Photon distance per tick = L', noteX, eMirTop + mirrorH * 0.38, { color: c.ink, size: compact ? 11 : 12 });
-        label(ctx, 'Time per tick = L / c', noteX, eMirTop + mirrorH * 0.68, { color: c.muted, size: 11 });
+      const noteX = lx + 54;
+      if (w - padX - noteX > 130) {
+        label(ctx, 'Light goes straight up and down', noteX, eMirTop + mirrorH * 0.38, { color: c.ink, size: compact ? 11 : 12 });
+        label(ctx, 'Shortest path between the mirrors', noteX, eMirTop + mirrorH * 0.68, { color: c.muted, size: 11 });
       }
 
       // 2. MOVING SPACESHIP TRACK (middle)
       const shipLabelY = earthTop + earthPanelH + 22;
       const shipTop = shipLabelY + 11;
       const shipPanelH = mirrorH + 40;
-      label(ctx, `Moving clock (v = ${fmt(beta, 2)} c)`, padX, shipLabelY, { color: c.accent, size: 11, weight: 600 });
+      label(ctx, `Moving clock (${Math.round(beta * 100)}% of light speed)`, padX, shipLabelY, { color: c.accent, size: 11, weight: 600 });
       label(ctx, `Ship ticks: ${fmt(shipTicks, 1)}`, w - padX, shipLabelY, { color: c.accent, size: 11, align: 'right', font: 'mono', weight: 600 });
 
       ctx.fillStyle = c.paper;
@@ -384,16 +400,16 @@ export default {
         ctx.stroke();
 
         // Crisp side labels
-        label(ctx, 'L', tx0 - 8, (tyBot + tyTop) / 2, { color: c.accent, size: 11, align: 'right', baseline: 'middle', weight: 600 });
-        if (triW >= 36) {
-          label(ctx, 'vΔt', tx0 + triW / 2, tyTop - 5, { color: c.accent, size: 11, align: 'center', weight: 600 });
-          label(ctx, `cΔt = ${fmt(g, 2)} L`, tx0 + triW * 0.54 + 6, (tyBot + tyTop) / 2 + 8, { color: c.hot, size: 11, weight: 600 });
+        label(ctx, 'H', tx0 - 8, (tyBot + tyTop) / 2, { color: c.accent, size: 11, align: 'right', baseline: 'middle', weight: 600 });
+        if (triW >= 54) {
+          label(ctx, 'Ship moves', tx0 + triW / 2, tyTop - 5, { color: c.accent, size: 11, align: 'center', weight: 600 });
+          label(ctx, `${fmt(g, 2)}× longer path`, tx0 + triW * 0.54 + 6, (tyBot + tyTop) / 2 + 8, { color: c.hot, size: 11, weight: 600 });
         }
       }
       ctx.restore();
 
       // Track footer note
-      label(ctx, 'Dashed box = rest width · solid box = length-contracted ship', padX + innerW / 2, shipTop + shipPanelH - 7, { color: c.muted, size: 11, align: 'center' });
+      label(ctx, compact ? 'Dashed = rest width · solid = shrunken ship' : 'Dashed box = normal width · solid box = shrunken moving ship', padX + innerW / 2, shipTop + shipPanelH - 7, { color: c.muted, size: 11, align: 'center' });
 
       // 3. AGEING COMPARISON BARS (bottom)
       const barTop = shipTop + shipPanelH + 22;

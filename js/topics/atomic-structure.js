@@ -53,57 +53,71 @@ export default {
   id: 'atomic-structure',
   title: 'Inside the atom',
   field: 'chemistry',
+  simple: [
+    'Every atom is built from three tiny pieces: protons and neutrons in the centre, and electrons around the outside.',
+    'Protons decide which element it is, neutrons help hold the centre together, and outer electrons drive chemical reactions.',
+    'Everything around you — water, table salt, neon signs and your own body — comes from different counts of those three pieces.',
+  ],
   sections: [
     {
-      title: 'Three ingredients for all matter',
-      body: `<p>Every atom in your body, the chair under you and the air you breathe is built from the same three smaller particles: <span class="term">protons</span>, <span class="term">neutrons</span> and <span class="term">electrons</span>. Everything that separates gold from oxygen or carbon from neon comes down to how many of each are packed together.</p>
+      title: 'Three building blocks for everything',
+      body: `<p>Look around the room: air, wood, glass and your own skin feel nothing alike. Yet every atom in them is built from the same three smaller particles: <span class="term" data-def="A positively charged particle sitting in the central core of an atom.">protons</span>, <span class="term" data-def="An uncharged particle sitting alongside protons in the nucleus, with almost the same mass as a proton.">neutrons</span> and <span class="term" data-def="A tiny, negatively charged particle surrounding the nucleus — about 1 836 times lighter than a proton.">electrons</span>. Everything that separates gold from oxygen or carbon from neon comes down to how many of each are packed together.</p>
       <ul>
-        <li><strong>Protons</strong> sit in the central <span class="term">nucleus</span> and carry a positive electric charge (+1).</li>
-        <li><strong>Neutrons</strong> sit alongside protons in the nucleus and carry no electric charge (0). Each has almost the same mass as a proton.</li>
-        <li><strong>Electrons</strong> surround the nucleus and carry a negative charge (−1). An electron is about 1 836 times lighter than a proton.</li>
+        <li><strong>Protons</strong> sit in the central <span class="term" data-def="The tiny, dense core at the centre of an atom, made of protons and neutrons.">nucleus</span> and carry a positive electric charge.</li>
+        <li><strong>Neutrons</strong> sit beside the protons and carry no electric charge. Each has almost the same mass as a proton.</li>
+        <li><strong>Electrons</strong> surround the nucleus and carry a negative charge. An electron is about 1 836 times lighter than a proton.</li>
       </ul>
-      <p>The nucleus holds more than 99.9 percent of the atom’s mass, yet it is tiny — roughly 100 000 times narrower than the atom itself. If an atom were scaled up to the width of a football stadium, the nucleus would be about the size of a marble on the centre spot.</p>`,
+      <p>The nucleus holds more than 99.9 percent of the atom’s mass, yet it is about 100 000 times narrower than the atom. If you scaled an atom up to a football stadium, the nucleus would be about the size of a marble on the centre spot.</p>`,
     },
     {
-      title: 'Protons name the element, neutrons pick the isotope',
-      body: `<p>The number of protons is the <span class="term">atomic number</span> (<em>Z</em>), and it alone decides which element an atom is. Any atom with 6 protons is carbon; add one proton and it becomes nitrogen; remove one and it is boron.</p>
-      <p>Atoms of the same element can still carry different numbers of neutrons. These heavier or lighter versions are called <span class="term">isotopes</span>. Most carbon in nature has 6 protons and 6 neutrons, giving a <span class="term">mass number</span> of 12 (carbon-12). A small fraction has 7 neutrons (carbon-13), which is also stable, while carbon-14 has 8 neutrons and slowly decays radioactively.</p>
-      <p>Protons all repel one another electrically, so neutrons help glue the nucleus together through the strong nuclear force. Too few or too many neutrons for the proton count makes the nucleus unstable.</p>`,
+      title: 'Protons name the element, neutrons pick the version',
+      body: `<p>The number of protons is the <span class="term" data-def="The number of protons in an atom, which alone decides which element it is.">atomic number</span>, and it alone decides which element an atom is. Any atom with 6 protons is carbon. Add one proton and it becomes nitrogen; remove one and it is boron.</p>
+      <p>Atoms of the same element can still carry different numbers of neutrons. These lighter or heavier versions are called <span class="term" data-def="Versions of the same element that have the same number of protons but different numbers of neutrons.">isotopes</span>. Most carbon in nature has 6 protons and 6 neutrons, giving a <span class="term" data-def="The total number of protons and neutrons in an atom’s nucleus.">mass number</span> of 12 (carbon-12). A small share has 7 neutrons (carbon-13), which is also stable. Carbon-14 has 8 neutrons and slowly decays radioactively.</p>
+      <p>Because positive protons push one another apart electrically, neutrons help glue the nucleus together through the strong nuclear force. Too few or too many neutrons makes the nucleus unstable.</p>`,
     },
     {
-      title: 'Electrons decide charge and chemistry',
-      body: `<p>In a neutral atom, the number of negative electrons matches the number of positive protons, so the charges cancel. If an atom gains or loses electrons it becomes a charged <span class="term">ion</span>: losing an electron leaves a positive ion (such as Na<sup>+</sup>), and gaining one makes a negative ion (such as Cl<sup>−</sup>).</p>
-      <p>In a simple picture that works well for the first 18 elements, electrons fill concentric <span class="term">shells</span> from the inside out: up to 2 in the first shell, 8 in the second and 8 in the third. Only the outermost electrons meet neighbouring atoms, so they govern almost all chemical reactions. Elements with a full outer shell — helium (2), neon (2, 8) and argon (2, 8, 8) — barely react at all.</p>`,
+      title: 'Electrons set charge and chemistry',
+      body: `<p>In a neutral atom, the number of negative electrons matches the number of positive protons, so the charges cancel. If an atom gains or loses electrons, it becomes a charged <span class="term" data-def="An atom that has gained or lost electrons, leaving it with an overall positive or negative electric charge.">ion</span>. Losing an electron leaves a positive ion, like sodium in table salt; gaining one makes a negative ion, like chloride.</p>
+      <p>For the first 18 elements, a simple picture works well: electrons fill layered <span class="term" data-def="Layers around a nucleus that hold set numbers of electrons, filling from the inside out.">shells</span> from the inside out. The first shell holds up to 2 electrons, the second up to 8, and the third up to 8.</p>
+      <p>Only the outermost electrons meet neighbouring atoms, so they govern almost all chemical reactions. Elements with a full outer shell — helium (2), neon (2, 8) and argon (2, 8, 8) — barely react at all.</p>`,
     },
     {
-      title: 'How do we know?',
+      title: 'Symbols and shorthand',
+      deeper: true,
+      body: `<p>Chemists write the atomic number as <em>Z</em> (protons) and the mass number as <em>A</em> = <em>Z</em> + <em>N</em> (protons plus neutrons). Each proton carries a charge of +1, each neutron 0, and each electron −1.</p>
+      <p>When an atom becomes an ion, its net charge is written as a superscript after the symbol: a sodium atom that loses one electron becomes Na<sup>+</sup>, and a chlorine atom that gains one becomes Cl<sup>−</sup>.</p>`,
+    },
+    {
+      title: 'How we found out',
+      deeper: true,
       body: `<p>For a century after John Dalton’s atomic theory, atoms were thought to be indivisible. In 1897 J. J. Thomson studied glowing beams inside glass vacuum tubes and showed they were streams of negatively charged particles — electrons — chipped off atoms.</p>
       <p>In 1909 Hans Geiger and Ernest Marsden, working with Ernest Rutherford, fired fast positively charged alpha particles at a sheet of gold foil only a few hundred atoms thick. Almost all passed straight through, yet about one in 8 000 bounced back. In 1911 Rutherford concluded that the positive charge and mass must be concentrated in a tiny, dense core. Niels Bohr then proposed electron shells in 1913 to explain atomic light, and James Chadwick identified the uncharged neutron in 1932.</p>`,
     },
     {
       title: 'What the lab leaves out',
+      deeper: true,
       body: `<p>To make the nucleus visible, the diagram draws it tens of thousands of times too wide compared with the electron shells. Real electrons do not travel in neat flat circles like miniature planets; quantum mechanics describes them as three-dimensional probability clouds called orbitals. The simple 2, 8, 8 shell pattern also grows more intricate past element 18, and real radioactive decay happens at random with a characteristic half-life rather than merely quivering in place.</p>`,
     },
   ],
   everyday: [
-    'Table salt is made of sodium ions (Na<sup>+</sup>, one electron short) locked together with chloride ions (Cl<sup>−</sup>, one extra electron).',
+    'Table salt is made of positive sodium ions (one electron short) locked with negative chloride ions (one extra electron).',
     'Radiocarbon dating measures the slow decay of unstable carbon-14 (6 protons, 8 neutrons) to find the age of ancient wood and bone.',
-    'Neon signs glow without burning up because neon’s full outer shell of 8 electrons keeps it chemically unreactive.',
+    'Neon signs glow without burning up because neon’s full outer shell of 8 electrons keeps it unreactive.',
     'Heavy water used in some nuclear reactors replaces ordinary hydrogen-1 with deuterium (hydrogen-2, carrying one neutron).',
   ],
   misconception: {
     wrong: 'Electrons orbit the nucleus on fixed circular tracks like tiny planets around the Sun.',
-    right: 'Shell rings are a convenient counting diagram. Real electrons occupy fuzzy, three-dimensional regions of probability called orbitals.',
+    right: 'Shell rings are a handy counting diagram. Real electrons occupy fuzzy, three-dimensional regions of probability called orbitals.',
   },
   relation: {
     formula: '<i>A</i> = <i>Z</i> + <i>N</i>',
     meaning: 'The mass number A equals the number of protons Z (which identifies the element) plus the number of neutrons N. Net charge equals Z minus the number of electrons.',
   },
   tryThis: [
-    'Start from carbon-12 and add two neutrons to make carbon-14. Watch the stability badge switch to unstable and the nucleus quiver.',
-    'Add one proton to carbon-12. The element immediately changes from carbon to nitrogen, and the atom becomes a +1 ion.',
-    'Click “Na⁺” and compare its electron shells (2, 8) with neutral neon (10 protons, 10 electrons).',
-    'Drag a proton, neutron or electron straight from the bottom tray onto the atom, or drag an outer electron away to ionise it.',
+    'Click “+ Proton” once. Carbon turns into nitrogen right away, and the atom becomes a +1 ion.',
+    'Click “Carbon-14” to add two extra neutrons. Watch the badge switch to Unstable and the nucleus start to shake.',
+    'Click “Sodium ion” and look at its electron shells (2, 8). It matches the full shells of neutral neon (10 protons, 10 electrons).',
+    'Drag a proton, neutron or electron from the bottom tray onto the atom, or drag an outer electron away to remove it.',
   ],
   sources: [
     { title: 'OpenStax Chemistry 2e, ch. 2 — Atoms, molecules and ions', url: 'https://openstax.org/books/chemistry-2e/pages/2-introduction' },
@@ -153,8 +167,8 @@ export default {
 
     const out = lab.readouts([
       { key: 'element', label: 'Element' },
-      { key: 'mass', label: 'Mass number (A)' },
-      { key: 'charge', label: 'Net charge' },
+      { key: 'mass', label: 'Mass number' },
+      { key: 'charge', label: 'Electric charge' },
       { key: 'stability', label: 'Nucleus' },
       { key: 'shells', label: 'Electron shells' },
     ]);
@@ -173,12 +187,12 @@ export default {
     ]);
     lab.buttons([
       { label: 'Neutral', onClick: () => setCounts(protons, neutrons, protons) },
-      { label: 'C-14', onClick: () => setCounts(6, 8, 6) },
-      { label: 'Na⁺', onClick: () => setCounts(11, 12, 10) },
-      { label: 'O-16', onClick: () => setCounts(8, 8, 8) },
+      { label: 'Carbon-14', onClick: () => setCounts(6, 8, 6) },
+      { label: 'Sodium ion', onClick: () => setCounts(11, 12, 10) },
+      { label: 'Oxygen-16', onClick: () => setCounts(8, 8, 8) },
     ]);
     lab.toggle({
-      label: 'Label shells (2, 8, 8)',
+      label: 'Show shell counts (2, 8, 8)',
       value: showShellLabels,
       onChange: (v) => { showShellLabels = v; draw(); },
     });
@@ -192,13 +206,13 @@ export default {
       const stable = isStable();
       const shells = shellCounts(electrons);
       out.set('element', `${el.name} (${el.symbol})`);
-      out.set('mass', `${mass} (${protons}p + ${neutrons}n)`);
+      out.set('mass', `${mass} (${protons} protons + ${neutrons} neutrons)`);
       const ionKind = charge === 0 ? 'neutral' : charge > 0 ? 'positive ion' : 'negative ion';
       out.set('charge', `${chargeText(charge)} (${ionKind})`);
       out.set('stability', stable ? 'Stable isotope' : 'Unstable (radioactive)');
       out.set('shells', shells.length ? shells.join(', ') : '0');
       caption.set(
-        `${el.name}-${mass}${charge ? ` (${el.symbol}${chargeSup(charge)})` : ''}: ` +
+        `Showing ${el.name}-${mass}${charge ? ` (${el.symbol}${chargeSup(charge)})` : ''}: ` +
         `${protons} proton${protons === 1 ? '' : 's'}, ${neutrons} neutron${neutrons === 1 ? '' : 's'}, ` +
         `${electrons} electron${electrons === 1 ? '' : 's'}. Drag particles from the bottom tray or use the buttons.`
       );
