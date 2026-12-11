@@ -113,6 +113,33 @@ export default {
     'Click Add spoonful several times and check Total mass. It rises by the exact weight added, whether dissolved or not.',
     'Switch Substance to Table salt and drag Water temperature from 0 °C to 100 °C. Salt’s limit barely moves.',
   ],
+  predict: {
+    question: 'The beaker holds 100 g of water. You stir in a 25 g spoonful of sugar and it all dissolves. What does the scale read?',
+    options: ['100 g, since the sugar has disappeared', '125 g, the water plus the sugar', 'A little under 125 g, as some sugar is lost'],
+    answer: 1,
+    check: 'With Substance on Sugar, click “Empty”, then “Add spoonful (+25 g)” once, and read “Total mass (scale)”.',
+    explain: 'The scale reads 125 g. The sugar breaks into single molecules spread between the water molecules, so you cannot see it, but all of its mass is still there.',
+  },
+  quiz: [
+    {
+      q: 'You shake a jar of oil and water hard, then set it down. Within minutes they separate into two layers. Why?',
+      options: ['Oil is too thick to spread through water', 'Water molecules cling together and push the oil out', 'The jar was not shaken hard enough'],
+      answer: 1,
+      why: 'Water molecules have slightly charged ends and pull strongly on each other. Balanced, uncharged oil molecules cannot join in, so the water squeezes them into their own layer.',
+    },
+    {
+      q: 'An open bottle of sparkling water goes flat faster on a warm table than in the fridge. Why?',
+      options: ['Warm water holds less dissolved gas', 'Heat burns up the gas in the drink', 'The bottle leaks more when it is warm'],
+      answer: 0,
+      why: 'Gases dissolve less well in warm water than in cold. As the drink warms, gas comes out of the water as bubbles and escapes, leaving it flat.',
+    },
+    {
+      q: 'A ship at sea needs fresh drinking water. How can the crew get it from seawater?',
+      options: ['Pour it through fine filter paper', 'Let it stand until the salt sinks', 'Boil it and cool the steam back into water'],
+      answer: 2,
+      why: 'Dissolved salt is spread out as single particles, so it slips through filters and never settles. Boiling sends off pure water as steam, which cools back into fresh water.',
+    },
+  ],
   sources: [
     { title: 'OpenStax Chemistry 2e, ch. 11 — Solutions and Colloids', url: 'https://openstax.org/books/chemistry-2e/pages/11-introduction' },
     { title: 'OpenStax Chemistry 2e, ch. 3 — Composition of Substances and Solutions', url: 'https://openstax.org/books/chemistry-2e/pages/3-introduction' },

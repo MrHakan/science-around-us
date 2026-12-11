@@ -91,6 +91,33 @@ export default {
     'Switch to Lens mode and drag the red object arrow closer to the lens. Watch the upside-down real image grow and move away.',
     'Drag the object inside the focus F. The outgoing rays spread out and form an upright, magnified virtual image.',
   ],
+  predict: {
+    question: 'A ray of light travels from glass into air. You tilt it more and more slanted, past 42°. What happens to the light?',
+    options: ['Some always escapes, bent a little more', 'All of it reflects back into the glass', 'It passes straight out without bending'],
+    answer: 1,
+    check: 'Set Top material to Glass and Bottom material to Air, then drag Incoming angle past 42°.',
+    explain: 'Past the critical angle of about 42°, no light leaves the glass. The Bent ray readout says none, and every bit reflects back inside, as in optical fibres.',
+  },
+  quiz: [
+    {
+      q: 'You switch off the only lamp in a windowless room and can no longer see the book on the table. Why?',
+      options: ['No light bounces off the book into your eyes', 'Your eyes send out less light in the dark', 'The book soaks up the light it was holding'],
+      answer: 0,
+      why: 'You see a thing only when light from it, or bounced off it, enters your eyes. With the lamp off, nothing bounces off the page, so nothing reaches you.',
+    },
+    {
+      q: 'From the edge of a swimming pool, the water looks about 1 metre deep. It is deeper. Why does it look shallower?',
+      options: ['The water magnifies the tiles on the bottom', 'Light from the bottom bends as it leaves the water', 'Ripples on the surface squash the view'],
+      answer: 1,
+      why: 'Light from the pool floor bends at the surface as it passes into air. Your eyes trace it back along a straight line, so the floor seems higher than it really is.',
+    },
+    {
+      q: 'Your friend reads a phone screen easily, but distant road signs look blurry. Which kind of glasses lens helps?',
+      options: ['A lens thicker in the middle', 'A flat tinted lens that cuts glare', 'A lens thinner in the middle'],
+      answer: 2,
+      why: 'Distant things blur when the eye focuses light slightly in front of the retina. A diverging lens, thinner in the middle, spreads the light a little so the focus lands on the retina.',
+    },
+  ],
   sources: [
     { title: 'OpenStax University Physics Vol. 3, ch. 1 — The Nature of Light', url: 'https://openstax.org/books/university-physics-volume-3/pages/1-introduction' },
     { title: 'OpenStax University Physics Vol. 3, ch. 2 — Geometric Optics and Image Formation', url: 'https://openstax.org/books/university-physics-volume-3/pages/2-introduction' },
@@ -252,6 +279,13 @@ export default {
           const d = clamp((geom.cx - x) / geom.pxPerCm, 4, 34);
           objSlider.set(Math.round(d * 2) / 2);
         }
+      },
+      keys: () => {
+        if (mode === 'bend') {
+          const t1 = angleDeg * DEG;
+          return [{ item: 'ray', x: geom.cx - Math.sin(t1) * geom.rayR, y: geom.cy - Math.cos(t1) * geom.rayR, label: 'start of the incoming light ray' }];
+        }
+        return [{ item: 'obj', x: geom.objX, y: (geom.objTopY + geom.objBaseY) / 2, label: 'red object arrow (left and right)' }];
       },
     });
 

@@ -120,6 +120,33 @@ export default {
     'Switch to “Square–cube” and drag the side length from 1× to 3×: area jumps to 9× while volume jumps to 27×.',
     'Watch the surface-to-volume bar drop as the cube grows — that is why small animals lose heat faster.',
   ],
+  predict: {
+    question: 'In the Square–cube view, you double the cube’s side length from 1× to 2×. How many times heavier does the cube get?',
+    options: ['Twice as heavy', 'Four times as heavy', 'Eight times as heavy'],
+    answer: 2,
+    check: 'Switch “Explore” to Square–cube, drag Side length to 2× and read “Volume & weight (L³)”.',
+    explain: 'Volume and weight grow eight times, because length, width and height all double. Surface area grows only four times, so each bit of volume gets half as much surface.',
+  },
+  quiz: [
+    {
+      q: 'You count one number every second, day and night. Roughly how long until you reach a billion?',
+      options: ['About 12 days', 'About 32 years', 'About 3 years'],
+      answer: 1,
+      why: 'A billion is a thousand millions. A million seconds is about 11.6 days, so a billion seconds is about 31.7 years.',
+    },
+    {
+      q: 'Under a microscope, a red blood cell lies next to a human hair. How do their widths compare?',
+      options: ['The cell is wider than the hair', 'They are about the same width', 'The hair is about ten times wider'],
+      answer: 2,
+      why: 'A hair is about 50 to 100 micrometres wide, while a red blood cell is about 7 to 8 micrometres across. The hair is roughly ten times wider.',
+    },
+    {
+      q: 'A mouse eats almost all day, while a whale needs far less food for its size. Why?',
+      options: ['It has lots of skin for its size, so it loses heat fast', 'Its stomach is too small to hold a full meal', 'Small animals run around more than big ones'],
+      answer: 0,
+      why: 'Heat escapes through skin. A mouse has a lot of surface for its small volume, so it loses heat quickly and must keep eating. A whale has far less surface per tonne.',
+    },
+  ],
   sources: [
     { title: 'OpenStax University Physics Vol. 1, ch. 1 — Units and Measurement', url: 'https://openstax.org/books/university-physics-volume-1/pages/1-introduction' },
     { title: 'BIPM — Measurement Units (the SI)', url: 'https://www.bipm.org/en/measurement-units' },

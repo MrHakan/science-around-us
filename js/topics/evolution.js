@@ -82,6 +82,33 @@ export default {
     'Drag “Bird hunting strength” down to 0%. Survival becomes pure chance, so the average shade wanders instead of tracking the bark.',
     'Set “Mutation rate” to 0% once the moths look uniform, then click “Pollution” — without variety, evolution stalls.',
   ],
+  predict: {
+    question: 'The bark turns dark with soot. Over the next generations the moths get darker too. How does that happen?',
+    options: ['Each moth slowly darkens its own wings', 'Darker moths survive and leave more young', 'Newborn moths take on the colour of the bark'],
+    answer: 1,
+    check: 'Click “Pollution”, then “+10 generations”, and compare “Average moth shade” before and after.',
+    explain: 'No moth changes colour during its life. Birds find pale moths on dark bark more easily, so dark moths leave more young and the average shade climbs.',
+  },
+  quiz: [
+    {
+      q: 'An antibiotic that once cured an infection stops working. What most likely happened?',
+      options: ['Your body got used to the medicine', 'A few resistant bacteria survived and multiplied', 'The bacteria learned to dodge the medicine'],
+      answer: 1,
+      why: 'Among millions of bacteria, a few carry a change that lets them survive the drug. With their rivals gone, they multiply until the drug no longer works. Your body did not change.',
+    },
+    {
+      q: 'A frog lays thousands of eggs every spring, yet the number of frogs in the pond stays about the same. Why?',
+      options: ['Most young die before they can breed', 'The frogs lay fewer eggs the next year', 'Most young frogs leave to find new ponds'],
+      answer: 0,
+      why: 'More young are born than the pond can feed or shelter, so most die early. The ones whose traits fit slightly better are more likely to survive and breed.',
+    },
+    {
+      q: 'A storm sweeps across a tiny island and kills most of its beetles, whichever happen to be in its path. What happens to the beetles’ traits?',
+      options: ['Only the strongest beetles come through', 'The mix of traits stays exactly as before', 'The mix of traits shifts by pure chance'],
+      answer: 2,
+      why: 'When survival is down to luck, the mix of traits changes by chance rather than by fit. Biologists call this genetic drift, and it matters most in small populations.',
+    },
+  ],
   sources: [
     { title: 'OpenStax Biology 2e, ch. 18 — Evolution and the Origin of Species', url: 'https://openstax.org/books/biology-2e/pages/18-introduction' },
     { title: 'OpenStax Biology 2e, ch. 19 — The Evolution of Populations', url: 'https://openstax.org/books/biology-2e/pages/19-introduction' },

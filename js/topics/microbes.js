@@ -102,6 +102,33 @@ export default {
     'Drag Temperature above 50 °C and watch the heat kill the cells so the curve drops.',
     'Reset to 37 °C, switch on “Log scale”, and click “Add antibiotic”. Most cells die, then the rare resistant cells multiply and take over.',
   ],
+  predict: {
+    question: 'Bacteria in the flask are doubling fast at body temperature. You move the flask into a fridge at 4 °C. What happens to them?',
+    options: ['The cold kills them all', 'They stop growing but stay alive', 'They keep growing just as fast'],
+    answer: 1,
+    check: 'Click “Fridge (4 °C)” and watch the curve and the “Live bacteria” readout.',
+    explain: 'The curve goes flat and the count holds steady. Cold slows bacteria to a crawl without killing them, so they start growing again once the food warms up.',
+  },
+  quiz: [
+    {
+      q: 'You have a bad cold and ask your doctor for antibiotics. Why will they not help?',
+      options: ['A cold is too mild for strong medicine', 'Colds are caused by viruses, which have no cells', 'Antibiotics take weeks to start working'],
+      answer: 1,
+      why: 'Colds are caused by viruses. Antibiotics attack bacterial parts such as cell walls, and viruses have no cells or walls of their own, so the drug has nothing to hit.',
+    },
+    {
+      q: 'Cooked rice sits on a warm counter. One bacterium on it doubles every 20 minutes. Roughly how many could there be after seven hours?',
+      options: ['About 21 cells', 'About 2 000 cells', 'About 2 million cells'],
+      answer: 2,
+      why: 'Seven hours holds 21 doublings: 2, 4, 8, 16 and on. That exponential growth turns one cell into about two million, which is why rice left out overnight can spoil.',
+    },
+    {
+      q: 'Your gut is home to trillions of bacteria. What are most of them doing there?',
+      options: ['Digesting plant fibre and making vitamin K', 'Waiting for a chance to make you ill', 'Nothing, since they are leftovers from meals'],
+      answer: 0,
+      why: 'Most gut bacteria are helpful. They break down plant fibre that your own body cannot digest, and they make nutrients such as vitamin K.',
+    },
+  ],
   sources: [
     { title: 'OpenStax Microbiology, ch. 1 — An Invisible World', url: 'https://openstax.org/books/microbiology/pages/1-introduction' },
     { title: 'OpenStax Biology 2e, ch. 22 — Prokaryotes: Bacteria and Archaea', url: 'https://openstax.org/books/biology-2e/pages/22-introduction' },
