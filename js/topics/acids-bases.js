@@ -100,55 +100,75 @@ export default {
   id: 'acids-bases',
   title: 'Acids, bases and pH',
   field: 'chemistry',
+  simple: [
+    'Acids give away tiny hydrogen ions in water, while bases take them up.',
+    'The pH scale runs from 0 to 14 with pure water at 7, and every single step means ten times more or fewer hydrogen ions.',
+    'From lemon juice and stomach acid to blood, soap and seawater, small pH shifts can make a huge difference.',
+  ],
   sections: [
     {
       title: 'Proton givers and proton takers',
-      body: `<p>Sour lemon juice and slippery soap feel like opposites for a simple atomic reason. Under the <span class="term">Brønsted–Lowry</span> definition proposed independently by Johannes Brønsted and Thomas Lowry in 1923, an <span class="term">acid</span> is a molecule or ion that donates a hydrogen ion (H<sup>+</sup> — a single bare proton), and a <span class="term">base</span> is one that accepts it.</p>
-      <p>In water, a bare proton never floats alone for long. It immediately latches onto a water molecule to form a <span class="term">hydronium ion</span> (H<sub>3</sub>O<sup>+</sup>). When an acid dissolves in water it boosts the number of H<sub>3</sub>O<sup>+</sup> ions; when a base dissolves it pulls protons away from water, leaving behind extra <span class="term">hydroxide ions</span> (OH<sup>−</sup>).</p>`,
+      body: `<p>Sour lemon juice and slippery soap feel like opposites. Inside the water, they really are chemical opposites.</p>
+      <p>An <span class="term" data-def="A substance that gives away hydrogen ions (single bare protons) when dissolved in water.">acid</span> is a substance that donates a hydrogen ion — a single bare proton. A <span class="term" data-def="A substance that accepts hydrogen ions, taking them away from acids or from water.">base</span> is a substance that accepts it.</p>
+      <p>In water, a loose proton never floats alone for long. It quickly sticks onto a water molecule. Dissolving an acid boosts the number of these extra-proton water ions. Dissolving a base pulls protons off water molecules instead, leaving behind extra oxygen-hydrogen partners.</p>
+      <p>Even pure water holds a tiny, equal trace of both kinds because water molecules occasionally swap protons with one another. Push one kind up, and the other drops in lockstep.</p>`,
     },
     {
-      title: 'Water’s quiet balance and the logarithmic pH scale',
-      body: `<p>Even completely pure water contains a tiny trace of both ions because water molecules occasionally swap protons with one another: 2 H<sub>2</sub>O ⇌ H<sub>3</sub>O<sup>+</sup> + OH<sup>−</sup>. At 25 °C, the product of their concentrations is always fixed at <em>K</em><sub>w</sub> = [H<sub>3</sub>O<sup>+</sup>][OH<sup>−</sup>] = 10<sup>−14</sup>. In pure water they sit equal at 10<sup>−7</sup> moles per litre each. Push one up and equilibrium pushes the other down in lockstep.</p>
-      <p>Because ion concentrations span fourteen orders of magnitude, chemists use the <span class="term">pH</span> scale: pH = −log<sub>10</sub>[H<sub>3</sub>O<sup>+</sup>]. Pure water sits at 7 (neutral), acids sit below 7 and bases above 7. Every single step on the scale is a factor of ten: lemon juice at pH 2 has ten times more hydrogen ions than vinegar at pH 3, and 100 000 times more than pure water at pH 7.</p>`,
+      title: 'Each pH step is ten times',
+      body: `<p>Hydrogen-ion levels stretch across fourteen powers of ten from strong acid to strong base. To keep those huge swings readable, scientists use the <span class="term" data-def="A 0-to-14 scale measuring how acidic or basic a water solution is; each whole unit is a tenfold change in hydrogen ions.">pH</span> scale.</p>
+      <p>Pure water sits at 7, which is neutral. Acids sit below 7, and bases sit above 7.</p>
+      <p>Every whole step on the scale is a factor of ten. Lemon juice at pH 2 has ten times more hydrogen ions than vinegar at pH 3. It has 100 000 times more than pure water at pH 7.</p>
+      <p>Everyday liquids span almost the whole scale. Car battery acid sits around 0 to 1, stomach acid at 1.5 to 3.5, lemon juice near 2 and black coffee around 5. Human blood is held tightly between 7.35 and 7.45, surface seawater sits near 8.1, baking soda solution around 8.3 and household bleach near 12.5.</p>`,
     },
     {
-      title: 'Everyday pH, neutralisation and indicators',
-      body: `<p>Common liquids stretch across almost the entire scale: car battery acid sits around pH 0–1, stomach acid at 1.5–3.5, lemon juice near 2 and black coffee around 5. Pure water is 7, human blood is buffered tightly between 7.35 and 7.45, surface seawater sits near 8.1, baking soda solution around 8.3 and household bleach near 12.5.</p>
-      <p>Mix an acid with a base and they undergo <span class="term">neutralisation</span>: H<sub>3</sub>O<sup>+</sup> and OH<sup>−</sup> combine back into plain water (leaving behind a dissolved salt). In a <span class="term">titration</span>, adding a measured stream of base drop by drop barely nudges the pH at first, then triggers a dramatic vertical leap right at the equivalence point where the last drops of acid are consumed. Colour-changing dyes called <span class="term">indicators</span> — weak acids whose protonated and deprotonated molecules absorb different colours of light — let you see that jump by eye.</p>`,
+      title: 'Cancelling out and reading colour',
+      body: `<p>Mix an acid with a base and they undergo <span class="term" data-def="A reaction between an acid and a base that cancels their acidity and makes water and a salt.">neutralisation</span>. The acid ions and base ions combine back into plain water, leaving behind a dissolved salt.</p>
+      <p>In a <span class="term" data-def="Slowly adding a measured base drop by drop to an acid (or vice versa) to find the exact point where they cancel out.">titration</span>, adding a measured base drop by drop barely nudges the pH at first. Right as the last drops of acid are used up, the pH leaps sharply upward.</p>
+      <p>Colour-changing dyes called <span class="term" data-def="A dye that changes colour at different pH values, letting you see acidity by eye.">indicators</span> let you watch that jump by eye. Their molecules absorb different colours of light when they hold a proton versus when they let it go.</p>`,
     },
     {
       title: 'Why a 0.1 pH drop matters in the oceans',
-      body: `<p>Because pH is logarithmic, a seemingly tiny shift hides a large chemical change. Since the start of the industrial revolution, Earth’s oceans have absorbed a substantial share of the carbon dioxide released by burning fossil fuels. Dissolved CO<sub>2</sub> reacts with water to form carbonic acid, lowering average surface seawater pH from about 8.2 to about 8.1.</p>
-      <p>A drop of 0.1 looks small on paper, yet 10<sup>0.1</sup> is about 1.26 — meaning surface seawater already holds roughly 30 % more hydrogen ions than it did two centuries ago. Those extra protons bind to carbonate ions that corals, oysters and microscopic plankton need to build calcium carbonate shells.</p>`,
+      body: `<p>Because each step on the pH scale multiplies by ten, a small-looking shift hides a big chemical change. Since the start of the industrial revolution, Earth’s oceans have absorbed a substantial share of the carbon dioxide released by burning fossil fuels.</p>
+      <p>Dissolved carbon dioxide reacts with water to form carbonic acid. That has lowered average surface seawater pH from about 8.2 to about 8.1.</p>
+      <p>A drop of 0.1 looks tiny on paper, yet surface seawater already holds roughly 30 percent more hydrogen ions than it did two centuries ago. Those extra protons bind to carbonate ions that corals, oysters and microscopic plankton need to build calcium carbonate shells.</p>`,
     },
     {
-      title: 'How do we know?',
-      body: `<p>Danish chemist Søren Sørensen introduced the pH scale in 1909 at the Carlsberg Laboratory in Copenhagen while working out how acidity controls enzymes during brewing. In 1934, Arnold Beckman built the first practical glass-electrode pH meter for a colleague testing lemon juice, replacing slow indicator strips with an electrical voltage directly proportional to pH. Today, open-ocean monitoring stations measure both dissolved CO<sub>2</sub> and pH year after year, directly tracking ocean acidification in real time.</p>`,
+      title: 'The ions and the log scale',
+      deeper: true,
+      body: `<p>Under the <span class="term" data-def="The 1923 definition describing acids as proton (H⁺) donors and bases as proton acceptors.">Brønsted–Lowry</span> definition, a bare proton (H<sup>+</sup>) in water attaches to H<sub>2</sub>O to form a <span class="term" data-def="A water molecule holding an extra proton (H₃O⁺), increased whenever an acid dissolves in water.">hydronium ion</span> (H<sub>3</sub>O<sup>+</sup>), while a base removes a proton from water to leave a <span class="term" data-def="A negatively charged oxygen-hydrogen ion (OH⁻) left behind when water loses a proton.">hydroxide ion</span> (OH<sup>−</sup>).</p>
+      <p>Pure water self-ionises via 2 H<sub>2</sub>O ⇌ H<sub>3</sub>O<sup>+</sup> + OH<sup>−</sup>. At 25 °C, <em>K</em><sub>w</sub> = [H<sub>3</sub>O<sup>+</sup>][OH<sup>−</sup>] = 10<sup>−14</sup>, so pure water holds 10<sup>−7</sup> moles per litre of each ion. Because pH = −log<sub>10</sub>[H<sub>3</sub>O<sup>+</sup>], a 0.1 drop multiplies [H<sub>3</sub>O<sup>+</sup>] by 10<sup>0.1</sup> ≈ 1.26 — roughly 30 % more hydrogen ions. Indicators are weak acids whose protonated and deprotonated forms absorb different wavelengths of light.</p>`,
+    },
+    {
+      title: 'How we found out',
+      deeper: true,
+      body: `<p>Danish chemist Søren Sørensen introduced the pH scale in 1909 at the Carlsberg Laboratory in Copenhagen while working out how acidity controls enzymes during brewing. In 1923, Johannes Brønsted and Thomas Lowry independently defined acids as proton donors and bases as proton acceptors.</p>
+      <p>In 1934, Arnold Beckman built the first practical glass-electrode pH meter for a colleague testing lemon juice, replacing slow indicator strips with an electrical voltage directly proportional to pH. Today, open-ocean monitoring stations measure both dissolved CO<sub>2</sub> and pH year after year, directly tracking ocean acidification in real time.</p>`,
     },
     {
       title: 'What the lab leaves out',
+      deeper: true,
       body: `<p>No screen can draw 10<sup>14</sup> ions to scale, so the beaker shows an illustrative balance of H<sub>3</sub>O<sup>+</sup> and OH<sup>−</sup> particles while the bar chart beside it displays the exact powers of ten. The titration model assumes ideal dilute solutions at 25 °C, ignores carbon dioxide dissolving from room air, and covers only monoprotic acids (one H<sup>+</sup> per molecule) rather than multi-step acids such as citric or sulfuric acid.</p>`,
     },
   ],
   everyday: [
-    'Antacid tablets contain mild bases (such as calcium carbonate) that neutralise excess stomach acid.',
+    'Antacid tablets contain mild bases, such as calcium carbonate, that neutralise excess stomach acid.',
     'Red cabbage juice is a natural indicator: it turns pink in vinegar, purple in water and blue-green in baking soda.',
-    'Baking soda reacts with acidic buttermilk or lemon juice to release CO₂ bubbles that make pancakes rise.',
-    'Even a 0.1 drop in ocean pH means about 30 % more H⁺ ions because every unit on the pH scale is a factor of ten.',
+    'Baking soda reacts with acidic buttermilk or lemon juice to release carbon dioxide bubbles that make pancakes rise.',
+    'Even a 0.1 drop in ocean pH means about 30 percent more hydrogen ions because every unit on the pH scale is a factor of ten.',
   ],
   misconception: {
-    wrong: 'A solution at pH 3 is only slightly more acidic than one at pH 5, and basic solutions contain no H⁺ ions at all.',
-    right: 'Because pH is logarithmic, pH 3 has 100 times more H₃O⁺ ions than pH 5. And water’s equilibrium guarantees that even strong bases still contain a tiny trace of H₃O⁺.',
+    wrong: 'A solution at pH 3 is only slightly more acidic than one at pH 5, and basic solutions contain no hydrogen ions at all.',
+    right: 'Because every pH step is tenfold, pH 3 has 100 times more hydrogen ions than pH 5. And water’s balance means even strong bases still hold a tiny trace of hydrogen ions.',
   },
   relation: {
     formula: 'pH = −log<sub>10</sub>[H<sub>3</sub>O<sup>+</sup>], &ensp; [H<sub>3</sub>O<sup>+</sup>][OH<sup>−</sup>] = 10<sup>−14</sup>',
     meaning: 'Brackets denote concentration in moles per litre (M). At 25 °C, pH + pOH always equals 14.',
   },
   tryThis: [
-    'Drag the pH pointer from 7 down to 2 and watch [H₃O⁺] jump five powers of ten while [OH⁻] drops five.',
-    'Click “Seawater (8.1)” and note how close blood (7.4), water (7) and seawater sit near the middle.',
-    'Switch to “Titration” and add NaOH from 0 to 50 mL to watch pH leap steeply across 25.0 mL.',
-    'Compare “Strong (HCl)” with “Weak (vinegar)” to see the buffer plateau near pH 4.74 and equivalence at pH 8.7.',
+    'Click “Lemon (2)” or drag the pH pointer from 7 to 2. Watch acid ions jump five powers of ten while base ions drop five.',
+    'Click “Seawater (8.1)” and see how close pure water (7), blood (7.4) and seawater sit near the middle.',
+    'Switch to “Titration” and drag “Base added” from 0 to 50 mL to watch pH leap steeply across 25.0 mL.',
+    'Compare “Strong (HCl)” with “Weak (vinegar)” to see the flat buffer zone near pH 4.74 and the match point at pH 8.7.',
   ],
   sources: [
     { title: 'OpenStax Chemistry 2e, ch. 14 — Acid-Base Equilibria', url: 'https://openstax.org/books/chemistry-2e/pages/14-introduction' },
@@ -215,14 +235,14 @@ export default {
     });
 
     const baseSlider = lab.slider({
-      label: '0.10 M NaOH added',
+      label: 'Base added (NaOH)',
       min: 0,
       max: 50,
       step: 0.5,
       value: baseVol,
       digits: 1,
       unit: 'mL',
-      hint: 'Titrating 25.0 mL of 0.10 M acid.',
+      hint: 'Adding 0.10 M base to 25.0 mL of 0.10 M acid.',
       onInput: (v) => {
         if (v > baseVol) dropAnim = 1;
         baseVol = clamp(v, 0, 50);
@@ -248,7 +268,7 @@ export default {
 
     lab.buttons([
       {
-        label: '+1 mL NaOH',
+        label: '+1 mL base',
         kind: 'primary',
         onClick: () => {
           mode = 'titration';
@@ -294,12 +314,12 @@ export default {
 
     const out = lab.readouts([
       { key: 'ph', label: 'pH' },
-      { key: 'h', label: '[H₃O⁺]' },
-      { key: 'oh', label: '[OH⁻]' },
-      { key: 'ind', label: 'Indicator / note' },
+      { key: 'h', label: 'Acid ions (H₃O⁺)' },
+      { key: 'oh', label: 'Base ions (OH⁻)' },
+      { key: 'ind', label: 'Dye colour / match' },
     ]);
 
-    const cap = lab.caption('Drag along the pH bar or use the slider. Each pH unit changes the hydrogen-ion concentration tenfold.');
+    const cap = lab.caption('Drag along the colour scale or move the pH slider. Every pH step multiplies hydrogen ions by ten.');
 
     function closestEveryday(val) {
       let best = EVERYDAY[0], dist = 99;
@@ -320,15 +340,15 @@ export default {
       if (mode === 'scale') {
         const near = closestEveryday(cur);
         out.set('ind', near ? `${indicatorName(cur)} · ${near}` : indicatorName(cur));
-        cap.set('Drag along the universal-indicator bar or adjust the pH slider. The beaker shows ion balance; the bar chart shows true powers of ten.');
+        cap.set('Drag along the colour scale or adjust the pH slider. The beaker shows the balance of ions; the bars show exact powers of ten.');
       } else {
         let note = indicatorName(cur);
-        if (Math.abs(baseVol - 25) <= 0.5) note += ' · equivalence point';
-        else if (acidType === 'weak' && baseVol >= 5 && baseVol <= 20) note += ' · buffer region';
+        if (Math.abs(baseVol - 25) <= 0.5) note += ' · match point';
+        else if (acidType === 'weak' && baseVol >= 5 && baseVol <= 20) note += ' · buffer zone';
         else if (baseVol < 25) note += ' · excess acid';
         else note += ' · excess base';
         out.set('ind', note);
-        cap.set('Titrating 25.0 mL of 0.10 M acid with 0.10 M NaOH. Drag across the curve or add base to watch the equivalence-point jump.');
+        cap.set('Adding 0.10 M base drop by drop to 25.0 mL of 0.10 M acid. Drag across the curve to watch the sudden jump at 25 mL.');
       }
     }
 
@@ -367,7 +387,7 @@ export default {
       const cur = pH;
 
       // 1. Top: Universal indicator pH ruler (0 to 14)
-      label(ctx, 'Universal indicator pH scale (drag marker)', pad, 20, { color: c.muted, size: 11, weight: 600 });
+      label(ctx, 'Indicator colour scale · pH 0 to 14 (drag pointer)', pad, 20, { color: c.muted, size: 11, weight: 600 });
       const barX = pad + 4;
       const barY = 30;
       const barW = w - (pad + 4) * 2;
@@ -464,7 +484,7 @@ export default {
       const liqTop = by + bh * 0.16;
       const liqH = bh - (liqTop - by);
 
-      label(ctx, 'Solution + indicator', pad, lowerTop + 4, { color: c.muted, size: 11, weight: 600 });
+      label(ctx, 'Beaker + colour dye', pad, lowerTop + 4, { color: c.muted, size: 11, weight: 600 });
 
       // Solution fill tinted with universal indicator
       ctx.save();
@@ -510,13 +530,13 @@ export default {
       // Legend under beaker
       const legY = by + bh + 15;
       ctx.beginPath(); ctx.arc(bx + 4, legY - 3, 3.8, 0, TAU); ctx.fillStyle = c.hot; ctx.fill();
-      label(ctx, 'H₃O⁺', bx + 12, legY, { color: c.muted, size: 11, font: 'mono' });
-      const midLx = bx + (narrow ? 56 : 68);
+      label(ctx, narrow ? 'H₃O⁺' : 'Acid (H₃O⁺)', bx + 12, legY, { color: c.muted, size: 11 });
+      const midLx = bx + (narrow ? 56 : 92);
       ctx.beginPath(); ctx.arc(midLx, legY - 3, 3.8, 0, TAU); ctx.fillStyle = c.cold; ctx.fill();
-      label(ctx, 'OH⁻', midLx + 8, legY, { color: c.muted, size: 11, font: 'mono' });
+      label(ctx, narrow ? 'OH⁻' : 'Base (OH⁻)', midLx + 8, legY, { color: c.muted, size: 11 });
 
       // Right: Logarithmic concentration bars (exact 10^-14 to 10^0 M)
-      label(ctx, 'True concentration (log₁₀ scale)', chartX, lowerTop + 4, { color: c.muted, size: 11, weight: 600 });
+      label(ctx, narrow ? 'Real level (powers of 10)' : 'Real concentration (powers of 10, mol/L)', chartX, lowerTop + 4, { color: c.muted, size: 11, weight: 600 });
 
       const logLeft = chartX + 42;
       const logRight = chartX + chartW - 8;
@@ -552,8 +572,8 @@ export default {
       ctx.fillRect(ohX, logTop + logH - ohBarH, colW, ohBarH);
 
       // Bar labels
-      label(ctx, '[H₃O⁺]', hX + colW / 2, logTop + logH + 15, { color: c.hot, size: 11, align: 'center', font: 'mono', weight: 600 });
-      label(ctx, '[OH⁻]', ohX + colW / 2, logTop + logH + 15, { color: c.cold, size: 11, align: 'center', font: 'mono', weight: 600 });
+      label(ctx, narrow ? 'H₃O⁺' : 'Acid H₃O⁺', hX + colW / 2, logTop + logH + 15, { color: c.hot, size: 11, align: 'center', weight: 600 });
+      label(ctx, narrow ? 'OH⁻' : 'Base OH⁻', ohX + colW / 2, logTop + logH + 15, { color: c.cold, size: 11, align: 'center', weight: 600 });
     }
 
     function drawTitrationMode(ctx, w, h, c) {
@@ -569,7 +589,7 @@ export default {
 
       // 1. Burette and flask
       const cx = pad + leftW / 2;
-      label(ctx, '0.10 M NaOH', cx, 20, { color: c.muted, size: 11, align: 'center', weight: 600 });
+      label(ctx, 'Base (NaOH)', cx, 20, { color: c.muted, size: 11, align: 'center', weight: 600 });
 
       // Burette tube
       const burTop = 28;
@@ -644,7 +664,7 @@ export default {
         font: 'mono',
         weight: 700,
       });
-      label(ctx, acidType === 'strong' ? '25 mL HCl' : '25 mL CH₃COOH', cx, flaskTop + flaskH + 32, {
+      label(ctx, acidType === 'strong' ? '25 mL strong acid' : '25 mL vinegar', cx, flaskTop + flaskH + 32, {
         color: c.muted,
         size: 11,
         align: 'center',
@@ -657,7 +677,7 @@ export default {
       const pH = h - 68;
       plotRect = { x: pX, y: pY, w: pW, h: pH };
 
-      label(ctx, `Titration curve · ${acidType === 'strong' ? 'Strong acid' : 'Weak acid (pKₐ 4.74)'}`, pX, 20, {
+      label(ctx, `pH curve · ${acidType === 'strong' ? 'Strong acid (HCl)' : 'Weak acid (vinegar)'}`, pX, 20, {
         color: c.muted,
         size: 11,
         weight: 600,
@@ -682,7 +702,7 @@ export default {
           { data: fullCurve, color: c.faint, width: 1.4, dash: [4, 4] },
           { data: tracedCurve, color: c.accent, width: 2.4 },
         ],
-        xlabel: 'NaOH added (mL)',
+        xlabel: 'Base added (mL)',
         c,
         grid: 7,
       });
@@ -711,7 +731,7 @@ export default {
       ctx.arc(eqX, eqY, 4, 0, TAU);
       ctx.fillStyle = c.good;
       ctx.fill();
-      label(ctx, `eq. pH ${fmt(eqPH, 1)}`, eqX + 6, eqY + 4, { color: c.good, size: 11, weight: 600 });
+      label(ctx, `match pH ${fmt(eqPH, 1)}`, eqX + 6, eqY + 4, { color: c.good, size: 11, weight: 600 });
 
       // Half-equivalence buffer marker for weak acid
       if (acidType === 'weak') {
@@ -720,7 +740,7 @@ export default {
         ctx.arc(bx, by, 3.5, 0, TAU);
         ctx.fillStyle = c.muted;
         ctx.fill();
-        label(ctx, 'buffer (pKₐ)', bx, by - 8, { color: c.muted, size: 11, align: 'center' });
+        label(ctx, 'buffer zone', bx, by - 8, { color: c.muted, size: 11, align: 'center' });
       }
 
       // Current point dot coloured with universal indicator

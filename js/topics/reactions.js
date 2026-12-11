@@ -106,59 +106,74 @@ export default {
   id: 'reactions',
   title: 'Reactions rearrange atoms',
   field: 'chemistry',
+  simple: [
+    'In a chemical reaction, atoms break old links and join into new combinations, making new substances.',
+    'No atom is ever created or lost, so the total mass before and after a reaction stays exactly the same.',
+    'Burning fuel, rusting iron, baking bread and turning food into energy are all atoms swapping partners.',
+  ],
   sections: [
     {
       title: 'Atoms change partners, never vanish',
-      body: `<p>Strike a match, bake bread or leave an iron nail in the rain and the material in front of you turns into something with completely different properties. In a <span class="term">chemical reaction</span>, the bonds holding starting substances (<span class="term">reactants</span>) break and the atoms re-link into new substances (<span class="term">products</span>). That separates a chemical change from a physical one such as melting ice, where water molecules keep their internal bonds intact and merely loosen their grip on one another.</p>
-      <p>Through all of that rearranging, the atoms themselves survive unchanged. Every carbon, hydrogen, oxygen or iron atom that enters a reaction must come out the other side. Nothing is conjured from nothing, and nothing disappears.</p>`,
+      body: `<p>Strike a match, bake bread or leave an iron nail in the rain. What you end up with looks and acts completely differently from what you started with.</p>
+      <p>In a <span class="term" data-def="A process where bonds between atoms break and the atoms join into new substances.">chemical reaction</span>, the links holding the starting substances break. Those starting substances are called <span class="term" data-def="The starting substances that enter a chemical reaction.">reactants</span>. Their atoms link up in new ways to form new substances called <span class="term" data-def="The new substances made by a chemical reaction.">products</span>.</p>
+      <p>Melting ice is different. Each water molecule keeps its internal links and only loosens its grip on its neighbours. That is a physical change, not a chemical reaction.</p>
+      <p>Through every chemical reaction, the atoms themselves survive unchanged. Every carbon, hydrogen, oxygen or iron atom that enters must come out on the other side. Nothing appears from nothing, and nothing vanishes.</p>`,
     },
     {
-      title: 'Conservation of mass',
-      body: `<p>Because atoms are neither created nor destroyed, the total mass of the products always equals the total mass of the reactants. This rule is the <span class="term">law of conservation of mass</span>. Everyday experience can hide it when gases slip in or out unnoticed. A campfire log turns into a light heap of ash only because most of its carbon and hydrogen floated away as invisible carbon dioxide and water vapour. Conversely, a rusting iron beam grows heavier because oxygen atoms from the air have chemically bonded onto the metal.</p>`,
+      title: 'Why the total weight stays the same',
+      body: `<p>Because no atom is created or destroyed, the products always weigh the exact same amount as the reactants. Scientists call this the <span class="term" data-def="The rule that total mass never changes in a chemical reaction because every atom is kept.">law of conservation of mass</span>.</p>
+      <p>Everyday life can hide this rule when invisible gases drift in or out. A campfire log turns into a light heap of ash only because most of its carbon and hydrogen floated away as carbon dioxide gas and water vapour.</p>
+      <p>Rusting hides the rule in the opposite way. An iron beam grows heavier as it rusts because oxygen atoms from the air have bonded onto the metal.</p>`,
     },
     {
-      title: 'Coefficients versus subscripts',
-      body: `<p>A chemical equation is atom bookkeeping. Writing H<sub>2</sub> + O<sub>2</sub> → H<sub>2</sub>O names the ingredients and the product, yet the count is off: two oxygen atoms enter on the left, while only one appears on the right. To balance the books, you adjust the <span class="term">coefficients</span> — the whole numbers placed in front of each formula to say how many molecules take part. Putting 2 in front of H<sub>2</sub> and H<sub>2</sub>O gives 2 H<sub>2</sub> + O<sub>2</sub> → 2 H<sub>2</sub>O: four hydrogens and two oxygens on both sides.</p>
-      <p>What you may never alter are the small <span class="term">subscripts</span> inside a formula. Changing H<sub>2</sub>O to H<sub>2</sub>O<sub>2</sub> balances the oxygen count on paper, yet it turns drinking water into hydrogen peroxide, a corrosive bleach. Subscripts define which molecule you have; coefficients count how many of them react.</p>`,
+      title: 'Counting whole molecules, not changing them',
+      body: `<p>A chemical equation is atom bookkeeping. The left side lists the reactants, the right side lists the products, and every kind of atom must match in number on both sides.</p>
+      <p>To make the counts match, you only change how many whole molecules take part. The whole number placed in front of a molecule is a <span class="term" data-def="A whole number written in front of a chemical formula to show how many molecules take part.">coefficient</span>. Two hydrogen molecules plus one oxygen molecule make two water molecules: four hydrogens and two oxygens on each side.</p>
+      <p>You may never change the small <span class="term" data-def="A small number inside a chemical formula showing how many atoms of each kind are built into one molecule.">subscript</span> numbers inside a formula. Adding a second oxygen atom inside a water molecule does not balance water — it turns drinking water into hydrogen peroxide, a harsh bleach.</p>
+      <p>This same atom bookkeeping describes burning gas on a stove, iron turning to rust, making nitrogen fertiliser and the cycle of photosynthesis and breathing that powers living things.</p>`,
     },
     {
-      title: 'Five reactions that run the world',
-      body: `<p>A handful of equations account for much of the chemistry around us:</p>
+      title: 'Five key reactions written out',
+      deeper: true,
+      body: `<p>Writing H<sub>2</sub> + O<sub>2</sub> → H<sub>2</sub>O names the ingredients and the product, yet two oxygen atoms enter while only one appears on the right. Adjusting coefficients gives 2 H<sub>2</sub> + O<sub>2</sub> → 2 H<sub>2</sub>O. Changing the subscript to H<sub>2</sub>O<sub>2</sub> would instead produce hydrogen peroxide, a corrosive bleach.</p>
       <ul>
-        <li><strong>Combustion</strong> — burning natural gas (CH<sub>4</sub> + 2 O<sub>2</sub> → CO<sub>2</sub> + 2 H<sub>2</sub>O) or propane in a stove rearranges fuel and oxygen into carbon dioxide and steam while releasing heat.</li>
+        <li><strong>Combustion</strong> — burning natural gas (CH<sub>4</sub> + 2 O<sub>2</sub> → CO<sub>2</sub> + 2 H<sub>2</sub>O) or propane (C<sub>3</sub>H<sub>8</sub> + 5 O<sub>2</sub> → 3 CO<sub>2</sub> + 4 H<sub>2</sub>O) in a stove rearranges fuel and oxygen into carbon dioxide and steam while releasing heat.</li>
         <li><strong>Rusting</strong> — iron slowly combines with oxygen (4 Fe + 3 O<sub>2</sub> → 2 Fe<sub>2</sub>O<sub>3</sub>, sped up by water and salt) into flaky iron oxide.</li>
         <li><strong>The Haber process</strong> — nitrogen from air and hydrogen react to make ammonia (N<sub>2</sub> + 3 H<sub>2</sub> → 2 NH<sub>3</sub>), the basis of modern nitrogen fertiliser.</li>
-        <li><strong>Photosynthesis and respiration</strong> — plants assemble six CO<sub>2</sub> and six H<sub>2</sub>O molecules into one glucose sugar and six O<sub>2</sub>; animals and plants run the exact reverse equation to release usable energy.</li>
+        <li><strong>Photosynthesis and respiration</strong> — plants assemble six CO<sub>2</sub> and six H<sub>2</sub>O molecules into one glucose sugar (C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>) and six O<sub>2</sub>; animals and plants run the exact reverse equation to release usable energy.</li>
       </ul>`,
     },
     {
-      title: 'How do we know?',
-      body: `<p>In the 1770s and 1780s, Antoine Lavoisier heated tin, mercury and phosphorus inside tightly sealed glass flasks and weighed the entire apparatus on precision balances before and after. Even when a shiny metal turned into a dull powder, the total weight stayed unchanged to the limits of his scales, overturning the older idea that burning released a weightless substance called phlogiston. Lavoisier published the principle in his 1789 <em>Traité Élémentaire de Chimie</em>. Fifteen years later, John Dalton showed that elements combine in simple whole-number mass ratios, turning atom bookkeeping into the modern chemical equation.</p>`,
+      title: 'How we found out',
+      deeper: true,
+      body: `<p>In the 1770s and 1780s, Antoine Lavoisier heated tin, mercury and phosphorus inside tightly sealed glass flasks and weighed the entire apparatus on precision balances before and after. Even when a shiny metal turned into a dull powder, the total weight stayed unchanged to the limits of his scales, overturning the older idea that burning released a weightless substance called phlogiston.</p>
+      <p>Lavoisier published the principle in his 1789 <em>Traité Élémentaire de Chimie</em>. Fifteen years later, John Dalton showed that elements combine in simple whole-number mass ratios, turning atom bookkeeping into the modern chemical equation.</p>`,
     },
     {
       title: 'What the lab leaves out',
+      deeper: true,
       body: `<p>A balanced equation records only the starting and ending inventory. It does not tell you how fast a reaction proceeds, whether it needs a spark or a catalyst to get going, whether it releases or absorbs heat, or whether it stops halfway in equilibrium. The molecule drawings are flat, simplified pictograms rather than true three-dimensional shapes, and rusting in the real world involves water to form hydrated iron oxides rather than dry Fe<sub>2</sub>O<sub>3</sub> alone.</p>`,
     },
   ],
   everyday: [
-    'A candle seems to burn away to nothing, yet its wax plus the oxygen it takes from the air turns into an equal mass of carbon dioxide and water vapour — several times heavier than the wax alone.',
-    'An iron skillet left wet gains a tiny amount of weight as oxygen atoms from the air bond into rust.',
+    'A candle seems to burn away to nothing, yet its wax plus oxygen from the air turns into an equal mass of carbon dioxide and water vapour — several times heavier than the wax alone.',
+    'A wet iron skillet gains a tiny amount of weight as oxygen atoms from the air bond into rust.',
     'Baking soda and vinegar fizz because their atoms reshuffle into carbon dioxide gas, water and a dissolved salt.',
-    'Every breath you exhale carries carbon atoms that were part of your last meal, rearranged into CO<sub>2</sub>.',
+    'Every breath you exhale carries carbon atoms from your last meal, rearranged into carbon dioxide.',
   ],
   misconception: {
     wrong: 'Burning a log destroys matter, which is why only a small pile of ash is left behind.',
-    right: 'No atoms are destroyed. If you trapped all the smoke, carbon dioxide and water vapour along with the ash, their combined mass would equal the log plus the oxygen used from the air.',
+    right: 'No atoms are destroyed. If you trapped all the smoke, carbon dioxide and water vapour with the ash, their combined mass would equal the log plus the oxygen used from the air.',
   },
   relation: {
     formula: '∑ <i>m</i><sub>reactants</sub> = ∑ <i>m</i><sub>products</sub>',
     meaning: 'The total mass — and the count of every element’s atoms — before a reaction equals the total after it.',
   },
   tryThis: [
-    'Start with Water (H₂ + O₂ → H₂O): set H₂O to 2 to match oxygen, then H₂ to 2 to match hydrogen.',
-    'Switch to Rust (Fe + O₂ → Fe₂O₃) and double Fe₂O₃ first to handle the odd oxygen count.',
-    'Balance Propane or Photosynthesis until green check marks appear on every element row.',
-    'Double every balanced coefficient: atoms still match, though chemists reduce to the smallest whole numbers.',
+    'Start on Water: raise H₂O (product) to 2 to match oxygen, then raise H₂ to 2 to match hydrogen.',
+    'Choose Rust and set Fe₂O₃ to 2 first to make oxygen even, then match iron and oxygen.',
+    'Try Propane or Photosynthesis until a green check mark appears on every row of the atom count.',
+    'Double every number in a balanced reaction: atoms still match, though chemists use the smallest whole numbers.',
   ],
   sources: [
     { title: 'OpenStax Chemistry 2e, ch. 4 — Stoichiometry of Chemical Reactions', url: 'https://openstax.org/books/chemistry-2e/pages/4-introduction' },
@@ -262,12 +277,12 @@ export default {
 
     const out = lab.readouts([
       { key: 'status', label: 'Balance' },
-      { key: 'reactants', label: 'Reactant atoms' },
-      { key: 'products', label: 'Product atoms' },
-      { key: 'context', label: 'Process' },
+      { key: 'reactants', label: 'Atoms before' },
+      { key: 'products', label: 'Atoms after' },
+      { key: 'context', label: 'Reaction' },
     ]);
 
-    const cap = lab.caption('Adjust the coefficients so every element has the same atom count on both sides. Tap any molecule box to add one.');
+    const cap = lab.caption('Change how many molecules sit on each side until every atom count matches. Tap any box to add one.');
 
     function syncControls() {
       const rx = currentRx();
@@ -290,16 +305,16 @@ export default {
       const st = computeState();
       if (st.simplified) out.set('status', 'Balanced ✓');
       else if (st.balanced) out.set('status', `Balanced (divide by ${st.divisor})`);
-      else out.set('status', 'Unbalanced');
+      else out.set('status', 'Not balanced yet');
       out.set('reactants', `${st.leftTotal} atoms`);
       out.set('products', `${st.rightTotal} atoms`);
       out.set('context', st.rx.name);
       if (st.simplified) {
-        cap.set(`Balanced: every atom on the left is accounted for on the right (${st.leftTotal} atoms each side).`);
+        cap.set(`Balanced: every atom on the left matches an atom on the right (${st.leftTotal} atoms on each side).`);
       } else if (st.balanced) {
-        cap.set(`Atoms match, though every coefficient can be divided by ${st.divisor} to get the simplest ratio.`);
+        cap.set(`Atoms match, though every number can be divided by ${st.divisor} to get the smallest whole numbers.`);
       } else {
-        cap.set('Adjust the coefficients so every element has the same atom count on both sides. Tap any molecule box to cycle its count.');
+        cap.set('Change how many molecules sit on each side until every atom count matches. Tap any box to add one.');
       }
     }
 
@@ -546,8 +561,8 @@ export default {
       const midGap = narrow ? 24 : 38;
       const sideW = (w - pad * 2 - midGap) / 2;
 
-      label(ctx, 'Reactants', pad, stageTop - 6, { color: c.muted, size: 11, weight: 600 });
-      label(ctx, 'Products', pad + sideW + midGap, stageTop - 6, { color: c.muted, size: 11, weight: 600 });
+      label(ctx, narrow ? 'Reactants' : 'Reactants (before)', pad, stageTop - 6, { color: c.muted, size: 11, weight: 600 });
+      label(ctx, narrow ? 'Products' : 'Products (after)', pad + sideW + midGap, stageTop - 6, { color: c.muted, size: 11, weight: 600 });
 
       speciesBoxes.length = 0;
 
@@ -592,7 +607,7 @@ export default {
       ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(pad, tallyY - 4.5); ctx.lineTo(w - pad, tallyY - 4.5); ctx.stroke();
 
-      label(ctx, 'Atom tally', pad, tallyY + 12, { color: c.muted, size: 11, weight: 600 });
+      label(ctx, 'Atom count on each side', pad, tallyY + 12, { color: c.muted, size: 11, weight: 600 });
 
       // Small animated balance indicator next to "Atom tally"
       const bx = w - pad - 44, by = tallyY + 9;
