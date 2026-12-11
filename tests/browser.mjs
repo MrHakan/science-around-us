@@ -81,8 +81,9 @@ try {
           await page.waitForTimeout(60);
         }
       }
+      // Multi-mode labs may hide controls that belong to another mode, so only visible ones are clicked.
       for (const sel of ['.lab-controls input[type=checkbox]', '.lab-controls .seg-btn', '.lab-controls .btn']) {
-        const items = page.locator(sel);
+        const items = page.locator(`${sel}:visible`);
         for (let i = 0; i < await items.count(); i++) { await items.nth(i).click(); await page.waitForTimeout(80); }
       }
       // Pointer gestures across the canvas, for labs with draggable parts.

@@ -258,7 +258,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .lab {
   display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 0;
   border: 1px solid var(--rule); border-radius: var(--radius); background: var(--panel); overflow: hidden;
-  margin-bottom: 8px;
+  margin-bottom: 8px; scroll-margin-top: 72px; /* clear the sticky masthead when scrolled to */
 }
 .lab-stage { position: relative; min-width: 0; padding: 0; border-right: 1px solid var(--rule); }
 .lab-canvas { display: block; width: 100%; touch-action: manipulation; }
