@@ -1,0 +1,605 @@
+import { clamp, fmt, label, arrow, TAU } from '../kit.js';
+
+// Lab model: 1-D vertical fluid-tank dynamics using Archimedes' principle (F_b = ρ_fluid·V_disp·g)
+// and hydrostatic pressure (p = p_atm + ρ_fluid·g·h). A 1 m³ solid block can be reshaped into a
+// hollow 12 m³ hull of the exact same mass, reducing average density below water so steel floats.
+
+const G = 9.8;
+const P_ATM = 101.325; // kPa
+const TANK_DEPTH = 5.0; // m of water
+const SOLID_VOL = 1.0;  // m³
+const HULL_VOL = 12.0;  // m³ exterior enclosed volume for the same mass of material
+const SUB_DT = 0.004;
+
+const FLUIDS = {
+  fresh: { name: 'Fresh water', rho: 1000, tintLight: 'rgba(47,111,179,0.16)', tintDark: 'rgba(116,173,232,0.18)' },
+  sea: { name: 'Seawater', rho: 1025, tintLight: 'rgba(36,87,166,0.20)', tintDark: 'rgba(104,162,226,0.22)' },
+  deadsea: { name: 'Dead Sea', rho: 1240, tintLight: 'rgba(43,119,74,0.18)', tintDark: 'rgba(116,196,147,0.20)' },
+};
+
+export default {
+  id: 'pressure-buoyancy',
+  title: 'Pressure and buoyancy',
+  field: 'physics',
+  sections: [
+    {
+      title: 'Pressure grows with depth',
+      body: `<p><span class="term">Pressure</span> is force spread over an area (<i>p</i> = <i>F</i>/<i>A</i>), measured in pascals (newtons per square metre). Push a thumbtack into a corkboard: the same modest force from your thumb produces tiny pressure under the wide head and huge pressure at the sharp point.</p>
+      <p>Fluids — both liquids and gases — push equally in all directions against any surface they touch. In a pool or the ocean, every deeper layer has to support the weight of all the water sitting above it, so <span class="term">hydrostatic pressure</span> increases steadily with depth: <i>p</i> = <i>ρgh</i>, where <i>ρ</i> is the fluid’s density, <i>g</i> is gravity and <i>h</i> is depth. Every 10 metres of water adds about 98 kilopascals — nearly one full extra atmosphere on top of the 101 kilopascals of air pressure at the surface.</p>`,
+    },
+    {
+      title: 'Where buoyancy comes from',
+      body: `<p>Drop a block into water. Water pushes inward on its sides, downward on its top face and upward on its bottom face. Because the bottom face sits deeper than the top face, the upward pressure underneath is always stronger than the downward pressure on top.</p>
+      <p>That pressure difference adds up to an upward net push called <span class="term">buoyancy</span>. <span class="term">Archimedes’ principle</span> states the exact result: the buoyant force on any submerged or floating object equals the weight of the fluid it pushes out of the way (displaces). If the object’s average density is lower than the fluid’s density, it sinks only until the displaced water weighs as much as the object itself, and then floats. If its average density is higher, even full submersion cannot match its weight, so it sinks to the floor.</p>`,
+    },
+    {
+      title: 'Steel ships, Plimsoll lines and submarines',
+      body: `<p>Solid steel has a density of about 7850 kg/m³ — nearly eight times denser than fresh water (1000 kg/m³) — so a solid steel cube drops straight to the bottom. Shape that exact same mass of steel into a wide, hollow <span class="term">hull</span> filled with air, however, and it displaces far more water. Its <em>average</em> density (total mass divided by enclosed volume) drops below 1000 kg/m³, and the steel ship floats comfortably.</p>
+      <p>Because seawater is denser than fresh water (about 1025 kg/m³ versus 1000 kg/m³), a ship needs to displace slightly less volume to support its weight at sea and therefore rides higher in salt water than in a river. Every large cargo ship carries <span class="term">Plimsoll load lines</span> painted on its side to show the safe maximum draft in fresh water, tropical seawater and cold winter seas. Submarines exploit the same idea in reverse: flooding ballast tanks with seawater raises their average density so they dive, and blowing the tanks clear with compressed air lowers their density so they rise.</p>`,
+    },
+    {
+      title: 'How do we know?',
+      body: `<p>Around 250 BCE the Greek mathematician Archimedes of Syracuse worked out the law of buoyancy in his treatise <em>On Floating Bodies</em>. According to the famous account recorded by Vitruvius, Archimedes used water displacement to check whether a royal gold crown had been adulterated with lighter silver without melting it down.</p>
+      <p>In the 1640s Blaise Pascal demonstrated with barrels and tall water columns that hydrostatic pressure depends only on depth and fluid density, not on the shape of the container. In the 1870s the British reformer Samuel Plimsoll campaigned for mandatory load-line markings on merchant vessels — enacted in 1876 — after overloaded ships repeatedly foundered when crossing from salty oceans into less-dense river estuaries or rough seas.</p>`,
+    },
+    {
+      title: 'What the lab leaves out',
+      body: `<p>The lab tracks vertical motion only and omits tilting, capsizing stability, water pouring over the rim of a low hull, surface tension, and the slight compressibility of water at extreme ocean depths. Still, it uses real densities and exact Archimedes forces, so the submerged fraction, waterline shift between fresh and salty water, and the hollow-hull contrast match real physics.</p>`,
+    },
+  ],
+  everyday: [
+    'Icebergs float with roughly 90 % of their volume underwater because ice (about 917 kg/m³) is just under the density of seawater (about 1025 kg/m³).',
+    'Swimmers float noticeably higher in the very salty Dead Sea (about 1240 kg/m³) than in a freshwater pool (1000 kg/m³).',
+    'Your ears pop when you dive to the bottom of a deep swimming pool because hydrostatic pressure rises quickly with depth.',
+    'A steel spoon sinks, yet a 100 000-tonne steel container ship floats because its hollow hull encloses a huge volume of air.',
+  ],
+  misconception: {
+    wrong: 'Heavy things sink and light things float.',
+    right: 'Floating depends on average density, not total weight. A massive steel ship floats because its hollow hull has a lower average density than water, whereas a tiny pebble sinks.',
+  },
+  relation: {
+    formula: '<i>F</i><sub>b</sub> = <i>ρ</i><sub>fluid</sub> <i>V</i><sub>disp</sub> <i>g</i>',
+    meaning: 'The upward buoyant force F<sub>b</sub> equals the fluid density ρ<sub>fluid</sub> times the displaced volume V<sub>disp</sub> times gravitational acceleration g (about 9.8 m/s²).',
+  },
+  tryThis: [
+    'Click “Steel” with the solid block: it sinks straight to the floor because weight (about 77 kN) far exceeds maximum buoyancy (about 10 kN).',
+    'Leave Steel selected and switch on “Hollow hull (same mass)”: the exact same 7850 kg of steel rises and floats at about 65 % submerged.',
+    'With the steel hull floating, switch the fluid from Fresh water to Seawater to Dead Sea and watch the waterline drop as fluid density rises.',
+    'Drag a floating block underwater and let go: buoyancy exceeds weight below equilibrium, pushing it back up until it settles.',
+  ],
+  sources: [
+    { title: 'OpenStax University Physics Vol. 1, ch. 14 — Fluid Mechanics', url: 'https://openstax.org/books/university-physics-volume-1/pages/14-introduction' },
+    { title: 'OpenStax University Physics Vol. 1, ch. 5 — Newton’s Laws of Motion', url: 'https://openstax.org/books/university-physics-volume-1/pages/5-introduction' },
+    { title: 'AAAS Project 2061 — Science for All Americans', url: 'https://www.project2061.org/publications/sfaa/online/intro.htm' },
+  ],
+
+  mount(lab) {
+    const view = lab.canvas({
+      aspect: 16 / 10,
+      minHeight: 310,
+      maxHeight: 500,
+      label: 'A block or hollow ship hull in a water tank showing weight, buoyancy, submerged percentage and hydrostatic pressure',
+    });
+
+    let objRho = 700;       // kg/m³ of solid material
+    let fluidKey = 'fresh'; // 'fresh' | 'sea' | 'deadsea'
+    let hollow = false;
+
+    // Vertical state: y = depth (m) of the bottom face of the object below undisturbed surface (positive downward)
+    let yBottom = 0.7;
+    let vy = 0;
+    let waveAmp = 0;
+    let wavePhase = 0;
+    let dragging = false;
+
+    function objSpec() {
+      const mass = objRho * SOLID_VOL; // mass is strictly conserved when toggling hollow hull!
+      const vol = hollow ? HULL_VOL : SOLID_VOL;
+      const avgRho = mass / vol;
+      const heightM = hollow ? 1.55 : 1.05; // vertical height of the drawn shape in metres
+      return { mass, vol, avgRho, heightM };
+    }
+
+    function equilibriumBottom() {
+      const spec = objSpec();
+      const rhoF = FLUIDS[fluidKey].rho;
+      if (spec.avgRho >= rhoF) return TANK_DEPTH;
+      return (spec.avgRho / rhoF) * spec.heightM;
+    }
+
+    function forcesAt(bottomDepth) {
+      const spec = objSpec();
+      const rhoF = FLUIDS[fluidKey].rho;
+      const subH = clamp(bottomDepth, 0, spec.heightM);
+      const fracSub = subH / spec.heightM;
+      const vDisp = spec.vol * fracSub;
+      const weight = spec.mass * G;
+      const buoy = rhoF * vDisp * G;
+      const onFloor = bottomDepth >= TANK_DEPTH - 1e-4 && weight > buoy;
+      const floorForce = onFloor ? weight - buoy : 0;
+      const baseDepth = Math.max(0, bottomDepth);
+      const basePressure = P_ATM + (rhoF * G * baseDepth) / 1000; // kPa
+      return { spec, rhoF, subH, fracSub, vDisp, weight, buoy, onFloor, floorForce, basePressure };
+    }
+
+    function stepPhysics(dt) {
+      wavePhase += dt * 4.2;
+      waveAmp *= Math.exp(-dt * 2.4);
+
+      if (dragging) return;
+      const steps = Math.max(1, Math.ceil(dt / SUB_DT));
+      const h = dt / steps;
+      const spec = objSpec();
+      const rhoF = FLUIDS[fluidKey].rho;
+
+      // Effective vertical inertia includes a modest added-mass term for fluid displaced around the hull
+      const addedMass = 0.35 * rhoF * spec.vol;
+      const effMass = spec.mass + addedMass;
+
+      for (let i = 0; i < steps; i++) {
+        const subH = clamp(yBottom, 0, spec.heightM);
+        const fracSub = subH / spec.heightM;
+        const weight = spec.mass * G;
+        const buoy = rhoF * (spec.vol * fracSub) * G;
+        // Damping scales gently with effective mass so cork and steel both settle cleanly without oscillation blow-up
+        const dampCoeff = effMass * (0.6 + 2.4 * fracSub);
+        const drag = -dampCoeff * vy;
+        const a = (weight - buoy + drag) / effMass;
+
+        vy += a * h;
+        yBottom += vy * h;
+
+        // Top ceiling (air above tank)
+        if (yBottom < -0.6) {
+          yBottom = -0.6;
+          if (vy < 0) vy = 0;
+        }
+        // Tank floor contact
+        if (yBottom > TANK_DEPTH) {
+          yBottom = TANK_DEPTH;
+          if (vy > 0) vy = -vy * 0.12;
+          if (Math.abs(vy) < 0.04 && weight >= buoy) vy = 0;
+        }
+      }
+      if (Math.abs(vy) > 0.05 && yBottom > 0 && yBottom < spec.heightM + 0.3) {
+        waveAmp = clamp(waveAmp + Math.abs(vy) * 0.008, 0, 1);
+      }
+    }
+
+    const rhoSlider = lab.slider({
+      label: 'Material density',
+      min: 100,
+      max: 8000,
+      step: 10,
+      value: objRho,
+      unit: 'kg/m³',
+      hint: 'Cork 240 · Oak 700 · Ice 917 · Steel 7850',
+      onInput: (val) => {
+        objRho = val;
+        waveAmp = Math.max(waveAmp, 0.35);
+        updateReadouts();
+        draw();
+      },
+    });
+
+    lab.choice({
+      label: 'Fluid',
+      value: fluidKey,
+      options: [
+        { value: 'fresh', label: 'Fresh (1000)' },
+        { value: 'sea', label: 'Sea (1025)' },
+        { value: 'deadsea', label: 'Dead Sea (1240)' },
+      ],
+      onChange: (val) => {
+        fluidKey = val;
+        waveAmp = Math.max(waveAmp, 0.4);
+        updateReadouts();
+        draw();
+      },
+    });
+
+    const hullToggle = lab.toggle({
+      label: 'Hollow hull (same mass)',
+      value: false,
+      onChange: (val) => {
+        hollow = val;
+        // Gently bring the reshaped hull near its current vertical position within bounds
+        yBottom = clamp(yBottom, 0.1, TANK_DEPTH);
+        vy = 0;
+        waveAmp = 0.65;
+        updateReadouts();
+        draw();
+      },
+    });
+
+    lab.buttons([
+      { label: 'Cork', onClick: () => rhoSlider.set(240) },
+      { label: 'Oak', onClick: () => rhoSlider.set(700) },
+      { label: 'Ice', onClick: () => rhoSlider.set(917) },
+      { label: 'Steel', onClick: () => rhoSlider.set(7850) },
+      {
+        label: 'Reset',
+        onClick: () => {
+          hollow = false;
+          hullToggle.value = false;
+          rhoSlider.set(700);
+          yBottom = equilibriumBottom();
+          vy = 0;
+          updateReadouts();
+          draw();
+        },
+      },
+    ]);
+
+    const out = lab.readouts([
+      { key: 'avg', label: 'Average density' },
+      { key: 'sub', label: 'Submerged' },
+      { key: 'wt', label: 'Weight (down)' },
+      { key: 'buoy', label: 'Buoyancy (up)' },
+      { key: 'pres', label: 'Pressure at base' },
+    ]);
+
+    lab.caption('Drag the block or hull up or down and release. Toggle “Hollow hull” with Steel to see how ships float with the same mass.');
+
+    function geometry() {
+      const { w, h } = view;
+      const compact = w < 440;
+      const leftPad = compact ? 38 : 48;
+      const rightPad = compact ? 14 : 130;
+      const topPad = 30;
+      const botPad = 24;
+      const tankX = leftPad;
+      const tankW = Math.max(150, w - leftPad - rightPad);
+      const airH = Math.round((h - topPad - botPad) * 0.28);
+      const surfaceY = topPad + airH;
+      const tankBotY = h - botPad;
+      const waterH = tankBotY - surfaceY;
+      const pxPerM = waterH / TANK_DEPTH;
+      return { compact, tankX, tankW, topPad, surfaceY, tankBotY, waterH, pxPerM };
+    }
+
+    function objRect(geo) {
+      const spec = objSpec();
+      const hPx = spec.heightM * geo.pxPerM;
+      const wPx = hollow
+        ? clamp(geo.tankW * (geo.compact ? 0.38 : 0.44), 80, 172)
+        : clamp(hPx * 1.15, 42, 74);
+      const cx = geo.tankX + geo.tankW * 0.5;
+      const botY = geo.surfaceY + yBottom * geo.pxPerM;
+      const topY = botY - hPx;
+      return { x: cx - wPx / 2, y: topY, w: wPx, h: hPx, cx, botY };
+    }
+
+    lab.drag(view, {
+      hit(px, py) {
+        const geo = geometry();
+        const r = objRect(geo);
+        if (px >= r.x - 18 && px <= r.x + r.w + 18 && py >= r.y - 18 && py <= r.botY + 18) {
+          return { offsetY: py - r.botY };
+        }
+        return null;
+      },
+      move(item, _px, py) {
+        dragging = true;
+        const geo = geometry();
+        const newBotY = py - item.offsetY;
+        yBottom = clamp((newBotY - geo.surfaceY) / geo.pxPerM, -0.5, TANK_DEPTH);
+        vy = 0;
+        waveAmp = 0.4;
+        updateReadouts();
+        draw();
+      },
+      end() {
+        dragging = false;
+      },
+    });
+
+    function updateReadouts() {
+      const f = forcesAt(yBottom);
+      out.set('avg', fmt(f.spec.avgRho, 0, 'kg/m³'));
+      out.set('sub', fmt(f.fracSub * 100, 1, '%'));
+      out.set('wt', fmt(f.weight / 1000, 2, 'kN'));
+      out.set('buoy', fmt(f.buoy / 1000, 2, 'kN'));
+      out.set('pres', fmt(f.basePressure, 1, 'kPa'));
+    }
+
+    function draw() {
+      const c = lab.colors();
+      const { ctx, w, h } = view;
+      ctx.clearRect(0, 0, w, h);
+
+      const geo = geometry();
+      const f = forcesAt(yBottom);
+      const fluid = FLUIDS[fluidKey];
+
+      // Subtle rise of tank waterline proportional to displaced volume
+      const levelRisePx = clamp((f.vDisp / 12) * 14, 0, 14);
+      const surfY = geo.surfaceY - levelRisePx;
+
+      // Top status line
+      const status =
+        f.spec.avgRho < f.rhoF
+          ? `Floats · ${fmt((f.spec.avgRho / f.rhoF) * 100, 1, '%')} at equilibrium`
+          : Math.abs(f.spec.avgRho - f.rhoF) < 1
+            ? 'Neutrally buoyant'
+            : 'Sinks · denser than fluid';
+      label(ctx, `${fluid.name} (${fluid.rho} kg/m³)`, geo.tankX, 18, { color: c.muted, size: 11, weight: 600 });
+      label(ctx, status, geo.tankX + geo.tankW, 18, {
+        color: f.spec.avgRho < f.rhoF ? c.good : c.hot,
+        size: 11,
+        align: 'right',
+        weight: 600,
+      });
+
+      // Water fill with gentle surface wave
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(geo.tankX, geo.tankBotY);
+      ctx.lineTo(geo.tankX, surfY);
+      const waveSteps = 32;
+      for (let i = 0; i <= waveSteps; i++) {
+        const u = i / waveSteps;
+        const wx = geo.tankX + u * geo.tankW;
+        const wy = surfY + Math.sin(u * TAU * 2 + wavePhase) * waveAmp * 2.5;
+        ctx.lineTo(wx, wy);
+      }
+      ctx.lineTo(geo.tankX + geo.tankW, geo.tankBotY);
+      ctx.closePath();
+      ctx.fillStyle = c.dark ? fluid.tintDark : fluid.tintLight;
+      ctx.fill();
+
+      // Crisp waterline curve
+      ctx.beginPath();
+      for (let i = 0; i <= waveSteps; i++) {
+        const u = i / waveSteps;
+        const wx = geo.tankX + u * geo.tankW;
+        const wy = surfY + Math.sin(u * TAU * 2 + wavePhase) * waveAmp * 2.5;
+        if (i === 0) ctx.moveTo(wx, wy);
+        else ctx.lineTo(wx, wy);
+      }
+      ctx.strokeStyle = c.cold;
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+
+      // Horizontal depth grid inside tank
+      for (let d = 1; d <= TANK_DEPTH; d++) {
+        const dy = geo.surfaceY + d * geo.pxPerM;
+        ctx.strokeStyle = c.rule;
+        ctx.globalAlpha = d === TANK_DEPTH ? 0.9 : 0.35;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(geo.tankX, Math.round(dy) + 0.5);
+        ctx.lineTo(geo.tankX + geo.tankW, Math.round(dy) + 0.5);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+
+      // Tank walls (open top)
+      ctx.strokeStyle = c.ink;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(geo.tankX + 0.5, geo.topPad);
+      ctx.lineTo(geo.tankX + 0.5, geo.tankBotY + 0.5);
+      ctx.lineTo(geo.tankX + geo.tankW - 0.5, geo.tankBotY + 0.5);
+      ctx.lineTo(geo.tankX + geo.tankW - 0.5, geo.topPad);
+      ctx.stroke();
+      ctx.restore();
+
+      // Depth axis labels on left
+      for (let d = 0; d <= TANK_DEPTH; d++) {
+        const dy = geo.surfaceY + d * geo.pxPerM;
+        label(ctx, `${d} m`, geo.tankX - 6, dy + 4, { color: c.muted, size: 11, align: 'right', font: 'mono' });
+      }
+
+      // --- Draw object (solid block or hollow hull) ---
+      const rect = objRect(geo);
+      ctx.save();
+      if (!hollow) {
+        // Solid block
+        ctx.fillStyle = objRho > 4000 ? (c.dark ? '#5a6069' : '#8b929c') : objRho > 850 ? (c.dark ? '#7fa9c9' : '#c9dfef') : (c.dark ? '#8a6d4b' : '#c9a982');
+        ctx.strokeStyle = dragging ? c.accent : c.ink;
+        ctx.lineWidth = dragging ? 2 : 1.5;
+        ctx.beginPath();
+        ctx.roundRect(rect.x, rect.y, rect.w, rect.h, 3);
+        ctx.fill();
+        ctx.stroke();
+
+        label(ctx, `${fmt(f.spec.mass, 0)} kg`, rect.cx, rect.y + rect.h * 0.5 + 4, {
+          color: c.dark && objRho > 4000 ? c.ink : '#1c1a17',
+          size: 11,
+          align: 'center',
+          font: 'mono',
+          weight: 600,
+        });
+      } else {
+        // Hollow hull (trapezoidal ship cross-section with hollow air cavity)
+        const inset = rect.w * 0.14;
+        const wall = Math.max(5, rect.w * 0.075);
+        const hullFill = objRho > 4000 ? (c.dark ? '#5a6069' : '#8b929c') : objRho > 850 ? (c.dark ? '#7fa9c9' : '#c9dfef') : (c.dark ? '#8a6d4b' : '#c9a982');
+
+        // Outer hull shape
+        ctx.beginPath();
+        ctx.moveTo(rect.x, rect.y);
+        ctx.lineTo(rect.x + rect.w, rect.y);
+        ctx.lineTo(rect.x + rect.w - inset, rect.botY);
+        ctx.lineTo(rect.x + inset, rect.botY);
+        ctx.closePath();
+        ctx.fillStyle = hullFill;
+        ctx.fill();
+        ctx.strokeStyle = dragging ? c.accent : c.ink;
+        ctx.lineWidth = dragging ? 2 : 1.5;
+        ctx.stroke();
+
+        // Inner air cavity
+        ctx.beginPath();
+        ctx.moveTo(rect.x + wall, rect.y + 1);
+        ctx.lineTo(rect.x + rect.w - wall, rect.y + 1);
+        ctx.lineTo(rect.x + rect.w - inset - wall, rect.botY - wall);
+        ctx.lineTo(rect.x + inset + wall, rect.botY - wall);
+        ctx.closePath();
+        ctx.fillStyle = c.paper;
+        ctx.fill();
+        ctx.strokeStyle = c.rule;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        // Air cavity label + mass
+        label(ctx, 'Air inside', rect.cx, rect.y + rect.h * 0.42, {
+          color: c.muted,
+          size: 11,
+          align: 'center',
+        });
+        label(ctx, `${fmt(f.spec.mass, 0)} kg`, rect.cx, rect.y + rect.h * 0.68, {
+          color: c.ink,
+          size: 11,
+          align: 'center',
+          font: 'mono',
+          weight: 600,
+        });
+
+        // Plimsoll load-line mark on the outer left hull wall
+        const pmX = rect.x + inset * 0.52 + 4;
+        const pmY = rect.y + rect.h * 0.56;
+        ctx.strokeStyle = c.ink;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.arc(pmX, pmY, 4.5, 0, TAU);
+        ctx.moveTo(pmX - 7, pmY);
+        ctx.lineTo(pmX + 7, pmY);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // --- Weight & Buoyancy force arrows beside the object (clean, never overlapping labels) ---
+      const maxArrowPx = clamp(geo.waterH * 0.34, 42, 84);
+      const fRef = Math.max(f.weight, f.buoy, 10000);
+      const pxPerN = maxArrowPx / fRef;
+
+      const wLen = Math.max(12, f.weight * pxPerN);
+      const bLen = f.buoy > 10 ? Math.max(12, f.buoy * pxPerN) : 0;
+
+      // Weight arrow just left of object (pointing down)
+      const wX = Math.max(geo.tankX + 16, rect.x - 12);
+      const midY = rect.y + rect.h * 0.5;
+      const wStartY = clamp(midY - wLen * 0.35, geo.topPad + 8, geo.tankBotY - wLen - 2);
+      const wEndY = Math.min(geo.tankBotY - 2, wStartY + wLen);
+      arrow(ctx, wX, wStartY, wX, wEndY, { color: c.hot, width: 2.2, head: 8 });
+      label(ctx, `W ${fmt(f.weight / 1000, 1)} kN`, wX - 7, (wStartY + wEndY) * 0.5 + 4, {
+        color: c.hot,
+        size: 11,
+        align: 'right',
+        weight: 600,
+      });
+
+      // Buoyancy arrow just right of object (pointing up)
+      if (bLen > 0) {
+        const bX = Math.min(geo.tankX + geo.tankW - 16, rect.x + rect.w + 12);
+        const bStartY = clamp(midY + bLen * 0.35, geo.topPad + bLen + 8, geo.tankBotY - 2);
+        const bEndY = Math.max(geo.topPad + 8, bStartY - bLen);
+        arrow(ctx, bX, bStartY, bX, bEndY, { color: c.good, width: 2.2, head: 8 });
+        label(ctx, `Fb ${fmt(f.buoy / 1000, 1)} kN`, bX + 7, (bStartY + bEndY) * 0.5 + 4, {
+          color: c.good,
+          size: 11,
+          align: 'left',
+          weight: 600,
+        });
+      }
+
+      // Floor normal force indicator when resting on tank bottom
+      if (f.onFloor && f.floorForce > 100) {
+        const nLen = clamp(f.floorForce * pxPerN, 12, maxArrowPx);
+        arrow(ctx, rect.cx, geo.tankBotY, rect.cx, geo.tankBotY - nLen, {
+          color: c.muted,
+          width: 1.8,
+          head: 7,
+        });
+      }
+
+      // --- Hydrostatic pressure profile (right column when wide enough) ---
+      if (!geo.compact) {
+        const px0 = geo.tankX + geo.tankW + 18;
+        const pw = w - px0 - 12;
+        const pMax = P_ATM + (1240 * G * TANK_DEPTH) / 1000; // ~162 kPa scale ceiling
+
+        label(ctx, 'Pressure (kPa)', px0, 18, { color: c.muted, size: 11, weight: 600 });
+
+        // Vertical axis
+        ctx.save();
+        ctx.strokeStyle = c.rule;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(px0 + 0.5, geo.surfaceY);
+        ctx.lineTo(px0 + 0.5, geo.tankBotY);
+        ctx.lineTo(px0 + pw, geo.tankBotY);
+        ctx.stroke();
+
+        // Linear hydrostatic pressure wedge p(d) = p_atm + ρgd
+        const mapP = (kpa) => px0 + clamp((kpa - 90) / (pMax - 90), 0, 1) * pw;
+        const xSurf = mapP(P_ATM);
+        const pBot = P_ATM + (f.rhoF * G * TANK_DEPTH) / 1000;
+        const xBot = mapP(pBot);
+
+        ctx.fillStyle = c.dark ? 'rgba(134,174,234,0.16)' : 'rgba(36,87,166,0.12)';
+        ctx.beginPath();
+        ctx.moveTo(px0, geo.surfaceY);
+        ctx.lineTo(xSurf, geo.surfaceY);
+        ctx.lineTo(xBot, geo.tankBotY);
+        ctx.lineTo(px0, geo.tankBotY);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.strokeStyle = c.accent;
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(xSurf, geo.surfaceY);
+        ctx.lineTo(xBot, geo.tankBotY);
+        ctx.stroke();
+
+        // Marker at the object's base depth
+        const markY = clamp(geo.surfaceY + Math.max(0, yBottom) * geo.pxPerM, geo.surfaceY, geo.tankBotY);
+        const markX = mapP(f.basePressure);
+        ctx.strokeStyle = c.accent;
+        ctx.setLineDash([3, 3]);
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(geo.tankX + geo.tankW, Math.round(markY) + 0.5);
+        ctx.lineTo(markX, Math.round(markY) + 0.5);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = c.accent;
+        ctx.beginPath();
+        ctx.arc(markX, markY, 3.8, 0, TAU);
+        ctx.fill();
+        ctx.restore();
+
+        label(ctx, `${fmt(P_ATM, 0)}`, xSurf, geo.surfaceY - 6, { color: c.muted, size: 11, align: 'center', font: 'mono' });
+        label(ctx, `${fmt(pBot, 0)}`, xBot, geo.tankBotY + 14, { color: c.muted, size: 11, align: 'center', font: 'mono' });
+        const upperHalf = yBottom < TANK_DEPTH * 0.5;
+        label(
+          ctx,
+          `${fmt(f.basePressure, 1)} kPa`,
+          upperHalf ? px0 + pw : px0 + 4,
+          clamp(markY + 4, geo.surfaceY + 14, geo.tankBotY - 6),
+          {
+            color: c.accent,
+            size: 11,
+            align: upperHalf ? 'right' : 'left',
+            font: 'mono',
+            weight: 600,
+          },
+        );
+      }
+    }
+
+    yBottom = equilibriumBottom();
+    updateReadouts();
+    draw();
+
+    lab.loop((dt) => {
+      stepPhysics(dt);
+      draw();
+      updateReadouts();
+    });
+  },
+};
