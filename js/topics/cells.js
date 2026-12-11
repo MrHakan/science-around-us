@@ -5,37 +5,37 @@ const PARTS = {
     name: 'Plasma membrane',
     size: '~8 nm thick',
     found: 'All cells',
-    job: 'A flexible double layer of lipids that encloses the cell and controls what enters and leaves.',
+    job: 'A flexible fatty double layer that wraps the cell and controls what enters and leaves.',
   },
   nucleus: {
     name: 'Nucleus',
     size: '5–10 µm',
     found: 'Animals & plants',
-    job: 'A membrane-wrapped vault storing chromosomal DNA and coordinating which genes are copied into RNA.',
+    job: 'A wrapped vault that stores the cell’s DNA and directs which genes get copied into RNA.',
   },
   mitochondria: {
     name: 'Mitochondria',
     size: '0.5–1.5 µm',
     found: 'Animals & plants',
-    job: 'Fold-lined power stations that break down sugars with oxygen to release usable ATP energy.',
+    job: 'Fold-lined power stations that break down sugar with oxygen to release usable ATP energy.',
   },
   er: {
     name: 'Endoplasmic reticulum',
     size: 'Spans cell interior',
     found: 'Eukaryotes',
-    job: 'Folded membrane sheets wrapped around the nucleus: rough ER folds new proteins; smooth ER builds lipids.',
+    job: 'Folded membrane sheets around the nucleus: rough sheets fold new proteins; smooth sheets build fats.',
   },
   golgi: {
     name: 'Golgi apparatus',
     size: '1–3 µm stack',
     found: 'Eukaryotes',
-    job: 'Flattened membrane sacs that sort, modify and package proteins into tiny vesicles for shipping.',
+    job: 'Flattened membrane sacs that sort, tag and pack proteins into tiny bubbles for shipping.',
   },
   ribosomes: {
     name: 'Ribosomes',
     size: '~25 nm',
     found: 'All cells',
-    job: 'Tiny molecular factories (made of RNA and protein) that read messenger RNA and stitch amino acids into proteins.',
+    job: 'Tiny molecular factories made of RNA and protein that read RNA recipes and stitch amino acids into proteins.',
   },
   cytoplasm: {
     name: 'Cytoplasm',
@@ -47,25 +47,25 @@ const PARTS = {
     name: 'Cell wall',
     size: '0.1–1 µm thick',
     found: 'Plants & bacteria',
-    job: 'A rigid outer layer (cellulose in plants, peptidoglycan in bacteria) that gives support and prevents bursting.',
+    job: 'A rigid outer layer (cellulose in plants, peptidoglycan in bacteria) that gives support and stops bursting.',
   },
   chloroplasts: {
     name: 'Chloroplasts',
     size: '4–6 µm',
     found: 'Plants & algae',
-    job: 'Green solar factories packed with chlorophyll discs that use sunlight to turn CO₂ and water into sugar.',
+    job: 'Green solar factories packed with chlorophyll discs that use sunlight to turn carbon dioxide and water into sugar.',
   },
   vacuole: {
     name: 'Central vacuole',
     size: 'Up to 80 % of volume',
     found: 'Plant cells',
-    job: 'A large water-filled sac that stores water and ions, pushing outward against the cell wall to keep leaves crisp.',
+    job: 'A large water-filled sac that pushes outward against the cell wall to keep leaves crisp.',
   },
   nucleoid: {
     name: 'Nucleoid (circular DNA)',
     size: '~1 mm loop, coiled',
     found: 'Bacteria (prokaryotes)',
-    job: 'A single circular chromosome sitting directly in the cytoplasm with no nuclear membrane around it.',
+    job: 'A single circular loop of DNA sitting straight in the cell gel with no separate wall around it.',
   },
   plasmid: {
     name: 'Plasmid',
@@ -77,28 +77,28 @@ const PARTS = {
     name: 'Flagellum',
     size: '5–15 µm long',
     found: 'Many bacteria',
-    job: 'A whip-like protein tail spun by a tiny rotary motor in the membrane to swim toward food or away from harm.',
+    job: 'A whip-like protein tail spun by a tiny motor in the membrane to swim toward food or away from harm.',
   },
 };
 
 const CELL_META = {
   animal: {
     label: 'Animal cell',
-    kind: 'Eukaryote (~20 µm)',
+    kind: 'Eukaryote (about 20 µm)',
     umWidth: 20,
     scaleBarUm: 5,
     order: ['nucleus', 'mitochondria', 'er', 'golgi', 'ribosomes', 'membrane', 'cytoplasm'],
   },
   plant: {
     label: 'Plant cell',
-    kind: 'Eukaryote (~45 µm)',
+    kind: 'Eukaryote (about 45 µm)',
     umWidth: 45,
     scaleBarUm: 10,
     order: ['chloroplasts', 'vacuole', 'nucleus', 'mitochondria', 'er', 'golgi', 'cellwall', 'membrane', 'ribosomes'],
   },
   bacterium: {
     label: 'Bacterium',
-    kind: 'Prokaryote (~2 µm)',
+    kind: 'Prokaryote (about 2 µm)',
     umWidth: 2,
     scaleBarUm: 0.5,
     order: ['nucleoid', 'ribosomes', 'plasmid', 'cellwall', 'membrane', 'flagellum'],
@@ -109,67 +109,77 @@ const SCALE_ITEMS = [
   { id: 'bacterium', name: 'Bacterium', um: 2, note: 'Typical rod bacterium (about 1–2 µm long): ten times narrower than a human cell.' },
   { id: 'animal', name: 'Human cell', um: 20, note: 'Typical human cell (about 10–30 µm wide): roughly five fit across the width of a human hair.' },
   { id: 'plant', name: 'Plant cell', um: 45, note: 'Typical plant leaf cell (about 30–60 µm): boxed in by a cellulose cell wall.' },
-  { id: 'egg', name: 'Human egg', um: 100, note: 'Human egg cell (about 0.1 mm = 100 µm): one of the largest human cells, just visible to the naked eye.' },
+  { id: 'egg', name: 'Human egg', um: 100, note: 'Human egg cell (about 0.1 mm = 100 µm): one of the largest human cells, faintly visible to the naked eye.' },
 ];
 
 export default {
   id: 'cells',
   title: 'The cell',
   field: 'biology',
+  simple: [
+    'Every living thing — from a soil bacterium to a blue whale — is built from microscopic rooms called cells.',
+    'A thin fatty skin seals each cell, holding water, chemical tools and genetic instructions so life’s reactions can run safely inside.',
+    'Your body holds about 30 trillion human cells alongside a similar number of bacteria, and every cell comes from an earlier one dividing.',
+  ],
   sections: [
     {
       title: 'The basic unit of life',
-      body: `<p>Every living thing — a bacterium in soil, a blade of grass, a blue whale — is made of one or more <span class="term">cells</span>. A cell is a microscopic compartment of water, salts, proteins and genetic instructions wrapped inside a thin fatty membrane. That boundary keeps the chemistry of life concentrated and organised instead of drifting away into the surroundings.</p>
-      <p>Your own body is built from about 30 trillion human cells, working alongside a similar number of bacterial cells living mainly in your gut and on your skin. Even the largest redwood tree began as a single cell that copied its instructions and divided again and again.</p>`,
+      body: `<p>Look at a blade of grass, a blue whale or the back of your own hand. Every living thing is built from one or more <span class="term" data-def="The smallest living building block: a tiny sealed compartment of water, chemical tools and genetic instructions.">cells</span>. A cell is a tiny room of water, salts, proteins and genetic instructions wrapped inside a thin fatty skin.</p>
+      <p>That boundary keeps the chemistry of life gathered and organised instead of drifting away. Your body is built from about 30 trillion human cells. A similar number of bacterial cells live alongside them, mainly in your gut and on your skin. Even the tallest redwood tree began as a single cell that copied its instructions and divided again and again.</p>`,
     },
     {
-      title: 'Two blueprints: prokaryotes and eukaryotes',
-      body: `<p>Biologists group all cells into two fundamental designs:</p>
+      title: 'Simple cells and complex cells',
+      body: `<p>Biologists group all living cells into two main designs:</p>
       <ul>
-        <li><strong>Prokaryotes</strong> (bacteria and archaea) are small and streamlined, typically about 1 to 2 micrometres (µm) across. Their DNA sits as a circular loop straight in the cell’s interior, with no separate compartment around it.</li>
-        <li><strong>Eukaryotes</strong> (animals, plants, fungi and protists) are usually ten times wider — about 10 to 30 µm for most human cells, up to roughly 0.1 millimetres (100 µm) for a human egg. They divide their interior into membrane-wrapped compartments called <span class="term">organelles</span>, allowing different chemical tasks to run at the same time without interfering.</li>
+        <li><strong><span class="term" data-def="A small, streamlined cell (like a bacterium) whose DNA sits loose inside with no separate nucleus.">Prokaryotes</span></strong> (bacteria and archaea) are small and streamlined. Most are about 1 to 2 micrometres across — roughly fifty fit across a human hair. Their DNA sits as a circular loop straight inside the cell, with no separate room around it.</li>
+        <li><strong><span class="term" data-def="A larger, complex cell (in animals, plants, fungi and protists) divided into separate membrane-wrapped rooms.">Eukaryotes</span></strong> (animals, plants, fungi and protists) are usually ten times wider. Most human cells are about 10 to 30 micrometres wide — roughly five across a human hair. A human egg is larger still, about 0.1 millimetres (100 micrometres) wide, like a fine speck of dust.</li>
+      </ul>
+      <p>Complex cells divide their inside space into wrapped rooms called <span class="term" data-def="A membrane-wrapped compartment inside a complex cell that carries out a specific job, like a room in a workshop.">organelles</span>. Separating tasks into rooms lets different chemical reactions run at the same time without interfering.</p>`,
+    },
+    {
+      title: 'Inside the workshop',
+      body: `<p>Each cell part handles a specific job, much like stations in a workshop:</p>
+      <ul>
+        <li><strong><span class="term" data-def="The thin fatty outer skin around every cell that controls what enters and leaves.">Plasma membrane</span></strong> — a selective fatty barrier controlling what enters and leaves every cell.</li>
+        <li><strong><span class="term" data-def="The wrapped vault inside a complex cell that stores its DNA and directs which proteins get built.">Nucleus</span></strong> — holds the complex cell’s DNA archive and directs which proteins get built.</li>
+        <li><strong><span class="term" data-def="Tiny molecular machines found in every cell that read RNA recipes and assemble proteins.">Ribosomes</span></strong> — tiny machines, about 25 nanometres wide, that read RNA recipes and build proteins in every kind of cell.</li>
+        <li><strong>Endoplasmic reticulum and Golgi apparatus</strong> — folded membrane sheets and stacks that fold, tag and ship proteins and fats.</li>
+        <li><strong><span class="term" data-def="Power stations inside animal and plant cells that break down sugar with oxygen to make usable ATP energy.">Mitochondria</span></strong> — break down sugar with oxygen to make ATP, the cell’s usable energy currency.</li>
+        <li><strong>Plant extras</strong> — plant cells add green <span class="term" data-def="Green compartments in plant cells that capture sunlight to make sugar from carbon dioxide and water.">chloroplasts</span> to capture sunlight, a rigid cell wall for support, and a large central vacuole holding water pressure.</li>
       </ul>`,
     },
     {
-      title: 'Inside the chemical factory',
-      body: `<p>Each organelle handles a specific job, much like rooms in a workshop:</p>
-      <ul>
-        <li><strong>Plasma membrane</strong> — a selective lipid barrier controlling what enters and leaves every cell.</li>
-        <li><strong>Nucleus</strong> — holds the eukaryotic cell’s DNA archive and directs which proteins get built.</li>
-        <li><strong>Ribosomes</strong> — tiny molecular machines (about 25 nanometres wide) that read RNA recipes and assemble proteins in every kind of cell.</li>
-        <li><strong>Endoplasmic reticulum (ER) and Golgi apparatus</strong> — folded membrane networks that fold, tag and ship proteins and lipids.</li>
-        <li><strong>Mitochondria</strong> — burn sugars with oxygen to produce ATP, the cell’s usable energy currency.</li>
-        <li><strong>Chloroplasts, cell wall and central vacuole</strong> — found in plant cells, capturing sunlight to make sugar, providing rigid support and maintaining internal water pressure.</li>
-      </ul>`,
-    },
-    {
-      title: 'How do we know?',
-      body: `<p>Cells were invisible until glassmakers improved lenses in the seventeenth century. In 1665 Robert Hooke examined thin slices of cork under a compound microscope and named the tiny empty boxes “cells”, after the rooms of a monastery. A decade later Antonie van Leeuwenhoek ground tiny single lenses sharp enough to watch living bacteria and single-celled pond organisms swimming in rainwater. In 1838 and 1839 Matthias Schleiden and Theodor Schwann proposed that all plants and animals are built from cells, and in 1855 Rudolf Virchow completed <span class="term">cell theory</span> with the rule that every new cell arises only by the division of an existing cell.</p>`,
+      title: 'How we found out',
+      deeper: true,
+      body: `<p>Cells were invisible until glassmakers improved lenses in the seventeenth century. In 1665 Robert Hooke looked at thin slices of cork under a compound microscope and named the tiny empty boxes “cells”, after the rooms of a monastery.</p>
+      <p>A decade later Antonie van Leeuwenhoek ground tiny single lenses sharp enough to watch living bacteria and single-celled pond organisms swimming in rainwater. In 1838 and 1839 Matthias Schleiden and Theodor Schwann proposed that all plants and animals are built from cells. In 1855 Rudolf Virchow completed <span class="term" data-def="The core rule of biology: all living things are made of cells, and every new cell comes from an existing cell dividing.">cell theory</span> with the rule that every new cell arises only by the division of an existing cell.</p>`,
     },
     {
       title: 'What the lab leaves out',
-      body: `<p>A real cell is not a tidy bag of open water with a few floating parts. Its interior is packed almost shoulder to shoulder with proteins and criss-crossed by a dynamic scaffolding of fibres called the <span class="term">cytoskeleton</span> that gives the cell shape and acts as tracks for cargo. An active animal cell can hold hundreds to thousands of mitochondria and millions of ribosomes, not the handful drawn here. Real cells also specialise dramatically: red blood cells discard their nucleus, while nerve cells stretch fibres up to a metre long.</p>`,
+      deeper: true,
+      body: `<p>A real cell is not a tidy bag of open water with a few floating parts. Its interior is packed almost shoulder to shoulder with proteins and criss-crossed by a dynamic scaffolding of fibres called the <span class="term" data-def="A shifting web of protein fibres inside a cell that gives it shape and acts as tracks for carrying cargo.">cytoskeleton</span> that gives the cell shape and acts as tracks for cargo.</p>
+      <p>An active animal cell can hold hundreds to thousands of mitochondria and millions of ribosomes, not the handful drawn here. Real cells also specialise dramatically: red blood cells discard their nucleus, while nerve cells stretch fibres up to a metre long.</p>`,
     },
   ],
   everyday: [
-    'Crisp lettuce turns limp on the counter as plant central vacuoles lose water and stop pushing against the cell walls.',
-    'Yoghurt and sourdough depend on single-celled microbes (bacteria and yeast) converting sugars into acids and gas.',
+    'Crisp lettuce turns limp on the counter when plant central vacuoles lose water and stop pushing against the cell walls.',
+    'Yoghurt and sourdough depend on single-celled microbes (bacteria and yeast) turning sugars into acids and gas.',
     'A grazed knee heals as neighbouring skin cells copy their DNA and divide to replace the lost layer.',
-    'A speck of dust about a tenth of a millimetre wide is roughly the size of a human egg cell — about fifty times wider than a bacterium.',
+    'A fine speck of dust about a tenth of a millimetre wide is roughly the size of a human egg cell — about fifty times wider than a bacterium.',
   ],
   misconception: {
     wrong: 'Plant cells have chloroplasts instead of mitochondria.',
-    right: 'Plant cells have both. Chloroplasts capture sunlight to build sugars, and mitochondria break those sugars down into usable ATP energy day and night.',
+    right: 'Plant cells have both. Chloroplasts use sunlight to build sugars, and mitochondria break those sugars down into usable ATP energy day and night.',
   },
   relation: {
     formula: '<i>A</i> / <i>V</i> ∝ 1 / <i>r</i>',
     meaning: 'As a cell’s radius r grows, its surface area A grows more slowly than its volume V. Staying microscopic keeps the ratio high enough for nutrients and oxygen to diffuse in quickly.',
   },
   tryThis: [
-    'Click any organelle in the animal cell (such as a mitochondrion or the Golgi stack) to highlight it and read its job below.',
-    'Switch to “Plant” and compare what is added: a rigid cell wall, green chloroplasts and a large central vacuole.',
-    'Switch to “Bacterium”. Notice the scale bar shrinks to 0.5 µm and the DNA sits naked as a nucleoid with no nucleus.',
-    'Click the items along the bottom size ruler to see how a 2 µm bacterium compares with a 20 µm human cell and a 100 µm human egg.',
+    'Click any part in the animal cell (such as a mitochondrion or the Golgi stack) to highlight it and read its job below.',
+    'Click “Plant” to see the three extras plant cells add: a rigid cell wall, green chloroplasts and a large water-filled vacuole.',
+    'Click “Bacterium”. The scale bar shrinks to 0.5 µm, and the DNA sits as a loose loop with no nucleus.',
+    'Click the circles along the bottom size strip to compare a 2 µm bacterium, a 20 µm human cell and a 100 µm egg.',
   ],
   sources: [
     { title: 'OpenStax Biology 2e, ch. 4 — Cell Structure', url: 'https://openstax.org/books/biology-2e/pages/4-introduction' },
@@ -227,7 +237,7 @@ export default {
         onClick: () => stepPart(1),
       },
       {
-        label: 'Animal cell',
+        label: 'Reset to Animal',
         kind: 'primary',
         onClick: () => {
           typeCtl.value = 'animal';
@@ -247,7 +257,7 @@ export default {
       { key: 'found', label: 'Found in' },
     ]);
 
-    const cap = lab.caption('Click any organelle to inspect its job.');
+    const cap = lab.caption('Cross-section of a cell and true size strip below. Click any part to highlight it and read what it does.');
 
     function stepPart(delta) {
       eggNote = false;

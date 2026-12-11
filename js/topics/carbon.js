@@ -35,55 +35,73 @@ export default {
   id: 'carbon',
   title: 'Carbon: chains, rings and life',
   field: 'chemistry',
+  simple: [
+    'Carbon forms the skeleton of fuels, plastics and every living cell because each carbon atom makes four strong bonds.',
+    'Carbon atoms link into chains, branches and rings of almost any length, and longer chains cling together harder and boil hotter.',
+    'The same basic carbon backbone builds cooking gas, petrol, candle wax, plastic bags, wood, proteins and DNA.',
+  ],
   sections: [
     {
       title: 'Why carbon builds almost everything alive',
-      body: `<p>Every living cell, every drop of petrol and nearly every plastic object around you is built on a skeleton of carbon. Carbon has four electrons in its outer shell and needs four more to fill it, so each carbon atom forms four strong covalent bonds. Crucially, carbon bonds just as happily to other carbon atoms as to hydrogen, oxygen or nitrogen.</p>
-      <p>That single fact unlocks immense architectural variety. Carbon atoms link into straight chains, branched trees and closed rings, and they can share one, two or three pairs of electrons to make single, double or triple bonds. Because carbon–carbon bonds are sturdy at ordinary temperatures, those skeletons stay together instead of falling apart. Chemists have catalogued tens of millions of <span class="term">organic</span> (carbon-based) compounds — far more than for all other elements combined.</p>`,
+      body: `<p>Every living cell, every drop of petrol and nearly every plastic object around you rests on a skeleton of carbon. Each carbon atom forms four strong chemical bonds. Even better, carbon bonds as easily to other carbon atoms as it does to hydrogen, oxygen or nitrogen.</p>
+      <p>That single trait creates huge variety. Carbon atoms link into straight chains, branched trees and closed rings. Neighbouring carbons can also join with single, double or triple bonds. Because carbon–carbon bonds hold firm at ordinary temperatures, these skeletons stay together instead of falling apart.</p>
+      <p>Chemists call carbon-based substances <span class="term" data-def="A chemical compound built on a skeleton of carbon atoms.">organic</span> compounds. They have catalogued tens of millions of them — far more than for all other elements combined.</p>`,
     },
     {
-      title: 'Longer chains mean higher boiling points',
-      body: `<p>The simplest carbon molecules are <span class="term">hydrocarbons</span>, made of carbon and hydrogen alone. In the <span class="term">alkane</span> family, every carbon makes four single bonds, giving the formula C<sub><i>n</i></sub>H<sub>2<i>n</i>+2</sub>. Because carbon and hydrogen share electrons fairly evenly, alkane molecules carry no permanent electrical poles.</p>
-      <p>Instead, neighbouring chains attract one another through <span class="term">dispersion forces</span> — brief, synchronised shifts in their electron clouds. A tiny molecule like methane (CH<sub>4</sub>) has almost no surface to grip its neighbours, so it boils at −161.5 °C and is a gas. As you lengthen the chain, neighbouring molecules touch at more points and cling together more firmly. The boiling point climbs steadily: propane (−42.1 °C) and butane (−0.5 °C) are gases that liquefy under modest pressure in camping canisters; octane (125.6 °C) is a liquid in petrol; C<sub>12</sub>–C<sub>16</sub> chains sit in kerosene and diesel; and from about C<sub>18</sub> upward the chains pack into soft solids such as candle wax. Oil refineries separate crude oil into these fuels simply by boiling it in a tall column and collecting each chain length at the height where it condenses.</p>`,
+      title: 'Why longer chains boil hotter',
+      body: `<p>The simplest carbon molecules are <span class="term" data-def="A molecule made of carbon and hydrogen atoms alone, such as natural gas, petrol or candle wax.">hydrocarbons</span>, made of carbon and hydrogen alone. In the <span class="term" data-def="A hydrocarbon where every carbon atom makes four single bonds, forming a simple chain or branch.">alkane</span> family, every carbon makes four single bonds. Even without permanent electric poles, neighbouring chains tug weakly on each other through <span class="term" data-def="Weak temporary attractions between neighbouring molecules when their electron clouds shift together.">dispersion forces</span>.</p>
+      <p>A tiny one-carbon molecule like methane has almost no surface to grip its neighbours. It boils at −161.5 °C and floats away as natural gas. Lengthen the chain, and neighbouring molecules touch at more spots and cling together harder.</p>
+      <p>Propane (three carbons) and butane (four carbons) are gases that turn liquid under modest pressure in camping canisters. Octane (eight carbons, boiling at 125.6 °C) is a liquid in petrol. Chains of twelve to sixteen carbons make kerosene and diesel, and chains of about eighteen or more pack into soft solids like candle wax. Oil refineries split crude oil into these fuels by boiling it in a tall column and collecting each chain length where it cools back to liquid.</p>`,
     },
     {
-      title: 'Functional groups and giant polymers',
-      body: `<p>A plain hydrocarbon chain is relatively unreactive until you burn it. Swap even one hydrogen for a small cluster of other atoms — a <span class="term">functional group</span> — and the molecule’s behaviour changes completely:</p>
+      title: 'Side groups and giant chains',
+      body: `<p>A plain hydrocarbon chain does little until you burn it. Swap even one hydrogen for a small cluster of other atoms — a <span class="term" data-def="A small cluster of atoms attached to a carbon chain that gives the molecule its chemical personality.">functional group</span> — and its behaviour changes completely:</p>
       <ul>
-        <li><strong>Alcohol (−OH)</strong> — dissolves in water through hydrogen bonding, as in ethanol.</li>
-        <li><strong>Carboxylic acid (−COOH)</strong> — donates a hydrogen ion, giving vinegar (acetic acid) its sharp tang.</li>
-        <li><strong>Amine (−NH<sub>2</sub>)</strong> — acts as a weak base and forms one end of every amino acid.</li>
+        <li><strong>Alcohol group</strong> — lets a molecule dissolve easily in water, as in ethanol.</li>
+        <li><strong>Carboxylic acid group</strong> — gives vinegar (acetic acid) its sharp tang.</li>
+        <li><strong>Amine group</strong> — acts as a weak base and sits at one end of every amino acid.</li>
       </ul>
-      <p>Link thousands of small carbon units end to end and you form a <span class="term">polymer</span>. Repeating two-carbon units make polyethylene plastic; repeating glucose rings build the cellulose in wood and paper; chains of amino acids fold into proteins; and a sugar–phosphate–base chain forms DNA.</p>`,
+      <p>Link thousands of small carbon units end to end and you build a <span class="term" data-def="A giant molecule built by linking thousands of small repeating carbon units end to end.">polymer</span>. Repeating two-carbon units make polyethylene plastic. Repeating glucose rings build the cellulose in wood and paper. Chains of amino acids fold into proteins, and a sugar, phosphate and base chain forms DNA.</p>`,
     },
     {
-      title: 'How do we know?',
-      body: `<p>Into the early nineteenth century, many chemists believed organic compounds could only be assembled inside living organisms by a mysterious “vital force”. In 1828 Friedrich Wöhler ended that idea by heating ammonium cyanate — an ordinary inorganic salt — and producing urea, a molecule previously known only from urine. Thirty years later, in 1858, August Kekulé and Archibald Scott Couper independently proposed that carbon always forms four bonds and links to itself in chains. In 1865 Kekulé added closed rings to explain the stable six-carbon structure of benzene (C<sub>6</sub>H<sub>6</sub>), laying the foundation for modern structural chemistry.</p>`,
+      title: 'Bonds, formulas and side groups',
+      deeper: true,
+      body: `<p>Carbon has four electrons in its outer shell and needs four more to fill it, so each carbon forms four covalent bonds. Single, double and triple bonds share one, two or three pairs of electrons. In alkanes, every carbon makes four single bonds, giving the formula C<sub><i>n</i></sub>H<sub>2<i>n</i>+2</sub>.</p>
+      <p>Because carbon and hydrogen share electrons fairly evenly, alkane molecules carry no permanent electrical poles. Their dispersion forces come from brief, synchronised shifts in their electron clouds. Propane boils at −42.1 °C and butane at −0.5 °C.</p>
+      <p>The three common functional groups above are written as alcohol (−OH, which forms hydrogen bonds with water), carboxylic acid (−COOH, which donates a hydrogen ion) and amine (−NH<sub>2</sub>).</p>`,
+    },
+    {
+      title: 'How we found out',
+      deeper: true,
+      body: `<p>Into the early nineteenth century, many chemists believed organic compounds could only be made inside living things by a mysterious “vital force”. In 1828 Friedrich Wöhler ended that idea by heating ammonium cyanate — an ordinary inorganic salt — and producing urea, a molecule previously known only from urine.</p>
+      <p>Thirty years later, in 1858, August Kekulé and Archibald Scott Couper independently proposed that carbon always forms four bonds and links to itself in chains. In 1865 Kekulé added closed rings to explain the stable six-carbon structure of benzene (C<sub>6</sub>H<sub>6</sub>), laying the foundation for modern structural chemistry.</p>`,
     },
     {
       title: 'What the lab leaves out',
-      body: `<p>The lab builds only unbranched, single-bonded alkanes. Real fuels contain many branched isomers (molecules with the same formula but side branches, which pack less tightly and have slightly lower boiling points than straight chains), as well as rings and double bonds. Real carbon bonds also sit in three dimensions at about 109.5° tetrahedral angles, and long chains bend, rotate and tangle constantly in thermal motion rather than lying flat in a rigid zig-zag.</p>`,
+      deeper: true,
+      body: `<p>The lab builds only unbranched, single-bonded alkanes. Real fuels contain many branched isomers (molecules with the same formula but side branches, which pack less tightly and have slightly lower boiling points than straight chains), as well as rings and double bonds.</p>
+      <p>Real carbon bonds also sit in three dimensions at about 109.5° tetrahedral angles, and long chains bend, rotate and tangle constantly in thermal motion rather than lying flat in a rigid zig-zag.</p>`,
     },
   ],
   everyday: [
-    'Methane (C<sub>1</sub>) pipes into kitchen stoves as natural gas; propane (C<sub>3</sub>) and butane (C<sub>4</sub>) fuel camping burners.',
-    'Octane (C<sub>8</sub>) and similar liquid chains power petrol engines, while longer C<sub>12</sub>–C<sub>16</sub> chains make diesel and jet fuel.',
-    'Candle wax consists mainly of long solid alkane chains of 20 or more carbons.',
-    'Polyethylene shopping bags are essentially alkane chains stretched to tens of thousands of carbons long.',
+    'Methane (1 carbon) pipes into kitchen stoves as natural gas; propane (3) and butane (4) fuel camping burners.',
+    'Octane (8 carbons) and similar liquid chains power petrol engines, while longer chains of 12 to 16 carbons make diesel and jet fuel.',
+    'Candle wax is made mainly of long solid alkane chains of 20 or more carbons.',
+    'Polyethylene shopping bags are alkane chains stretched to tens of thousands of carbons long.',
   ],
   misconception: {
-    wrong: 'Longer hydrocarbons have higher boiling points because their carbon–carbon bonds are harder to break when boiling.',
-    right: 'Boiling does not break the covalent bonds inside a molecule. It pulls whole intact molecules apart from their neighbours — and longer chains have more contact points, so dispersion attractions between chains are stronger.',
+    wrong: 'Longer hydrocarbons boil hotter because their carbon–carbon bonds are harder to break.',
+    right: 'Boiling does not break the bonds inside a molecule. It pulls whole molecules apart from their neighbours — and longer chains touch at more spots, so they cling together harder.',
   },
   relation: {
     formula: 'C<sub><i>n</i></sub>H<sub>2<i>n</i>+2</sub>',
     meaning: 'In a straight-chain alkane with n carbon atoms (n ≥ 2) and only single bonds, every internal carbon holds two hydrogens and the two end carbons hold three, giving 2n + 2 hydrogens in total. Branched alkanes without rings have the same formula.',
   },
   tryThis: [
-    'Drag the chain-length slider from 1 to 20 and watch the boiling point cross room temperature (25 °C) between C4 (butane) and C5 (pentane).',
-    'Switch on “Show neighbour attraction” and slide from C2 to C16. Longer chains line up with many more contact points, explaining why they need higher heat to boil.',
-    'Switch between “Ball-and-stick” and “Skeletal” to see the zig-zag shorthand chemists use to draw large carbon skeletons cleanly.',
-    'Drag directly across the boiling-point chart at the bottom to step through methane, petrol, diesel and wax.',
+    'Drag the “Carbons in chain” slider from 1 to 20 and watch the boiling point cross room temperature (25 °C) between 4 and 5 carbons.',
+    'Switch on “Show attraction between chains” and slide from 2 to 16 carbons. Longer chains gain many more contact spots, so they need more heat to boil.',
+    'Switch between “Atoms” and “Zig-zag” to see the shorthand chemists use to draw long carbon skeletons cleanly.',
+    'Drag directly across the boiling-point chart at the bottom to step from natural gas through petrol and diesel to candle wax.',
   ],
   sources: [
     { title: 'OpenStax Chemistry 2e, ch. 20 — Organic Chemistry', url: 'https://openstax.org/books/chemistry-2e/pages/20-introduction' },
@@ -104,48 +122,48 @@ export default {
     let showDispersion = false;
 
     const lenCtl = lab.slider({
-      label: 'Carbon chain length (n)',
+      label: 'Carbons in chain',
       min: 1,
       max: 20,
       step: 1,
       value: n,
-      format: (v) => `C${Math.round(v)} (${ALKANES[Math.round(v) - 1].name})`,
+      format: (v) => `${Math.round(v)} (${ALKANES[Math.round(v) - 1].name})`,
       onInput: (v) => { n = clamp(Math.round(v), 1, 20); syncReadouts(); draw(); },
     });
 
     lab.choice({
       label: 'Drawing style',
       options: [
-        { value: 'ball', label: 'Ball-and-stick' },
-        { value: 'skeletal', label: 'Skeletal' },
+        { value: 'ball', label: 'Atoms' },
+        { value: 'skeletal', label: 'Zig-zag' },
       ],
       value: style,
       onChange: (v) => { style = v; draw(); },
     });
 
     lab.toggle({
-      label: 'Show neighbour attraction',
+      label: 'Show attraction between chains',
       value: showDispersion,
       onChange: (v) => { showDispersion = v; draw(); },
     });
 
     lab.buttons([
-      { label: 'Natural gas (C1)', onClick: () => lenCtl.set(1) },
-      { label: 'Camping gas (C3)', onClick: () => lenCtl.set(3) },
-      { label: 'Diesel (C14)', onClick: () => lenCtl.set(14) },
-      { label: 'Wax (C20)', onClick: () => lenCtl.set(20) },
-      { label: 'Petrol (C8)', kind: 'primary', onClick: () => lenCtl.set(8) },
+      { label: 'Natural gas (1)', onClick: () => lenCtl.set(1) },
+      { label: 'Camping gas (3)', onClick: () => lenCtl.set(3) },
+      { label: 'Diesel (14)', onClick: () => lenCtl.set(14) },
+      { label: 'Wax (20)', onClick: () => lenCtl.set(20) },
+      { label: 'Petrol (8)', kind: 'primary', onClick: () => lenCtl.set(8) },
     ]);
 
     const out = lab.readouts([
-      { key: 'name', label: 'Alkane' },
-      { key: 'mass', label: 'Molar mass' },
+      { key: 'name', label: 'Molecule' },
+      { key: 'mass', label: 'Mass per mole' },
       { key: 'bp', label: 'Boiling point' },
-      { key: 'state', label: 'State at 25 °C' },
-      { key: 'use', label: 'Everyday match' },
+      { key: 'state', label: 'At room temp (25 °C)' },
+      { key: 'use', label: 'Used in' },
     ]);
 
-    const cap = lab.caption('Slide chain length or drag along the boiling-point graph. Each carbon forms four single bonds.');
+    const cap = lab.caption('Top: the carbon-and-hydrogen chain. Bottom: how boiling point climbs with chain length. Drag the slider or the graph.');
 
     function syncReadouts() {
       const a = ALKANES[n - 1];
@@ -368,7 +386,7 @@ export default {
           ctx.stroke();
         }
         ctx.restore();
-        label(ctx, `${n} contact point${n === 1 ? '' : 's'} → ${n <= 4 ? 'weak' : n <= 12 ? 'moderate' : 'strong'} dispersion pull`, w / 2, b.splitY - 4, {
+        label(ctx, `${n} contact spot${n === 1 ? '' : 's'} → ${n <= 4 ? 'weak' : n <= 12 ? 'medium' : 'strong'} pull between chains`, w / 2, b.splitY - 4, {
           color: c.accent, size: 11, align: 'center', weight: 600,
         });
       } else {
@@ -378,7 +396,7 @@ export default {
             color: c.muted, size: 11, align: 'center',
           });
         } else {
-          label(ctx, 'Skeletal shorthand: each bend and end is a carbon with hydrogens implied', w / 2, b.splitY - 4, {
+          label(ctx, 'Shorthand: each bend and end is a carbon atom (hydrogens hidden)', w / 2, b.splitY - 4, {
             color: c.muted, size: 11, align: 'center',
           });
         }
@@ -422,11 +440,11 @@ export default {
         ctx.strokeStyle = c.rule;
         ctx.lineWidth = 1;
         ctx.beginPath(); ctx.moveTo(tx, b.y + b.h); ctx.lineTo(tx, b.y + b.h + 4); ctx.stroke();
-        label(ctx, `C${xv}`, tx, b.y + b.h + 14, {
+        label(ctx, String(xv), tx, b.y + b.h + 14, {
           color: c.muted, size: 11, align: xv === 20 ? 'right' : 'center', font: 'mono',
         });
       }
-      label(ctx, 'Carbon chain length (n) — drag chart to scrub', b.x + b.w / 2, b.y + b.h + 27, {
+      label(ctx, 'Carbons in chain (drag chart to change)', b.x + b.w / 2, b.y + b.h + 27, {
         color: c.muted, size: 11, align: 'center',
       });
 
@@ -475,7 +493,7 @@ export default {
       const lblY = aboveLeft
         ? clamp(py - 10, b.y + 14, b.y + b.h - 10)
         : clamp(py + 15, b.y + 18, b.y + b.h - 6);
-      label(ctx, `C${a.n}: ${a.bp.toFixed(1)} °C`, lblX, lblY, {
+      label(ctx, `${a.n} C: ${a.bp.toFixed(1)} °C`, lblX, lblY, {
         color: c.ink, size: 11, align: aboveLeft ? 'right' : 'left', weight: 700, font: 'mono',
       });
     }
