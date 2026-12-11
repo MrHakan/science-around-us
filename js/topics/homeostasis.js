@@ -76,6 +76,33 @@ export default {
     'Switch Condition to “Type 2”, then click “Eat meal” again. Notice the higher peak and how slowly blood glucose comes back down.',
     'Switch to “Type 1” and click “Eat meal”. Glucose stays high — now click “Insulin dose” to pull it back into the green band.',
   ],
+  predict: {
+    question: 'In Healthy mode you click “Eat meal” and blood glucose climbs above 7 mmol/L. What happens next?',
+    options: ['It stays high until you exercise it off', 'Insulin rises and brings it back to about 5', 'Glucagon rises and brings it back to about 5'],
+    answer: 1,
+    check: 'Click “Eat meal” and follow the solid glucose line and the dashed insulin line on the graph.',
+    explain: 'The dashed insulin line surges as glucose climbs. Insulin makes cells take in and store glucose, so the level slides back to about 5 mmol/L within about two hours. That push back toward the target is negative feedback.',
+  },
+  quiz: [
+    {
+      q: 'You start sweating halfway through a run on a warm day. What is your body doing?',
+      options: ['Flushing toxins out through the skin', 'Cooling you as the sweat evaporates', 'Losing control of its temperature'],
+      answer: 1,
+      why: 'Sweating is negative feedback. Your brain senses the rising temperature, and sweat glands release water that carries heat away as it evaporates, pulling you back toward 37 °C.',
+    },
+    {
+      q: 'After a big bowl of pasta, your blood sugar rises. Which hormone brings it back down?',
+      options: ['Insulin, which helps cells take in glucose', 'Glucagon, which helps cells take in glucose', 'Adrenaline, which burns off the extra sugar'],
+      answer: 0,
+      why: 'The pancreas senses the rise and releases insulin, which signals muscle, fat and liver cells to take glucose in and store it. Glucagon does the opposite job: it raises blood sugar when it dips.',
+    },
+    {
+      q: 'A friend with type 1 diabetes injects insulin before meals. Why does their body need it from outside?',
+      options: ['Years of sugary food wore out their pancreas', 'Their cells have stopped responding to insulin', 'Their immune system destroyed their insulin-making cells'],
+      answer: 2,
+      why: 'In type 1 diabetes the immune system destroys the pancreas cells that make insulin, so it must be supplied from outside. Cells that respond weakly to insulin describe type 2 diabetes.',
+    },
+  ],
   sources: [
     { title: 'OpenStax Biology 2e, ch. 33 — The Animal Body: Basic Form and Function', url: 'https://openstax.org/books/biology-2e/pages/33-introduction' },
     { title: 'OpenStax Biology 2e, ch. 41 — Osmotic Regulation and Excretion', url: 'https://openstax.org/books/biology-2e/pages/41-introduction' },
@@ -274,10 +301,23 @@ export default {
         updateReadouts();
         draw();
       },
-      end() {
+      end(item) {
+        // A keyboard step keeps the chosen hour; moving the marker past now returns to the live view.
+        if (item === 'scrub-key' && scrubHour !== null && scrubHour < simTime) return;
         scrubHour = null;
         updateReadouts();
         draw();
+      },
+      keys: () => {
+        if (!plotBox) return [];
+        const xmin = Math.max(0, simTime - WINDOW_H);
+        const pt = activePoint();
+        return [{
+          item: 'scrub-key',
+          x: plotBox.x + clamp((pt.t - xmin) / WINDOW_H, 0, 1) * plotBox.w,
+          y: plotBox.y + plotBox.h * (1 - clamp(pt.G, 0, 18) / 18),
+          label: 'time marker on the graph',
+        }];
       },
     });
 

@@ -165,6 +165,33 @@ export default {
     'Click “Reset”, click a letter near the start, then click “Insert base”. Every later three-letter group shifts and scrambles the protein.',
     'Switch “Top DNA strand” to “Template strand” to see how messenger RNA pairs with the template and mirrors the coding strand.',
   ],
+  predict: {
+    question: 'Letter 6 of the DNA is the T at the end of GCT. You change it to C. What happens to the protein?',
+    options: ['One amino acid is swapped for another', 'Nothing: it is exactly the same protein', 'It is cut short by a stop signal', 'Every amino acid after it changes'],
+    answer: 1,
+    check: 'Click letter 6 of the top DNA strand once, then read “Protein chain” and “Effect of change”.',
+    explain: 'GCU and GCC both spell the same amino acid, alanine, so the protein does not change: a silent mutation. Most amino acids have several spellings that differ only in the third letter.',
+  },
+  quiz: [
+    {
+      q: 'A skin cell and a muscle cell from your arm do very different jobs. How does their DNA compare?',
+      options: ['Each holds only the genes for its own job', 'They carry the same full set of instructions', 'Muscle cells hold more DNA because they work harder'],
+      answer: 1,
+      why: 'Every cell carries the same instruction manual. Cells differ because they use different genes from it, not because they hold different DNA.',
+    },
+    {
+      q: 'An mRNA vaccine delivers the recipe for one virus protein into your cells. What reads that recipe?',
+      options: ['Ribosomes, which build the protein from it', 'The nucleus, which writes it into your DNA', 'White blood cells, which read it directly'],
+      answer: 0,
+      why: 'Messenger RNA is read by ribosomes, three letters at a time, to build a protein. The message works outside the nucleus and is not written into your DNA.',
+    },
+    {
+      q: 'One DNA letter near the start of a gene is deleted. Why does this usually do more harm than a swapped letter?',
+      options: ['It removes one amino acid from the middle', 'It turns that one codon into a stop signal', 'Every later three-letter group shifts out of line'],
+      answer: 2,
+      why: 'The ribosome reads in fixed groups of three. Remove one letter and every later codon is read from the wrong place, scrambling the rest of the chain. A swapped letter changes only one codon.',
+    },
+  ],
   sources: [
     { title: 'OpenStax Biology 2e, ch. 14 — DNA Structure and Function', url: 'https://openstax.org/books/biology-2e/pages/14-introduction' },
     { title: 'OpenStax Biology 2e, ch. 15 — Genes and Proteins', url: 'https://openstax.org/books/biology-2e/pages/15-introduction' },

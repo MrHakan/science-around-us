@@ -82,6 +82,33 @@ export default {
     'Click Spray water to cool the hot edge below ignition temperature, breaking the heat side of the fire triangle.',
     'Raise Fuel dampness past 70% and click Strike match. Wet fuel soaks up heat and struggles to stay lit.',
   ],
+  predict: {
+    question: 'The fuel sheet is burning in normal air. You turn the oxygen supply down to 10 %. What happens to the fire?',
+    options: ['It keeps burning just as fast', 'It burns slower until the fuel is used up', 'It goes out while fuel is still left'],
+    answer: 2,
+    check: 'Drag “Oxygen supply” down to 10 % and watch the flames, “Fire status” and “Fuel left”.',
+    explain: 'Below about 12 % oxygen the flames die out while plenty of fuel remains. A fire needs fuel, oxygen and heat at the same time; take away any one side of the fire triangle and it stops.',
+  },
+  quiz: [
+    {
+      q: 'You mix baking soda with vinegar in a cup. It fizzes and the cup feels slightly cooler. What is going on?',
+      options: ['The reaction takes heat in from its surroundings', 'The reaction gives off cold into the cup', 'The bubbles carry all of the heat away'],
+      answer: 0,
+      why: 'This reaction is endothermic: it draws heat in from the cup and your hand, so they cool down. Cold is not a substance that comes out; the feeling is heat leaving your hand.',
+    },
+    {
+      q: 'A gas cooker flame gives out a lot of heat. Which step of the burning reaction actually releases that energy?',
+      options: ['Breaking the bonds in the gas', 'Forming new bonds in the products', 'The spark that lit the gas'],
+      answer: 1,
+      why: 'Breaking bonds always costs energy. The heat comes out when atoms snap into new, stronger bonds, making carbon dioxide and water. The spark only gives the first push.',
+    },
+    {
+      q: 'A dry log can lie in open air for years without catching fire. Why doesn’t it burn on its own?',
+      options: ['The air holds too little oxygen to burn it', 'Wood stores no energy until a match adds some', 'It needs a push of heat to break its first bonds'],
+      answer: 2,
+      why: 'Burning wood releases lots of energy, but the first bonds need a starting push called activation energy. A match supplies it; then the fire’s own heat pushes the neighbouring wood over the hump.',
+    },
+  ],
   sources: [
     { title: 'OpenStax Chemistry 2e, ch. 5 — Thermochemistry', url: 'https://openstax.org/books/chemistry-2e/pages/5-introduction' },
     { title: 'OpenStax Chemistry 2e, ch. 7 — Chemical Bonding and Molecular Geometry', url: 'https://openstax.org/books/chemistry-2e/pages/7-introduction' },
@@ -107,6 +134,8 @@ export default {
     let history = [[0, 0]];
     let histTimer = 0;
     const sheetRect = { x: 14, y: 40, w: 300, h: 220 };
+    let matchU = 0.5; // last match spot on the sheet (0–1 across and down), for keyboard use
+    let matchV = 0.5;
 
     function idx(c, r) { return r * COLS + c; }
 
@@ -296,10 +325,18 @@ export default {
       },
       move(item, x, y) {
         if (item !== 'match') return;
+        matchU = clamp((x - sheetRect.x) / sheetRect.w, 0, 1);
+        matchV = clamp((y - sheetRect.y) / sheetRect.h, 0, 1);
         const c = clamp(Math.floor(((x - sheetRect.x) / sheetRect.w) * COLS), 0, COLS - 1);
         const r = clamp(Math.floor(((y - sheetRect.y) / sheetRect.h) * ROWS), 0, ROWS - 1);
         heatSpot(c, r, 700);
       },
+      keys: () => [{
+        item: 'match',
+        x: sheetRect.x + matchU * sheetRect.w,
+        y: sheetRect.y + matchV * sheetRect.h,
+        label: 'match on the fuel sheet',
+      }],
     });
 
     resetSheet(true);

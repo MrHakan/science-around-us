@@ -130,6 +130,33 @@ export default {
     'Lower Relative humidity to 25 %: the air stays below saturation all the way over the peak, so no cloud forms and both sides end at the same temperature.',
     'Drag the air parcel left and right over the mountain and follow its matching dot on the Temperature vs height chart.',
   ],
+  predict: {
+    question: 'Air at 22 °C rises over the mountain, forms a cloud and drops rain. How warm is it when it reaches the bottom of the far side?',
+    options: ['Colder than 22 °C, chilled by the peak', 'The same 22 °C it started with', 'Warmer than 22 °C, and drier'],
+    answer: 2,
+    check: 'Drag the air parcel down the far slope and read its temperature, or read “Far side (lee)”.',
+    explain: 'It arrives at about 29 °C. Going up inside the cloud, condensing vapour released heat, so the air cooled only about 5.5 °C per km. Coming down dry, it warms the full 9.8 °C per km: a warm, dry föhn wind.',
+  },
+  quiz: [
+    {
+      q: 'You take a cold can out of the fridge on a humid day. Soon its outside is covered in water drops. Where did they come from?',
+      options: ['Water leaking through the metal of the can', 'Water vapour in the air turning to liquid', 'The cold metal sweating out moisture'],
+      answer: 1,
+      why: 'The air holds invisible water vapour. Air touching the cold can cools below its dew point, so some vapour condenses into drops on the metal. Clouds form by the same process.',
+    },
+    {
+      q: 'A white, fluffy cloud drifts overhead. What is it actually made of?',
+      options: ['Tiny drops of liquid water or ice', 'Water vapour, the gas form of water', 'Smoke and dust lifted up from the ground'],
+      answer: 0,
+      why: 'Water vapour is an invisible gas. You see a cloud because rising air cooled to its dew point and the vapour condensed into countless tiny droplets or ice crystals.',
+    },
+    {
+      q: 'One side of a coastal mountain range is green forest, while the far side is dry desert. Why?',
+      options: ['The far side gets more sunshine and dries out', 'The soil on the far side cannot hold rain', 'Rising air drops its rain on the side facing the wind'],
+      answer: 2,
+      why: 'Moist air pushed up the slope facing the wind cools, forms clouds and rains there. Once over the peak, the drier air sinks and warms, leaving the far side in a rain shadow.',
+    },
+  ],
   sources: [
     { title: 'USGS Water Science School — The Water Cycle', url: 'https://www.usgs.gov/special-topics/water-science-school/science/water-cycle' },
     { title: 'NOAA JetStream — An Online School for Weather', url: 'https://www.noaa.gov/jetstream' },
@@ -248,6 +275,16 @@ export default {
         playBtn.textContent = 'Play wind';
         parcelU = clamp((x - sceneRect.x) / Math.max(sceneRect.w, 1), 0.04, 0.96);
         draw();
+      },
+      // The parcel moves along the slope, so only x matters; y is where it is drawn (14 px above the ground).
+      keys: () => {
+        const z = mountainModel(temp0, rh0, peakKm).heightAt(parcelU);
+        return [{
+          item: 'parcel',
+          x: sceneRect.x + parcelU * sceneRect.w,
+          y: sceneRect.y + sceneRect.h * (1 - z / 4.4) - 14,
+          label: 'air parcel',
+        }];
       },
     });
 
