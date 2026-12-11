@@ -290,6 +290,33 @@ export default {
     'Turn on Show classification ranks and compare Human + Chimp versus Human + Frog to see where their shared ranks part ways.',
     'Click any two organisms directly on the tree — such as Shark and E. coli — to trace how far back their branches meet.',
   ],
+  predict: {
+    question: 'You pick Human and Chimpanzee. How will their two branches connect on the tree?',
+    options: ['The human branch grows out of the chimp tip', 'Both reach today and meet at an older ancestor', 'They never meet, because humans have their own tree'],
+    answer: 1,
+    check: 'Choose “Human + Chimp” under Quick pairs and find the “Shared ancestor” dot where their two branches meet.',
+    explain: 'Both branches end at the Today edge, so chimpanzees are living cousins, not our ancestors. The two paths meet at a shared ancestor that lived about 6–7 million years ago and was neither a human nor a chimpanzee.',
+  },
+  quiz: [
+    {
+      q: 'You find mushrooms growing in a garden beside lettuce plants. Which group are mushrooms more closely related to?',
+      options: ['Plants, because both grow out of the soil', 'Animals, because they share a more recent ancestor', 'Bacteria, because they feed on rotting matter'],
+      answer: 1,
+      why: 'Fungi look plant-like, but DNA shows they share a more recent common ancestor with animals than with plants. That is why mushrooms and yeast sit closer to you on the tree than an oak does.',
+    },
+    {
+      q: 'A friend says humans evolved from chimpanzees. What does the tree of life actually show?',
+      options: ['Both descend from a shared ancestor, now extinct', 'Humans evolved from chimps about 6 million years ago', 'Humans and chimps are not related to each other'],
+      answer: 0,
+      why: 'Chimpanzees are our cousins, not our ancestors. Both species live today and descend from a shared ancestor that lived about 6 to 7 million years ago. No living species is the ancestor of another.',
+    },
+    {
+      q: 'A biologist reads the DNA of two animal species and finds very few differences. What does that most likely tell her?',
+      options: ['They live in the same kind of habitat', 'They eat the same kind of food', 'They split from a shared ancestor recently'],
+      answer: 2,
+      why: 'Small DNA changes build up over generations. The fewer differences two species have, the less time has passed since they split from a shared ancestor. This is how scientists dated the human–chimp split.',
+    },
+  ],
   sources: [
     { title: 'OpenStax Biology 2e, ch. 20 — Phylogenies and the History of Life', url: 'https://openstax.org/books/biology-2e/pages/20-introduction' },
     { title: 'OpenStax Biology 2e, 20.2 — Determining Evolutionary Relationships', url: 'https://openstax.org/books/biology-2e/pages/20-2-determining-evolutionary-relationships' },

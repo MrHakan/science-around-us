@@ -124,6 +124,33 @@ export default {
     'Drag the red marker on the globe north past 66.6° N in June to see 24-hour midnight sun.',
     'Set latitude to 0° (Equator) and check the year chart: daylight stays at 12 hours all year.',
   ],
+  predict: {
+    question: 'Northern summer is warm. In early July, is Earth closer to the Sun than in early January, or farther away?',
+    options: ['Closer to the Sun than in January', 'Farther from the Sun than in January', 'At exactly the same distance as in January'],
+    answer: 1,
+    check: 'Move “Day of year” to early January, then to early July, and read “Earth–Sun distance” each time.',
+    explain: 'Earth is about 147 million km from the Sun in early January and about 152 million km in early July. Northern summer comes when Earth is farthest away, so distance cannot cause the seasons. The tilt does.',
+  },
+  quiz: [
+    {
+      q: 'It is December. London is cold and dark, while friends in Sydney are at the beach. Why?',
+      options: ['Australia is closer to the Sun in December', 'The southern half leans toward the Sun in December', 'Ocean currents keep Australia warm all year round'],
+      answer: 1,
+      why: 'Earth’s axis keeps pointing the same way in space. In December the southern half leans toward the Sun, so it gets a high Sun and long days, while the northern half leans away and has winter.',
+    },
+    {
+      q: 'At noon your shadow is short in June and long in December. Why does the low winter Sun warm the ground less?',
+      options: ['Its light is spread over a bigger patch of ground', 'The Sun itself gives out less light in winter', 'Its light has to pass through colder winter air'],
+      answer: 0,
+      why: 'A low Sun hits the ground at a slant, like a tilted torch: the same beam spreads over a wider patch, so each square metre gets less energy. Shorter winter days add to the effect.',
+    },
+    {
+      q: 'You visit northern Norway, well north of the Arctic Circle, in late June. What will you see at midnight?',
+      options: ['The Sun has set, but the sky stays light', 'It is dark, like midnight anywhere else', 'The Sun is still above the horizon'],
+      answer: 2,
+      why: 'North of the Arctic Circle, the northern lean keeps the Sun above the horizon all day and night around midsummer. This is the midnight sun. Around midwinter the opposite happens and the Sun does not rise.',
+    },
+  ],
   sources: [
     { title: 'OpenStax Astronomy 2e, section 4.2 — The Seasons', url: 'https://openstax.org/books/astronomy-2e/pages/4-2-the-seasons' },
     { title: 'NASA Space Place — What Causes the Seasons?', url: 'https://spaceplace.nasa.gov/seasons/en/' },
@@ -223,6 +250,16 @@ export default {
         const proj = clamp((dx * nx + dy * ny) / Math.max(globeGeom.r, 1), -1, 1);
         const newLat = Math.round(Math.asin(proj) / DEG);
         latSlider.set(clamp(newLat, -90, 90));
+      },
+      keys: () => {
+        // Same point as the red dot drawn on the sunlit edge of the chosen latitude.
+        const s = solarState(day, lat);
+        const { cx, cy, r } = globeGeom;
+        const sp = Math.sin(lat * DEG);
+        const cp = Math.cos(lat * DEG);
+        const sinD = Math.sin(s.delta);
+        const cosD = Math.cos(s.delta);
+        return [{ item: 'lat', x: cx - r * sp * sinD - r * cp * cosD, y: cy - r * sp * cosD + r * cp * sinD, label: 'Latitude marker (up and down arrows move it)' }];
       },
     });
 

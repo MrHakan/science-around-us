@@ -84,6 +84,33 @@ export default {
     'Slide “Test charge” below zero so it turns negative. The field stays the same, but the green force arrow flips round.',
     'Click “Same sign” and look at the calm spot midway between the two positive charges where their fields cancel out.',
   ],
+  predict: {
+    question: 'The ringed test charge sits near a positive and a negative charge. You flip the test charge from positive to negative. What changes?',
+    options: ['The field lines and the force arrow both flip', 'Only the green force arrow flips round', 'Nothing, because the red and blue charges stay put'],
+    answer: 1,
+    check: 'Slide “Test charge” from +1 to −1 µC and compare the field lines and the green force arrow.',
+    explain: 'The field lines come from the red and blue charges, so they stay exactly the same. A negative test charge feels that same field as a push the opposite way, so only the green force arrow turns round.',
+  },
+  quiz: [
+    {
+      q: 'You sit on a wooden chair and do not sink into it. What mainly holds you up?',
+      options: ['Atoms are hard little balls that cannot overlap', 'Electrons in you and the chair push each other away', 'A thin layer of air cushions you from the seat'],
+      answer: 1,
+      why: 'The outer electrons of your clothes and of the chair are all negative, so they repel strongly when pushed close together. This electric push holds you up, not solid walls touching.',
+    },
+    {
+      q: 'Two tiny charged beads sit 1 cm apart. You pull them to 2 cm apart. How does the push between them change?',
+      options: ['It stays about the same', 'It drops to about half', 'It drops to about a quarter'],
+      answer: 2,
+      why: 'The force between two small charges falls with the square of the distance. Twice the gap gives a quarter of the force, not half; three times the gap gives a ninth.',
+    },
+    {
+      q: 'You get a small shock from a car door on a dry day. How does that charge compare with electricity from a wall socket?',
+      options: ['It is the same electric charge, sitting still until it jumps', 'It is a different kind of electricity made by rubbing', 'It is not electricity, only a reaction of your nerves'],
+      answer: 0,
+      why: 'Both are electric charge. Static is extra charge resting on a surface until it can jump as a spark. Socket electricity is charge flowing steadily round a loop of wire.',
+    },
+  ],
   sources: [
     { title: 'OpenStax University Physics Vol. 2, ch. 5 — Electric Charges and Fields', url: 'https://openstax.org/books/university-physics-volume-2/pages/5-introduction' },
     { title: 'OpenStax University Physics Vol. 2, ch. 9 — Current and Resistance', url: 'https://openstax.org/books/university-physics-volume-2/pages/9-introduction' },
@@ -560,6 +587,16 @@ export default {
         draw();
       },
       end() { dragging = null; },
+      keys: () => {
+        const L = layout(view.w, view.h);
+        const tp = toScreen(test.x, test.y, L);
+        const list = [{ item: 'test', x: tp.x, y: tp.y, label: 'Test charge' }];
+        charges.forEach((ch, idx) => {
+          const p = toScreen(ch.x, ch.y, L);
+          list.push({ item: idx, x: p.x, y: p.y, label: `${ch.q > 0 ? 'Positive' : 'Negative'} charge ${idx + 1}` });
+        });
+        return list;
+      },
     });
 
     setDipole();

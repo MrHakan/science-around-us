@@ -105,6 +105,33 @@ export default {
     'Switch “Track shape” to “Double dip” and drag the skater below 4 m, then above 4 m. Only starts above 4 m clear the middle hill.',
     'Double “Skater mass”. Every energy bar doubles in height, yet the skater moves along the track in the exact same way.',
   ],
+  predict: {
+    question: 'Turn on friction and let the skater swing until it slows down. What happens to the Total energy bar?',
+    options: ['It shrinks as the skater slows down', 'It stays level while the Thermal bar grows', 'It grows, because rubbing adds energy'],
+    answer: 1,
+    check: 'Set “Track friction” to 0.08 and watch the Thermal and Total energy readouts as the skater slows.',
+    explain: 'The Total bar does not move. As the swings get shorter, kinetic and potential energy turn into thermal energy in the wheels and track. The energy has spread out as warmth, not disappeared.',
+  },
+  quiz: [
+    {
+      q: 'You coast down a hill on a bike and squeeze the brakes to stop. What happened to your energy of motion?',
+      options: ['It was used up and no longer exists', 'It turned into warmth in the brakes and rims', 'It mostly became the squeal of the brakes'],
+      answer: 1,
+      why: 'Energy is never destroyed. Friction in the brakes turns your kinetic energy into thermal energy, which is why brake pads and rims get hot. Only a tiny part becomes sound.',
+    },
+    {
+      q: 'A driver doubles her speed from 30 to 60 km/h. Roughly how does her braking distance change?',
+      options: ['It stays about the same', 'It becomes about twice as long', 'It becomes about four times as long'],
+      answer: 2,
+      why: 'Kinetic energy grows with the square of speed, so twice the speed means four times the energy. The brakes must turn all of it into heat, so the braking distance roughly quadruples.',
+    },
+    {
+      q: 'A 2000-watt kettle and a 1000-watt kettle each boil the same amount of water. What does the 2000-watt kettle do differently?',
+      options: ['It delivers about the same energy twice as fast', 'It puts much more energy into the water', 'It heats the water to a higher temperature'],
+      answer: 0,
+      why: 'Power is how fast energy moves: 2000 watts means 2000 joules every second. Boiling the same water needs about the same energy either way, so the stronger kettle finishes in about half the time.',
+    },
+  ],
   sources: [
     { title: 'OpenStax University Physics Vol. 1, ch. 8 — Potential Energy and Conservation of Energy', url: 'https://openstax.org/books/university-physics-volume-1/pages/8-introduction' },
     { title: 'OpenStax University Physics Vol. 1, ch. 7 — Work and Kinetic Energy', url: 'https://openstax.org/books/university-physics-volume-1/pages/7-introduction' },
@@ -372,6 +399,10 @@ export default {
       },
       end() {
         dragging = false;
+      },
+      keys: () => {
+        const pos = worldToTrack(x, trackY(x, trackKind), regions().trackRect);
+        return [{ item: 'skater', x: pos.sx, y: pos.sy, label: 'Skater (left and right arrows move it along the track)' }];
       },
     });
 

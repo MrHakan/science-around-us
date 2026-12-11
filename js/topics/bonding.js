@@ -133,6 +133,33 @@ export default {
     'Drag either atom sideways to stretch the bond, then let go and watch the pair spring back.',
     'Pick sodium (Na) and fluorine (F) for the biggest pull difference in the lab (3.05, about 90 percent ionic).',
   ],
+  predict: {
+    question: 'You click Cl₂, then HCl, H₂O and NaCl in turn. How does the bond change from one to the next?',
+    options: ['It jumps suddenly from shared to ionic at one point', 'The electrons shift a little more toward one atom each time', 'It stays the same, because every bond shares equally'],
+    answer: 1,
+    check: 'Click Cl₂, HCl, H₂O and NaCl in turn. Watch the pin on the scale and the “Ionic share” readout.',
+    explain: 'The pin slides along one smooth scale, and the ionic share climbs from 0 % to about 21 %, 32 % and 71 %. Covalent and ionic bonds are two ends of one scale, not separate boxes.',
+  },
+  quiz: [
+    {
+      q: 'Air is about 78 percent nitrogen, yet it does not react inside your lungs. Why not?',
+      options: ['Its two atoms are locked by a very strong triple bond', 'Nitrogen is a noble gas, so it never forms bonds', 'Your lungs filter the nitrogen out before it can react'],
+      answer: 0,
+      why: 'A nitrogen molecule is two atoms sharing three pairs of electrons. That triple bond takes a lot of energy to break, so nitrogen barely reacts at body temperature. It is not a noble gas: it does form compounds such as ammonia.',
+    },
+    {
+      q: 'You hit a salt crystal and a copper bar with a hammer. The salt shatters, but the copper bends. Why?',
+      options: ['Copper’s atoms are held more weakly, so the metal gives way', 'Copper’s roaming electrons let its layers slide without breaking', 'Salt dissolves in water, so its bonds must be fairly weak'],
+      answer: 1,
+      why: 'In copper, outer electrons roam as a shared sea that pulls in every direction, so layers can slide past each other and stay bonded. Salt’s ions are locked in fixed places, so a hard blow cracks the crystal.',
+    },
+    {
+      q: 'In a glass of water, each oxygen atom pulls the shared electrons harder than its hydrogen partners do. What does that uneven pull do?',
+      options: ['Electrons move fully to oxygen, turning water into a salt', 'Nothing, because shared electrons always sit in the middle', 'The oxygen end becomes slightly negative, hydrogen slightly positive'],
+      answer: 2,
+      why: 'Water’s bonds are polar covalent: the electrons are still shared, but they sit closer to oxygen. That end turns slightly negative and the hydrogen ends slightly positive. A full handover needs a much bigger pull difference, as in salt.',
+    },
+  ],
   sources: [
     { title: 'OpenStax Chemistry 2e, ch. 7 — Chemical bonding and molecular geometry', url: 'https://openstax.org/books/chemistry-2e/pages/7-introduction' },
     { title: 'OpenStax Chemistry 2e, ch. 6 — Electronic structure and periodic properties', url: 'https://openstax.org/books/chemistry-2e/pages/6-introduction' },
@@ -278,6 +305,14 @@ export default {
       },
       end() {
         dragging = false;
+      },
+      keys: () => {
+        if (classifyBond(POOL[idxA], POOL[idxB]).kind === 'metallic') return [];
+        const pos = atomCenters();
+        return [
+          { item: { side: 'A' }, x: pos.ax, y: pos.cy, label: `Atom A (${POOL[idxA].symbol})` },
+          { item: { side: 'B' }, x: pos.bx, y: pos.cy, label: `Atom B (${POOL[idxB].symbol})` },
+        ];
       },
     });
 

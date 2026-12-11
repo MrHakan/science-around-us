@@ -100,6 +100,33 @@ export default {
     'Slide the block temperature up to 55 °C on copper, then switch to wood: heat now flows into your skin, far faster from copper.',
     'Set the block to 33 °C (matching skin temperature). Heat flow drops to zero for every material.',
   ],
+  predict: {
+    question: 'A copper block and a wooden block both start at 20 °C. You touch each one. What will the lab show at your skin?',
+    options: ['Cold flows out of the copper into your skin', 'Heat leaves your skin much faster into the copper', 'Both pull heat from your skin at the same rate'],
+    answer: 1,
+    check: 'Keep the block at 20 °C and switch between Copper and Pine wood. Watch the arrows and “Heat flow at surface”.',
+    explain: 'The arrows always point out of your skin: heat flows from warm to cool, and no “cold” flows in. Copper pulls heat out far faster, so the contact drops to about 20 °C. With wood it stays near 30 °C.',
+  },
+  quiz: [
+    {
+      q: 'You stand near a campfire on a cold night. Your face feels hot, though the air around you is chilly. How does the heat reach you?',
+      options: ['By convection, carried by warm air', 'By radiation, as invisible infrared light', 'By conduction, through the ground'],
+      answer: 1,
+      why: 'Hot air from a fire mostly rises upward rather than drifting toward you. The warmth on your face arrives as infrared radiation, which needs no air to carry it, like sunlight crossing empty space.',
+    },
+    {
+      q: 'A down jacket keeps you warm on a winter walk. How does it do that?',
+      options: ['Its feathers give off a little heat of their own', 'It stops the cold from getting into your body', 'It traps still air that slows heat leaving your body'],
+      answer: 2,
+      why: 'A jacket makes no heat. Still air trapped between the feathers conducts heat very poorly, so your body’s own heat leaves much more slowly. There is no “cold” to keep out, only heat to keep in.',
+    },
+    {
+      q: 'Coastal towns often have milder summers and winters than towns far inland. Why?',
+      options: ['The sea warms and cools slowly, evening out the temperature', 'Towns by the sea get less sunshine because of clouds', 'Salty sea air holds heat better than dry inland air'],
+      answer: 0,
+      why: 'Water has a very high specific heat: it takes a lot of energy to warm up or cool down. So the sea stays fairly cool in summer and mild in winter, and so does the air near the coast.',
+    },
+  ],
   sources: [
     { title: 'OpenStax University Physics Vol. 2, ch. 1 — Temperature and Heat', url: 'https://openstax.org/books/university-physics-volume-2/pages/1-introduction' },
     { title: 'NASA Earth Observatory — Climate and Earth’s Energy Budget', url: 'https://earthobservatory.nasa.gov/features/EnergyBalance' },
