@@ -47,11 +47,11 @@ export default {
     },
     {
       title: 'What the lab leaves out',
-      body: `<p>In real peppered moths, dark colour was controlled mainly by a single dominant allele rather than a smooth continuous dial, and sexual reproduction blends genes from two parents instead of cloning one survivor. The model also keeps population size fixed at 48 moths, ignores migration between nearby woodlands, and tracks only one trait rather than the trade-offs and speciation that unfold over thousands of generations.</p>`,
+      body: `<p>In real peppered moths, dark colour was controlled mainly by a single dominant allele rather than a smooth continuous dial, and sexual reproduction shuffles and combines alleles from two parents instead of cloning one survivor. The model also keeps population size fixed at 48 moths, ignores migration between nearby woodlands, and tracks only one trait rather than the trade-offs and speciation that unfold over thousands of generations.</p>`,
     },
   ],
   everyday: [
-    'Finishing a prescribed antibiotic course reduces the chance that partially resistant bacteria survive and multiply.',
+    'Using antibiotics only when they are needed, and exactly as prescribed, limits the selection pressure that lets resistant bacteria take over.',
     'Seasonal flu vaccines are updated each year because influenza viruses mutate quickly and strains that evade existing immunity spread.',
     'Weeds sprayed repeatedly with the same herbicide evolve resistance within a few growing seasons.',
     'Dog breeds, cabbages and modern wheat show how strong selection — guided by humans instead of predators — reshapes a species over generations.',

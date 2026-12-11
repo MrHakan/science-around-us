@@ -77,7 +77,7 @@ export default {
   },
   relation: {
     formula: 'C<sub><i>n</i></sub>H<sub>2<i>n</i>+2</sub>',
-    meaning: 'In a straight or branched alkane with n carbon atoms and only single bonds, every internal carbon holds two hydrogens and the two end carbons hold three, giving 2n + 2 hydrogens in total.',
+    meaning: 'In a straight-chain alkane with n carbon atoms (n ≥ 2) and only single bonds, every internal carbon holds two hydrogens and the two end carbons hold three, giving 2n + 2 hydrogens in total. Branched alkanes without rings have the same formula.',
   },
   tryThis: [
     'Drag the chain-length slider from 1 to 20 and watch the boiling point cross room temperature (25 °C) between C4 (butane) and C5 (pentane).',

@@ -135,7 +135,7 @@ export default {
     {
       title: 'Light is an electromagnetic wave',
       body: `<p>Light is a travelling ripple of electric and magnetic fields moving through empty space at about 300 000 kilometres per second. Unlike sound or water ripples, it needs no material medium to travel through — that is how sunlight crosses 150 million kilometres of empty space to warm Earth.</p>
-      <p>What our eyes call “visible light” is only a narrow slice of wavelengths, from about 380 nanometres (violet) to about 750 nanometres (red). A nanometre is one billionth of a metre, so roughly a thousand waves of green light fit across the width of a human hair.</p>`,
+      <p>What our eyes call “visible light” is only a narrow slice of wavelengths, from about 380 nanometres (violet) to about 750 nanometres (red). A nanometre is one billionth of a metre, so roughly one to two hundred waves of green light fit across the width of a human hair.</p>`,
     },
     {
       title: 'One spectrum, from radio to gamma rays',

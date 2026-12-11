@@ -57,7 +57,7 @@ export default {
     },
     {
       title: 'How do we know?',
-      body: `<p>In the 1840s, the English brewer and physicist James Prescott Joule rigged falling brass weights to spin a paddle wheel submerged in an insulated tub of water. By measuring the tiny temperature rise of the water with a sensitive thermometer, Joule showed that a fixed amount of mechanical work always produced the exact same amount of heat — about 4.184 joules per calorie.</p>
+      body: `<p>In the 1840s, the English brewer and physicist James Prescott Joule rigged falling lead weights to spin a brass paddle wheel submerged in an insulated tub of water. By measuring the tiny temperature rise of the water with a sensitive thermometer, Joule showed that a fixed amount of mechanical work always produced the exact same amount of heat — about 4.184 joules per calorie.</p>
       <p>In 1847 Hermann von Helmholtz unified Joule’s results with mechanics, chemistry and electricity into a single conservation law. Every experiment since — from steam engines to particle colliders — has confirmed it: whenever energy seemed to go missing, physicists eventually found an unseen form carrying it away, including the neutrino particle first proposed in 1930 to balance nuclear decay.</p>`,
     },
     {

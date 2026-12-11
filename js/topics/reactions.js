@@ -141,7 +141,7 @@ export default {
     },
   ],
   everyday: [
-    'A candle seems to burn away to nothing, yet its wax turns into an equal mass of carbon dioxide and water vapour.',
+    'A candle seems to burn away to nothing, yet its wax plus the oxygen it takes from the air turns into an equal mass of carbon dioxide and water vapour — several times heavier than the wax alone.',
     'An iron skillet left wet gains a tiny amount of weight as oxygen atoms from the air bond into rust.',
     'Baking soda and vinegar fizz because their atoms reshuffle into carbon dioxide gas, water and a dissolved salt.',
     'Every breath you exhale carries carbon atoms that were part of your last meal, rearranged into CO<sub>2</sub>.',

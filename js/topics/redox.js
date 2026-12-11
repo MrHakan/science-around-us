@@ -50,7 +50,7 @@ export default {
     },
     {
       title: 'How do we know?',
-      body: `<p>In 1780 the Italian anatomist Luigi Galvani saw dissected frog legs twitch when touched by two dissimilar metals, and thought he had discovered “animal electricity”. His countryman Alessandro Volta disagreed: the frog was only a damp detector, and the real engine was the contact between two different metals separated by salty fluid. In 1800 Volta stacked alternating discs of zinc and copper with brine-soaked cardboard between them to build the <span class="term">voltaic pile</span>, the first battery to deliver a steady electric current. Within months, William Nicholson and Anthony Carlisle used a voltaic pile to split water into hydrogen and oxygen gas, establishing that electric current and chemical electron transfer are the same phenomenon.</p>`,
+      body: `<p>In 1780 the Italian anatomist Luigi Galvani saw dissected frog legs twitch when touched by two dissimilar metals, and thought he had discovered “animal electricity”. His countryman Alessandro Volta disagreed: the frog was only a damp detector, and the real engine was the contact between two different metals separated by salty fluid. In 1800 Volta stacked alternating discs of zinc and copper with brine-soaked cardboard between them to build the <span class="term">voltaic pile</span>, the first battery to deliver a steady electric current. Within months, William Nicholson and Anthony Carlisle used a voltaic pile to split water into hydrogen and oxygen gas, showing for the first time that an electric current can drive a chemical reaction — the birth of electrochemistry.</p>`,
     },
     {
       title: 'What the lab leaves out',

@@ -53,7 +53,7 @@ export default {
     },
     {
       title: 'How do we know?',
-      body: `<p>In 1920 Wendell Latimer and Worth Rodebush proposed the hydrogen bond to explain why water, ammonia and hydrogen fluoride behave so differently from heavier cousins in the same columns of the periodic table. In 1933 John Desmond Bernal and Ralph Fowler used X-ray diffraction to work out the open tetrahedral arrangement of ice and show that liquid water keeps a broken, constantly rearranging version of that network.</p>
+      body: `<p>In 1920 Wendell Latimer and Worth Rodebush proposed the hydrogen bond to explain why water, ammonia and hydrogen fluoride behave so differently from heavier cousins in the same columns of the periodic table. X-ray studies in the 1920s by William Henry Bragg and William Barnes revealed the open, tetrahedral arrangement of oxygen atoms in ice. In 1933 John Desmond Bernal and Ralph Fowler worked out how the hydrogens sit in that lattice and used X-ray patterns of liquid water to show that the liquid keeps a broken, constantly rearranging version of the same network.</p>
       <p>Today neutron scattering and ultrafast infrared lasers track individual hydrogen bonds in liquid water forming, stretching and snapping every few picoseconds.</p>`,
     },
     {

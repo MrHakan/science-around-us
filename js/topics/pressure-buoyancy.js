@@ -40,7 +40,7 @@ export default {
     {
       title: 'How do we know?',
       body: `<p>Around 250 BCE the Greek mathematician Archimedes of Syracuse worked out the law of buoyancy in his treatise <em>On Floating Bodies</em>. According to the famous account recorded by Vitruvius, Archimedes used water displacement to check whether a royal gold crown had been adulterated with lighter silver without melting it down.</p>
-      <p>In the 1640s Blaise Pascal demonstrated with barrels and tall water columns that hydrostatic pressure depends only on depth and fluid density, not on the shape of the container. In the 1870s the British reformer Samuel Plimsoll campaigned for mandatory load-line markings on merchant vessels — enacted in 1876 — after overloaded ships repeatedly foundered when crossing from salty oceans into less-dense river estuaries or rough seas.</p>`,
+      <p>In the 1640s Blaise Pascal demonstrated with barrels and tall water columns that hydrostatic pressure depends only on depth and fluid density, not on the shape of the container. In the 1870s the British reformer Samuel Plimsoll campaigned for mandatory load-line markings on merchant vessels — enacted in 1876 — after many overloaded, unseaworthy “coffin ships” foundered in heavy seas.</p>`,
     },
     {
       title: 'What the lab leaves out',

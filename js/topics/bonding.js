@@ -110,7 +110,7 @@ export default {
   },
   relation: {
     formula: 'Δ<i>χ</i> = |<i>χ</i><sub>B</sub> − <i>χ</i><sub>A</sub>|',
-    meaning: 'The electronegativity difference Δχ between two bonded atoms predicts where the bond sits on the continuum: non-polar covalent (< ~0.4), polar covalent (~0.4–1.8) or mostly ionic (> ~1.8).',
+    meaning: 'The electronegativity difference Δχ between two bonded atoms predicts where the bond sits on the continuum: non-polar covalent (&lt; ~0.4), polar covalent (~0.4–1.8) or mostly ionic (&gt; ~1.8).',
   },
   tryThis: [
     'Click Cl₂, CH₄, HCl, H₂O and NaCl in order. Watch the electron cloud bulge gradually toward the more electronegative atom until it transfers across.',
