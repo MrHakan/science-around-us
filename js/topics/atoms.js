@@ -168,7 +168,7 @@ export default {
 
     const temp = lab.slider({
       label: 'Temperature', min: 0.05, max: 2, step: 0.01, value: target, digits: 2,
-      hint: 'Simulation units: 1.0 is the depth of the attraction between two atoms.',
+      hint: 'In simulation units: below about 0.4 the atoms form a solid; above about 1.2 they boil.',
       onInput: (v) => { target = v; },
     });
     lab.toggle({ label: 'Colour by speed', value: false, onChange: (v) => { bySpeed = v; } });
