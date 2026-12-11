@@ -4,40 +4,61 @@ export default {
   id: 'membranes',
   title: 'Diffusion, osmosis and membranes',
   field: 'biology',
+  simple: [
+    'Molecules in liquids and gases jiggle at random, so crowded particles naturally spread into less crowded space.',
+    'A cell’s thin outer skin lets water slip through while blocking salt, so water flows toward the saltier side.',
+    'This explains why wilted salad crisps up in cold water, why hospital drips contain salt, and why seawater dehydrates you.',
+  ],
   sections: [
     {
-      title: 'Why molecules spread out by themselves',
-      body: `<p>Drop a dot of ink into a glass of still water and it slowly clouds the entire glass without anyone stirring. No force pushes the ink outward. Every molecule in a liquid or gas is constantly jiggling and colliding at random. Where ink molecules are crowded, more of them happen to wander outward than wander back. That net drift from high concentration to low concentration is <span class="term">diffusion</span>.</p>
-      <p>Diffusion never actually stops. Once the ink is spread evenly, molecules are still bouncing around just as fast, only equal numbers cross any boundary in both directions, so there is no further net change.</p>`,
+      title: 'Why molecules spread out on their own',
+      body: `<p>Drop a dot of ink into a glass of still water and it slowly clouds the whole glass with no one stirring. No force pushes the ink outward. Every molecule in a liquid or gas is constantly jiggling and colliding at random.</p>
+      <p>Where ink molecules are crowded, more happen to wander out than wander back. That net drift from high concentration to low concentration is <span class="term" data-def="The natural spreading of molecules from where they are crowded to where they are less crowded, driven by random motion.">diffusion</span>.</p>
+      <p>Diffusion never actually stops. Once the ink is spread evenly, molecules still bounce around as fast as ever. Equal numbers cross any boundary in both directions, so there is no further net change.</p>`,
     },
     {
-      title: 'The lipid bilayer: a selective border',
-      body: `<p>Every living cell wraps itself in a <span class="term">plasma membrane</span> built from a double sheet of <span class="term">phospholipids</span>. Each phospholipid has a water-loving head facing outward and two oily, water-fearing tails tucked into the middle of the sheet. That oily core makes the membrane <span class="term">semi-permeable</span>.</p>
-      <p>Small, uncharged molecules such as oxygen and carbon dioxide slip straight through, and water crosses rapidly through specialised protein pores called <span class="term">aquaporins</span>. Larger dissolved solutes and electrically charged salt ions (Na<sup>+</sup>, Cl<sup>−</sup>), wrapped in sticky coats of water, are blocked unless a dedicated protein channel escorts them across.</p>`,
+      title: 'A cell’s selective skin',
+      body: `<p>Every living cell wraps itself in a <span class="term" data-def="The thin, flexible outer skin around a cell that controls what enters and leaves.">plasma membrane</span>. It is a double sheet of <span class="term" data-def="A membrane-building molecule with a water-loving head and two oily, water-fearing tails.">phospholipids</span> — molecules with a water-loving head facing outward and two oily, water-fearing tails tucked inside.</p>
+      <p>That oily core makes the membrane <span class="term" data-def="Allowing some small molecules, such as water, to pass through while blocking larger or electrically charged ones.">semi-permeable</span>. Small, uncharged molecules such as oxygen and carbon dioxide slip straight through. Water crosses rapidly through specialised protein pores called <span class="term" data-def="Special protein pores in a cell membrane that let water molecules pass through rapidly.">aquaporins</span>.</p>
+      <p>Larger dissolved solutes and electrically charged salt particles, wrapped in sticky coats of water, are blocked. They can only cross when a dedicated protein channel escorts them.</p>`,
     },
     {
-      title: 'Osmosis and why seawater dehydrates you',
-      body: `<p>When a semi-permeable membrane separates two solutions of different saltiness, salt cannot cross to balance the two sides — so water moves instead. <span class="term">Osmosis</span> is the net diffusion of water across a semi-permeable membrane toward the side with higher solute concentration (where free water molecules are less crowded). In an open vessel, water keeps crossing into the saltier side until the rising column of water pushes back hard enough to match the osmotic pull.</p>
+      title: 'Why seawater dehydrates you',
+      body: `<p>When a semi-permeable membrane separates two fluids of different saltiness, salt cannot cross to balance the two sides. Water moves instead. <span class="term" data-def="The net flow of water across a semi-permeable membrane toward the side with more dissolved salt or other solutes.">Osmosis</span> is the net diffusion of water toward the saltier side, where free water molecules are less crowded.</p>
+      <p>In an open tank like the lab above, water keeps crossing into the saltier side. Flow stops only when the rising column of water pushes back hard enough to match the pull.</p>
       <p>Your red blood cells hold about 0.9 % dissolved salt and solutes inside. Put a cell into three different fluids and osmosis controls its fate:</p>
       <ul>
-        <li><strong>Hypotonic (fresher than 0.9 %)</strong> — water rushes into the cell; it swells and can burst (<em>lysis</em>).</li>
-        <li><strong>Isotonic (about 0.9 % salt)</strong> — water crosses equally in both directions, so the cell keeps its healthy dimpled disc shape. Hospital intravenous saline is mixed to 0.9 % for exactly this reason.</li>
-        <li><strong>Hypertonic (saltier than 0.9 %)</strong> — water leaves the cell and it shrivels. Seawater is about 3.5 % salt, nearly four times saltier than blood. Drinking it pulls water out of your cells and forces your kidneys to spend even more water excreting the extra salt.</li>
+        <li><strong>Fresher than 0.9 % (<span class="term" data-def="A fluid with less dissolved salt than the inside of a cell, causing water to rush in.">hypotonic</span>)</strong> — water rushes into the cell; it swells and can burst.</li>
+        <li><strong>About 0.9 % salt (<span class="term" data-def="A fluid with the same salt level as the inside of a cell, so water crosses equally both ways.">isotonic</span>)</strong> — water crosses equally both ways, keeping the healthy dimpled disc shape. Hospital intravenous saline is mixed to 0.9 % for this reason.</li>
+        <li><strong>Saltier than 0.9 % (<span class="term" data-def="A fluid with more dissolved salt than the inside of a cell, pulling water out so the cell shrivels.">hypertonic</span>)</strong> — water leaves the cell and it shrivels. Seawater is about 3.5 % salt, nearly four times saltier than blood. Drinking it pulls water out of your cells and forces your kidneys to spend even more water excreting the extra salt.</li>
       </ul>`,
     },
     {
-      title: 'Pumping uphill, and how we know',
-      body: `<p>Diffusion and osmosis are passive: molecules move down a concentration gradient for free. When a cell needs to push ions uphill — from low to high concentration — it uses <span class="term">active transport</span> powered by ATP. The <span class="term">sodium–potassium pump</span> in animal membranes burns one ATP molecule to pump three sodium ions out and two potassium ions in, building the charge difference that nerve and muscle cells rely on.</p>
-      <p>Osmosis was noticed long before membranes were understood. In 1748 the French physicist Jean-Antoine Nollet sealed a pig’s bladder filled with wine spirit and submerged it in water; the bladder swelled until it burst because water entered faster than alcohol could leave. In 1877 the German botanist Wilhelm Pfeffer measured osmotic pressure quantitatively with artificial membranes, and in 1887 Jacobus van ’t Hoff showed that dilute solutions obey a pressure law matching the ideal gas law — work that contributed to the first Nobel Prize in Chemistry in 1901.</p>`,
+      title: 'Pumping molecules uphill',
+      body: `<p>Diffusion and osmosis are passive: molecules drift from high to low concentration for free. Sometimes a cell needs to push particles uphill, from low concentration to high.</p>
+      <p>To do that, cells use <span class="term" data-def="Moving molecules across a membrane from low to high concentration using cellular energy.">active transport</span> powered by cell energy. Protein pumps in animal membranes push sodium out and pull potassium in. That pumping builds the charge difference that nerve and muscle cells rely on.</p>`,
+    },
+    {
+      title: 'Ions, bursting and the sodium–potassium pump',
+      deeper: true,
+      body: `<p>Dissolved salt splits into electrically charged ions (Na<sup>+</sup> and Cl<sup>−</sup>), each surrounded by water molecules that keep it out of the oily membrane core. When a red blood cell swells past its limit in a hypotonic solution and bursts, biologists call that rupture <em>lysis</em>.</p>
+      <p>The main engine of active transport in animal membranes is the <span class="term" data-def="A membrane protein pump that uses one ATP molecule to push three sodium ions out and two potassium ions in.">sodium–potassium pump</span>. It burns one ATP molecule per cycle to pump three sodium ions out and two potassium ions in against their concentration gradients.</p>`,
+    },
+    {
+      title: 'How we found out',
+      deeper: true,
+      body: `<p>Osmosis was noticed long before membranes were understood. In 1748 the French physicist Jean-Antoine Nollet sealed a pig’s bladder filled with wine spirit and submerged it in water; the bladder swelled until it burst because water entered faster than alcohol could leave.</p>
+      <p>In 1877 the German botanist Wilhelm Pfeffer measured osmotic pressure quantitatively with artificial membranes, and in 1887 Jacobus van ’t Hoff showed that dilute solutions obey a pressure law matching the ideal gas law — work that contributed to the first Nobel Prize in Chemistry in 1901.</p>`,
     },
     {
       title: 'What the lab leaves out',
+      deeper: true,
       body: `<p>The lab simulates dozens of molecules in two dimensions rather than trillions in three, and speeds up water flow so you can watch equilibrium form in seconds. Real cell membranes are densely studded with transport proteins, receptors and cholesterol rather than uniform pores. In the red blood cell mode, the cell’s internal protein scaffolding is simplified to a smooth elastic shell with a fixed swelling limit rather than modelling individual lipid bonds tearing.</p>`,
     },
   ],
   everyday: [
     'Hospital drips use 0.9 % saline so red blood cells neither swell nor shrivel when fluid enters a vein.',
-    'Wilted salad leaves crisp up again in cold fresh water as osmosis refills their central vacuoles.',
+    'Wilted salad leaves crisp up again in cold fresh water as osmosis refills their cells.',
     'Sprinkling salt on sliced aubergine or cucumber draws water out onto the surface within minutes.',
     'Drinking seawater (about 3.5 % salt) leaves a castaway more dehydrated than drinking nothing at all.',
   ],
@@ -50,10 +71,10 @@ export default {
     meaning: 'For a dilute solution, the osmotic pressure Π is proportional to the solute particle concentration c, the gas constant R and the absolute temperature T.',
   },
   tryThis: [
-    'In “Two chambers”, raise Right salt to 3.5 % while keeping Left salt near 0 %. Watch water molecules drift through the pores and push the right water column higher.',
-    'Set both sides to the same salt percentage. Water molecules still cross in both directions, but the two levels settle equal.',
-    'Switch to “Red blood cell” and click “Seawater (3.5 %)”. Water streams out of the 0.9 % cell and it shrivels.',
-    'Click “Fresh water (0 %)” in Red blood cell mode to watch the cell swell toward bursting, then click “Isotonic blood (0.9 %)” to restore its biconcave shape.',
+    'Watch the two tanks settle: blue water molecules cross the pores toward the saltier right side, pushing its level higher.',
+    'Click “Blood match (0.9%)” so both sides match. Water still crosses both ways, and the two levels settle even.',
+    'Switch View to “Red blood cell” and click “Seawater (3.5%)”. Water leaves the 0.9 % cell and it shrivels.',
+    'Click “Fresh water (0%)” to watch the cell swell toward bursting, then click “Blood match (0.9%)” to restore its normal disc shape.',
   ],
   sources: [
     { title: 'OpenStax Biology 2e, ch. 5 — Structure and Function of Plasma Membranes', url: 'https://openstax.org/books/biology-2e/pages/5-introduction' },
@@ -109,15 +130,28 @@ export default {
       vr: rand.range(-0.18, 0.18),
     }));
 
+    function updateSliderLabels() {
+      const lLab = leftCtl.el.querySelector('label');
+      const rLab = rightCtl.el.querySelector('label');
+      if (mode === 'chamber') {
+        lLab.textContent = 'Left tank salt';
+        rLab.textContent = 'Right tank salt';
+      } else {
+        lLab.textContent = 'Outside fluid salt';
+        rLab.textContent = 'Inside cell salt';
+      }
+    }
+
     lab.choice({
       label: 'View',
       options: [
-        { value: 'chamber', label: 'Two chambers' },
+        { value: 'chamber', label: 'Two tanks' },
         { value: 'cell', label: 'Red blood cell' },
       ],
       value: mode,
       onChange: (v) => {
         mode = v;
+        updateSliderLabels();
         if (mode === 'cell') {
           // Default to realistic blood interior (0.9 %) and seawater or current outside
           rightCtl.set(0.9);
@@ -129,7 +163,7 @@ export default {
     });
 
     const leftCtl = lab.slider({
-      label: 'Left / outside salt',
+      label: 'Left tank salt',
       min: 0,
       max: 4.0,
       step: 0.1,
@@ -140,7 +174,7 @@ export default {
     });
 
     const rightCtl = lab.slider({
-      label: 'Right / inside salt',
+      label: 'Right tank salt',
       min: 0,
       max: 4.0,
       step: 0.1,
@@ -152,15 +186,15 @@ export default {
 
     lab.buttons([
       {
-        label: 'Fresh water (0 %)',
+        label: 'Fresh water (0%)',
         onClick: () => { leftCtl.set(0.0); rightCtl.set(0.9); },
       },
       {
-        label: 'Isotonic (0.9 %)',
+        label: 'Blood match (0.9%)',
         onClick: () => { leftCtl.set(0.9); rightCtl.set(0.9); },
       },
       {
-        label: 'Seawater (3.5 %)',
+        label: 'Seawater (3.5%)',
         onClick: () => { leftCtl.set(3.5); rightCtl.set(0.9); },
       },
       {
@@ -180,8 +214,8 @@ export default {
     const out = lab.readouts([
       { key: 'state', label: 'Condition' },
       { key: 'flow', label: 'Net water flow' },
-      { key: 'conc', label: 'Salt (L / R)' },
-      { key: 'metric', label: 'Response' },
+      { key: 'conc', label: 'Salt levels' },
+      { key: 'metric', label: 'Result' },
     ]);
 
     const cap = lab.caption('Small blue water molecules cross the pores freely; larger orange salt particles cannot pass.');
@@ -192,37 +226,37 @@ export default {
         const cL = leftSalt / hL;
         const cR = rightSalt / hR;
         const diff = cR - cL;
-        out.set('conc', `${leftSalt.toFixed(1)} % / ${rightSalt.toFixed(1)} %`);
+        out.set('conc', `L ${leftSalt.toFixed(1)}% / R ${rightSalt.toFixed(1)}%`);
         if (Math.abs(leftSalt - rightSalt) < 0.05) {
-          out.set('state', 'Equal concentration');
+          out.set('state', 'Equal salt');
         } else {
           out.set('state', rightSalt > leftSalt ? 'Right side saltier' : 'Left side saltier');
         }
         if (Math.abs(netFlux) < 0.025) {
-          out.set('flow', 'Balanced (equilibrium)');
+          out.set('flow', 'Balanced both ways');
         } else {
           out.set('flow', netFlux > 0 ? 'Left → Right' : 'Right → Left');
         }
         const pct = Math.round((hR - hL) * 50);
-        out.set('metric', pct === 0 ? 'Equal levels' : `Δh = ${pct > 0 ? '+' : ''}${pct} % (right)`);
+        out.set('metric', pct === 0 ? 'Equal levels' : pct > 0 ? `Right +${pct}% higher` : `Left +${-pct}% higher`);
         if (Math.abs(diff) < 0.05 && Math.abs(hR - 1) < 0.02) {
-          cap.set('Both sides hold the same salt concentration, so water crosses equally both ways and the levels match.');
+          cap.set('Both tanks hold the same salt concentration, so water crosses equally both ways and the levels match.');
         } else if (Math.abs(netFlux) < 0.025) {
-          cap.set('Equilibrium reached: the taller water column pushes back just hard enough to balance the osmotic pull.');
+          cap.set('Balanced: the taller water column pushes back hard enough to match the pull from the extra salt.');
         } else {
-          cap.set('Water moves across the semi-permeable membrane toward the saltier side, raising its water level.');
+          cap.set('Small blue water molecules cross the membrane toward the saltier side, raising its water level.');
         }
       } else {
         const cIn = rightSalt / cellVol;
-        out.set('conc', `Out ${leftSalt.toFixed(1)} % / In ${rightSalt.toFixed(1)} %`);
+        out.set('conc', `Out ${leftSalt.toFixed(1)}% / In ${rightSalt.toFixed(1)}%`);
         if (cellVol > 1.46) {
-          out.set('state', 'Hypotonic · bursting risk');
+          out.set('state', 'Fresher outside · bursting risk');
         } else if (leftSalt < rightSalt - 0.08) {
-          out.set('state', 'Hypotonic (fresher outside)');
+          out.set('state', 'Fresher outside (hypotonic)');
         } else if (leftSalt > rightSalt + 0.08) {
-          out.set('state', 'Hypertonic (saltier outside)');
+          out.set('state', 'Saltier outside (hypertonic)');
         } else {
-          out.set('state', 'Isotonic (balanced)');
+          out.set('state', 'Balanced (isotonic)');
         }
         if (Math.abs(cIn - leftSalt) < 0.06 && Math.abs(netFlux) < 0.04) {
           out.set('flow', 'Equal in & out');
@@ -230,16 +264,16 @@ export default {
           out.set('flow', netFlux > 0 ? 'Into cell' : 'Out of cell');
         }
         const pctVol = Math.round(cellVol * 100);
-        const shapeTxt = cellVol > 1.46 ? 'lysis risk' : cellVol > 1.12 ? 'swollen' : cellVol < 0.82 ? 'shrivelled' : 'normal disc';
-        out.set('metric', `${pctVol} % vol (${shapeTxt})`);
+        const shapeTxt = cellVol > 1.46 ? 'bursting risk' : cellVol > 1.12 ? 'swollen' : cellVol < 0.82 ? 'shrivelled' : 'normal disc';
+        out.set('metric', `${pctVol}% size (${shapeTxt})`);
         if (cellVol > 1.46) {
-          cap.set('Fresh water rushes into the saltier red blood cell until its thin lipid membrane stretches to bursting (lysis).');
+          cap.set('Fresh water rushes into the saltier red blood cell until its thin membrane stretches toward bursting.');
         } else if (leftSalt > rightSalt + 0.08) {
-          cap.set('Outside fluid is saltier (hypertonic): water leaves the cell by osmosis and the cell shrivels.');
+          cap.set('Outside fluid is saltier: water leaves the cell by osmosis and the cell shrivels.');
         } else if (leftSalt < rightSalt - 0.08) {
-          cap.set('Outside fluid is fresher (hypotonic): water enters the cell by osmosis and makes it swell.');
+          cap.set('Outside fluid is fresher: water enters the cell by osmosis and makes it swell.');
         } else {
-          cap.set('Isotonic (0.9 % matches blood): water enters and leaves at the same rate, preserving the biconcave disc.');
+          cap.set('Balanced (0.9% matches blood): water enters and leaves at the same rate, keeping the healthy dimpled disc.');
         }
       }
     }
@@ -453,12 +487,12 @@ export default {
           color: c.cold, size: 11, align: 'center', weight: 700,
         });
       } else {
-        label(ctx, 'Dynamic equilibrium (⇄)', midX, flowY - 2, {
+        label(ctx, 'Balanced both ways (⇄)', midX, flowY - 2, {
           color: c.good, size: 11, align: 'center', weight: 600,
         });
       }
 
-      // Height difference indicator Δh when levels differ noticeably
+      // Height difference indicator when levels differ noticeably
       if (Math.abs(surfL - surfR) > 8) {
         const highRight = surfR < surfL;
         const bx = highRight ? padX + tankW + 8 : padX - 8;
@@ -472,8 +506,9 @@ export default {
         ctx.moveTo(bx - 4, surfR);
         ctx.lineTo(bx + 4, surfR);
         ctx.stroke();
-        label(ctx, 'Δh', bx + (highRight ? 6 : -6), (surfL + surfR) / 2 + 4, {
-          color: c.accent, size: 11, align: highRight ? 'left' : 'right', weight: 700, font: 'mono',
+        const gapPct = Math.abs(Math.round((hR - hL) * 50));
+        label(ctx, compact ? `+${gapPct}%` : `Higher`, bx + (highRight ? 5 : -5), (surfL + surfR) / 2 + 4, {
+          color: c.accent, size: 11, align: highRight ? 'left' : 'right', weight: 600,
         });
       }
 
@@ -510,14 +545,14 @@ export default {
       // Header
       label(ctx, 'Red blood cell in salt solution', 14, 21, { color: c.ink, size: 13, weight: 700 });
       const regime = cellVol > 1.46
-        ? 'Hypotonic · bursting!'
+        ? 'Fresher outside · bursting'
         : leftSalt < rightSalt - 0.08
-          ? 'Hypotonic (swelling)'
+          ? 'Fresher outside (swelling)'
           : leftSalt > rightSalt + 0.08
-            ? 'Hypertonic (shrivelling)'
-            : 'Isotonic (0.9 % blood match)';
+            ? 'Saltier outside (shrivelling)'
+            : 'Balanced (0.9% blood match)';
       const regCol = cellVol > 1.46 ? c.bad : Math.abs(leftSalt - rightSalt) <= 0.08 ? c.good : c.accent;
-      label(ctx, regime.replace('!', ''), w - 14, 21, { color: regCol, size: 11, align: 'right', weight: 700 });
+      label(ctx, regime, w - 14, 21, { color: regCol, size: 11, align: 'right', weight: 700 });
 
       // Extracellular water and salt dots
       const maxFieldR = Math.min(w * 0.44, h * 0.39);

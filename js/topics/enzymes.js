@@ -7,7 +7,7 @@ const ENZYMES = {
     pHOpt: 7.0,
     pHSigma: 1.35,
     tMid: 41.5,
-    reaction: 'Starch → maltose',
+    reaction: 'Starch → sugar (maltose)',
   },
   pepsin: {
     name: 'Pepsin (stomach)',
@@ -15,7 +15,7 @@ const ENZYMES = {
     pHOpt: 2.0,
     pHSigma: 1.1,
     tMid: 41.5,
-    reaction: 'Protein → peptides',
+    reaction: 'Protein → pieces (peptides)',
   },
   trypsin: {
     name: 'Trypsin (intestine)',
@@ -23,7 +23,7 @@ const ENZYMES = {
     pHOpt: 8.0,
     pHSigma: 1.25,
     tMid: 41.5,
-    reaction: 'Protein → peptides',
+    reaction: 'Protein → pieces (peptides)',
   },
 };
 
@@ -47,32 +47,44 @@ export default {
   id: 'enzymes',
   title: 'Enzymes',
   field: 'biology',
+  simple: [
+    'Enzymes are folded protein molecules that speed up chemical reactions inside living cells without getting used up.',
+    'Each enzyme has a shaped pocket that fits one target molecule, helps it react, and releases the finished pieces.',
+    'You rely on enzymes to digest food, keep cells running, and even lift stains in biological washing powder.',
+  ],
   sections: [
     {
-      title: 'Why life needs catalysts',
-      body: `<p>At body temperature, most chemical reactions inside a cell would crawl along far too slowly to keep you alive. <span class="term">Enzymes</span> are folded proteins that act as biological <span class="term">catalysts</span>, speeding those reactions up by factors of a million or more without being consumed themselves.</p>
-      <p>Every reaction has an energy hurdle — its <span class="term">activation energy</span> — that colliding molecules must clear before bonds can break and reform. An enzyme provides a lower-energy route over that hurdle, letting thousands of reactions happen every second at gentle temperatures.</p>`,
+      title: 'Why life needs helpers',
+      body: `<p>Chew a piece of plain bread for thirty seconds and it begins to taste faintly sweet. Inside your mouth, proteins called <span class="term" data-def="A folded protein that speeds up a specific chemical reaction inside a living cell without being used up.">enzymes</span> are already splitting starch into smaller sugars.</p>
+      <p>At body temperature, most chemical reactions inside a cell would crawl far too slowly to keep you alive. Enzymes act as biological <span class="term" data-def="A substance that speeds up a chemical reaction without being consumed by it.">catalysts</span>. They speed reactions up by a million times or more without being used up.</p>
+      <p>Every reaction has an energy hurdle called its <span class="term" data-def="The minimum energy colliding molecules need before chemical bonds can break and reform.">activation energy</span>. Colliding molecules must clear that hurdle before bonds can break and reform. An enzyme opens a lower-energy route, letting thousands of reactions happen every second at gentle temperatures.</p>`,
     },
     {
-      title: 'Active sites and induced fit',
-      body: `<p>An enzyme works because of its precise three-dimensional shape. Folded into its surface is a sculpted pocket called the <span class="term">active site</span>, whose shape and electric charges match one specific target molecule, the <span class="term">substrate</span>.</p>
-      <p>Early biochemists pictured the active site as a rigid lock and the substrate as its key. Today we know the fit is dynamic: when the substrate docks, the enzyme flexes slightly around it — a mechanism called <span class="term">induced fit</span>. That gentle squeeze strains the substrate’s chemical bonds so they break or join far more easily, releasing the finished <span class="term">products</span> and freeing the enzyme for the next molecule.</p>`,
+      title: 'A shaped pocket that flexes',
+      body: `<p>An enzyme works because of its exact three-dimensional shape. Folded into its surface is a sculpted pocket called the <span class="term" data-def="The shaped pocket on an enzyme where its target molecule fits and reacts.">active site</span>. Its shape and electric charges match one specific target molecule, the <span class="term" data-def="The specific target molecule that an enzyme binds and turns into products.">substrate</span>.</p>
+      <p>Early biochemists pictured the active site as a rigid lock and the substrate as its key. Today we know the fit flexes. When the substrate docks, the enzyme hugs gently around it — a squeeze called <span class="term" data-def="The slight change in an enzyme's shape as it hugs its substrate, straining chemical bonds so they react more easily.">induced fit</span>.</p>
+      <p>That gentle squeeze strains the substrate’s bonds so they break or join far more easily. The enzyme then releases the finished <span class="term" data-def="The new molecules released after an enzyme completes a reaction.">products</span> and is ready for the next molecule.</p>`,
     },
     {
-      title: 'Temperature, pH and denaturation',
-      body: `<p>Warming a solution makes molecules move faster and collide more often, so enzyme activity rises with temperature — up to a limit. Above an enzyme’s optimum (about 37 °C for most human enzymes), vigorous thermal jiggling snaps the weak hydrogen bonds holding the protein’s fold together. The active site collapses in a process called <span class="term">denaturation</span>, and activity plunges sharply.</p>
-      <p>Acidity (<span class="term">pH</span>) also shifts the electric charges on amino acids around the active site. That is why digestive enzymes are tuned to different organs: <span class="term">pepsin</span> thrives at about pH 2 in stomach acid, salivary <span class="term">amylase</span> works best near pH 7 in the mouth, and <span class="term">trypsin</span> peaks around pH 8 in the alkaline small intestine.</p>`,
+      title: 'Why heat and acid shut enzymes down',
+      body: `<p>Warming a solution makes molecules move faster and collide more often. Enzyme speed rises with temperature — up to a limit. Above an enzyme’s optimum (about 37 °C for most human enzymes), vigorous jiggling snaps the weak hydrogen bonds holding the protein’s fold together.</p>
+      <p>The active site collapses in a process called <span class="term" data-def="The unfolding of a protein's shape by heat or wrong acidity, which destroys its active site.">denaturation</span>, and enzyme activity plunges sharply.</p>
+      <p>Acidity — measured by <span class="term" data-def="A scale measuring how acidic or alkaline a liquid is, from strong acid near 0 to neutral at 7 and alkaline up to 14.">pH</span> — also shifts electric charges on amino acids around the active site. That is why digestive enzymes are tuned to different organs. Pepsin thrives near pH 2 in stomach acid, salivary amylase works best near pH 7 in the mouth, and trypsin peaks near pH 8 in the alkaline small intestine.</p>`,
     },
     {
-      title: 'Inhibitors and regulation',
-      body: `<p>Cells control their chemistry by slowing or blocking specific enzymes with <span class="term">inhibitors</span>. A competitive inhibitor resembles the real substrate closely enough to occupy the active site without reacting, blocking genuine substrates from binding. Many everyday medicines — including aspirin, statins and penicillin — work by inhibiting a targeted enzyme.</p>`,
+      title: 'Blocking enzymes to control chemistry',
+      body: `<p>Cells control their chemistry by slowing or blocking specific enzymes with <span class="term" data-def="A molecule that binds to an enzyme and slows or stops its reaction.">inhibitors</span>. A competitive inhibitor resembles the real substrate closely enough to sit in the active site without reacting.</p>
+      <p>While it occupies the pocket, genuine substrates cannot bind. Many everyday medicines — including aspirin, statins and penicillin — work by inhibiting a targeted enzyme.</p>`,
     },
     {
-      title: 'How do we know?',
-      body: `<p>In 1897 Eduard Buchner ground up yeast cells and showed that the cell-free juice still fermented sugar into alcohol, proving enzymes are ordinary chemical catalysts rather than a mysterious vital force inside living cells (Nobel Prize in Chemistry 1907). In 1926 James Sumner crystallised urease and showed it was a protein. By the 1960s X-ray crystallography — pioneered on proteins by Max Perutz and John Kendrew (Nobel Prize in Chemistry 1962) and applied to lysozyme by David Phillips in 1965 — revealed the cleft of an active site down to individual atoms.</p>`,
+      title: 'How we found out',
+      deeper: true,
+      body: `<p>In 1897 Eduard Buchner ground up yeast cells and showed that the cell-free juice still fermented sugar into alcohol, proving enzymes are ordinary chemical catalysts rather than a mysterious vital force inside living cells (Nobel Prize in Chemistry 1907). In 1926 James Sumner crystallised urease and showed it was a protein.</p>
+      <p>By the 1960s X-ray crystallography — pioneered on proteins by Max Perutz and John Kendrew (Nobel Prize in Chemistry 1962) and applied to lysozyme by David Phillips in 1965 — revealed the cleft of an active site down to individual atoms.</p>`,
     },
     {
       title: 'What the lab leaves out',
+      deeper: true,
       body: `<p>Real enzyme speed also depends on substrate concentration, levelling off once every active site is busy (Michaelis–Menten kinetics), and many enzymes need non-protein helpers such as vitamins or metal ions. In reality, severe heat denaturation is usually irreversible — you cannot unboil an egg — whereas the lab lets enzymes refold when you lower the temperature so you can keep exploring.</p>`,
     },
   ],
@@ -91,10 +103,10 @@ export default {
     meaning: 'An enzyme E binds its substrate S to form an enzyme–substrate complex ES, converts it into product P, and emerges unchanged to work again.',
   },
   tryThis: [
-    'Drag temperature from 37 °C down to 5 °C. Molecules move sluggishly so products form slowly, yet the enzymes stay folded.',
-    'Push temperature past 55 °C. The enzymes unfold into loose ribbons and stop splitting substrates even though collisions are faster.',
-    'Switch between Amylase (pH 7), Pepsin (pH 2) and Trypsin (pH 8), then click “Stomach (pH 2)” to see why stomach acid activates pepsin while shutting down amylase.',
-    'Switch on “Competitive inhibitor” and watch red blocker molecules plug active sites and cut the product rate.',
+    'Click “Boil (75 °C)”. The enzymes unravel into loose ribbons and stop splitting substrates even though molecules move faster.',
+    'Click “Best settings”, then drag Temperature down to 5 °C. Molecules move slowly so products form slowly, yet the enzymes stay folded.',
+    'Switch Enzyme to “Pepsin (pH 2)”, then click “Stomach (pH 2)”. Stomach acid activates pepsin while shutting down saliva’s amylase.',
+    'Switch on “Blocker molecule (inhibitor)” and watch red triangles plug active sites and cut the product rate.',
   ],
   sources: [
     { title: 'OpenStax Biology 2e, ch. 6 — Metabolism', url: 'https://openstax.org/books/biology-2e/pages/6-introduction' },
@@ -187,17 +199,18 @@ export default {
     });
 
     const phSlider = lab.slider({
-      label: 'pH',
+      label: 'Acidity (pH)',
       min: 0.5,
       max: 11.5,
       step: 0.1,
       value: pH,
       digits: 1,
+      hint: 'Lower = more acidic (stomach ≈ 2); 7 = neutral; higher = alkaline.',
       onInput: (v) => { pH = v; updateReadouts(); draw(); },
     });
 
     lab.toggle({
-      label: 'Competitive inhibitor',
+      label: 'Blocker molecule (inhibitor)',
       value: useInhibitor,
       onChange: (v) => {
         useInhibitor = v;
@@ -219,28 +232,28 @@ export default {
         onClick: () => { tempSlider.set(37); phSlider.set(2.0); },
       },
       {
-        label: 'Optimum',
+        label: 'Best settings',
         kind: 'primary',
         onClick: () => { tempSlider.set(37); phSlider.set(curEnz().pHOpt); },
       },
     ]);
 
     const out = lab.readouts([
-      { key: 'act', label: 'Relative activity' },
+      { key: 'act', label: 'Working speed' },
       { key: 'state', label: 'Enzyme shape' },
-      { key: 'rate', label: 'Products / sec' },
+      { key: 'rate', label: 'Products made' },
     ]);
 
-    lab.caption('Substrates (blue) fit the enzyme active site and split into products (green); high heat or wrong pH unfolds the active site.');
+    lab.caption('Blue pairs are substrates docking in enzyme pockets and splitting into green product dots. Red triangles (when switched on) are blockers.');
 
     function updateReadouts() {
       const m = metrics();
       out.set('act', fmt(m.act * 100, 0, '%'));
       let state = 'Folded (active)';
-      if (m.foldT < 0.25) state = 'Heat denatured';
-      else if (m.denat > 0.72) state = 'pH denatured';
-      else if (m.denat > 0.3) state = 'Partially unfolded';
-      else if (useInhibitor) state = 'Folded (inhibited)';
+      if (m.foldT < 0.25) state = 'Unfolded by heat';
+      else if (m.denat > 0.72) state = 'Unfolded by pH';
+      else if (m.denat > 0.3) state = 'Partly unfolded';
+      else if (useInhibitor) state = 'Folded (blocked)';
       else if (temp < 15) state = 'Folded (cold, slow)';
       out.set('state', state);
       out.set('rate', fmt(smoothedRate, 1, '/s'));
@@ -469,7 +482,7 @@ export default {
 
       // Chamber status badge when denatured
       if (m.denat > 0.65) {
-        label(ctx, m.foldT < 0.3 ? 'Denatured by heat — active site lost' : 'Denatured by pH — active site distorted',
+        label(ctx, m.foldT < 0.3 ? 'Unfolded by heat — active site lost' : 'Unfolded by wrong pH — active site distorted',
           pad + boxW / 2, boxY + boxH - 10, { color: c.bad, size: 12, align: 'center', weight: 600 });
       }
 
@@ -484,7 +497,7 @@ export default {
       // Temperature curve data
       const tPts = [];
       for (let tVal = 0; tVal <= 80; tVal += 2) tPts.push([tVal, tempActivity(tVal, e) * 100]);
-      label(ctx, 'Activity vs temperature', leftX, plotY - 8, { color: c.muted, size: 11, weight: 600 });
+      label(ctx, 'Speed vs temperature', leftX, plotY - 8, { color: c.muted, size: 11, weight: 600 });
       const tMap = plot(ctx, {
         x: leftX,
         y: plotY,
@@ -538,7 +551,7 @@ export default {
         if (k === enzKey) phSeries.push({ data: pts, color: c.accent, width: 2.2 });
         else phSeries.unshift({ data: pts, color: c.faint, width: 1.1, dash: [3, 3] });
       }
-      label(ctx, 'Activity vs pH', rightX, plotY - 8, { color: c.muted, size: 11, weight: 600 });
+      label(ctx, 'Speed vs acidity (pH)', rightX, plotY - 8, { color: c.muted, size: 11, weight: 600 });
       const pMap = plot(ctx, {
         x: rightX,
         y: plotY,
