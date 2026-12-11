@@ -100,7 +100,11 @@ try {
       }
       await page.waitForTimeout(T(400));
       assert.ok(await labDrew(page), 'lab blank after interaction');
-      if (shots) await page.locator('.lab').screenshot({ path: `test-results/lab-${t.id}.png` });
+      if (shots) {
+        // The sticky masthead would cover the top of tall labs in element screenshots.
+        await page.evaluate(() => { document.querySelector('.masthead').style.position = 'static'; });
+        await page.locator('.lab').screenshot({ path: `test-results/lab-${t.id}.png` });
+      }
       console.log(`PASS: ${t.id}`);
     } catch (err) {
       failures.push(`${t.id}: ${err.message.split('\n')[0]}`);
