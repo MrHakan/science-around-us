@@ -95,61 +95,75 @@ export default {
   id: 'dna-protein',
   title: 'DNA, RNA and protein',
   field: 'biology',
+  simple: [
+    'DNA is a four-letter instruction manual inside every cell, telling it how to build all the proteins your body needs.',
+    'To make a protein, the cell copies one gene into a working message and reads it three letters at a time.',
+    'Small spelling changes can leave a protein unchanged, swap one building block, or scramble the rest of the message.',
+  ],
   sections: [
     {
-      title: 'A four-letter recipe',
-      body: `<p>Every cell in your body carries the same instruction manual, written in <span class="term">DNA</span> (deoxyribonucleic acid). DNA is a twisted ladder — a double helix — whose rungs are pairs of four chemical units called <span class="term">bases</span>: adenine (A), thymine (T), cytosine (C) and guanine (G).</p>
-      <p>The pairing rules are strict: A always pairs with T, and C always pairs with G. Because each strand determines the exact sequence of its partner, a cell can unzip the ladder and build two identical copies whenever it divides. The human genome holds about 3.1 billion base pairs, including roughly 20,000 protein-coding <span class="term">genes</span>.</p>`,
+      title: 'A four-letter recipe book',
+      body: `<p>Your skin, muscles and digestive enzymes are all built from proteins, and every cell knows how to make them. Every cell in your body carries the same instruction manual, stored in <span class="term" data-def="The twisted-ladder molecule inside cells that stores genetic instructions using four chemical letters.">DNA</span>. It looks like a twisted ladder whose rungs are pairs of four chemical letters called <span class="term" data-def="The four chemical letters of DNA — adenine (A), thymine (T), cytosine (C) and guanine (G) — that pair up across the ladder.">bases</span>: A, T, C and G.</p>
+      <p>The pairing rules are strict: A always pairs with T, and C always pairs with G. Because each side fixes the exact letters of its partner, a cell can unzip the ladder and build two identical copies when it divides. The human genome holds about 3.1 billion base pairs, including roughly 20,000 protein-coding <span class="term" data-def="A stretch of DNA carrying the recipe to build a specific protein or functional RNA molecule.">genes</span>.</p>`,
     },
     {
-      title: 'Transcription: copying a gene into mRNA',
-      body: `<p>In cells with a nucleus, DNA stays inside the nucleus like a reference book that never leaves the library. When a cell needs a protein, an enzyme unzips the relevant gene and builds a single-stranded working copy called <span class="term">messenger RNA</span> (<span class="term">mRNA</span>). This step is <span class="term">transcription</span>.</p>
-      <p>The enzyme reads the DNA <span class="term">template strand</span> (3′ to 5′) and pairs each DNA base with its RNA partner. RNA uses uracil (U) instead of thymine (T), so an A on the template pairs with U on the mRNA. As a result, the mRNA sequence matches the opposite DNA <span class="term">coding strand</span>, with U in place of every T.</p>`,
+      title: 'Copying one recipe to go',
+      body: `<p>In cells with a nucleus, DNA stays inside the nucleus like a reference book that never leaves the library. When a cell needs a protein, an enzyme unzips one gene and builds a single-strand working copy called <span class="term" data-def="A single-strand working copy of one gene that carries the recipe from DNA out to the cell’s protein builders.">messenger RNA</span> (mRNA). Biologists call this copying step <span class="term" data-def="The step where an enzyme reads a DNA gene and builds a matching messenger RNA copy.">transcription</span>.</p>
+      <p>The working copy uses a slightly different letter: U takes the place of DNA’s T. Once copied, the messenger RNA leaves the nucleus and heads out into the cell to be read.</p>`,
     },
     {
-      title: 'Translation: reading three letters at a time',
-      body: `<p>The mRNA leaves the nucleus and threads through a molecular machine called a <span class="term">ribosome</span>. The ribosome reads the message in non-overlapping triplets called <span class="term">codons</span> — a process called <span class="term">translation</span>. Four letters taken three at a time give 4<sup>3</sup> = 64 possible codons, which map to the 20 standard amino acids plus three stop signals.</p>
-      <p>Translation starts at the <span class="term">start codon</span> AUG (which also places methionine as the first amino acid) and halts at any of the three <span class="term">stop codons</span> (UAA, UAG or UGA). Because 61 coding codons share only 20 amino acids, most amino acids have several codons, often differing only in the third letter.</p>`,
+      title: 'Reading three letters at a time',
+      body: `<p>Outside the nucleus, the messenger RNA threads through a tiny molecular machine called a <span class="term" data-def="A tiny molecular factory that reads messenger RNA three letters at a time and links amino acids into a protein.">ribosome</span>. The ribosome reads the message in three-letter groups called <span class="term" data-def="A three-letter group on messenger RNA that names one amino acid or a stop signal.">codons</span> — a step called <span class="term" data-def="The step where a ribosome reads three-letter codons on messenger RNA and stitches amino acids into a protein.">translation</span>.</p>
+      <p>Four letters read three at a time give 64 possible codons. They map to the 20 standard amino acids that build proteins, plus three stop signals. Reading starts at AUG and stops at UAA, UAG or UGA. Because 61 coding codons share only 20 amino acids, most amino acids have several backup spellings, often differing only in the third letter.</p>`,
     },
     {
-      title: 'Mutations: small typos, different outcomes',
-      body: `<p>Copying billions of letters occasionally produces a typo, or <span class="term">mutation</span>. What happens to the protein depends on which letter changes and how:</p>
+      title: 'Small typos, different outcomes',
+      body: `<p>Copying billions of letters occasionally produces a typo, called a <span class="term" data-def="A change in the sequence of letters in DNA, such as a swapped, inserted or deleted base.">mutation</span>. What happens to the protein depends on which letter changes and how:</p>
       <ul>
-        <li><strong>Silent mutation</strong> — a base changes, but the new codon still specifies the same amino acid.</li>
-        <li><strong>Missense mutation</strong> — a base changes one amino acid to another, which may have little effect or may alter how the protein works.</li>
-        <li><strong>Nonsense mutation</strong> — a coding codon turns into a stop codon, cutting the protein short.</li>
-        <li><strong>Frameshift mutation</strong> — inserting or deleting one or two bases shifts every downstream triplet out of alignment, scrambling the rest of the chain.</li>
+        <li><strong>Silent mutation</strong> — a base changes, but the new three-letter codon still names the same amino acid.</li>
+        <li><strong>Missense mutation</strong> — one amino acid swaps for another, which may have little effect or may change how the protein works.</li>
+        <li><strong>Nonsense mutation</strong> — a coding codon turns into a stop signal, cutting the protein short.</li>
+        <li><strong>Frameshift mutation</strong> — adding or deleting one or two bases shifts every later triplet out of alignment, scrambling the rest of the chain.</li>
       </ul>`,
     },
     {
-      title: 'How do we know?',
-      body: `<p>In 1953 James Watson and Francis Crick worked out the double-helix structure of DNA, drawing on X-ray diffraction measurements made by Rosalind Franklin and Maurice Wilkins. Crick, Watson and Wilkins shared the 1962 Nobel Prize in Physiology or Medicine (Franklin had died in 1958). Base pairing immediately suggested how DNA copies itself, but the dictionary linking bases to amino acids was still unknown.</p>
-      <p>During the 1960s Marshall Nirenberg, Har Gobind Khorana and colleagues cracked the code by feeding synthetic mRNA strings into cell extracts and checking which amino acids linked together. A string of pure UUU produced a chain of pure phenylalanine, unlocking the first entry in a table shared, with rare minor variations, by every living organism on Earth.</p>`,
+      title: 'Full names and DNA strand directions',
+      deeper: true,
+      body: `<p>DNA stands for deoxyribonucleic acid. Its four bases are adenine (A), thymine (T), cytosine (C) and guanine (G). RNA uses uracil (U) in place of thymine (T), so an A on the DNA template pairs with U on the mRNA.</p>
+      <p>During transcription, the enzyme reads the DNA <span class="term" data-def="The DNA strand (read 3′ to 5′) that the copying enzyme pairs with to build messenger RNA.">template strand</span> (3′ to 5′). Because of base pairing, the finished mRNA matches the opposite DNA <span class="term" data-def="The DNA strand (5′ to 3′) whose sequence matches the messenger RNA, except with T where RNA has U.">coding strand</span>, with U in place of every T. Four bases taken three at a time give 4<sup>3</sup> = 64 codons. The start codon AUG also places methionine as the first amino acid.</p>`,
+    },
+    {
+      title: 'How we found out',
+      deeper: true,
+      body: `<p>In 1953 James Watson and Francis Crick worked out the double-helix structure of DNA, drawing on X-ray diffraction measurements made by Rosalind Franklin and Maurice Wilkins. Crick, Watson and Wilkins shared the 1962 Nobel Prize in Physiology or Medicine (Franklin had died in 1958). Base pairing showed how DNA copies itself, though the dictionary linking bases to amino acids was still unknown.</p>
+      <p>During the 1960s Marshall Nirenberg, Har Gobind Khorana and colleagues cracked the code by feeding synthetic mRNA strings into cell extracts and checking which amino acids linked together. A string of pure UUU produced pure phenylalanine, unlocking the first entry in a table shared, with rare minor variations, by every living organism on Earth.</p>`,
     },
     {
       title: 'What the lab leaves out',
-      body: `<p>Real genes in plants and animals are interrupted by non-coding stretches called <span class="term">introns</span> that are snipped out before the mRNA reaches a ribosome. The lab also omits transfer RNA (tRNA) adaptors that deliver each amino acid, regulatory switches that control how much protein a cell makes, and the crucial folding step that turns a flat chain of amino acids into a working three-dimensional protein.</p>`,
+      deeper: true,
+      body: `<p>Real genes in plants and animals are interrupted by non-coding stretches called <span class="term" data-def="Non-coding stretches inside a gene that are snipped out of messenger RNA before a ribosome reads it.">introns</span> that are snipped out before the mRNA reaches a ribosome.</p>
+      <p>The lab also leaves out transfer RNA (tRNA) adaptors that deliver each amino acid, regulatory switches that control how much protein a cell makes, and the crucial folding step that turns a flat chain of amino acids into a working three-dimensional protein.</p>`,
     },
   ],
   everyday: [
     'Sickle-cell trait traces back to a single letter change in the haemoglobin gene, swapping one amino acid out of 146.',
-    'mRNA vaccines carry a temporary mRNA recipe that your own ribosomes translate into a harmless viral surface protein to train your immune system.',
-    'Adult lactose tolerance persists because a regulatory DNA change keeps the lactase enzyme gene switched on after infancy.',
+    'Messenger RNA vaccines carry a temporary recipe that your own ribosomes read to build a harmless viral surface protein and train your immune system.',
+    'Adult lactose tolerance persists because a DNA switch keeps the lactase enzyme gene turned on after infancy.',
     'Ultraviolet light from the Sun can damage DNA bases in skin cells; repair enzymes fix most errors before they become permanent mutations.',
   ],
   misconception: {
     wrong: 'Every single-letter change in DNA alters the protein and harms the organism.',
-    right: 'Many single-letter changes are silent because the genetic code has built-in redundancy, and even amino-acid swaps are often harmless.',
+    right: 'Many single-letter changes are silent because the genetic code has backup spellings, and even amino-acid swaps are often harmless.',
   },
   relation: {
     formula: '4<sup>3</sup> = 64 codons → 20 amino acids + 3 stop signals',
     meaning: 'Reading four bases three at a time creates 64 triplets — enough to code all 20 amino acids with backup codons left over.',
   },
   tryThis: [
-    'Click base 6 (the T at the end of GCT) to change it to C, A or G. The mRNA codon changes, yet the amino acid stays Ala — a silent mutation.',
-    'Click base 13 (the first A of AAG) until it becomes T. The codon turns into UAG (STOP), cutting the chain short — a nonsense mutation.',
-    'Click “Reset”, click a base near the start to place the cursor, then click “Insert base”. Every downstream codon shifts out of frame.',
-    'Switch “Top DNA strand” to Template (3′→5′) to see how mRNA pairs with the template and therefore mirrors the coding strand.',
+    'Click letter 6 (the T at the end of GCT). The RNA codon changes, yet the amino acid stays Ala — a silent mutation.',
+    'Click letter 13 (the first A of AAG) until it becomes T. The codon turns into UAG (STOP), cutting the protein short.',
+    'Click “Reset”, click a letter near the start, then click “Insert base”. Every later three-letter group shifts and scrambles the protein.',
+    'Switch “Top DNA strand” to “Template strand” to see how messenger RNA pairs with the template and mirrors the coding strand.',
   ],
   sources: [
     { title: 'OpenStax Biology 2e, ch. 14 — DNA Structure and Function', url: 'https://openstax.org/books/biology-2e/pages/14-introduction' },
@@ -177,15 +191,15 @@ export default {
     lab.choice({
       label: 'Top DNA strand',
       options: [
-        { value: 'coding', label: 'Coding (5′→3′)' },
-        { value: 'template', label: 'Template (3′→5′)' },
+        { value: 'coding', label: 'Coding strand' },
+        { value: 'template', label: 'Template strand' },
       ],
       value: topStrand,
       onChange: (v) => { topStrand = v; updateUI(); draw(); },
     });
 
     lab.toggle({
-      label: 'Highlight changes vs original',
+      label: 'Highlight changes from original',
       value: showCompare,
       onChange: (v) => { showCompare = v; draw(); },
     });
@@ -225,12 +239,12 @@ export default {
     ]);
 
     const out = lab.readouts([
-      { key: 'len', label: 'Length' },
+      { key: 'len', label: 'Strand length' },
       { key: 'prot', label: 'Protein chain' },
-      { key: 'eff', label: 'Mutation effect' },
+      { key: 'eff', label: 'Effect of change' },
     ]);
 
-    const cap = lab.caption('Click any base on the top DNA strand to mutate it and place the cursor for Insert or Delete.');
+    const cap = lab.caption('Top: paired DNA strands. Middle: messenger RNA copy. Bottom: protein built three letters at a time. Click any top DNA letter to change it.');
 
     function updateUI() {
       const mrna = transcribe(coding);
@@ -238,9 +252,9 @@ export default {
       const nCodons = Math.floor(coding.length / 3);
       const rem = coding.length % 3;
       out.set('len', rem ? `${coding.length} bases (${nCodons} codons + ${rem})` : `${coding.length} bases (${nCodons} codons)`);
-      out.set('prot', res.protein.length ? `${res.protein.join('–')} (${res.protein.length} aa)` : 'None (no start codon)');
+      out.set('prot', res.protein.length ? `${res.protein.join('–')} (${res.protein.length} amino acids)` : 'None (no start codon)');
       out.set('eff', classifyMutation(coding, WILD_CODING));
-      cap.set(`Selected base #${cursor + 1} (${topStrand === 'coding' ? coding[cursor] : complement(coding)[cursor]}). Click any top DNA base to cycle A→T→C→G.`);
+      cap.set(`Top: DNA pair · Middle: messenger RNA · Bottom: protein. Selected letter #${cursor + 1} (${topStrand === 'coding' ? coding[cursor] : complement(coding)[cursor]}) — click any top DNA letter to cycle A→T→C→G.`);
     }
 
     // Direct canvas click / tap to mutate base
@@ -316,12 +330,12 @@ export default {
       // Subtle section labels on desktop or compact above
       const showSideLabels = x0 > 56;
       if (showSideLabels) {
-        label(ctx, topStrand === 'coding' ? 'DNA 5′' : 'DNA 3′', startX - 8, yDNA1 + boxH * 0.65, { color: c.ink, size: 11, align: 'right', weight: 600 });
-        label(ctx, topStrand === 'coding' ? 'DNA 3′' : 'DNA 5′', startX - 8, yDNA2 + botBoxH * 0.7, { color: c.muted, size: 11, align: 'right' });
-        label(ctx, 'mRNA 5′', startX - 8, yMRNA + boxH * 0.65, { color: c.ink, size: 11, align: 'right', weight: 600 });
+        label(ctx, topStrand === 'coding' ? 'DNA top' : 'Template', startX - 8, yDNA1 + boxH * 0.65, { color: c.ink, size: 11, align: 'right', weight: 600 });
+        label(ctx, 'DNA pair', startX - 8, yDNA2 + botBoxH * 0.7, { color: c.muted, size: 11, align: 'right' });
+        label(ctx, 'mRNA', startX - 8, yMRNA + boxH * 0.65, { color: c.ink, size: 11, align: 'right', weight: 600 });
         label(ctx, 'Protein', startX - 8, yAA + pillH * 0.65, { color: c.accent, size: 11, align: 'right', weight: 600 });
       } else if (segStart === 0) {
-        label(ctx, topStrand === 'coding' ? 'DNA 5′→3′ / 3′→5′  →  mRNA  →  Protein' : 'DNA 3′→5′ / 5′→3′  →  mRNA  →  Protein', startX, yDNA1 - 11, { color: c.muted, size: 11 });
+        label(ctx, topStrand === 'coding' ? 'DNA (coding)  →  mRNA  →  Protein' : 'DNA (template)  →  mRNA  →  Protein', startX, yDNA1 - 11, { color: c.muted, size: 11 });
       }
 
       // Draw bases
@@ -515,12 +529,12 @@ export default {
       const res = translate(mrna);
 
       // Header bar
-      label(ctx, w < 440 ? 'Click any top DNA base to mutate' : 'DNA → mRNA → Protein (click any top DNA base to mutate)', 14, 20, { color: c.muted, size: 12 });
+      label(ctx, w < 440 ? 'Click any top DNA letter to change it' : 'DNA → messenger RNA → Protein (click any top letter to change)', 14, 20, { color: c.muted, size: 12 });
 
       // Legend on wide screens
       if (w >= 540) {
         const lx = w - 14;
-        label(ctx, 'Start (AUG)  ·  Stop (UAA/UAG/UGA)', lx, 20, { color: c.muted, size: 11, align: 'right' });
+        label(ctx, 'Start: AUG  ·  Stop: UAA, UAG, UGA', lx, 20, { color: c.muted, size: 11, align: 'right' });
       }
 
       const wrap = w < 560 && coding.length > 12;

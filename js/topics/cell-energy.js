@@ -50,50 +50,68 @@ export default {
   id: 'cell-energy',
   title: 'Photosynthesis and respiration',
   field: 'biology',
+  simple: [
+    'Plants capture sunlight to build sugar from carbon dioxide and water, releasing the oxygen we breathe.',
+    'Every living cell — in both plants and animals — breaks that sugar down to recharge tiny energy-carrying molecules that power life.',
+    'Photosynthesis runs only as fast as its scarcest ingredient: light, carbon dioxide or a comfortable temperature.',
+  ],
   sections: [
     {
       title: 'Two halves of one cycle',
-      body: `<p>Almost all energy in living things starts as sunlight. In <span class="term">photosynthesis</span>, plants, algae and some bacteria use light to combine carbon dioxide from the air and water from the soil into glucose, releasing oxygen as a by-product. Inside plant cells, this happens in green compartments called <span class="term">chloroplasts</span>, where the pigment <span class="term">chlorophyll</span> absorbs mainly blue and red light and reflects green.</p>
-      <p><span class="term">Cellular respiration</span> runs the same accounting in reverse. Plants, animals, fungi and many microbes break glucose down with oxygen, turning it back into carbon dioxide and water while releasing the stored chemical energy. In complex cells, the main energy-releasing stages happen inside <span class="term">mitochondria</span>. Nearly all of the oxygen you are breathing right now was released by photosynthesis over billions of years.</p>`,
+      body: `<p>Step outside on a sunny day and take a deep breath. Almost all the energy in living things starts as sunlight, and nearly all the oxygen you breathe came from green life over billions of years.</p>
+      <p>In <span class="term" data-def="The process by which plants, algae and some bacteria use sunlight to build sugar from carbon dioxide and water, releasing oxygen.">photosynthesis</span>, plants, algae and some bacteria use light to combine carbon dioxide from the air and water from the soil into sugar (glucose), releasing oxygen as a by-product. Inside plant cells, this happens in green rooms called <span class="term" data-def="Green compartments inside plant and algae cells where photosynthesis takes place.">chloroplasts</span>. Their pigment, <span class="term" data-def="The green pigment inside chloroplasts that absorbs mainly blue and red sunlight and reflects green.">chlorophyll</span>, absorbs mostly blue and red light and reflects green back to your eyes.</p>
+      <p><span class="term" data-def="The process by which living cells break down sugar with oxygen to release usable energy, producing carbon dioxide and water.">Cellular respiration</span> runs the same trade in reverse. Plants, animals, fungi and many microbes break glucose down with oxygen, turning it back into carbon dioxide and water while releasing the stored energy. In complex cells, the main energy-releasing steps happen inside <span class="term" data-def="Power stations inside animal and plant cells that break down sugar with oxygen to recharge ATP.">mitochondria</span>.</p>`,
     },
     {
-      title: 'ATP: the cell’s rechargeable battery',
-      body: `<p>If a cell released all the energy in a glucose molecule at once, it would simply cook itself. Instead, respiration steps the energy down through a series of enzyme-guided reactions and loads it onto a small carrier molecule called <span class="term">ATP</span> (adenosine triphosphate). Removing one phosphate group from ATP releases a neat packet of energy to power muscle contraction, nerve signals or building new proteins; respiration reattaches the phosphate to recharge it.</p>
-      <p>With oxygen available (<span class="term">aerobic respiration</span>), one glucose molecule yields about 30 to 32 molecules of ATP. Without oxygen, cells fall back on <span class="term">fermentation</span>, which extracts only 2 ATP per glucose and leaves behind lactic acid in hard-working human muscles or ethanol and carbon dioxide in yeast.</p>`,
+      title: 'The cell’s rechargeable battery',
+      body: `<p>If a cell released all the energy in a sugar molecule at once, it would cook itself. Instead, respiration steps the energy down safely through a chain of enzyme-guided reactions and loads it onto a tiny carrier molecule called <span class="term" data-def="A small rechargeable carrier molecule (adenosine triphosphate) that delivers neat packets of energy for cell jobs.">ATP</span>.</p>
+      <p>ATP works like a rechargeable battery. Releasing one piece from ATP powers a flexing muscle, a nerve signal or building a new protein. Respiration then recharges it again and again.</p>
+      <p>With oxygen available (<span class="term" data-def="Respiration using oxygen, which extracts about 30 to 32 ATP molecules from each glucose molecule.">aerobic respiration</span>), one glucose molecule makes about 30 to 32 molecules of ATP. Without oxygen, cells fall back on <span class="term" data-def="Backup energy release without oxygen, yielding only 2 ATP per glucose plus lactic acid or alcohol.">fermentation</span>, which extracts only 2 ATP per glucose. That backup leaves lactic acid in hard-working human muscles, or alcohol and carbon dioxide in yeast.</p>`,
     },
     {
-      title: 'Limiting factors and the compensation point',
-      body: `<p>Photosynthesis needs three things at once: light, carbon dioxide and a workable temperature for its enzymes. Whichever one is in shortest supply sets the speed of the whole process; biologists call it the <span class="term">limiting factor</span>. Giving a shaded leaf extra carbon dioxide does nothing until you also turn up the light. In bright sunlight at normal outdoor carbon dioxide (about 420 parts per million), carbon dioxide often becomes the bottleneck instead.</p>
-      <p>Temperature acts differently because photosynthesis relies on protein enzymes. Warming from cold speeds reactions up, but above roughly 35 to 40 °C the enzymes lose their shape and activity drops steeply. Meanwhile, the plant is respiring day and night just to stay alive. In the dark, a plant consumes oxygen and releases carbon dioxide. The light level where photosynthesis exactly matches respiration — zero net gas exchange — is the <span class="term">compensation point</span>.</p>`,
+      title: 'What sets the speed',
+      body: `<p>Photosynthesis needs three things at once: light, carbon dioxide and a workable temperature for its enzymes. Whichever one is in shortest supply sets the pace of the whole process. Biologists call it the <span class="term" data-def="Whichever needed ingredient (light, carbon dioxide or temperature) is in shortest supply and sets the speed of photosynthesis.">limiting factor</span>.</p>
+      <p>Giving a shaded leaf extra carbon dioxide does nothing until you also turn up the light. In bright sunlight at normal outdoor carbon dioxide (about 420 parts per million), carbon dioxide often becomes the bottleneck instead.</p>
+      <p>Temperature acts differently because protein enzymes drive the reactions. Warming from cold speeds reactions up, but above roughly 35 to 40 °C the enzymes lose their shape and activity drops steeply. Meanwhile, a plant respires day and night to stay alive, taking in oxygen in the dark. The light level where photosynthesis matches respiration — zero net gas exchange — is the <span class="term" data-def="The dim light level where a plant makes oxygen by photosynthesis at the exact same speed it uses oxygen by respiration.">compensation point</span>.</p>`,
     },
     {
-      title: 'How do we know?',
-      body: `<p>In 1771 Joseph Priestley noticed that a sprig of mint could restore air that a burning candle or a mouse had “injured” inside a sealed bell jar. Eight years later, in 1779, the Dutch physician Jan Ingenhousz showed that plants only purify air in sunlight, that only their green parts do it, and that in the dark they spoil air just as animals do. In the 1950s Melvin Calvin and his colleagues traced radioactive carbon-14 through algae to map the steps that turn carbon dioxide into sugar, and in 1961 Peter Mitchell proposed how membranes use a gradient of hydrogen ions to drive ATP synthesis — both discoveries earned Nobel Prizes.</p>`,
+      title: 'ATP and fermentation in detail',
+      deeper: true,
+      body: `<p>ATP stands for adenosine triphosphate. Removing one phosphate group from ATP releases a neat packet of energy to drive cell work, and respiration reattaches that phosphate group to recharge it.</p>
+      <p>During fermentation without oxygen, human muscle cells convert glucose into lactic acid while harvesting 2 ATP per glucose. Yeast cells ferment sugar into ethanol and carbon dioxide — the gas that makes bread dough rise.</p>`,
+    },
+    {
+      title: 'How we found out',
+      deeper: true,
+      body: `<p>In 1771 Joseph Priestley noticed that a sprig of mint could restore air that a burning candle or a mouse had “injured” inside a sealed bell jar. Eight years later, in 1779, the Dutch physician Jan Ingenhousz showed that plants only purify air in sunlight, that only their green parts do it, and that in the dark they spoil air as animals do.</p>
+      <p>In the 1950s Melvin Calvin and his colleagues traced radioactive carbon-14 through algae to map the steps that turn carbon dioxide into sugar. In 1961 Peter Mitchell proposed how membranes use a gradient of hydrogen ions to drive ATP synthesis. Both discoveries earned Nobel Prizes.</p>`,
     },
     {
       title: 'What the lab leaves out',
-      body: `<p>The lab keeps respiration fixed at one rate, whereas real plant respiration rises with temperature. It treats light as a single brightness value rather than separate wavelengths, ignores water stress and the opening or closing of leaf pores (stomata), and lumps the light reactions and the Calvin cycle into one smooth limiting-factor curve. Even so, it captures the real bottleneck logic and why a leaf flips from net oxygen consumer at night to net oxygen producer in the light.</p>`,
+      deeper: true,
+      body: `<p>The lab keeps respiration fixed at one rate, whereas real plant respiration rises with temperature. It treats light as a single brightness value rather than separate wavelengths, and ignores water stress and the opening or closing of leaf pores (stomata).</p>
+      <p>It also lumps the light reactions and the Calvin cycle into one smooth limiting-factor curve. Even so, it captures the real bottleneck logic and why a leaf flips from net oxygen consumer at night to net oxygen producer in the light.</p>`,
     },
   ],
   everyday: [
-    'Greenhouse growers pump extra carbon dioxide into bright glasshouses so crops are not starved of carbon at midday.',
+    'Greenhouse growers pump extra carbon dioxide into bright glasshouses so crops do not run short of carbon at midday.',
     'Houseplants on a dim north-facing shelf survive without growing much because they sit close to their compensation point.',
     'Your legs burn during an all-out sprint when muscles switch partly to fermentation faster than oxygen can arrive.',
     'Bread dough rises as yeast ferments sugar into bubbles of carbon dioxide.',
   ],
   misconception: {
     wrong: 'Plants do photosynthesis instead of respiration; only animals respire.',
-    right: 'Plants do both. They use photosynthesis to make glucose in the light, and cellular respiration day and night to turn that glucose into ATP.',
+    right: 'Plants do both. They use photosynthesis to make sugar in the light, and cellular respiration day and night to turn that sugar into ATP.',
   },
   relation: {
     formula: '6 CO<sub>2</sub> + 6 H<sub>2</sub>O + light ⇌ C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6 O<sub>2</sub>',
     meaning: 'Forward is photosynthesis (storing light energy in glucose); reverse is aerobic respiration (releasing about 30–32 ATP per glucose).',
   },
   tryThis: [
-    'Slide Light intensity to 0 % (or click Night). Photosynthesis stops, bubbles vanish, and net oxygen turns negative as respiration continues.',
-    'Click Compensation. Gross photosynthesis equals respiration, so net gas exchange sits right at zero.',
-    'Set Light to 90 % and Temperature to 25 °C, then raise CO₂ from 420 to 900 ppm. Watch the flat plateau lift as carbon dioxide stops being the bottleneck.',
-    'Push Temperature past 38 °C. Enzymes denature and photosynthesis collapses even in bright light.',
+    'Click “Night” (or slide Light brightness to 0 %). Bubbles stop and net oxygen turns negative because the plant still respires.',
+    'Click “Compensation”. Photosynthesis now matches respiration, so net oxygen exchange sits right at zero.',
+    'Set Light to 90 % and Temperature to 25 °C, then raise carbon dioxide from 420 to 900 ppm. The flat plateau lifts as carbon dioxide stops limiting growth.',
+    'Push Temperature past 38 °C. The plant’s enzymes lose shape and photosynthesis collapses even in bright light.',
   ],
   sources: [
     { title: 'OpenStax Biology 2e, ch. 8 — Photosynthesis', url: 'https://openstax.org/books/biology-2e/pages/8-introduction' },
@@ -129,18 +147,18 @@ export default {
     }
 
     const sLight = lab.slider({
-      label: 'Light intensity', min: 0, max: 100, step: 1, value: light, unit: '%',
-      hint: '0 % is darkness; 100 % is bright summer sun.',
+      label: 'Light brightness', min: 0, max: 100, step: 1, value: light, unit: '%',
+      hint: '0 % is total darkness; 100 % is bright summer sun.',
       onInput: (v) => { light = v; updateReadouts(); draw(); },
     });
     const sCo2 = lab.slider({
-      label: 'CO₂ concentration', min: 0, max: 1000, step: 10, value: co2, unit: 'ppm',
-      hint: 'Outdoor air is about 420 ppm.',
+      label: 'Carbon dioxide (CO₂)', min: 0, max: 1000, step: 10, value: co2, unit: 'ppm',
+      hint: 'Outdoor air has about 420 parts per million (ppm).',
       onInput: (v) => { co2 = v; updateReadouts(); draw(); },
     });
     const sTemp = lab.slider({
       label: 'Temperature', min: 5, max: 45, step: 1, value: temp, unit: '°C',
-      hint: 'Enzymes peak near 28 °C and denature above 38 °C.',
+      hint: 'Enzymes peak near 28 °C and lose shape above 38 °C.',
       onInput: (v) => { temp = v; updateReadouts(); draw(); },
     });
 
@@ -159,12 +177,12 @@ export default {
     ]);
 
     const out = lab.readouts([
-      { key: 'gross', label: 'Photosynthesis (gross)' },
-      { key: 'resp', label: 'Respiration' },
-      { key: 'net', label: 'Net O₂ exchange' },
+      { key: 'gross', label: 'Oxygen made' },
+      { key: 'resp', label: 'Oxygen used' },
+      { key: 'net', label: 'Net oxygen' },
       { key: 'limit', label: 'Limiting factor' },
     ]);
-    lab.caption('Drag the marker on the graph or move the dials. Above the dashed respiration line the leaf releases oxygen; below it the leaf consumes oxygen.');
+    lab.caption('Left: pondweed releasing oxygen bubbles in water. Right: oxygen made vs light. Above the dashed red line the plant releases oxygen; below it the plant uses oxygen.');
 
     function updateReadouts() {
       const g = grossRate(light, co2, temp);
@@ -223,7 +241,7 @@ export default {
       const g = grossRate(light, co2, temp);
       const net = g - RESP_RATE;
 
-      label(ctx, 'Water chamber · pondweed', x, y + 12, { color: c.muted, size: 11, weight: 600 });
+      label(ctx, 'Pondweed in water', x, y + 12, { color: c.muted, size: 11, weight: 600 });
 
       const jarX = x + 6;
       const jarY = y + 22;
@@ -329,9 +347,9 @@ export default {
       ctx.strokeRect(jarX + 0.5, jarY + 0.5, jarW, jarH);
 
       // Sun / darkness badge at bottom.
-      const stateText = net > 0.4 ? 'Net O₂ producer (storing sugar)'
-        : net < -0.4 ? 'Net O₂ consumer (respiring)'
-        : 'At compensation point';
+      const stateText = net > 0.4 ? 'Releasing oxygen (making sugar)'
+        : net < -0.4 ? 'Using oxygen (respiring only)'
+        : 'Break-even (compensation point)';
       label(ctx, stateText, x + w * 0.5, y + h - 6, {
         color: net > 0.4 ? c.accent : net < -0.4 ? c.hot : c.warn,
         size: 11, align: 'center', weight: 600,
@@ -350,7 +368,7 @@ export default {
       const py = y + padT;
       plotBox = { x: px, y: py, w: pw, h: ph };
 
-      label(ctx, 'Rate vs light (at current CO₂ & °C)', x + 4, y + 12, { color: c.muted, size: 11, weight: 600 });
+      label(ctx, 'Oxygen rate vs light (drag to adjust)', x + 4, y + 12, { color: c.muted, size: 11, weight: 600 });
 
       // Build gross photosynthesis curve across light 0..100.
       const curve = [];
@@ -363,8 +381,8 @@ export default {
       const { mx, my } = plot(ctx, {
         x: px, y: py, w: pw, h: ph,
         xmin: 0, xmax: 100, ymin: 0, ymax,
-        xlabel: 'Light intensity (%)',
-        ylabel: 'Rate (O₂/min)',
+        xlabel: 'Light brightness (%)',
+        ylabel: 'Oxygen rate (O₂/min)',
         c, grid: 4,
         series: [
           { data: respLine, color: c.hot, width: 1.5, dash: [5, 4] },
