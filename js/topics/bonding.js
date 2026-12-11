@@ -67,56 +67,71 @@ export default {
   id: 'bonding',
   title: 'Chemical bonds',
   field: 'chemistry',
+  simple: [
+    'Atoms join together by sharing or handing over outer electrons so their outer shells become full.',
+    'How evenly they share decides the bond: equal sharing makes molecules, one-sided pull makes salts, and roaming electrons make metals.',
+    'Those bonds explain why copper wire bends and carries electricity, while salt crystals shatter if struck.',
+  ],
   sections: [
     {
-      title: 'Why atoms join at all',
-      body: `<p>Isolated atoms rarely stay alone for long. Except for the noble gases on the right edge of the periodic table, most atoms have partly filled outer electron shells. By sharing or handing over outer electrons, two atoms can settle into a lower-energy arrangement where their outer shells are full.</p>
-      <p>The electric attraction between negative electrons and positive nuclei holds the joined atoms together. Pulling a bond apart again requires putting energy back in — that cost is called the <span class="term">bond energy</span>. Strong bonds such as the triple bond in nitrogen gas (N<sub>2</sub>, about 945 kJ/mol) make air remarkably unreactive at room temperature, while weaker bonds break and rearrange easily.</p>`,
+      title: 'Why atoms join together',
+      body: `<p>Salt, water, rock and the air you breathe are almost never made of lone, separate atoms. Except for the noble gases on the right edge of the periodic table, most atoms have partly filled outer electron shells. By sharing or handing over outer electrons, two atoms settle into a lower-energy state with full outer shells.</p>
+      <p>The electric pull between negative electrons and positive nuclei holds the joined atoms together. Pulling a bond apart requires putting energy back in — that cost is the <span class="term" data-def="The amount of energy needed to break a chemical bond and pull two atoms apart.">bond energy</span>. Strong bonds like the triple bond in nitrogen gas make air calm and unreactive at room temperature. Weaker bonds break and rearrange easily.</p>`,
     },
     {
       title: 'A tug of war over electrons',
-      body: `<p>When two non-metal or metal–non-metal atoms meet, how equally they share electrons depends on their <span class="term">electronegativity</span> (χ) — a number measuring how hard each atom pulls on bonding electrons. The difference Δχ places every bond along a smooth continuum rather than inside rigid boxes:</p>
+      body: `<p>Picture two people holding a blanket. Sometimes they share it evenly, and sometimes one pulls almost all of it away. Bonding between non-metals, or between a metal and a non-metal, works the same way.</p>
+      <p>How hard an atom pulls on bonding electrons is its <span class="term" data-def="A number measuring how strongly an atom pulls shared electrons toward itself in a chemical bond.">electronegativity</span>. The difference between two atoms’ pulls places every bond along a smooth scale rather than inside hard boxes:</p>
       <ul>
-        <li><strong>Non-polar covalent (Δχ below about 0.4)</strong> — the two atoms pull almost equally, so the electron cloud sits symmetrically between them (as in Cl<sub>2</sub> or the C–H bonds of methane, CH<sub>4</sub>).</li>
-        <li><strong>Polar covalent (Δχ about 0.4 to 1.8)</strong> — the stronger atom hogs the electron cloud, leaving it slightly negative (δ−) and its partner slightly positive (δ+), as in HCl and water (H<sub>2</sub>O).</li>
-        <li><strong>Mostly ionic (Δχ above about 1.8)</strong> — the pull is so one-sided that an electron effectively transfers across, leaving a positive ion and a negative ion locked together by electrostatic attraction (as in table salt, NaCl).</li>
+        <li><strong><span class="term" data-def="A bond where two atoms pull on shared electrons almost equally, leaving the electron cloud balanced.">Non-polar covalent</span> (difference below about 0.4)</strong> — The two atoms pull almost equally, so the electron cloud sits evenly between them, as in chlorine gas or methane.</li>
+        <li><strong><span class="term" data-def="A bond where one atom pulls shared electrons closer, leaving its end slightly negative and its partner slightly positive.">Polar covalent</span> (difference about 0.4 to 1.8)</strong> — The stronger atom pulls the electron cloud closer, leaving its end slightly negative and its partner slightly positive, as in hydrogen chloride and water.</li>
+        <li><strong><span class="term" data-def="A bond where one atom pulls an electron almost completely from the other, creating positive and negative ions that attract.">Mostly ionic</span> (difference above about 1.8)</strong> — The pull is so one-sided that an electron effectively moves across. The positive ion and negative ion then lock together by electric attraction, as in table salt.</li>
       </ul>
-      <p>Even a classic salt like NaCl is not 100 percent ionic in an isolated pair; the continuum reminds us that sharing and transfer are two ends of one electric mechanism.</p>`,
+      <p>Even table salt is not 100 percent ionic in a single isolated pair. Sharing and transfer are two ends of one electric pull.</p>`,
     },
     {
       title: 'Metals and the sea of electrons',
-      body: `<p>When metal atoms bond with other metal atoms, neither holds its outer electrons tightly. Instead of belonging to any single pair of atoms, those outer electrons detach and roam freely as a shared “sea” surrounding a regular grid of positive metal cores. This is <span class="term">metallic bonding</span>.</p>
-      <p>Because the electrons are free to drift, metals conduct electricity and heat easily. And because the bonding is non-directional, layers of metal atoms can slide past one another under a hammer without breaking the attraction — which is why copper bends into wire while a salt crystal shatters if struck.</p>`,
+      body: `<p>Hit a salt crystal with a hammer and it shatters. Hit a copper bar and it bends without breaking. The difference is <span class="term" data-def="Bonding between metal atoms where outer electrons break loose and roam freely around a grid of positive cores.">metallic bonding</span>.</p>
+      <p>When metal atoms meet other metal atoms, neither grips its outer electrons tightly. Instead of belonging to any single pair, those outer electrons break loose and roam freely as a shared “sea” around a neat grid of positive metal cores.</p>
+      <p>Because those electrons drift freely, metals conduct electricity and heat easily. And because the pull works in every direction, layers of metal atoms can slide past each other under a hammer without breaking the bond.</p>`,
     },
     {
-      title: 'How do we know?',
+      title: 'Symbols and bond energies',
+      deeper: true,
+      body: `<p>Chemists write electronegativity as <em>χ</em> and the difference between two bonded atoms as Δ<em>χ</em>. In a polar covalent bond such as HCl or H<sub>2</sub>O, the slight negative and positive ends are marked δ− and δ+. Non-polar examples include Cl<sub>2</sub> and the C–H bonds of methane (CH<sub>4</sub>); a classic mostly ionic salt is NaCl.</p>
+      <p>Bond energy is measured in kilojoules per mole (kJ/mol). The triple bond in nitrogen gas (N<sub>2</sub>) has a bond energy of about 945 kJ/mol, which is why nitrogen makes up most of the air yet barely reacts at room temperature.</p>`,
+    },
+    {
+      title: 'How we found out',
+      deeper: true,
       body: `<p>In 1916 Gilbert N. Lewis proposed that non-metal atoms bond by sharing pairs of outer electrons. In 1932 Linus Pauling built the electronegativity scale from measured bond energies and showed that covalent and ionic bonds form one continuous spectrum — work that earned him the 1954 Nobel Prize in Chemistry.</p>
       <p>Simple tests confirm the differences: melted salt or salty water conducts electricity because its ions are free to move, whereas pure sugar water does not because covalent sugar molecules stay electrically neutral. X-ray diffraction maps the electron clouds directly inside crystals, showing dense bridges in covalent bonds and separated spheres in salts.</p>`,
     },
     {
       title: 'What the lab leaves out',
+      deeper: true,
       body: `<p>For covalent and ionic pairs, the lab draws just two isolated atoms connected by a single bond. Real compounds form three-dimensional molecules (such as tetrahedral methane) or vast lattices containing trillions of alternating ions (a single grain of salt is a huge Na<sup>+</sup>/Cl<sup>−</sup> checkerboard, not isolated NaCl pairs). Some atoms also share two or three pairs of electrons in double or triple bonds, and real electron clouds are quantum orbitals rather than moving dots.</p>`,
     },
   ],
   everyday: [
-    'Table salt (NaCl) forms hard, brittle cubes that melt only at 801 °C because strong ionic attractions lock every ion to six neighbours.',
-    'Copper wiring conducts electricity across your home because its delocalised sea of electrons drifts effortlessly under a voltage.',
-    'Oil does not mix with water because oil’s C–H bonds (Δχ = 0.35) are nearly non-polar, whereas water’s O–H bonds (Δχ = 1.24) are strongly polar.',
+    'Table salt (NaCl) forms hard, brittle cubes that melt only at 801 °C because strong ionic pull locks every ion to six neighbours.',
+    'Copper wiring carries electricity through your home because its roaming sea of electrons drifts easily under a voltage.',
+    'Oil does not mix with water because oil’s C–H bonds (pull difference 0.35) are nearly non-polar, while water’s O–H bonds (1.24) are strongly polar.',
     'Nitrogen makes up about 78 percent of air yet barely reacts with your lungs because its two atoms share three pairs of electrons tightly.',
   ],
   misconception: {
     wrong: 'Every chemical bond is either purely covalent or purely ionic, with a sharp wall between them.',
-    right: 'Covalent and ionic are ends of a continuous scale set by electronegativity difference; most bonds between different elements are partly polar.',
+    right: 'Covalent and ionic are ends of a smooth scale set by electronegativity difference; most bonds between different elements are partly polar.',
   },
   relation: {
     formula: 'Δ<i>χ</i> = |<i>χ</i><sub>B</sub> − <i>χ</i><sub>A</sub>|',
     meaning: 'The electronegativity difference Δχ between two bonded atoms predicts where the bond sits on the continuum: non-polar covalent (&lt; ~0.4), polar covalent (~0.4–1.8) or mostly ionic (&gt; ~1.8).',
   },
   tryThis: [
-    'Click Cl₂, CH₄, HCl, H₂O and NaCl in order. Watch the electron cloud bulge gradually toward the more electronegative atom until it transfers across.',
-    'Select Cu–Cu (or any two metals such as Fe and Al) to switch into the metallic electron-sea view.',
-    'Drag the right-hand atom away from its partner to stretch the bond, then release it and watch the pair settle back.',
-    'Pick sodium (Na) and fluorine (F) for the largest electronegativity gap in the lab (Δχ = 3.05, about 90 percent ionic character).',
+    'Click Cl₂, CH₄, HCl, H₂O and NaCl in order. Watch the electron cloud bulge toward the stronger atom until it jumps across.',
+    'Click “Cu metal” (or pick any two metals like Fe and Al) to switch into the roaming electron-sea view.',
+    'Drag either atom sideways to stretch the bond, then let go and watch the pair spring back.',
+    'Pick sodium (Na) and fluorine (F) for the biggest pull difference in the lab (3.05, about 90 percent ionic).',
   ],
   sources: [
     { title: 'OpenStax Chemistry 2e, ch. 7 — Chemical bonding and molecular geometry', url: 'https://openstax.org/books/chemistry-2e/pages/7-introduction' },
@@ -156,7 +171,7 @@ export default {
       value: idxA,
       format: (i) => {
         const e = POOL[Math.round(i)];
-        return `${e.symbol} · ${e.name} (χ ${fmt(e.electronegativity, 2)})`;
+        return `${e.symbol} · ${e.name} (pull ${fmt(e.electronegativity, 2)})`;
       },
       onInput: (v) => { idxA = Math.round(v); stretch = 0; syncReadouts(); draw(); },
     });
@@ -169,13 +184,13 @@ export default {
       value: idxB,
       format: (i) => {
         const e = POOL[Math.round(i)];
-        return `${e.symbol} · ${e.name} (χ ${fmt(e.electronegativity, 2)})`;
+        return `${e.symbol} · ${e.name} (pull ${fmt(e.electronegativity, 2)})`;
       },
       onInput: (v) => { idxB = Math.round(v); stretch = 0; syncReadouts(); draw(); },
     });
 
     lab.toggle({
-      label: 'Show partial charges & dipole',
+      label: 'Show slight charges & pull arrow',
       value: showDipole,
       onChange: (v) => { showDipole = v; draw(); },
     });
@@ -189,18 +204,18 @@ export default {
       { label: 'Cl₂', onClick: () => setPair('Cl', 'Cl') },
       { label: 'CH₄', onClick: () => setPair('C', 'H') },
       { label: 'HCl', onClick: () => setPair('H', 'Cl') },
+      { label: 'H₂O', kind: 'primary', onClick: () => setPair('H', 'O') },
       { label: 'NaCl', onClick: () => setPair('Na', 'Cl') },
       { label: 'Cu metal', onClick: () => setPair('Cu', 'Cu') },
-      { label: 'H₂O', kind: 'primary', onClick: () => setPair('H', 'O') },
     ]);
 
     const out = lab.readouts([
-      { key: 'pair', label: 'Bond pair' },
-      { key: 'en', label: 'Electronegativity (χ)' },
-      { key: 'diff', label: 'Difference Δχ' },
-      { key: 'type', label: 'Predicted bond' },
-      { key: 'ionic', label: 'Ionic character' },
-      { key: 'example', label: 'Example' },
+      { key: 'pair', label: 'Atoms' },
+      { key: 'en', label: 'Electron pull' },
+      { key: 'diff', label: 'Pull difference' },
+      { key: 'type', label: 'Bond type' },
+      { key: 'ionic', label: 'Ionic share' },
+      { key: 'example', label: 'Real example' },
     ]);
 
     const caption = lab.caption('');
@@ -213,20 +228,20 @@ export default {
       out.set('en', `${fmt(a.electronegativity, 2)} vs ${fmt(b.electronegativity, 2)}`);
       out.set('diff', fmt(info.dEN, 2));
       out.set('type', info.label);
-      out.set('ionic', info.kind === 'metallic' ? 'Delocalised sea' : `about ${Math.round(info.ionicPct)} %`);
-      out.set('example', ex ? `${ex.formula} — ${ex.note}` : (info.kind === 'metallic' ? 'Metal alloy lattice' : 'General pair'));
+      out.set('ionic', info.kind === 'metallic' ? 'Free electron sea' : `about ${Math.round(info.ionicPct)} %`);
+      out.set('example', ex ? `${ex.formula} — ${ex.note}` : (info.kind === 'metallic' ? 'Metal alloy grid' : 'General pair'));
 
       if (info.kind === 'metallic') {
-        caption.set(`${a.name} and ${b.name} are both metals: outer electrons detach into a shared sea around positive metal cores.`);
+        caption.set(`${a.name} and ${b.name} are both metals: outer electrons break loose into a shared sea around positive metal cores.`);
       } else if (info.kind === 'nonpolar') {
-        caption.set(`Δχ = ${fmt(info.dEN, 2)}: both atoms pull almost equally, sharing the electron cloud symmetrically.`);
+        caption.set(`Pull difference ${fmt(info.dEN, 2)}: both atoms pull almost equally, sharing the electron cloud evenly.`);
       } else if (info.kind === 'polar') {
         const puller = info.dir > 0 ? b.name : a.name;
-        caption.set(`Δχ = ${fmt(info.dEN, 2)}: ${puller} pulls the shared electron cloud closer, creating partial charges (δ+ / δ−).`);
+        caption.set(`Pull difference ${fmt(info.dEN, 2)}: ${puller} pulls the shared electron cloud closer, making its end slightly negative.`);
       } else {
-        const taker = info.dir > 0 ? b.symbol : a.symbol;
-        const giver = info.dir > 0 ? a.symbol : b.symbol;
-        caption.set(`Δχ = ${fmt(info.dEN, 2)}: ${taker} pulls an electron almost completely from ${giver}, forming attracting ions.`);
+        const taker = info.dir > 0 ? b.name : a.name;
+        const giver = info.dir > 0 ? a.name : b.name;
+        caption.set(`Pull difference ${fmt(info.dEN, 2)}: ${taker} pulls an electron almost completely from ${giver}, forming attracting ions.`);
       }
     }
 
@@ -287,7 +302,7 @@ export default {
       ctx.roundRect(padX + 0.5, padY + 0.5, boxW, boxH, 12);
       ctx.stroke();
 
-      label(ctx, 'Metallic lattice · delocalised electron sea', padX + 10, padY - 7, { color: c.muted, size: 11 });
+      label(ctx, 'Metal grid · roaming sea of electrons', padX + 10, padY - 7, { color: c.muted, size: 11 });
 
       // Regular 5x3 grid of positive metal cores
       const cols = w < 440 ? 4 : 5;
@@ -442,7 +457,7 @@ export default {
         label(ctx, el.symbol, nx, cy + 0.5, {
           color: c.ink, size: compact ? 13 : 15, align: 'center', baseline: 'middle', font: 'serif', weight: 700,
         });
-        label(ctx, `χ = ${fmt(el.electronegativity, 2)}`, nx, cy + Math.max(rA, rB) + 28, {
+        label(ctx, `pull ${fmt(el.electronegativity, 2)}`, nx, cy + Math.max(rA, rB) + 28, {
           color: c.muted, size: 11, align: 'center', font: 'mono',
         });
       }
@@ -475,7 +490,7 @@ export default {
           ctx.stroke();
         }
       } else if (showDipole && info.dir === 0) {
-        label(ctx, 'Equal pull — no dipole', (ax + bx) * 0.5, cy - baseR - 20, {
+        label(ctx, 'Equal pull — balanced charge', (ax + bx) * 0.5, cy - baseR - 20, {
           color: c.muted, size: 11, align: 'center',
         });
       }
@@ -502,7 +517,7 @@ export default {
       const maxD = 3.2;
       const mapX = (d) => pad + clamp(d / maxD, 0, 1) * barW;
 
-      label(ctx, 'Electronegativity difference Δχ (a continuum, not hard walls)', pad, yTop + 18, {
+      label(ctx, 'Difference in electron pull (a smooth scale, not hard walls)', pad, yTop + 18, {
         color: c.muted, size: 11, weight: 600,
       });
 
@@ -576,7 +591,7 @@ export default {
           color: c.ink, size: 11, align: 'center', weight: 700, font: 'mono',
         });
       } else {
-        label(ctx, 'Both elements are metals — metallic bonding sits off the covalent–ionic axis', pad + barW / 2, barY - 6, {
+        label(ctx, 'Both atoms are metals — metallic bonds sit off this sharing scale', pad + barW / 2, barY - 6, {
           color: c.accent, size: 11, align: 'center', weight: 600,
         });
       }

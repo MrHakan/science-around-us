@@ -94,55 +94,64 @@ export default {
   id: 'periodic-table',
   title: 'The periodic table',
   field: 'chemistry',
+  simple: [
+    'The periodic table puts all 118 known elements in order of how many protons they have.',
+    'Elements in the same column share the same number of outer electrons, so they behave like chemical cousins.',
+    'An element’s spot on the map tells you its size, whether it is a metal, and how strongly it reacts.',
+  ],
   sections: [
     {
       title: 'A map, not a list',
-      body: `<p>There are 118 known elements, from hydrogen (1 proton) to oganesson (118 protons). Lining them up in order of <span class="term">atomic number</span> reveals a striking rhythm: chemical behaviour repeats at regular intervals. Wrapping that line into rows whenever a new electron shell begins turns a flat list into a map.</p>
-      <p>Each horizontal row, called a <span class="term">period</span>, corresponds to adding a new electron shell. Each vertical column, called a <span class="term">group</span>, collects elements with the same number of outermost electrons — and therefore strikingly similar chemistry. Group 1 holds the soft, fiercely reactive alkali metals (lithium, sodium, potassium); group 17 holds the reactive halogens (fluorine, chlorine, bromine); group 18 holds the unreactive noble gases (helium, neon, argon).</p>`,
+      body: `<p>A wall calendar stacks days into rows of seven so every Monday lines up. The periodic table does the same thing for all 118 known elements, from hydrogen (1 proton) to oganesson (118 protons).</p>
+      <p>Line the elements up by <span class="term" data-def="The number of protons in an atom, which decides which element it is.">atomic number</span>, and their chemical behaviour repeats in a clear rhythm. Start a new row each time a new electron shell begins, and a flat list turns into a map.</p>
+      <p>Each row across is a <span class="term" data-def="A horizontal row of the periodic table; moving down one row adds a new shell of electrons.">period</span>, adding one more electron shell. Each column down is a <span class="term" data-def="A vertical column of the periodic table whose elements have the same number of outer electrons and similar chemistry.">group</span>, gathering elements with the same number of outer electrons and matching behaviour. Group 1 holds the soft, fiercely reactive alkali metals (lithium, sodium, potassium). Group 17 holds the reactive halogens (fluorine, chlorine, bromine). Group 18 holds the unreactive noble gases (helium, neon, argon).</p>`,
     },
     {
-      title: 'Reading the trends across the table',
-      body: `<p>Because proton count increases across every row and shell count increases down every column, key properties vary smoothly across the map:</p>
+      title: 'Patterns across the table',
+      body: `<p>Moving right across a row adds protons one by one. Moving down a column adds whole new electron shells. Together, those two shifts create smooth trends across the whole map:</p>
       <ul>
-        <li><strong>Atomic radius</strong> generally shrinks from left to right across a row as extra protons pull the same electron shell tighter, and grows down a column as new shells stack on top.</li>
-        <li><strong>Ionisation energy</strong> — the energy needed to remove an outer electron — rises toward the upper right, where atoms are small and hold their electrons tightly.</li>
-        <li><strong>Electronegativity</strong> — how strongly an atom pulls shared electrons in a bond — peaks at fluorine (3.98) in the upper right and drops to its lowest values among the big alkali metals in the lower left (caesium 0.79, francium 0.70).</li>
+        <li><strong><span class="term" data-def="The size of an atom, measured from its centre to the edge of its electron cloud.">Atomic radius</span></strong> generally shrinks from left to right across a row, because extra protons pull the same shell tighter. It grows going down a column as new shells stack on top.</li>
+        <li><strong><span class="term" data-def="The energy needed to pull an outer electron off an atom.">Ionisation energy</span></strong> rises toward the upper right, where atoms are small and hold their electrons tightly.</li>
+        <li><strong><span class="term" data-def="A measure of how strongly an atom pulls shared electrons toward itself in a chemical bond.">Electronegativity</span></strong> peaks at fluorine (3.98) in the upper right. It drops lowest among the big alkali metals in the lower left (caesium 0.79, francium 0.70).</li>
       </ul>`,
     },
     {
-      title: 'Metals, non-metals and the staircase between',
-      body: `<p>More than three-quarters of the elements are <span class="term">metals</span>, filling the left and centre of the table. Their outer electrons are held loosely, which lets metals conduct heat and electricity, reflect light and bend without snapping. At the upper right sit the <span class="term">non-metals</span> — gases like oxygen and nitrogen, or brittle solids like carbon and sulfur — which grip their electrons tightly.</p>
-      <p>Running diagonally between them is a narrow band of <span class="term">metalloids</span> such as silicon and germanium. Sitting halfway between conductors and insulators, their electrical behaviour can be tuned with tiny impurities, which is why silicon runs modern microchips.</p>`,
+      title: 'Metals, non-metals and the step between',
+      body: `<p>Think of a copper wire, a breath of air and a computer chip. Those three belong to three different regions of the table.</p>
+      <p>More than three-quarters of the elements are <span class="term" data-def="Elements that hold their outer electrons loosely, so they conduct heat and electricity, shine and bend.">metals</span>, filling the left and middle. Their outer electrons are held loosely, so metals carry heat and electricity, reflect light and bend without snapping. At the upper right sit the <span class="term" data-def="Elements that hold their electrons tightly, including gases like oxygen and brittle solids like carbon.">non-metals</span> — gases like oxygen and nitrogen, or brittle solids like carbon and sulfur — which grip their electrons tightly.</p>
+      <p>Between them runs a narrow diagonal strip of <span class="term" data-def="Elements sitting between metals and non-metals whose ability to conduct electricity can be tuned.">metalloids</span> such as silicon and germanium. Sitting halfway between conductors and insulators, their electrical behaviour can be tuned with tiny impurities, which is why silicon runs modern microchips.</p>`,
     },
     {
-      title: 'How do we know? Mendeleev’s bold gaps',
+      title: 'How we found out: Mendeleev’s gaps',
+      deeper: true,
       body: `<p>In 1869 the Russian chemist Dmitri Mendeleev arranged the roughly 63 elements then known into a table by chemical family and atomic weight. Where the pattern seemed to break, he refused to force an element into the wrong family; instead he left empty boxes and predicted the missing elements’ weights, densities and melting points.</p>
-      <p>Within twenty years three of those predicted elements were discovered: <span class="term">gallium</span> in 1875, <span class="term">scandium</span> in 1879 and <span class="term">germanium</span> in 1886, each matching Mendeleev’s numbers remarkably closely. In 1913 Henry Moseley measured the X-ray spectra of elements and proved that atomic number (proton count), rather than atomic weight, is the true key that puts every element in its exact place.</p>`,
+      <p>Within twenty years three of those predicted elements were discovered: gallium in 1875, scandium in 1879 and germanium in 1886, each matching Mendeleev’s numbers remarkably closely. In 1913 Henry Moseley measured the X-ray spectra of elements and proved that atomic number (proton count), rather than atomic weight, is the true key that puts every element in its exact place.</p>`,
     },
     {
       title: 'What the lab leaves out',
+      deeper: true,
       body: `<p>To fit neatly on a screen, the standard 18-column table lifts the lanthanides and actinides out into two rows below; in a strict layout they sit between columns 2 and 3, making the table 32 columns wide. The atomic radii shown come from PubChem’s van der Waals radius dataset rather than covalent radii, so neighbouring elements occasionally show small bumps instead of a completely smooth slope. Phase transitions also depend on pressure as well as temperature — the slider assumes normal sea-level pressure, where arsenic turns straight from solid to gas — and the heaviest synthetic elements decay too quickly for bulk melting points to be measured.</p>`,
     },
   ],
   everyday: [
-    'Lithium-ion batteries exploit lithium’s tiny size and low ionisation energy at the top of group 1 to store a lot of energy per gram.',
-    'Gallium melts at about 30 °C (303 K), so a solid lump of it turns into a silvery puddle in the palm of your hand.',
+    'Lithium-ion batteries use lithium’s tiny size and low ionisation energy at the top of group 1 to store a lot of energy per gram.',
+    'Gallium melts at about 30 °C (303 K), so a solid lump turns into a silvery puddle in the palm of your hand.',
     'Only two elements — mercury and bromine — are liquid at room temperature (25 °C / 298 K).',
-    'Silicon and germanium sit next to carbon in group 14 and share its four-bond geometry, making silicon the backbone of computer chips.',
+    'Silicon and germanium sit next to carbon in group 14 and share its four-bond pattern, making silicon the backbone of computer chips.',
   ],
   misconception: {
     wrong: 'The periodic table is an arbitrary filing system arranged alphabetically or by discovery date.',
-    right: 'Its rows and columns come directly from quantum electron shells; knowing an element’s address predicts its size, bonding and reactivity.',
+    right: 'Its rows and columns come directly from electron shells; an element’s address predicts its size, bonding and reactivity.',
   },
   relation: {
     formula: 'Period = electron shells &nbsp;·&nbsp; Main group = outer electrons',
     meaning: 'For main-group elements (columns 1–2 and 13–18), the row tells you how many shells hold electrons and the column’s last digit tells you how many sit in the outermost shell (except helium, which is full with 2).',
   },
   tryThis: [
-    'Switch “Colour by” to Electronegativity and then Atomic radius. Notice how the bright corner flips from upper right to lower left.',
-    'Drag the Temperature slider to about 305 K (32 °C) and watch gallium (Ga) and caesium (Cs) melt alongside mercury and bromine.',
-    'Drag Temperature up to 1 815 K (about 1 540 °C) to see iron melt while tungsten (W) stays solid all the way past 3 690 K.',
-    'Click “Mendeleev’s 3” to highlight scandium, gallium and germanium — the three blanks he predicted before anyone had ever seen them.',
+    'Click “Hand (32 °C)” and watch gallium (Ga) and caesium (Cs) turn blue as they melt alongside mercury and bromine.',
+    'Switch “Colour by” to Electronegativity, then Atom size. Notice the brightest corner flip from upper right to lower left.',
+    'Drag Temperature up to about 1 540 °C (1 815 K). Iron melts, while tungsten (W) stays solid past 3 690 K.',
+    'Click “Mendeleev’s 3” to spotlight scandium, gallium and germanium — the three gaps he predicted before anyone saw them.',
   ],
   sources: [
     { title: 'OpenStax Chemistry 2e, ch. 6 — Electronic structure and periodic properties', url: 'https://openstax.org/books/chemistry-2e/pages/6-introduction' },
@@ -171,10 +180,10 @@ export default {
       label: 'Colour by',
       value: mode,
       options: [
-        { value: 'category', label: 'Category' },
-        { value: 'state', label: 'State at T' },
+        { value: 'category', label: 'Family' },
+        { value: 'state', label: 'Solid / liquid / gas' },
         { value: 'en', label: 'Electronegativity' },
-        { value: 'radius', label: 'Radius' },
+        { value: 'radius', label: 'Atom size' },
         { value: 'ion', label: 'Ionisation' },
         { value: 'discovery', label: 'Discovery' },
       ],
@@ -192,8 +201,8 @@ export default {
       max: 4000,
       step: 5,
       value: tempK,
-      format: (v) => `${Math.round(v)}\u2009K (${Math.round(v - 273.15)}\u2009°C)`,
-      hint: 'Switches shading to solid / liquid / gas at 1 atm.',
+      format: (v) => `${Math.round(v - 273.15)}\u2009°C (${Math.round(v)}\u2009K)`,
+      hint: 'Shows which elements are solid, liquid or gas at sea-level air pressure.',
       onInput: (v) => {
         tempK = v;
         if (mode !== 'state') {
@@ -207,9 +216,9 @@ export default {
     });
 
     lab.buttons([
-      { label: 'Room (298 K)', onClick: () => tempSlider.set(298) },
-      { label: 'Hand (305 K)', onClick: () => tempSlider.set(305) },
-      { label: 'Liquid N₂ (77 K)', onClick: () => tempSlider.set(77) },
+      { label: 'Room (25 °C)', onClick: () => tempSlider.set(298) },
+      { label: 'Hand (32 °C)', onClick: () => tempSlider.set(305) },
+      { label: 'Liquid N₂ (−196 °C)', onClick: () => tempSlider.set(77) },
       { label: 'Mendeleev’s 3', onClick: () => {
         highlightMendeleev = true;
         mode = 'discovery';
@@ -222,21 +231,21 @@ export default {
 
     const out = lab.readouts([
       { key: 'el', label: 'Element' },
-      { key: 'cat', label: 'Category' },
-      { key: 'phase', label: 'State at T' },
+      { key: 'cat', label: 'Family' },
+      { key: 'phase', label: 'State' },
       { key: 'en', label: 'Electronegativity' },
-      { key: 'rad', label: 'Radius / Ionisation' },
+      { key: 'rad', label: 'Radius · Ionisation' },
       { key: 'disc', label: 'Discovered' },
     ]);
 
-    const caption = lab.caption('Click or drag across the table to inspect any of the 118 elements. Use the Temperature slider to melt and boil them.');
+    const caption = lab.caption('Click or drag across the map to inspect any of the 118 elements. Move Temperature to melt and boil them.');
 
     function syncReadouts() {
       const el = byZ(selectedZ);
       const ph = elementPhase(el, tempK);
       out.set('el', `${el.z} ${el.symbol} — ${el.name}`);
       out.set('cat', el.block);
-      const mp = el.melt_K != null ? `melts ${Math.round(el.melt_K)} K` : 'no melting data';
+      const mp = el.melt_K != null ? `melts ${Math.round(el.melt_K - 273.15)} °C` : 'no melting data';
       out.set('phase', `${ph} (${mp})`);
       out.set('en', el.electronegativity != null ? fmt(el.electronegativity, 2) : '—');
       const rTxt = el.radius_pm != null ? `${Math.round(el.radius_pm)}\u2009pm` : '—';
@@ -252,11 +261,11 @@ export default {
           else if (p === 'Liquid') l++;
           else if (p === 'Gas') g++;
         }
-        caption.set(`At ${Math.round(tempK)} K (${Math.round(tempK - 273.15)} °C): ${s} solids, ${l} liquids, ${g} gases (rest have unmeasured melting points).`);
+        caption.set(`At ${Math.round(tempK - 273.15)} °C (${Math.round(tempK)} K): ${s} solids, ${l} liquids, ${g} gases (rest have unmeasured melting points).`);
       } else if (highlightMendeleev) {
         caption.set('Highlighted: scandium (1879), gallium (1875) and germanium (1886) — predicted by Mendeleev in 1869 before discovery.');
       } else {
-        caption.set('Click or drag across the table to inspect any of the 118 elements. Move Temperature to watch elements melt and boil.');
+        caption.set('Click or drag across the map to inspect any of the 118 elements. Move Temperature to watch elements melt and boil.');
       }
     }
 
@@ -381,12 +390,13 @@ export default {
       });
 
       const ph = elementPhase(el, tempK);
-      const enTxt = el.electronegativity != null ? `EN ${fmt(el.electronegativity, 2)}` : 'EN —';
+      const tempC = Math.round(tempK - 273.15);
+      const enTxt = el.electronegativity != null ? `Pull ${fmt(el.electronegativity, 2)}` : 'Pull —';
       const radTxt = el.radius_pm != null ? `${Math.round(el.radius_pm)} pm` : '—';
       const ionTxt = el.ionization_eV != null ? `${fmt(el.ionization_eV, 1, 'eV')}` : '—';
       const line3 = narrow
         ? `${ph} · ${enTxt} · ${radTxt}`
-        : `${ph} at ${Math.round(tempK)} K · ${enTxt} · ${radTxt} · ${ionTxt}`;
+        : `${ph} at ${tempC} °C · ${enTxt} · ${radTxt} · ${ionTxt}`;
       label(ctx, line3, infoX, topY + (narrow ? 32 : 37), { color: c.ink, size: 11, font: 'mono' });
 
       if (!narrow && h >= 86) {
