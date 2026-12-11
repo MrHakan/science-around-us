@@ -107,6 +107,33 @@ export default {
     'Raise “Number of particles” to 80 and click “Wait for return”. Check the odds readout to see why the gas stays mixed.',
     'In “Spreading out”, drag the centre gate down to trap whatever particles happen to be on each side.',
   ],
+  predict: {
+    question: 'In “Heat flow”, a wall stops the hot particles on the left from ever reaching the cold side. What will happen to the two temperatures?',
+    options: ['They stay apart, because no particle can cross', 'They meet in the middle, as the wall passes energy on', 'The hot side cools, but the cold side stays cold'],
+    answer: 1,
+    check: 'Press “Reset” in “Heat flow” and watch the red and blue temperature lines in the graph below the box.',
+    explain: 'Fast particles make the wall atoms jiggle harder, and the wall kicks the slow particles on the other side. No particle crosses, yet energy flows from hot to cold until both lines meet at the dashed equilibrium line.',
+  },
+  quiz: [
+    {
+      q: 'You put an ice-cold can of soda on a warm kitchen table. Which way does energy move between them?',
+      options: ['Cold flows out of the can into the table', 'Heat flows from the table into the can', 'Cold and heat both flow and meet in the middle'],
+      answer: 1,
+      why: 'Heat always spreads on its own from warmer things to cooler ones. Cold is not something that flows: the can warms up because it takes in heat from the table and the air.',
+    },
+    {
+      q: 'Could engineers one day build a car engine that turns all of its fuel’s heat into motion?',
+      options: ['Yes, once friction is completely removed', 'Yes, with better fuels and materials', 'No, some heat must always be dumped as waste'],
+      answer: 2,
+      why: 'Any engine driven by heat must let some heat flow out into cooler surroundings, so total entropy does not fall. That waste is a rule of nature, not poor engineering, which is why cars need radiators.',
+    },
+    {
+      q: 'Perfume from an open bottle spreads through a closed room. Why does the scent never gather back into the bottle?',
+      options: ['Spread-out arrangements vastly outnumber the gathered one', 'The perfume molecules get used up by the air', 'Air pressure keeps the molecules away from the bottle'],
+      answer: 0,
+      why: 'The molecules keep moving at random. There are vastly more ways for them to be spread through the room than packed into the bottle, so a return is too unlikely to ever happen.',
+    },
+  ],
   sources: [
     { title: 'OpenStax University Physics Vol. 2, ch. 4 — The Second Law of Thermodynamics', url: 'https://openstax.org/books/university-physics-volume-2/pages/4-introduction' },
     { title: 'OpenStax Chemistry 2e, ch. 16 — Thermodynamics', url: 'https://openstax.org/books/chemistry-2e/pages/16-introduction' },
@@ -483,6 +510,10 @@ export default {
         gateOpen = gateFrac > 0.5;
         draw();
       },
+      // The gate only exists in Spreading out mode; it moves up and down along the centre line.
+      keys: () => (mode === 'spread'
+        ? [{ item: 'gate', x: layout.ox + (LX / 2) * layout.s, y: layout.oy + (1 - gateFrac) * layout.bh, label: 'centre gate' }]
+        : []),
     });
 
     function updateReadouts() {

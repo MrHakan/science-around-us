@@ -76,6 +76,33 @@ export default {
     'Switch Setup to “Two magnets” and click “Flip poles” to swap between attraction and repulsion.',
     'Switch to “Electromagnet” and slide the coil current through zero to negative: the field disappears at 0 A and flips poles.',
   ],
+  predict: {
+    question: 'You drag a compass right up to the blue S end of the bar magnet. Which end of the needle will point at the magnet?',
+    options: ['The red north tip', 'The blue south tail', 'Neither: a compass always points north'],
+    answer: 0,
+    check: 'Drag any compass next to the blue S end of the magnet and see which colour of the needle faces it.',
+    explain: 'The red north tip points at the south pole, because opposite poles attract. Real compasses work the same way: the magnetic pole near the Arctic is a magnetic south pole, so it pulls the north tip.',
+  },
+  quiz: [
+    {
+      q: 'You snap a bar magnet cleanly in half. What do you end up with?',
+      options: ['One north piece and one south piece', 'Two smaller magnets, each with N and S', 'Two plain pieces of metal with no pull'],
+      answer: 1,
+      why: 'Magnetic poles always come in pairs. Each half becomes a complete smaller magnet with its own north and south pole, so you never get a lone north pole.',
+    },
+    {
+      q: 'A scrapyard crane lifts a car with an electromagnet. Why does the car drop when the operator switches it off?',
+      options: ['With no current, the magnetic field disappears', 'The switch swaps the poles and pushes the car off', 'The car becomes a magnet and repels the crane'],
+      answer: 0,
+      why: 'An electromagnet’s field comes from the current in its coil. Stop the current and the field vanishes. Swapping the poles would not help, because plain steel is pulled toward either pole.',
+    },
+    {
+      q: 'A hiker’s compass points north almost anywhere on Earth. What makes Earth’s magnetic field?',
+      options: ['A giant bar of magnetised iron at the centre', 'Magnetic rocks buried near the North Pole', 'Swirling molten iron deep in Earth’s outer core'],
+      answer: 2,
+      why: 'Swirling molten iron in the outer core acts like a giant natural electromagnet, called the geodynamo. Because that molten iron keeps moving, the magnetic poles wander by tens of kilometres each year.',
+    },
+  ],
   sources: [
     { title: 'OpenStax University Physics Vol. 2, ch. 11 — Magnetic Forces and Fields', url: 'https://openstax.org/books/university-physics-volume-2/pages/11-introduction' },
     { title: 'OpenStax University Physics Vol. 2, ch. 12 — Sources of Magnetic Fields', url: 'https://openstax.org/books/university-physics-volume-2/pages/12-introduction' },
@@ -566,6 +593,20 @@ export default {
           mag2.nx = nx; mag2.ny = ny;
         }
         draw();
+      },
+      keys() {
+        const { w, h } = view;
+        const list = compasses.map((cp, i) => ({
+          item: { kind: 'compass', obj: cp },
+          x: cp.nx * w,
+          y: cp.ny * h,
+          label: cp.probe ? 'probe compass' : `compass ${i + 1}`,
+        }));
+        for (const mag of getMagnets(w, h)) {
+          const name = mag.isCoil ? 'electromagnet coil' : setup === 'pair' ? (mag.id === 'm1' ? 'first magnet' : 'second magnet') : 'bar magnet';
+          list.push({ item: { kind: 'mag', id: mag.id }, x: mag.x, y: mag.y, label: name });
+        }
+        return list;
       },
     });
 

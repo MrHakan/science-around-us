@@ -88,6 +88,33 @@ export default {
     'Raise Loudness and watch the speaker push harder, squeezing the particles tighter and making the pressure wave taller.',
     'Switch Material from Air to Water and Steel. The speed climbs sharply and the wavelength stretches much longer.',
   ],
+  predict: {
+    question: 'You raise the pitch from 340 Hz to 900 Hz. What happens to the squeezed bands travelling down the tube?',
+    options: ['They race along the tube faster', 'They crowd closer together at the same speed', 'They spread farther apart at the same speed'],
+    answer: 1,
+    check: 'Drag “Pitch (frequency)” up to 900 Hz and read “Wave speed” and “Wavelength”.',
+    explain: 'The wavelength shrinks from about 1 m to about 0.38 m, but the wave speed stays 343 m/s. In air, high and low notes travel at the same speed; a higher pitch only packs the squeezed bands closer together.',
+  },
+  quiz: [
+    {
+      q: 'An astronaut floating in space watches a satellite break apart nearby. What does she hear through the empty space?',
+      options: ['A loud bang, because it is so close', 'A faint bang, because space air is thin', 'Nothing, because no material carries the sound'],
+      answer: 2,
+      why: 'Sound is a push passed from particle to particle. Empty space has almost nothing to push, so the vibrations cannot travel to her and she hears nothing.',
+    },
+    {
+      q: 'Music plays from a loudspeaker across the room. What actually travels from the speaker to your ear?',
+      options: ['Air blown out of the speaker', 'A pattern of squeezes passed along the air', 'Tiny sound particles fired from the cone'],
+      answer: 1,
+      why: 'Each air particle only wobbles back and forth around its own spot. What travels is the pattern of squeezed and stretched air, passed from particle to particle until it reaches your eardrum.',
+    },
+    {
+      q: 'You turn your music up from 60 decibels to 70 decibels. Roughly how does the sound change?',
+      options: ['Ten times the intensity, and about twice as loud', 'About a sixth more intense, and a little louder', 'Ten times the intensity, and ten times as loud'],
+      answer: 0,
+      why: 'Each 10-decibel step means ten times the sound intensity. Your ears do not follow that directly: the sound seems roughly twice as loud, not ten times.',
+    },
+  ],
   sources: [
     { title: 'OpenStax University Physics Vol. 1, ch. 17 — Sound', url: 'https://openstax.org/books/university-physics-volume-1/pages/17-introduction' },
     { title: 'NIDCD — How Do We Hear?', url: 'https://www.nidcd.nih.gov/health/how-do-we-hear' },

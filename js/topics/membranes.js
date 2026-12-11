@@ -76,6 +76,33 @@ export default {
     'Switch View to “Red blood cell” and click “Seawater (3.5%)”. Water leaves the 0.9 % cell and it shrivels.',
     'Click “Fresh water (0%)” to watch the cell swell toward bursting, then click “Blood match (0.9%)” to restore its normal disc shape.',
   ],
+  predict: {
+    question: 'A red blood cell holds about 0.9 % salt. You drop it into seawater, which is about 3.5 % salt. What happens to the cell?',
+    options: ['It swells as salt soaks into it', 'It shrivels as water flows out of it', 'It stays the same, since salt cannot get in'],
+    answer: 1,
+    check: 'Switch View to “Red blood cell”, then click “Seawater (3.5%)” and watch the cell and “Result”.',
+    explain: 'Salt cannot cross the membrane, but water can. Water moves toward the saltier side, so it flows out of the cell into the seawater and the cell shrivels. That is why drinking seawater dehydrates you.',
+  },
+  quiz: [
+    {
+      q: 'You drop ink into a glass of still water. Nobody stirs it, yet the colour spreads through the whole glass. Why?',
+      options: ['The water pushes the ink outward', 'Ink molecules repel each other and fly apart', 'Random jiggling carries more ink out than back'],
+      answer: 2,
+      why: 'Every molecule jiggles and collides at random. Where ink is crowded, more molecules happen to wander out than wander back. No force pushes it; this net drift is diffusion.',
+    },
+    {
+      q: 'A castaway is very thirsty. Why is drinking seawater worse than drinking nothing at all?',
+      options: ['Its salt pulls water out of the body’s cells', 'Its salt soaks into cells and makes them burst', 'Its germs cause sickness that drains water'],
+      answer: 0,
+      why: 'Seawater is nearly four times saltier than blood. Water leaves your cells toward the saltier fluid, and your kidneys must spend even more water to get rid of the extra salt.',
+    },
+    {
+      q: 'Why do hospital drips use water with 0.9 % salt instead of pure water?',
+      options: ['The salt stops germs growing in the bag', 'Pure water would make blood cells swell and burst', 'Salt makes the fluid flow more easily into veins'],
+      answer: 1,
+      why: 'Blood cells hold about 0.9 % salt and solutes. Pure water is fresher, so water would rush into the cells until they swell and can burst. A 0.9 % drip lets water cross equally both ways.',
+    },
+  ],
   sources: [
     { title: 'OpenStax Biology 2e, ch. 5 — Structure and Function of Plasma Membranes', url: 'https://openstax.org/books/biology-2e/pages/5-introduction' },
     { title: 'OpenStax Biology 2e, ch. 41 — Osmotic Regulation and Excretion', url: 'https://openstax.org/books/biology-2e/pages/41-introduction' },

@@ -87,6 +87,33 @@ export default {
     'Drag Temperature down to −73 °C (200 K). Almost none of the speed curve lies past the barrier, so particles mostly bounce.',
     'Raise the Concentration slider and watch collisions and product formation pick up even though the barrier does not move.',
   ],
+  predict: {
+    question: 'You double the temperature, from 300 K to 600 K (27 °C to 327 °C). What happens to the share of collisions hard enough to react?',
+    options: ['It barely changes; only collisions get more frequent', 'It roughly doubles, like the temperature', 'It grows about nine times'],
+    answer: 2,
+    check: 'Drag “Temperature” from 27 °C up to 327 °C and read “Hits hard enough”.',
+    explain: 'The share jumps from about 1.2 % to about 11 %, roughly nine times more. The particles only move about 1.4 times faster, so collisions happen only a little more often; far more of them now clear the barrier.',
+  },
+  quiz: [
+    {
+      q: 'Milk goes sour within a day on a warm kitchen counter but lasts many days in the fridge. Why?',
+      options: ['The cold kills the germs that sour milk', 'Fewer collisions clear the energy hill when cold', 'The fridge keeps air away from the milk'],
+      answer: 1,
+      why: 'Cold slows the spoilage reactions. Molecules move more slowly, so a much smaller share of collisions has enough energy to clear the activation energy. Most germs are slowed by the cold, not killed.',
+    },
+    {
+      q: 'A car’s catalytic converter cleans exhaust gases for years. What happens to the platinum and rhodium inside?',
+      options: ['They are not used up and keep helping', 'They slowly burn away with the fuel', 'They soak up the toxic gases and fill up'],
+      answer: 0,
+      why: 'A catalyst offers an easier route with a lower activation energy, then comes out unchanged, ready for the next pair of molecules. It is not a filter that fills up or a fuel that burns away.',
+    },
+    {
+      q: 'A fizzy antacid tablet fizzes away much faster in water if you crush it first. Why?',
+      options: ['Crushing breaks its bonds and gives it a head start', 'Crushing lets out gas trapped inside the tablet', 'Much more of the tablet touches the water at once'],
+      answer: 2,
+      why: 'A solid reacts only where its surface meets the liquid. Crushing it into powder exposes far more of it at once, so many more collisions happen every second.',
+    },
+  ],
   sources: [
     { title: 'OpenStax Chemistry 2e, ch. 12 — Kinetics', url: 'https://openstax.org/books/chemistry-2e/pages/12-introduction' },
     { title: 'OpenStax University Physics Vol. 2, ch. 2 — The Kinetic Theory of Gases', url: 'https://openstax.org/books/university-physics-volume-2/pages/2-introduction' },
