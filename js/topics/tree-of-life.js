@@ -42,8 +42,9 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>Twelve organisms are a tiny speck compared with the roughly 2 million named species, let alone millions more still unknown. The split times shown are rough estimates from fossils and DNA comparisons, and the oldest dates — especially where the three domains diverged more than 2 billion years ago — remain very uncertain.</p>',
-        '<p>The diagram also shows clean, separate branches. In nature, bacteria often swap genes sideways between distant branches, and early eukaryotic cells gained mitochondria and chloroplasts by engulfing ancient bacteria.</p>',
+        '<p>Twelve living things are a tiny sample of the roughly 2 million named species, let alone millions more still unknown. The split times are rounded estimates from fossils and DNA comparisons. The oldest ones, where bacteria, archaea and cells with a nucleus part ways, are very uncertain. The time scale is stretched near the top, because otherwise the youngest branches would be too short to see.</p>',
+        '<p>The tree also shows clean, separate branches. In nature, bacteria often swap genes sideways between distant branches, and early cells with a nucleus gained mitochondria and chloroplasts by engulfing ancient bacteria.</p>',
+        '<p>“One protein” uses real sequences from the UniProt database, without the few extra building blocks that some chains have at their ends. A single protein can mislead, so researchers compare hundreds of genes. On the “Forest floor” the threads are drawn much too thick, and not every fungus lives in wood or grows mushrooms.</p>',
       ].join(''),
     },
   ],
@@ -62,21 +63,22 @@ export default {
     meaning: 'DNA picks up small changes over generations. Roughly speaking, more DNA differences between two species mean a longer time since their shared ancestor — an idea called the molecular clock.',
   },
   tryThis: [
-    'Pick Human + Chimp. Both sit at the Today edge, meeting at a shared ancestor about 6–7 million years ago.',
-    'Pick Human + Mushroom, then click Oak tree. Notice mushrooms connect to humans more recently than oak trees do.',
-    'Turn on Show classification ranks and compare Human + Chimp versus Human + Frog to see where their shared ranks part ways.',
-    'Click any two organisms directly on the tree — such as Shark and E. coli — to trace how far back their branches meet.',
+    'Compare “You” with “Chimp”, then with “Chicken”, “Fly” and “Banana”. Each time the shared ancestor sits deeper in the tree.',
+    'Press “Play” to walk back in time. The two balls run down their branches until they become one.',
+    'Choose “E. coli” and go back 4.1 billion years. Even a bacterium joins your line in the end.',
+    'Choose “One protein”. You and the mushroom match in 71 places. Now compare “Mushroom” with “Banana”: only 60.',
+    'Choose “Forest floor” and switch on “Show what the walls are made of”. Which living things turn orange?',
   ],
   predict: {
-    question: 'You pick Human and Chimpanzee. How will their two branches connect on the tree?',
+    question: 'You compare yourself with a chimpanzee. How will the two branches connect on the tree?',
     options: [
       'The human branch grows out of the chimp tip',
       'Both reach today and meet at an older ancestor',
       'They never meet, because humans have their own tree',
     ],
     answer: 1,
-    check: 'Choose “Human + Chimp” under Quick pairs and find the “Shared ancestor” dot where their two branches meet.',
-    explain: 'Both branches end at the Today edge, so chimpanzees are living cousins, not our ancestors. The two paths meet at a shared ancestor that lived about 6–7 million years ago and was neither a human nor a chimpanzee.',
+    check: 'In “Family tree” compare “You” with “Chimp” and follow both branches down from “today” to the violet ring.',
+    explain: 'Both branches end at “today”, so chimpanzees are living cousins, not our ancestors. They meet at a shared ancestor that lived about 6 to 7 million years ago and was neither a human nor a chimpanzee.',
   },
   quiz: [
     {

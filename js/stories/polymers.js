@@ -1,0 +1,60 @@
+export default [
+  {
+    slug: 'why-does-a-rubber-band-snap-back',
+    q: 'Why does a rubber band snap back?',
+    path: ['polymers', 'entropy', 'materials'],
+    answer: 'Rubber is a tangle of long, wriggling chains, tied together here and there. Pulling makes the chains lie straight, and there are far fewer ways to lie straight than to be tangled. Let go, and the endless jostling of the atoms soon tangles them again, which pulls the band short.',
+    steps: [
+      { title: 'A heap of wriggling chains', text: 'Zoom into a slack rubber band. It consists of very long molecules, coloured here so you can tell them apart. Warmth keeps them wriggling. Each bit of chain bends this way and that, millions of times a second.', view: 'net', set: { mode: 'rubber', links: true, temp: 20, load: 0 }, act: 'again', memos: [{ at: 'strand', title: 'One strand', text: 'Thousands of atoms in a row, able to turn at every joint.' }] },
+      { title: 'Pulling straightens them', text: 'Hang one kilogram on the band. It becomes more than three times as long, but no chain has been stretched like a steel spring. The chains have only been drawn out straight, side by side.', view: 'home', set: { load: 1000 }, hold: 13, memos: [{ at: 'band', title: 'From 10 to 34 centimetres', text: 'Steel would tear long before that.' }] },
+      { title: 'Straight is a rare case', text: 'A chain can be tangled in countless ways. Between two distant points there are few ways left to lie. At this length a strand has lost all but one in about eighty of its shapes. Pure chance keeps tugging it back towards the many.', view: 'net', memos: [{ at: 'strand', title: 'It still wriggles', text: 'Every sideways swing pulls both ends a little closer.' }] },
+      { title: 'Let go', text: 'Without the weight nothing keeps the chains straight. Within a hundredth of a second or so, their jostling has tangled them again. No atom aims for its old place; tangled is just what nearly all the shapes look like.', view: 'home', set: { load: 0 }, ease: 0.2, memos: [{ at: 'band', title: 'Short again', text: 'Physicists say: its entropy has gone up.' }] },
+      { title: 'Heat makes it shorter', text: 'Here is the proof. Most things grow when they get warm. A loaded rubber band shrinks, because hotter chains jostle harder. Try it with a weight, a rubber band and a hair dryer.', view: 'home', set: { load: 1000, temp: 90 }, ease: 5, hold: 15, memos: [{ at: 'weight', title: 'The weight goes up', text: 'The same kilogram now stretches the band to 28 centimetres.' }] },
+      { title: 'Why the chains are tied', text: 'This is raw rubber, without any bridges between the chains. Under the weight they slip past each other, and the band will never get short again. Heating with sulphur ties the chains together at a few points. Only then does rubber make good tyres.', view: 'home', set: { temp: 20, links: false, load: 1000 }, hold: 14, memos: [{ at: 'weight', title: 'It keeps sinking', text: 'Nothing remembers which chains belong together.' }] },
+    ],
+    sources: [
+      { title: 'Stretching Rubber, Stretching Minds: a polymer physics lab for teaching entropy', by: 'T. A. Brzinski, K. E. Daniels', year: 2015, url: 'https://arxiv.org/abs/1508.00538' },
+      { title: 'Temperature dependence of the elastocaloric effect in natural rubber', by: 'Z. Xie et al.', year: 2017, url: 'https://doi.org/10.1016/j.physleta.2017.02.014' },
+      { title: 'Multi-scale modelling of rubber-like materials and soft tissues: an appraisal', by: 'G. Puglisi, G. Saccomandi', year: 2016, url: 'https://doi.org/10.1098/rspa.2016.0060' },
+    ],
+  },
+  {
+    slug: 'why-does-plastic-last-so-long',
+    q: 'Why does plastic waste last so long?',
+    path: ['polymers', 'microbes', 'ocean'],
+    answer: 'Paper and apple cores vanish because microbes eat them. Their tools, the enzymes, fit the joints in natural chains. Most plastics are chains of carbon without such joints, so nothing bites. Only sunlight and oxygen slowly break them, first into brittle pieces, then into ever smaller bits.',
+    steps: [
+      { title: 'Left on the beach', text: 'An apple core, a paper bag and a plastic bottle lie in the sand. All three are made mostly of carbon and hydrogen, and all three hold energy. You could light a fire with each of them, once dry.', view: 'beach', set: { mode: 'waste', place: 'beach', time: 0 }, memos: [{ at: 'apple', title: 'Apple core', text: 'Bacteria and moulds have already moved in.' }, { at: 'bottle', title: 'Polyethylene', text: 'Made from oil or gas.' }] },
+      { title: 'One year later', text: 'Core and bag have gone: eaten, and breathed out as carbon dioxide and water. The bottle looks much as it did. Why does nobody want that meal?', view: 'beach', set: { time: 49 }, ease: 5, hold: 12, memos: [{ at: 'bottle', title: 'Still here', text: 'A little paler, that is all.' }] },
+      { title: 'Paper has joints', text: 'Look at the molecules. Paper is a chain of sugar rings, joined by single oxygen atoms. Microbes make enzymes, large molecules with a groove that fits exactly such a joint. Snip by snip they cut off sugar and eat it.', view: 'chains', hold: 14, memos: [{ at: 'enzyme', title: 'An enzyme at work', text: 'It cuts at the red oxygen atoms.' }] },
+      { title: 'Plastic gives no grip', text: 'Polyethylene has nothing but carbon in its backbone, dressed in hydrogen. No joint, no weak spot, thousands of links on end. The enzyme slides along and finds nothing to cut. The chain is also far too long to be swallowed whole.', view: 'chains', hold: 14, memos: [{ at: 'smoothchain', title: 'The same all along', text: 'Such chains have existed for about ninety years. Life has had little time to adapt.' }] },
+      { title: 'Sunlight does the cutting', text: 'Ultraviolet light and oxygen snap the chain now and then. After some years the plastic is pale and brittle. Wind and waves break it up, but the bits are still plastic. Smaller than five millimetres, they are called microplastics.', view: 'beach', set: { time: 78 }, ease: 6, hold: 14, memos: [{ at: 'bits', title: 'Broken, not gone', text: 'Birds and fish mistake such bits for food.' }] },
+      { title: 'In the dark almost nothing happens', text: 'On the cold, dark sea floor or deep in a landfill the light is missing. Measured losses there are close to zero. How long a bottle lasts, nobody has seen. Estimates for the sea run from decades to many centuries.', view: 'waste', set: { place: 'deep', time: 100 }, ease: 5, hold: 14, memos: [{ at: 'bottle', title: 'Five hundred years on', text: 'A calculation from today’s slow losses, not an observation.' }] },
+    ],
+    sources: [
+      { title: 'Degradation Rates of Plastics in the Environment', by: 'A. Chamas et al.', year: 2020, url: 'https://doi.org/10.1021/acssuschemeng.9b06635' },
+      { title: 'Microbial and Enzymatic Degradation of Synthetic Plastics', by: 'N. Mohanan et al.', year: 2020, url: 'https://doi.org/10.3389/fmicb.2020.580709' },
+      { title: 'Production, use, and fate of all plastics ever made', by: 'R. Geyer et al.', year: 2017, url: 'https://doi.org/10.1126/sciadv.1700782' },
+      { title: 'Cellulose fiber biodegradation in natural waters: river water, brackish water, and seawater', by: 'R. Nagamine et al.', year: 2022, url: 'https://doi.org/10.1007/s10570-021-04349-w' },
+    ],
+  },
+  {
+    slug: 'how-does-a-nappy-hold-so-much-water',
+    q: 'How does a nappy hold so much water?',
+    path: ['polymers', 'membranes', 'water'],
+    answer: 'Between the fluff lie grains of a special plastic. Its chains form a net full of electric charges that water streams in to surround. The net swells into a soft gel, until its knots stop it. The water sits inside the gel, so even a sitting baby cannot squeeze it out.',
+    steps: [
+      { title: 'A big mugful, and no leak', text: 'Three hundred millilitres go into this nappy. It gets thicker, yet nothing runs out. The fluff spreads the liquid. What keeps it are about a dozen grams of tiny grains, a heaped tablespoon.', view: 'pad', set: { mode: 'nappy', fill: 'gel', salt: 'urine', press: false, poured: 300 }, ease: 5, hold: 12, memos: [{ at: 'grains', title: 'Swollen grains', text: 'Dry, they look like coarse sugar.' }] },
+      { title: 'A dry net full of charges', text: 'This is one dry grain, hugely enlarged. Long chains are tied into a net and crumpled up. Along them sit negative charges, red here. Sodium particles, violet and positive, keep the balance.', view: 'speck', set: { poured: 0 }, ease: 0.2, memos: [{ at: 'charge', title: 'Fixed to the chain', text: 'It cannot leave.' }, { at: 'ion', title: 'Sodium', text: 'Loose, but held nearby by the opposite charge.' }] },
+      { title: 'Water streams in', text: 'Now add liquid. Water always moves to where dissolved particles are crowded. In the grain they are packed tight and cannot get out. So the water has to come in. This is osmosis, as in plant roots and living cells.', view: 'grain', set: { poured: 300 }, ease: 3, hold: 15, memos: [{ at: 'net', title: 'It swells', text: 'To about 47 times its own weight in salty water like urine.' }] },
+      { title: 'The knots call a halt', text: 'Without knots the chains would drift apart and turn the water into slime. As it is, the net is pulled out ever further, until it pulls back as hard as the water pushes in. Then the grain has had enough.', view: 'grain', memos: [{ at: 'knot', title: 'A knot in the net', text: 'More knots make a firmer gel that holds less.' }] },
+      { title: 'Sit on it', text: 'A sponge gives its water back when you press it, because the water only fills its holes. Here is a nappy with nothing but fluff: most of it runs out. In the gel, water is part of the material itself.', view: 'pad', set: { fill: 'fluff', poured: 300, press: true }, ease: 0.3, hold: 12, memos: [{ at: 'runoff', title: 'Squeezed out', text: 'Switch to “Fluff and gel grains” and compare.' }] },
+      { title: 'Pure water makes a giant', text: 'In urine many salt particles float outside the grain as well, so the water has less reason to go in. In pure water a grain drinks about 300 times its weight. Gardeners use such grains to keep soil moist.', view: 'nappy', set: { fill: 'gel', salt: 'pure', press: false, poured: 300 }, hold: 15, memos: [{ at: 'net', title: 'Six times as much', text: 'Than the same grain takes from urine.' }] },
+    ],
+    sources: [
+      { title: 'A new approach for assessing the absorption of disposable baby diapers and superabsorbent polymers: A comparative study', by: 'Y. Bachra et al.', year: 2020, url: 'https://doi.org/10.1016/j.rinma.2020.100156' },
+      { title: 'Predicting the Swelling Behavior of Acrylic Superabsorbent Polymers Used in Diapers', by: 'S. Zhang et al.', year: 2021, url: 'https://doi.org/10.1155/2021/9999826' },
+      { title: 'Superabsorbent Polymer Hydrogels for Sustainable Agriculture: A Review', by: 'Y. Oladosu et al.', year: 2022, url: 'https://doi.org/10.3390/horticulturae8070605' },
+    ],
+  },
+];

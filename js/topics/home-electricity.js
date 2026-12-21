@@ -27,7 +27,7 @@ export default {
       title: 'Why the breaker trips',
       body: [
         '<p>Wall sockets in Türkiye and the rest of Europe supply about 230 volts. The <span class="term" data-def="How much electric charge flows through a wire each second, measured in amperes (A).">current</span> an appliance draws is its power divided by the voltage. So a 2000 W kettle draws about 9 amperes.</p>',
-        '<p>Wires warm up when current flows through them. Too much current can make them hot enough to start a fire. So every circuit has a <span class="term" data-def="An automatic switch that cuts the power when too much current flows, so the wires cannot overheat. A fuse does the same job by melting.">circuit breaker</span> or a fuse. Socket circuits often have a 16 A breaker. That allows about 3700 watts at once: not enough for a kettle and a heater together.</p>',
+        '<p>Wires warm up when current flows through them. Too much current can make them hot enough to start a fire. So every circuit has a <span class="term" data-def="An automatic switch that cuts the power when too much current flows, so the wires cannot overheat. A fuse does the same job by melting.">circuit breaker</span> or a fuse. Socket circuits often have a 16 A breaker. That allows about 3700 watts at once: too little for a kettle, a heater and an iron together.</p>',
       ].join(''),
     },
     {
@@ -42,19 +42,20 @@ export default {
       title: 'The maths', deeper: true,
       body: [
         '<p>Energy is power times time: <i>E</i> = <i>P</i> × <i>t</i>. With power in kilowatts and time in hours, the answer is in kilowatt-hours. A 2000 W kettle for 3 minutes: 2 kW × 0.05 h = 0.1 kWh. One kilowatt-hour is 3.6 million joules.</p>',
-        '<p>Current is power divided by voltage: <i>I</i> = <i>P</i> / <i>V</i>. A 2000 W kettle at 230 V draws 2000 / 230 ≈ 8.7 A. A 16 A breaker allows 16 × 230 ≈ 3700 W. Two 2000 W appliances together need about 17.4 A, so the breaker trips.</p>',
+        '<p>Current is power divided by voltage: <i>I</i> = <i>P</i> / <i>V</i>. A 2000 W kettle at 230 V draws 2000 / 230 ≈ 8.7 A. A 16 A breaker allows 16 × 230 ≈ 3700 W. Three 2000 W appliances together need about 26 A, so the breaker trips within a few minutes at most. It bears a small excess, such as 17 A, for a long time.</p>',
         '<p>Mains electricity is alternating current: in Europe and Türkiye it reverses 50 times a second, in North America 60 times, at 120 V. The 230 V is an average (rms) value; the voltage actually swings to about 325 V each way.</p>',
       ].join(''),
     },
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>The lab puts every appliance on one 16 A circuit. Real homes split their sockets and lights into several circuits, each with its own breaker, and big cookers or water heaters often get a circuit of their own. Real breakers also allow a short surge, such as a motor starting, and trip faster the bigger the overload. The fridge and washing machine use average powers: their motors and heaters really switch on and off. Real prices can change with the time of day and often include a fixed daily charge.</p>',
+        '<p>In “One day at home” the powers are typical values. The fridge and the washing machine use averages, because their motors and heaters switch on and off all the time. Your own devices may differ a lot: a heat pump or a new fridge needs far less. Real prices can change with the time of day and often include a fixed daily charge.</p>',
+        '<p>“Sockets and fuse” puts everything on one 16 A circuit. Real homes split their sockets and lights into several circuits, and cookers or water heaters often get one of their own. The temperature of the fuse wire is calculated for copper. Real fuses use silver or other metals, and sand in the tube puts out the spark. Fuses and breakers bear a small excess for a long time, and trip faster the bigger it is. The wires in the wall are treated simply, too.</p>',
       ].join(''),
     },
   ],
   everyday: [
-    'A kettle and a heater on the same socket circuit can trip the breaker: together they need more than 16 amperes.',
+    'A kettle, a heater and an iron on the same socket circuit trip the breaker: together they need far more than 16 amperes.',
     'The RCD in your fuse box has a test button marked T. Pressing it should make the RCD switch off at once.',
     'Energy labels on fridges give their yearly use in kilowatt-hours, so you can compare running costs before you buy.',
     'A phone charger uses only a few watts, but an electric heater left on all evening can be the biggest item on the bill.',
@@ -68,10 +69,11 @@ export default {
     meaning: 'Energy E (kWh) is power P (kW) times time t (hours). Current I (amperes) is power P (watts) divided by voltage V (volts): 2000 W at 230 V is about 8.7 A.',
   },
   tryThis: [
-    'Slide the kettle’s switch to on. The current jumps by about 9 amperes.',
-    'Now switch the electric heater on too. The current passes 16 A and the breaker trips.',
-    'Drag the heater’s hours dot from 2 h to 8 h. Its energy a day grows from 4 to 16 kWh.',
-    'Raise the price of 1 kWh and watch the cost per month grow in step.',
+    'Raise “Hours a day” for the heater from 3 to 8. Its energy grows from 6 to 16 kilowatt-hours, more than all the others together.',
+    'Choose “Power and time” and compare the kettle, tall and thin, with the fridge, low and long.',
+    'Set “Price of 1 kilowatt-hour” to the price on your own bill and read what a month costs.',
+    'Choose “Sockets and fuse” and switch on heater and iron as well. Watch the thin wire glow and melt.',
+    'Switch the iron off and press “Put in a new fuse”. Then press “Cause a short circuit”: the fuse melts before you see it glow.',
   ],
   predict: {
     question: 'A 2000 W kettle runs for 15 minutes a day. A fridge uses about 50 W on average, all day long. Which uses more energy in a day?',
@@ -81,19 +83,19 @@ export default {
       'They use about the same',
     ],
     answer: 1,
-    check: 'Compare the kettle and fridge bars under “Energy a day”.',
+    check: 'In “One day at home”, compare the numbers beside the kettle and the fridge.',
     explain: 'The kettle uses 2 kW for a quarter of an hour: 0.5 kWh. The fridge uses 0.05 kW for 24 hours: 1.2 kWh. Energy is power times time, so the fridge uses more.',
   },
   quiz: [
     {
-      q: 'You switch on a 2000 W kettle and a 2000 W heater on the same 16 A socket circuit. What happens?',
+      q: 'You switch on a kettle, a heater and an iron of 2000 W each on the same 16 A circuit. What happens?',
       options: [
-        'Both run, only a little more slowly',
+        'All three run, only a little more slowly',
         'The breaker trips and cuts the power',
-        'The kettle borrows power from the heater',
+        'The kettle borrows power from the others',
       ],
       answer: 1,
-      why: 'Together they need about 4000 W. At 230 V that is about 17 amperes, more than the 16 A breaker allows, so it cuts the circuit before the wires overheat.',
+      why: 'Together they need about 6000 W. At 230 V that is about 26 amperes, far more than the 16 A breaker allows, so it cuts the circuit before the wires overheat.',
     },
     {
       q: 'Your electricity bill says you used 300 kWh this month. What is it counting?',

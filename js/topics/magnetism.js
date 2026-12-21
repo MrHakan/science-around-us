@@ -47,7 +47,9 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>The lab shows a flat slice through a three-dimensional magnetic field and models each magnet or coil as a simple pair of poles. Real bar magnets have fields inside the metal as well as outside, real electromagnets often wrap wire around an iron core that boosts the field hundreds of times, and Earth’s gentle background field is omitted so you can see the magnet’s own pattern clearly.</p>',
+        '<p>On the table, each magnet or coil is modelled as a pair of poles. The lines inside the metal are not drawn, and the Earth’s own weak field is made even weaker, so that you can see the pattern of the magnet far out. The coil stands for about 160 turns of wire without iron. An iron core would make its field hundreds of times stronger.</p>',
+        '<p>“Compass on the Earth” uses a perfect magnet, tilted by nine degrees, as measured for the year 2025. The real field is lumpier, so a real compass can differ from the lab by ten degrees or more in some places. The compass and the swirls in the iron are drawn far too large.</p>',
+        '<p>In “Fridge and can”, the magnetic patches in the steel are drawn many thousands of times too large. Their pull is estimated for a common dark fridge magnet; a neodymium magnet pulls much harder.</p>',
       ].join(''),
     },
   ],
@@ -66,20 +68,21 @@ export default {
     meaning: 'At distance r from a long straight wire carrying electric current I, the magnetic field strength B is proportional to the current and falls off with distance. μ₀ is the magnetic constant (4π × 10⁻⁷ T·m/A).',
   },
   tryThis: [
-    'Drag any compass needle around the bar magnet and watch its red north tip trace the loop from N back to S.',
-    'Turn the “Magnet angle” slider to spin the bar magnet; every compass needle swings smoothly to follow the field.',
-    'Switch Setup to “Two magnets” and click “Flip poles” to swap between attraction and repulsion.',
-    'Switch to “Electromagnet” and slide the coil current through zero to negative: the field disappears at 0 A and flips poles.',
+    'Drag the big compass around the bar magnet and watch its red tip follow the loop from N back to S.',
+    'Move “Magnet angle”. Every needle on the table swings round to follow the field.',
+    'Choose “Two magnets” and press “Flip the poles” to change between pushing and pulling.',
+    'Choose “Electromagnet” and slide “Current in the coil” through zero to minus: the field vanishes at 0 A, then the poles swap.',
+    'Choose “Fridge and can”, bring the magnets close, and find out how many sheets of paper the magnet can hold.',
   ],
   predict: {
     question: 'You drag a compass right up to the blue S end of the bar magnet. Which end of the needle will point at the magnet?',
     options: [
       'The red north tip',
-      'The blue south tail',
+      'The grey south tail',
       'Neither: a compass always points north',
     ],
     answer: 0,
-    check: 'Drag any compass next to the blue S end of the magnet and see which colour of the needle faces it.',
+    check: 'Drag the big compass next to the blue S end and see which end of the needle faces it.',
     explain: 'The red north tip points at the south pole, because opposite poles attract. Real compasses work the same way: the magnetic pole near the Arctic is a magnetic south pole, so it pulls the north tip.',
   },
   quiz: [

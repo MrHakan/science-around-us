@@ -39,20 +39,22 @@ export default {
       title: 'The maths of spread', deeper: true,
       body: [
         '<p>Epidemiologists measure how contagious a germ is with its <span class="term" data-def="The average number of people one infected person passes a germ to when nobody is immune.">basic reproduction number</span>, <em>R</em><sub>0</sub>. When a fraction <em>p</em> of the community is immune, effective spread falls to <em>R</em><sub>eff</sub> = <em>R</em><sub>0</sub>(1 − <em>p</em>). Outbreaks die out once <em>R</em><sub>eff</sub> &lt; 1, which sets the herd-immunity threshold at 1 − 1/<em>R</em><sub>0</sub>.</p>',
-        '<p>Inside the lab, the curves solve an <em>SIR</em> model that tracks Susceptible (at risk), Infected (sick) and Recovered residents alongside Vaccinated people. The rapid doubling of bacteria in ideal lab conditions, described above, is an example of <em>exponential growth</em>, and some antibiotics also target bacterial ribosomes rather than cell walls.</p>',
+        '<p>The lab follows 196 single people and works out who meets whom. For large populations researchers often use an <em>SIR</em> model instead. It only counts how many are Susceptible (at risk), Infected (sick) and Recovered. The rapid doubling of bacteria in ideal lab conditions, described above, is an example of <em>exponential growth</em>, and some antibiotics also target bacterial ribosomes rather than cell walls.</p>',
       ].join(''),
     },
     {
       title: 'How we found out', deeper: true,
       body: [
         '<p>In 1796 the English physician Edward Jenner tested the countryside observation that milkmaids who caught mild cowpox rarely got smallpox. Inoculating a young boy with cowpox fluid protected him against smallpox and launched vaccination.</p>',
-        '<p>In the late 1800s Louis Pasteur and Robert Koch proved that specific microbes cause specific diseases. In 1927 William Kermack and Anderson McKendrick wrote down the SIR differential equations used in this lab to explain why epidemics peak and fade even while many people remain uninfected. Global vaccination campaigns led the World Health Organization to declare smallpox eradicated in 1980.</p>',
+        '<p>In the late 1800s Louis Pasteur and Robert Koch proved that specific microbes cause specific diseases. In 1927 William Kermack and Anderson McKendrick wrote down the SIR equations to explain why epidemics peak and fade even while many people remain uninfected. Global vaccination campaigns led the World Health Organization to declare smallpox eradicated in 1980.</p>',
       ].join(''),
     },
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>The classic SIR model assumes every person in the town mixes evenly with everyone else, vaccines give complete sterilising immunity that never fades, and nobody changes behaviour or stays home when cases rise. Real epidemics also have an incubation period before people become contagious, vary across age groups, and often spread in bursts through crowded events.</p>',
+        '<p>In “A town” everyone who is vaccinated is fully protected, nobody stays at home when ill, and people meet at random. Real vaccines protect less than perfectly, people change their habits during an outbreak, and germs often spread in bursts at crowded events. The town is small, so chance plays a part. In another town with the same numbers, a few more or fewer would fall ill.</p>',
+        '<p>“Fever” squeezes a typical illness into one day, and the germs in the drop are only an example. How much fever helps differs from germ to germ, and very high body temperatures are dangerous.</p>',
+        '<p>In “Colds” the order in which the types are met is random. The lab shows antibodies only, but other white blood cells also remember, and similar types can protect against each other a little.</p>',
       ].join(''),
     },
   ],
@@ -71,21 +73,22 @@ export default {
     meaning: 'The herd-immunity threshold p_c is the fraction of a population that must be immune so that effective spread R_eff = R₀(1 − p) drops below 1.',
   },
   tryThis: [
-    'Click Reach herd immunity and watch the red infection wave flatten so most unvaccinated neighbours stay healthy.',
-    'Click Reset, then slowly drag Vaccinated up past 67 %. The outbreak fades once you cross the threshold mark on the bar.',
-    'Switch Disease preset to Measles. Notice how high the immunity bar jumps — about 93 % must be immune to halt spread.',
-    'Drag left or right across the graph to step through the outbreak day by day.',
+    'Press “Play” and watch the red wave run through the town. In the end 181 of 196 people have been infected.',
+    'Press “Vaccinate just enough”. Now only a few people fall ill, and most of those without the vaccine stay healthy.',
+    'Press “As catching as measles” with that same number of vaccinated people. Nearly everyone without the vaccine gets it.',
+    'Choose “Fever” and press “Play”. Watch the ring first and the red column second: you shiver while the ring is higher and sweat while it is lower.',
+    'Choose “Colds” and compare “A new type” with “The type from last time”.',
   ],
   predict: {
-    question: 'A COVID-like germ reaches a town. How many people must be vaccinated before the outbreak fades on its own?',
+    question: 'In this town each sick person infects about three others. How many people must be vaccinated before an outbreak fades on its own?',
     options: [
       'Every single person',
       'About two in three people',
       'About one in ten people',
     ],
     answer: 1,
-    check: 'Click “Reach herd immunity” and watch the red curve and the “Ever infected” readout.',
-    explain: 'At about 68 % vaccinated, each case infects fewer than one other on average. The red wave stays flat, and most unvaccinated people never get sick.',
+    check: 'Set “Vaccinated” to 10, then to 67, and press “Play” each time. Compare the curves and the number of infected people.',
+    explain: 'With two in three protected, each case infects fewer than one other on average. A few people still fall ill, but the big wave never comes.',
   },
   quiz: [
     {

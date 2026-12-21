@@ -152,7 +152,8 @@ function molecules(s) {
 
 function lake(s) {
   const { p } = s, root = s.add(s.group()), NL = 20, DZ = 0.4, u = 0.36, W = 8, D = 2.6, TOP = 1.7, BOT = TOP - NL * DZ * u, dens = (T) => -((T - 4) ** 2);
-  const slabs = Array.from({ length: NL }, (_, i) => { const m = s.box(W, DZ * u * 1.002, D, 'water', { at: [0, TOP - (i + 0.5) * DZ * u, 0], opacity: 0.6, cast: false, rough: 0.4 }); m.material = m.material.clone(); root.add(m); return m; });
+  // One body of water; its colour runs smoothly from the temperature of one layer to the next.
+  const body = s.mesh(new s.THREE.BoxGeometry(W, NL * DZ * u, D, 1, NL, 1), 'white', { at: [0, (TOP + BOT) / 2, 0], opacity: 0.6, cast: false, rough: 0.4 }), spots = body.geometry.attributes.position, tint = new s.THREE.BufferAttribute(new Float32Array(spots.count * 3), 3); body.geometry.setAttribute('color', tint); body.material = body.material.clone(); body.material.vertexColors = true; body.material.needsUpdate = true; root.add(body);
   root.add(s.box(W + 1.8, 0.3, D + 0.4, 'soil', { at: [0, BOT - 0.15, -0.2] }), s.box(W + 1.8, TOP - BOT + 0.25, 0.4, 'sand', { at: [0, (TOP + BOT) / 2 + 0.05, -D / 2 - 0.2] })); for (const a of [-1, 1]) root.add(s.box(0.9, TOP - BOT + 0.25, D, 'soil', { at: [a * (W / 2 + 0.45), (TOP + BOT) / 2 + 0.05, 0] }), s.box(0.9, 0.08, D + 0.4, 'white', { at: [a * (W / 2 + 0.45), TOP + 0.21, -0.2] }));
   root.add(s.box(W + 1.8, 0.08, 0.4, 'white', { at: [0, TOP + 0.21, -D / 2 - 0.2] })); for (const [x, h] of [[-4.45, 1.5], [4.4, 1.8]]) { const t = tree(s, { h, kind: 'pine' }); t.position.set(x, TOP + 0.24, -0.6); root.add(t); }
   const top = s.box(W, 1, D, 'white', { opacity: 0.9, cast: false }), low = s.box(W - 0.02, 1, D - 0.02, 'white', { opacity: 0.9, cast: false }); root.add(top, low);
@@ -173,7 +174,7 @@ function lake(s) {
     root, start() { T = Array.from({ length: NL }, () => 9); ice = sunk = day = 0; },
     update(dt, t) {
       const h = dt * 24 * (p.heavy ? (sunk > 0.05 ? 11 : 1.8) : ice > 0.02 ? 1.6 : 0.6), n = Math.ceil(h / 0.5); for (let i = 0; i < n; i++) run(h / n);
-      slabs.forEach((m, i) => { m.material.color.copy(colour(T[i])); }); top.visible = ice > 0.02; top.scale.y = Math.max(0.03, ice * u); top.position.y = TOP + 0.02 + ice * u * 0.08 - top.scale.y / 2 + 0.02; low.visible = sunk > 0.05; low.scale.y = Math.max(0.01, sunk * u); low.position.y = BOT + low.scale.y / 2;
+      const shade = Array.from({ length: NL + 1 }, (_, i) => colour((T[Math.max(0, i - 1)] + T[Math.min(NL - 1, i)]) / 2)); for (let i = 0; i < spots.count; i++) { const q = shade[Math.round((0.5 - spots.getY(i) / (NL * DZ * u)) * NL)]; tint.setXYZ(i, q.r, q.g, q.b); } tint.needsUpdate = true; top.visible = ice > 0.02; top.scale.y = Math.max(0.03, ice * u); top.position.y = TOP + 0.02 + ice * u * 0.08 - top.scale.y / 2 + 0.02; low.visible = sunk > 0.05; low.scale.y = Math.max(0.01, sunk * u); low.position.y = BOT + low.scale.y / 2;
       for (let i = 0; i < 26; i++) { const k = (t * 0.22 + i * 0.137) % 1; if (p.heavy && T[0] < 0.2 && sunk < 7.8) flakes.at(i, ((i * 2.71) % 7.4) - 3.7 + Math.sin(t + i) * 0.1, TOP - k * (TOP - BOT - sunk * u), D / 2 - ((i * 0.77) % 1.2), 1.3); else flakes.hide(i); } flakes.done();
       const room = TOP - BOT - (sunk + ice) * u; F.forEach((o, i) => { o.x += o.dir * dt * 0.35; if (Math.abs(o.x) > 3.2) o.dir = -Math.sign(o.x); o.f.visible = room > 0.3; o.f.position.set(o.x, BOT + sunk * u + Math.min(o.y, room * 0.6) + Math.sin(t + i) * 0.04, D / 2 - 0.35 - i * 0.1); o.f.rotation.y = o.dir > 0 ? 0 : Math.PI; o.f.swim(t * 5 + i); });
       if ((clock += dt) < 0.12) return; clock = 0; tag[0].set(`${fmt(Math.abs(T[0]))} °C`); tag[1].set(`${fmt(Math.abs(T[NL - 1]))} °C`); tag[1].show(sunk < 7);

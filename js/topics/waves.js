@@ -48,13 +48,15 @@ export default {
     {
       title: 'How we found out', deeper: true,
       body: [
-        '<p>In 1678, Christiaan Huygens explained reflection and refraction by picturing every wave front as a row of overlapping circular ripples. A century later, in 1787, Ernst Chladni dusted metal plates with sand and bowed their edges; the sand collected along quiet nodal lines, making wave interference visible. In 1801, Thomas Young shone light through two narrow slits and observed alternating bright and dark interference bands on a screen — the same geometry as the ripple tank above — proving that light itself behaves as a wave.</p>',
+        '<p>In 1678, Christiaan Huygens explained reflection and refraction by picturing every wave front as a row of overlapping circular ripples. A century later, in 1787, Ernst Chladni dusted metal plates with sand and bowed their edges; the sand collected along quiet nodal lines, making wave interference visible. In 1801, Thomas Young shone light through two narrow slits and observed alternating bright and dark interference bands on a screen — the same arrangement as the two dippers in the ripple tank of the lab. Light, too, behaves as a wave.</p><p>In 1842 Christian Doppler claimed that a moving source changes the pitch of its waves. Three years later Buys Ballot tested it in the Netherlands. He let horn players ride past on a train, and trained musicians beside the track heard the note drop.</p>',
       ].join(''),
     },
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>Real water ripples weaken quickly as they spread and are damped by viscosity, and their speed actually depends on wavelength and water depth (an effect called dispersion). This ripple tank uses ideal circular waves with a single fixed speed and open walls that do not reflect waves back. In the sound view, the pressure wave is slowed down by thousands of times so individual particle motions can be followed by eye.</p>',
+        '<p>Real water ripples weaken quickly as they spread, and their speed depends on wavelength and water depth (an effect called dispersion). This ripple tank uses ideal circular waves with a single speed of 24 centimetres per second, shown five times slower, and walls that do not reflect waves back. The height of the ripples is exaggerated.</p>',
+        '<p>In the headphones the waves are drawn far shorter than they are. The hum of a plane has waves of two metres and more, so the whole cup is squeezed and stretched at once. The numbers for foam and electronics are typical values, not those of one model.</p>',
+        '<p>For the ambulance, the squeezing of the waves is drawn five times stronger than it is. The pitches in the readouts are the true ones. A real siren also switches between two tones.</p>',
       ].join(''),
     },
   ],
@@ -73,21 +75,22 @@ export default {
     meaning: 'Wave speed v equals frequency f (cycles per second, Hz) multiplied by wavelength λ (distance between consecutive crests, m).',
   },
   tryThis: [
-    'Switch “View” to “Sideways wave” and watch Cork 1. It bobs strictly up and down while the wave crests travel right.',
-    'Switch back to “Ripple tank” and drag Source 1 or Source 2 farther apart. Count how extra calm lines fan out across the tank.',
-    'Turn on “Flip phase (half cycle)” in the ripple tank. Watch the bright centre streak flip into a calm line.',
-    'Raise “Frequency” to shrink the wavelength. Watch the bright and calm bands pack closer together on the right-hand strength strip.',
+    'In “Ripple tank”, watch the red cork beside its post. It bobs up and down while the crests run on.',
+    'Increase “Distance between the dippers”. Count how extra calm lines fan out across the tank.',
+    'Turn on “Flip one dipper (half a cycle)”. The red cork in the middle now sits on a calm line.',
+    'In “Headphones”, choose 500 Hz and raise “Delay of the electronics” to 1000 µs. The noise gets louder instead of quieter.',
+    'In “Ambulance”, press “Ambulance comes” and compare the pitch at the roadside with the one in the ambulance.',
   ],
   predict: {
-    question: 'Wave crests travel to the right along a string with a cork on it. What does the cork do as the crests pass?',
+    question: 'Rings run across a tank of water, and a cork floats in their way. What does the cork do as the crests pass?',
     options: [
-      'It rides along to the right with the crests',
+      'It rides along with the crests to the edge',
       'It bobs up and down in the same spot',
-      'It is pushed slowly toward the right edge',
+      'It is pushed slowly away from the dipper',
     ],
     answer: 1,
-    check: 'Set “View” to “Sideways wave” and watch Cork 1 against its dashed line while the crests move right.',
-    explain: 'Cork 1 only bobs straight up and down along its dashed line. The crests keep moving right, but no part of the string travels with them. The wave carries energy, not the material.',
+    check: 'Choose “Ripple tank”, switch “Second dipper” off and compare the red cork with the post beside it.',
+    explain: 'The cork only bobs up and down beside its post. The crests keep moving, but the water does not travel with them. The wave carries energy, not the material.',
   },
   quiz: [
     {

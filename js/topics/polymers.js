@@ -51,7 +51,9 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>The lab shows a flat layer of about seventy beads instead of trillions of three-dimensional chains thousands of units long. Real rubber springs back mostly because tangled chains have far more random shapes than stretched ones (an entropy effect), whereas the lab uses simple elastic springs for both backbone bonds and cross-links. Real plastics also vary in branching, crystallinity and chemical side groups, which are left out here so chain length, cross-links and temperature stand out cleanly.</p>',
+        '<p>The rubber model shows eleven chains with four strands each. A real band holds about a billion billion strands. Their wriggling is drawn from a formula for random chains, slowed down enormously. The lengths follow simple rubber theory, which fits up to about four times the starting length. Real raw rubber sags and slips in a less regular way.</p>',
+        '<p>The times in the waste scene are rounded values from studies that differ widely. Warmth, waves, microbes and the thickness of the wall matter a lot. The loss of plastic is stretched out from slow rates measured over short times, so nobody can promise the result. The enzyme is drawn as a plain clump and works far too slowly here: a real one makes several cuts per second.</p>',
+        '<p>The gel follows swelling theory, fitted to 300 times its weight in pure water and 47 times in salt water as strong as urine. The net is drawn hundreds of times too coarse. Real nappies differ in how much gel they contain, and pressing takes some liquid out of the gel too.</p>',
       ].join(''),
     },
   ],
@@ -70,10 +72,10 @@ export default {
     meaning: 'Many ethylene monomer molecules (n can be tens of thousands) open their double bonds and join end to end to form one long polyethylene chain.',
   },
   tryThis: [
-    'Click “Pull and release” with the starting settings (long chains, cross-links). The sample stretches and snaps nearly all the way back like rubber.',
-    'Set Cross-links to 0 and click “Pull and release”. The long tangled chains stretch out and only partly recover, like a plastic bag.',
-    'With Cross-links still at 0, raise Temperature to 120 °C and pull again. Heat weakens chain grip so the thermoplastic softens and flows.',
-    'Lower Chain length to 2 and pull. Short chains cannot hold together and flow apart with almost no recovery.',
+    'Press “Run the experiment”. A weight of one kilogram pulls the band from 10 to 34 cm, then it comes off and the band snaps back. Watch the chains below.',
+    'Hang on 1000 g and slide “Temperature of the band” from 20 to 90 °C. The loaded band gets shorter, and the weight rises.',
+    'Show “Plastic waste” and move “Time that passes” to one year. Paper and apple core are gone. Go on to 100 years, then choose “Deep sea floor” and compare.',
+    'Show “Nappy”, pour in 300 mL and switch on “Sit on it”. Then choose “Only fluff” and watch what runs out.',
   ],
   predict: {
     question: 'The sample starts as rubber, with cross-links between its long chains. You remove every cross-link, then stretch it and let go. What happens?',
@@ -83,7 +85,7 @@ export default {
       'It breaks into short pieces and falls apart',
     ],
     answer: 1,
-    check: 'Set “Cross-links” to 0, click “Pull and release”, and compare “Recovery after pull” with the starting settings.',
+    check: 'Switch off “Bridges between the chains”, then press “Run the experiment”. Compare with the bridges switched on.',
     explain: 'Without cross-links, the tangled chains slide past one another while stretched, so they only partly recover, like a plastic bag. Cross-links tie every chain back to its place, so rubber springs back.',
   },
   quiz: [

@@ -50,8 +50,9 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>Standard electrode potentials apply under fixed lab conditions: 25 °C, 1 mol/L ion concentrations and zero current drawn. In a working battery, voltage drops slightly under load due to internal resistance and drifts as ion concentrations change (described by the Nernst equation).</p>',
-        '<p>The lab also simplifies every electrode to a clean metal-ion exchange in water. In reality, alkali metals such as lithium, potassium and sodium react vigorously with water itself rather than sitting in an aqueous beaker, and a real steel hull in seawater reduces dissolved oxygen at the steel surface rather than plating iron metal out of solution.</p>',
+        '<p>The voltages in “Two metals” apply under fixed conditions: 25 °C, equally strong solutions of 1 mol/L and no current drawn. In a working battery the voltage drops a little under load and drifts as the solutions change. Each ball stands for a huge number of atoms, and the electrons are drawn far too large and in a neat row. Real iron and magnesium strips would also react a little with the water itself.</p>',
+        '<p>In “Ship” the scratch and the zinc blocks are drawn too large. We use typical numbers: bare steel loses about a tenth of a millimetre a year in the sea, and the blocks are nearly used up after five years. Warm, fast or dirty water changes both. Big ships often use an electric current from a generator in place of zinc.</p>',
+        '<p>In “Statue of Liberty” the layers grow by a smooth formula that fits what is known about old copper roofs. We have no year-by-year measurements of the statue itself. The real green layer holds several minerals, and the molecules from the air are drawn thousands of times too large compared with it.</p>',
       ].join(''),
     },
   ],
@@ -70,10 +71,11 @@ export default {
     meaning: 'The standard voltage of a galvanic cell equals the standard reduction potential of the cathode (electron gainer) minus that of the anode (electron loser), in volts.',
   },
   tryThis: [
-    'Watch the starting Zinc and Copper battery. The meter reads 1.10 V as electrons flow to copper and the zinc strip slowly thins.',
-    'Click “Ship hull (Iron + Zinc)”. Zinc sits lower on the bottom scale than iron, so zinc dissolves while the iron stays protected.',
-    'Set both metals to the same element. The voltage drops to 0.00 V and electrons stop flowing because both sides pull equally.',
-    'Switch off “Switch closed” or drag either dot along the bottom scale. Opening the switch keeps the voltage but halts the current.',
+    'Follow the yellow electrons from the zinc through the wire to the copper. The zinc strip gets thinner, the copper strip thicker.',
+    'Set “Left metal” to Magnesium and “Right metal” to Silver. The gap on the scale is wide, and the meter shows 3.17 volts.',
+    'Set both sides to the same metal. The voltage drops to 0.00, and no electron moves.',
+    'Switch “Wire connected” off. The push of 1.10 volts is still there, but the electrons have no way across.',
+    'Choose “Ship”, switch “Zinc blocks” off and drag “Time at sea” to 5 years. Rust covers the scratch.',
   ],
   predict: {
     question: 'A steel ship hull (iron) is joined to a block of zinc in seawater. Which metal will slowly dissolve away?',
@@ -83,8 +85,8 @@ export default {
       'Both, at the same rate',
     ],
     answer: 1,
-    check: 'Click “Ship hull (Iron + Zinc)” and read which metal “Loses electrons”.',
-    explain: 'Zinc gives up electrons more easily than iron, so the zinc becomes the anode and dissolves. Electrons flow into the iron, which stays protected.',
+    check: 'Choose “Ship”, drag “Time at sea” to 5 years and compare the zinc blocks with the scratch in the paint.',
+    explain: 'Zinc gives up electrons more easily than iron, so the zinc dissolves: after five years only 15 % is left. Its electrons flow into the steel, and the scratch stays free of rust.',
   },
   quiz: [
     {

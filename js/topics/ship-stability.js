@@ -12,7 +12,7 @@ export default {
       title: 'Two forces, two points',
       body: [
         '<p>A ship at sea feels two big forces. Its <span class="term" data-def="The pull of gravity on an object. For a ship it counts the hull, engines, fuel, cargo and crew together.">weight</span> pulls it down. The water pushes it up with a force called <span class="term" data-def="The upward push a liquid gives anything floating or sunk in it. It equals the weight of the liquid pushed aside.">buoyancy</span>. For a floating ship, the two forces are exactly the same size.</p>',
-        '<p>Each force acts as if it pulled at a single point. Weight acts at the <span class="term" data-def="The one point where the whole weight of an object seems to act. In the lab it is marked G.">centre of gravity</span>, the balance point of everything on board. Buoyancy acts at the <span class="term" data-def="The middle of the underwater part of the hull, where the push of the water acts. In the lab it is marked B.">centre of buoyancy</span>, the middle of the underwater part of the hull.</p>',
+        '<p>Each force acts as if it pulled at a single point. Weight acts at the <span class="term" data-def="The one point where the whole weight of an object seems to act. In the lab a red ball marks it.">centre of gravity</span>, the balance point of everything on board. Buoyancy acts at the <span class="term" data-def="The middle of the underwater part of the hull, where the push of the water acts. In the lab a blue ball marks it.">centre of buoyancy</span>, the middle of the underwater part of the hull.</p>',
         '<p>When the ship floats upright, the two points sit one above the other. The pull down and the push up are in line, so nothing turns the ship.</p>',
       ].join(''),
     },
@@ -52,15 +52,15 @@ export default {
     {
       title: 'The rules, and a ferry that capsized', deeper: true,
       body: [
-        '<p>Since 1 July 2010 the International Code on Intact Stability (2008 IS Code) has been mandatory for cargo and passenger ships 24 m long and over. Its basic rules: GM at least 0.15 m; GZ at least 0.20 m at a heel of 30° or more; the largest GZ at 25° or more; and an area under the GZ curve of at least 0.055 m·rad up to 30°, 0.09 m·rad up to 40° and 0.03 m·rad between the two. The lab checks these six on its curve. A separate weather rule covers wind and rolling.</p>',
+        '<p>Since 1 July 2010 the International Code on Intact Stability (2008 IS Code) has been mandatory for cargo and passenger ships 24 m long and over. Its basic rules: GM at least 0.15 m; GZ at least 0.20 m at a heel of 30° or more; the largest GZ at 25° or more; and an area under the GZ curve of at least 0.055 m·rad up to 30°, 0.09 m·rad up to 40° and 0.03 m·rad between the two. The curve under the lab is this same GZ curve, drawn for the ship you have loaded. A separate weather rule covers wind and rolling.</p>',
         '<p>On 6 March 1987 the car ferry Herald of Free Enterprise left Zeebrugge in Belgium with her bow door open. The sea flooded the open vehicle deck, and the free surface effect destroyed her stability. Within minutes she lay on her side, and 193 people died. Seamanship manuals still use her as the standard example of the free surface effect.</p>',
       ].join(''),
     },
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>The lab ship is a plain box 100 m long and 12 m deep, floating 6 m deep in sea water, and its deck never leaks. Real hulls have rounded bilges, a pointed bow and openings that let water in at large angles. Half of its mass (hull, engines, fuel and stores) sits 6 m above the keel; the cargo is the other half. A wider lab ship floats at the same depth, so it also carries more.</p>',
-        '<p>The slack tank holds sea-water ballast, is 20 m long and nearly as wide as the ship. Its effect uses the usual constant rise of G, which overstates it at large angles. The result assumes the ship is eased over and let go slowly; a real ship rolls past its resting angle and meets wind and waves. The roll period uses the IS Code’s rough formula.</p>',
+        '<p>The lab ship is a plain box 100 m long and 12 m deep, floating 6 m deep in sea water. The picture shows a slice of about 30 m, and its superstructure is only drawn on. Real hulls have rounded edges, a pointed bow and openings that let water in when the ship leans far. Half of the lab ship’s mass (hull, engines, fuel) sits 6 m above the keel; the cargo is the other half. A wider lab ship floats at the same depth, so it also carries more.</p>',
+        '<p>The waves are long swells from the side. The lab treats each one as a tilted flat surface, and the friction that calms the rolling is an estimate. Real storm waves are steeper, break over the deck and also throw the ship up and down. Time runs three times faster than real. On the car deck the water always stays level and none runs out. In a real accident more keeps coming in, and cars and cargo break loose.</p>',
       ].join(''),
     },
   ],
@@ -80,11 +80,11 @@ export default {
     meaning: 'The metacentric height GM is the height of the metacentre above the keel (KB + BM) minus the height of the centre of gravity (KG). For small heel angles θ, the righting lever GZ is about GM times sin θ.',
   },
   tryThis: [
-    'Move the heel slider from 20° to 40°. The centre of buoyancy slides further toward the low side, and the righting lever grows.',
-    'Drag the cargo up to 11 m. The metacentric height drops below the 0.15 m the rules allow, and the IMO readout says “not met”.',
-    'Raise the cargo to the top, 14.5 m. The weight now acts beyond the push from the water, and the result says the ship capsizes.',
-    'Press Reset, then switch on the half-full tank. The centre of gravity acts about 0.81 m higher, and the roll slows from about 13 s to about 19 s.',
-    'Set the beam to 14 m, and the narrow ship capsizes. Then lower the cargo to 4 m, and it turns back upright again.',
+    'In “Lean the ship”, move Lean from 20° to 40°. The blue ball slides further towards the low side, and the righting lever grows from about 0.6 m to 1.6 m.',
+    'Set Height of the cargo to 14.5 m and press “Let the ship go”. The bar between the two lines turns red, and the ship goes over.',
+    'Set Width of the ship to 14 m and press “Let the ship go”: it capsizes. Then lower Height of the cargo to 4 m and try again. Now it comes back upright.',
+    'Choose “Storm” with waves of 8 m. With the cargo at 4 m the ship snaps back after every wave. At 11 m it rolls slowly and lazily. At 14 m it goes over.',
+    'Choose “Water on the car deck” and press “Gust of wind”. The ship leans and stays there. Now switch on Walls on the deck and send the same gust.',
   ],
   predict: {
     question: 'The ship is heeled 20°. You move the cargo from deep in the hold up onto the deck. What happens to the righting lever that turns it back?',
@@ -94,7 +94,7 @@ export default {
       'It stays the same',
     ],
     answer: 1,
-    check: 'Drag the cargo upward, or use the cargo slider, and watch the righting lever.',
+    check: 'Move Height of the cargo from 4 m to 11 m and read the righting lever.',
     explain: 'Raising the cargo lifts the centre of gravity. The weight line moves toward the low side, closer to the push from the water. So the righting lever shrinks, even though the ship weighs exactly the same.',
   },
   quiz: [

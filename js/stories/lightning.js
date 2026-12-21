@@ -1,0 +1,60 @@
+export default [
+  {
+    slug: 'what-makes-lightning',
+    q: 'What makes lightning?',
+    path: ['lightning', 'electric-charge', 'water-cycle'],
+    answer: 'Ice. In a thundercloud, strong rising air throws tiny ice crystals against lumps of soft hail. At each touch a little charge changes hands. The crystals carry plus to the top, the hail keeps minus lower down. When too much has gathered, the air between breaks down, and the charge rushes through it.',
+    steps: [
+      { title: 'Inside a thundercloud', text: 'The front of this cloud is cut away. It begins 2 km above the ground and reaches up to 12 km. In the middle, warm moist air shoots up at 80 km/h. Above about 4 km it is colder than freezing, so most of what you see here is ice.', view: 'home', set: { mode: 'cloud', wind: 22 }, hold: 13, memos: [{ at: 'updraft', title: 'Rising air', text: 'It holds lumps of ice up that would otherwise fall to the ground.' }] },
+      { title: 'Ice hits ice', text: 'The rising air carries tiny crystals past heavier lumps of soft hail. They touch and bounce off. Each time, a crystal leaves a bit of negative charge behind on the hail and flies on with a positive charge.', view: 'ice', hold: 16, memos: [{ at: 'hail', title: 'Soft hail', text: 'It turns blue as it gathers negative charge.' }, { at: 'crystal', title: 'Ice crystal', text: 'Orange means positive.' }] },
+      { title: 'Sorted by weight', text: 'The light crystals ride to the top of the cloud. The heavy hail hovers lower down. So plus and minus drift kilometres apart, like the two ends of a giant battery.', view: 'home', hold: 14, memos: [{ at: 'plus', title: 'Plus at the top', text: 'Carried here by the crystals.' }, { at: 'minus', title: 'Minus below', text: 'Held here by the hail.' }] },
+      { title: 'The ground answers', text: 'The minus in the cloud pushes the negative charge in the ground away. Positive charge is left under the cloud. It crowds on everything that stands tall: towers, trees, and people in open fields.', view: 'strike', hold: 13, memos: [{ at: 'earth', title: 'Plus in the ground', text: 'It follows the cloud like a shadow.' }] },
+      { title: 'The air gives way', text: 'Air normally stops electricity. But now the pull is so strong that a thin channel of torn-up air grows downwards, branching as it goes. From the tower a spark climbs to meet it. In reality this takes a few hundredths of a second.', act: 'strike', hold: 11, memos: [{ at: 'leader', title: 'Feeling its way', text: 'It grows in jumps of some 50 metres, each one in a new direction.' }] },
+      { title: 'The flash', text: 'The two channels meet, and the way is open. About 30,000 amperes rush through a channel hardly wider than a thumb. It becomes five times as hot as the surface of the Sun. This is the light you see, and the exploding air is the thunder.', act: 'strike', hold: 11, memos: [{ at: 'tall', title: 'The way of the current', text: 'The brightest light runs from here up to the cloud.' }] },
+    ],
+    sources: [
+      { title: 'The physics of lightning', by: 'J. R. Dwyer, M. A. Uman', year: 2014, url: 'https://doi.org/10.1016/j.physrep.2013.09.004' },
+      { title: 'A laboratory study of graupel charging', by: 'R. G. Pereyra et al.', year: 2000, url: 'https://doi.org/10.1029/2000JD900244' },
+      { title: 'Initial electrification to the first lightning flash in New Mexico thunderstorms', by: 'M. Stolzenburg et al.', year: 2015, url: 'https://doi.org/10.1002/2015JD023988' },
+      { title: 'Severe Weather 101: Lightning Basics', by: 'NOAA National Severe Storms Laboratory', year: 2025, url: 'https://www.nssl.noaa.gov/education/svrwx101/lightning/' },
+    ],
+  },
+  {
+    slug: 'how-far-away-is-the-thunder',
+    q: 'How can you tell how far away a storm is?',
+    path: ['lightning', 'sound', 'light-color'],
+    answer: 'Count the seconds between the flash and the thunder and divide by three. That is the distance in kilometres. Light reaches you at once, but sound needs about three seconds for each kilometre. If you count less than thirty seconds, the storm is close enough to hit you: go inside.',
+    steps: [
+      { title: 'The flash is here at once', text: 'Lightning strikes 3 km away. The light needs a hundred-thousandth of a second to reach your eye. The sound has only just set off. The dots show how far it has come.', view: 'far', set: { mode: 'far', distance: 3, warmth: 20 }, act: 'strike', hold: 8, memos: [{ at: 'wave', title: 'The sound', text: 'It spreads in all directions from every part of the bolt.' }] },
+      { title: 'Now count', text: 'Twenty-one, twenty-two, twenty-three … The model runs at true speed, so you can count along. After almost nine seconds the sound arrives, and only now do you hear the thunder.', act: 'strike', hold: 15, memos: [{ at: 'person', title: 'Boom', text: 'Nine seconds divided by three: the storm is 3 km away.' }] },
+      { title: 'Why divide by three?', text: 'Sound travels about 340 metres in one second, so a kilometre takes it three seconds. This bolt is 6 km away, and you have to wait more than 17 seconds. Warm air is a little faster than cold air, but for this rule it hardly matters.', set: { distance: 6 }, act: 'strike', hold: 20, memos: [{ at: 'wave', title: 'Still on its way', text: 'Every three seconds it covers one more white mark on the ground.' }] },
+      { title: 'Why thunder rumbles', text: 'The flash is over in less than a second, yet the thunder rolls on. A bolt is several kilometres long, and most of it is hidden in the cloud. Sound from the near end comes first, sound from the far end many seconds later.', view: 'far', set: { distance: 3 }, act: 'strike', hold: 17, memos: [{ at: 'channel', title: 'Near end', text: 'You hear this part first, as a crack.' }, { at: 'high', title: 'Far end', text: 'Its sound comes last, as a low rumble.' }] },
+      { title: 'When it is time to go in', text: 'Now it strikes 1 km away: three seconds, and a sharp bang. A storm can throw a bolt ten kilometres, which is thirty seconds of counting. So below thirty, go indoors or into a car, and stay there for half an hour after the last thunder.', view: 'near', set: { distance: 1 }, act: 'strike', hold: 12, memos: [{ at: 'person', title: 'Much too close', text: 'The next bolt can hit right here.' }] },
+    ],
+    sources: [
+      { title: 'Severe Weather 101: Lightning Basics', by: 'NOAA National Severe Storms Laboratory', year: 2025, url: 'https://www.nssl.noaa.gov/education/svrwx101/lightning/' },
+      { title: 'Updated Recommendations for Lightning Safety–1998', by: 'R. L. Holle et al.', year: 1999, url: 'https://doi.org/10.1175/1520-0477(1999)080%3C2035:URFLS%3E2.0.CO;2' },
+      { title: 'First images of thunder: Acoustic imaging of triggered lightning', by: 'M. A. Dayeh et al.', year: 2015, url: 'https://doi.org/10.1002/2015GL064451' },
+    ],
+  },
+  {
+    slug: 'why-is-a-car-safe-in-a-thunderstorm',
+    q: 'Why is a car a safe place in a thunderstorm?',
+    path: ['lightning', 'electric-charge', 'circuits'],
+    answer: 'Because of the metal, not because of the rubber tyres. The current runs through the metal skin round you and jumps from the wheels to the ground. Inside a closed metal shell there is no electric push, so nothing drives a current through you. A plastic car or an open one does not protect.',
+    steps: [
+      { title: 'A direct hit', text: 'Lightning strikes the roof. For a moment 30,000 amperes flow through this car, a thousand times more than through all the wires of a house. The person inside gets a terrible fright, but usually no injury.', view: 'car', set: { mode: 'car', body: 'metal', field: false }, act: 'strike', hold: 11, memos: [{ at: 'roof', title: 'Here it strikes', text: 'Often it picks the edge of the roof or the aerial.' }] },
+      { title: 'Down the outside', text: 'Follow the yellow dots. The current spreads over the roof and runs down through the pillars and doors. Metal lets it pass far more easily than a human body does. So it stays in the skin of the car.', view: 'inside', act: 'strike', hold: 11, memos: [{ at: 'shell', title: 'The way of the current', text: 'Round the person, not through.' }] },
+      { title: 'It is not the tyres', text: 'Many people think that the rubber keeps lightning away. But this spark has just crossed kilometres of air. A few centimetres of rubber are nothing to it. It jumps from the wheel to the wet road and sometimes bursts the tyre.', view: 'tyre', act: 'strike', hold: 10, memos: [{ at: 'rim', title: 'The last jump', text: 'Past the tyre or right through it.' }] },
+      { title: 'No push inside', text: 'The arrows show the electric push under the storm cloud. In metal, charges can move. They shift until they cancel the push inside. That is why the arrows shrink to dots in the car. Such a shell is called a Faraday cage.', view: 'inside', set: { field: true }, hold: 15, memos: [{ at: 'within', title: 'Dots, no arrows', text: 'Without a push no current flows through the driver.' }] },
+      { title: 'The same car in plastic', text: 'Now the body is made of plastic, and the arrows pass right through it. The best way to the ground now is the person. The same goes for a tent, an open golf cart or a car with a cloth roof.', view: 'car', set: { body: 'plastic' }, act: 'strike', hold: 11, memos: [{ at: 'seat', title: 'Through the body', text: 'No metal leads the current past the driver.' }] },
+      { title: 'What to do', text: 'Close the windows, put your hands in your lap and do not touch metal or a plugged-in phone. Wait until half an hour after the last thunder. A house with wires and pipes in its walls protects you in the same way.', view: 'inside', set: { body: 'metal', field: false }, hold: 13, memos: [{ at: 'seat', title: 'Sit still', text: 'The shell only works if you are not a part of it.' }] },
+    ],
+    sources: [
+      { title: 'Lightning and Cars', by: 'US National Weather Service', year: 2018, url: 'https://www.weather.gov/safety/lightning-cars' },
+      { title: '6.4 Conductors in Electrostatic Equilibrium', by: 'OpenStax, University Physics Volume 2', year: 2016, url: 'https://openstax.org/books/university-physics-volume-2/pages/6-4-conductors-in-electrostatic-equilibrium' },
+      { title: 'Lightning Discharge and Fundamentals of Lightning Protection', by: 'V. A. Rakov', year: 2012, url: 'https://doi.org/10.2174/1652803401204010003' },
+      { title: 'Mitigating the Hazard of Lightning Injury and Death across Africa', by: 'M. A. Cooper et al.', year: 2020, url: 'https://doi.org/10.5772/intechopen.90468' },
+    ],
+  },
+];
