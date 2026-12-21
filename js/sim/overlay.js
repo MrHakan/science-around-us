@@ -130,28 +130,34 @@ export function createOverlay(frame, { lab, calm }) {
 
   const overlap = (a, b, pad = 6) => Math.max(0, Math.min(a.x + a.w, b.x + b.w + pad) - Math.max(a.x, b.x - pad)) * Math.max(0, Math.min(a.y + a.h, b.y + b.h + pad) - Math.max(a.y, b.y - pad));
 
+  /** How bad is this place for the card? Covering another card or an anchor is worst. */
+  function costOf(m, at, box, others, { w: W, h: H }, tags) {
+    let cost = 0;
+    for (const o of others) {
+      cost += overlap(box, o) * 0.5;
+      cost += overlap(box, { x: o.ax - 10, y: o.ay - 10, w: 20, h: 20 }, 0) * 2;
+    }
+    cost += overlap(box, { x: at.x - 12, y: at.y - 12, w: 24, h: 24 }, 0) * 4;
+    for (const t of tags) cost += overlap(box, t, 0) * 0.05;
+    // The model usually fills the middle of the stage: keep it visible.
+    cost += overlap(box, { x: W * 0.3, y: H * 0.22, w: W * 0.4, h: H * 0.6 }, 0) * 0.0025;
+    cost += overlap(box, { x: W - 116, y: H - 46, w: 116, h: 46 }, 0) * 0.03; // the zoom buttons
+    // Prefer the side away from the middle, where the action usually is.
+    const dx = box.x + m.w / 2 - at.x, dy = box.y + m.h / 2 - at.y;
+    return cost - ((box.x + m.w / 2 - W / 2) * dx > 0 ? 10 : 0) - ((box.y + m.h / 2 - H / 2) * dy > 0 ? 5 : 0);
+  }
+
+  const boxAt = (m, x, y, { w: W, h: H }) => ({ x: clamp(x, 8, Math.max(8, W - m.w - 8)), y: clamp(y, 8, Math.max(8, H - m.h - 8)), w: m.w, h: m.h });
+
   function choose(m, at, others, view3d, tags) {
-    const { w: W, h: H } = view3d;
     let best = null;
     const gap = 46;
-    const cx = W / 2, cy = H / 2;
     for (const [dx, dy] of [[1, -1], [-1, -1], [1, 1], [-1, 1], [1, 0], [-1, 0], [0, -1], [0, 1]]) {
-      for (const k of [1, 2.1]) {
+      for (const k of [1, 2.1, 3.6]) {
         const x = at.x + dx * gap * k + (dx > 0 ? 0 : dx < 0 ? -m.w : -m.w / 2);
         const y = at.y + dy * gap * k + (dy > 0 ? 0 : dy < 0 ? -m.h : -m.h / 2);
-        const box = { x: clamp(x, 8, Math.max(8, W - m.w - 8)), y: clamp(y, 8, Math.max(8, H - m.h - 8)), w: m.w, h: m.h };
-        let cost = (Math.abs(box.x - x) + Math.abs(box.y - y)) * 0.6 + k * 12;
-        for (const o of others) {
-          cost += overlap(box, o) * 0.5;
-          cost += overlap(box, { x: o.ax - 10, y: o.ay - 10, w: 20, h: 20 }, 0) * 2;
-        }
-        cost += overlap(box, { x: at.x - 12, y: at.y - 12, w: 24, h: 24 }, 0) * 4;
-        for (const t of tags) cost += overlap(box, t, 0) * 0.05;
-        // The model usually fills the middle of the stage: keep it visible.
-        cost += overlap(box, { x: W * 0.3, y: H * 0.22, w: W * 0.4, h: H * 0.6 }, 0) * 0.0025;
-        cost += overlap(box, { x: W - 116, y: H - 46, w: 116, h: 46 }, 0) * 0.03; // the zoom buttons
-        // Prefer the side away from the middle, where the action usually is.
-        cost -= ((box.x + m.w / 2 - cx) * dx > 0 ? 10 : 0) + ((box.y + m.h / 2 - cy) * dy > 0 ? 5 : 0);
+        const box = boxAt(m, x, y, view3d);
+        const cost = costOf(m, at, box, others, view3d, tags) + (Math.abs(box.x - x) + Math.abs(box.y - y)) * 0.6 + k * 12;
         if (!best || cost < best.cost) best = { cost, dx: box.x - at.x, dy: box.y - at.y };
       }
     }
@@ -174,8 +180,12 @@ export function createOverlay(frame, { lab, calm }) {
         ty = top ? 8 : view3d.h - m.h - 8;
       } else {
         if (!m.spot || tick % 45 === 0) {
-          const c = choose(m, { x: ax, y: ay }, done, view3d, tags);
-          if (!m.spot || c.cost < m.spot.cost - 60) m.spot = c; else m.spot.cost = c.cost;
+          // Keep clear of every other card: of where it is going, not of where it still is.
+          const others = memos.filter((o) => o !== m && o.shown).map((o) => ({ x: o.tx, y: o.ty, w: o.w, h: o.h, ax: o.ax, ay: o.ay }));
+          const c = choose(m, { x: ax, y: ay }, others, view3d, tags);
+          // Cards stay where they are unless that place has become clearly worse than the best one.
+          const now = m.spot && costOf(m, { x: ax, y: ay }, boxAt(m, ax + m.spot.dx, ay + m.spot.dy, view3d), others, view3d, tags) + 12;
+          if (!m.spot || c.cost < now - 60) m.spot = c;
         }
         tx = clamp(ax + m.spot.dx, 8, Math.max(8, view3d.w - m.w - 8));
         ty = clamp(ay + m.spot.dy, 8, Math.max(8, view3d.h - m.h - 8));
@@ -194,6 +204,7 @@ export function createOverlay(frame, { lab, calm }) {
         m.el.style.visibility = 'visible';
         if (!calm) { m.el.classList.add('enter'); m.line.classList.add('enter'); m.dot.classList.add('enter'); }
       }
+      Object.assign(m, { ax, ay, tx, ty });
       done.push({ x: m.x, y: m.y, w: m.w, h: m.h, ax, ay });
     });
     return done;
