@@ -28,7 +28,7 @@ export default {
       title: 'Small groups fool you',
       body: [
         '<p>Plants differ, even when they are treated exactly alike. So two groups almost never end up the same height, even if the food does nothing. Luck alone makes one group a bit taller.</p>',
-        '<p>With three plants in each group, luck can make a big gap. With a hundred plants, the lucky and unlucky ones balance out. The lab shows this. Set the true effect to zero and run many trials with small groups. Large gaps appear again and again, in both directions.</p>',
+        '<p>With three plants in each group, luck can make a big gap. With a hundred plants, the lucky and unlucky ones balance out. The lab shows the same thing with patients. Give them a medicine that does nothing, and repeat the trial 200 times with small groups. Large gaps appear again and again, in both directions.</p>',
         '<p>So a good test asks a sharp question. Is this gap bigger than the gaps that luck alone produces? If not, the test has not shown anything yet.</p>',
       ].join(''),
     },
@@ -57,7 +57,8 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>The simulated plants follow a perfect bell-shaped spread with the same width in both groups, and the fertiliser adds the same percentage to every plant\'s expected height. Real plants are messier, and a treatment can help some and harm others. The lab has no systematic errors at all: every plant gets the same soil, light and water. The count of gaps “by luck alone” comes from only 100 simulated repeats, so it is itself a little uncertain.</p>',
+        '<p>The illness is made up. Strong patients recover without help 6 times in 10 and weak ones 2 times in 10, and the medicine helps both kinds equally. Real patients differ in many more ways. A real medicine can help some people and harm others, and real trials also count side effects and people who drop out. Differences beyond 60 in 100 are put in the last slot.</p>',
+        '<p>The stopwatch board gives every reading sixteen equal nudges. Real errors come in different sizes, though many small ones together still make much the same hill. A spread of 0.1 seconds is what tests with real timekeepers found; yours may differ.</p>',
       ].join(''),
     },
   ],
@@ -76,21 +77,22 @@ export default {
     meaning: 's is the spread of single readings and N is the number of readings. Four times as many readings halve the uncertainty. Averaging shrinks random error, not systematic error.',
   },
   tryThis: [
-    'Press “Run the trial” a few times with 3 plants per group and no true effect. The gap jumps around, often by several centimetres.',
-    'Drag “Plants per group” up to 100. The 100 repeats squeeze into a narrow band around zero.',
-    'Set the true effect to 10 % with 3 plants per group. Roughly one repeat in four shows the fertiliser losing.',
-    'Keep the effect at 10 % and raise the plants to 100. Nearly every repeat now shows the real gap of about 3 cm.',
+    'Press “Run the trial” a few times. The medicine does nothing, yet the two groups almost never end up equal.',
+    'Switch off “Chance decides who gets what” and run it again. The strong patients in yellow pick the medicine, and it looks like a great success.',
+    'Set “Show” to “Repeat it 200 times” and drag “People per group” from 10 to 100. The wide heap squeezes in towards “no difference”.',
+    'Set the medicine to help 20 more in 100, with 10 people per group. About one trial in four misses the effect or gets it backwards.',
+    'Set “Show” to “Stopwatch” and switch on “Stopwatch runs fast”. The readings still agree with each other, but the average settles near 2.15 seconds.',
   ],
   predict: {
-    question: 'Each group has 3 plants, and the fertiliser truly does nothing. You run the trial again and again. What will you see?',
+    question: 'Each group has 10 people, and the medicine truly does nothing. You repeat the trial 200 times. What will you see?',
     options: [
-      'The two groups always come out almost equal',
-      'Often one group is clearly taller, by luck',
-      'The fertilised group always comes out a bit taller',
+      'The two groups nearly always come out equal',
+      'Often one group does clearly better, by luck',
+      'The medicine group nearly always does a bit better',
     ],
     answer: 1,
-    check: 'Leave the sliders as they are and press “Run the trial” several times. Watch the gap readout.',
-    explain: 'With only three plants in each group, luck decides a lot. Gaps of several centimetres appear often, in either direction, although the fertiliser does nothing. Bigger groups make these chance gaps shrink.',
+    check: 'Choose “Repeat it 200 times” and set “People per group” to 10. Look how far the balls spread.',
+    explain: 'With only ten people in each group, luck decides a lot. Differences of 20 or 30 in 100 are common in both directions, although the medicine does nothing. Bigger groups make these chance differences shrink.',
   },
   quiz: [
     {

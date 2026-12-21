@@ -48,7 +48,9 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>In the bending view, the light ray is treated as a single colour, so the slight colour splitting (dispersion) seen in prisms and rainbows does not appear. Real glass also absorbs a tiny fraction of light. In the lens view, the model uses an ideal thin lens that focuses every ray sharply to one point; real thick lenses suffer from slight blurring near their edges and bend blue light slightly more than red.</p>',
+        '<p>“Straw” looks down through the flat water surface. Look through the side of a round glass instead and the curved wall acts as a lens too, so the wet part of the straw also seems thicker. The blue straw is drawn straight above the real one; for a strongly slanted view the exact place is a little different for each eye.</p>',
+        '<p>“Raindrop” treats the drop as a perfect ball and light as thin rays. It draws the gap between the colours three times too wide, though the angles in the numbers are the real ones. Large falling drops are slightly flattened, and light waves add extra faint arcs that rays cannot explain. In “Rainbow” the drops are drawn far too big.</p>',
+        '<p>In “Bending”, light has one colour and glass swallows none of it. “Lens” uses a perfect thin lens. Real lenses blur a little at the edges and bend blue slightly more than red.</p>',
       ].join(''),
     },
   ],
@@ -67,10 +69,11 @@ export default {
     meaning: 'Snell’s law links the incoming angle θ₁ in material n₁ to the bent angle θ₂ in material n₂, both measured from the perpendicular line.',
   },
   tryThis: [
-    'In Bending mode, drag the incoming ray or slider to change the angle. Notice how the ray bends closer to the dashed line in glass.',
-    'Set Top to Glass and Bottom to Air, then increase the angle past 42 degrees to trigger total internal reflection.',
-    'Switch to Lens mode and drag the red object arrow closer to the lens. Watch the upside-down real image grow and move away.',
-    'Drag the object inside the focus F. The outgoing rays spread out and form an upright, magnified virtual image.',
+    'Under “In the glass”, go from “Nothing” to “Water” to “Cooking oil”. The blue straw, the one you see, rises higher each time.',
+    'Choose “Bending”, then “Glass → air”, and pull “Slant of the beam” past 42°. The beam below disappears: all the light is reflected.',
+    'Choose “Raindrop” and slide “Where the light hits the drop”. The angle grows to about 42° and then shrinks again. Then switch on “Many rays”.',
+    'Choose “Rainbow” and raise the Sun. The bow sinks, and past 42° only a stump of it is left.',
+    'Choose “Lens” and bring the candle closer than 20 cm. The upside-down image disappears, and a large upright one shows up behind the candle.',
   ],
   predict: {
     question: 'A ray of light travels from glass into air. You tilt it more and more slanted, past 42°. What happens to the light?',
@@ -80,8 +83,8 @@ export default {
       'It passes straight out without bending',
     ],
     answer: 1,
-    check: 'Set Top material to Glass and Bottom material to Air, then drag Incoming angle past 42°.',
-    explain: 'Past the critical angle of about 42°, no light leaves the glass. The Bent ray readout says none, and every bit reflects back inside, as in optical fibres.',
+    check: 'Choose “Bending”, then “Glass → air”, and pull “Slant of the beam” past 42°.',
+    explain: 'Past the critical angle of about 42°, no light leaves the glass. The readout says “does not leave”: every bit is reflected back inside, as in optical fibres.',
   },
   quiz: [
     {

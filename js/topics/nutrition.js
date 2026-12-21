@@ -57,8 +57,9 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>Each food is one typical portion, using average values from the US food composition tables. Real brands, recipes and portion sizes differ. The lab counts only energy and the four nutrients that carry it. It ignores vitamins, minerals, salt and water, and how full a food keeps you.</p>',
-        '<p>The daily needs of 2000 and 2500 kcal are rough averages; a growing teenager, an athlete or an older adult needs different amounts. The walking time uses Harvard Health estimates for a 70 kg adult walking at about 5.5–6.5 km/h, who uses about 4.5–6 kcal a minute. It is only a rough guide. The general factors are averages too: the body gets slightly different energy from different foods.</p>',
+        '<p>Each food is one typical portion, using average values from the US food composition tables. Real brands, recipes and portion sizes differ. The walking time is a rough guide for an adult of about 70 kg who uses about 5 kcal a minute.</p>',
+        '<p>“Burn fat” shows only the beginning and the end. In your cells the job takes dozens of small steps, each run by an enzyme, and the atoms never fly about freely. The oxygen that you breathe in ends up in water, and most of the oxygen in the carbon dioxide comes from water. We swap them to keep the picture simple; the totals are the same. Real body fat is a mixture of many similar molecules.</p>',
+        '<p>“Vitamin C” assumes a store of 1.5 g that shrinks by about 3 % a day. People differ, so signs of scurvy appear after one to three months. In Lind’s real trial we know the result only from his own short report on twelve men.</p>',
       ].join(''),
     },
   ],
@@ -78,11 +79,11 @@ export default {
     meaning: 'Each nutrient is in grams. Multiply the kilocalories by 4.184 to get kilojoules (kJ).',
   },
   tryThis: [
-    'Look at the plate already set: a cheese sandwich and an apple. Compare the two bars: fat’s share of the energy is about twice its share of the weight.',
-    'Choose Olive oil and press Add one. One tablespoon adds about 125 kcal — more than the whole apple.',
-    'Press Clear plate, choose Rice and add three portions. The energy is nearly all carbohydrate, a bit over a quarter of a 2000 kcal day.',
-    'Switch Daily need to 2500 kcal. The same meal is now a smaller share of the day.',
-    'Press Clear plate, then add one Cola. Brisk walking for about 25–30 minutes uses the same energy as one can.',
+    'Look at the slice of bread. The left column shows what it weighs, the right one where its energy comes from. Fat’s share grows a lot from left to right.',
+    'Choose “Apple”. Most of its weight is water, which gives no energy at all.',
+    'Choose “Olive oil”, then “Cola”, and compare the cubes. One cube is 25 kcal.',
+    'Switch to “Burn fat” and press “Burn it all”. Follow the black carbon atoms out through the mouth.',
+    'Switch to “Vitamin C” and slide “Weeks without fresh food” up to 12. The rope comes apart and the vessel leaks.',
   ],
   predict: {
     question: 'One medium apple (about 180 g) or one tablespoon of olive oil (about 14 g): which gives your body more energy?',
@@ -92,7 +93,7 @@ export default {
       'About the same',
     ],
     answer: 1,
-    check: 'Press Clear plate, add one Apple and read the energy. Then clear it and add one Olive oil.',
+    check: 'Choose “Apple” and read the amount. Then choose “Olive oil” and compare.',
     explain: 'The tablespoon of oil gives about 125 kcal, the apple about 95. Oil is almost pure fat, about 9 kcal per gram; the apple is mostly water, which gives no energy.',
   },
   quiz: [

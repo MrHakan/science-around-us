@@ -5,7 +5,7 @@ export default {
   simple: [
     'The Moon does not make its own light — half of it is always lit by the Sun, and its changing shape is how much of that lit half we see.',
     'The Moon’s gravity pulls harder on the near side of Earth than on the far side, stretching the oceans into two bulges.',
-    'As Earth spins beneath those bulges, most coasts see two high tides and two low tides roughly every day.',
+    'As Earth spins beneath those bulges, most coasts see two high tides and two low tides every day.',
   ],
   sections: [
     {
@@ -49,7 +49,9 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>The diagram is not to scale: the real Moon sits about 30 Earth widths away, and the Sun is nearly 400 times farther still. Ocean tidal bulges are also hugely exaggerated — in the open ocean they are less than a metre high, not a thick ring around Earth. Real tides are delayed by friction and steered by continents and seabed depth, so high water rarely lines up directly under the Moon on a real coast.</p>',
+        '<p>Distances are far too small in the lab. The real Moon is about 30 Earth widths away, and the Sun nearly 400 times farther still. The Moon’s orbit is drawn flat. In reality it is tilted by about 5 degrees, which is why the full Moon usually misses Earth’s shadow.</p>',
+        '<p>The two bulges are drawn thousands of times too high. In the open ocean the tide is less than a metre. They also show an Earth covered by water everywhere. On the real Earth, continents stand in the way, and the sea sloshes in its basins like water in a tub. High water can therefore come hours before or after the Moon passes overhead, and some coasts have only one tide a day.</p>',
+        '<p>In “The Moon’s spin”, the Moon falls into step within half a minute. The real braking took very much longer, and Earth’s pull stretched the Moon far less than drawn. The rule is the same: a pull on a slightly stretched body, plus friction inside it.</p>',
       ].join(''),
     },
   ],
@@ -68,21 +70,22 @@ export default {
     meaning: 'Tidal stretching grows with a body’s mass M and shrinks with the cube of its distance d. Because the Moon is so much closer than the Sun, its smaller mass still wins by more than two to one.',
   },
   tryThis: [
-    'Drag the Moon around its orbit or move the Day slider and watch the “Seen from Earth” circle change phase.',
-    'Click “New” or “Full” to line up Sun, Earth and Moon: watch the ocean bulge stretch into a big spring tide.',
-    'Click “1st quarter” to put the Moon at right angles to the Sun: the Sun’s pull works against the Moon, making a small neap tide.',
-    'Switch off “Show Sun’s tidal pull” to compare the combined ocean bulge with the Sun’s smaller dashed oval.',
+    'Drag “Days since new Moon” from 0 to 29.5. The big Moon at the top left grows, becomes full and shrinks again, while the small Moon always stays half lit.',
+    'Choose “Tides” and press “Full Moon”. Sun and Moon stretch the sea along the same line: a big spring tide.',
+    'Press “Half Moon”. The Sun now works against the Moon, and the line under the scene shows the smallest tides of the month.',
+    'Switch “The Sun pulls too” off. Every tide of the month becomes equally high.',
+    'Choose “The Moon’s spin” and press “Spin the Moon up”. The flag whirls round, slows down and ends up pointing at Earth.',
   ],
   predict: {
     question: 'From Earth the Moon looks like a thin crescent. Seen from far above, how much of the Moon is lit by the Sun?',
     options: [
-      'Just the crescent; Earth’s shadow covers the rest',
+      'Only the crescent; Earth’s shadow covers the rest',
       'Half of it: the side that faces the Sun',
       'Almost none, as it sits between us and the Sun',
     ],
     answer: 1,
-    check: 'Click “Reset” for a crescent at day 4.5, then compare the Moon in the top-down view with “Moon seen from Earth”.',
-    explain: 'The top-down view always shows half the Moon lit, on the side facing the Sun. The phase is how much of that lit half faces Earth. Earth’s shadow plays no part.',
+    check: 'Switch “Let time run” off, set “Days since new Moon” to 3, and compare the small Moon beside Earth with the big one.',
+    explain: 'The small Moon beside Earth is half lit, on the side facing the Sun, every day of the month. The phase is how much of that lit half faces Earth. Earth’s shadow plays no part.',
   },
   quiz: [
     {

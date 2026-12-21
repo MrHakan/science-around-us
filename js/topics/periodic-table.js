@@ -41,7 +41,9 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>To fit neatly on a screen, the standard 18-column table lifts the lanthanides and actinides out into two rows below; in a strict layout they sit between columns 2 and 3, making the table 32 columns wide. The atomic radii shown come from PubChem’s van der Waals radius dataset rather than covalent radii, so neighbouring elements occasionally show small bumps instead of a completely smooth slope. Phase transitions also depend on pressure as well as temperature — the slider assumes normal sea-level pressure, where arsenic turns straight from solid to gas — and the heaviest synthetic elements decay too quickly for bulk melting points to be measured.</p>',
+        '<p>To fit neatly on a table, the usual 18-column layout lifts the lanthanides and actinides out into two rows at the front. In a strict layout they sit between columns 2 and 3, which makes the map 32 columns wide. “Atom size” uses PubChem’s van der Waals radii, so neighbours show small bumps instead of a smooth slope. A tile that lies almost flat has no measured value.</p>',
+        '<p>Melting and boiling also depend on pressure. The Temperature slider assumes normal sea-level pressure, where arsenic turns straight from solid to gas. The heaviest elements decay too quickly for anyone to melt a lump of them.</p>',
+        '<p>In “Two balloons” each ball stands for about 10<sup>22</sup> particles, the arrows show the lift of the gas without the weight of the rubber, and the fire is slowed down. In “Iron and gold” the years are a rough guess: how fast iron rusts depends on rain, salt and air. Real rust also holds water, and its atoms are not stacked as neatly as here.</p>',
       ].join(''),
     },
   ],
@@ -60,10 +62,11 @@ export default {
     meaning: 'For main-group elements (columns 1–2 and 13–18), the row tells you how many shells hold electrons and the column’s last digit tells you how many sit in the outermost shell (except helium, which is full with 2).',
   },
   tryThis: [
-    'Click “Hand (32 °C)” and watch gallium (Ga) and caesium (Cs) turn blue as they melt alongside mercury and bromine.',
-    'Switch “Colour by” to Electronegativity, then Atom size. Notice the brightest corner flip from upper right to lower left.',
-    'Drag Temperature up to about 1 540 °C (1 815 K). Iron melts, while tungsten (W) stays solid past 3 690 K.',
-    'Click “Mendeleev’s 3” to spotlight scandium, gallium and germanium — the three gaps he predicted before anyone saw them.',
+    'Press “Find gold”, then set the height to “Electronegativity”. Gold becomes the tallest of all the metals.',
+    'Press “Warm to 32 °C”. Gallium (Ga) and caesium (Cs) turn blue: they melt, next to mercury and bromine, which were liquid already.',
+    'Set the colour to “Solid, liquid or gas” and drag Temperature up to about 1,540 °C. Iron melts, while tungsten (W) stays solid until 3,422 °C.',
+    'Press “Mendeleev’s gaps”. Scandium, gallium and germanium rise: he left their places empty and described them before anyone had seen them.',
+    'Press “Bring a flame” and compare what the two balloons leave behind.',
   ],
   predict: {
     question: 'Heavier elements hold more protons and electrons. Where on the table do you expect to find the biggest atoms?',
@@ -73,7 +76,7 @@ export default {
       'Upper right, near fluorine and neon',
     ],
     answer: 1,
-    check: 'Set “Colour by” to Atom size. The most strongly coloured boxes are the biggest atoms; click one and read “Radius · Ionisation”.',
+    check: 'Set “Height of the tiles” to “Atom size”. The tallest tiles are the biggest atoms; click one to read its radius.',
     explain: 'The biggest atoms are caesium and francium in the lower left. Going down a column adds electron shells, so atoms grow; going right, extra protons pull the shells tighter.',
   },
   quiz: [

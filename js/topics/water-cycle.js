@@ -42,7 +42,9 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>The lab treats the moving air as a neat, separate parcel that does not mix with surrounding air, and assumes all condensed moisture falls out as rain before the air sinks on the far side. In real clouds, some droplets stay suspended and re-evaporate as the air descends, softening the warming on the lee slope. The real moist cooling rate also varies with temperature and height instead of staying fixed at 5.5 °C per kilometre.</p>',
+        '<p><strong>Sea to mountain:</strong> the moving air does not mix with its surroundings, and everything that condenses falls as rain before the far side. In real clouds some droplets survive the peak and evaporate on the way down, and mixing and sunshine also warm the lee side. The cooling rate inside a cloud changes with temperature; the lab uses a fixed 5.5 °C per kilometre. The mountain is steeper than most.</p>',
+        '<p><strong>Inside a cloud:</strong> drops are drawn thousands of times too large and far too few. Their falling speeds are calculated from weight and air drag, but anything faster than half a metre per second is shown slowed down. Joining drops grow much faster than in nature, where rain takes about twenty minutes or more to form. Ice is left out.</p>',
+        '<p><strong>Lawn at night:</strong> the grass temperature comes from a balance of infrared light, heat from the air and heat set free by the dew. Wind, warmth from the soil and the water that plants press out of their own leaf tips are left out.</p>',
       ].join(''),
     },
   ],
@@ -61,10 +63,11 @@ export default {
     meaning: 'The height where clouds begin to form grows by about 125 metres for every 1 °C gap between surface air temperature T and its dew point T<sub>dew</sub>.',
   },
   tryThis: [
-    'Watch the air parcel rise from the sea: a cloud forms right at the dashed cloud-base line and rain falls on the green slope.',
-    'Raise the Relative humidity slider to 90 %: the cloud base drops close to the ground and the far side arrives even warmer.',
-    'Lower Relative humidity to 25 %: the air stays below saturation all the way over the peak, so no cloud forms and both sides end at the same temperature.',
-    'Drag the air parcel left and right over the mountain and follow its matching dot on the Temperature vs height chart.',
+    'Follow the orange balloonful of air over the mountain: it cools on the way up, a cloud forms, and it comes down warmer than it started.',
+    'Raise “Relative humidity” to 90 %. The cloud base drops to about 200 metres and the far side gets warmer, about 32 °C.',
+    'Lower “Relative humidity” to 25 %. The air never cools to its dew point, so no cloud forms and both sides have the same temperature.',
+    'Choose “Inside a cloud” and make the drop width bigger. At about 0.2 mm the drops fall faster than the air rises.',
+    'Choose “Lawn at night” and drag “Hours after sunset”. Then switch on “Cloudy night” and see the dew disappear.',
   ],
   predict: {
     question: 'Air at 22 °C rises over the mountain, forms a cloud and drops rain. How warm is it when it reaches the bottom of the far side?',
@@ -74,8 +77,8 @@ export default {
       'Warmer than 22 °C, and drier',
     ],
     answer: 2,
-    check: 'Drag the air parcel down the far slope and read its temperature, or read “Far side (lee)”.',
-    explain: 'It arrives at about 29 °C. Going up inside the cloud, condensing vapour released heat, so the air cooled only about 5.5 °C per km. Coming down dry, it warms the full 9.8 °C per km: a warm, dry föhn wind.',
+    check: 'Follow the orange balloonful of air down the far slope, or read “Far side” under the lab.',
+    explain: 'It arrives at about 29 °C. Going up inside the cloud, condensing vapour released heat, so the air cooled only about 5.5 °C per km. Coming down dry, it warms by almost 10 °C per km: a warm, dry föhn wind.',
   },
   quiz: [
     {

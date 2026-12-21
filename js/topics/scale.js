@@ -44,7 +44,8 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>The zoom view draws each landmark as a clean flat picture at one typical size. Real viruses, bacteria, people and galaxies come in a range of sizes, and no single camera or microscope can actually see across all forty-two powers of ten. In the square–cube view, the cube is made of one uniform material, leaving out hollow bones, fur, blood vessels and other adaptations that help real animals cope with their size.</p>',
+        '<p>Every object in “Steps of ten” is drawn at one typical size and at a made-up place beside the next one. Real viruses, bacteria, people and galaxies come in a range of sizes, and no single camera or microscope could follow the whole dive. Colours are invented wherever things are smaller than light waves, and the electron cloud and the inside of a proton are only sketches.</p>',
+        '<p>In “Giant ant” we assume legs that can hold 50 times the weight of a five-millimetre ant, and we ignore everything else: joints, balance, breathing and blood flow. The number 50 is a round guess. A different number moves the size at which the legs give way, but not the result that they do.</p>',
       ].join(''),
     },
   ],
@@ -63,21 +64,22 @@ export default {
     meaning: 'When a shape’s linear size L is multiplied by a factor, its surface area A grows as the square of L and its volume V grows as the cube of L.',
   },
   tryThis: [
-    'Drag the zoom slider left toward 10⁻¹⁰ m and watch a human shrink away as cells, bacteria and atoms appear.',
-    'Click “Earth” or “Galaxy” to jump straight to cosmic scales and compare the scale bar at the bottom.',
-    'Switch to “Square–cube” and drag the side length from 1× to 3×: area jumps to 9× while volume jumps to 27×.',
-    'Watch the surface-to-volume bar drop as the cube grows — that is why small animals lose heat faster.',
+    'Drag “Zoom” slowly to the left. The person shrinks away, and an apple, an ant, a hair and a blood cell come into view.',
+    'Press “Atom”, then drag “Zoom” down to 10⁻¹⁴ m. You pass through empty space before the nucleus appears.',
+    'Press “Milky Way”, then “Person”. The view flies through about 21 steps of ten.',
+    'Set “Show” to “Bigger cubes” and raise “Side length” from 1× to 3×. Now 27 cubes stand on 9 tiles.',
+    'Set “Show” to “Giant ant” and make the ant longer. Just past 50× its legs fold. Then raise “Leg thickness” until it stands again.',
   ],
   predict: {
-    question: 'In the Square–cube view, you double the cube’s side length from 1× to 2×. How many times heavier does the cube get?',
+    question: 'You make a cube twice as long, twice as wide and twice as high. How many times heavier does it get?',
     options: [
       'Twice as heavy',
       'Four times as heavy',
       'Eight times as heavy',
     ],
     answer: 2,
-    check: 'Switch “Explore” to Square–cube, drag Side length to 2× and read “Volume & weight (L³)”.',
-    explain: 'Volume and weight grow eight times, because length, width and height all double. Surface area grows only four times, so each bit of volume gets half as much surface.',
+    check: 'Set “Show” to “Bigger cubes”, set “Side length” to 2× and count the small cubes.',
+    explain: 'It takes eight small cubes, because length, width and height all double. But they stand on only four tiles, so every tile now carries two cubes instead of one.',
   },
   quiz: [
     {

@@ -50,7 +50,9 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>The lab straightens a winding gut several metres long into four neat boxes and runs every meal through in seconds rather than many hours. Real digestion also absorbs vitamins, minerals and water along the way, sends most digested fats into the lymph vessels before they join the bloodstream, and gets a small amount of extra energy when gut bacteria ferment fibre in the large intestine.</p>',
+        '<p>One chain in the lab stands for one gram of food, and eight links stand for thousands. The clock is squeezed: about thirty hours pass in under a minute, and the stomach and large intestine are hurried along most. Times differ a lot from meal to meal and from person to person.</p>',
+        '<p>Real digestion also takes in vitamins, minerals and several litres of water. Most digested fat goes into the lymph vessels first and joins the blood later, not through the liver as drawn. The small intestine is really several metres long, with villi on folds and still finer hairs on every villus, so its surface gain is far larger than the lab’s.</p>',
+        '<p>The stomach wall is not to scale: real acid particles are far smaller and far more numerous, and the pH readings are estimated from how many reach the cells.</p>',
       ].join(''),
     },
   ],
@@ -69,10 +71,11 @@ export default {
     meaning: 'Using masses in grams, each gram of digestible carbohydrate or protein supplies about 4 kcal (17 kJ) and each gram of fat supplies about 9 kcal (37 kJ).',
   },
   tryThis: [
-    'Watch the four kinds of chains move along the gut: starch begins breaking in the mouth, protein in the stomach, and all three cross into blood in the small intestine.',
-    'Slide Fibre up to 30 g and watch the green chains travel straight past every enzyme into the large intestine.',
-    'Lower Starch and Protein to 0 g and raise Fat to 40 g. Fat stays clumped until bile arrives in the small intestine, yet supplies 360 kcal.',
-    'Try the “Bread & oil” and “Beans & veg” meal buttons to compare total energy and how much reaches the large gut.',
+    'Press “Eat a slice of bread” and follow the chains. White starch is cut in the mouth and stomach, and nearly everything crosses into the blood in the small intestine.',
+    'Slide “Fibre in the meal” up to 20 g. The green chains stay whole and travel right through into the large intestine.',
+    'Slide “Fat in the meal” to 30 g. Fat stays in big yellow drops until bile splits it in the small intestine. Watch the energy number climb.',
+    'Switch to “Gut wall” and slide “Height of the villi” down to 0. The number of sugars caught per second drops by more than half.',
+    'Switch to “Stomach wall” and slide “Mucus layer” down to 0. Acid lands on the cells and they turn brown.',
   ],
   predict: {
     question: 'Food chains enter at the mouth and move along the gut. Where will most of them cross into the blood?',
@@ -82,8 +85,8 @@ export default {
       'In the large intestine, near the end',
     ],
     answer: 1,
-    check: 'Watch the lab for a few seconds and see where single dots drop into the “Bloodstream” channel below the gut.',
-    explain: 'In the stomach the chains are only mixed and partly cut, and none cross. They are snipped into single units that cross the villi in the small intestine. Only fibre carries on to the large intestine.',
+    check: 'Press “Eat a slice of bread” and watch where single links leave the tube and follow the red vessels to the liver.',
+    explain: 'In the stomach the chains are mixed and partly cut, but none cross. They are snipped into single units that cross the wall of the small intestine. Only fibre carries on to the large intestine.',
   },
   quiz: [
     {

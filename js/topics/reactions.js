@@ -51,7 +51,8 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>A balanced equation records only the starting and ending inventory. It does not tell you how fast a reaction proceeds, whether it needs a spark or a catalyst to get going, whether it releases or absorbs heat, or whether it stops halfway in equilibrium. The molecule drawings are flat, simplified pictograms rather than true three-dimensional shapes, and rusting in the real world involves water to form hydrated iron oxides rather than dry Fe<sub>2</sub>O<sub>3</sub> alone.</p>',
+        '<p>A balanced equation records only the starting and ending inventory. It does not tell you how fast a reaction proceeds, whether it needs a spark or a catalyst to get going, whether it releases or absorbs heat, or whether it stops halfway in equilibrium. In “Atom by atom” the atoms leave their molecules one by one and fly across. In a real flame, molecules break up in many quick steps, through short-lived fragments. Iron and iron oxide are really large crystals, not small groups, and real rust also holds water.</p>',
+        '<p>The burning log is counted as dry wood with 50 % carbon, 6 % hydrogen, 44 % oxygen and 1 % ash. Real firewood also holds water and gives off smoke, soot and some carbon monoxide. The molecules around the log are enlarged about a hundred million times. The dome starts out with 1.4 kilograms of pure oxygen, about a cubic metre, squeezed into much less space than it would need.</p>',
       ].join(''),
     },
   ],
@@ -70,21 +71,21 @@ export default {
     meaning: 'The total mass — and the count of every element’s atoms — before a reaction equals the total after it.',
   },
   tryThis: [
-    'Start on Water: raise H₂O (product) to 2 to match oxygen, then raise H₂ to 2 to match hydrogen.',
-    'Choose Rust and set Fe₂O₃ to 2 first to make oxygen even, then match iron and oxygen.',
-    'Try Propane or Photosynthesis until a green check mark appears on every row of the atom count.',
-    'Double every number in a balanced reaction: atoms still match, though chemists use the smallest whole numbers.',
+    'Press “React” and follow one red oxygen atom from the left tray to the right. It changes partners but stays the same atom.',
+    'Set “Oxygen molecules” to 1 and press “React”. Burning gas needs two of them per fuel molecule, so everything comes out unchanged.',
+    'Choose “Log on a scale” and press “Burn the log”. The needle falls almost to zero. Switch on “Catch the gases” and burn it again: now it stays still.',
+    'Choose “Soda and vinegar”, set 10 g of soda and 50 ml of vinegar, and press “Tip the powder in”. Some powder is left over, because the acid runs out.',
   ],
   predict: {
-    question: 'Hydrogen burns in oxygen to make water. Once the equation is balanced, how will the number of atoms after compare with before?',
+    question: 'A log burns to ash on a scale, under a sealed glass dome that keeps every gas inside. What will the scale show at the end?',
     options: [
-      'Fewer after, because burning destroys some',
-      'Exactly the same on both sides',
-      'More after, because new water has been made',
+      'Much less, because the wood is gone',
+      'Exactly the same as before',
+      'A little more, because fire adds heat',
     ],
     answer: 1,
-    check: 'Choose Water and click “Show balanced”. Then compare “Atoms before” with “Atoms after”.',
-    explain: '2 H₂ + O₂ → 2 H₂O: six atoms go in and six come out, four hydrogen and two oxygen on each side. Atoms only change partners, so none is created or destroyed and the mass stays the same.',
+    check: 'Choose “Log on a scale”, switch on “Catch the gases”, press “Burn the log” and watch the needle.',
+    explain: 'The needle does not move. The wood’s atoms are still under the dome, joined with oxygen in carbon dioxide and water vapour. Without the dome those gases drift away, and only then does the scale show less.',
   },
   quiz: [
     {

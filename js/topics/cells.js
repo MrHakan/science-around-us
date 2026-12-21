@@ -40,8 +40,9 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>A real cell is not a tidy bag of open water with a few floating parts. Its interior is packed almost shoulder to shoulder with proteins and criss-crossed by a dynamic scaffolding of fibres called the <span class="term" data-def="A shifting web of protein fibres inside a cell that gives it shape and acts as tracks for carrying cargo.">cytoskeleton</span> that gives the cell shape and acts as tracks for cargo.</p>',
-        '<p>An active animal cell can hold hundreds to thousands of mitochondria and millions of ribosomes, not the handful drawn here. Real cells also specialise dramatically: red blood cells discard their nucleus, while nerve cells stretch fibres up to a metre long.</p>',
+        '<p>A real cell is not a tidy bowl with a few parts. It is packed almost shoulder to shoulder with proteins and criss-crossed by fibres called the <span class="term" data-def="A shifting web of protein fibres inside a cell that gives it shape and acts as tracks for carrying cargo.">cytoskeleton</span>. An active animal cell holds hundreds to thousands of mitochondria and millions of ribosomes. Ribosomes and membranes are drawn far too large here, or you could not see them. The colours are made up: most cells are nearly see-through.</p>',
+        '<p>“Grow it” solves the real equation for oxygen spreading through tissue, with typical values. It treats the cell as an even jelly that uses oxygen at the same pace everywhere. Real cells also stir their contents and carry cargo along fibres, and needs differ widely, so the size where trouble starts is a rough guide.</p>',
+        '<p>“An old guest” shows events nobody saw, squeezed into a few seconds. That mitochondria come from bacteria is well supported. How the bacterium got in, what the host was like, and whether the nucleus came before or after are still debated.</p>',
       ].join(''),
     },
   ],
@@ -60,21 +61,22 @@ export default {
     meaning: 'As a cell’s radius r grows, its surface area A grows more slowly than its volume V. Staying microscopic keeps the ratio high enough for nutrients and oxygen to diffuse in quickly.',
   },
   tryThis: [
-    'Click any part in the animal cell (such as a mitochondrion or the Golgi stack) to highlight it and read its job below.',
-    'Click “Plant” to see the three extras plant cells add: a rigid cell wall, green chloroplasts and a large water-filled vacuole.',
-    'Click “Bacterium”. The scale bar shrinks to 0.5 µm, and the DNA sits as a loose loop with no nucleus.',
-    'Click the circles along the bottom size strip to compare a 2 µm bacterium, a 20 µm human cell and a 100 µm egg.',
+    'Click any part of the cell, or press “Next part”. The part lifts a little, and its name, real size and job appear beside the scene.',
+    'Set “Kind of cell” to “Plant” and find what is new: a stiff wall, green chloroplasts and a big water bag. The orange mitochondria are still there.',
+    'Set it to “Bacterium”. There is no nucleus: the blue DNA lies loose as a loop. Look at the scale bar, which now shows only 0.5 µm.',
+    'Choose “Grow it” and drag “Width of the cell” to 600 µm. A dark core appears that oxygen cannot reach. Then press “64 cells” and the dark core is gone.',
+    'Choose “An old guest” and drag “Time” slowly to the right. A bacterium moves in, gets a second skin, multiplies and hands over its genes.',
   ],
   predict: {
-    question: 'Plant cells have chloroplasts to capture sunlight. Switch from the animal cell to the plant cell: will it also have mitochondria?',
+    question: 'A ball-shaped cell takes in oxygen through its skin. You let it grow from 0.1 to 0.6 millimetres wide. What happens inside?',
     options: [
-      'No, chloroplasts take their place',
-      'Yes, it has both kinds',
-      'Only root cells, which get no light',
+      'A bigger cell has more skin, so it gets plenty',
+      'The middle runs out of oxygen',
+      'Oxygen runs low everywhere by the same amount',
     ],
     answer: 1,
-    check: 'Click “Plant” and look for a mitochondrion. “Next part” steps through every part of the cell.',
-    explain: 'The plant cell holds chloroplasts and a mitochondrion side by side. Chloroplasts build sugar from sunlight, and mitochondria break that sugar down into usable energy, day and night.',
+    check: 'Choose “Grow it”, drag “Width of the cell” to 600 µm and look at the middle. Then press “64 cells”.',
+    explain: 'The outer layers use up the oxygen before it reaches the core. Twice the width gives four times the skin but eight times the inside, so large cells cannot feed their middle.',
   },
   quiz: [
     {

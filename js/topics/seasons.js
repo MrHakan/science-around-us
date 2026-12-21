@@ -57,7 +57,9 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>The lab computes solar energy at the top of the atmosphere and ignores clouds, air absorption and oceans. In real life, oceans and land warm up and cool down slowly, which is why the hottest weeks usually arrive in July or August rather than on 21 June. The day-length formula also treats the Sun as a single point with no air bending its light; atmospheric bending and the Sun’s visible width add about 10 minutes of extra daylight in real life.</p>',
+        '<p>In “The year”, sizes and distances are not to scale. If Earth were a marble, the Sun would be a ball as tall as a person, nearly 200 metres away. The shape of the orbit and the lean are right.</p>',
+        '<p>“Sunlight in a whole day” is the energy that arrives at the top of the air, averaged over day and night. Clouds, air, land and sea change what you feel. Water and ground also warm up and cool down slowly, which is why the hottest weeks usually come in July or August and not on 21 June.</p>',
+        '<p>“The sky” treats the Sun as a point and ignores how air bends its light. Together, the width of the Sun and the bending add about 10 minutes to a real day at middle latitudes, and more near the poles. The clock shows Sun time: at “Stop at noon” the Sun is always exactly south or north, while a real clock can differ by an hour or more.</p>',
       ].join(''),
     },
   ],
@@ -76,10 +78,11 @@ export default {
     meaning: 'Noon Sun height h<sub>noon</sub> depends on your latitude φ and the Sun’s declination δ (from −23.4° in December to +23.4° in June). In the northern hemisphere when φ ≥ δ, this simplifies to 90° − latitude + declination.',
   },
   tryThis: [
-    'Drag the Day of year slider from June to December and watch the northern hemisphere tilt away from sunlight.',
-    'Compare Earth–Sun distance in January and July: Earth is closer in January even when northern energy is lowest.',
-    'Drag the red marker on the globe north past 66.6° N in June to see 24-hour midnight sun.',
-    'Set latitude to 0° (Equator) and check the year chart: daylight stays at 12 hours all year.',
+    'Press “21 June” and then “21 December”. The white axis keeps pointing the same way, but it now leans away from the Sun.',
+    'Choose “The globe” and press the two dates again. In June the ring at 50° north is mostly yellow (day), in December mostly blue (night).',
+    'Choose “The sky” and press “Stop at noon”. The same beam of light covers about three times as much ground on 21 December as on 21 June.',
+    'Press “21 June” and drag “How far north” past 67°. The Sun’s path stays above the ground all day: the midnight Sun.',
+    'Switch “Earth leans” off. The daylight line under the scene goes flat at 12 hours, all year and everywhere.',
   ],
   predict: {
     question: 'Northern summer is warm. In early July, is Earth closer to the Sun than in early January, or farther away?',
@@ -89,8 +92,8 @@ export default {
       'At exactly the same distance as in January',
     ],
     answer: 1,
-    check: 'Move “Day of year” to early January, then to early July, and read “Earth–Sun distance” each time.',
-    explain: 'Earth is about 147 million km from the Sun in early January and about 152 million km in early July. Northern summer comes when Earth is farthest away, so distance cannot cause the seasons. The tilt does.',
+    check: 'Switch “Let the year run” off. Drag “Day of the year” to early January, then to early July, and read “Distance to the Sun”.',
+    explain: 'Earth is about 147 million km from the Sun in early January and about 152 million km in early July. Northern summer comes when Earth is farthest away, so distance cannot cause the seasons. The lean does.',
   },
   quiz: [
     {

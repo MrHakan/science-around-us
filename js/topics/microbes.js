@@ -50,7 +50,9 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>The lab models one well-mixed species of gut bacterium with a smooth temperature curve and a single shared food supply. Real microbes vary hugely: some thrive in boiling hot springs or icy seas, and different bacteria divide in anything from twenty minutes to many hours. Real antibiotic treatment also depends on dose, timing and your immune system clearing the survivors, whereas the flask assumes a constant drug level and a small pre-existing resistant fraction.</p>',
+        '<p>The dish holds one kind of gut bacterium with a smooth temperature curve and food for about 380 cells. A real dish feeds billions. Real microbes vary hugely: some thrive in hot springs or icy seas, and they divide in anything from twenty minutes to many hours. Some, such as <em>Listeria</em>, even keep growing slowly in a fridge. In the lab, exactly one resistant cell appears by chance once the dish has grown. In reality this depends on luck, and a sick body also has an immune system that helps clear the survivors.</p>',
+        '<p>In “Milk to yoghurt” the protein balls and the bacteria do not share one scale: real yoghurt bacteria are about ten times as long as a protein ball is wide. Milk is also heated before the starter goes in, which makes the net firmer. The lab skips that step.</p>',
+        '<p>“Count your cells” uses estimates for one average man. Women, children and different diets give other numbers, but the two sides stay of similar size.</p>',
       ].join(''),
     },
   ],
@@ -69,21 +71,22 @@ export default {
     meaning: 'During unrestricted growth, the cell count N equals the starting count N<sub>0</sub> multiplied by 2 raised to the number of doubling times t<sub>d</sub> that have passed in time t.',
   },
   tryThis: [
-    'Watch the culture at 37 °C (body temperature): the population climbs steeply until food runs low and the curve flattens.',
-    'Click “Fridge (4 °C)” and then “Reset” or drag Temperature to 4 °C. Growth stops almost completely, though cells stay alive.',
-    'Drag Temperature above 50 °C and watch the heat kill the cells so the curve drops.',
-    'Reset to 37 °C, switch on “Log scale”, and click “Add antibiotic”. Most cells die, then the rare resistant cells multiply and take over.',
+    'Watch the dish at 37 °C. Each rod grows, splits in two and pushes its neighbours aside. The curve below starts flat and then shoots up, until the dish is full.',
+    'Press “Start again” and then “Fridge (4 °C)”. The curve goes flat. Slide “Temperature” back to 37 °C and growth picks up again: the cold did not kill them.',
+    'Slide “Temperature” to 60 °C. The heat kills them within a short time.',
+    'At 37 °C, let the dish pass 100 bacteria and press “Add antibiotic”. The green ones die. A few pink, resistant ones survive and take over the dish.',
+    'Choose “Milk to yoghurt” and slide “Hours that have passed” to 5. The milk turns sour, its protein clumps, and the jar no longer flows when it tilts.',
   ],
   predict: {
-    question: 'Bacteria in the flask are doubling fast at body temperature. You move the flask into a fridge at 4 °C. What happens to them?',
+    question: 'Bacteria on the dish are doubling fast at body temperature. You put the dish into a fridge at 4 °C. What happens to them?',
     options: [
       'The cold kills them all',
       'They stop growing but stay alive',
       'They keep growing just as fast',
     ],
     answer: 1,
-    check: 'Click “Fridge (4 °C)” and watch the curve and the “Live bacteria” readout.',
-    explain: 'The curve goes flat and the count holds steady. Cold slows bacteria to a crawl without killing them, so they start growing again once the food warms up.',
+    check: 'Press “Fridge (4 °C)” and watch the curve and the number of bacteria. Then slide “Temperature” back to 37 °C.',
+    explain: 'The curve goes flat and the count holds steady. Cold slows bacteria to a crawl without killing them, so they start growing again once it is warm.',
   },
   quiz: [
     {

@@ -48,7 +48,7 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>Real fire produces glowing gases, smoke, rising hot air (convection) and flame tongues that jump upward faster than heat conducts sideways. This lab models a flat sheet from above using heat conduction between neighbouring cells, a single ignition threshold and a uniform oxygen supply. The energy-profile diagram shows the general shape of exothermic and endothermic steps rather than one exact molecule’s reaction pathway.</p>',
+        '<p>The wood fire is a simple heat balance: heat from the flames, minus heat lost to the air, minus heat taken by boiling water. The whole pile has one temperature, and flames go out below about 16 % oxygen. In a real fire each log differs, embers glow on without flames, and smoke and draughts matter.</p><p>In the pan, the water sinks slowly enough to watch; in a kitchen it all takes less than a second. The hand warmer runs a quarter of an hour in every second. Its rust is counted as dry iron oxide, while real rust also holds water. The energy hill shows the general shape of a reaction, not the path of one exact molecule.</p>',
       ].join(''),
     },
   ],
@@ -67,21 +67,21 @@ export default {
     meaning: 'When ΔH is negative, stronger new bonds release net heat (exothermic). When ΔH is positive, the reaction absorbs net heat (endothermic).',
   },
   tryThis: [
-    'Watch the lit patch spread across the dry sheet as heat from burning cells pushes neighbours over activation energy.',
-    'Drag Oxygen supply below 12% and watch the flames die out while unburnt fuel still remains.',
-    'Click Spray water to cool the hot edge below ignition temperature, breaking the heat side of the fire triangle.',
-    'Raise Fuel dampness past 70% and click Strike match. Wet fuel soaks up heat and struggles to stay lit.',
+    'Press “Pour water” on the wood fire. Watch the steam, then the temperature. Below about 300 °C the flames die, because the wood gives off no more gas.',
+    'Drag “Oxygen in the air” down to 12 %. The flames shrink and go out, although there is plenty of wood left.',
+    'Choose “Burning oil” and press “Pour water”. Then press “Put a lid on” and compare. Try this only here, never at home.',
+    'Choose “Energy hill” and set “Starting push” to 60 %, then press “Push”. The atoms roll back. At 70 % they get over the top.',
   ],
   predict: {
-    question: 'The fuel sheet is burning in normal air. You turn the oxygen supply down to 10 %. What happens to the fire?',
+    question: 'The wood fire is burning in normal air. You turn the oxygen down from 21 % to 12 %. What happens to the fire?',
     options: [
       'It keeps burning just as fast',
-      'It burns slower until the fuel is used up',
-      'It goes out while fuel is still left',
+      'It burns more slowly until all the wood is gone',
+      'It goes out while there is still wood left',
     ],
     answer: 2,
-    check: 'Drag “Oxygen supply” down to 10 % and watch the flames, “Fire status” and “Fuel left”.',
-    explain: 'Below about 12 % oxygen the flames die out while plenty of fuel remains. A fire needs fuel, oxygen and heat at the same time; take away any one side of the fire triangle and it stops.',
+    check: 'Choose “Wood fire”, drag “Oxygen in the air” down to 12 % and watch the flames and the triangle.',
+    explain: 'The flames die within seconds and the wood stays. A fire needs fuel, oxygen and heat at the same time. With too little oxygen the flames weaken, the wood cools, and then the heat is missing too.',
   },
   quiz: [
     {

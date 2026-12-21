@@ -40,7 +40,7 @@ export default {
     {
       title: 'The maths', deeper: true,
       body: [
-        '<p>At local noon, with the Sun to the south, latitude = 90° − <i>h</i> + <i>δ</i>, where <i>h</i> is the Sun’s height and <i>δ</i> its declination: the latitude where the Sun is overhead that day, north positive. With the Sun to the north, latitude = <i>h</i> + <i>δ</i> − 90°. The lab estimates <i>δ</i> ≈ −23.44° × cos(360° × (day + 10) / 365).</p>',
+        '<p>At local noon, with the Sun to the south, latitude = 90° − <i>h</i> + <i>δ</i>, where <i>h</i> is the Sun’s height and <i>δ</i> its declination: the latitude where the Sun is overhead that day, north positive. With the Sun to the north, latitude = <i>h</i> + <i>δ</i> − 90°. A good estimate is <i>δ</i> ≈ −23.44° × cos(360° × (day + 10) / 365), with the day counted from 1 January.</p>',
         '<p>Longitude difference = 15° × time difference in hours: west if your noon comes later than Greenwich noon. One minute of time is 15′ of longitude, which is 15 nautical miles at the equator.</p>',
         '<p>For distance, the lab finds the angle <i>d</i> between two places seen from Earth’s centre: cos <i>d</i> = sin <i>φ</i><sub>1</sub> sin <i>φ</i><sub>2</sub> + cos <i>φ</i><sub>1</sub> cos <i>φ</i><sub>2</sub> cos Δ<i>λ</i>, with latitudes <i>φ</i> and longitude difference Δ<i>λ</i>. Each minute of <i>d</i> is one nautical mile. GPS turns travel time into distance with the speed of light, so a clock error of one millionth of a second means about 300 metres.</p>',
       ].join(''),
@@ -55,8 +55,10 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>The map is a rough outline of the coasts on a square grid, which stretches lands near the poles sideways. The lab treats Earth as a perfect ball. The real Earth bulges a little at the equator, so a minute of latitude is one nautical mile only on average.</p>',
-        '<p>A real noon sight needs corrections for the height of your eye above the sea, the bending of light in the air and the size of the Sun’s disc. Noon by the Sun also drifts during the year, up to about a quarter of an hour before or after noon by the clock. Nautical tables give the exact times, and the lab’s simple declination rule can be off by up to about 1.3°. Real GPS works in three dimensions, corrects its clocks for relativity and needs at least four satellites.</p>',
+        '<p>The lab treats Earth as a perfect ball. The real Earth bulges a little at the equator, so a minute of latitude is one nautical mile only on average. The Pole Star is really about two thirds of a degree away from the true pole, and navigators correct for that. The Sun is drawn above the equator, as on 20 March. On other days it stands farther north or south, but noon still comes at the same time.</p>',
+        '<p>Noon by the Sun also drifts during the year, up to about a quarter of an hour before or after noon by the clock. Nautical tables give the exact times.</p>',
+        '<p>“GPS” shows 24 satellites at their true height. There are usually about 30, and a receiver hears about ten at once. The rings lie on the surface of the Earth. A real receiver works in three dimensions, so it also finds its height, and that is why it always needs four satellites. The slider makes clock errors of thousandths of a second. The clock in a phone can be that wrong before it hears the satellites.</p>',
+        '<p>In “Flight routes” both planes fly at 900 kilometres per hour without wind.</p>',
       ].join(''),
     },
   ],
@@ -75,11 +77,11 @@ export default {
     meaning: 'Latitude φ from the noon Sun’s height h and its declination δ (Sun to the south, north counted positive). Longitude difference Δλ from the time difference Δt, in hours, between your noon and Greenwich noon.',
   },
   tryThis: [
-    'Look at the ship near the Azores: the readouts give its latitude and longitude in degrees and minutes.',
-    'Drag the ship toward Istanbul: the great-circle route shortens, and the distance readout falls in nautical miles.',
-    'Drag the ship east by a few degrees: Noon, Greenwich time comes 4 minutes earlier for every degree.',
-    'Choose Sun and clock and move Noon by Greenwich clock one hour later: the fix jumps 15° to the west.',
-    'In Sun and clock, drag Date from March to June but keep the Sun height: the fix moves about 24° north.',
+    'Drag “North or south” up and down. The arrow to the Pole Star keeps its direction, but the ship’s horizon tilts, so the star climbs as you go north.',
+    'Drag “Clock in Greenwich” one hour later. The yellow noon line moves 15 degrees to the west.',
+    'Choose “GPS” and move “Satellites heard” from 1 to 3. One ring, two crossings, then one place.',
+    'Set “Your clock is wrong by” to 2 ms: the three rings no longer meet. Then set “Satellites heard” to 4, and they do.',
+    'Choose “Flight routes” and drag “Unroll the globe into a map” to 100 %. The short way bends and the long way becomes straight.',
   ],
   predict: {
     question: 'Your ship’s clock keeps Greenwich time. It reads 15:00 when the Sun is highest in the sky. Where is your ship?',
@@ -89,7 +91,7 @@ export default {
       '15° west of Greenwich',
     ],
     answer: 0,
-    check: 'Choose Sun and clock, then set Noon by Greenwich clock to 15:00.',
+    check: 'Set “Clock in Greenwich” to 15:00. Then drag “East or west” until the yellow noon line runs through the ship.',
     explain: 'Earth turns 15° every hour, from west to east. Noon reached Greenwich three hours before it reached you, so you are 3 × 15° = 45° west.',
   },
   quiz: [
@@ -127,8 +129,8 @@ export default {
   sources: [
     { title: 'NOAA Ocean Service — What is the difference between a nautical mile and a knot?', url: 'https://oceanservice.noaa.gov/facts/nautical-mile-knot.html' },
     { title: 'NOAA Ocean Service — What is longitude?', url: 'https://oceanservice.noaa.gov/facts/longitude.html' },
-    { title: 'Royal Museums Greenwich — Harrison’s clocks and the longitude problem', url: 'https://www.rmg.co.uk/stories/topics/harrisons-clocks-longitude-problem' },
+    { title: 'Royal Museums Greenwich — Longitude found: the story of Harrison’s timekeepers', url: 'https://www.rmg.co.uk/stories/time/harrisons-clocks-longitude-problem' },
     { title: 'NOAA NCEI — Magnetic declination', url: 'https://www.ncei.noaa.gov/products/magnetic-declination' },
-    { title: 'GPS.gov — GPS space segment', url: 'https://gps.gov/space-segment' },
+    { title: 'GPS.gov — GPS space segment', url: 'https://www.gps.gov/space-segment' },
   ],
 };

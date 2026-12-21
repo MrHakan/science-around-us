@@ -49,8 +49,9 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>A real sea mixes waves of many lengths from several directions. The lab adds three wave trains that all move with the wind, so it shows groups of bigger and smaller waves but not a confused sea. Its formulas are averages from measurements, and real seas scatter around them.</p>',
-        '<p>The Beaufort table lists heights usually seen at sea. Strong winds rarely blow long enough over enough water to build a fully developed sea, so at high forces the lab’s fully developed waves are taller than the table. The lab also leaves out swell from distant storms, currents, and shallow water, where waves slow down, steepen and break. Ripples only a few centimetres long are held by surface tension rather than gravity, so the formulas do not fit them. Tsunamis are a different kind of wave: earthquakes make them, and their wavelengths are hundreds of kilometres.</p>',
+        '<p><strong>Open sea:</strong> a real sea mixes hundreds of wave trains; the lab adds about thirty, sampled from the measured spread of energy, and shows large waves a little faster than life. Its heights are averages from measurements, and real seas scatter around them. Swell from distant storms, currents and gusts are left out. The rogue wave is made by steering the wave trains so that they meet; at sea this happens by chance. With “One tidy row of waves” heights are exaggerated.</p>',
+        '<p><strong>Beach:</strong> speed, length and height of the waves are calculated for each depth, with breaking where the height reaches 0.78 of the depth. The curl itself is drawn, not calculated. The slope is drawn several times steeper than it is, and currents along the shore and rip currents are missing.</p>',
+        '<p><strong>Tsunami:</strong> the wave follows the shallow-water equations over a simplified seabed, a hundred times faster than real time. Heights are drawn about 250 times larger than depths, and the sideways shift of the water thousands of times larger. Real tsunamis spread out in two dimensions, bend around islands and are funnelled by bays.</p>',
       ].join(''),
     },
   ],
@@ -69,11 +70,11 @@ export default {
     meaning: 'In deep water a wave’s speed c depends on its period T, the seconds between two crests: c ≈ 1.56 × T metres per second (g = 9.81 m/s²). Longer waves travel faster.',
   },
   tryThis: [
-    'Watch one red dot in the close-up: it goes round in a small circle while the wave runs on to the right.',
-    'Drag Wind speed from 5 to 20 m/s: the Beaufort force climbs from 3 to 8, and the waves grow higher and longer.',
-    'Drag Fetch down to 10 km: the Sea readout says the fetch is too short, and the waves shrink though the wind is unchanged.',
-    'Drag Wind has blown for down to 3 hours: the sea is still growing, so the waves stay lower than the Beaufort table height.',
-    'Compare Wave speed with the wind: in a fully developed sea the biggest waves travel slightly faster than the wind.',
+    'Follow one crest and then the ship. The crest runs on to the right; the ship stays almost in place.',
+    'Drag “Wind speed” from 5 to 20 m/s. The Beaufort force climbs from 3 to 8, and the waves grow higher and longer.',
+    'Switch on “One tidy row of waves” and watch the red dots: water goes round in circles that shrink with depth.',
+    'Choose “Beach” and change “Slope of the beach”. On a gentle slope the waves spill; on a steep one the crest curls over.',
+    'Choose “Tsunami” and press “Shake the seabed”. Read the speed over deep water, and again near the houses.',
   ],
   predict: {
     question: 'A steady gale blows over the sea. If the open water it crosses were 10 km long instead of 1000 km, what would happen to the waves?',
@@ -83,8 +84,8 @@ export default {
       'Higher: a short stretch of water makes steeper waves',
     ],
     answer: 1,
-    check: 'Set Wind speed to 18 m/s, then drag Fetch from 1000 km down to 10 km.',
-    explain: 'Over 10 km the waves reach only about 1 m, against about 6 m over 1000 km in a day. Waves keep growing while the wind pushes them across open water, so short stretches of water stay calmer.',
+    check: 'Leave “Wind speed” at 20 m/s and drag “Open water under the wind” from 1000 km down to 10 km.',
+    explain: 'Over 10 km the waves reach only about 1 m, against about 7 m over 1000 km in a day. Waves keep growing while the wind pushes them across open water, so short stretches of water stay calmer.',
   },
   quiz: [
     {

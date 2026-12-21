@@ -51,11 +51,14 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>The sky simulator models pure molecular Rayleigh scattering from an ideal 5 778 K blackbody Sun and single scattering along each line of sight. Real skies also include ozone absorption (which deepens blue twilight), multiple scattering, and larger dust, salt and water droplets (Mie scattering), which scatter all wavelengths more equally and turn humid or dusty skies paler white.</p>',
+        '<p>The colours of the sky come from the real scattering law, sunlight of about 5 500 °C, a little ozone and a little haze. But each bit of light is scattered only once, while in real air it may bounce several times. Big droplets and thick dust, which make a sky pale or white, are missing. The brightness is adjusted as your eyes would do it.</p>',
+        '<p>Light does not travel as coloured balls: they mark how much of each colour is on its way. Many of the scattered ones are aimed at the person’s eye so that you can see some arrive. In “Path through the air” the layer of air is drawn about a hundred times too thick, but the colours use the real amount of air.</p>',
+        '<p>“Into the sea” uses the measured absorption of pure water with a trace of algae, as in the clear open ocean, and leaves out the mirror image of the sky on the surface.</p>',
       ].join(''),
     },
   ],
   everyday: [
+    'A red swimsuit looks dull and brownish a few metres under water, because the red light has already been soaked up.',
     'On the Moon, where there is almost no air to scatter light, the daytime sky stays pitch black even with the Sun overhead.',
     'Distant mountain ridges look hazy and bluish because the air between you and the peaks scatters blue sunlight toward you.',
     'A glass of milk looks white because fat droplets are larger than light waves and scatter all visible colours roughly equally.',
@@ -70,10 +73,11 @@ export default {
     meaning: 'Every electromagnetic wave travels in a vacuum at speed c ≈ 2.998 × 10⁸ m/s, equal to its frequency f times its wavelength λ. Molecular scattering scales as 1 / λ⁴.',
   },
   tryThis: [
-    'Click “Sunset (2°)” and watch the Sun turn orange-red as the blue and violet bars drop sharply.',
-    'Drag the Sun up and down in the sky. Watch how a lower angle makes light cross much more air.',
-    'Click “No air (Moon)” to remove the air. The sky turns black and sunlight reaches the ground unchanged.',
-    'Switch to “EM spectrum” and drag along the ruler to see how tiny visible light is compared with radio waves and X-rays.',
+    'Press “Sunset”. The Sun turns orange, the horizon glows, and “Blue light left” drops to about 2 %.',
+    'Press “No air (Moon)”. The sky turns black although the Sun still shines, because nothing sends light sideways any more.',
+    'Choose “Path through the air” and drag “Height of the Sun” down from 90° to 0°. The beam gets longer and its end turns from white to orange.',
+    'Choose “Into the sea” and lower the plate and the red fish. The plate turns blue and the fish turns nearly black.',
+    'Choose “The wave” and go through the kinds of light. The wave keeps its shape; only the size of the things beside it changes.',
   ],
   predict: {
     question: 'You take away all the air, as on the Moon, and keep the Sun high in the sky. What colour will the daytime sky be?',
@@ -83,7 +87,7 @@ export default {
       'White, like a cloudy day',
     ],
     answer: 1,
-    check: 'Click “No air (Moon)” and look at the sky around the Sun.',
+    check: 'Press “No air (Moon)” and look at the sky around the Sun.',
     explain: 'With no air, nothing scatters sunlight sideways toward you, so the sky turns black. The blue sky comes from air molecules scattering blue light, not from the oceans.',
   },
   quiz: [

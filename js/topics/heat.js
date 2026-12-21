@@ -43,7 +43,9 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>The lab models one-dimensional conduction between flat skin and a thick block of uniform material. Real fingers are curved, have warm blood flowing beneath the surface, and trap a tiny layer of air and moisture at the contact. The model also leaves out convection and radiation, which play only a tiny role during a brief ten-second touch.</p>',
+        '<p><strong>Touch test.</strong> The lab computes real heat flow in a flat cut through a fingertip and a block, in real time. Real fingers have blood flowing right under the skin and trap a little air and moisture at the contact, which softens the difference between materials.</p>',
+        '<p><strong>Thermos.</strong> The tea has one single temperature, and the losses come from standard formulas for a half-litre flask. The gap and the molecules in it are drawn much larger than they are.</p>',
+        '<p><strong>Wind.</strong> The air flows around the body like an ideal fluid with a few eddies behind it, in slow motion. The warm layer is really only millimetres thick. “Feels like” uses the official wind-chill formula, which is meant for temperatures up to 10 °C and winds above about 5 km/h.</p>',
       ].join(''),
     },
   ],
@@ -62,21 +64,22 @@ export default {
     meaning: 'The heat energy Q needed to warm a mass m by a temperature change ΔT depends on its specific heat c. At a touch boundary, contact temperature is set by each side’s thermal effusivity e = √(kρc).',
   },
   tryThis: [
-    'Watch copper at 20 °C: the contact temperature plunges straight to about 20.4 °C as heat rushes out of your skin.',
-    'Switch the material to “Pine wood” at the same 20 °C. The contact stays near 30 °C and feels mild.',
-    'Slide the block temperature up to 55 °C on copper, then switch to wood: heat now flows into your skin, far faster from copper.',
-    'Set the block to 33 °C (matching skin temperature). Heat flow drops to zero for every material.',
+    'In “Touch test”, press “Touch both”. The skin on wood stays near 30 °C, while the skin on steel drops to about 21 °C.',
+    'Slide “Temperature of both blocks” up to 60 °C and touch again. Now steel burns at about 57 °C, while the skin on wood only reaches about 40 °C.',
+    'Set the temperature to 33 °C, the same as your skin. No heat flows, and wood and steel feel alike.',
+    'Switch “Show” to “Thermos” and turn off “Vacuum between the walls”. The flask then cools to about 50 °C in three hours, instead of 83 °C.',
+    'Switch to “Wind” and raise “Wind” to 30 km/h. The warm layer is swept away and the bare cheek cools by about ten degrees, but the thermometer does not move.',
   ],
   predict: {
-    question: 'A copper block and a wooden block both start at 20 °C. You touch each one. What will the lab show at your skin?',
+    question: 'A wooden block and a steel block are both at 20 °C. You touch each one. What will the lab show at your skin?',
     options: [
-      'Cold flows out of the copper into your skin',
-      'Heat leaves your skin much faster into the copper',
+      'Cold flows out of the steel into your skin',
+      'Heat leaves your skin much faster into the steel',
       'Both pull heat from your skin at the same rate',
     ],
     answer: 1,
-    check: 'Keep the block at 20 °C and switch between Copper and Pine wood. Watch the arrows and “Heat flow at surface”.',
-    explain: 'The arrows always point out of your skin: heat flows from warm to cool, and no “cold” flows in. Copper pulls heat out far faster, so the contact drops to about 20 °C. With wood it stays near 30 °C.',
+    check: 'Press “Touch both” in “Touch test”. Watch the red dots and compare the two numbers next to “Heat flow”.',
+    explain: 'The red dots always leave your finger: heat flows from warm to cool, and no “cold” flows in. Steel takes heat nearly four times as fast, so your skin there drops to about 21 °C. On wood it stays near 30 °C.',
   },
   quiz: [
     {

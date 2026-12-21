@@ -49,7 +49,9 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>To make the nucleus visible, the diagram draws it tens of thousands of times too wide compared with the electron shells. Real electrons do not travel in neat flat circles like miniature planets; quantum mechanics describes them as three-dimensional probability clouds called orbitals. The simple 2, 8, 8 shell pattern also grows more intricate past element 18, and real radioactive decay happens at random with a characteristic half-life rather than merely quivering in place.</p>',
+        '<p>In “Build an atom” the nucleus is drawn tens of thousands of times too wide, or you would not see it. The shells are evenly spaced, smooth bowls; real ones differ in size from element to element and overlap. “Electrons as clouds” blurs each shell evenly in all directions. The real clouds, called orbitals, have lobes and rings.</p>',
+        '<p>“Stable” here means a half-life of at least 10<sup>15</sup> years. An unstable nucleus only trembles in the lab. A real one sits still until, at a random moment, it changes. Many mixtures you can set, such as 80 protons without any neutrons, could not exist at all.</p>',
+        '<p>“Metal in light” uses rounded measured values for clean, smooth surfaces and only six colours. “Shoe on a floor” replaces the messy surfaces of rubber and wood with two neat blocks of equal atoms, and uses one typical force law between them. Real surfaces touch only on a few high spots, so the pressure there is much higher than the average.</p>',
       ].join(''),
     },
   ],
@@ -61,17 +63,18 @@ export default {
   ],
   misconception: {
     wrong: 'Electrons orbit the nucleus on fixed circular tracks like tiny planets around the Sun.',
-    right: 'Shell rings are a handy counting diagram. Real electrons occupy fuzzy, three-dimensional regions of probability called orbitals.',
+    right: 'Tracks are only a way of drawing. Real electrons occupy fuzzy, three-dimensional regions of probability called orbitals.',
   },
   relation: {
     formula: '<i>A</i> = <i>Z</i> + <i>N</i>',
     meaning: 'The mass number A equals the number of protons Z (which identifies the element) plus the number of neutrons N. Net charge equals Z minus the number of electrons.',
   },
   tryThis: [
-    'Click “+ Proton” once. Carbon turns into nitrogen right away, and the atom becomes a +1 ion.',
-    'Click “Carbon-14” to add two extra neutrons. Watch the badge switch to Unstable and the nucleus start to shake.',
-    'Click “Sodium ion” and look at its electron shells (2, 8). It matches the full shells of neutral neon (10 protons, 10 electrons).',
-    'Drag a proton, neutron or electron from the bottom tray onto the atom, or drag an outer electron away to remove it.',
+    'Press “+ Proton” once. Carbon turns into nitrogen right away, and the atom becomes an ion with charge +1.',
+    'Press “Carbon-14”. Two extra neutrons join the nucleus, and it starts to tremble: this version is unstable.',
+    'Press “Sodium ion” and read its shells: 2, 8. Then set protons, neutrons and electrons to 10. That is neon, with the same full shells.',
+    'Press “Gold”, then pull the Electrons slider down to 70. It is still gold. Move the Protons slider by one and it is not.',
+    'Choose “Shoe on a floor” and raise the number of people to a million. The atoms move only a fifth closer together.',
   ],
   predict: {
     question: 'The atom on screen is carbon, with 6 protons. You add one more proton to its nucleus. What will the atom be?',
@@ -81,7 +84,7 @@ export default {
       'Still carbon, with a charge',
     ],
     answer: 1,
-    check: 'Click “+ Proton” once and read the Element readout.',
+    check: 'Press “+ Proton” once and read the name above the atom.',
     explain: 'The number of protons alone decides the element. With 7 protons the atom is nitrogen. It still has 6 electrons, so it is also a +1 ion.',
   },
   quiz: [
