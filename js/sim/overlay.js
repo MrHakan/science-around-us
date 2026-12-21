@@ -149,6 +149,7 @@ export function createOverlay(frame, { lab, calm }) {
         for (const t of tags) cost += overlap(box, t, 0) * 0.05;
         // The model usually fills the middle of the stage: keep it visible.
         cost += overlap(box, { x: W * 0.3, y: H * 0.22, w: W * 0.4, h: H * 0.6 }, 0) * 0.0025;
+        cost += overlap(box, { x: W - 116, y: H - 46, w: 116, h: 46 }, 0) * 0.03; // the zoom buttons
         // Prefer the side away from the middle, where the action usually is.
         cost -= ((box.x + m.w / 2 - cx) * dx > 0 ? 10 : 0) + ((box.y + m.h / 2 - cy) * dy > 0 ? 5 : 0);
         if (!best || cost < best.cost) best = { cost, dx: box.x - at.x, dy: box.y - at.y };

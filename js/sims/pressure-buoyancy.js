@@ -22,7 +22,7 @@ export default {
     ballast: { from: [2.4, 0.9, 9.4], at: [0, -0.9, 0] },
   },
   params: {
-    mode: { label: 'Show', value: 'block', options: [{ value: 'block', label: 'Tank' }, { value: 'ear', label: 'Diver’s ear' }, { value: 'sub', label: 'Submarine' }] },
+    mode: { label: 'Show', value: 'block', options: [{ value: 'block', label: 'Tank', view: 'home' }, { value: 'ear', label: 'Diver’s ear' }, { value: 'sub', label: 'Submarine' }] },
     density: { label: 'Material density', min: 100, max: 8000, step: 10, value: 700, unit: 'kg/m³', when: (p) => p.mode === 'block' && !p.hollow },
     fluid: { label: 'Fluid', value: 1000, options: FLUIDS, when: (p) => p.mode === 'block' },
     hollow: { label: 'Hollow hull (same mass)', value: false, when: (p) => p.mode === 'block' },
@@ -35,8 +35,10 @@ export default {
   notes: {
     block: { title: 'Weight', text: 'Gravity pulls on all of its mass. Drag the block under water and let go to feel the difference.' },
     under: { title: 'The push from below', text: 'Water pushes on every side, but hardest on the bottom, because the bottom is deepest.' },
+    drum: { title: 'The eardrum', text: 'A thin skin that closes the ear canal. Water pushes from outside, trapped air from inside.' },
+    tank: { title: 'Ballast tank', text: 'Full of air the submarine floats. Let water in and it gets heavier without getting bigger.' },
   },
-  anchors: ['side', 'drum', 'pocket', 'tube', 'canal', 'tank', 'subTop', 'subBottom'],
+  anchors: ['side', 'pocket', 'tube', 'canal', 'subTop', 'subBottom'],
 
   build(s) {
     const { p } = s;

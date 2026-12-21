@@ -17,7 +17,7 @@ export default {
     piston: { from: [3.2, 4.4, 6.6], at: [0, 2.1, 0], tall: true },
   },
   params: {
-    mode: { label: 'Show', value: 'state', options: [{ value: 'state', label: 'Heat it' }, { value: 'smell', label: 'Let a smell loose' }, { value: 'pump', label: 'Squeeze it' }] },
+    mode: { label: 'Show', value: 'state', options: [{ value: 'state', label: 'Heat it' }, { value: 'smell', label: 'Let a smell loose', view: 'rooms' }, { value: 'pump', label: 'Squeeze it' }] },
     temp: { label: 'Temperature', min: 0.05, max: 2, step: 0.01, value: 0.25, hint: 'In model units: a solid below about 0.5, boiling above about 1.2.', when: (p) => p.mode === 'state' },
     speed: { label: 'Colour by speed', value: false, when: (p) => p.mode !== 'smell' },
     door: { label: 'Door open', value: true, when: (p) => p.mode === 'smell' },

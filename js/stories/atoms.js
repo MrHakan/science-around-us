@@ -11,7 +11,7 @@ export default [
       { title: 'Some reach your nose', text: 'You notice dinner once enough molecules land on the sensors high up in your nose. In a real house, draughts help a great deal: moving air carries smells much faster than jostling alone.', view: 'nose', hold: 13, memos: [{ at: 'nose', title: 'Contact', text: 'To smell something, bits of it must touch you.' }] },
     ],
     sources: [
-      { title: 'Olfactory navigation and the receptor nonlinearity', by: 'J. D. Victor et al.', year: 2019, url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6476955/' },
+      { title: 'Olfactory navigation and the receptor nonlinearity', by: 'J. D. Victor et al.', year: 2019, url: 'https://doi.org/10.1523/JNEUROSCI.2512-18.2019' },
       { title: 'Chemistry 2e, section 9.4: Effusion and Diffusion of Gases', by: 'OpenStax', url: 'https://openstax.org/books/chemistry-2e/pages/9-4-effusion-and-diffusion-of-gases' },
     ],
   },

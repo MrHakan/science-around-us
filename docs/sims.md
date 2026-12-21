@@ -45,7 +45,8 @@ export default {
     pump: { from: [4, 3, 8], at: [0, 2, 0], tall: true }, // tall: a tall subject; stays large on phones
   },
   params: {             // become controls AND can be set by stories
-    mode: { label: 'Show', value: 'a', options: [{ value: 'a', label: 'One' }, { value: 'b', label: 'Two' }] },
+    // `view`: where the camera goes when the reader picks this option (a view named like the value is found by itself)
+    mode: { label: 'Show', value: 'a', options: [{ value: 'a', label: 'One', view: 'home' }, { value: 'b', label: 'Two', view: 'pump' }] },
     speed: { label: 'Speed', min: 0, max: 30, step: 1, value: 10, unit: 'm/s', digits: 0, when: (p) => p.mode === 'a' },
     arrows: { label: 'Show forces', value: true },
   },
@@ -84,6 +85,7 @@ Rules of the road
   switch `root.visible` in `on.mode`, and hide anchors/labels with `root.visible && …`. Objects made with `s.many`,
   `s.arrow`, `s.rope`, `s.surface` and `s.particles` are put into the scene directly: re-parent them with
   `root.add(m.mesh)`, `root.add(arrow)`, `root.add(rope.bodies.mesh, rope.joints.mesh)`, `root.add(surface)`.
+- Every scene has at least one note ("i" marker) of its own, and an option `view` that frames it.
 - At most five controls visible at once (`when` hides the others), at most six buttons.
 - Use a scene about 6–10 units wide. Set the camera so the subject fills about two thirds of the frame; memos need
   some room. y is up; the camera usually looks from +z.
@@ -184,6 +186,7 @@ export default [
 ```sh
 npm run check -- my-idea            # text, simulation and story rules; takes a second
 npm run index                       # after adding or renaming a question
+npm run refs -- my-idea             # do the references open, and are the titles right? (needs the network)
 npm run look -- my-idea views       # contact sheet of all views  → test-results/look-my-idea.png
 npm run look -- my-idea story       # one picture per story step (story:2 = the second story only)
 npm run look -- my-idea set:mode=b,speed=20 view:pump wait:3     # one hand-made shot, 3 s into the run

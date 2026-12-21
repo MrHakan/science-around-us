@@ -191,12 +191,18 @@ export async function mountSim(lab, spec, { aspect = 16 / 10, minHeight = 300, m
     syncVisible();
     invalidate();
   };
+  // A choice that switches scenes brings its camera along: the option's `view`, or the view named like it.
+  const lookAt = (k) => {
+    const d = defs[k], o = d.options.find((x) => (x.value ?? x) === p[k]);
+    const name = o?.view ?? (spec.views[p[k]] ? p[k] : k === 'mode' && p[k] === d.value ? 'home' : null);
+    if (name) view(name);
+  };
   for (const [k, d] of Object.entries(defs)) {
     const kind = kindOf(d);
     const user = (v) => { tweens.delete(k); if (p[k] === v) return; p[k] = v; live?.on?.[k]?.(v); syncVisible(); invalidate(); };
     if (kind === 'choice') {
       const options = d.options.map((o) => (typeof o === 'object' ? o : { value: o, label: String(o) }));
-      widgets[k] = lab.choice({ label: d.label, options, value: d.value, onChange: user });
+      widgets[k] = lab.choice({ label: d.label, options, value: d.value, onChange: (v) => { user(v); lookAt(k); } });
     } else if (kind === 'toggle') widgets[k] = lab.toggle({ label: d.label, value: d.value, onChange: user });
     else widgets[k] = lab.slider({ ...d, onInput: user });
   }
@@ -206,7 +212,8 @@ export async function mountSim(lab, spec, { aspect = 16 / 10, minHeight = 300, m
     live.act[name]();
     invalidate();
   };
-  if (actions.length) lab.buttons(actions.map(([name, a]) => ({ label: a.label ?? a, kind: a.primary ? 'primary' : undefined, onClick: () => act(name) })));
+  const press = (name) => { const before = { ...p }; act(name); Object.keys(defs).filter((k) => defs[k].options && p[k] !== before[k]).forEach(lookAt); };
+  if (actions.length) lab.buttons(actions.map(([name, a]) => ({ label: a.label ?? a, kind: a.primary ? 'primary' : undefined, onClick: () => press(name) })));
   const out = spec.readouts ? lab.readouts(Object.entries(spec.readouts).map(([key, label]) => ({ key, label }))) : null;
 
   // ----- optional 2D chart strip under the scene -----

@@ -16,6 +16,7 @@
     "build": "node scripts/site.mjs",
     "index": "node scripts/index.mjs",
     "look": "node scripts/look.mjs",
+    "refs": "node --use-env-proxy scripts/refs.mjs",
     "vendor": "node scripts/vendor.mjs",
     "check": "node scripts/check.mjs"
   },

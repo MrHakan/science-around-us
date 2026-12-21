@@ -113,7 +113,10 @@ export function checkSim(id, spec) {
   for (const [k, d] of Object.entries(spec.params || {})) {
     need(d.label, `param "${k}" needs a label`);
     if (kind(d) === 'range') need([d.min, d.max, d.value].every(Number.isFinite) && d.min < d.max && d.value >= d.min && d.value <= d.max, `param "${k}": min < max and value between them`);
-    if (kind(d) === 'choice') need(d.options.some((o) => (typeof o === 'object' ? o.value : o) === d.value), `param "${k}": value must be one of the options`);
+    if (kind(d) === 'choice') {
+      need(d.options.some((o) => (typeof o === 'object' ? o.value : o) === d.value), `param "${k}": value must be one of the options`);
+      for (const o of d.options) need(!o.view || spec.views?.[o.view], `param "${k}": unknown view "${o.view}"`);
+    }
   }
   // What a reader sees at once: controls whose `when` is satisfied by the starting values.
   const start = Object.fromEntries(Object.entries(spec.params || {}).map(([k, d]) => [k, d.value]));

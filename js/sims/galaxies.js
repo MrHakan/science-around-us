@@ -22,11 +22,11 @@ export default {
     top: { from: [0, 15, 0.6], at: [0, 0, 0] },
     edge: { from: [2, 1.1, 12], at: [0, 0, 0] },
     outer: { from: [5.6, 2.6, 6.4], at: [2.4, 0, 0.6] },
-    pair: { from: [0, 10, 20], at: [0, 0, 0] },
+    pair: { from: [0, 8.5, 16.5], at: [0, 0, 0] },
     after: { from: [4, 6, 13], at: [0, 0, 0] },
   },
   params: {
-    mode: { label: 'Show', value: 'one', options: [{ value: 'one', label: 'One galaxy' }, { value: 'two', label: 'Two that meet' }] },
+    mode: { label: 'Show', value: 'one', options: [{ value: 'one', label: 'One galaxy' }, { value: 'two', label: 'Two that meet', view: 'pair' }] },
     dark: { label: 'Dark matter', value: true, when: (p) => p.mode === 'one' },
     halo: { label: 'Make the dark matter visible', value: false, when: (p) => p.mode === 'one' },
     colour: { label: 'Colour by', value: 'star', options: [{ value: 'star', label: 'Star light' }, { value: 'shift', label: 'Doppler shift' }], when: (p) => p.mode === 'one' },
