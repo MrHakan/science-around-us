@@ -44,7 +44,7 @@ export default {
       title: 'How we found out', deeper: true,
       body: [
         '<p>In 1611 Johannes Kepler wrote a small book for a friend, asking why snowflakes always have six corners. He guessed that it had to do with the way small, equal balls are packed. That was three hundred years before anyone could check.</p>',
-        '<p>In 1912 Max von Laue and his colleagues sent X-rays through a crystal and saw a regular pattern of spots. One year later William Lawrence Bragg used such patterns to work out where the atoms sit in salt. It was the first crystal structure ever solved. The same method later showed the shape of DNA and of thousands of proteins.</p>',
+        '<p>In 1912 Max von Laue and his colleagues sent X-rays through a crystal and saw a regular pattern of spots. One year later William Lawrence Bragg used such patterns to work out where the atoms sit in salt. It was one of the first crystal structures ever solved. The same method later showed the shape of DNA and of thousands of proteins.</p>',
         '<p>In the 1930s Ukichiro Nakaya grew snow crystals in a cold laboratory in Japan, on the tip of a rabbit hair. He showed that temperature and moisture decide their form. A snow crystal, he wrote, is a letter from the sky.</p>',
       ].join(''),
     },
@@ -60,7 +60,7 @@ export default {
   everyday: [
     'Honey turns grainy after some months: sugar crystals grow in it. Gentle warmth melts them again.',
     'Frost ferns on a cold window are ice crystals growing along the glass, starting at scratches and dust.',
-    'Flaky sea salt crunches because it dried fast and grew thin, hollow pyramids.',
+    'Flaky sea salt crunches because it grew fast, on the surface of hot salt water, as thin, hollow pyramids.',
     'Ice cream that has thawed and frozen again feels gritty, because its small ice crystals have become large.',
     'Quartz crystals keep time in most watches: they vibrate at a very steady pace.',
   ],
@@ -70,11 +70,11 @@ export default {
   },
   relation: {
     formula: '<i>S</i> = <i>c</i> / <i>c</i><sub>max</sub>',
-    meaning: 'S compares how much is dissolved (c) with the most the water can keep (c<sub>max</sub>). Below 1 crystals dissolve, above 1 they grow. In very clean salt water, new crystals start by themselves only at about S = 1.6.',
+    meaning: 'S compares how much is dissolved (c) with the most the water can keep (c<sub>max</sub>). Below 1 crystals dissolve, above 1 they grow. In thin glass tubes, salt water gave its first crystals only at about S = 1.6.',
   },
   tryThis: [
-    'Let the snowflake grow and pull “Moisture” down to 5 % halfway. All six arms change at the same moment.',
-    'Set “Temperature of the cloud” to −5 °C and press “Start a new crystal”. When the column is one millimetre long, change to −15 °C: a plate grows on each end.',
+    'Grow one snowflake with “Moisture” at 100 % and one at 5 %. The first becomes a feathery star, the second a flat plate with six straight sides.',
+    'Set “Temperature of the cloud” to −5 °C and press “Start a new crystal”. When the column is one millimetre long, change to −15 °C: a star grows on each end. Such crystals really fall from the sky.',
     'Show “Ice, close up” and press “Finish growing” with “How fast particles arrive” at 0 %, then at 100 %. Compare the edges.',
     'Show “Salt”, start a new crystal and watch one face from the side. New layers seldom begin before the last one is full.',
   ],

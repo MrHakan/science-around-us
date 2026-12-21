@@ -433,8 +433,8 @@ export async function mountSim(lab, spec, { aspect = 16 / 10, minHeight = 300, m
     const gap = now - lastNow;
     lastNow = now;
     if (gap > 400) return;
-    slow = gap > 36 ? slow + 1 : Math.max(0, slow - 2);
-    if (slow > 24 && pixelRatio > 0.75) { slow = 0; pixelRatio = Math.max(0.75, pixelRatio - 0.25); size.w = 0; fit(); }
+    slow = gap > 90 ? slow + 4 : gap > 36 ? slow + 1 : Math.max(0, slow - 2); // very slow: react within a second
+    if (slow > 24 && pixelRatio > 0.75) { slow = 0; pixelRatio = Math.max(0.75, pixelRatio - (gap > 90 ? 0.5 : 0.25)); size.w = 0; fit(); }
   };
   let raf = 0;
   /** Draw soon even while the lab is paused (camera moves, control changes). */

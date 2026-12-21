@@ -123,6 +123,6 @@ export default {
     { title: 'OpenStax College Physics 2e, 20.5 — Alternating current versus direct current', url: 'https://openstax.org/books/college-physics-2e/pages/20-5-alternating-current-versus-direct-current' },
     { title: 'OpenStax College Physics 2e, 20.6 — Electric hazards and the human body', url: 'https://openstax.org/books/college-physics-2e/pages/20-6-electric-hazards-and-the-human-body' },
     { title: 'OpenStax College Physics 2e, 23.8 — Electrical safety: systems and devices', url: 'https://openstax.org/books/college-physics-2e/pages/23-8-electrical-safety-systems-and-devices' },
-    { title: 'BEAMA — Guide to RCDs (residual current devices)', url: 'https://www.beama.org.uk/static/dd77ff1b-da20-440a-bc338a083127ca46/RCD_GUIDE.pdf' },
+    { title: 'BEAMA — The RCD Handbook (guide to residual current devices)', url: 'https://www.beama.org.uk/static/dd77ff1b-da20-440a-bc338a083127ca46/RCD_GUIDE.pdf' },
   ],
 };
