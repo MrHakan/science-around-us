@@ -30,6 +30,8 @@ export function startServer(port = 0, { siteDir = process.env.SITE_DIR } = {}) {
         else send(res, 404, 'text/html', await render404());
         return;
       }
+      // Like GitHub Pages: an address without its last slash moves to the one with it.
+      if (!pathname.endsWith('/') && !extname(pathname)) { res.writeHead(301, { Location: `${new URL(req.url, 'http://localhost').pathname}/` }).end(); return; }
       let path = resolve(root, `.${pathname}`);
       if (path !== root && !path.startsWith(`${root}/`)) { res.writeHead(403).end(); return; }
       if ((await stat(path).catch(() => null))?.isDirectory()) path = resolve(path, 'index.html');

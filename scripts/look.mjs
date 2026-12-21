@@ -108,7 +108,10 @@ try {
   await sheet.waitForFunction(() => [...document.images].every((i) => i.complete));
   await mkdir(new URL('../test-results/', import.meta.url), { recursive: true });
   const out = new URL(`../test-results/look-${id}${phone ? '-phone' : ''}${has('dark') ? '-dark' : ''}.png`, import.meta.url);
-  await writeFile(out, await sheet.screenshot({ fullPage: true }));
+  const png = await sheet.screenshot({ fullPage: true });
+  await writeFile(out, png);
+  // Complete story sheets are kept under their own name, so a later single shot does not replace them.
+  if (wantStory && !opt('story') && !phone && !has('dark')) await writeFile(new URL(`../test-results/story-${id}.png`, import.meta.url), png);
   console.log(`${shots.length} shots → ${out.pathname}`);
 } catch (err) { problems.push(err.message.split('\n')[0]); } finally { await browser.close(); server.close(); if (slot) await rm(slot, { recursive: true, force: true }); }
 if (problems.length) { console.error([...new Set(problems)].map((x) => `PROBLEM: ${x}`).join('\n')); process.exitCode = 1; }

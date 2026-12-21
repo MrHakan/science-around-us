@@ -22,7 +22,7 @@ export default {
   mood: 'page',
   shadow: 9,
   camera: { zoom: [0.55, 1.3] },
-  views: { home: { from: [8.8, 7, 17], at: [0, 0.4, 0], fov: 30 } },
+  views: { home: { from: [9, 6.8, 17.6], at: [0, 0.05, 0], fov: 30 } },
 
   build(s) {
     const { THREE, c } = s, rand = s.rng(12);

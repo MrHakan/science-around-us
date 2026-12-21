@@ -20,7 +20,17 @@ const SHORT = {
   microbes: 'Microbes', digestion: 'Digestion', circulation: 'Heart & lungs', 'cell-division': 'Cell division',
   'tree-of-life': 'Tree of life', seasons: 'Seasons', 'moon-tides': 'Moon & tides', 'water-cycle': 'Weather',
   greenhouse: 'Climate', 'plate-tectonics': 'Plates', stars: 'Stars', universe: 'Universe',
+  evidence: 'Fair tests', levers: 'Levers', collisions: 'Collisions', friction: 'Friction', spin: 'Spin', flight: 'Flight',
+  'ship-stability': 'Ships', 'surface-tension': 'Bubbles', 'phase-changes': 'Boiling & freezing', engines: 'Engines & fridges',
+  resonance: 'Resonance', 'thin-films': 'Shimmer', semiconductors: 'Chips & LEDs', chaos: 'Chaos', signals: 'Wi-Fi',
+  'home-electricity': 'Mains power', soap: 'Soap', crystals: 'Crystals', materials: 'Materials', batteries: 'Batteries',
+  cooking: 'Cooking', ozone: 'Ozone', nutrition: 'Nutrition', 'gene-editing': 'Gene editing', embryo: 'Embryo', muscles: 'Muscles',
+  plants: 'Plants', vision: 'Vision', learning: 'Memory', 'body-clock': 'Sleep', flocking: 'Flocks', 'solar-system': 'Planets',
+  eclipses: 'Eclipses', navigation: 'Navigation', atmosphere: 'Air', storms: 'Hurricanes', lightning: 'Lightning',
+  'sea-waves': 'Sea waves', ocean: 'Currents', 'ice-ages': 'Ice ages', aurora: 'Aurora', rocks: 'Rocks', 'black-holes': 'Black holes',
+  galaxies: 'Galaxies',
 };
+const nameOf = (n) => SHORT[n.id] || n.t.title;
 const BAND = { physics: 0.12, chemistry: 0.37, biology: 0.63, earth: 0.88 };
 
 function buildGraph() {
@@ -94,6 +104,28 @@ function layout(graph, W, H) {
   }
 }
 
+/** Where a node's dot and name are drawn: names go to the right, near the right edge to the left. */
+const boxOf = (n, W) => { const right = n.x < W - 130; return { right, x0: right ? n.x - 11 : n.x - n.w - 17, x1: right ? n.x + n.w + 17 : n.x + 11 }; };
+
+/** Slides nodes up and down until no name covers another dot or name (as far as the box allows). */
+function untangle(nodes, W, H) {
+  const gap = 17;
+  for (let it = 0; it < 240; it++) {
+    let moved = false;
+    for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
+      const a = nodes[i], b = nodes[j], dy = b.y - a.y;
+      if (Math.abs(dy) >= gap) continue;
+      const A = boxOf(a, W), B = boxOf(b, W);
+      if (A.x1 < B.x0 || B.x1 < A.x0) continue;
+      const push = (gap - Math.abs(dy)) / 2 + 0.3, s = dy === 0 ? (i % 2 ? 1 : -1) : Math.sign(dy);
+      a.y -= push * s; b.y += push * s;
+      moved = true;
+    }
+    for (const n of nodes) n.y = Math.max(16, Math.min(H - 16, n.y));
+    if (!moved) return;
+  }
+}
+
 export function mountConceptMap(host) {
   const graph = buildGraph();
   const canvas = document.createElement('canvas');
@@ -126,8 +158,10 @@ export function mountConceptMap(host) {
     }
     ctx.globalAlpha = 1;
     const font = fontFamily('ui');
-    graph.nodes.forEach((n, i) => {
-      const r = radius(n);
+    const taken = []; // on small screens a name that would cover another one waits until its dot is chosen
+    const order = graph.nodes.map((n, i) => i).sort((a, b) => (b === hover) - (a === hover) || (hover >= 0 ? near.has(b) - near.has(a) : 0) || graph.nodes[b].deg - graph.nodes[a].deg);
+    order.forEach((i) => {
+      const n = graph.nodes[i], r = radius(n);
       ctx.globalAlpha = lit(i) ? 1 : 0.25;
       ctx.fillStyle = c[n.field];
       ctx.beginPath(); ctx.arc(n.x, n.y, r + (i === hover ? 2 : 0), 0, Math.PI * 2); ctx.fill();
@@ -135,10 +169,12 @@ export function mountConceptMap(host) {
       ctx.font = `${i === hover ? 700 : 500} 12px ${font}`;
       ctx.fillStyle = c.ink;
       ctx.strokeStyle = c.panel; ctx.lineWidth = 4; ctx.lineJoin = 'round';
-      const right = n.x < W - 110;
+      const { right, x0, x1 } = boxOf(n, W);
+      if (taken.some((q) => q.x0 < x1 && q.x1 > x0 && Math.abs(q.y - n.y) < 14)) return;
+      taken.push({ x0, x1, y: n.y });
       ctx.textAlign = right ? 'left' : 'right';
       ctx.textBaseline = 'middle';
-      const text = SHORT[n.id] || n.t.title;
+      const text = nameOf(n);
       const tx = n.x + (right ? r + 6 : -r - 6);
       ctx.strokeText(text, tx, n.y); // halo keeps crossing labels and edges readable
       ctx.fillText(text, tx, n.y);
@@ -152,7 +188,13 @@ export function mountConceptMap(host) {
     const dpr = Math.min(2, window.devicePixelRatio || 1);
     canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    if (w !== W || h !== H) { W = w; H = h; layout(graph, W, H); }
+    if (w !== W || h !== H) {
+      W = w; H = h;
+      ctx.font = `500 12px ${fontFamily('ui')}`;
+      for (const n of graph.nodes) n.w = ctx.measureText(nameOf(n)).width;
+      layout(graph, W, H);
+      untangle(graph.nodes, W, H);
+    }
     draw();
   }
 

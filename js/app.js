@@ -138,7 +138,7 @@ function renderHome() {
       </section>` : '';
   // A different handful of questions every day, the same for everyone that day.
   const day = Math.floor(Date.now() / 864e5);
-  const picks = QUESTIONS.length ? Array.from({ length: Math.min(9, QUESTIONS.length) }, (_, i) => QUESTIONS[(day * 7 + i * 29) % QUESTIONS.length]) : [];
+  const picks = QUESTIONS.length ? Array.from({ length: Math.min(8, QUESTIONS.length) }, (_, i) => QUESTIONS[(day * 7 + i * 29) % QUESTIONS.length]) : [];
   const questions = [...new Set(picks)].map(questionCard).join('');
   main.innerHTML = `
     <div class="page">
