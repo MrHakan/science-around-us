@@ -38,8 +38,8 @@ export default {
       title: 'Why a 0.1 pH drop matters in the oceans',
       body: [
         '<p>Because each step on the pH scale multiplies by ten, a small-looking shift hides a big chemical change. Since the start of the industrial revolution, Earth’s oceans have absorbed a substantial share of the carbon dioxide released by burning fossil fuels.</p>',
-        '<p>Dissolved carbon dioxide reacts with water to form carbonic acid. That has lowered average surface seawater pH from about 8.2 to about 8.1.</p>',
-        '<p>A drop of 0.1 looks tiny on paper, yet surface seawater already holds roughly 30 percent more hydrogen ions than it did two centuries ago. Those extra protons bind to carbonate ions that corals, oysters and microscopic plankton need to build calcium carbonate shells.</p>',
+        '<p>Dissolved carbon dioxide reacts with water to form carbonic acid. That has lowered average surface seawater pH from about 8.2 to less than 8.1.</p>',
+        '<p>A drop of 0.1 looks tiny on paper, yet it means about a quarter more hydrogen ions. Surface seawater already holds 30 to 40 percent more of them than it did two centuries ago. Those extra protons bind to carbonate ions that corals, oysters and microscopic plankton need to build calcium carbonate shells.</p>',
       ].join(''),
     },
     {
@@ -59,7 +59,9 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>No screen can draw 10<sup>14</sup> ions to scale, so the beaker shows an illustrative balance of H<sub>3</sub>O<sup>+</sup> and OH<sup>−</sup> particles while the bar chart beside it displays the exact powers of ten. The titration model assumes ideal dilute solutions at 25 °C, ignores carbon dioxide dissolving from room air, and covers only monoprotic acids (one H<sup>+</sup> per molecule) rather than multi-step acids such as citric or sulfuric acid.</p>',
+        '<p>No screen can draw 10<sup>14</sup> ions to scale. The cube in “pH scale” is so small that the ions in it can be counted, and the curves show the powers of ten. Real cabbage juice holds a mix of dyes that also fade in strong bases, so your own colours will differ a little.</p>',
+        '<p>In “Red cabbage” we show the core of one dye without its sugars. A few drops of vinegar change the pH more or less depending on how much cabbage is in the pan. In “Stomach” one second stands for two minutes, and the stomach always makes acid at the same rate. Real stomachs speed up during a meal.</p>',
+        '<p>“Sea” uses the real balance for average surface water at 18 °C. It leaves out currents, rivers and living things. The orange hydrogen ions are drawn far too many: in the real sea there are more than ten thousand carbonate ions for each one of them.</p>',
       ].join(''),
     },
   ],
@@ -78,21 +80,22 @@ export default {
     meaning: 'Brackets denote concentration in moles per litre (M). At 25 °C, pH + pOH always equals 14.',
   },
   tryThis: [
-    'Click “Lemon (2)” or drag the pH pointer from 7 to 2. Watch acid ions jump five powers of ten while base ions drop five.',
-    'Click “Seawater (8.1)” and see how close pure water (7), blood (7.4) and seawater sit near the middle.',
-    'Switch to “Titration” and drag “Base added” from 0 to 50 mL to watch pH leap steeply across 25.0 mL.',
-    'Compare “Strong (HCl)” with “Weak (vinegar)” to see the flat buffer zone near pH 4.74 and the match point at pH 8.7.',
+    'In “pH scale”, drag “pH” from 5 to 2. The cube fills up: one hydrogen ion becomes a thousand.',
+    'Go on to 11. The hydrogen ions are gone, and their opposites, the blue hydroxide ions, fill the cube.',
+    'Choose “Red cabbage”, stir in “Vinegar”, then “Baking soda”. Watch the dye molecule lose two of its hydrogens.',
+    'Choose “Stomach”, press “Swallow an antacid” and wait. The pH jumps up, stays there for a while and sinks again.',
+    'Choose “Sea” and drag “Carbon dioxide in the air” to 800. The sea stays basic, but half of the carbonate for shells is gone.',
   ],
   predict: {
-    question: 'A solution goes from pH 5 to pH 3. How many acid ions does it hold now, compared with before?',
+    question: 'A solution goes from pH 5 to pH 3. How many hydrogen ions does it hold now, compared with before?',
     options: [
       'Only slightly more',
       'About twice as many',
       'About 100 times as many',
     ],
     answer: 2,
-    check: 'Move the “pH (scale mode)” slider from 5 to 3 and watch the “Acid ions (H₃O⁺)” readout.',
-    explain: 'The readout jumps from 1.0 × 10⁻⁵ M to 1.0 × 10⁻³ M, which is 100 times more. Each pH step is a factor of ten, so two steps make ten times ten.',
+    check: 'Choose “pH scale”, drag “pH” from 5 to 3 and read “Hydrogen ions”.',
+    explain: 'The cube held one hydrogen ion at pH 5 and holds 100 at pH 3. Each pH step is a factor of ten, so two steps make ten times ten.',
   },
   quiz: [
     {

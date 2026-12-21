@@ -63,7 +63,9 @@ export default {
       title: 'What the lab leaves out', deeper: true,
       body: [
         '<p>The curves use typical values, not data for any one product. Real steels range from soft wire to hardened tool steel, and heat treatment changes them a lot. The strength of glass depends almost entirely on its surface flaws; about 50 MPa is a practical value for ordinary glass. Rubber’s curve depends on its recipe.</p>',
-        '<p>The lab ignores temperature and how fast the bar is pulled, and it treats rubber as perfectly springy. Stress is worked out on the starting cross-section, as test machines usually report it. So the stress seems to fall during necking, even though the thin neck carries a higher true stress. The bar is drawn to scale, so the tiny stretch of glass is invisible.</p>',
+        '<p>The pull test ignores temperature and how fast the bar is pulled, and it treats rubber as perfectly springy. Stress is worked out on the starting cross-section, as test machines usually report it. So the stress seems to fall during necking, even though the thin neck carries a higher true stress.</p>',
+        '<p>The bar is drawn to scale; the atoms are not. A real bar has billions of layers and many small crystals, and its slips are spread over all of them. The glass is drawn as two flat sheets, while real glass is a network in all directions.</p>',
+        '<p>The number of bends follows a rule of thumb for soft steel (Coffin and Manson). Two real paper clips can easily differ by half. The beam follows the engineers’ bending formulas for one shape, 20 cm wide and 30 cm high, with four bars of 12 mm; two are drawn. Its sag is drawn 25 times too large. How fast rust starts depends on the concrete, the depth of the bars and the weather; the years here are only an example.</p>',
       ].join(''),
     },
   ],
@@ -83,11 +85,11 @@ export default {
     meaning: 'Stress is the pulling force F on each unit of cross-section area A. Strain is the change in length ΔL divided by the starting length L<sub>0</sub>. In the elastic range their ratio is the stiffness E (Young’s modulus).',
   },
   tryThis: [
-    'Look at the steel test already on screen: the curve shoots straight up, then bends over at about 250 MPa, where the steel starts to stretch for good.',
-    'Slide Pull back to 0. The steel bar goes slack and stays longer than 100 mm: “If you let go” shows the permanent stretch.',
+    'The steel bar on screen has been pulled past its springy range. Slide “Pull” back to 0: the atoms have changed places, so the bar stays longer than 100 mm.',
     'Press “Pull to the end”. Past about 15 % the bar thins at one spot, the stress falls, and near 20 % it breaks.',
-    'Choose Glass and pull slowly. It snaps at about 0.07 % stretch — less than a tenth of a millimetre on a 100 mm bar.',
-    'Choose Rubber and pull to the end. It stretches to about seven times its length, and gets much stiffer near the end before it snaps.',
+    'Choose “Glass” and pull slowly. It snaps at about 0.07 % stretch. Then switch off “Tiny scratch in the glass” and pull again: it now takes seventy times the force.',
+    'Show “Paper clip” and change “Bend by” from 90 to 180 degrees. The wire lasts for 5 bends instead of 15.',
+    'Show “Concrete beam” and raise “Weight on the beam” until it breaks. Then switch on “Steel bars inside” and try the same weight again.',
   ],
   predict: {
     question: 'You pull a glass bar 100 mm long until it breaks. How much longer does it get before it snaps?',
@@ -97,7 +99,7 @@ export default {
       'Several times longer, like rubber',
     ],
     answer: 1,
-    check: 'Choose Glass, then move Pull slowly to the right. Watch “A 100 mm bar is now”.',
+    check: 'Choose “Glass”, leave the scratch in and move “Pull” slowly to the right. Read off how long a 100 mm bar is now.',
     explain: 'Glass snaps at about 0.07 % stretch: 100 mm becomes about 100.07 mm. Its atoms are locked by strong bonds, so nothing slides to blunt a growing crack.',
   },
   quiz: [
@@ -137,6 +139,6 @@ export default {
     { title: 'OpenStax Chemistry 2e, 10.5 — The Solid State of Matter', url: 'https://openstax.org/books/chemistry-2e/pages/10-5-the-solid-state-of-matter' },
     { title: 'OpenStax Chemistry 2e, 17.6 — Corrosion', url: 'https://openstax.org/books/chemistry-2e/pages/17-6-corrosion' },
     { title: 'DoITPoMS (University of Cambridge) — Mechanical Testing of Metals', url: 'https://www.doitpoms.ac.uk/tlplib/mechanical_testing_metals/index.php' },
-    { title: 'Polymers (2024) — Tensile properties of vulcanized natural rubber', url: 'https://www.mdpi.com/2073-4360/16/21/2957' },
+    { title: 'Polymers (2024) — Effect of Proteins on the Vulcanized Natural Rubber Crosslinking Network Structure and Mechanical Properties', url: 'https://www.mdpi.com/2073-4360/16/21/2957' },
   ],
 };

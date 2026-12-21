@@ -21,7 +21,7 @@ export default {
       body: [
         '<p>The push or pull between two small charges fades fast with distance. Double the gap between them and the force drops to a quarter. Triple the gap and it falls to a ninth.</p>',
         '<p>Instead of picturing charges reaching across empty space, physicists describe each charge as creating an <span class="term" data-def="The invisible region around a charge where another charge feels a push or pull.">electric field</span> around itself. The field at any spot tells you which way and how hard a tiny positive test charge would be pushed there.</p>',
-        '<p>In the lab above, field lines point away from positive charges and toward negative ones. They crowd tightly where the field is strong and spread out where it is weak.</p>',
+        '<p>In the lab above, under “Two charges”, field lines point away from positive charges and toward negative ones. They crowd tightly where the field is strong and spread out where it is weak.</p>',
       ].join(''),
     },
     {
@@ -50,7 +50,9 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>The lab works in two flat dimensions rather than three, and treats each source charge as fixed unless you drag it. Real charges also push on one another and move unless pinned down, and accelerating charges radiate electromagnetic waves. To keep the simulation smooth when the test charge comes very close to a source charge, the force is softened inside the drawn circle and the test charge is captured on contact rather than shooting off to infinite speed.</p>',
+        '<p>In “Two charges” the red and blue charges are held in place, though real ones would push on each other and move. The test charge does not disturb the field, and it is slowed a little, as if it moved through syrup. Without that it would swing wildly around the charges. Very close to a charge the force is softened.</p>',
+        '<p>“Hair and balloon” follows about 130 hairs instead of 100,000, and each is as thick as a string. The pushes between them are calculated from their charge, but the strength is adjusted so that it looks like a real balloon. “Where they touch” shows electrons only. How charge really changes sides is still being studied. Charged atoms and tiny crumbs of material can move too, and each surface ends up as a patchwork with both kinds of charge.</p>',
+        '<p>The voltages in “Over the carpet” are typical ones. Shoes, floor and moisture change them a lot, and many people end up positive instead of negative. The distance that a spark can jump follows a measured rule for smooth metal balls in dry air. A fingertip gets a spark a little earlier.</p>',
       ].join(''),
     },
   ],
@@ -69,20 +71,21 @@ export default {
     meaning: 'The electric force F between two point charges q₁ and q₂ separated by distance r. Coulomb’s constant k is about 8.99 × 10⁹ N·m²/C²; positive F means repulsion, negative means attraction.',
   },
   tryThis: [
-    'Click “Release test” and watch the ringed test charge speed up in the direction of the green force arrow and curve toward the negative charge.',
-    'Drag the red positive and blue negative charges closer together. Watch the field lines crowd tighter and the force climb.',
-    'Slide “Test charge” below zero so it turns negative. The field stays the same, but the green force arrow flips round.',
-    'Click “Same sign” and look at the calm spot midway between the two positive charges where their fields cancel out.',
+    'Press “Release the test charge”. It runs along the field lines and ends at the negative charge.',
+    'Slide “Test charge” below zero. The field lines stay as they are, but the green arrow flips round.',
+    'Choose “Both positive” and look at the calm spot midway between the charges, where the two pushes cancel.',
+    'Choose “Hair and balloon” and move the balloon from 14 to 80 cm. The hair lets go of it, but the hairs still avoid each other.',
+    'Choose “At the door handle” and find the distance at which 15 thousand volts jump. Then try 3 thousand volts.',
   ],
   predict: {
-    question: 'The ringed test charge sits near a positive and a negative charge. You flip the test charge from positive to negative. What changes?',
+    question: 'The ringed test charge sits near a positive and a negative charge. You change it from positive to negative. What changes?',
     options: [
       'The field lines and the force arrow both flip',
       'Only the green force arrow flips round',
       'Nothing, because the red and blue charges stay put',
     ],
     answer: 1,
-    check: 'Slide “Test charge” from +1 to −1 µC and compare the field lines and the green force arrow.',
+    check: 'Slide “Test charge” from 1 to −1 and compare the field lines and the green arrow.',
     explain: 'The field lines come from the red and blue charges, so they stay exactly the same. A negative test charge feels that same field as a push the opposite way, so only the green force arrow turns round.',
   },
   quiz: [

@@ -51,7 +51,8 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>The lab shows a flat, two-dimensional patch of galaxies expanding at a steady rate. Real space expands in three dimensions, and the expansion rate has not stayed constant: gravity slowed it early on, and dark energy has been speeding it up over the last few billion years.</p>',
+        '<p>“Growing space” follows the measured history of the expansion: gravity slowed it early on, and dark energy has been speeding it up over the last few billion years. But the galaxies are drawn far too large and spread out evenly. Real galaxies form a web of clusters and threads with great empty regions in between. They also needed time to form. In the first hundreds of millions of years there was only gas.</p>',
+        '<p>“The dark sky” draws each star as a patch that you can see. In reality a distant star is an unimaginably small point. The scene also leaves out that stars burn out, and that expansion weakens their light. The map under the picture is not to scale.</p>',
         '<p>Gravity also binds nearby galaxies into groups and clusters. Our Milky Way and Andromeda are actually pulling toward each other right now; cosmic expansion wins out only over much larger distances between galaxy clusters.</p>',
       ].join(''),
     },
@@ -71,20 +72,21 @@ export default {
     meaning: 'A distant galaxy’s recession speed v grows in step with its distance d. The expansion rate H₀ is about 70 km/s per megaparsec (about 3.26 million light-years).',
   },
   tryThis: [
-    'Click any galaxy dot on the sheet to stand on it: all arrows switch to point away from your chosen galaxy.',
-    'Notice that after switching galaxies, every dot on the Speed vs Distance graph still lands on the same straight line.',
-    'Slide Expansion rate from 30 to 120 km/s per Mpc and watch the arrows lengthen and the graph line tilt steeper.',
-    'Press Play (or drag Stretch space) to watch the grid swell and galaxies drift farther apart over time.',
+    'Change “You stand on” to Galaxy A, or click any galaxy. All arrows now point away from your new place.',
+    'Watch the graph while you switch galaxies. The dots still lie on one straight line.',
+    'Press “Play from the start”. The same galaxies begin crowded together and drift apart.',
+    'Switch on “Show a light wave” and drag “Age of the universe”. The wave gets longer and redder as space grows.',
+    'Choose “The dark sky” and drag “Light has been travelling for” to the right. The gaps between the stars fill up.',
   ],
   predict: {
-    question: 'You move from the centre galaxy to a galaxy near the edge of the sheet. Which way will the arrows on the other galaxies point?',
+    question: 'From the Milky Way, all distant galaxies move away. You now jump to Galaxy A, far from here. Which way will the arrows on the other galaxies point?',
     options: [
-      'Back toward the old centre galaxy',
-      'Away from your new home galaxy',
-      'Nowhere: the edge galaxies stand still',
+      'Away from the Milky Way, as before',
+      'Away from Galaxy A, your new place',
+      'Toward Galaxy A, your new place',
     ],
     answer: 1,
-    check: 'Click any galaxy near the edge of the sheet, then look at the arrows and the graph.',
+    check: 'Set “You stand on” to Galaxy A, then look at the arrows and the graph.',
     explain: 'Every arrow flips to point away from your new home, and the dots stay on one straight line. Expansion looks the same from every galaxy, so there is no centre.',
   },
   quiz: [

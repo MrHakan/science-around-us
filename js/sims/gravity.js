@@ -72,7 +72,9 @@ function orbiter(s, { mode, earth, unit, r0, rate, v, tail }) {
   const ghost = s.ball(far ? 0.05 : 0.035, 'muted', { opacity: 0.6 }), vel = s.arrow('accent', { r: 0.022 }), pull = s.arrow('hot', { r: 0.022 }); root.add(ghost, vel, pull); pull.traverse((o) => { if (o.isMesh) { o.material = o.material.clone(); o.material.depthTest = false; o.renderOrder = 5; } }); // drawn on top: it would vanish inside the globe
   const tg = s.label('', () => root.visible && gap.on && [(gx * unit * k + x * unit * k) / 2, (r0 * unit * k + y * unit * k) / 2, 0], { side: 'right', tone: 'hot' }), tn = s.label(far ? 'Moon' : '', () => root.visible && far && [x * unit * k, y * unit * k + 0.17, 0], { side: 'top' }); if (far) s.label('Earth', () => root.visible && [0, -0.3, 0], { side: 'bottom' });
   let x = 0, y = r0, vx = 0, vy = 0, gx = 0, T = 0, state = 'fly', wait = 0, pts = [], k = 1, goal = 1, clock = 1, acc = 0, lastRun = [];
-  const g = () => (far && !p.pull ? 0 : GM);
+  const g = () => (far && !p.pull ? 0 : GM), nearest = () => { const q = g() ? (r0 * v() ** 2) / GM : 9; return q >= 1 ? r0 : (r0 * q) / (2 - q); };
+  // The Moon and its Earth are drawn six times too big: a Moon that will really hit stops where the drawn balls touch.
+  const stop = () => (far && nearest() <= RE ? 6 * RE + 0.075 / unit : RE);
   function fire() {
     if (!far && pts.length > 8) lastRun = pts.slice();
     x = 0; y = r0; vx = v(); vy = 0; gx = 0; T = 0; state = 'fly'; wait = 0; pts = [[0, r0]]; acc = 0;
@@ -86,15 +88,15 @@ function orbiter(s, { mode, earth, unit, r0, rate, v, tail }) {
   return {
     root, fire,
     update(dt) {
-      k += (goal - k) * Math.min(1, dt * 3); earth.scale.setScalar(((far ? (Re * 6) / 1.6 : 1)) * k); ball.scale.setScalar(Math.sqrt(k)); mount.scale.setScalar(k); blast.visible = state === 'hit' && wait < 1.6; if (blast.visible) { blast.position.set(x * unit * k, y * unit * k, 0); blast.scale.setScalar(k * (0.4 + Math.sin(Math.min(Math.PI, wait * 2))) + 0.01); }
+      k += (goal - k) * Math.min(1, dt * 3); earth.scale.setScalar(((far ? (Re * 6) / 1.6 : 1)) * k); ball.scale.setScalar(Math.sqrt(k)); mount.scale.setScalar(k); blast.visible = !far && state === 'hit' && wait < 1.6; if (blast.visible) { blast.position.set(x * unit * k, y * unit * k, 0); blast.scale.setScalar(k * (0.4 + Math.sin(Math.min(Math.PI, wait * 2))) + 0.01); }
       if (state === 'fly') {
         let rest = dt * rate; T += rest;
         while (rest > 0 && state === 'fly') { const h = Math.min(rest, 0.01 * Math.hypot(x, y) / Math.max(400, Math.hypot(vx, vy)), far ? 1800 : 4); rest -= h; // half a kick, a drift, half a kick
           let r = Math.hypot(x, y), a = -g() / r ** 3; vx += (a * x * h) / 2; vy += (a * y * h) / 2; x += vx * h; y += vy * h; r = Math.hypot(x, y); a = -g() / r ** 3; vx += (a * x * h) / 2; vy += (a * y * h) / 2; gx += v() * h;
-          if (r <= RE) { state = 'hit'; x *= RE / r; y *= RE / r; } else if (r * unit * k > 7) state = 'gone';
+          if (r <= stop()) { state = 'hit'; x *= stop() / r; y *= stop() / r; vx = vy = 0; } else if (r * unit * k > 7) state = 'gone';
           if ((acc += h) > tail / 60 * (far ? 200 : 1.4)) { acc = 0; pts.push([x, y]); if (pts.length > N - 2) pts.shift(); }
         }
-      } else if ((wait += dt) > 5) fire();
+      } else if ((wait += dt) > (far ? 9 : 5)) fire();
       const now = at([x, y]); ball.position.set(...now); if (state === 'gone') ball.position.x += wait * 2;
       path.set([...pts.map(at), now].slice(-N)); old.show(!far && lastRun.length > 2); if (!far && lastRun.length > 2) old.set(lastRun.map(at));
       // Where it would be without the Earth, and how far it has fallen from there.
@@ -103,7 +105,7 @@ function orbiter(s, { mode, earth, unit, r0, rate, v, tail }) {
       pull.visible = fly && a > 0; if (pull.visible) { const L = far ? clamp(0.55 * (a / 0.0027), 0.3, 1) : 0.5 * (a / G); pull.set(now, [now[0] - (x / r) * L, now[1] - (y / r) * L, 0]); }
       if ((clock += dt) < 0.1) return; clock = 0;
       const drop = Math.hypot(gx - x, r0 - y) / 1000; tg.set(`fallen ${big(drop > 1000 ? Math.round(drop / 100) * 100 : drop)} km`);
-      s.read('a', `${fmt(sp / 1000, 2)} km/s`); s.read('b', a === 0 ? 'Switched off' : far && a < 0.1 ? `${fmt(a * 1000, 1)} mm/s², 1 / ${fmt(G / a)} of ours` : `${fmt(a, 1)} m/s², ${fmt((100 * a) / (GM / RE / RE))} % of the ground value`);
+      s.read('a', `${fmt(sp / 1000, 2)} km/s`); s.read('b', far && state === 'hit' ? '—' : a === 0 ? 'Switched off' : far && a < 0.1 ? `${fmt(a * 1000, 1)} mm/s², 1 / ${fmt(G / a)} of ours` : `${fmt(a, 1)} m/s², ${fmt((100 * a) / (GM / RE / RE))} % of the ground value`);
       const e = g() ? (r0 * v() ** 2) / GM - 1 : 9, e1 = Math.abs(e), aa = r0 / (1 - e), low = e < 0 ? aa * (1 - e1) : r0, time = 2 * Math.PI * Math.sqrt(aa ** 3 / GM);
       s.read('c', state === 'hit' ? 'It hits the ground' : e >= 1 ? (g() ? 'Fast enough to leave the Earth for good' : 'Straight on, away from the Earth') : low <= RE ? 'Too slow: it will hit the ground' : `${e1 < 0.03 ? 'Round' : 'Oval'} orbit, ${far ? `${fmt(time / DAY)} days` : `${fmt(time / 60)} minutes`}`);
     },

@@ -57,8 +57,10 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>The lab uses single power-law approximations for steady hydrogen-fusing stars. Real very-low-mass and very-high-mass stars follow slightly different exponents, and stars also brighten and swell slowly as they age. Chemical composition shifts exact temperatures and sizes too.</p>',
-        '<p>On screen, star sizes are drawn on a compressed scale so both tiny red dwarfs and giant blue stars remain visible beside the Sun’s reference ring. The spectrum shows an ideal blackbody curve without the narrow dark absorption lines stamped into real starlight by cooler gases in a star’s outer layers.</p>',
+        '<p>In “Light’s journey” the Earth is much too close and too large. The light does not really stay the same on its way out of the Sun. It is swallowed and sent out again countless times, and each time it is split into more and weaker portions. Estimates for the trip range from a hundred thousand to a million years.</p>',
+        '<p>In “In the core” the nuclei meet far too often. A real hydrogen nucleus in the Sun waits billions of years on average before it fuses. Even then it does not get over the repulsion. It slips through, thanks to the rules of the quantum world.</p>',
+        '<p>“The Sun’s life” follows a published computer model. The last stages take only a short time, so the slider stretches them. In “Stardust” one single star makes everything. In reality your atoms come from many stars of different kinds, and some iron comes from exploding white dwarfs.</p>',
+        '<p>“Other stars” uses simple rules for stars that fuse hydrogen steadily. Real stars differ a little, and they brighten and swell as they age. The spectrum is smooth. Real starlight has narrow dark lines in it, made by the gases in the star’s outer layers.</p>',
       ].join(''),
     },
   ],
@@ -77,10 +79,11 @@ export default {
     meaning: 'The peak wavelength λ_peak of a star’s light gets shorter (bluer) as surface temperature T rises. Wien’s constant b is about 2.9 × 10⁻³ m·K.',
   },
   tryThis: [
-    'Start at 1.00 Sun: the peak sits near 500 nm inside the visible rainbow, and the star lasts about 10 billion years.',
-    'Slide Star mass down to 0.2 Suns: the star shrinks, glows red, peaks in the infrared, and lasts hundreds of billions of years.',
-    'Click 10 Suns: surface temperature jumps above 17 000 K, the peak shifts into ultraviolet, and lifetime drops to tens of millions of years.',
-    'Slide all the way to 40 Suns to see a fierce blue giant whose life ends in a supernova and a black hole.',
+    'Follow the dots in “Light’s journey”. They stumble around inside the Sun, and only at the surface do they fly straight.',
+    'Choose “In the core” and set “Temperature” to 2 million °C. The nuclei bounce off each other, and fusion almost stops.',
+    'Choose “The Sun’s life” and drag “Age of the Sun” to the end. Watch Mercury, Venus and Earth.',
+    'Choose “Stardust” and press “Explode the star”. Then switch “Share of each atom” to “By number”.',
+    'Choose “Other stars” and press “10 Suns”, then “Red dwarf”. Compare the colour, the spectrum and the lifetime.',
   ],
   predict: {
     question: 'A star with 10 times the Sun’s mass has 10 times as much fuel. Compared with the Sun, how long will it shine?',
@@ -90,8 +93,8 @@ export default {
       'About as long as the Sun',
     ],
     answer: 1,
-    check: 'Click “10 Suns” and read the Lifetime readout, then click “Sun” to compare.',
-    explain: 'The heavy star has more fuel but shines thousands of times brighter, so it burns through it far faster. It lasts tens of millions of years instead of about 10 billion.',
+    check: 'Press “10 Suns” and read “Time or end”. Then press “The Sun” to compare.',
+    explain: 'The heavy star has more fuel but shines thousands of times brighter, so it uses it up far faster. It lasts tens of millions of years instead of about 10 billion.',
   },
   quiz: [
     {

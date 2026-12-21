@@ -41,7 +41,9 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>The lab treats each bulb as a fixed resistor and gives the battery and connecting wires zero internal resistance. Real incandescent filaments grow much more resistive as they heat up, batteries sag slightly in voltage under heavy current, and home mains supply alternating current that goes back and forth fifty or sixty times a second (reversing direction 100 or 120 times) rather than steady direct current.</p>',
+        '<p>The lab treats each bulb as a fixed resistance and gives the battery and the connecting wires none. The wire in a real old-style bulb resists much more when it is hot, and a battery sags a little when much current flows. The electrons in the lab run visibly fast. Real ones drift less than a millimetre per second.</p>',
+        '<p>In “A house” only four lamps are shown. A real house joins several lamps and sockets to each fuse, but still side by side. Its current goes back and forth 50 or 60 times a second, which the lab slows down.</p>',
+        '<p>In “Bird on a power line” the voltages are those of a common local line, and the resistance of the bird is a rough value. On very high lines the alternating field makes a tiny current flow in the bird even without a second contact. Birds seem to feel it, and they rarely sit there.</p>',
       ].join(''),
     },
   ],
@@ -60,10 +62,11 @@ export default {
     meaning: 'Voltage V (volts) equals current I (amperes) times resistance R (ohms). Electrical power P (watts) equals voltage times current.',
   },
   tryThis: [
-    'In Series mode, compare the current readouts before and after the bulbs: both show the exact same current.',
-    'Switch Wiring to “Parallel” and watch both bulbs jump in brightness because each now gets the full battery voltage.',
-    'Drag Bulb B’s resistance up to 20 Ω in Parallel: Bulb B dims, while Bulb A stays completely unchanged.',
-    'Flip “Switch closed” off (or click the switch on screen) to break the loop and halt the flow everywhere at once.',
+    'Compare the current before and after bulb B. The numbers are exactly the same.',
+    'Switch “Wiring” to “Parallel: two branches”. Both bulbs get much brighter, because each now has the full battery voltage.',
+    'In parallel, raise “Resistance of bulb B” to 20 Ω. B gets dimmer, while A does not change.',
+    'Press “Open or close the switch”. The electrons stop everywhere at once.',
+    'Choose “Bird on a power line” and raise “Current in the wire” to 400 amperes. The feet still differ by only a few thousandths of a volt.',
   ],
   predict: {
     question: 'Two bulbs share one series loop with a battery. Compared with the current flowing into Bulb B, how much current flows out of it?',
@@ -73,8 +76,8 @@ export default {
       'More, because the battery pulls it back harder',
     ],
     answer: 1,
-    check: 'Keep Wiring on “Series”. Compare the current badge on the right-hand wire, before Bulb B, with the badge just after it.',
-    explain: 'Both badges show the same current, and the dots move at the same speed all round the loop. A bulb uses up energy, which becomes light and heat, but never current.',
+    check: 'Keep “Wiring” on “Series: one loop”. Compare the number on the wire before bulb B with the number just after it.',
+    explain: 'Both numbers show the same current, and the dots move at the same speed all round the loop. A bulb uses up energy, which becomes light and heat, but never current.',
   },
   quiz: [
     {

@@ -1,0 +1,60 @@
+export default [
+  {
+    slug: 'why-is-ice-slippery',
+    q: 'Why is ice slippery?',
+    path: ['friction', 'water', 'atoms'],
+    answer: 'The outermost water molecules of ice are not held tightly. Even below zero they roll about and form a thin, loose skin. Sliding warms this skin and makes it still softer. A blade or a shoe glides on it as if on wet marbles.',
+    steps: [
+      { title: 'A skate on a frozen lake', text: 'A skater of 75 kilograms glides over ice at minus 7 degrees. Friction pulls back with only about 15 newtons, as little as the weight of a big bottle of water. On wood or stone it would be many times more.', view: 'ice', set: { mode: 'ice', temp: -7 }, speed: 0.6, hold: 11, memos: [{ at: 'skate', title: 'Hardly any grip', text: 'On the right you see the molecules under the blade.' }] },
+      { title: 'Deep down, all is locked', text: 'Ice is a crystal. Inside it, each water molecule is held by four neighbours and can only tremble in its place. These molecules are drawn in blue. This part is as hard as you would expect of a solid.', view: 'layer', speed: 0.5, hold: 11, memos: [{ at: 'fixed', title: 'Held on all sides', text: 'Each molecule keeps its place.' }] },
+      { title: 'At the top, some are loose', text: 'Molecules at the surface have no neighbours above them. They hang on by fewer bonds, and some come loose, even far below zero. These orange ones roll over the ice, and the blade rolls on them.', speed: 0.7, hold: 12, memos: [{ at: 'layer', title: 'A loose skin', text: 'Only a few molecules thick, but always there.' }] },
+      { title: 'In deep cold, ice is not slippery', text: 'At minus 90 degrees almost nothing is loose. The blade catches on the locked molecules, and friction is more than ten times higher. On ice that cold you could walk as if on a rough floor.', set: { temp: -90 }, speed: 0.6, hold: 11, memos: [{ at: 'blade', title: 'It scrapes', text: 'No loose molecules to roll on.' }] },
+      { title: 'It is not the pressure', text: 'Many books say that the skate melts the ice by pressing on it. But the weight of a skater lowers the melting point by much less than one degree. That cannot explain skating at minus 20. And flat shoes, which hardly press at all, slip as well.', view: 'ice', set: { temp: -20 }, speed: 0.6, hold: 13, memos: [{ at: 'skate', title: 'Far too little', text: 'Pressure alone does not melt cold ice.' }] },
+      { title: 'Rubbing helps, up to a point', text: 'The sliding itself warms the loose skin and makes it run more easily. Researchers still discuss how much this adds. Close to zero there is a new problem: the whole ice gets soft, and the blade ploughs into it. Around minus 7 degrees skating is easiest.', view: 'layer', set: { temp: -1 }, speed: 0.7, hold: 13, memos: [{ at: 'blade', title: 'Sinking in', text: 'Soft ice slows the skate down again.' }] },
+    ],
+    sources: [
+      { title: 'Molecular Insight into the Slipperiness of Ice', by: 'B. Weber et al.', year: 2018, url: 'https://doi.org/10.1021/acs.jpclett.8b01188' },
+      { title: 'Friction on Ice: How Temperature, Pressure, and Speed Control the Slipperiness of Ice', by: 'R. W. Liefferink et al.', year: 2021, url: 'https://doi.org/10.1103/PhysRevX.11.011025' },
+      { title: 'Why Ice Is So Slippery', by: 'S. L. Bore, B. N. J. Persson, H. A. Sveinsson', year: 2026, url: 'https://doi.org/10.1103/9wv5-ypdm' },
+      { title: 'Why Is Ice Slippery?', by: 'R. M. Rosenberg', year: 2005, url: 'https://doi.org/10.1063/1.2169444' },
+    ],
+  },
+  {
+    slug: 'why-do-tyres-have-grooves',
+    q: 'Why do tyres have grooves?',
+    path: ['friction', 'pressure-buoyancy', 'surface-tension'],
+    answer: 'Not for grip on a dry road. The grooves are drains. On a wet road they let the water escape from under the tyre, so that rubber can touch the ground. Without them, a fast car floats up on the water and cannot steer or brake.',
+    steps: [
+      { title: 'Four patches carry the car', text: 'We look up through a road of glass. Only the black part of the tyre touches the ground, a patch about as big as your hand. Four such patches carry, steer and stop the whole car.', view: 'below', set: { mode: 'tyre', speed: 50, depth: 0, tread: 8 }, speed: 0.4, hold: 11, memos: [{ at: 'print', title: 'All the contact there is', text: 'On a dry road the grooves only make it smaller.' }] },
+      { title: 'Now it rains', text: 'Three millimetres of water lie on the road. At 80 kilometres per hour, each front tyre has to push away about 12 litres every second. That is more than a bucket, second after second.', view: 'tyre', set: { speed: 80, depth: 3 }, speed: 0.5, hold: 11, memos: [{ at: 'spray', title: 'Out of the way', text: 'What you see behind a car in the rain.' }] },
+      { title: 'The grooves are drains', text: 'Water is hard to squeeze out in a few thousandths of a second. It needs a way out. The long grooves take it in and lead it to the back, and the small ones lead it to the side. The rubber in between stays on the road.', view: 'below', speed: 0.3, hold: 12, memos: [{ at: 'groove', title: 'Water in the channel', text: 'It flows here, and not under the rubber.' }] },
+      { title: 'A worn, smooth tyre', text: 'Take the grooves away. Now the water has nowhere to go. It pushes in from the front like a wedge and lifts the rubber off the road. Only the rear part of the patch still touches.', set: { tread: 0 }, speed: 0.4, hold: 11, memos: [{ at: 'wedge', title: 'Water under the tyre', text: 'It carries part of the weight now.' }] },
+      { title: 'The car begins to float', text: 'A little faster, and nothing touches any more. The tyre slides on water as a water ski does. This is called aquaplaning. You turn the wheel or brake, and nothing happens.', set: { speed: 100 }, speed: 0.4, hold: 11, memos: [{ at: 'print', title: 'No contact', text: 'Without grip there is no steering and no braking.' }] },
+      { title: 'Slow down, and mind your tyres', text: 'The push of the water grows with the square of the speed. At half the speed it is only a quarter as strong. So slowing down before the puddle helps at once, and deep grooves help too. Racing cars use smooth tyres only when it is dry.', set: { speed: 50, tread: 8 }, speed: 0.4, hold: 12, memos: [{ at: 'print', title: 'Back on the road', text: 'Slower, and with grooves.' }] },
+    ],
+    sources: [
+      { title: 'Phenomena of Pneumatic Tire Hydroplaning', by: 'W. B. Horne, R. C. Dreher (NASA)', year: 1963, url: 'https://ntrs.nasa.gov/citations/19640000612' },
+      { title: 'Effects of Driving Conditions on Tire Hydroplaning Performance', by: 'T. Deng et al.', year: 2025, url: 'https://doi.org/10.3390/lubricants13020076' },
+    ],
+  },
+  {
+    slug: 'how-do-geckos-walk-on-ceilings',
+    q: 'How do geckos walk on ceilings?',
+    path: ['friction', 'atoms', 'electric-charge'],
+    answer: 'With millions of tiny hairs. Their tips are so fine that they get extremely close to the ceiling, and there atoms attract each other. Each pull is tiny, but together they carry the animal. To let go, the gecko tilts the hairs.',
+    steps: [
+      { title: 'Upside down, and in no hurry', text: 'A gecko walks along a glass ceiling. Its feet are dry: no glue, no suction cups, no claws that could hold on to smooth glass. And yet a single toe can carry the whole animal.', view: 'gecko', set: { mode: 'gecko', zoom: 'gecko', angle: 20 }, speed: 0.8, hold: 11, memos: [{ at: 'gecko', title: 'Tokay gecko', text: 'One of the largest geckos, and the best studied.' }] },
+      { title: 'A closer look at a toe', text: 'Under each toe there are soft ridges, and on the ridges grow hairs. Each hair is only a tenth as thick as one of yours. There are about half a million of them on every foot.', view: 'toe', set: { zoom: 'toe' }, speed: 0.6, hold: 11, memos: [{ at: 'pads', title: 'A dense brush', text: 'Drawn here with far fewer hairs.' }] },
+      { title: 'One hair, hundreds of tips', text: 'At its end, each hair splits into hundreds of branches. Every branch ends in a flat tip that is thinner than the waves of light are long. Such soft, fine tips fit closely onto almost any surface.', view: 'hair', set: { zoom: 'hair' }, speed: 0.6, hold: 11, memos: [{ at: 'tips', title: 'As close as it gets', text: 'The tips lie flat on the glass.' }] },
+      { title: 'Atoms that lean on each other', text: 'In every atom, the light negative cloud keeps shifting against the heavy positive core. When two atoms are very close, their clouds shift in step, and that makes them attract each other. It works between all materials, but only over tiny distances.', view: 'atoms', set: { zoom: 'atoms' }, speed: 0.8, hold: 13, memos: [{ at: 'cloud', title: 'Always moving', text: 'Blue: the negative cloud. Red: the positive core.' }] },
+      { title: 'How to let go again', text: 'A foot that sticks this well could be a trap. But the hairs hold only when they lie flat. Above about 30 degrees the tips peel off one after the other, as when you pull off a strip of sticky tape.', view: 'hair', set: { zoom: 'hair', angle: 37 }, speed: 0.6, hold: 12, memos: [{ at: 'stalk', title: 'Steeper', text: 'Now each tip is lifted at its edge.' }] },
+      { title: 'Rolling up the toes', text: 'So the gecko rolls its toes up from the tip, and the foot comes free without any force. It does this many times a second when it runs. Exactly how much electric charge adds to the grip is still being studied.', view: 'toe', set: { zoom: 'toe', angle: 50 }, speed: 0.6, hold: 12, memos: [{ at: 'toes', title: 'Peeled off', text: 'The hairs stand too steep to hold.' }] },
+    ],
+    sources: [
+      { title: 'Adhesive force of a single gecko foot-hair', by: 'K. Autumn et al.', year: 2000, url: 'https://doi.org/10.1038/35015073' },
+      { title: 'Evidence for van der Waals adhesion in gecko setae', by: 'K. Autumn et al.', year: 2002, url: 'https://doi.org/10.1073/pnas.192252799' },
+      { title: 'Evidence for self-cleaning in gecko setae', by: 'W. R. Hansen, K. Autumn', year: 2005, url: 'https://doi.org/10.1073/pnas.0408304102' },
+      { title: 'Role of contact electrification and electrostatic interactions in gecko adhesion', by: 'H. Izadi, K. M. E. Stewart, A. Penlidis', year: 2014, url: 'https://doi.org/10.1098/rsif.2014.0371' },
+    ],
+  },
+];

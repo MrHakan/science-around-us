@@ -1,0 +1,61 @@
+export default [
+  {
+    slug: 'why-does-glass-shatter-but-steel-bends',
+    q: 'Why does glass shatter but steel bends?',
+    path: ['materials', 'bonding', 'atoms'],
+    answer: 'In steel, layers of atoms can slide past each other without letting go, so the metal gives way little by little. In glass every atom is locked in place. The force then crowds together at the tip of some tiny scratch, and one crack runs through the whole piece.',
+    steps: [
+      { title: 'At first, steel is a spring', text: 'A machine pulls on a steel bar. Below you see a few hundred of its atoms, stacked in neat rows. A gentle pull only moves them a hair further apart. Let go, and they return to where they were.', view: 'home', set: { mode: 'pull', kind: 'steel', flaw: true, pull: 4 }, ease: 0, act: 'again', memos: [{ at: 'bar', title: 'A strong spring', text: 'A bar as thick as a finger could carry two small cars like this.' }] },
+      { title: 'Then whole layers slide', text: 'Pull harder. Half a plane of atoms hops one place along, then the next, right through the metal. The atoms get new neighbours but never lose hold. So the bar becomes longer for good, and does not break.', view: 'atoms', set: { pull: 75 }, ease: 8, hold: 14, memos: [{ at: 'slip', title: 'The hop', text: 'Only a few atoms move at a time. That takes far less force than shifting a whole layer.' }] },
+      { title: 'Glass has no layers', text: 'Glass is a frozen jumble of silicon and oxygen atoms. Each one is tied to certain partners in certain directions. There is no smooth plane along which anything could slide.', view: 'atoms', set: { kind: 'glass', flaw: true, pull: 30 }, memos: [{ at: 'locked', title: 'Locked in place', text: 'Sandy colour is silicon, red is oxygen.' }] },
+      { title: 'The scratch takes the strain', text: 'All real glass has scratches, most too small to see. No force can pass across the gap, so it has to squeeze round the tip. The few atoms there, now purple, are pulled much harder than all the others.', view: 'tip', set: { pull: 95 }, ease: 4, hold: 13, memos: [{ at: 'crack', title: 'The tip', text: 'In steel, sliding layers would make this tip blunt. Here nothing gives.' }] },
+      { title: 'One tie breaks, then the next', text: 'When the first tie at the tip snaps, its neighbours must carry its share, and they snap too. The crack speeds up to more than a kilometre per second. The bar had stretched by less than a thousandth of its length.', view: 'home', set: { pull: 100 }, ease: 0.5, hold: 13, memos: [{ at: 'bar', title: 'Shattered', text: 'No warning, no bending first.' }] },
+      { title: 'Glass without a scratch', text: 'The ties themselves are not weak. A freshly drawn glass thread, still without a flaw, carries about seventy times this pull, more than most steel. Touching it is enough to scratch it. Coated threads like these strengthen boats and wind turbine blades.', view: 'atoms', set: { flaw: false, pull: 90 }, hold: 13, memos: [{ at: 'locked', title: 'Strain shared by all', text: 'With no tip, every tie carries the same load.' }] },
+    ],
+    sources: [
+      { title: 'Strength of glass – a fracture mechanics approach', by: 'S. M. Wiederhorn', year: 1974, url: 'https://doi.org/10.6028/nbs.ir.74-485' },
+      { title: 'The Fractography and Crack Patterns of Broken Glass', by: 'R. C. Bradt', year: 2011, url: 'https://doi.org/10.1007/s11668-011-9432-5' },
+      { title: 'Glass Fibre Strength—A Review with Relation to Composite Recycling', by: 'J. L. Thomason et al.', year: 2016, url: 'https://doi.org/10.3390/fib4020018' },
+      { title: 'University Physics Vol. 1, section 12.4: Elasticity and Plasticity', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-1/pages/12-4-elasticity-and-plasticity' },
+    ],
+  },
+  {
+    slug: 'why-does-a-bent-paper-clip-snap',
+    q: 'Why does a paper clip snap when you bend it back and forth?',
+    path: ['materials', 'energy'],
+    answer: 'Each bend makes layers of atoms slide, and bending back never puts them exactly where they were. The slips pile up into small steps on the surface. There a crack starts and creeps inwards with every bend, until the last bit of metal tears.',
+    steps: [
+      { title: 'A dozen bends and it breaks', text: 'One bend does no harm, that is how a paper clip gets its shape. Yet bend the same spot to and fro and it soon gives up. The wire is held in a vice here so that you can watch the spot.', view: 'clip', set: { mode: 'clip', angle: 90, used: 0, bend: true }, act: 'again', hold: 11, memos: [{ at: 'hinge', title: 'Pulled, then squeezed', text: 'A sharp bend makes the outer side about a quarter longer. Bending back squeezes it again.' }] },
+      { title: 'Inside, layers slip', text: 'Here is that spot cut open. The metal is a patchwork of tiny crystals. When the wire bends, layers of atoms slide inside them, first near the surface, where the stretch is greatest. The dark lines mark the slips.', view: 'grains', set: { bend: false, used: 50 }, ease: 5, hold: 13, memos: [{ at: 'grain', title: 'One small crystal', text: 'Its layers point their own way, so its lines do too.' }] },
+      { title: 'It gets harder, and warm', text: 'Slips get in one another’s way and tangle, so the bend becomes stiffer. Most of your work turns into heat. After quick bending, the spot is clearly warm: hold it to your lip, carefully, and feel it.', view: 'wire', set: { used: 0, bend: true }, act: 'again', hold: 13, memos: [{ at: 'hinge', title: 'Warm metal', text: 'The model expects some 15 to 20 °C more than the rest of the wire.' }] },
+      { title: 'A crack opens at the surface', text: 'Layers never slide back exactly the way they came. Little by little they leave steps and notches on the surface, far too fine to see. In one of them a crack opens. Each stretch pulls it a bit deeper.', view: 'grains', set: { bend: false, used: 80 }, ease: 5, hold: 14, memos: [{ at: 'surface', title: 'It starts here', text: 'Outside, where the metal is stretched most.' }, { at: 'inside', title: 'The tip', text: 'Moves on a little with every bend.' }] },
+      { title: 'Snap', text: 'Less and less metal is left to hold the wire together. Then one last bend is too much, and the rest tears at once. Engineers call this fatigue, although the metal is not tired: it is cracked.', view: 'clip', set: { used: 90, bend: true }, ease: 1, hold: 11, memos: [{ at: 'broken', title: 'A rough, dull end', text: 'Look at a broken clip with a magnifying glass.' }] },
+      { title: 'Small bends count too', text: 'Bend by only 30 degrees and the wire lasts for about ninety bends instead of fifteen. Tiny flexing, millions of times, can crack aircraft wings, bridges and axles. That is why they are checked for cracks at fixed times.', view: 'clip', set: { angle: 30, used: 0, bend: true }, act: 'again', hold: 13, memos: [{ at: 'hinge', title: 'A gentle bend', text: 'Less slipping each time, so the damage adds up slowly.' }] },
+    ],
+    sources: [
+      { title: 'Role of Persistent Slip Bands and Persistent Slip Markings in Fatigue Crack Initiation in Polycrystals', by: 'J. Polák', year: 2023, url: 'https://doi.org/10.3390/cryst13020220' },
+      { title: 'High-Cycle, Low-Cycle, Extremely Low-Cycle Fatigue and Monotonic Fracture Behaviors of Low-Carbon Steel and Its Welded Joint', by: 'Y. Kim, W. Hwang', year: 2019, url: 'https://doi.org/10.3390/ma12244111' },
+      { title: 'Fatigue crack initiation and growth in a 35CrMo4 steel investigated by infrared thermography', by: 'O. Plekhov et al.', year: 2005, url: 'https://doi.org/10.1111/j.1460-2695.2005.00856.x' },
+    ],
+  },
+  {
+    slug: 'why-is-concrete-full-of-steel',
+    q: 'Why is concrete full of steel bars?',
+    path: ['materials', 'forces-motion', 'redox'],
+    answer: 'Concrete is like stone: you can hardly crush it, but it tears easily. A beam that carries weight is squeezed along the top and pulled apart along the bottom. Steel bars near the bottom take over the pull, so the concrete only has to do what it is good at.',
+    steps: [
+      { title: 'A beam always sags a little', text: 'One tonne rests on a concrete beam a little longer than a door is high. It sags by a fifth of a millimetre, drawn 25 times larger here. That is enough to squeeze the upper side and stretch the lower one.', view: 'beam', set: { mode: 'beam', bars: false, years: 0, load: 1 }, act: 'again', memos: [{ at: 'upper', title: 'Squeezed', text: 'Blue. Concrete stands this very well.' }, { at: 'under', title: 'Pulled', text: 'Red. Concrete is about ten times weaker here.' }] },
+      { title: 'Plain concrete breaks suddenly', text: 'Add half a tonne more. The lower side tears, and with nothing to stop it the crack runs up through the beam at once. The upper side was still far from being crushed.', view: 'middle', set: { load: 1.6 }, ease: 2, memos: [{ at: 'gap', title: 'It starts at the bottom', text: 'Halfway between the supports the pull is greatest.' }] },
+      { title: 'Put steel where the pull is', text: 'Now steel bars lie near the lower side. They were in the mould before the wet concrete was poured in, and it set hard around their ribs. Heat makes both swell by nearly the same amount, so they do not tear apart in summer.', view: 'bars', set: { bars: true, load: 1 }, memos: [{ at: 'steel', title: 'Steel bar', text: 'Real bars are ribbed so they cannot slip out. The front of the beam is cut away to show it.' }] },
+      { title: 'Five times the weight', text: 'Eight tonnes, and it holds. The concrete below still cracks, but the cracks stay as thin as a hair because steel bridges them. Fine cracks in a concrete ceiling are normal for this reason.', view: 'beam', set: { load: 8 }, ease: 4, hold: 13, memos: [{ at: 'split', title: 'Hairline cracks', text: 'The steel carries the pull across them.' }] },
+      { title: 'It warns before it fails', text: 'Load it with ten tonnes and the steel begins to stretch like the bar in the pull test. The beam sags deeply and cracks gape open, but it does not drop. People have time to get out.', view: 'middle', set: { load: 10 }, ease: 3, memos: [{ at: 'split', title: 'Wide open', text: 'A sign that nobody can miss.' }] },
+      { title: 'Rust is the enemy inside', text: 'Fresh concrete protects steel, because it is strongly alkaline, the opposite of sour. Rain, air and road salt slowly end that. Rust takes up two to six times the space of the iron it came from, and bursts the concrete from within.', view: 'bars', set: { load: 4, years: 45 }, ease: 6, hold: 14, memos: [{ at: 'rust', title: 'Rusty bar', text: 'Brown stains and broken corners on old bridges show the same thing.' }] },
+    ],
+    sources: [
+      { title: 'Carbonation and Corrosion Problems in Reinforced Concrete Structures', by: 'A. F. Al Fuhaid, A. Niaz', year: 2022, url: 'https://doi.org/10.3390/buildings12050586' },
+      { title: 'The Phenomenon of Cracking in Cement Concretes and Reinforced Concrete Structures', by: 'G. L. Golewski', year: 2023, url: 'https://doi.org/10.3390/buildings13030765' },
+      { title: 'Challenges and opportunities in corrosion of steel in concrete', by: 'U. M. Angst', year: 2018, url: 'https://doi.org/10.1617/s11527-017-1131-6' },
+      { title: 'College Physics 2e, section 5.3: Elasticity: Stress and Strain', by: 'OpenStax', url: 'https://openstax.org/books/college-physics-2e/pages/5-3-elasticity-stress-and-strain' },
+    ],
+  },
+];

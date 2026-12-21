@@ -1,0 +1,60 @@
+export default [
+  {
+    slug: 'how-does-a-solar-panel-work',
+    q: 'How does a solar panel make electricity?',
+    path: ['semiconductors', 'light-color', 'circuits'],
+    answer: 'Light knocks electrons loose inside a thin slice of silicon. The slice has two layers with a border between them that lets electrons pass in one direction only. They gather on the front, and the only way back is through a wire. On that way they do work, for example in a lamp.',
+    steps: [
+      { title: 'A slice that turns light into current', text: 'This is a solar cell, cut open and drawn very thick. A real one is about as thin as a sheet or two of paper. Light falls in at the top, and a lamp lights up. Nothing moves and nothing burns.', view: 'home', set: { mode: 'cell', light: 100, ray: 'sun' }, memos: [{ at: 'load', title: 'Lamp', text: 'It runs on light from the Sun.' }] },
+      { title: 'Light kicks an electron loose', text: 'Sunlight comes in packets. When silicon swallows one, an electron there is torn from its place. It can now move. Behind it stays an empty place, drawn in brown, that can wander too.', view: 'cut', speed: 0.6, hold: 13, memos: [{ at: 'freed', title: 'A free electron', text: 'One packet of light, one electron.' }] },
+      { title: 'A pinch of another atom', text: 'Left alone, the electron would soon fall back into an empty place. So the slice gets two layers. The upper one contains a little phosphorus, which brings an extra electron. The lower one contains boron, which lacks one.', view: 'crystal', set: { mode: 'crystal', dope: 'P' }, ease: 0, hold: 14, memos: [{ at: 'foreign', title: 'Phosphorus', text: 'Holds four neighbours, has five electrons.' }, { at: 'spare', title: 'One left over', text: 'It wanders through the crystal.' }] },
+      { title: 'A border with one direction', text: 'Where the two layers meet, a border forms. An electron that reaches it from below is swept up. It cannot come back down. The empty places go the other way.', view: 'cut', set: { mode: 'cell' }, ease: 0, speed: 0.6, hold: 13, memos: [{ at: 'border', title: 'One-way border', text: 'Electrons up, empty places down.' }] },
+      { title: 'The long way home', text: 'Now there are too many electrons at the top and too few at the bottom. They want to get back, and the wire is the only road. So they flow through the lamp and return at the bottom. None is used up.', view: 'home', hold: 13, memos: [{ at: 'finger', title: 'Metal finger', text: 'Collects electrons and lets most of the light past.' }, { at: 'load', title: 'Work on the way', text: 'Here the electrons give their energy away.' }] },
+      { title: 'Not every ray counts', text: 'Heat rays are light too, but their packets are too small to free an electron. They pass right through. Blue packets are bigger than needed, and the rest turns into heat. So a good panel makes electricity from about a fifth of the sunlight.', set: { ray: 'heat' }, hold: 15, memos: [{ at: 'load', title: 'Dark', text: 'Plenty of rays, but no current.' }] },
+    ],
+    sources: [
+      { title: 'Introduction to semiconductor processing: Fabrication and characterization of p-n junction silicon solar cells', by: 'R. P. Smith et al.', year: 2018, url: 'https://doi.org/10.1119/1.5046424' },
+      { title: 'Charge Carrier Separation in Solar Cells', by: 'U. Würfel, A. Cuevas, P. Würfel', year: 2015, url: 'https://doi.org/10.1109/jphotov.2014.2363550' },
+      { title: 'University Physics Volume 3, section 9.7: Semiconductor Devices', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-3/pages/9-7-semiconductor-devices' },
+      { title: 'Photovoltaics Report', by: 'Fraunhofer Institute for Solar Energy Systems', url: 'https://www.ise.fraunhofer.de/en/publications/studies/photovoltaics-report.html' },
+    ],
+  },
+  {
+    slug: 'why-do-led-lamps-stay-cool',
+    q: 'Why does an LED use so much less power than an old bulb?',
+    path: ['semiconductors', 'quantum', 'home-electricity'],
+    answer: 'An old bulb makes light by heating a wire until it glows. About 95 % of its power leaves as heat. In an LED, electrons fall across a fixed energy gap in a crystal, and each fall can make one packet of visible light. No hot wire is needed, so the same light takes about 8 watts instead of 60.',
+    steps: [
+      { title: 'Same light, different bill', text: 'Both lamps give the same amount of light, enough for a small room. The old bulb needs 60 watts for it. The LED needs about 8. The cubes show where the power goes, one cube for each watt.', view: 'lamps', set: { mode: 'lamps', lumen: 800 }, hold: 12, memos: [{ at: 'old', title: 'Old bulb', text: '60 watts in, about 3 watts of visible light out.' }, { at: 'cold', title: 'LED', text: '8 watts in, 2 to 3 watts of light out.' }] },
+      { title: 'Light from heat', text: 'In the old bulb, current heats a thin wire to about 2,400 °C. Something that hot glows in every kind of ray. Most of them are heat rays, drawn in dark red. Only a small part is light that we can see.', hold: 13, memos: [{ at: 'old', title: 'A tiny heater', text: 'The light is only a by-product.' }] },
+      { title: 'Light from a fall', text: 'An LED takes a different way. Its crystal has two energy floors. The battery pushes free electrons in on the upper floor and empty places on the lower one. Where they meet, an electron drops down, and the energy leaves as light.', view: 'led', set: { mode: 'led', colour: 'red', way: 'on' }, ease: 0, speed: 0.6, hold: 15, memos: [{ at: 'fall', title: 'The fall', text: 'One electron, one packet of light.' }] },
+      { title: 'The height sets the colour', text: 'Every electron falls from the same height, so all the light has nearly one colour. In red LEDs the floors are close together. For blue they must be further apart. A crystal that can do this well was only made in the 1990s.', set: { colour: 'blue' }, hold: 14, memos: [{ at: 'gap', title: 'Higher fall', text: 'More energy in each packet: blue.' }] },
+      { title: 'White from blue and yellow', text: 'White light needs many colours. So a blue LED gets a cover of yellow powder. The powder swallows some of the blue light and gives back yellow. Mixed together, it looks white. Hardly any energy goes into rays we cannot see.', set: { colour: 'white' }, hold: 14, memos: [{ at: 'powder', title: 'Glowing powder', text: 'It turns part of the blue into yellow.' }] },
+      { title: 'Cool, but not cold', text: 'Not every fall makes light, and not all light finds its way out. The rest warms the chip. That is why the foot of an LED lamp feels warm. It never comes near the heat of a glowing wire, which can burn your fingers.', view: 'lamps', set: { mode: 'lamps' }, ease: 0, hold: 13, memos: [{ at: 'cold', title: 'Metal inside', text: 'Leads the heat away, because heat wears out the chip.' }] },
+    ],
+    sources: [
+      { title: 'LED lighting efficacy: Status and directions', by: 'P. M. Pattison, M. Hansen, J. Y. Tsao', year: 2017, url: 'https://doi.org/10.1016/j.crhy.2017.10.013' },
+      { title: 'Invention, development, and status of the blue light-emitting diode, the enabler of solid-state lighting', by: 'D. Feezell, S. Nakamura', year: 2018, url: 'https://doi.org/10.1016/j.crhy.2017.12.001' },
+      { title: 'Learn About LED Lighting', by: 'ENERGY STAR', url: 'https://www.energystar.gov/products/learn-about-led-lighting' },
+    ],
+  },
+  {
+    slug: 'how-does-a-chip-count',
+    q: 'How can a slice of silicon do sums?',
+    path: ['semiconductors', 'circuits'],
+    answer: 'A chip is covered with tiny switches that are turned on and off by electricity instead of a finger. On stands for 1, off for 0. A few dozen switches, wired so that they control each other, can add one column of a sum and pass on the carry. A chip has billions of them.',
+    steps: [
+      { title: 'A switch without a finger', text: 'This is one transistor, enlarged several million times. Electrons wait in the two blue corners. Between them lies silicon with too few electrons. No current gets through, and the lamp is dark.', view: 'transistor', set: { mode: 'transistor', gate: false }, memos: [{ at: 'source', title: 'Electrons wait here', text: 'The way to the other side is blocked.' }] },
+      { title: 'Voltage opens the way', text: 'Now a voltage makes the metal plate on top positive. It pulls electrons towards itself, and they form a thin bridge just below. Current flows. So one wire decides whether another wire carries current.', set: { gate: true }, hold: 13, memos: [{ at: 'channel', title: 'Bridge of electrons', text: 'It is there only while the plate is charged.' }] },
+      { title: 'Numbers from on and off', text: 'With lamps that are on or off you can write any number. The places are worth 1, 2, 4 and so on instead of 1, 10, 100. Here the first number is 5: a four, no two, and a one.', view: 'adder', set: { mode: 'adder', a: 5, b: 0 }, ease: 0, hold: 13, memos: [{ at: 'inputs', title: '5 is written 101', text: '4 + 0 + 1' }] },
+      { title: 'Adding one column', text: 'Now 1 + 1. The answer is 2, but one lamp cannot show a 2. So this column writes 0 and passes a 1 to the next, as you do on paper with 5 + 5. The switches in the tile are wired so that exactly this happens.', view: 'column', set: { a: 1, b: 1 }, hold: 15, memos: [{ at: 'tile', title: '28 switches', text: 'Half of them on, half off, for every sum.' }, { at: 'carry', title: 'Carry', text: 'It turns switches in the next column.' }] },
+      { title: 'The carry runs on', text: '3 + 5 is a hard one: every column passes on a 1. The carry runs from right to left, and at the end only the lamp worth 8 is lit. In a real chip this takes a small part of a billionth of a second.', view: 'adder', set: { a: 3, b: 5 }, hold: 14, memos: [{ at: 'sum', title: 'The answer: 8', text: 'Written 1000 in ones and zeros.' }] },
+      { title: 'Billions of switches', text: 'Everything else is built on this. To multiply is to add many times. Letters, pictures and sounds are stored as numbers. The chip in a phone has more than ten billion of these switches on a slice the size of a fingernail.', hold: 13, memos: [{ at: 'tile', title: 'In a real chip', text: 'Thousands of such tiles would fit on the tip of a hair.' }] },
+    ],
+    sources: [
+      { title: 'University Physics Volume 3, section 9.7: Semiconductor Devices', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-3/pages/9-7-semiconductor-devices' },
+      { title: 'Low Power NAND Gate–based Half and Full Adder / Subtractor Using CMOS Technique', by: 'A. A. Beltran Jr. et al.', year: 2021, url: 'https://doi.org/10.18196/jrc.2487' },
+      { title: 'The State of the Transistor in 3 Charts', by: 'S. K. Moore, IEEE Spectrum', year: 2022, url: 'https://spectrum.ieee.org/transistor-density' },
+    ],
+  },
+];

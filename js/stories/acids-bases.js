@@ -1,0 +1,60 @@
+export default [
+  {
+    slug: 'how-does-an-antacid-calm-heartburn',
+    q: 'How does an antacid calm heartburn?',
+    path: ['acids-bases', 'digestion', 'reactions'],
+    answer: 'An antacid catches the acid. Your stomach is full of hydrogen ions, and when they splash up into the gullet they burn. Many tablets are chalk. Chalk takes up hydrogen ions and turns them into water, with some fizz. What comes up then hardly burns, until the stomach has made new acid.',
+    steps: [
+      { title: 'Acid on purpose', text: 'Your stomach makes strong acid, even sourer than lemon juice. The orange dots are hydrogen ions. They are what makes an acid an acid. Here they help to digest your food and kill germs.', view: 'stomach', set: { mode: 'stomach', valve: true }, memos: [{ at: 'acid', title: 'Hydrogen ions', text: 'A layer of slime keeps them away from the stomach wall.' }, { at: 'valve', title: 'The valve', text: 'A ring of muscle keeps the acid down.' }] },
+      { title: 'When the valve lets go', text: 'Sometimes the ring of muscle opens at the wrong moment, for example after a big meal. Acid rises into the gullet. The gullet has no thick slime to protect it, and it hurts.', view: 'gullet', set: { valve: false }, memos: [{ at: 'burn', title: 'Heartburn', text: 'It burns behind the breastbone, but it has nothing to do with your heart.' }] },
+      { title: 'Down goes the tablet', text: 'Many antacids are made of chalk, the stuff of eggshells and seashells. The tablet falls into the acid and starts to fizz. Within minutes most of the orange dots are gone.', view: 'stomach', act: 'tablet', hold: 9, memos: [{ at: 'tablet', title: 'Half a gram of chalk', text: 'Its chemical name is calcium carbonate.' }] },
+      { title: 'Chalk catches the ions', text: 'Look closer. Two hydrogen ions jump onto one piece of chalk. It breaks up into water and carbon dioxide, and calcium is left over. The ions are now part of ordinary water.', view: 'react', act: 'again', hold: 10, memos: [{ at: 'grab', title: 'From acid to water', text: 'Bound in water, hydrogen no longer burns.' }] },
+      { title: 'It still splashes, but gently', text: 'The tablet does not close the valve. Liquid can still come up. But it now holds about fifty times fewer hydrogen ions, so it hardly burns. The carbon dioxide leaves as a burp.', view: 'gullet', hold: 10, memos: [{ at: 'valve', title: 'Still open', text: 'The tablet treats the acid, not the valve.' }] },
+      { title: 'The stomach makes more', text: 'After about an hour the chalk is used up, and the stomach has made new acid. So a tablet is good for quick relief. If heartburn comes back every week, ask a doctor to look for the cause.', view: 'stomach', speed: 5, hold: 13, memos: [{ at: 'acid', title: 'Acid again', text: 'Other medicines slow down the making of acid, and work for much longer.' }] },
+    ],
+    sources: [
+      { title: 'Onset of acid-neutralizing action of a calcium/magnesium carbonate-based antacid using an artificial stomach model: an in vitro evaluation', by: 'M. Voropaiev, D. Nock', year: 2021, url: 'https://doi.org/10.1186/s12876-021-01687-8' },
+      { title: 'Evaluation of acid neutralizing and buffering capacities of selected antacids in Ghana', by: 'I. Ayensu et al.', year: 2020, url: 'https://doi.org/10.1016/j.sciaf.2020.e00347' },
+      { title: 'Chemistry 2e, section 4.2: Classifying Chemical Reactions', by: 'OpenStax', url: 'https://openstax.org/books/chemistry-2e/pages/4-2-classifying-chemical-reactions' },
+    ],
+  },
+  {
+    slug: 'why-is-the-sea-turning-more-acidic',
+    q: 'Why is the sea turning more acidic?',
+    path: ['acids-bases', 'ocean', 'greenhouse'],
+    answer: 'Because it takes up part of the carbon dioxide we release. In water, this gas sets hydrogen ions free, and hydrogen ions are what makes things acidic. The sea is still slightly basic, not sour. But it holds 30 to 40 percent more hydrogen ions than 200 years ago, and they use up what corals need.',
+    steps: [
+      { title: 'The sea breathes too', text: 'This is a piece of sea before there were factories. Carbon dioxide from the air dissolves in the water, and some of it comes back out. Both ways are in balance.', view: 'sea', set: { mode: 'sea', co2: 280 }, memos: [{ at: 'air', title: 'Carbon dioxide', text: 'One black carbon atom with two red oxygen atoms.' }] },
+      { title: 'More gas in the air', text: 'Then people began to burn coal, oil and gas. The air now holds half as much carbon dioxide again as before. About a quarter of all we release goes into the sea.', set: { co2: 425 }, ease: 5, hold: 11, memos: [{ at: 'air', title: 'Crowded', text: 'More gas above the water means that more of it goes in.' }] },
+      { title: 'What the gas does in water', text: 'Carbon dioxide joins with water, and a hydrogen ion comes loose. That is the orange dot. Mostly it does not stay free for long: it is caught by a carbonate ion.', view: 'drop', act: 'again', hold: 10, memos: [{ at: 'hion', title: 'A hydrogen ion', text: 'The more of these stay free, the more acidic the water.' }] },
+      { title: 'More acidic, but not sour', text: 'The pH of the sea has dropped from about 8.2 to less than 8.1. Water below 7 would be acidic, so the sea is still basic. But on this scale small steps are big: there are 30 to 40 percent more hydrogen ions.', view: 'sea', hold: 13, memos: [{ at: 'hion', title: 'More orange dots', text: 'We draw far too many of them, but the increase is right.' }] },
+      { title: 'Building material runs short', text: 'Corals and mussels build with calcium and carbonate. Each carbonate that has caught a hydrogen ion is lost to them. So there is less to build with, and growing a skeleton costs more effort.', view: 'coral', hold: 12, memos: [{ at: 'carbonate', title: 'Carbonate', text: 'One carbon and three oxygen atoms. About a quarter of it is already gone.' }, { at: 'coral', title: 'A coral at work', text: 'It adds carbonate to its branches, piece by piece.' }] },
+      { title: 'It depends on us', text: 'If the air reached 800 ppm, half of the carbonate would be gone. The change follows the gas in the air, so every tonne we do not release helps. Undoing it takes the sea many thousands of years.', view: 'sea', set: { co2: 800 }, ease: 5, hold: 12, memos: [{ at: 'shell', title: 'Mussels', text: 'Young shellfish are hit hardest, when they build their first shell.' }] },
+    ],
+    sources: [
+      { title: 'Surface ocean pH and buffer capacity: past, present and future', by: 'L.-Q. Jiang et al.', year: 2019, url: 'https://doi.org/10.1038/s41598-019-55039-4' },
+      { title: 'The Impacts of Ocean Acidification on Marine Ecosystems and Reliant Human Communities', by: 'S. C. Doney et al.', year: 2020, url: 'https://doi.org/10.1146/annurev-environ-012320-083019' },
+      { title: 'Impacts of ocean acidification on marine fauna and ecosystem processes', by: 'V. J. Fabry et al.', year: 2008, url: 'https://doi.org/10.1093/icesjms/fsn048' },
+      { title: 'Global Carbon Budget 2023', by: 'P. Friedlingstein et al.', year: 2023, url: 'https://doi.org/10.5194/essd-15-5301-2023' },
+    ],
+  },
+  {
+    slug: 'why-does-red-cabbage-change-colour',
+    q: 'Why does red cabbage change colour in the pan?',
+    path: ['acids-bases', 'cooking', 'light-color'],
+    answer: 'Its dye reacts to acid. The dye molecule can hold on to hydrogen ions or let them go, and with each one its colour changes. With vinegar or apple it holds all of them and looks red. In plain water it loses one and turns violet. With baking soda it loses two and turns blue.',
+    steps: [
+      { title: 'Violet in the pan', text: 'Slice a red cabbage and cook it in plain water. The heat breaks its cells open, and the dye leaks out. The cabbage is more violet than red.', view: 'pan', set: { mode: 'pan', add: 'none' }, memos: [{ at: 'pan', title: 'The dye leaks out', text: 'In the leaf it sits in tiny bags inside the cells.' }] },
+      { title: 'Meet the dye', text: 'This is one molecule of the dye. It swallows some of the light that falls on it. What it leaves over is the colour you see. Here it swallows mostly green, so violet is left.', view: 'dye', memos: [{ at: 'dye', title: 'An anthocyanin', text: 'Its relatives colour blueberries, cherries and many flowers.' }] },
+      { title: 'A splash of vinegar', text: 'Now add vinegar, or a sour apple as many cooks do. Within seconds the whole pan turns red. No dye was added. The same molecules have a new colour.', view: 'pan', set: { add: 'acid' }, hold: 9, memos: [{ at: 'strips', title: 'Red cabbage at last', text: 'Now it deserves its name.' }] },
+      { title: 'One small ion does it', text: 'Vinegar is an acid: it brings along many hydrogen ions, the orange dots. One of them has settled at the edge of the dye. That is enough to shift the light it swallows.', view: 'dye', hold: 11, memos: [{ at: 'lost', title: 'Caught', text: 'With all its hydrogens in place, the dye is red.' }] },
+      { title: 'Baking soda turns it blue', text: 'Baking soda does the opposite. It takes hydrogen ions away, and the dye loses two. Now it swallows yellow and orange light, and blue is left over. You can still eat it, but it looks odd.', view: 'dye', set: { add: 'soda' }, hold: 12, memos: [{ at: 'lost', title: 'A hydrogen leaves', text: 'Add vinegar and it comes back, and so does the red.' }] },
+      { title: 'A measuring tool from the kitchen', text: 'So the colour tells you how acidic something is. Chemists call such a dye an indicator. Pour some cabbage juice into clear drinks or soapy water and compare it with this row.', view: 'home', set: { mode: 'scale', pH: 8.5 }, hold: 11, memos: [{ at: 'glass', title: 'Baking soda in water', text: 'Slightly basic, so the juice turns blue.' }] },
+    ],
+    sources: [
+      { title: 'Application of Red Cabbage Anthocyanins as pH-Sensitive Pigments in Smart Food Packaging and Sensors', by: 'R. Abedi-Firoozjah et al.', year: 2022, url: 'https://doi.org/10.3390/polym14081629' },
+      { title: 'Synthesis of Intelligent pH Indicative Films from Chitosan/Poly(vinyl alcohol)/Anthocyanin Extracted from Red Cabbage', by: 'T.-V. Vo et al.', year: 2019, url: 'https://doi.org/10.3390/polym11071088' },
+      { title: 'Chemistry 2e, section 14.2: pH and pOH', by: 'OpenStax', url: 'https://openstax.org/books/chemistry-2e/pages/14-2-ph-and-poh' },
+    ],
+  },
+];

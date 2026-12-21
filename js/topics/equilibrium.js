@@ -55,7 +55,7 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>The model uses a simple one-to-one conversion (A ⇌ B), so pressure and container volume do not shift the balance as they do when the number of gas molecules changes (such as four gas molecules becoming two in the Haber process). It also chooses a moderate heat of reaction (−8 kJ/mol) and fast rate constants so the system settles within seconds using about a hundred particles, which adds small random fluctuations around <em>K</em> that would vanish in a real flask of 10<sup>23</sup> molecules.</p>',
+        '<p>The brown gas follows its real balance between pairs and singles, but we show only about a hundred molecules, so the numbers keep wobbling. In a real flask with 10<sup>23</sup> of them you would see no wobble at all. Real gas also splits and pairs up thousands of times faster.</p><p>In the bottle, one second stands for six minutes, and the molecules are drawn far too large. Real drinks lose their gas faster or slower depending on the shape of the glass, on dust and on shaking. A part of the dissolved gas turns into carbonic acid, which we leave out.</p><p>The ammonia plant uses a formula for ideal gases and one typical speed for the catalyst. Real plants pass the gas over several beds of iron with cooling in between, and they make the hydrogen on the spot, mostly from natural gas.</p>',
       ].join(''),
     },
   ],
@@ -74,21 +74,22 @@ export default {
     meaning: 'At equilibrium, the ratio of product to reactant concentration equals the ratio of the forward and reverse rate constants k<sub>f</sub> and k<sub>r</sub>.',
   },
   tryThis: [
-    'Wait a few seconds at 27 °C until the two lines flatten out. Particles keep flashing both ways while both speed arrows match.',
-    'Click “Add A (+30)” and watch the dot drop below the target line; extra A turns into B until balance returns.',
-    'Click “Remove B (−30)” to see how taking product out pulls more A into B — the strategy used in ammonia factories.',
-    'Raise Temperature toward 227 °C (500 K). Both speeds rise, yet the target ratio K drops below 1 so the mix shifts back toward A.',
+    'Wait until the two curves run level. Then watch the cylinder: molecules keep pairing up and splitting, although the numbers hardly change.',
+    'Drag “Temperature” up to 90 °C. The gas turns deep brown, because heat splits the pairs.',
+    'Drag “Room for the gas” down to 25 %. The brown singles are crowded together and pair up more often.',
+    'Choose “Fizzy drink” and switch “Cap on” off. The arrow for the returning gas shrinks to almost nothing.',
+    'Choose “Fertiliser from air” and look for the reactor temperature that makes the most ammonia per round.',
   ],
   predict: {
-    question: 'The box starts with mostly A. You wait until the amounts of A and B stop changing. What are the molecules doing then?',
+    question: 'The cylinder starts with pairs only. You wait until the numbers of singles and pairs stop changing. What are the molecules doing then?',
     options: [
       'They have stopped reacting altogether',
-      'They keep flipping both ways at equal speeds',
-      'They have split into exactly half A, half B',
+      'They keep splitting and pairing at equal speeds',
+      'They have settled at exactly half singles, half pairs',
     ],
     answer: 1,
-    check: 'Press “Restart (mostly A)”, wait until both graph lines flatten, then watch the flashing particles and the “Forward / reverse” readout.',
-    explain: 'Particles keep flashing as they flip, and the forward and reverse speeds stay about equal. The mix settles at about two B for every A, not half and half, because the target ratio K is 2 at 27 °C.',
+    check: 'Choose “Both ways”, press “Start again”, wait until both curves run level, then read how many pairs split and form each second.',
+    explain: 'About five pairs split every second and five new ones form, so the numbers stay the same. At 25 °C the mix settles at about 20 singles and 50 pairs, not half and half.',
   },
   quiz: [
     {
