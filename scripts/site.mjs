@@ -98,7 +98,7 @@ async function content(route, up) {
   if (route === 'about') {
     return {
       title: 'About — Around Us',
-      description: 'How the ideas on Around Us were chosen, how each page works, and how the labs can be used with a keyboard.',
+      description: 'How the ideas on Around Us were chosen, how the questions and 3D models work, where the facts come from, and how to use it all with a keyboard.',
       body: '<div class="page"><h1>How the topics were chosen</h1><p>The list is the smallest set of ideas that, together, explain most of what an ordinary day puts in front of you. It was chosen by comparing the major attempts to name science’s core ideas.</p></div>',
     };
   }
@@ -111,7 +111,7 @@ async function content(route, up) {
     const field = FIELDS[topic.field];
     const main = mod.sections.filter((s) => !s.deeper);
     const deeper = mod.sections.filter((s) => s.deeper);
-    const description = `${topic.short} A plain-words explanation with a hands-on lab.`;
+    const description = `${topic.short} A plain-words explanation with a 3D model you can take apart.`;
     return {
       title: `${topic.title} — Around Us`,
       description,

@@ -20,14 +20,14 @@ concurrency:
 
 jobs:
   verify:
-    # The labs are split over two jobs that run side by side (each takes about half the time).
+    # Labs and question stories are split over jobs that run side by side.
     name: Verify (${{ matrix.shard }})
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
-        shard: ['1/2', '2/2']
+        shard: ['1/5', '2/5', '3/5', '4/5', '5/5']
     steps:
       - uses: actions/checkout@v7
 
@@ -48,7 +48,7 @@ jobs:
       - name: Build the pre-rendered pages
         run: npm run build
 
-      - name: Open every page and drive every lab (on the built site)
+      - name: Open every page, drive every lab and play every story (on the built site)
         run: npm run test:browser
         env:
           CI: '1'
