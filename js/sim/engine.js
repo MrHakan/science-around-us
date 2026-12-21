@@ -4,7 +4,7 @@
 // description drives the lab's controls, the popup notes and the step-by-step question stories.
 // The guide for writing one is docs/sims.md.
 import * as THREE from '../vendor/three.js';
-import { colors, clamp, prefersReducedMotion, rng } from '../kit.js';
+import { colors, clamp, fontFamily, prefersReducedMotion, rng } from '../kit.js';
 import { attachShapes } from './shapes.js';
 import { createOverlay } from './overlay.js';
 
@@ -254,7 +254,7 @@ export async function mountSim(lab, spec, { aspect = 16 / 10, minHeight = 300, m
     dispose();
     scene = new THREE.Scene();
     const c = colors(lab.field, frame);
-    chartColors = colors(lab.field, stage);
+    chartColors = { ...colors(lab.field, stage), sans: fontFamily('ui') };
     backdrop(scene, spec.mood || 'paper', c);
     const night = spec.mood === 'night';
     const hemi = new THREE.HemisphereLight('#ffffff', c.dark || night ? '#3a3f55' : '#c9b89a', night ? 0.5 : c.dark ? 1.25 : 1.75);

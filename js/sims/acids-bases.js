@@ -24,6 +24,7 @@ export default {
     pan: { from: [0.1, 4.4, 10.6], at: [0, 1.5, 0] },
     dye: { from: [2.2, 2.4, 6.6], at: [2.2, 1.85, 0] },
     stomach: { from: [0.6, 3.3, 10.2], at: [0.55, 2.35, 0] },
+    belly: { from: [-0.6, 3.2, 8.4], at: [-0.8, 2.65, 0] },
     gullet: { from: [-0.6, 3.9, 5.6], at: [-0.7, 3.5, 0] },
     react: { from: [3, 2.4, 5.2], at: [2.95, 2, 0] },
     sea: { from: [0.8, 3.7, 11], at: [0, 2, 0] },
@@ -50,7 +51,7 @@ export default {
     air: { title: 'The air', text: 'Every second, some of its carbon dioxide dissolves in the sea and some comes back.' },
     coral: { title: 'A coral', text: 'It builds its skeleton from calcium and carbonate, both taken out of the water.' },
   },
-  anchors: ['glass', 'ions', 'lost', 'strips', 'burn', 'tablet', 'fizz', 'grab', 'leave', 'hion', 'carbonate', 'shell'],
+  anchors: ['glass', 'ions', 'lost', 'strips', 'burn', 'tablet', 'fizz', 'grab', 'leave', 'hion', 'dots', 'carbonate', 'shell'],
 
   build(s) {
     const { p } = s;
@@ -70,7 +71,7 @@ export default {
 /** A few atoms that move through frames: [time, [[x,y,z] per atom]]. Loops with a pause. */
 function atomFilm(s, root, at, size, els, frames, loose, pause = 1.6) {
   const g = s.group(), balls = els.map((e) => s.ball(ATOM[e][1] * 1.25, ATOM[e][0], { rough: 0.5, seg: 24 })); g.add(...balls); g.position.set(...at); g.scale.setScalar(size); root.add(g); els.forEach((e, i) => { if (e === 'H') balls[i].material = balls[i].material.clone(); }); const white = s.tone(ATOM.H[0]), orange = s.tone('orange');
-  const last = frames[frames.length - 1][0]; g.t = 0; g.atom = (i, dy = 0) => { const b = balls[i].position; return [at[0] + b.x * size, at[1] + (b.y + dy) * size, at[2] + b.z * size + 0.2]; };
+  const last = frames[frames.length - 1][0]; g.t = 0; g.atom = (i, dy = 0, dx = 0) => { const b = balls[i].position; return [at[0] + (b.x + dx) * size, at[1] + (b.y + dy) * size, at[2] + b.z * size + 0.2]; };
   g.run = (dt) => { g.t = g.t > last + pause ? 0 : g.t + dt; let i = 1; while (i < frames.length - 1 && g.t > frames[i][0]) i++; const [a, A] = frames[i - 1], [b, B] = frames[i], u = sm(clamp((g.t - a) / (b - a), 0, 1)); balls.forEach((m, j) => { m.position.set(lerp(A[j][0], B[j][0], u), lerp(A[j][1], B[j][1], u), lerp(A[j][2] || 0, B[j][2] || 0, u)); m.scale.setScalar(clamp(g.t * 3, 0, 1) * clamp((last + pause - g.t) * 3, 0, 1)); if (els[j] === 'H') m.material.color.copy(loose(j, g.t) ? orange : white); }); };
   return g;
 }
@@ -134,8 +135,8 @@ function pan(s) {
       Q.forEach((q, i) => { strips.tint(i, s.juice(clamp(v + q[5] * 3, 1, 13)).lerp(q[5] > 0.05 ? pale : dark, q[5] > 0.05 ? 0.35 : 0.12)); }); strips.done();
       bottle.visible = p.add === 'acid' && pourT < 2.8; spoon.visible = p.add === 'soda' && pourT < 2.8; const tip = clamp(pourT * 2.5, 0, 1); bottle.position.set(X + 1.1, 2.1, 0.2); bottle.rotation.z = tip * 1.9; spoon.position.set(X + 0.2, 2, 0.2); spoon.rotation.x = tip * 1.2;
       const x0 = p.add === 'acid' ? X + 0.12 : X + 0.2; DR.forEach((d, i) => { const u = pourT - 0.45 - d[1], y = 1.85 - 2.4 * u * u; if (p.add !== 'none' && u > 0 && y > 0.7) drops.at(i, x0 + d[0], y, 0.25 + d[2], 1); else drops.hide(i); }); drops.done();
-      [4.6, 7.4, 9.6].forEach((lim, k) => { kept[k] += ((v < lim ? 1 : 0) - kept[k]) * Math.min(1, dt * 1.6); const [, x, y] = at[LOOSE[k]], u = 1 - kept[k], b = balls[LOOSE[k]]; b.material = u > 0.1 ? gone : skinH; b.position.set(x + u * (0.55 + k * 0.1) * (k === 1 ? -1 : 1), y + u * (0.5 + 0.2 * k), u * 0.5); b.scale.setScalar(u > 0.96 ? 0.001 : 1); });
-      const n = Math.round(clamp(38 * 10 ** ((3.2 - v) * 0.28), 0, 40) * (v > 8 ? 0.2 : 1)); FR.forEach((f, i) => { if (i < n) free.at(i, f[0] + Math.sin(t * 0.7 + f[3]) * 0.12, f[1] + Math.cos(t * 0.6 + f[3]) * 0.12, f[2], 1); else free.hide(i); }); free.done(); G.rotation.y = halo.rotation.y = Math.sin(t * 0.5) * 0.12;
+      [4.6, 7.4, 9.6].forEach((lim, k) => { kept[k] += ((v < lim ? 1 : 0) - kept[k]) * Math.min(1, dt * 1.6); const [, x, y] = at[LOOSE[k]], u = 1 - kept[k], b = balls[LOOSE[k]]; b.material = u > 0.1 ? gone : skinH; b.position.set(x + u * (0.55 + k * 0.1) * (k === 1 ? -1 : 1), y + u * (0.5 + 0.2 * k), u * 0.5); }); 
+      const n = Math.round(clamp(26 * 10 ** ((3.2 - v) * 0.28), 0, 30) * (v > 8 ? 0.2 : 1)); FR.forEach((f, i) => { if (i < n) free.at(i, f[0] + Math.sin(t * 0.7 + f[3]) * 0.12, f[1] + Math.cos(t * 0.6 + f[3]) * 0.12, f[2], 1); else free.hide(i); }); free.done(); G.rotation.y = halo.rotation.y = Math.sin(t * 0.5) * 0.12;
       for (let i = 0; i < 14; i++) { const u = (t * 0.28 + i / 14) % 1; steam.at(i, X + Math.sin(i * 2.4) * 0.9 + Math.sin(t + i) * 0.1, 0.9 + u * 1.9, Math.cos(i * 2.4) * 0.8, Math.sin(u * 3.1) * (0.6 + u)); } steam.done();
       if ((clock += dt) < 0.12) return; clock = 0; s.read('a', fmt(v, 1)); s.read('b', v < 4.5 ? 'Plenty: the dye holds on to all of its own' : v < 7.4 ? 'Few: the dye has let one go' : 'Very few: the dye has let two go'); s.read('c', v < 4.5 ? 'Red cabbage' : v < 7.4 ? 'Violet cabbage' : 'Blue cabbage'); s.read('d', 'Stir in the other one and it changes back');
     },
@@ -162,17 +163,17 @@ function stomach(s) {
   const pill = s.cyl(0.24, 0.13, 'white', { rough: 0.6 }); root.add(pill); const bub = s.many('ball', 40, 'foam', { r: 0.075, opacity: 0.75, cast: false }), B = Array.from({ length: 40 }, () => ({ on: 0 })); root.add(bub.mesh);
   // The reaction, enlarged: CaCO3 + 2 H⁺ → Ca²⁺ + H2O + CO2.
   const film = atomFilm(s, root, [3, 2.05, 0], 0.62, ['Ca', 'C', 'O', 'O', 'O', 'H', 'H'], [[0, [[-0.95, -0.2], [0.1, 0], [-0.32, 0.36], [-0.3, -0.38], [0.66, 0], [1.9, 1.35], [2, -1.3]]], [1.2, [[-0.95, -0.2], [0.1, 0], [-0.32, 0.36], [-0.3, -0.38], [0.66, 0], [1.9, 1.35], [2, -1.3]]], [2.6, [[-1.1, -0.25], [0.1, 0], [-0.34, 0.36], [-0.32, -0.38], [0.66, 0], [0.98, 0.34], [0.98, -0.34]]], [3.6, [[-1.2, -0.3], [0.05, 0], [-0.36, 0.38], [-0.34, -0.4], [0.72, 0], [1.04, 0.32], [1.04, -0.32]]], [5.4, [[-1.6, -0.9], [-0.35, 0.9], [-0.35, 1.46], [-0.35, 0.34], [1.3, -0.5], [1.6, -0.2], [1.6, -0.8]]], [6.6, [[-1.4, -0.9], [-0.35, 1.05], [-0.35, 1.61], [-0.35, 0.49], [1.2, -0.6], [1.5, -0.3], [1.5, -0.9]]]], (i, t) => t < 2.5);
-  root.add(s.ring(1.42, 0.035, 'muted', { at: [3, 2.05, -0.35] }), s.cyl(1.42, 0.05, 'foam', { at: [3, 2.05, -0.42], rot: [Math.PI / 2, 0, 0], cast: false }), s.tube([[X + 0.45, 1.2, 0.35], [1.62, 1.7, 0]], 0.012, 'muted', { cast: false }));
-  s.label('calcium', () => root.visible && film.atom(0, -0.6), { side: 'bottom', plain: true }); s.label('hydrogen ion', () => root.visible && film.t < 2.4 && film.t > 0.3 && film.atom(5, 0.3), { side: 'top', plain: true }); s.label('water', () => root.visible && film.t > 5 && film.t < 8 && film.atom(4, -0.5), { side: 'bottom', plain: true }); s.label('carbon dioxide', () => root.visible && film.t > 5 && film.t < 8 && film.atom(1, 0.75), { side: 'right', plain: true });
+  const lens = s.group(film); root.add(lens); lens.add(s.ring(1.42, 0.035, 'muted', { at: [3, 2.05, -0.35] }), s.cyl(1.42, 0.05, 'foam', { at: [3, 2.05, -0.42], rot: [Math.PI / 2, 0, 0], cast: false }), s.tube([[X + 0.45, 1.2, 0.35], [1.62, 1.7, 0]], 0.012, 'muted', { cast: false }));
+  lens.visible = false; s.label('calcium', () => root.visible && lens.visible && film.t > 0.2 && film.t < 8 && film.atom(0, -0.6), { side: 'bottom', plain: true }); s.label('hydrogen ion', () => root.visible && lens.visible && film.t < 2.4 && film.t > 0.3 && film.atom(5, 0.3), { side: 'top', plain: true }); s.label('water', () => root.visible && lens.visible && film.t > 5 && film.t < 8 && film.atom(4, -0.5), { side: 'bottom', plain: true }); s.label('carbon dioxide', () => root.visible && lens.visible && film.t > 5 && film.t < 8 && film.atom(1, 0, 0.42), { side: 'right', plain: true });
   // Acid in millimoles in a fifth of a litre; the stomach keeps making more. One second is two minutes.
   const V = 0.2, FULL = V * 10 ** 0.5 * 10 ** -2 * 1000; let acid = FULL, base = 0, time = 0, hist = [], fall = -1, clock = 1, open = 0; const pH = () => -Math.log10(Math.max(0.0008, acid) / 1000 / V);
-  s.anchor('acid', () => root.visible && [X + 0.75, 1.75, 0.3]); s.anchor('valve', () => root.visible && [X + 0.28, 3.66, 0.2]); s.anchor('burn', () => root.visible && !p.valve && [X - 0.08, 4.15, 0.12]); s.anchor('tablet', () => root.visible && fall >= 0 && pill.visible && pill.position.toArray()); s.anchor('fizz', () => { const b = B.find((q) => q.on && q.y > 1.6); return root.visible && (b ? [b.x, b.y, 0.2] : false); }); s.anchor('grab', () => root.visible && p.mode === 'stomach' && film.atom(5)); s.anchor('leave', () => root.visible && film.atom(1));
+  s.anchor('acid', () => root.visible && [X + 0.75, 1.75, 0.3]); s.anchor('valve', () => root.visible && [X + 0.28, 3.66, 0.2]); s.anchor('burn', () => root.visible && !p.valve && [X - 0.08, 4.15, 0.12]); s.anchor('tablet', () => root.visible && fall >= 0 && pill.visible && pill.position.toArray()); s.anchor('fizz', () => { const b = B.find((q) => q.on && q.y > 1.6); return root.visible && (b ? [b.x, b.y, 0.2] : false); }); s.anchor('grab', () => root.visible && lens.visible && film.atom(5)); s.anchor('leave', () => root.visible && lens.visible && film.atom(1));
   return {
-    root, again() { film.t = 0; }, swallow() { fall = 0; film.t = 0; },
+    root, again() { film.t = 0; lens.visible = true; }, swallow() { fall = 0; film.t = 0; lens.visible = true; },
     update(dt, t) {
       open += ((p.valve ? 0 : 1) - open) * Math.min(1, dt * 3); ring.forEach((b, i) => { b.position.x = X - 0.1 + (i ? 1 : -1) * (0.17 + 0.16 * open); }); film.run(dt);
       const h = dt / 30; time += dt * 2; if (fall >= 0) { const was = fall; fall += dt; if (was < 1.6 && fall >= 1.6) base += 10; } // half a gram of chalk binds ten millimoles
-      const eat = Math.min(base, acid * Math.min(1, dt * 2.5)); base -= eat; acid -= eat; acid += (FULL - acid) * h * 1.5; const low = base > 0.05 ? Math.max(acid, 0.0008) : acid; acid = low;
+      const eat = Math.min(base, acid * Math.min(1, dt * 2.5)); base -= eat; acid -= eat; acid += (FULL - acid) * h * 0.7; const low = base > 0.05 ? Math.max(acid, 0.0008) : acid; acid = low;
       if (!hist.length || time - hist[hist.length - 1][0] > 1) { hist.push([time, pH()]); while (time - hist[0][0] > 120) hist.shift(); }
       const y = fall < 0.15 ? 5.2 : Math.max(1.12, 5.2 - (fall - 0.15) ** 2 * (fall < 1.3 ? 2.2 : 2.5)); pill.visible = fall >= 0 && (fall < 1.7 || base > 0.3); pill.position.set(X - 0.1 + clamp(3.4 - y, 0, 1) * 0.35, y, 0.12); pill.rotation.set(0.5 + fall, 0, 0.4); pill.scale.setScalar(fall < 1.7 ? 1 : clamp(Math.cbrt(base / 10), 0.2, 1));
       const n = Math.round(N * clamp(10 ** (1.5 - pH()), 0, 1)) || 1; P.forEach((o, i) => {
@@ -204,7 +205,7 @@ function sea(s) {
   const film = atomFilm(s, root, [2.15, 1.85, 1.75], 0.4, ['C', 'O', 'O', 'O', 'H', 'H', 'C', 'O', 'O', 'O'], [[0, seaFrame([-1, 1.35], 0, [0.75, 0.95], [1.02, 0.6], [1.2, 1.25])], [1.8, seaFrame([-0.75, 0.75], 0.6, [0.25, 0.85], [0.6, 0.55], [0.55, 1.2])], [3, seaFrame([-0.6, 0.7], 1, [-0.05, 0.75], [0.3, 0.42], [0.22, 1.1])], [4.4, seaFrame([-0.6, 0.7], 1, [-0.05, 0.75], [1.35, 0.35], [0.22, 1.1])], [5.6, seaFrame([-0.6, 0.7], 1, [-0.05, 0.75], [1.3, 0.1], [0.22, 1.1])], [6.8, seaFrame([-0.6, 0.7], 1, [-0.05, 0.75], [1.02, -0.62], [0.22, 1.1])], [8, seaFrame([-0.6, 0.7], 1, [-0.05, 0.75], [1.02, -0.62], [0.22, 1.1])]], (i, t) => i === 5 && t > 3.3 && t < 6.7);
   const disc = s.cyl(0.98, 0.04, 'foam', { at: [2.15, 1.85, 1.45], rot: [Math.PI / 2, 0, 0], cast: false }); root.add(disc, s.ring(0.98, 0.03, 'muted', { at: [2.15, 1.85, 1.48] }));
   s.label('hydrogen ion', () => root.visible && film.t > 3.6 && film.t < 5.8 && film.atom(5, 0.3), { side: 'top', plain: true }); s.label('carbonate', () => root.visible && film.t > 0.3 && film.t < 6.4 && film.atom(6, -0.75), { side: 'bottom', plain: true });
-  s.anchor('air', () => root.visible && [-2.1, 3.7, 0.3]); s.anchor('coral', () => root.visible && [-1.5, 0.95, 0.35]); s.anchor('hion', () => root.visible && film.t > 3.4 && film.atom(5)); s.anchor('carbonate', () => root.visible && [Q[0].x, Q[0].y, Q[0].z]); s.anchor('shell', () => root.visible && [1.25, 0.55, 0.65]); Q[0].x = 0.1; Q[0].y = 1.7; Q[0].z = 0.9;
+  s.anchor('air', () => root.visible && [-2.1, 3.7, 0.3]); s.anchor('coral', () => root.visible && [-1.5, 0.95, 0.35]); s.anchor('hion', () => root.visible && film.t > 3.4 && film.atom(5)); s.anchor('carbonate', () => root.visible && [Q[0].x, Q[0].y, Q[0].z]); s.anchor('dots', () => root.visible && [HI[0].x, HI[0].y, HI[0].z + 0.05]); HI[0].x = 0.55; HI[0].y = 1.5; HI[0].z = 1.2; s.anchor('shell', () => root.visible && [1.25, 0.55, 0.65]); Q[0].x = 0.1; Q[0].y = 1.7; Q[0].z = 0.9;
   let clock = 1, now = seaWater(425), ppm = 425; const rate = () => clamp((now.over - 1) / (BASE.over - 1), 0, 1.2);
   return {
     root, again() { film.t = 0; },

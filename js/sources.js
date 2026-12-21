@@ -71,6 +71,12 @@ export const SOURCES = {
     {"title":"OpenStax College Physics 2e, 9.6 — Forces and Torques in Muscles and Joints","url":"https://openstax.org/books/college-physics-2e/pages/9-6-forces-and-torques-in-muscles-and-joints"},
     {"title":"University Physics Volume 1, section 10.6: Torque","by":"OpenStax","url":"https://openstax.org/books/university-physics-volume-1/pages/10-6-torque"},
   ],
+  "spin": [
+    {"title":"Feynman Lectures on Physics, Vol. I, ch. 1 — Atoms in Motion","url":"https://www.feynmanlectures.caltech.edu/I_01.html"},
+    {"title":"OpenStax Chemistry 2e, ch. 10 — Liquids and Solids","url":"https://openstax.org/books/chemistry-2e/pages/10-introduction"},
+    {"title":"OpenStax University Physics Vol. 2, ch. 2 — The Kinetic Theory of Gases","url":"https://openstax.org/books/university-physics-volume-2/pages/2-introduction"},
+    {"title":"Nobel Prize in Physics 1926 — Jean Baptiste Perrin","url":"https://www.nobelprize.org/prizes/physics/1926/perrin/facts/"},
+  ],
   "gravity": [
     {"title":"OpenStax University Physics Vol. 1, ch. 13 — Gravitation","url":"https://openstax.org/books/university-physics-volume-1/pages/13-introduction"},
     {"title":"OpenStax University Physics Vol. 1, ch. 5 — Newton’s Laws of Motion","url":"https://openstax.org/books/university-physics-volume-1/pages/5-introduction"},

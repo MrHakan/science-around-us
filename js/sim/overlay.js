@@ -130,12 +130,16 @@ export function createOverlay(frame, { lab, calm }) {
 
   const overlap = (a, b, pad = 6) => Math.max(0, Math.min(a.x + a.w, b.x + b.w + pad) - Math.max(a.x, b.x - pad)) * Math.max(0, Math.min(a.y + a.h, b.y + b.h + pad) - Math.max(a.y, b.y - pad));
 
+  const side = (ax, ay, bx, by, cx, cy) => Math.sign((bx - ax) * (cy - ay) - (by - ay) * (cx - ax));
+  const crosses = (ax, ay, bx, by, cx, cy, dx, dy) => side(ax, ay, bx, by, cx, cy) !== side(ax, ay, bx, by, dx, dy) && side(cx, cy, dx, dy, ax, ay) !== side(cx, cy, dx, dy, bx, by);
+
   /** How bad is this place for the card? Covering another card or an anchor is worst. */
   function costOf(m, at, box, others, { w: W, h: H }, tags) {
     let cost = 0;
     for (const o of others) {
       cost += overlap(box, o) * 0.5;
       cost += overlap(box, { x: o.ax - 10, y: o.ay - 10, w: 20, h: 20 }, 0) * 2;
+      if (crosses(at.x, at.y, box.x + m.w / 2, box.y + m.h / 2, o.ax, o.ay, o.x + o.w / 2, o.y + o.h / 2)) cost += 70; // pointer lines
     }
     cost += overlap(box, { x: at.x - 12, y: at.y - 12, w: 24, h: 24 }, 0) * 4;
     for (const t of tags) cost += overlap(box, t, 0) * 0.05;

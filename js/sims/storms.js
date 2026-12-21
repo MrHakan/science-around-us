@@ -25,7 +25,7 @@ export default {
   shadow: 7,
   views: {
     home: { from: [0.8, 10, 7.8], at: [0, 0.8, 0.2] },
-    cut: { from: [0.5, 2.9, 7.4], at: [0, 1.05, 0] },
+    cut: { from: [0.4, 2.1, 6.7], at: [0, 1.12, 0] },
     eye: { from: [0.3, 3.7, 5], at: [0, 1.05, 0] },
     earth: { from: [0.4, 3.4, 11.6], at: [-0.1, 3, 0] },
     basin: { from: [1.8, 6.4, 8.2], at: [0, 1.5, 0] },
@@ -95,7 +95,7 @@ function hurricane(s) {
   let V = 0, day = 0, hist = [], clock = 1, turn = 0;
   const on = (f) => () => root.visible && f(), side = () => (p.lat < 0 ? -1 : 1);
   const lv = s.label('', on(() => [0, TOP + 0.35, 0]), { side: 'top', tone: 'warn', priority: 3 });
-  s.anchor('fuel', on(() => !p.land && [2.4, Y + 0.05, 2.5])); s.anchor('wall', on(() => V > 25 && (p.open ? [1.05, 1.25, 0] : [0.75, 1.75, 0.6]))); s.anchor('eyeAnchor', on(() => (p.open ? [0, 1.2, 0] : [0, 0.6, 0]))); s.anchor('inflow', on(() => [1.9, 0.66, 0.9])); s.anchor('outflow', on(() => [-1.9, TOP + 0.02, 1])); s.anchor('band', on(() => [-2.4, 1.2, 0.4]));
+  s.anchor('fuel', on(() => !p.land && [1.9, Y + 0.05, 1.9])); s.anchor('wall', on(() => V > 25 && (p.open ? [1.05, 1.25, 0] : [0.75, 1.75, 0.6]))); s.anchor('eyeAnchor', on(() => (p.open ? [0, 1.2, 0] : [0, 0.6, 0]))); s.anchor('inflow', on(() => [1.9, 0.66, 0.9])); s.anchor('outflow', on(() => [-1.9, TOP + 0.02, 1])); s.anchor('band', on(() => [-2.4, 1.2, 0.4]));
   return {
     root,
     ground() { country.visible = p.land; sea.visible = !p.land; },

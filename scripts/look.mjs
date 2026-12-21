@@ -57,7 +57,9 @@ const shoot = async (page, title) => {
   else shots.push([title, `data:image/jpeg;base64,${(await lab.screenshot({ type: 'jpeg', quality: 82, timeout: 30000, animations: 'disabled' })).toString('base64')}`]);
 };
 // Run the model for some seconds of model time, however slow this machine draws.
-const run = (page, seconds) => page.evaluate(async (sec) => { const { lab } = window.__SIM__; for (let t = 0; t < sec; t += 1 / 20) { window.__SIM__.advance(1 / 20); } window.__SIM__.draw(); await new Promise((r) => setTimeout(r, 60)); }, seconds);
+const run = (page, seconds) => page.evaluate(async (sec) => { const { lab } = window.__SIM__; for (let t = 0; t < sec; t += 1 / 20) { window.__SIM__.advance(1 / 20); } window.__SIM__.draw();
+  // Shadows are drawn once per animation frame: let two pass, so that they belong to this moment.
+  await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); window.__SIM__.draw(); await new Promise((r) => setTimeout(r, 60)); }, seconds);
 
 try {
   const manual = opts.some((o) => /^(set|view|act):/.test(o));

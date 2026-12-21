@@ -50,7 +50,8 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>Real sound spreads outward in three dimensions, so it weakens with distance, and air molecules also zip around randomly at hundreds of metres per second on top of the tiny wave wobble. Here the tube is one-dimensional and keeps the wave at constant strength. The motion is slowed down hundreds of times and the back-and-forth displacements are greatly exaggerated so you can follow a single particle by eye. To fit longer waves in water and steel cleanly on screen, the tube ruler zooms out when you switch material.</p>',
+        '<p>Air molecules also race about at hundreds of metres per second. The tiny wobble of a sound wave comes on top of that. The lab shows only the wobble, slows it down 400 times and makes it far bigger than it is. Around the speaker the wave keeps its strength, while real sound spreads out and gets weaker. In water and steel the same loudness would move the particles much less than drawn.</p>',
+        '<p>The wave round the house is calculated on a flat map with waves of a single pitch. A real voice mixes many pitches, passes over the roof as well and echoes from other walls. In the head, the sizes of the bars for air and bone are rough values. They differ from person to person and from sound to sound.</p>',
       ].join(''),
     },
   ],
@@ -69,20 +70,21 @@ export default {
     meaning: 'Wave speed v (metres per second) equals frequency f (hertz) multiplied by wavelength λ (metres). Echo depth uses d = v t / 2.',
   },
   tryThis: [
-    'Watch the highlighted red particle in the tube. It only wobbles in place while the squeezed bands move right.',
-    'Drag Pitch higher and watch the squeezed bands pack closer together as the wavelength shrinks.',
-    'Raise Loudness and watch the speaker push harder, squeezing the particles tighter and making the pressure wave taller.',
-    'Switch Material from Air to Water and Steel. The speed climbs sharply and the wavelength stretches much longer.',
+    'In “Sound in air”, watch the red ball. It swings about its ring and stays there, while the dark bands of squeezed air move on.',
+    'Drag “Pitch (frequency)” higher. The squeezed bands crowd together as the wavelength shrinks.',
+    'Switch “Material” from Air to Water and Steel. The sound runs far faster and one wave becomes longer than the whole lab.',
+    'In “Round the corner”, press “Clap once” and follow the ring. Then choose “Light” and find the shadow.',
+    'In “Your own voice”, switch from “Yourself, talking” to “A recording” and see which bars in the chart shrink.',
   ],
   predict: {
-    question: 'You raise the pitch from 340 Hz to 900 Hz. What happens to the squeezed bands travelling down the tube?',
+    question: 'You raise the pitch from 340 Hz to 900 Hz. What happens to the squeezed bands on their way to the ear?',
     options: [
-      'They race along the tube faster',
+      'They race through the air faster',
       'They crowd closer together at the same speed',
       'They spread farther apart at the same speed',
     ],
     answer: 1,
-    check: 'Drag “Pitch (frequency)” up to 900 Hz and read “Wave speed” and “Wavelength”.',
+    check: 'Choose “Sound in air”, drag “Pitch (frequency)” up to 900 Hz and read “Now” and “Wavelength”.',
     explain: 'The wavelength shrinks from about 1 m to about 0.38 m, but the wave speed stays 343 m/s. In air, high and low notes travel at the same speed; a higher pitch only packs the squeezed bands closer together.',
   },
   quiz: [
