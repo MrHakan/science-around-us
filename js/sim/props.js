@@ -355,7 +355,22 @@ let land = null;
 export const landRings = async () => (land ??= (await import('../vendor/land.js')).default);
 export function drawLand(ctx, w, h, rings) {
   ctx.beginPath();
-  for (const ring of rings) { for (let i = 0; i < ring.length; i += 2) { const x = ((ring[i] / 10 + 180) / 360) * w, y = ((90 - ring[i + 1] / 10) / 180) * h; if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); } ctx.closePath(); }
+  for (const ring of rings) {
+    // Follow each coast across the date line instead of jumping to the other edge of the map.
+    const pts = [];
+    for (let i = 0, shift = 0; i < ring.length; i += 2) {
+      if (i) { const d = ring[i] - ring[i - 2]; if (d > 1800) shift -= 3600; else if (d < -1800) shift += 3600; }
+      pts.push([ring[i] + shift, ring[i + 1]]);
+    }
+    const [first, last] = [pts[0], pts.at(-1)];
+    if (Math.abs(last[0] - first[0]) > 1800) pts.push([last[0], -900], [first[0], -900]); // Antarctica goes all the way round
+    const lons = pts.map((p) => p[0]), min = Math.min(...lons), max = Math.max(...lons);
+    for (const turn of [-3600, 0, 3600]) {
+      if (max + turn < -1800 || min + turn > 1800) continue;
+      pts.forEach(([lon, lat], i) => { const x = ((lon + turn) / 3600 + 0.5) * w, y = ((900 - lat) / 1800) * h; if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); });
+      ctx.closePath();
+    }
+  }
 }
 
 /**
