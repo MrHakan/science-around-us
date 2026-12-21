@@ -57,7 +57,9 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>The edges between the bands are conventions: in nature they blur and overlap. The uses listed are examples; which frequencies each service may use is set country by country. In the lower panel the carrier is drawn far too slowly: a real AM station makes about a thousand waves for each wiggle of a sound, and Wi-Fi millions. Real digital radio changes both the height and the timing of the wave to pack several bits into each shape, and adds checks to fix errors. The lab also ignores signal strength and how walls, rain and hills weaken a signal.</p>',
+        '<p>In “Wi-Fi at home” the waves are drawn about eight times too long, and their height shows the signal on a compressed scale, or you would see nothing behind the first wall. The lab follows the straight line from the router and the way round through the doorways. In a real room the waves also bounce off walls, floor and furniture, so the signal changes from one hand’s width to the next. The loss in each wall comes from an international table for typical materials; your own wall may differ a lot.</p>',
+        '<p>The pattern of hot spots in “Microwave oven” is a simplified one. In a real oven it depends on the shape of the oven and of the food. The meal keeps its water and never boils dry, and it is shown twelve times faster than real time. In “Water molecules” there is far too much room between the molecules, and the field changes billions of times too slowly.</p>',
+        '<p>The edges between the bands of the spectrum are conventions: in nature they blur and overlap. In “Sending a message” the wave is far too slow: a real AM station makes about a thousand waves for each wiggle of a sound, and Wi-Fi millions. Real digital radio changes both the height and the timing of the wave to pack several bits into each shape, and adds checks to fix errors.</p>',
       ].join(''),
     },
   ],
@@ -76,10 +78,11 @@ export default {
     meaning: 'The speed of light c (about 300 000 km/s) equals the frequency f (waves per second) times the wavelength λ (metres). Double the frequency and the wavelength halves.',
   },
   tryThis: [
-    'Press “FM radio”. Each wave is about 3 metres long, close to the length of a small car.',
-    'Slide the frequency up to visible light. The waves shrink to less than a thousandth of a millimetre.',
-    'Keep going to X-rays. The ionising readout switches to “Yes”.',
-    'Switch the message between AM, FM and Digital, and watch how each one changes the wave that is sent.',
+    'In “Wi-Fi at home”, change “Walls” from “None” to “Brick”, “Concrete” and “Metal foil”. Count the bars on the phone.',
+    'Keep “Concrete” and switch “Wi-Fi band” to “5 GHz”. The two bars are gone.',
+    'Press “Heat a cold meal” with “Turn the plate” off, wait, then do it again with it on. Spots turn into rings.',
+    'Press “FM radio”: one wave is as long as a very small car. Then press “X-rays”: now it is as small as an atom, and the readout says “Ionising”.',
+    'Choose “Sending a message” and compare “AM”, “FM” and “Digital”. Watch how each one changes the wave.',
   ],
   predict: {
     question: 'Wi-Fi at 2.4 GHz uses waves about 12.5 cm long. What happens to the wavelength on the 5 GHz Wi-Fi band?',
@@ -89,7 +92,7 @@ export default {
       'It stays the same',
     ],
     answer: 1,
-    check: 'Press “Wi-Fi”, then slide the frequency up to about 5 GHz and read the wavelength.',
+    check: 'Press “Wi-Fi”, then slide “Waves per second” up to about 5 GHz and read the length.',
     explain: 'Frequency times wavelength always equals the speed of light. About double the frequency means about half the wavelength: 5 GHz waves are about 6 cm long.',
   },
   quiz: [

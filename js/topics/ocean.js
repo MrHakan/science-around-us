@@ -42,22 +42,24 @@ export default {
     {
       title: 'The maths', deeper: true,
       body: [
-        '<p>The lab uses a straight-line rule for the density of sea water near the surface: <i>ρ</i> ≈ 1027 × (1 − 0.00017 (<i>T</i> − 10) + 0.00076 (<i>S</i> − 35)) kg/m³, with temperature <i>T</i> in °C and salinity <i>S</i> in grams per kilogram. Each extra gram of salt adds about 0.8 kg/m³. Each degree of warming takes away about 0.17 kg/m³.</p>',
+        '<p>The tank uses a straight-line rule for the density of sea water near the surface: <i>ρ</i> ≈ 1027 × (1 − 0.00017 (<i>T</i> − 10) + 0.00076 (<i>S</i> − 35)) kg/m³, with temperature <i>T</i> in °C and salinity <i>S</i> in grams per kilogram. Each extra gram of salt adds about 0.8 kg/m³. Each degree of warming takes away about 0.17 kg/m³.</p>',
         '<p>When the divider lifts, the denser water slides under as a gravity current. Its speed depends on the reduced gravity <i>g</i>′ = <i>g</i> Δ<i>ρ</i> / <i>ρ</i>, the pull of gravity weakened by the small difference in density. In an ideal tank of depth <i>H</i>, each front moves at ½ √(<i>g</i>′<i>H</i>), a result of T. Brooke Benjamin (1968). With the Bosphorus preset, Δ<i>ρ</i> ≈ 16 kg/m³ and <i>g</i>′ ≈ 0.15 m/s², about one sixty-fifth of normal gravity. In the 50 cm tank the fronts then move at about 14 cm/s.</p>',
+        '<p>The currents on the globe come from an equation that Henry Stommel published in 1948: <i>β</i> ∂<i>ψ</i>/∂<i>x</i> + <i>r</i> ∇²<i>ψ</i> = curl <i>τ</i> / (<i>ρD</i>). The twist of the wind (curl <i>τ</i>) is balanced by the change of the Earth’s spin with latitude (<i>β</i>) and by drag (<i>r</i>). It explains why the strongest currents, such as the Gulf Stream, run along the western side of an ocean.</p>',
       ].join(''),
     },
     {
       title: 'How we found out', deeper: true,
       body: [
         '<p>Fishermen in the Bosphorus knew about the under-current long before scientists did. In 1680 a young Italian, Luigi Ferdinando Marsili (also spelled Marsigli), studied it while visiting Constantinople with a Venetian embassy. Fishermen told him that nets let down from an anchored boat were carried the other way once they sank deep enough.</p>',
-        '<p>Marsili weighed water from the surface and from the deep with a hydrometer and found the deep water denser. He then built a box split in two, with holes near the top and bottom of the divider. He filled the halves with water of different density. The heavier water flowed one way through the lower hole and the lighter water the other way through the upper hole. He published his results in 1681. The lab’s tank is a modern version of his box.</p>',
+        '<p>Marsili weighed water from the surface and from the deep with a hydrometer and found the deep water denser. He then built a box split in two, with holes near the top and bottom of the divider. He filled the halves with water of different density. The heavier water flowed one way through the lower hole and the lighter water the other way through the upper hole. He published his results in 1681. The tank in the lab is a modern version of his box.</p>',
       ].join(''),
     },
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>Real waters mix where they meet, so the boundary is a blurry layer, not the sharp line in the tank. The lab’s straight-line density rule is approximate. Fresh water, for example, is densest at about 4 °C, which the rule cannot show. The front speed comes from an ideal formula without friction or mixing, which slow real fronts a little. When the fronts hit the end walls, real water sloshes back and forth in bores and waves; the lab shows only a short, fading slosh.</p>',
-        '<p>The real Bosphorus is not a closed box. It is long and winding, with shallow sills, and its flow changes with the winds and with the sea level at each end. Earth’s spin, which bends the big ocean currents, matters little in a narrow strait or a small tank.</p>',
+        '<p><strong>Currents:</strong> the lab works them out from smooth yearly mean winds and the real coastlines on a two-degree grid. Seasons, storms, tides and the deep conveyor belt are missing, and swirls appear only as a random push. The strong narrow currents come out too wide and too slow. The drift of the polar ice is put in by hand. So the paths are typical ones, not a forecast for a single toy.</p>',
+        '<p><strong>River to sea:</strong> the grains of salt are drawn enormously too large. The model starts with a fresh sea and constant rivers. The real sea was probably salty from early on, because volcanoes and hot springs gave off chlorine. A grain of salt stays about 80 million years in the model; real values differ from substance to substance.</p>',
+        '<p><strong>Two waters:</strong> real waters mix where they meet, so the boundary is blurred. The density rule is approximate: fresh water is densest at about 4 °C, which a straight line cannot show. The front speed is the ideal one without friction. The real Bosphorus is long and winding, with shallow sills and changing winds.</p>',
       ].join(''),
     },
   ],
@@ -76,10 +78,11 @@ export default {
     meaning: 'The density ρ of sea water, in kg/m³, rises with salinity S (grams of salt per kilogram) and falls with temperature T (°C). Denser water sinks below lighter water. This straight-line rule is approximate.',
   },
   tryThis: [
-    'Watch the tank: after the divider lifts, the saltier water slides along the bottom and the fresher water spreads over the top.',
-    'Press Reset tank, then Remove divider: the two fronts leave the middle at the same speed, in opposite directions.',
-    'Set Left salinity to 38, the same as the right, and press Remove divider: nothing flows, because both waters now weigh the same.',
-    'Press Bosphorus, then cool the left side to 0 °C: its density rises, the difference shrinks and the fronts move more slowly.',
+    'Press “Drop the toys” and follow the big duck. Its yellow line shows the way it has come.',
+    'Set “Toys fall in the” to “Gulf Stream”, then to “Indian Ocean”. The toys go round different loops, and most never leave their ocean.',
+    'Choose “River to sea” and switch on “Give the sea an outlet”. The salt drains away with the water, and the sea turns fresh.',
+    'Choose “Two waters” and press “Lift the divider”. The saltier water slides along the bottom, the fresher water runs over the top.',
+    'Give both sides the same salt and the same temperature, then lift the divider: nothing flows.',
   ],
   predict: {
     question: 'Ice-cold river water with no salt meets warm sea water. A divider between them is lifted. Which water slides along the bottom?',
@@ -89,7 +92,7 @@ export default {
       'Neither: they mix evenly straight away',
     ],
     answer: 1,
-    check: 'Set the left side to 0 g/kg and 5 °C, the right side to 35 g/kg and 25 °C, then press Remove divider.',
+    check: 'In “Two waters”, set the left side to 0 g/kg and 5 °C, the right side to 35 g/kg and 25 °C, then press “Lift the divider”.',
     explain: 'The sea water is denser, about 1024 against 1001 kg/m³. Its salt adds more weight than its warmth takes away, so the warm sea water slides under the cold river water.',
   },
   quiz: [

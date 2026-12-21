@@ -1,6 +1,7 @@
 // The home page scene: a small island where every sign is a question about something you can see.
 import { QUESTIONS } from '../questions.js';
 import { href } from '../nav.js';
+import { clamp } from '../kit.js';
 import { house, tree, ship, sailboat, cloud, bird, person, plane, sun } from '../sim/props.js';
 import { wobble } from '../sim/shapes.js';
 
@@ -37,9 +38,25 @@ export default {
     const sand = s.tone('sand'), grass = s.tone('grass'), rock = s.tone('rock'), dark = s.tone('darkwood'), lava = s.tone('lava'), mixC = new THREE.Color();
     // Pull a square grid into a disc.
     const round = (m, k = 0.9) => { const q = m.geometry.attributes.position; for (let i = 0; i < q.count; i++) { const x = q.getX(i), z = q.getZ(i), f = (k * Math.max(Math.abs(x), Math.abs(z))) / (Math.hypot(x, z) || 1); q.setXYZ(i, x * f, 0, z * f); } };
-    const isle = s.surface(s.low ? 70 : 120, s.low ? 70 : 120, 13, 13, 'grass', { paint: true, rough: 0.95 });
+    const isle = s.surface(s.low ? 70 : 120, s.low ? 70 : 120, 13, 13, 'white', { rough: 0.95 });
     round(isle, 1);
-    isle.set(land, (x, z, y) => { const v = Math.hypot(x - peak.x, z - peak.z); if (v < 0.34) return lava; if (y > 1.7) return mixC.lerpColors(rock, dark, Math.min(1, (y - 1.7) * 0.8)); if (y > 0.75) return mixC.lerpColors(grass, rock, Math.min(1, (y - 0.75) * 1.4)); return y < 0.17 ? sand : grass; });
+    isle.set(land);
+    // The ground colours are painted pixel by pixel: corner colours would leave a jagged beach.
+    const tint = (x, z, y) => {
+      if (Math.hypot(x - peak.x, z - peak.z) < 0.34) return mixC.copy(lava);
+      if (y > 1.7) return mixC.lerpColors(rock, dark, Math.min(1, (y - 1.7) * 0.8));
+      if (y > 0.75) return mixC.lerpColors(grass, rock, Math.min(1, (y - 0.75) * 1.4));
+      return mixC.lerpColors(sand, grass, clamp((y - 0.15) / 0.035, 0, 1));
+    };
+    isle.material.map = s.paint(400, 400, (ctx, w, h) => {
+      const img = ctx.createImageData(w, h);
+      for (let k = 0, q = 0; k < h; k++) for (let i = 0; i < w; i++, q += 4) {
+        const u = (i + 0.5) / w - 0.5, v = (k + 0.5) / h - 0.5, f = (13 * Math.max(Math.abs(u), Math.abs(v))) / Math.hypot(u, v), x = u * f, z = v * f;
+        tint(x, z, land(x, z)).convertLinearToSRGB();
+        img.data[q] = mixC.r * 255; img.data[q + 1] = mixC.g * 255; img.data[q + 2] = mixC.b * 255; img.data[q + 3] = 255;
+      }
+      ctx.putImageData(img, 0, 0);
+    });
     root.add(isle);
     const N = s.low ? 60 : 110;
     const sea = s.surface(N, N, 17, 17, 'water', { opacity: 0.86, rough: 0.28, cast: false });

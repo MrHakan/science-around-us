@@ -27,7 +27,7 @@ export default {
     {
       title: 'Why heat and acid shut enzymes down',
       body: [
-        '<p>Warming a solution makes molecules move faster and collide more often. Enzyme speed rises with temperature — up to a limit. Above an enzyme’s optimum (about 37 °C for most human enzymes), vigorous jiggling snaps the weak hydrogen bonds holding the protein’s fold together.</p>',
+        '<p>Warming a solution makes molecules move faster and collide more often. Enzyme speed rises with temperature — up to a limit. Most human enzymes work best at body temperature or a little above it. When it gets much hotter, vigorous jiggling snaps the weak hydrogen bonds holding the protein’s fold together.</p>',
         '<p>The active site collapses in a process called <span class="term" data-def="The unfolding of a protein\'s shape by heat or wrong acidity, which destroys its active site.">denaturation</span>, and enzyme activity plunges sharply.</p>',
         '<p>Acidity — measured by <span class="term" data-def="A scale measuring how acidic or alkaline a liquid is, from strong acid near 0 to neutral at 7 and alkaline up to 14.">pH</span> — also shifts electric charges on amino acids around the active site. That is why digestive enzymes are tuned to different organs. Pepsin thrives near pH 2 in stomach acid, salivary amylase works best near pH 7 in the mouth, and trypsin peaks near pH 8 in the alkaline small intestine.</p>',
       ].join(''),
@@ -49,7 +49,9 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>Real enzyme speed also depends on substrate concentration, levelling off once every active site is busy (Michaelis–Menten kinetics), and many enzymes need non-protein helpers such as vitamins or metal ions. In reality, severe heat denaturation is usually irreversible — you cannot unboil an egg — whereas the lab lets enzymes refold when you lower the temperature so you can keep exploring.</p>',
+        '<p>The enzymes are drawn as strings of about a hundred balls. A real one has several hundred building blocks, folded into its own exact shape. All three kinds share one temperature curve here. In reality some enzymes give up early, while others survive boiling. Real speed also depends on how much of the target there is, and levels off once every pocket is busy.</p>',
+        '<p>In the lab, enzymes fold up again when you lower the temperature, so that you can keep exploring. In reality strong heat usually ruins them for good: you cannot unboil an egg.</p>',
+        '<p>In “Cut apple” the numbers for browning are typical, not exact, since apple varieties differ a lot. “Hot body” shows only the most delicate proteins. Most of the proteins in a cell still hold at 43 °C, but losing the weakest few is enough to harm it.</p>',
       ].join(''),
     },
   ],
@@ -68,10 +70,11 @@ export default {
     meaning: 'An enzyme E binds its substrate S to form an enzyme–substrate complex ES, converts it into product P, and emerges unchanged to work again.',
   },
   tryThis: [
-    'Click “Boil (75 °C)”. The enzymes unravel into loose ribbons and stop splitting substrates even though molecules move faster.',
-    'Click “Best settings”, then drag Temperature down to 5 °C. Molecules move slowly so products form slowly, yet the enzymes stay folded.',
-    'Switch Enzyme to “Pepsin (pH 2)”, then click “Stomach (pH 2)”. Stomach acid activates pepsin while shutting down saliva’s amylase.',
-    'Switch on “Blocker molecule (inhibitor)” and watch red triangles plug active sites and cut the product rate.',
+    'Press “Boil (75 °C)”. The enzymes unravel into loose strings. The molecules above them move faster than ever, but nothing splits them.',
+    'Press “Best settings”, then slide “Temperature” down to 5 °C. The enzymes keep their shape, but the work slows to a crawl.',
+    'Choose “Pepsin (stomach)” and press “Stomach acid (pH 2)”. Pepsin works at full speed. Choose “Amylase (saliva)” in the same acid and it stops.',
+    'Press “Best settings” and switch on “Add a blocker”. Red plugs sit in two of the three pockets, and the speed drops to about a third.',
+    'Choose “Cut apple” and slide “Minutes since the cut” to 60. Then compare the four choices under “Treatment”.',
   ],
   predict: {
     question: 'You heat the enzymes from 37 °C to 75 °C. Molecules now move much faster. What happens to the reaction?',
@@ -81,8 +84,8 @@ export default {
       'It speeds up at first, then levels off',
     ],
     answer: 1,
-    check: 'Click “Boil (75 °C)”, then watch the enzyme shapes and the Working speed readout.',
-    explain: 'Heat makes molecules move faster, but above about 37 °C it also shakes the enzymes’ folds apart. The active site is lost, so substrates cannot dock and new products stop forming.',
+    check: 'Press “Boil (75 °C)”, then watch the enzymes and the “Working speed”.',
+    explain: 'Heat makes molecules move faster, but far above body temperature it also shakes the enzymes’ folds apart. The pocket is lost, nothing can dock, and the reaction stops.',
   },
   quiz: [
     {
