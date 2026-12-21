@@ -43,7 +43,9 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>The lab models the magnetic flux with an idealised on-axis formula and treats the coil as connected to a high-resistance voltmeter, so you see the open-circuit voltage without the magnetic drag of a heavy load current. Real generators also have coil resistance, iron cores that concentrate flux and warm up from eddy currents, and three-phase windings that deliver steady power rather than a single pulsing sine wave.</p>',
+        '<p>“Magnet and coil” runs four times slower than real life. It shows the voltage as if almost no current were flowing, so you do not see how the coil brakes the magnet. Each ring stands for 25 turns of wire.</p>',
+        '<p>The power station is made very small and very slow. Its magnet turns about 70 times slower than in reality. In a large generator the magnet is an electromagnet inside an iron ring, with three sets of coils that take turns. Wheels driven by water or wind turn much more slowly. They use many magnets, a gearbox or electronics to get the right rhythm.</p>',
+        '<p>For the wireless charger, the share of energy that arrives is estimated from the shape of the two coils and typical losses. Real pads differ, and phones also talk to the pad and lower the power when they get warm.</p>',
       ].join(''),
     },
   ],
@@ -62,10 +64,11 @@ export default {
     meaning: 'The induced voltage ℰ equals the number of turns N multiplied by how fast the magnetic flux ΦB through each turn is changing. The minus sign expresses Lenz’s law: the induced current opposes the change.',
   },
   tryThis: [
-    'Click “Stop” while the magnet sits inside the coil. The magnetic flux stays high, yet the induced voltage drops to zero.',
-    'Click “Push through” or drag the magnet slowly, then swiftly, across the coil. Faster motion makes a much taller voltage spike.',
-    'Click “Flip poles” and push the magnet through again. The positive and negative spikes swap places.',
-    'Switch to “AC generator” and double the coil turns or motion speed to watch the voltage wave grow taller.',
+    'Press “Stop it inside the coil”. The field through the coil stays high, yet the voltage drops to zero.',
+    'Press “Push it in and out” and raise “Speed of the magnet”. Twice the speed gives twice the voltage.',
+    'Press “Flip the magnet” and watch the needle: it now swings the other way first.',
+    'Choose “Power station” and change “Turns per minute”. The voltage wave gets taller and quicker at the same time.',
+    'Choose “Wireless charger” and find out how far off centre the phone can lie before it stops charging.',
   ],
   predict: {
     question: 'The magnet sits still, right in the middle of the coil, where the magnetic flux is highest. What does the voltmeter show?',
@@ -75,7 +78,7 @@ export default {
       'Zero voltage',
     ],
     answer: 2,
-    check: 'Click “Stop” to park the magnet inside the coil, then read Induced voltage and watch the meter needle.',
+    check: 'Press “Stop it inside the coil”, then watch the needle of the voltmeter and read the voltage.',
     explain: 'The flux stays high, but it is not changing, so the voltage is zero. Voltage appears only while the magnet moves, and faster motion makes a taller spike.',
   },
   quiz: [
