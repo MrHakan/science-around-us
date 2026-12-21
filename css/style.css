@@ -295,6 +295,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 
 /* Controls */
 .ctl { font: 14px var(--font-ui); }
+.ctl[hidden] { display: none; } /* also for switches, which are flex boxes */
 .ctl-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; }
 .ctl-row label, .ctl-label { font-weight: 600; font-size: 13px; color: var(--ink); }
 .ctl-label { display: block; margin-bottom: 6px; }

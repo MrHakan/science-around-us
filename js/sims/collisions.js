@@ -14,7 +14,7 @@ export default {
     home: { from: [1.1, 2.7, 8.6], at: [0, 1.25, 0] },
     crash: { from: [1.3, 2.3, 7.4], at: [0.35, 0.95, 0] },
     dummy: { from: [1.5, 1.9, 4.6], at: [0.6, 0.95, 0] },
-    cradle: { from: [1.9, 2.3, 8.6], at: [0.75, 1.62, 0] },
+    cradle: { from: [2.1, 2.3, 8.9], at: [0.95, 1.62, 0] },
     hit: { from: [0.8, 1.4, 5], at: [0, 0.95, 0] },
   },
   params: {
@@ -140,16 +140,16 @@ function cradle(s) {
   for (const z of [-0.75, 0.75]) { root.add(s.cyl(0.045, 4.2, 'steel', { rot: [0, 0, Math.PI / 2], at: [0, TOP, z] })); for (const x of [-2.1, 2.1]) root.add(s.cyl(0.045, TOP - 0.08, 'steel', { at: [x, (TOP + 0.08) / 2, z] }), s.ball(0.045, 'steel', { at: [x, TOP, z] })); } root.add(s.box(4.7, 0.12, 2, 'darkwood', { r: 0.03, at: [0, 0.06, 0] }));
   const balls = s.many('ball', N, 'white', { r: R, metal: 0.2, rough: 0.35 }), strings = Array.from({ length: N }, () => { const r = s.rope(3, 'muted', { r: 0.012 }); root.add(r.bodies.mesh, r.joints.mesh); return r; }); root.add(balls.mesh); const arrows = Array.from({ length: N }, () => { const a = s.arrow('accent', { r: 0.04 }); root.add(a); return a; });
   // Two glass columns: what went into the last hit, and what came out.
-  const col = (x, name) => { const g = s.group(s.box(0.42, 2.4, 0.42, 'glass', { opacity: 0.2, at: [0, 1.2, 0], cast: false }), s.box(0.55, 0.06, 0.55, 'wood', { at: [0, 0.03, 0] })), ok = s.box(0.35, 1, 0.35, 'good'), over = s.box(0.35, 1, 0.35, 'bad'), line = s.box(0.5, 0.035, 0.5, 'ink', { cast: false }); g.add(ok, over, line); g.position.set(x, 0, 0); root.add(g); s.label(name, () => root.visible && [x, 2.44, 0], { side: 'top' }); return { ok, over, line, set(a, b) { const u = 0.55; line.position.y = 0.06 + a * u; ok.scale.y = Math.max(0.002, Math.min(a, b) * u); ok.position.y = 0.06 + ok.scale.y / 2; const e = Math.max(0, b - a) * u; over.visible = e > 0.02; over.scale.y = Math.max(0.001, e); over.position.y = 0.06 + Math.min(a, b) * u + e / 2; } }; }, cm = col(2.75, 'momentum'), ce = col(3.75, 'energy');
-  let q = [], v = [], T = 0, clock = 1, hits = 0, touching = 0, Fc = [0, 0, 0, 0], inn = 0, sample = 0, data = [], glow = [0, 0, 0, 0, 0], drops = 0, out = 1, armed = true; const A0 = 0.52; const slip = 0.012;
-  function again() { q = Array.from({ length: N }, (_, i) => (i < p.lift ? -A0 * L : 0)); v = new Array(N).fill(0); T = -0.7; hits = 0; data = []; inn = 0; out = 1; armed = true; glow = glow.map(() => 0); }
-  s.anchor('middle', () => root.visible && [X(2), TOP - L + 0.1, R]); s.anchor('firstball', () => root.visible && [X(0) + L * Math.sin(q[0] / L), TOP - L * Math.cos(q[0] / L), R]); s.anchor('lastball', () => root.visible && [X(4) + L * Math.sin(q[4] / L), TOP - L * Math.cos(q[4] / L), R]); s.anchor('energy', () => root.visible && [3.75, 0.06 + (p.cheat ? p.lift : 1) * 0.55 - 0.08, 0.22]); s.anchor('momentum', () => root.visible && [2.75, 0.53, 0.22]); again();
+  const col = (x, name) => { const g = s.group(s.box(0.42, 2.4, 0.42, 'glass', { opacity: 0.2, at: [0, 1.2, 0], cast: false }), s.box(0.55, 0.06, 0.55, 'wood', { at: [0, 0.03, 0] })), ok = s.box(0.35, 1, 0.35, 'good'), over = s.box(0.35, 1, 0.35, 'bad'), line = s.box(0.5, 0.035, 0.5, 'ink', { cast: false }); g.add(ok, over, line); g.position.set(x, 0, 0); root.add(g); s.label(name, () => root.visible && [x, 2.44, 0], { side: 'top' }); return { ok, over, line, set(a, b) { const u = 0.55; line.position.y = 0.06 + a * u; ok.scale.y = Math.max(0.002, Math.min(a, b) * u); ok.position.y = 0.06 + ok.scale.y / 2; const e = Math.max(0, b - a) * u; over.visible = e > 0.02; over.scale.y = Math.max(0.001, e); over.position.y = 0.06 + Math.min(a, b) * u + e / 2; } }; }, cm = col(3.15, 'momentum'), ce = col(4.05, 'energy');
+  let q = [], v = [], T = 0, clock = 1, hits = 0, touching = 0, Fc = [0, 0, 0, 0], inn = 0, sample = 0, data = [], glow = [0, 0, 0, 0, 0], drops = 0, out = 1, armed = true; const A0 = () => (p.cheat ? 0.3 : 0.52), slip = 0.012;
+  function again() { q = Array.from({ length: N }, (_, i) => (i < p.lift ? -A0() * L : 0)); v = new Array(N).fill(0); T = -0.7; hits = 0; data = []; inn = 0; out = 1; armed = true; glow = glow.map(() => 0); }
+  s.anchor('middle', () => root.visible && [X(2) + L * Math.sin(q[2] / L), TOP - L * Math.cos(q[2] / L) + 0.08, R]); s.anchor('firstball', () => root.visible && [X(0) + L * Math.sin(q[0] / L), TOP - L * Math.cos(q[0] / L), R]); s.anchor('lastball', () => root.visible && [X(4) + L * Math.sin(q[4] / L), TOP - L * Math.cos(q[4] / L), R]); s.anchor('energy', () => root.visible && [4.05, 0.06 + (p.cheat ? p.lift : 1) * 0.55 - 0.08, 0.22]); s.anchor('momentum', () => root.visible && [3.15, 0.53, 0.22]); again();
   const force = (i) => { const d = q[i] - q[i + 1]; if (d <= 0) return 0; return K * d ** 1.5 * (1 + slip * (v[i] - v[i + 1])); };
   return {
     root, again, chart: (ctx, w, h, c) => lines(ctx, w, h, c, data, 9, 'speed', [['left ball', 'accent'], ['right ball', 'hot']], p.cheat ? 1.1 * p.lift : 1.2),
     update(dt) {
       if (T < 0) { T += dt; if (T < 0) dt = 0; }
-      let left = dt; const vmax = Math.sqrt(2 * W2 * L * L * (1 - Math.cos(A0)));
+      let left = dt; const vmax = Math.sqrt(2 * W2 * L * L * (1 - Math.cos(A0())));
       while (left > 0) {
         const near = q.some((x, i) => i < N - 1 && x - q[i + 1] > -0.02 && (v[i] - v[i + 1] > 0.05 || x > q[i + 1])), busy = near && q.some((x, i) => i < N - 1 && force(i) > 60), rate = p.slow && busy && !p.cheat ? 1 / 260 : 1, h = Math.min(near ? 0.00012 : 0.002, left * rate);
         if (p.cheat && armed && q[p.lift - 1] >= 0 && v[0] > 0.3) { const V = v[0] * p.lift; q.fill(0); v.fill(0); v[4] = V; armed = false; hits += 1; inn = p.lift; out = p.lift; }

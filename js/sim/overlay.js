@@ -170,7 +170,12 @@ export function createOverlay(frame, { lab, calm }) {
     memos.forEach((m, i) => {
       m.age += dt;
       const at = project(m.target, view3d);
-      if (!at || m.age < m.wait) { m.el.style.visibility = 'hidden'; m.line.style.opacity = m.dot.style.opacity = 0; return; }
+      if (!at || m.age < m.wait) {
+        m.line.style.opacity = m.dot.style.opacity = 0;
+        // Its part is out of sight for a moment (a molecule left, a bubble burst): the card stays so it can be read.
+        if (m.shown) done.push({ x: m.x, y: m.y, w: m.w, h: m.h, ax: m.x, ay: m.y }); else m.el.style.visibility = 'hidden';
+        return;
+      }
       if (!m.w) { m.w = m.el.offsetWidth; m.h = m.el.offsetHeight; }
       const ax = clamp(at.x, 6, view3d.w - 6), ay = clamp(at.y, 6, view3d.h - 6);
       let tx, ty;
