@@ -5,7 +5,7 @@ import { person, vessel, globe, leaf as leafModel } from '../sim/props.js';
 
 // Oxygen a sprig makes per minute: the scarcest of light and carbon dioxide sets the pace; heat ruins the enzymes.
 const HEAT = (T) => (T <= 25 ? Math.exp(-(((T - 25) / 14) ** 2)) : Math.exp(-(((T - 25) / 16) ** 2))) / (1 + Math.exp((T - 41) / 1.6));
-const GROSS = (light, co2, T) => { const a = 46 * light / (light + 16), b = 47.6 * co2 / (co2 + 190), m = (a + b - Math.sqrt((a + b) ** 2 - 3.8 * a * b)) / 1.9; return Math.max(0, m) * HEAT(T); };
+const GROSS = (light, co2, T) => { const a = 62 * light / (light + 22), b = 56 * co2 / (co2 + 300), m = (a + b - Math.sqrt((a + b) ** 2 - 3.8 * a * b)) / 1.9; return Math.max(0, m) * HEAT(T); };
 const BREATHE = 5;
 // How strongly the pigments of a leaf swallow light of each wavelength (per leaf thickness), and how often its cell walls bounce it.
 const bell = (x, m, w) => Math.exp(-(((x - m) / w) ** 2));
@@ -104,11 +104,11 @@ function pond(s) {
       tag.set(Math.abs(net) < 0.4 ? '' : net > 0 ? 'oxygen out' : 'oxygen in');
       if ((tick += dt) < 0.12) return; tick = 0;
       const byLight = GROSS(p.light + 5, p.co2, p.temp) - made, byAir = GROSS(p.light, p.co2 + 90, p.temp) - made;
-      s.read('a', `${fmt(made, 0)} units of oxygen`); s.read('b', `${BREATHE} units by its own breathing`); s.read('c', p.light === 0 ? 'Net −5: it only uses oxygen in the dark' : `Net ${net > 0 ? '+' : ''}${fmt(net, 0)}. ${HEAT(p.temp) < 0.55 ? 'Held back by the temperature' : byLight > byAir ? 'Held back by the light' : 'Held back by carbon dioxide'}`);
+      s.read('a', `${fmt(made, 0)} units of oxygen`); s.read('b', `${BREATHE} units by its own breathing`); s.read('c', p.light === 0 ? 'Net −5: it only uses oxygen in the dark' : Math.abs(net) < 0.5 ? 'Net 0: it makes just what it uses' : `Net ${net > 0 ? '+' : ''}${fmt(net, 0)}. ${HEAT(p.temp) < 0.55 ? 'Held back by the temperature' : byLight > byAir ? 'Held back by the light' : 'Held back by carbon dioxide'}`);
     },
     chart(ctx, box, c) {
       const line = Array.from({ length: 51 }, (_, i) => [i * 2, GROSS(i * 2, p.co2, p.temp)]);
-      const m = plot(ctx, { ...box, xmin: 0, xmax: 100, ymin: 0, ymax: 45, xlabel: 'light (%)', ylabel: 'oxygen made; dashed: used for breathing', c, grid: 3, series: [{ data: line, color: c.good }, { data: [[0, BREATHE], [100, BREATHE]], color: c.bad, dash: [5, 4] }] });
+      const m = plot(ctx, { ...box, xmin: 0, xmax: 100, ymin: 0, ymax: 50, xlabel: 'light (%)', ylabel: 'oxygen made; dashed: used for breathing', c, grid: 3, series: [{ data: line, color: c.good }, { data: [[0, BREATHE], [100, BREATHE]], color: c.bad, dash: [5, 4] }] });
       dot(ctx, m, p.light, GROSS(p.light, p.co2, p.temp), c.good);
     },
   };

@@ -50,7 +50,8 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>In a real beaker, dissolving takes time and stirring; here the solution settles toward its equilibrium limit within a second or two so you can see the effect of temperature right away. Water molecules are drawn as a smooth liquid background rather than billions of individual colliding particles, and the small volume expansion when hundreds of grams of sugar dissolve is shown gently rather than calculated to the exact millilitre.</p>',
+        '<p>In “Dissolve it”, the amounts, the limits at each temperature and the reading of the scale are real, but the clock runs fast: without a spoon, 50 grams of sugar would need many minutes. The enlarged corner holds 60 molecules, while one grain of sugar holds hundreds of millions of billions. A sugar molecule is drawn as two joined balls instead of its 45 atoms.</p>',
+        '<p>In “Press seawater”, the membrane is much thinner than a hair in reality and its gaps open and close as the plastic wobbles. Here water hops across one molecule at a time; the back pressure of the salt is calculated from how much water has left. In “Shake oil in”, drops rise by the law for small spheres in a liquid and join when they touch, but real drops are far smaller and more numerous.</p>',
       ].join(''),
     },
   ],
@@ -69,21 +70,22 @@ export default {
     meaning: 'Concentration c equals the mass of dissolved solute m divided by the volume of solution V (for example, grams per litre).',
   },
   tryThis: [
-    'Raise the Water temperature slider from 20 °C to 60 °C. Watch the sugar crystals on the bottom shrink as they dissolve.',
-    'Cool the water back down to 10 °C. Extra sugar leaves the liquid and piles up as crystals again.',
-    'Click Add spoonful several times and check Total mass. It rises by the exact weight added, whether dissolved or not.',
-    'Switch Substance to Table salt and drag Water temperature from 0 °C to 100 °C. Salt’s limit barely moves.',
+    'In “Dissolve it”, drag “Water temperature” from 20 °C to 80 °C, then turn on “Stir”. The grains shrink faster both times.',
+    'Set “Amount in 200 g of water” to 600 g at 80 °C. Once all is dissolved, cool the water to 5 °C. Crystals grow back on the bottom.',
+    'Switch “Stir in” to Table salt and move “Water temperature” from 0 °C to 100 °C. The limit under “Dissolved” barely changes.',
+    'In “Press seawater”, lower the pressure step by step. Find the point where the water stops and then runs backwards.',
+    'In “Shake oil in”, press “Shake the jar” without and then with “Add egg yolk”. Compare how long the drops last.',
   ],
   predict: {
-    question: 'The beaker holds 100 g of water. You stir in a 25 g spoonful of sugar and it all dissolves. What does the scale read?',
+    question: 'The glass holds 200 g of water. You stir in 50 g of sugar and it all dissolves. What does the scale read?',
     options: [
-      '100 g, since the sugar has disappeared',
-      '125 g, the water plus the sugar',
-      'A little under 125 g, as some sugar is lost',
+      '200 g, since the sugar has disappeared',
+      '250 g, the water plus the sugar',
+      'A little under 250 g, as some sugar is lost',
     ],
     answer: 1,
-    check: 'With Substance on Sugar, click “Empty”, then “Add spoonful (+25 g)” once, and read “Total mass (scale)”.',
-    explain: 'The scale reads 125 g. The sugar breaks into single molecules spread between the water molecules, so you cannot see it, but all of its mass is still there.',
+    check: 'In “Dissolve it”, press “Fresh water”, then “Add 50 g”. Turn on “Stir” and watch the scale until no grains are left.',
+    explain: 'The scale reads 250 g the whole time. The sugar breaks into single molecules spread between the water molecules, so you cannot see it, but all of its mass is still there.',
   },
   quiz: [
     {

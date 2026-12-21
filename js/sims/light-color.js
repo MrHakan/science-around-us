@@ -150,10 +150,11 @@ function skyScene(s) {
       s.key.position.copy(d).multiplyScalar(20); s.key.position.y = Math.max(1.4, s.key.position.y); s.key.color.copy(disc.material.color).lerp(new THREE.Color('#ffffff'), 0.35);
       s.key.intensity = 1.1 + 1.4 * Math.sin(e); s.hemi.intensity = (s.c.dark ? 0.9 : 1.2) + (p.air ? 0.5 * Math.sin(e) : -0.4);
       spots.forEach(({ q, r }, i) => { if (p.air) mols.turn(i, q.x, q.y, q.z, 1, r); else mols.hide(i); }); mols.done();
-      F.forEach((q, i) => launch(q, i, true));
+      F.forEach((q, i) => { launch(q, i, true); if (!p.air) dots.hide(i); }); dots.done(); halo.visible = p.air;
       s.read('a', p.air ? `Sun ${fmt(p.sun, 0)}° up: light crosses ${fmt(ms, ms < 3 ? 1 : 0)} × the air overhead` : 'No air: black sky'); if (p.air) left(s, ms); else { s.read('b', '100 %'); s.read('c', '100 %'); }
     },
     update(dt, t) {
+      if (!p.air) return; // nothing to scatter light: the sky stays empty
       for (let i = 0; i < N; i++) {
         const f = F[i]; f.age += dt; f.q.addScaledVector(f.v, dt);
         if (f.hit >= 0 && !f.done && f.age >= f.life) { // thrown off course; many are shown on their way to the eye

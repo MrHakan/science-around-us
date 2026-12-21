@@ -58,7 +58,8 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>The lab keeps motion along one straight line and treats friction with a simple rule proportional to weight, ignoring air drag, rolling resistance, heating of the surfaces, and the slight wobble of real objects. Even so, it captures the core rule: acceleration depends only on the net force divided by mass, and velocity changes only while that net force is not zero.</p>',
+        '<p>The crate moves along one straight line, and friction follows a simple rule: it is proportional to the weight. Air drag and the heating of the floor are ignored. The runner lets go of the extra push at 6 metres per second, because no person can push hard while sprinting.</p>',
+        '<p>In the bus, people are treated as stiff sticks balanced on their feet, with a rough rule for taking a step. Real people bend, react late and grab whatever is near. The gas in the rocket is drawn as a few hundred balls that never hit each other. A real chamber holds far more particles than anyone could draw, and its nozzle also gains some push from the gas on its slanted walls. The rocket scene runs ten times faster than real time.</p>',
       ].join(''),
     },
   ],
@@ -77,21 +78,22 @@ export default {
     meaning: 'The net (unbalanced) force F<sub>net</sub> in newtons equals mass m in kilograms times acceleration a in metres per second squared. One newton accelerates 1 kg by 1 m/s².',
   },
   tryThis: [
-    'Click “Stop pushing (0 N)” while the crate is moving. Watch friction slow it down until the velocity line returns to zero.',
-    'With friction at 0.20, slowly drag “Push force” up from 0 N. The crate stays stuck until your push beats static friction (about 24.5 N).',
-    'Switch on “No friction (space)”, give the crate a push, then click “Stop pushing (0 N)”. The velocity line stays flat forever.',
-    'In space mode with a steady push, double “Crate mass”. The net force stays the same, and acceleration drops by half.',
+    'Drag “Push” down to 0 and slowly up again. The crate stays stuck until your push beats the grip, at about 125 newtons.',
+    'Press “Stop pushing” while the crate is moving. Friction takes away its speed, and the line on the chart falls to zero.',
+    'Switch on “Air cushion (no friction)”, let the crate get going, then press “Stop pushing”. The line on the chart stays flat.',
+    'Set “Show” to “Bus” and press “Brake the bus”. Watch the suitcase line on the chart: it hardly drops until the suitcase hits the front.',
+    'Set “Show” to “Astronaut” and press “Throw a ball” three times. Every ball adds a bit more speed.',
   ],
   predict: {
-    question: 'In space, with no friction at all, the crate is gliding along. You stop pushing. What happens to the crate?',
+    question: 'The crate glides on an air cushion, with no friction at all. You stop pushing. What happens to the crate?',
     options: [
       'It slows down and soon stops',
       'It keeps gliding at the same speed',
       'It speeds up a little more',
     ],
     answer: 1,
-    check: 'Switch on “No friction (space)”, let the crate get moving, then click “Stop pushing (0 N)” and watch the velocity line.',
-    explain: 'With no push and no friction, the net force is zero, so nothing changes the motion. The velocity line stays flat: the crate keeps gliding at the same speed.',
+    check: 'Switch on “Air cushion (no friction)”, let the crate get moving, then press “Stop pushing” and watch the chart.',
+    explain: 'With no push and no friction, the net force is zero, so nothing changes the motion. The line on the chart stays flat: the crate keeps gliding at the same speed.',
   },
   quiz: [
     {

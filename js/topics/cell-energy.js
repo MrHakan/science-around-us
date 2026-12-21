@@ -12,7 +12,7 @@ export default {
       title: 'Two halves of one cycle',
       body: [
         '<p>Step outside on a sunny day and take a deep breath. Almost all the energy in living things starts as sunlight, and nearly all the oxygen you breathe came from green life over billions of years.</p>',
-        '<p>In <span class="term" data-def="The process by which plants, algae and some bacteria use sunlight to build sugar from carbon dioxide and water, releasing oxygen.">photosynthesis</span>, plants, algae and some bacteria use light to combine carbon dioxide from the air and water from the soil into sugar (glucose), releasing oxygen as a by-product. Inside plant cells, this happens in green rooms called <span class="term" data-def="Green compartments inside plant and algae cells where photosynthesis takes place.">chloroplasts</span>. Their pigment, <span class="term" data-def="The green pigment inside chloroplasts that absorbs mainly blue and red sunlight and reflects green.">chlorophyll</span>, absorbs mostly blue and red light and reflects green back to your eyes.</p>',
+        '<p>In <span class="term" data-def="The process by which plants, algae and some bacteria use sunlight to build sugar from carbon dioxide and water, releasing oxygen.">photosynthesis</span>, plants, algae and some bacteria use light to combine carbon dioxide from the air and water from the soil into sugar (glucose), releasing oxygen as a by-product. Inside plant cells, this happens in green rooms called <span class="term" data-def="Green compartments inside plant and algae cells where photosynthesis takes place.">chloroplasts</span>. Their pigment, <span class="term" data-def="The green pigment inside chloroplasts. It catches blue and red light best and green light least.">chlorophyll</span>, catches blue and red light best. More of the green light bounces out of the leaf again and reaches your eyes.</p>',
         '<p><span class="term" data-def="The process by which living cells break down sugar with oxygen to release usable energy, producing carbon dioxide and water.">Cellular respiration</span> runs the same trade in reverse. Plants, animals, fungi and many microbes break glucose down with oxygen, turning it back into carbon dioxide and water while releasing the stored energy. In complex cells, the main energy-releasing steps happen inside <span class="term" data-def="Power stations inside animal and plant cells that break down sugar with oxygen to recharge ATP.">mitochondria</span>.</p>',
       ].join(''),
     },
@@ -49,8 +49,9 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>The lab keeps respiration fixed at one rate, whereas real plant respiration rises with temperature. It treats light as a single brightness value rather than separate wavelengths, and ignores water stress and the opening or closing of leaf pores (stomata).</p>',
-        '<p>It also lumps the light reactions and the Calvin cycle into one smooth limiting-factor curve. Even so, it captures the real bottleneck logic and why a leaf flips from net oxygen consumer at night to net oxygen producer in the light.</p>',
+        '<p>The pondweed breathes at one fixed rate, whereas real respiration rises with warmth. Its oxygen is counted in made-up units, and the two stages of photosynthesis are lumped into one curve. Real leaves also open and close tiny pores to save water, which the lab ignores.</p>',
+        '<p>In “Light in a leaf” the cells are far too few and too large, and the pigments are simplified to a handful of bumps in a curve. The share of light that is swallowed or bounced back comes from following many random paths, and it lands close to what is measured on real leaves.</p>',
+        '<p>“Sealed room” uses middling values: 40 cubic metres of air, an adult who mostly sits, and pot plants with 0.2 square metres of leaves each under strong lamps. In a normal living room with weak light a plant does far less. The curve in “All of Earth” is a rough sketch, since the oxygen of the distant past is known only within wide limits.</p>',
       ].join(''),
     },
   ],
@@ -69,21 +70,22 @@ export default {
     meaning: 'Forward is photosynthesis (storing light energy in glucose); reverse is aerobic respiration (releasing about 30–32 ATP per glucose).',
   },
   tryThis: [
-    'Click “Night” (or slide Light brightness to 0 %). Bubbles stop and net oxygen turns negative because the plant still respires.',
-    'Click “Compensation”. Photosynthesis now matches respiration, so net oxygen exchange sits right at zero.',
-    'Set Light to 90 % and Temperature to 25 °C, then raise carbon dioxide from 420 to 900 ppm. The flat plateau lifts as carbon dioxide stops limiting growth.',
-    'Push Temperature past 38 °C. The plant’s enzymes lose shape and photosynthesis collapses even in bright light.',
+    'Press “Night”. The bubbles stop and the arrow turns round: the pondweed now takes oxygen in, because it still breathes in the dark.',
+    'Press “Just break even”. In this dim light the plant makes exactly as much oxygen as it uses, so nothing goes in or out.',
+    'Set “Light” to 100 % and raise “Carbon dioxide” from 420 to 1,500 ppm: more bubbles. Now do the same with “Light” at 5 %. This time nothing changes.',
+    'In bright light, slide “Temperature” from 25 to 45 °C. The bubbles stop, because the heat ruins the enzymes.',
+    'Choose “Light in a leaf” and lower “Chlorophyll in the leaf” to 0. The leaf turns yellow, and the bars show that only blue light is still caught.',
   ],
   predict: {
-    question: 'The pondweed is releasing oxygen bubbles in bright light. You switch the light off completely. What happens to its oxygen?',
+    question: 'The pondweed gives off oxygen bubbles in bright light. You switch the light off completely. What happens to its oxygen?',
     options: [
       'Everything pauses: it neither makes nor uses oxygen',
-      'It keeps using oxygen, so net oxygen turns negative',
+      'It keeps using oxygen, so oxygen now flows in',
       'It keeps releasing oxygen it stored during the day',
     ],
     answer: 1,
-    check: 'Click “Night”, or slide Light brightness to 0 %, and read the Net oxygen readout.',
-    explain: 'With no light, photosynthesis stops, but the plant still respires day and night. It keeps using oxygen, so net oxygen drops below zero and the bubbles stop.',
+    check: 'Press “Night”, or slide “Light” to 0 %. Look at the arrow beside the glass and at the last line of numbers.',
+    explain: 'Without light, photosynthesis stops, but the plant breathes day and night. It keeps using oxygen, so the net figure drops below zero and the bubbles stop.',
   },
   quiz: [
     {
@@ -109,12 +111,12 @@ export default {
     {
       q: 'Why do most leaves look green to us?',
       options: [
-        'Chlorophyll reflects green light and absorbs mostly blue and red',
+        'Chlorophyll catches blue and red best, so more green escapes',
         'Chlorophyll absorbs green light, the colour plants use most',
         'Leaves are full of green sap that carries water',
       ],
       answer: 0,
-      why: 'Chlorophyll in the chloroplasts absorbs mostly blue and red light to power photosynthesis. It reflects much of the green light, and that reflected light is what reaches your eyes.',
+      why: 'Chlorophyll swallows nearly all blue and red light to power photosynthesis. It catches green less well, so more green light bounces out of the leaf and reaches your eyes.',
     },
   ],
   sources: [

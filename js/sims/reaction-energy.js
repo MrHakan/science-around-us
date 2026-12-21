@@ -246,7 +246,7 @@ function hill(s) {
   for (const [x, yy, z, c] of [[-0.14, 0, 0, 'C'], [0.14, 0.05, 0.05, 'O'], [0, 0.2, -0.05, 'O'], [0, 0.02, 0.2, 'H']]) ball.add(s.ball(ATOM[c][1] * 0.62, ATOM[c][0], { at: [x, yy, z], rough: 0.5 })); root.add(ball);
   const gain = s.arrow('hot', { r: 0.07 }), need = s.arrow('accent', { r: 0.05 }); root.add(gain, need);
   s.label('before', () => root.visible && [-3.3, left - 0.55, 0.95], { side: 'center', plain: true }); s.label('after', () => root.visible && [3.1, level() - 0.4, 0.95], { side: 'center', plain: true });
-  const tag = s.label('', () => root.visible && gain.visible && [2.75, (left + level()) / 2, 1], { side: 'right', tone: 'hot' }); s.label('starting push', () => root.visible && [-1.3, 2.75, 1], { side: 'left', tone: 'accent' });
+  const tag = s.label('', () => root.visible && gain.visible && [2.55, Math.max(left, level()) + 0.3, 1], { side: 'center', tone: 'hot' }); s.label('starting push', () => root.visible && [-1.3, 2.75, 1], { side: 'left', tone: 'accent' });
   s.anchor('ball', () => root.visible && [ball.position.x, ball.position.y + 0.25, 0.25]); s.anchor('top', () => root.visible && [0, top, 0.6]); s.anchor('gain', () => root.visible && [2.6, (left + level()) / 2, 1]);
   const start = () => { if (ground) { ground.geometry.dispose(); root.remove(ground); } const P = path(); ground = s.extrude([[-4, 0], ...P, [4, 0]], 1.8, 'sand'); root.add(ground); pos = -2.9; v = 0; go = false; done = false; if (p.mode === 'hill') wait = 0.8; };
   let wait = 0;
@@ -254,7 +254,7 @@ function hill(s) {
     root, start, shove() { pos = -2.9; done = false; go = true; v = Math.sqrt(2 * 3 * (p.push / 100) * 2); wait = 0; }, reset() { s.set('way', 'out'); s.set('push', 70); start(); },
     update(dt, t) {
       if (wait > 0 && (wait -= dt) <= 0) this.shove();
-      if (go) for (let i = 0; i < 6; i++) { const h = dt / 6, sl = (y(pos + 0.01) - y(pos - 0.01)) / 0.02; v += ((-3 * sl) / (1 + sl * sl)) * h; if (Math.abs(sl) < 0.02) v -= v * h * (pos > 1.6 ? 1.6 : pos < -2 && v < 0 ? 1.6 : 0); pos += (v / Math.sqrt(1 + sl * sl)) * h; if (pos > 3.4) { pos = 3.4; v = 0; } if (pos < -3.4) { pos = -3.4; v = 0; } if (pos > 1.7) done = true; }
+      if (go) for (let i = 0; i < 6; i++) { const h = dt / 6, sl = (y(pos + 0.01) - y(pos - 0.01)) / 0.02; v += ((-3 * sl) / Math.sqrt(1 + sl * sl)) * h; if (Math.abs(sl) < 0.02) v -= v * h * (pos > 1.6 ? 1.6 : pos < -2 && v < 0 ? 1.6 : 0); pos += (v / Math.sqrt(1 + sl * sl)) * h; if (pos > 3.4) { pos = 3.4; v = 0; } if (pos < -3.4) { pos = -3.4; v = 0; } if (pos > 1.7) done = true; }
       ball.position.set(pos, y(pos) + 0.24, 0); ball.rotation.z = -pos * 2.2; ball.rotation.y = Math.sin(t * 2) * 0.2;
       const lv = level(); need.set([-1.15, left, 0.98], [-1.15, left + (p.push / 100) * 2, 0.98]); if (p.way === 'out') gain.set([2.55, left, 0.98], [2.55, lv + 0.02, 0.98]); else gain.set([2.55, left, 0.98], [2.55, lv, 0.98]);
       tag.set(p.way === 'out' ? 'heat given out' : 'heat taken in');

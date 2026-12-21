@@ -77,7 +77,15 @@ try {
       await shoot(page, opts.join(' '));
     } else {
       const views = await page.evaluate(() => Object.keys(window.__SIM__.spec.views));
-      for (const v of views) { await page.evaluate((n) => window.__SIM__.view(n, 0), v); await run(page, shots.length ? 0.4 : wait); await shoot(page, `view: ${v}`); }
+      // Show each view with the scene it belongs to: the choice that names it, or the option with the same name.
+      const scene = (n) => page.evaluate((name) => {
+        const S = window.__SIM__;
+        for (const [key, q] of Object.entries(S.spec.params || {})) {
+          const o = q.options?.find((x) => x.view === name) || q.options?.find((x) => x.value === name);
+          if (o && S.p[key] !== o.value) { S.set({ [key]: o.value }, { seconds: 0 }); return; }
+        }
+      }, n);
+      for (const v of views) { await scene(v); await page.evaluate((n) => window.__SIM__.view(n, 0), v); await run(page, shots.length ? 0.4 : wait); await shoot(page, `view: ${v}`); }
     }
     console.log(`backend ${await page.evaluate(() => window.__SIM__.backend)}`);
   });

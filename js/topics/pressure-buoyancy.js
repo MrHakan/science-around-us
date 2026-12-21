@@ -49,7 +49,7 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>The lab tracks vertical motion only and omits tilting, capsizing stability, water pouring over the rim of a low hull, surface tension, and the slight compressibility of water at extreme ocean depths. Still, it uses real densities and exact Archimedes forces, so the submerged fraction, waterline shift between fresh and salty water, and the hollow-hull contrast match real physics.</p>',
+        '<p>The tank tracks vertical motion only and omits tilting, capsizing stability, water pouring over the rim of a low hull, surface tension, and the slight compressibility of water at extreme ocean depths. Still, it uses real densities and exact Archimedes forces, so the submerged fraction, waterline shift between fresh and salty water, and the hollow-hull contrast match real physics.</p>',
       ].join(''),
     },
   ],
@@ -68,10 +68,11 @@ export default {
     meaning: 'The upward buoyant force F<sub>b</sub> equals the fluid density ρ<sub>fluid</sub> times the displaced volume V<sub>disp</sub> times gravitational acceleration g (about 9.8 m/s²).',
   },
   tryThis: [
-    'Click “Steel” while using the solid block. It sinks straight to the floor because its weight (about 77 kN) beats maximum buoyancy (about 10 kN).',
-    'Keep Steel selected and switch on “Hollow hull (same mass)”. The exact same 7850 kg of steel rises and floats about 65 % submerged.',
-    'With the steel hull floating, switch the fluid from Fresh to Seawater to Dead Sea. Watch it ride higher as fluid density rises.',
-    'Drag any floating block underwater and let go. Buoyancy beats weight below the surface, pushing it back up until it settles.',
+    'Press “Steel”. The block sinks straight to the bottom: its weight is almost eight times the push of the water it moves aside.',
+    'Now switch on “Hollow hull (same mass)”. The very same steel rises and floats, with about two thirds of the hull under water.',
+    'With the hull afloat, change “Fluid” from fresh water to seawater to the Dead Sea. It rides higher each time.',
+    'Choose “Diver’s ear” and dive to 4 metres. Then press “Swallow (open the tube)” and watch the eardrum straighten.',
+    'Choose “Submarine” and let water into the ballast tanks. Find the amount at which it neither sinks nor rises.',
   ],
   predict: {
     question: 'A solid steel block sinks to the floor. You reshape the same steel into a hollow hull. What does the hull do?',
@@ -81,7 +82,7 @@ export default {
       'It floats right on top of the water',
     ],
     answer: 1,
-    check: 'Click “Steel”, then switch on “Hollow hull (same mass)” and read the Submerged and Average density readouts.',
+    check: 'Click “Steel”, then switch on “Hollow hull (same mass)” and compare “Average density” and “Under water” below the lab.',
     explain: 'The hull holds the same 7850 kg of steel but encloses 12 m³, so its average density is about 654 kg/m³. That is less than water, so it floats about 65 % submerged.',
   },
   quiz: [

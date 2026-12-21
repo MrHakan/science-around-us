@@ -28,7 +28,7 @@ export default {
       title: 'Why seawater dehydrates you',
       body: [
         '<p>When a semi-permeable membrane separates two fluids of different saltiness, salt cannot cross to balance the two sides. Water moves instead. <span class="term" data-def="The net flow of water across a semi-permeable membrane toward the side with more dissolved salt or other solutes.">Osmosis</span> is the net diffusion of water toward the saltier side, where free water molecules are less crowded.</p>',
-        '<p>In an open tank like the lab above, water keeps crossing into the saltier side. The net flow stops only when the rising column of water pushes back hard enough to match the pull. Water molecules still cross both ways, in equal numbers.</p>',
+        '<p>In an open tank like “Two tanks” in the lab above, water keeps crossing into the saltier side. The net flow stops only when the rising column of water pushes back hard enough to match the pull. Water molecules still cross both ways, in equal numbers.</p>',
         '<p>Your red blood cells hold about 0.9 % dissolved salt and solutes inside. Put a cell into three different fluids and osmosis controls its fate:</p>',
         '<ul> <li><strong>Fresher than 0.9 % (<span class="term" data-def="A fluid with less dissolved salt than the inside of a cell, causing water to rush in.">hypotonic</span>)</strong> — water rushes into the cell; it swells and can burst.</li> <li><strong>About 0.9 % salt (<span class="term" data-def="A fluid with the same salt level as the inside of a cell, so water crosses equally both ways.">isotonic</span>)</strong> — water crosses equally both ways, keeping the healthy dimpled disc shape. Hospital intravenous saline is mixed to 0.9 % for this reason.</li> <li><strong>Saltier than 0.9 % (<span class="term" data-def="A fluid with more dissolved salt than the inside of a cell, pulling water out so the cell shrivels.">hypertonic</span>)</strong> — water leaves the cell and it shrivels. Seawater is about 3.5 % salt, nearly four times saltier than blood. Drinking it pulls water out of your cells and forces your kidneys to spend even more water excreting the extra salt.</li> </ul>',
       ].join(''),
@@ -57,7 +57,9 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>The lab simulates dozens of molecules in two dimensions rather than trillions in three, and speeds up water flow so you can watch equilibrium form in seconds. Real cell membranes are densely studded with transport proteins, receptors and cholesterol rather than uniform pores. In the red blood cell mode, the cell’s internal protein scaffolding is simplified to a smooth elastic shell with a fixed swelling limit rather than modelling individual lipid bonds tearing.</p>',
+        '<p>The lab shows a few hundred particles instead of billions of billions, and it speeds up the flow so that you can see it settle within seconds. In “Two tanks” gravity is much too strong: with real seawater and a perfect wall, the salty side would have to rise more than 200 metres before the flow stopped. Real cell skins are also packed with proteins and cholesterol instead of evenly spaced gaps.</p>',
+        '<p>“Drinking salt water” takes 23 grams of salt per litre as the most a kidney can manage. The real limit differs from person to person and also depends on the other waste that urine must carry, so the true loss can be larger.</p>',
+        '<p>In “Wet fingertip” the folds follow a simple pattern, and only a few of the many vessels are drawn. “Salted food” has two made-up kinds of bacteria that stand for many. Real food safety also depends on temperature, acidity and time, so please do not use the sliders as a recipe.</p>',
       ].join(''),
     },
   ],
@@ -76,10 +78,11 @@ export default {
     meaning: 'For a dilute solution, the osmotic pressure Π is proportional to the solute particle concentration c, the gas constant R and the absolute temperature T.',
   },
   tryThis: [
-    'Watch the two tanks settle: blue water molecules cross the pores toward the saltier right side, pushing its level higher.',
-    'Click “Blood match (0.9%)” so both sides match. Water still crosses both ways, and the two levels settle even.',
-    'Switch View to “Red blood cell” and click “Seawater (3.5%)”. Water leaves the 0.9 % cell and it shrivels.',
-    'Click “Fresh water (0%)” to watch the cell swell toward bursting, then click “Blood match (0.9%)” to restore its normal disc shape.',
+    'Watch “Two tanks”. The blue water dots slip through the gaps, the orange salt cannot, and the level on the saltier side climbs.',
+    'Press “Like blood (0.9 %)”. Now both sides hold the same amount of salt. Water still crosses both ways, but the levels even out.',
+    'Choose “Blood cell” and press “Seawater (3.5 %)”. Water moves out and the cell shrivels. Then press “Fresh water (0 %)”: it swells up like a ball and bursts.',
+    'Choose “Drinking salt water” and slide “Salt in the drink” from 3.5 % down. At about 2.3 % you neither gain nor lose water.',
+    'Choose “Wet fingertip” and slide “Minutes in warm water” to 30. Then switch “Nerve is working” off and watch the wrinkles vanish.',
   ],
   predict: {
     question: 'A red blood cell holds about 0.9 % salt. You drop it into seawater, which is about 3.5 % salt. What happens to the cell?',
@@ -89,8 +92,8 @@ export default {
       'It stays the same, since salt cannot get in',
     ],
     answer: 1,
-    check: 'Switch View to “Red blood cell”, then click “Seawater (3.5%)” and watch the cell and “Result”.',
-    explain: 'Salt cannot cross the membrane, but water can. Water moves toward the saltier side, so it flows out of the cell into the seawater and the cell shrivels. That is why drinking seawater dehydrates you.',
+    check: 'Choose “Blood cell”, then press “Seawater (3.5 %)” and watch the cell and the numbers below it.',
+    explain: 'Salt cannot cross the cell’s skin, but water can. More water moves toward the saltier side than comes back, so the cell loses water and shrivels.',
   },
   quiz: [
     {

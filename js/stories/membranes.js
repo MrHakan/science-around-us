@@ -1,0 +1,60 @@
+export default [
+  {
+    slug: 'why-does-seawater-make-you-thirstier',
+    q: 'Why does drinking seawater make you thirstier?',
+    path: ['membranes', 'mixtures', 'homeostasis'],
+    answer: 'Seawater brings in more salt than water can carry away again. Your kidneys cannot make urine as salty as the sea, so for every litre you drink they need about one and a half litres to wash the salt out. The missing water comes from your own body, and your brain answers with thirst.',
+    steps: [
+      { title: 'A cell at home in your blood', text: 'This is a red blood cell, cut in half. Blood and cell are equally salty, about 0.9 per cent. Water slips in and out all the time, in equal numbers, so the cell keeps its shape.', view: 'cell', set: { mode: 'cell', around: 0.9 }, memos: [{ at: 'skin', title: 'A choosy skin', text: 'Water, the blue dots, gets through. Salt, the orange dots, does not.' }] },
+      { title: 'Water drifts to the salty side', text: 'Two tanks show the rule. Only water fits through the gaps in the wall. Where there is more salt, less water wanders back, so the salty side fills up.', view: 'home', set: { mode: 'tank', left: 0.5, right: 3 }, ease: 0, hold: 13, memos: [{ at: 'level', title: 'This side rises', text: 'The name for this is osmosis.' }] },
+      { title: 'Now put the cell in seawater', text: 'Seawater holds about 3.5 per cent salt, nearly four times as much as blood. Water leaves the cell faster than it comes back, and the cell shrivels.', view: 'cell', set: { mode: 'cell', around: 3.5 }, ease: 0, hold: 13, memos: [{ at: 'outflow', title: 'Water out', text: 'In your body it is far milder. Your blood gets only a little saltier, but that already makes you thirsty.' }] },
+      { title: 'You drink one litre', text: 'A litre of seawater carries about 35 grams of salt, about two level tablespoons. Your body needs only a few grams a day. The rest has to go out through your kidneys, dissolved in urine.', view: 'kidney', set: { mode: 'drink', drink: 3.5 }, ease: 0, hold: 13, memos: [{ at: 'grams', title: '35 grams', text: 'One cube is one gram of salt.' }] },
+      { title: 'Your kidneys have a limit', text: 'They can press about 23 grams of salt into a litre of urine, no more. For 35 grams they need one and a half litres. You drank one. The rest is taken from your own blood and cells.', hold: 14, memos: [{ at: 'debt', title: 'Half a litre lost', text: 'Every further litre makes the gap bigger. That is why it never helps, however thirsty you are.' }] },
+      { title: 'Fresh water works the other way', text: 'With little or no salt in the drink, your kidneys have almost nothing extra to wash out. Nearly all of the water can stay, and your thirst goes away.', set: { drink: 0.1 }, ease: 4, hold: 12, memos: [{ at: 'person', text: 'Now the water stays where it is needed.' }] },
+    ],
+    sources: [
+      { title: 'Can humans drink seawater?', by: 'NOAA National Ocean Service', url: 'https://oceanservice.noaa.gov/facts/drinksw.html' },
+      { title: 'Measuring osmosis and hemolysis of red blood cells', by: 'L. K. Goodhead, F. M. MacMillan', year: 2017, url: 'https://doi.org/10.1152/advan.00083.2016' },
+      { title: 'Anatomy and Physiology 2e, section 25.10: The Urinary System and Homeostasis', by: 'OpenStax', url: 'https://openstax.org/books/anatomy-and-physiology-2e/pages/25-10-the-urinary-system-and-homeostasis' },
+    ],
+  },
+  {
+    slug: 'why-do-fingers-wrinkle-in-water',
+    q: 'Why do your fingers wrinkle in water?',
+    path: ['membranes', 'neurons', 'friction'],
+    answer: 'Your nerves do it, not the soaking alone. After some minutes in warm water, nerves tell the blood vessels in your fingertips to tighten. The soft flesh below loses a little volume, and the skin above is pulled into folds. The folds may help you hold wet things.',
+    steps: [
+      { title: 'Inside a fingertip', text: 'Here is a fingertip, pad upwards, cut off at the first joint. Under the skin lies soft flesh with many blood vessels. A nerve runs beside them.', view: 'finger', set: { mode: 'finger', mins: 0, nerve: true, press: false }, memos: [{ at: 'vessels', title: 'Wide open', text: 'Warm blood keeps the fingertip plump and the skin smooth.' }] },
+      { title: 'After some minutes in the bath', text: 'Water seeps into the skin, and nerves in the fingertip react. They tell the vessels to tighten. Less blood means less volume, so the skin sinks and folds.', set: { mins: 30 }, ease: 6, hold: 15, memos: [{ at: 'fold', title: 'Pulled down', text: 'The skin is anchored to the flesh below. When that shrinks, folds appear.' }] },
+      { title: 'No nerve, no wrinkles', text: 'If the nerve to a finger is cut, that finger stays smooth, however long it soaks. So wrinkles cannot be just swollen skin. Doctors even use a bowl of warm water as a simple nerve test.', set: { nerve: false }, hold: 14, memos: [{ at: 'nerveCut', title: 'The order never arrives', text: 'The vessels stay wide and the skin stays smooth.' }] },
+      { title: 'Smooth skin on wet glass', text: 'What could wrinkles be good for? Press a smooth fingertip on wet glass and a thin film of water stays trapped in between. The finger slips.', view: 'pad', set: { nerve: true, mins: 0, press: true }, hold: 12, memos: [{ at: 'groove', title: 'Trapped water', text: 'Blue shows where water keeps skin and glass apart.' }] },
+      { title: 'Folds work like tyre grooves', text: 'With wrinkles, water can escape along the folds, and the ridges touch the glass. In a study from 2021, people with wrinkled fingers needed less force to hold a wet object than people with smooth wet ones.', set: { mins: 30 }, ease: 2, hold: 15, memos: [{ at: 'groove', title: 'A way out', text: 'The water runs off through the folds.' }] },
+      { title: 'Is that what they are for?', text: 'Nobody is sure. One experiment found that wrinkled fingers moved wet marbles faster. Another repeated it and found no difference. The wrinkling is well understood. Its purpose is still being tested.', view: 'finger', set: { press: false }, hold: 13, memos: [{ at: 'fold', text: 'Out of the water the vessels open again and the folds soon fade.' }] },
+    ],
+    sources: [
+      { title: 'Water-immersion wrinkling is due to vasoconstriction', by: 'E. P. V. Wilder-Smith, A. Chow', year: 2003, url: 'https://doi.org/10.1002/mus.10323' },
+      { title: 'Water-immersion finger-wrinkling improves grip efficiency in handling wet objects', by: 'N. J. Davis', year: 2021, url: 'https://doi.org/10.1371/journal.pone.0253185' },
+      { title: 'Water-induced finger wrinkles improve handling of wet objects', by: 'K. Kareklas et al.', year: 2013, url: 'https://doi.org/10.1098/rsbl.2012.0999' },
+      { title: 'Water-Induced Finger Wrinkles Do Not Affect Touch Acuity or Dexterity in Handling Wet Objects', by: 'J. Haseleu et al.', year: 2014, url: 'https://doi.org/10.1371/journal.pone.0084949' },
+    ],
+  },
+  {
+    slug: 'why-does-salt-keep-food-from-spoiling',
+    q: 'Why does salt keep food from spoiling?',
+    path: ['membranes', 'microbes', 'mixtures'],
+    answer: 'Food spoils because microbes grow on it, and microbes need water. A lot of salt pulls water out of the food and out of the microbes themselves. Most bacteria then stop growing. They are often still alive, just stuck, so a few tough kinds can slowly carry on.',
+    steps: [
+      { title: 'Two days in a warm kitchen', text: 'A piece of fish is wet and full of food, and bacteria love it. From a few settlers they double again and again. Their waste is what smells and tastes spoiled.', view: 'slab', set: { mode: 'food', salt: 0, days: 2 }, memos: [{ at: 'rot', title: 'A crowd in two days', text: 'Drawn far too large. Real ones are about a thousandth of a millimetre wide.' }] },
+      { title: 'Now salt it heavily', text: 'Same fish, same time, but rubbed with salt from the start. Salt draws water out of the fish, and it beads on the surface. Hardly any bacteria have grown.', set: { salt: 15 }, ease: 3, hold: 13, memos: [{ at: 'beads', title: 'Water drawn out', text: 'Sprinkle salt on cucumber slices and you can watch this happen.' }] },
+      { title: 'Look at one bacterium', text: 'Here is one of them, cut open and hugely enlarged. The water around it is now much saltier than its inside. Water leaves through its soft inner skin, and that skin shrinks away from the stiff wall.', view: 'germ', hold: 14, memos: [{ at: 'gap', title: 'A gap opens', text: 'The outer wall stays put. The living part shrinks.' }] },
+      { title: 'Dry inside, it cannot grow', text: 'Everything a cell does happens in water. With too little of it, the cell cannot build new parts or split in two. Most kinds that spoil food give up at around ten per cent salt.', hold: 13, memos: [{ at: 'inner', title: 'Stuck, not dead', text: 'Put it back in fresh water and it often recovers.' }] },
+      { title: 'A few are tougher', text: 'Two more days pass. The violet ones fill themselves with substances that hold on to their water, so they still grow slowly. That is why most salted food also needs drying, smoke or cold.', view: 'slab', set: { days: 4 }, ease: 5, hold: 14, memos: [{ at: 'tough', title: 'Still growing', text: 'Some bacteria that live on skin cope with almost 20 per cent salt.' }] },
+      { title: 'Sugar does the same job', text: 'It is not something special about salt. Anything dissolved in large amounts ties up the water. That is why jam and honey keep for so long: they are packed with sugar.', view: 'food', hold: 12, memos: [{ at: 'inner', text: 'Salt or sugar, the effect on a germ is much the same.' }] },
+    ],
+    sources: [
+      { title: 'Water Activity (aw) in Foods', by: 'US Food and Drug Administration', url: 'https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/inspection-technical-guides/water-activity-aw-foods' },
+      { title: 'Physiological and genetic responses of bacteria to osmotic stress', by: 'L. N. Csonka', year: 1989, url: 'https://doi.org/10.1128/mr.53.1.121-147.1989' },
+      { title: 'Bacterial plasmolysis as a physical indicator of viability', by: 'D. R. Korber et al.', year: 1996, url: 'https://doi.org/10.1128/aem.62.11.3939-3947.1996' },
+    ],
+  },
+];

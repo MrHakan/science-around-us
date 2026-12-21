@@ -15,7 +15,7 @@ export default {
     lungs: { from: [0.8, 5, 8.4], at: [0, 4.6, 0] },
     sac: { from: [2.2, 3, 8.6], at: [0, 1.75, 0] },
     skin: { from: [2.6, 3.6, 10], at: [0, 0.35, -0.4] },
-    stripe: { from: [0.8, 6.4, 5.4], at: [0, 1.1, -1.1] },
+    stripe: { from: [0.8, 6.6, 6.2], at: [0, 0.7, -1] },
     paths: { from: [0.7, 1.4, 7.4], at: [0, 0.2, 0] },
   },
   params: {
@@ -25,7 +25,7 @@ export default {
     fit: { label: 'Trained heart', value: false, when: (p) => p.mode === 'loop' },
     breathe: { label: 'Keep breathing', value: true, when: (p) => p.mode === 'sac' },
     depth: { label: 'Depth of the vein', min: 0.4, max: 3, step: 0.1, value: 0.6, unit: 'mm', digits: 1, when: (p) => p.mode === 'skin' },
-    light: { label: 'Follow light', value: 'both', options: [{ value: 'both', label: 'Both' }, { value: 'red', label: 'Red' }, { value: 'blue', label: 'Blue' }], when: (p) => p.mode === 'skin' },
+    light: { label: 'Follow light', value: 'both', options: [{ value: 'both', label: 'Both' }, { value: 'red', label: 'Red' }, { value: 'blue', label: 'Blue' }, { value: 'none', label: 'Off' }], when: (p) => p.mode === 'skin' },
     card: { label: 'Cover the skin beside it', value: false, when: (p) => p.mode === 'skin' },
   },
   actions: { rest: 'Rest', run: { label: 'Run', primary: true }, reset: 'Reset' },
@@ -145,7 +145,7 @@ function airSac(s) {
     update(dt, t) {
       if (p.breathe) breath += dt * 1.6; const air = Math.sin(breath), size = 1 + 0.07 * air; sac.scale.setScalar(size);
       // Breathing in swaps some stale gas for fresh air (one part oxygen in five).
-      if (p.breathe && Math.cos(breath) > 0) for (let i = 0; i < M; i++) if (!G[i].off && rand() < dt * 0.55) set(i, G[i].kind === 2 ? (rand() < 0.4 ? 0 : 1) : G[i].kind === 1 && rand() < 0.22 ? 0 : G[i].kind);
+      if (p.breathe && Math.cos(breath) > 0) for (let i = 0; i < M; i++) if (!G[i].off && rand() < dt * 1.1) set(i, rand() < 0.21 ? 0 : 1);
       let ox = 0;
       G.forEach((g, i) => { if (g.off) { dots.hide(i); return; } const k = Math.sqrt(dt) * 0.95; g.v.x += rand.gauss() * k; g.v.y += rand.gauss() * k; g.v.z += rand.gauss() * k; const l = g.v.length(), R = 1.4 * size; if (l > R) g.v.multiplyScalar((2 * R - l) / l); if (g.kind === 0) ox += 1; dots.at(i, g.v.x, g.v.y + 1.9, g.v.z, g.kind === 1 ? 0.85 : 1.15); });
       for (let i = 0; i < N; i++) {
@@ -167,7 +167,7 @@ function airSac(s) {
 // ---------- 3. why veins look blue ----------
 
 // One unit = one millimetre. [scattering per mm (reduced), absorption per mm in skin, in vein blood]
-const LIGHT = [['red', 1.9, 0.018, 1.4], ['green', 3, 0.3, 28], ['blue', 4.6, 0.75, 40]];
+const LIGHT = [['red', 1.9, 0.018, 1.4], ['green', 3, 0.27, 28], ['blue', 4.6, 0.75, 40]];
 
 function skin(s) {
   const { p, THREE: T } = s, { root, take } = own(s), TOP = 1.2, W = 7, D = 2.8, R = 1, BINS = 10, B = 0.4, rand = s.rng(31);
@@ -200,7 +200,7 @@ function skin(s) {
   const fresh = (k) => { const x = rand.range(-2.4, 2.4), path = [], out = photon(k.c, x, path); k.pts = [[x, 1.5, 0.22], [x, 0, 0.22], ...path.slice(0, 41).map(([a, b]) => [clamp(a, -3.4, 3.4), Math.max(-3.2, b), 0.22])]; k.end = out && path.length <= 41; if (k.end) { const l = k.pts[k.pts.length - 1]; k.pts.push([l[0] + rand.range(-0.5, 0.5), 1.4, 0.35]); } k.sum = [0]; for (let i = 1; i < k.pts.length; i++) k.sum[i] = k.sum[i - 1] + Math.hypot(k.pts[i][0] - k.pts[i - 1][0], k.pts[i][1] - k.pts[i - 1][1]); k.len = 0; k.wait = 0.9; };
   s.label('skin', () => root.visible && [-W / 2, TOP - 0.7, 0], { side: 'left', plain: true });
   s.anchor('vein', () => root.visible && [0.35, veinY - 0.2, 0.15]); s.anchor('stripe', () => root.visible && [0, TOP + 0.02, -1.6]); s.anchor('beside', () => root.visible && !p.card && [2.4, TOP + 0.02, -1.4]); s.anchor('top', () => root.visible && !p.card && [-2.3, TOP + 0.02, -1.5]);
-  let tip = [0, 0, 0]; s.anchor('photon', () => root.visible && tip);
+  let tip = [0, 0, 0]; s.anchor('photon', () => root.visible && p.light !== 'none' && tip);
   return {
     root,
     move() { for (let c = 0; c < 3; c++) for (let i = 0; i < BINS; i++) { back[c][i] *= 0.12; sent[c][i] *= 0.12; } },
@@ -214,13 +214,13 @@ function skin(s) {
       let seen = false;
       tracks.forEach((k, i) => {
         if (!k.pts.length || (k.len >= k.sum[k.sum.length - 1] && (k.wait -= dt) <= 0)) fresh(k);
-        const on = p.light === 'both' || (p.light === 'red') === (k.c === 0); k.r.show(on); k.len += dt * 4.5;
+        const on = p.light === 'both' || p.light === (k.c ? 'blue' : 'red'); k.r.show(on); k.len += dt * 4.5;
         const line = []; let j = 0; while (j < k.pts.length && k.sum[j] <= k.len) line.push(k.pts[j++]); if (j < k.pts.length && j) { const f = (k.len - k.sum[j - 1]) / (k.sum[j] - k.sum[j - 1] || 1); line.push(k.pts[j - 1].map((a, n) => lerp(a, k.pts[j][n], f))); }
         const shown = line.map(([a, b, c]) => [a, b + TOP, c]); if (on) k.r.set(shown); const l = shown[shown.length - 1]; if (on && !k.end && k.len >= k.sum[k.sum.length - 1]) ends.at(i, ...l); else ends.hide(i); if (on && !seen && l && l[1] < TOP) { seen = true; tip = l; }
       });
       ends.done();
       if ((clock += dt) < 0.2) return; clock = 0; paint();
-      const pct = (c, x) => fmt(get(c, x) * 100); s.read('a', `Vein ${fmt(p.depth, 1)} mm under the skin`); s.read('b', `Red light back: ${pct(0, 3)} % beside, ${pct(0, 0)} % above the vein`); s.read('c', `Blue light back: ${pct(2, 3)} % beside, ${pct(2, 0)} % above the vein`); s.read('d', p.card ? 'Alone, the stripe is a dull beige' : get(0, 0) < get(0, 3) * 0.9 ? 'The vein shows as a bluish stripe' : 'The vein is hard to see');
+      const pct = (c, x) => fmt(get(c, x) * 100); s.read('a', `Vein ${fmt(p.depth, 1)} mm under the skin`); s.read('b', `Red light back: ${pct(0, 3)} % beside, ${pct(0, 0)} % above the vein`); s.read('c', `Blue light back: ${pct(2, 3)} % beside, ${pct(2, 0)} % above the vein`); s.read('d', p.card ? 'On its own the stripe is a dull greyish pink' : get(0, 0) < get(0, 3) * 0.9 ? 'The vein shows as a bluish stripe' : 'The vein is hard to see');
     },
   };
 }

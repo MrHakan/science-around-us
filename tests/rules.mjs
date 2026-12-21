@@ -172,6 +172,17 @@ export function checkStories(id, stories, spec) {
   return list;
 }
 
+/** Names in “…” in the instructions must exist in the model, or readers look for a button that is not there. */
+export function checkQuoted(topic, simSource) {
+  const src = simSource.toLowerCase(), out = [];
+  for (const text of [...(topic.tryThis || []), topic.predict?.check || '']) {
+    for (const [, name] of text.matchAll(/“([^”]+)”/g)) {
+      if (!src.includes(name.toLowerCase().replace(/[.,…]$/, ''))) out.push(`the instructions name “${name}”, which the 3D model does not have`);
+    }
+  }
+  return out;
+}
+
 /** Everything about one idea; missing files are problems unless `partial`. */
 export async function checkIdea(id, { partial = false } = {}) {
   const out = [];
@@ -180,6 +191,7 @@ export async function checkIdea(id, { partial = false } = {}) {
   let spec = null;
   if (has('topics', id)) add(`topics/${id}`, checkTopic(id, await load('topics', id))); else missing('topics');
   if (has('sims', id)) { spec = await load('sims', id); add(`sims/${id}`, checkSim(id, spec)); } else missing('sims');
+  if (spec && has('topics', id)) add(`topics/${id}`, checkQuoted(await load('topics', id), readFileSync(fileOf('sims', id), 'utf8')));
   if (has('stories', id)) add(`stories/${id}`, checkStories(id, await load('stories', id), spec)); else missing('stories');
   return out;
 }

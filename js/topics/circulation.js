@@ -42,8 +42,9 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>The lab draws one simplified loop for the whole body, whereas real circulation splits into parallel routes for the brain, kidneys, gut, skin and muscles. Your body narrows or widens tiny arteries to send extra blood where it is needed most — to your gut after a meal, or to your legs during a run.</p>',
-        '<p>The model also leaves out blood pressure, the four one-way heart valves that snap shut to make the heartbeat sound, and the way muscles switch briefly to oxygen-free energy pathways when demand runs ahead of supply.</p>',
+        '<p>The lab sends all blood through one muscle. Real blood splits into parallel routes for the brain, kidneys, gut, skin and muscles, and the body widens some and narrows others. The model also leaves out blood pressure and the four one-way valves whose snapping shut you hear as a heartbeat. The numbers are for a healthy adult of about 70 kg; yours will differ.</p>',
+        '<p>In “One air sac” a few hundred balls stand for billions of billions of molecules, and holding your breath takes longer to show in real blood, because the lungs hold a store of air.</p>',
+        '<p>“Vein under skin” follows red, green and blue light through skin of one even kind. Real skin has layers, hair and different amounts of brown pigment, and published measurements of how skin treats light vary a lot. How strong the blue looks also depends on the size of the vein and on the lamp.</p>',
       ].join(''),
     },
   ],
@@ -55,28 +56,29 @@ export default {
   ],
   misconception: {
     wrong: 'Blood in your veins is blue until it touches air.',
-    right: 'Blood is always red — bright scarlet when full of oxygen and dark crimson when it has given some up. Veins look bluish because of how light passes through skin and tissue.',
+    right: 'Blood is always red — bright scarlet when full of oxygen and dark crimson when it has given some up. Veins look bluish because skin above them sends back less red light than the skin beside them.',
   },
   relation: {
     formula: 'Cardiac output = <i>HR</i> × <i>SV</i>',
     meaning: 'Cardiac output (blood pumped per minute) equals heart rate HR (beats per minute) times stroke volume SV (blood pumped per beat). At rest, about 70 beats/min × 70 mL ≈ 4.9 L/min.',
   },
   tryThis: [
-    'Slide Exercise level up to 6 (Steady run) without moving the other sliders. Watch the muscle panel warn that oxygen demand has overtaken supply.',
-    'Now drag Heart rate and Blood per beat up until oxygen supply beats oxygen needed, and watch the blood cells speed round the loop.',
-    'Click Match heart to exercise at different exercise levels to see how a healthy heart raises both speed and squeeze size together.',
-    'Look at the red blood cells entering and leaving the lungs: they turn bright red after picking up oxygen and darken after feeding the muscles.',
+    'Watch the blood cells in “Heart and loops”. They turn bright red in the lungs and darker after passing through the muscle.',
+    'Press “Run”. The heart beats faster, the flow more than triples and the cells leave the muscle much darker.',
+    'Switch off “Heart may speed up” while running. The muscle turns grey because too little oxygen arrives.',
+    'Switch on “Trained heart” and compare the beats per minute at the same speed: it needs fewer.',
+    'Choose “One air sac” and switch off “Keep breathing”. The oxygen runs low, and after about half a minute the blood leaves dark.',
   ],
   predict: {
-    question: 'You start a steady run, but your heart rate and blood per beat stay the same. Breathing speeds up. Do the muscles get enough oxygen?',
+    question: 'You start to run, but your heart is held at its resting pace. Do the muscles get enough oxygen?',
     options: [
-      'Yes: faster breathing alone keeps them supplied',
-      'No: they run short until the heart pumps more blood',
+      'Yes: they take more from each drop of blood',
+      'No: they run short, however much they take',
       'Yes: working muscles need less oxygen once warm',
     ],
     answer: 1,
-    check: 'Slide Exercise level to 6 (Steady run) without moving the other sliders, then read Muscle supply and the oxygen bar.',
-    explain: 'Breathing speeds up, but blood must carry the oxygen to the muscles. With the same heart rate and blood per beat, supply falls behind demand. Raise both, or click “Match heart to exercise”.',
+    check: 'Press “Run”, then switch off “Heart may speed up”. Watch the muscle and read the oxygen line.',
+    explain: 'The muscle does take more from each drop, up to about four fifths of its oxygen. That gives three times the resting supply, but running needs about ten times. More blood has to come.',
   },
   quiz: [
     {

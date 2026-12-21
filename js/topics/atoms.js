@@ -51,7 +51,8 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>The lab is flat (two dimensions instead of three), uses a single idealised force law, exaggerates gravity so the phases settle quickly, and has only about a hundred particles instead of 10<sup>20</sup>. The temperatures are in simulation units, not degrees. Even so, it shows the real mechanism: the same rule produces a crystal, a liquid and a gas, depending only on how fast the particles move.</p>',
+        '<p>In “Heat it” a single idealised force stands in for all the ways atoms attract, gravity is exaggerated so that everything settles quickly, and 160 atoms do the work of 10<sup>20</sup>. Temperatures are in model units, not degrees. Even so, the mechanism is real: one rule for every atom gives a solid, a liquid and a gas.</p>',
+        '<p>“Let a smell loose” shows only the smell and not the far more numerous air molecules it bumps into. In a real room, draughts carry a smell much faster than this slow drifting. “Squeeze it” assumes that no heat leaks out through the wall of the pump, which is nearly true for a quick push.</p>',
       ].join(''),
     },
   ],
@@ -70,10 +71,11 @@ export default {
     meaning: 'For a gas, the average kinetic energy of a particle is proportional to the absolute temperature T. k<sub>B</sub> is Boltzmann’s constant, 1.38 × 10⁻²³ J/K.',
   },
   tryThis: [
-    'Drag the temperature down to about 0.2 and watch the atoms lock into a neat crystal.',
-    'Raise it to around 0.5. The crystal melts into a puddle that still holds together.',
-    'Push it past 1.2 and the liquid boils: atoms fly free and fill the box.',
+    'Drag “Temperature” down to 0.1 and the atoms lock into a neat crystal. They still tremble.',
+    'Raise it slowly past 0.5. The crystal melts into a puddle that still holds together. Past 1.2 the atoms fly free and fill the box.',
     'Switch on “Colour by speed”. Even in the solid, some atoms are always faster than others.',
+    'Choose “Let a smell loose”, close the door and press “Start again”. Then open it, and count how long the first molecules need to reach the nose.',
+    'Choose “Squeeze it” and push the handle down. Nobody lit a fire, yet the gas gets hot.',
   ],
   predict: {
     question: 'The atoms are packed into a solid. You turn the temperature right up. What happens to the atoms themselves?',

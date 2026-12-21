@@ -15,7 +15,7 @@ export default {
   views: {
     home: { from: [0.8, 3.4, 11.8], at: [0.1, 1.75, 0] },
     crystal: { from: [3.4, 2.9, 7.2], at: [2.35, 1.75, 0] },
-    glass: { from: [-1.8, 3, 7.6], at: [-2.5, 1.6, 0], tall: true },
+    glass: { from: [-1.9, 3, 9], at: [-2.45, 1.35, 0], tall: true },
     flask: { from: [-1.9, 2.7, 6.2], at: [-2.4, 1.75, 0], tall: true },
     boil: { from: [0.5, 3.4, 11.2], at: [0, 1.85, 0] },
     press: { from: [0.1, 3.3, 12.4], at: [-0.7, 1.45, 0] },
@@ -275,7 +275,7 @@ function oil(s) {
   const bond = s.many(new THREE.CylinderGeometry(0.014, 0.014, 1, 5), 110, 'cold', { cast: false, opacity: 0.8 }); root.add(bond.mesh);
   const NL = 18, head = s.many('ball', NL, 'orange', { r: 0.19, seg: 2 }), tail = s.many('ball', NL * 8, 'fat', { r: 0.085, seg: 1 }); root.add(head.mesh, tail.mesh); let there = 0;
   s.anchor('layer', () => root.visible && [JX + 0.5, layer > 0.3 ? 2.6 : 2.3, 0.95]); s.anchor('jar', () => root.visible && [JX + 0.4, 1.1, 1]); s.anchor('cling', () => root.visible && [C[0] - 0.6, C[1] - 0.75, 0.7]); s.anchor('chain', () => root.visible && [C[0] + 0.4, C[1] + 0.8, 0.5]); s.anchor('yolk', () => root.visible && (there > 0.3 ? [C[0] + 0.25, C[1] - 0.05, 0.6] : [C[0] + 0.3, C[1] + 0.1, 0.6]));
-  s.anchor('drop', () => { const d = drops.filter((q) => q.z > 0.3).sort((a, b) => b.r - a.r)[0]; return root.visible && (d ? [JX + d.x, d.y, d.z + d.r] : [JX + 0.3, 1.8, 0.9]); });
+  s.anchor('drop', () => { const d = [...drops].sort((a, b) => b.r * 2 + b.z - a.r * 2 - a.z)[0]; return root.visible && (d ? [JX + d.x, d.y, d.z + d.r] : [JX + 0.3, 1.8, 0.9]); });
   s.label('oil', () => root.visible && [C[0], C[1] + B[1] / 2 + 0.03, 0.9], { side: 'top' }); s.label('water', () => root.visible && [C[0], C[1] - B[1] / 2 - 0.03, 0.9], { side: 'bottom' });
   return {
     root,
@@ -291,7 +291,7 @@ function oil(s) {
       const edge = TOP - layer / (Math.PI * R * R);
       if (rock <= 0) {
         for (const d of drops) {
-          d.y += 9 * d.r * d.r * (p.yolk ? 0.12 : 1) * dt * 1.2; // Stokes: twice the radius, four times the speed
+          d.y += 6.5 * d.r * d.r * (p.yolk ? 0.12 : 1) * dt; // Stokes: twice the radius, four times the speed
           d.x += Math.sin(t + d.w * 9) * dt * 0.02; if (d.y > edge - d.r * 0.6) { if (p.yolk) d.y = Math.min(d.y, TOP - d.r); else { layer += 4.189 * d.r ** 3; d.r = 0; } }
         }
         if (!p.yolk) for (let i = 0; i < drops.length; i++) for (let j = i + 1; j < drops.length; j++) { const a = drops[i], b = drops[j]; if (!a.r || !b.r) continue; const q = a.r + b.r; if ((a.x - b.x) ** 2 + (a.y - b.y) ** 2 + (a.z - b.z) ** 2 < q * q * 0.8 && rand() < dt * 1.6) { const r = Math.cbrt(a.r ** 3 + b.r ** 3); a.x = (a.x + b.x) / 2; a.y = (a.y + b.y) / 2; a.z = (a.z + b.z) / 2; a.r = r; b.r = 0; const m = Math.hypot(a.x, a.z); if (m > R - r) { a.x *= Math.max(0, R - r) / m; a.z *= Math.max(0, R - r) / m; } } }
