@@ -1,9 +1,11 @@
 // Router and page rendering. Every page has its own address under the site root (js/nav.js):
 //   ./            home            ./physics/ | ./chemistry/ | ./biology/ | ./earth/   field pages
-//   ./questions/  everyday questions        ./about/   how topics were chosen
+//   ./questions/  everyday questions        ./questions/<slug>/  one question, explained on a 3D model
+//   ./about/      how it was made           ./sources/  every reference in one list
 //   ./<topic-id>/ a topic page with its lab
 // Old links of the form #/<route> are moved to the new address on load.
-import { FIELDS, TOPICS, QUESTIONS, START_PATH, SEA_PATH, isBasic, topicById, topicsIn, indexInField } from './topics.js';
+import { FIELDS, TOPICS, START_PATH, SEA_PATH, isBasic, topicById, topicsIn, indexInField } from './topics.js';
+import { QUESTIONS } from './questions.js';
 import { createLab } from './kit.js';
 import { mountConceptMap } from './graph.js';
 import { ROOT, href, currentRoute, go } from './nav.js';
@@ -33,6 +35,43 @@ function markSeen(id) {
   try { localStorage.setItem(SEEN_KEY, JSON.stringify([...s])); } catch { /* private mode */ }
 }
 
+// The 3D engine is about 300 kB of compressed code, so it loads only on pages that show a scene.
+const engine = () => import('./sim/engine.js');
+const questionBySlug = (slug) => QUESTIONS.find((x) => x.slug === slug);
+const questionsOf = (sim) => QUESTIONS.filter((x) => x.sim === sim);
+const questionCard = (x) => `<li data-field="${x.field}"><a href="${href(`questions/${x.slug}`)}">${esc(x.q)}</a></li>`;
+
+/** Mount a simulation into .lab; shows a plain message when 3D is not available on this device. */
+async function startSim({ stage, controls, field, sim, still, options }) {
+  const lab = createLab({ stage, controls, field });
+  teardown.push(() => lab.dispose());
+  try {
+    const [{ mountSim }, spec] = await Promise.all([engine(), typeof sim === 'string' ? import(`./sims/${sim}.js`).then((m) => m.default) : sim]);
+    if (!still()) return null;
+    stage.querySelector('.lab-loading')?.remove();
+    const view = await mountSim(lab, spec, options);
+    return view && still() ? { lab, view } : null;
+  } catch (err) {
+    console.error(err);
+    if (still()) stage.innerHTML = '<p class="lab-error">This 3D model could not start. It needs a browser with WebGPU or WebGL 2; the explanation below works without it.</p>';
+    return null;
+  }
+}
+
+/** One Pause button for every moving scene; readers who ask for reduced motion start paused. */
+function pauseButton(lab, after) {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'btn lab-pause';
+  const sync = () => {
+    btn.textContent = lab.paused ? '▶ Play animation' : '❚❚ Pause animation';
+    btn.setAttribute('aria-pressed', String(lab.paused));
+  };
+  btn.addEventListener('click', () => { lab.setPaused(!lab.paused); sync(); });
+  sync();
+  after.after(btn);
+}
+
 const chip = (id) => {
   const t = topicById(id);
   return t ? `<a class="chip" data-field="${t.field}" href="${href(t.id)}">${esc(t.title)}</a>` : '';
@@ -45,7 +84,7 @@ function setTitle(text) {
 function setNav(field, route) {
   document.querySelectorAll('.nav a').forEach((a) => {
     const target = decodeURIComponent(new URL(a.href).pathname.slice(ROOT.length).replace(/\/$/, ''));
-    const on = target === route || (field && a.dataset.field === field);
+    const on = target === route || (field && a.dataset.field === field) || (target === 'questions' && route.startsWith('questions/'));
     if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
 }
@@ -97,30 +136,37 @@ function renderHome() {
           return `<li data-field="${t.field}"><a href="${href(t.id)}#check"><strong>${esc(t.title)}</strong><small>Last time: ${d.score} of ${d.total}</small></a></li>`;
         }).join('')}</ul>
       </section>` : '';
-  const questions = QUESTIONS.slice(0, 6).map(questionItem).join('');
+  // A different handful of questions every day, the same for everyone that day.
+  const day = Math.floor(Date.now() / 864e5);
+  const picks = QUESTIONS.length ? Array.from({ length: Math.min(9, QUESTIONS.length) }, (_, i) => QUESTIONS[(day * 7 + i * 29) % QUESTIONS.length]) : [];
+  const questions = [...new Set(picks)].map(questionCard).join('');
   main.innerHTML = `
     <div class="page">
       <section class="intro">
         <div>
           <p class="kicker">A field guide to the world around you</p>
           <h1>The science of <em>everything</em> around you</h1>
-          <p class="lede">Why do ships float? Why is the sky blue? What happens to the food you eat? A few dozen big ideas explain most of what you see every day. Each one gets a short, plain explanation and a lab you can play with.</p>
+        </div>
+        <div>
+          <p class="lede">Why do ships float? Why is the sky blue? ${total} big ideas explain most of what you see every day. Watch each one happen on a 3D model, then take it apart yourself.</p>
           <div class="intro-actions">
-            <a class="btn btn-primary" href="${href(START_PATH[0])}">Start with the basics →</a>
-            <a class="btn" href="${href('questions')}">Start from a question</a>
+            <a class="btn btn-primary" href="${href('questions')}">Pick a question</a>
+            <a class="btn" href="${href(START_PATH[0])}">Start with the basics</a>
           </div>
         </div>
-        <aside class="how" aria-label="How each page works">
-          <h2>How each page works</h2>
-          <ol>
-            <li><strong>In plain words</strong> — the idea in three short sentences.</li>
-            <li><strong>Guess, then test</strong> — make a guess, then try it in the lab.</li>
-            <li><strong>Explanation</strong> — the idea step by step, with everyday examples.</li>
-            <li><strong>Check yourself</strong> — three quick questions; the page comes back for review later.</li>
-            <li><strong>Go deeper</strong> — history, the maths and the fine print, folded away until you want it.</li>
-          </ol>
-          <p>Words with a dotted underline explain themselves when you hover over or tap them.</p>
-        </aside>
+      </section>
+      <section class="world" aria-label="A small world full of questions">
+        <div class="world-stage"><p class="lab-loading">Building a small world…</p></div>
+        <p class="world-note">Turn the island and choose a sign: each one opens a question about what you see there.</p>
+      </section>
+
+      <section class="section" aria-labelledby="q-title">
+        <div class="section-head">
+          <h2 id="q-title">Today’s questions</h2>
+          <p>Each one plays a short 3D explanation: the scene moves, notes pop up where something happens, and at the end the model is yours to try.</p>
+        </div>
+        <ul class="q-cards">${questions}</ul>
+        <p style="margin-top:20px"><a class="btn" href="${href('questions')}">All ${QUESTIONS.length} questions</a></p>
       </section>
 
       <section class="section" aria-labelledby="basics-title">
@@ -137,15 +183,6 @@ ${review}
           <p>Why ships float and stay upright, what drives tides, waves and currents, and how a ship finds its way: ${SEA_PATH.length} ideas for anyone who works on or loves the sea.</p>
         </div>
         <ol class="sea-path">${sea}</ol>
-      </section>
-
-      <section class="section" aria-labelledby="q-title">
-        <div class="section-head">
-          <h2 id="q-title">Or start from a question</h2>
-          <p>Each question is a short trail: the first idea answers it, the rest explain why.</p>
-        </div>
-        <ul class="questions">${questions}</ul>
-        <p style="margin-top:20px"><a class="btn" href="${href('questions')}">All ${QUESTIONS.length} questions</a></p>
       </section>
 
       <section class="section" aria-labelledby="contents-title">
@@ -167,11 +204,10 @@ ${review}
     </div>`;
   const stop = mountConceptMap(document.getElementById('concept-map'));
   teardown.push(stop);
-}
-
-function questionItem(item) {
-  const steps = item.path.map(chip).join('<span class="sep" aria-hidden="true">→</span>');
-  return `<li><p class="q">${esc(item.q)}</p><div class="chain">${steps}</div></li>`;
+  const stage = main.querySelector('.world-stage');
+  const mine = stage;
+  startSim({ stage, controls: document.createElement('div'), sim: '_world', still: () => mine.isConnected, options: { aspect: (w) => (w < 640 ? 0.95 : 2.05), minHeight: 340, maxHeight: 600, spots: false } })
+    .then((r) => { if (r) pauseButton(r.lab, stage); });
 }
 
 function renderQuestions() {
@@ -181,10 +217,101 @@ function renderQuestions() {
       <header class="field-hero">
         <p class="kicker">Start from something you have seen</p>
         <h1>Everyday questions</h1>
-        <p>Pick a question and follow its trail: the first idea answers it directly, the rest explain why that answer is true.</p>
+        <p>${QUESTIONS.length} questions, each answered on a 3D model that moves while notes explain what is happening.</p>
       </header>
-      <section class="section"><ul class="questions">${QUESTIONS.map(questionItem).join('')}</ul></section>
+      <section class="section">
+        <div class="q-tools">
+          <input id="q-filter" type="search" placeholder="Filter: ship, sleep, ice, phone…" aria-label="Filter questions" autocomplete="off">
+          <div class="seg" role="radiogroup" aria-label="Field">${[['', 'All'], ...Object.entries(FIELDS).map(([k, f]) => [k, f.name])].map(([k, n]) => `<button type="button" class="seg-btn" role="radio" data-k="${k}" aria-checked="${!k}">${esc(n)}</button>`).join('')}</div>
+          <p class="q-count" role="status"></p>
+        </div>
+        <div class="q-groups"></div>
+      </section>
     </div>`;
+  const input = main.querySelector('#q-filter');
+  const groups = main.querySelector('.q-groups');
+  let field = '';
+  const paint = () => {
+    const words = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const list = QUESTIONS.filter((x) => (!field || x.field === field)
+      && words.every((w) => `${x.q} ${x.path.map((id) => `${topicById(id).title} ${topicById(id).keywords}`).join(' ')}`.toLowerCase().includes(w)));
+    main.querySelector('.q-count').textContent = `${list.length} question${list.length === 1 ? '' : 's'}`;
+    groups.innerHTML = Object.entries(FIELDS).map(([k, f]) => {
+      const mine = list.filter((x) => x.field === k);
+      return mine.length ? `<section class="q-group" data-field="${k}"><h2><a href="${href(k)}">${f.name}</a></h2><ul class="q-cards">${mine.map(questionCard).join('')}</ul></section>` : '';
+    }).join('') || '<p>No question matches. Try a shorter word.</p>';
+  };
+  input.addEventListener('input', paint);
+  main.querySelector('.q-tools .seg').addEventListener('click', (e) => {
+    const b = e.target.closest('.seg-btn');
+    if (!b) return;
+    field = b.dataset.k;
+    main.querySelectorAll('.q-tools .seg-btn').forEach((x) => x.setAttribute('aria-checked', String(x === b)));
+    paint();
+  });
+  paint();
+}
+
+/** Sources with authors and year when known: “Title — Authors (2015)”. */
+const sourceItem = (s) => `<li><a href="${esc(s.url)}">${esc(s.title)}</a>${s.by || s.year ? ` <span class="by">— ${esc([s.by, s.year && `(${s.year})`].filter(Boolean).join(' '))}</span>` : ''}</li>`;
+
+async function renderQuestion(item) {
+  setTitle(item.q);
+  const route = `questions/${item.slug}`;
+  const sim = topicById(item.sim);
+  const same = QUESTIONS.filter((x) => x !== item && (x.sim === item.sim || x.path[0] === item.path[0]));
+  const near = QUESTIONS.filter((x) => x !== item && !same.includes(x) && item.path.includes(x.sim));
+  const more = [...same, ...near].slice(0, 6);
+  const next = QUESTIONS[(QUESTIONS.indexOf(item) + 1) % QUESTIONS.length];
+  main.innerHTML = `
+    <article class="page" data-field="${item.field}">
+      <header class="question-head">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="${href()}">Home</a><span aria-hidden="true">/</span><a href="${href('questions')}">Questions</a><span aria-hidden="true">/</span><a href="${href(item.field)}">${FIELDS[item.field].name}</a></nav>
+        <h1>${esc(item.q)}</h1>
+      </header>
+      <section class="lab story" aria-label="Animated explanation">
+        <div class="lab-stage"><p class="lab-loading">Setting up the 3D model…</p></div>
+        <div class="lab-side"><div class="story-panel"></div><div class="lab-controls" hidden></div></div>
+      </section>
+      <div class="answer"></div>
+      ${more.length ? `<section class="watch"><h2>More questions near this one</h2><ul class="q-cards">${more.map(questionCard).join('')}</ul></section>` : ''}
+      <footer class="connections">
+        <div><h3>Where this comes from</h3><ul class="sources"></ul></div>
+        <div><h3>The model</h3><p style="font:15px/1.5 var(--font-ui);margin:0">This is the lab from <a href="${href(sim.id)}">${esc(sim.title)}</a>. Its page says how the model works and what it leaves out.</p></div>
+        <nav class="pager" aria-label="Next question"><a class="next" href="${href(`questions/${next.slug}`)}"><small>Next question →</small><strong>${esc(next.q)}</strong></a></nav>
+      </footer>
+    </article>`;
+  const root = main.querySelector('.story');
+  const stage = root.querySelector('.lab-stage'), controls = root.querySelector('.lab-controls');
+  const still = () => currentRoute() === route && root.isConnected;
+  let story;
+  try {
+    story = (await import(`./stories/${item.sim}.js`)).default.find((x) => x.slug === item.slug);
+  } catch (err) { console.error(err); }
+  if (!still()) return;
+  if (!story) { stage.innerHTML = '<p class="lab-error">This explanation could not be loaded. Please reload the page.</p>'; return; }
+  main.querySelector('.answer').innerHTML = `
+    <section><h2>The short answer</h2><p class="short">${story.answer}</p></section>
+    <section><h2>Follow the trail</h2><ol class="trail">${item.path.map((id) => { const t = topicById(id); return `<li data-field="${t.field}"><a href="${href(id)}"><strong>${esc(t.title)}</strong><small>${esc(t.short)}</small></a></li>`; }).join('')}</ol></section>`;
+  main.querySelector('.sources').innerHTML = story.sources.map(sourceItem).join('');
+  const r = await startSim({ stage, controls, field: sim.field, sim: item.sim, still, options: { spots: false, aspect: 16 / 10, minHeight: 380, maxHeight: 640, view: story.steps[0].view || 'home' } });
+  if (!r) return;
+  const tip = document.createElement('p');
+  tip.className = 'lab-title';
+  tip.textContent = 'Your turn';
+  controls.prepend(tip);
+  pauseButton(r.lab, tip);
+  const { playStory } = await import('./sim/story.js');
+  if (still()) window.__STORY__ = playStory({ view: r.view, host: root.querySelector('.story-panel'), controls, story, lab: r.lab, root });
+}
+
+async function renderSources() {
+  setTitle('Sources');
+  main.innerHTML = '<div class="page"><header class="field-hero"><p class="kicker">Read the originals</p><h1>Sources</h1><p>Every reference behind the ideas and the questions. Wherever possible they are open access: anyone can read them free of charge.</p></header><section class="section src-list"><p>Loading…</p></section></div>';
+  const { SOURCES } = await import('./sources.js');
+  if (currentRoute() !== 'sources') return;
+  const total = new Set(Object.values(SOURCES).flat().map((s) => s.url)).size;
+  main.querySelector('.src-list').innerHTML = `<p class="q-count">${total} references</p>${Object.entries(FIELDS).map(([k, f]) => `<section class="q-group" data-field="${k}"><h2>${f.name}</h2>${topicsIn(k).filter((t) => SOURCES[t.id]).map((t) => `<details class="deeper" style="margin:0 0 8px"><summary><span style="font-size:17px">${esc(t.title)}</span><small>${SOURCES[t.id].length}</small></summary><div class="deeper-body"><ul class="sources">${SOURCES[t.id].map(sourceItem).join('')}</ul></div></details>`).join('')}</section>`).join('')}`;
 }
 
 function renderField(key) {
@@ -254,12 +381,13 @@ async function renderTopic(topic) {
       <section class="plain" aria-label="In plain words" hidden></section>
       <section class="predict" aria-labelledby="predict-title" hidden></section>
       <section class="lab" aria-label="Interactive lab">
-        <div class="lab-stage"><p class="lab-loading">Loading the lab…</p></div>
+        <div class="lab-stage"><p class="lab-loading">Setting up the 3D model…</p></div>
         <div class="lab-side">
           <p class="lab-title">Lab</p>
           <div class="lab-controls"></div>
         </div>
       </section>
+      <section class="watch" hidden></section>
       <div class="topic-body"><div class="article"></div><aside class="aside"></aside></div>
       <section class="quiz" id="check" aria-label="Check yourself" hidden></section>
       <details class="deeper" hidden><summary><span>Go deeper</span><small>How we found out, the maths, and what the lab leaves out</small></summary><div class="deeper-body"></div></details>
@@ -279,9 +407,8 @@ async function renderTopic(topic) {
   try {
     mod = (await import(`./topics/${topic.id}.js`)).default;
   } catch (err) {
-    console.error(err);
-    stage.innerHTML = '<p class="lab-error">This lab could not be loaded. Please reload the page.</p>';
-    return;
+    console.warn(err);
+    mod = { sections: [{ title: 'The text is missing', body: '<p>The explanation could not be loaded. Please reload the page; the lab above may still work.</p>' }] };
   }
   if (currentRoute() !== topic.id) return; // reader navigated away while loading
 
@@ -305,41 +432,26 @@ async function renderTopic(topic) {
   aside.innerHTML = `
     ${mod.everyday?.length ? `<section><h3>You meet it when…</h3><ul>${mod.everyday.map((e) => `<li>${e}</li>`).join('')}</ul></section>` : ''}
     ${mod.misconception ? `<section class="myth"><h3>Common misconception</h3><p class="wrong">${mod.misconception.wrong}</p><p class="right">${mod.misconception.right}</p></section>` : ''}`;
-  main.querySelector('.sources').innerHTML = (mod.sources || []).map((s) => `<li><a href="${esc(s.url)}">${esc(s.title)}</a></li>`).join('');
+  main.querySelector('.sources').innerHTML = (mod.sources || []).map(sourceItem).join('');
+  const asked = questionsOf(topic.id);
+  if (asked.length) {
+    const box = main.querySelector('.watch');
+    box.innerHTML = `<h2>Watch it answer a question</h2><ul class="q-cards">${asked.map(questionCard).join('')}</ul>`;
+    box.hidden = false;
+  }
   if (mod.predict) renderPredict(main.querySelector('.predict'), mod.predict);
   if (mod.quiz?.length) renderQuiz(main.querySelector('.quiz'), topic.id, mod.quiz);
   if (location.hash === '#check') main.querySelector('.quiz')?.scrollIntoView();
 
   // Lab
-  stage.innerHTML = '';
   if (mod.tryThis?.length) {
     const box = document.createElement('div');
     box.className = 'lab-try';
     box.innerHTML = `<h3>Try this</h3><ol>${mod.tryThis.map((t) => `<li>${t}</li>`).join('')}</ol>`;
     main.querySelector('.lab-side').append(box);
   }
-  const lab = createLab({ stage, controls, field: topic.field });
-  teardown.push(() => lab.dispose());
-  try {
-    mod.mount(lab);
-  } catch (err) {
-    console.error(err);
-    stage.innerHTML = '<p class="lab-error">Something went wrong while starting this lab.</p>';
-    return;
-  }
-  // One Pause button for every moving lab; reduced-motion readers start paused.
-  if (lab.hasMotion) {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'btn lab-pause';
-    const sync = () => {
-      btn.textContent = lab.paused ? '▶ Play animation' : '❚❚ Pause animation';
-      btn.setAttribute('aria-pressed', String(lab.paused));
-    };
-    btn.addEventListener('click', () => { lab.setPaused(!lab.paused); sync(); });
-    sync();
-    main.querySelector('.lab-title').after(btn);
-  }
+  const r = await startSim({ stage, controls, field: topic.field, sim: topic.id, still: () => currentRoute() === topic.id && stage.isConnected });
+  if (r?.lab.hasMotion) pauseButton(r.lab, main.querySelector('.lab-title'));
 }
 
 function nextFieldStart(field) {
@@ -360,11 +472,14 @@ function route() {
   const r = currentRoute();
   const topic = topicById(r);
   const field = topic?.field || (FIELDS[r] ? r : null);
-  document.body.dataset.route = topic ? 'topic' : (r || 'home');
+  window.__STORY__ = null;
+  document.body.dataset.route = topic ? 'topic' : r.startsWith('questions/') ? 'question' : (r || 'home');
   setNav(field, r);
   if (!r) renderHome();
   else if (FIELDS[r]) renderField(r);
   else if (r === 'questions') renderQuestions();
+  else if (r.startsWith('questions/') && questionBySlug(r.slice(10))) renderQuestion(questionBySlug(r.slice(10)));
+  else if (r === 'sources') renderSources();
   else if (r === 'about') renderAbout();
   else if (topic) renderTopic(topic);
   else renderNotFound(r);
@@ -454,8 +569,8 @@ function setupSearch() {
   const close = () => { list.hidden = true; input.setAttribute('aria-expanded', 'false'); active = -1; };
   const paint = () => {
     list.innerHTML = results.length
-      ? results.map((t, i) => `<li role="option" id="sr-${i}" aria-selected="${i === active}" data-field="${t.field}"><a href="${href(t.id)}"><span class="dot"></span><strong>${esc(t.title)}</strong><small>${FIELDS[t.field].name} · ${esc(t.short)}</small></a></li>`).join('')
-      : '<li class="empty">No matching idea. Try “heat”, “ship”, “DNA”…</li>';
+      ? results.map((t, i) => t.q ? `<li role="option" id="sr-${i}" aria-selected="${i === active}" data-field="${t.field}"><a href="${href(t.id)}"><span class="dot"></span><strong>${esc(t.q)}</strong><small>Question · watch the answer</small></a></li>` : `<li role="option" id="sr-${i}" aria-selected="${i === active}" data-field="${t.field}"><a href="${href(t.id)}"><span class="dot"></span><strong>${esc(t.title)}</strong><small>${FIELDS[t.field].name} · ${esc(t.short)}</small></a></li>`).join('')
+      : '<li class="empty">Nothing found. Try “heat”, “ship”, “sleep”…</li>';
     input.setAttribute('aria-activedescendant', active >= 0 ? `sr-${active}` : '');
   };
   input.addEventListener('input', () => {
@@ -466,8 +581,10 @@ function setupSearch() {
       .map((t) => ({ t, s: words.reduce((sum, w) => sum + score(t, w), 0) }))
       .filter((r) => r.s > 0)
       .sort((a, b) => b.s - a.s)
-      .slice(0, 8)
+      .slice(0, 6)
       .map((r) => r.t);
+    const asked = QUESTIONS.filter((x) => words.every((w) => x.q.toLowerCase().includes(w))).slice(0, 5).map((x) => ({ ...x, id: `questions/${x.slug}` }));
+    results = [...results.slice(0, 9 - asked.length), ...asked];
     active = results.length ? 0 : -1;
     list.hidden = false;
     input.setAttribute('aria-expanded', 'true');
@@ -519,4 +636,4 @@ setupTheme();
 setupSearch();
 setupTerms();
 route();
-window.__AROUND_US__ = { TOPICS, ready: true };
+window.__AROUND_US__ = { TOPICS, QUESTIONS, ready: true };

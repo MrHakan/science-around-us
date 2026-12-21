@@ -33,15 +33,15 @@ export function rng(seed = 1) {
 }
 
 /** Current theme colours, read from CSS custom properties. */
-export function colors(field) {
-  const style = getComputedStyle(document.documentElement);
+export function colors(field, el = document.documentElement) {
+  const style = getComputedStyle(el);
   const v = (name) => style.getPropertyValue(name).trim();
   const accent = field ? v(`--${field}`) : v('--ink');
   return {
     paper: v('--paper'), panel: v('--panel'), ink: v('--ink'), muted: v('--muted'), faint: v('--faint'), rule: v('--rule'),
     accent, physics: v('--physics'), chemistry: v('--chemistry'), biology: v('--biology'), earth: v('--earth'),
     hot: v('--hot'), cold: v('--cold'), good: v('--good'), bad: v('--bad'), warn: v('--warn'),
-    dark: document.documentElement.dataset.theme === 'dark',
+    dark: document.documentElement.dataset.theme === 'dark' || Boolean(el.classList?.contains('on-dark')),
   };
 }
 
