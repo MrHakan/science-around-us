@@ -19,16 +19,16 @@ export default {
     {
       title: 'Height, speed, and moving energy',
       body: [
-        '<p>Two easy-to-see stores appear in the skate-park lab above. Lift an object against gravity and you store <span class="term" data-def="Stored energy an object has because of its position, such as its height above the ground. Higher or heavier objects store more.">potential energy</span> in its height. Let it go and gravity does <span class="term" data-def="Energy transferred by a force pushing or pulling an object across a distance.">work</span>, turning that stored height into motion.</p>',
+        '<p>Two stores are easy to see on the roller coaster in the lab. Lift an object against gravity and you store <span class="term" data-def="Stored energy an object has because of its position, such as its height above the ground. Higher or heavier objects store more.">potential energy</span> in its height. Let it go and gravity does <span class="term" data-def="Energy transferred by a force pushing or pulling an object across a distance.">work</span>, turning that stored height into motion.</p>',
         '<p>The energy of motion is called <span class="term" data-def="Energy an object has because it is moving. Faster or heavier objects have more.">kinetic energy</span>. Speed matters enormously here. Doubling a car’s speed makes its kinetic energy four times larger — and roughly quadruples its braking distance.</p>',
       ].join(''),
     },
     {
       title: 'Where “lost” energy goes',
       body: [
-        '<p>Without friction, a skater released from the rim of a half-pipe glides down, turns every joule of potential energy into kinetic energy at the bottom, and climbs to the exact same height on the far side.</p>',
-        '<p>Turn friction on, and each swing falls a little shorter until the skater comes to rest in the trough. Yet no energy has vanished.</p>',
-        '<p>As the wheels rub the track and bearings, the skater’s smooth motion breaks up into random jiggling of atoms in the wheels and ramp — <span class="term" data-def="Energy stored in the random jiggling of atoms, which we feel as warmth or heat.">thermal energy</span>. The total bar in the chart never drops by a single joule. Energy has spread into warmth that is much harder to turn back into useful motion.</p>',
+        '<p>Without friction, a roller coaster train rolls down its first hill, turns every joule of that height into motion at the bottom, and climbs back to exactly the same height on the next hill.</p>',
+        '<p>With friction, each climb ends a little lower. A train that cannot get over the second hill rolls back and forth until it rests in the valley. Yet no energy has vanished.</p>',
+        '<p>As the wheels rub on the rails and in their bearings, the smooth motion of the train breaks up into random jiggling of atoms in wheels and rails — <span class="term" data-def="Energy stored in the random jiggling of atoms, which we feel as warmth or heat.">thermal energy</span>. The glass column in the lab always stays equally full. The energy has spread into warmth that is much harder to turn back into useful motion.</p>',
       ].join(''),
     },
     {
@@ -42,7 +42,7 @@ export default {
       title: 'The formulas', deeper: true,
       body: [
         '<p>Lifting a mass <i>m</i> to a height <i>h</i> stores gravitational potential energy equal to <i>mgh</i>, where <i>g</i> is gravity (about 9.8 m/s²). Gravity does work equal to force multiplied by distance as the object falls, turning that height into kinetic energy equal to ½<i>mv</i>².</p>',
-        '<p>Because speed is squared in ½<i>mv</i>², kinetic energy grows four times larger when speed doubles. The lab tracks these exact numbers along with thermal energy from friction so their sum stays constant.</p>',
+        '<p>Because speed is squared in ½<i>mv</i>², kinetic energy grows four times larger when speed doubles. The lab tracks these numbers along with the heat from friction, and their sum stays constant.</p>',
       ].join(''),
     },
     {
@@ -55,7 +55,8 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>The lab keeps the skater glued to a smooth one-dimensional curve and models friction as a simple sliding drag, ignoring air resistance, wheel rotation, sound waves, and the cooling of the warmed track into the surrounding air. Even with those simplifications, the bookkeeping is exact: kinetic, potential and thermal energy always sum to the starting energy.</p>',
+        '<p>The train moves like one point on the rails. Friction is a single number times the weight. Air resistance, which matters a lot on a real coaster, is folded into it, and the energy in the spinning wheels is ignored. That is why a heavier train runs in exactly the same way here.</p>',
+        '<p>Each ball keeps a fixed share of its speed at every bounce, and air drag is left out. Real balls lose a little more at higher speed. All the lost energy is counted as heat in the ball, although some of it warms the floor and a tiny part becomes sound. “Inside the ball” is a sketch: a real rubber ball holds countless long, tangled molecules, and its inner jiggling never stops, not even before the drop.</p>',
       ].join(''),
     },
   ],
@@ -74,21 +75,22 @@ export default {
     meaning: 'Total energy E equals kinetic energy (½mv²) plus gravitational potential energy (mgh) plus thermal energy from friction. Here m is mass, v is speed, g is about 9.8 m/s² and h is height.',
   },
   tryThis: [
-    'Watch the skater swing with friction at 0.00. Kinetic and potential bars trade places while the total energy bar stays flat.',
-    'Raise “Track friction” to 0.08. Watch the thermal bar climb as the skater slows down, while total energy still stays level.',
-    'Switch “Track shape” to “Double dip” and drag the skater below 4 m, then above 4 m. Only starts above 4 m clear the middle hill.',
-    'Double “Skater mass”. Every energy bar doubles in height, yet the skater moves along the track in the exact same way.',
+    'Set “Friction” to 0 and press “Start the train”. Height and motion trade places in the glass column, and no heat appears.',
+    'Raise “Friction” to 0.10. The red heat grows and the blue line sinks, but the column stays equally full.',
+    'Set “Second hill” 3 m higher than “Start height”. The train always rolls back, whatever its mass.',
+    'Double “Mass of the train”. All energies double, yet the train moves in exactly the same way.',
+    'Set “Show” to “Bouncing ball” and compare the three balls. The better one bounces, the more slowly the red part grows.',
   ],
   predict: {
-    question: 'Turn on friction and let the skater swing until it slows down. What happens to the Total energy bar?',
+    question: 'The train rolls with friction until it comes to rest. What happens to the total energy in the glass column?',
     options: [
-      'It shrinks as the skater slows down',
-      'It stays level while the Thermal bar grows',
+      'It shrinks as the train slows down',
+      'It stays the same, but turns into heat',
       'It grows, because rubbing adds energy',
     ],
     answer: 1,
-    check: 'Set “Track friction” to 0.08 and watch the Thermal and Total energy readouts as the skater slows.',
-    explain: 'The Total bar does not move. As the swings get shorter, kinetic and potential energy turn into thermal energy in the wheels and track. The energy has spread out as warmth, not disappeared.',
+    check: 'Set “Second hill” to 38 m and “Friction” to 0.10, and watch the column until the train is trapped.',
+    explain: 'The column stays equally full. As the climbs get lower, height and motion turn into heat in wheels, rails and air. The energy has spread out as warmth, not disappeared.',
   },
   quiz: [
     {

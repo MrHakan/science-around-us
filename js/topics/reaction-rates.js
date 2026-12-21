@@ -50,7 +50,7 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>The simulation runs in two dimensions with simple round disks, so every collision has the same geometry; real molecules must also meet at the right angle (a steric factor). It uses a scaled-down activation energy (11 kJ/mol, compared with about 50–100 kJ/mol for many room-temperature reactions) so a box of a few dozen particles converts in seconds rather than hours. The catalyst is modelled as a uniform lowering of the barrier rather than molecules landing on a metal surface or fitting into an enzyme’s active site.</p>',
+        '<p>The molecules in the box are plain balls, so only the force of a hit counts. Real molecules must also meet the right way round. The energy hill is scaled down to 11 kilojoules per mole, compared with about 50 to 100 for many reactions at room temperature. That way a small box reacts in seconds instead of hours.</p><p>The germs follow one rule for growth against temperature, measured on real bacteria, with one typical germ. Real milk holds many kinds, and crowded germs stop growing. The converter shows only carbon monoxide and nitrogen monoxide. Real exhaust also carries unburnt petrol, oxygen, water and a lot of nitrogen, and the change does not happen in such neat groups of four.</p>',
       ].join(''),
     },
   ],
@@ -69,21 +69,22 @@ export default {
     meaning: 'The rate constant k grows exponentially as temperature T rises or activation energy E<sub>a</sub> drops. R is the gas constant (8.314 J/(mol·K)) and A captures collision frequency and orientation.',
   },
   tryThis: [
-    'Turn on “Add catalyst” and watch the barrier line shift left, expanding the shaded tail and speeding up the reaction.',
-    'Click “Reset reactants” to compare the new green product curve against the dashed line from your earlier run.',
-    'Drag Temperature down to −73 °C (200 K). Almost none of the speed curve lies past the barrier, so particles mostly bounce.',
-    'Raise the Concentration slider and watch collisions and product formation pick up even though the barrier does not move.',
+    'Switch on “Add a catalyst”. Pairs now form on the metal plate at the bottom much faster, although the temperature is the same.',
+    'Let the curve run, then press “Fresh molecules” after changing one thing. The dashed line shows your last run.',
+    'Drag “Temperature” down to −73 °C. The molecules still hit each other all the time, but hardly any of them join.',
+    'Choose “Fridge or table” and move “Fridge temperature” from 4 to 8 °C. Read how many days the milk keeps.',
+    'Choose “Catalytic converter” and drag “Converter temperature” down to 100 °C. The gases leave as they came.',
   ],
   predict: {
-    question: 'You double the temperature, from 300 K to 600 K (27 °C to 327 °C). What happens to the share of collisions hard enough to react?',
+    question: 'You heat the box from 27 °C to 327 °C. That is twice as hot, counted from absolute zero. What happens to the share of hits hard enough to react?',
     options: [
-      'It barely changes; only collisions get more frequent',
+      'It barely changes; the molecules only meet more often',
       'It roughly doubles, like the temperature',
       'It grows about nine times',
     ],
     answer: 2,
-    check: 'Drag “Temperature” from 27 °C up to 327 °C and read “Hits hard enough”.',
-    explain: 'The share jumps from about 1.2 % to about 11 %, roughly nine times more. The particles only move about 1.4 times faster, so collisions happen only a little more often; far more of them now clear the barrier.',
+    check: 'Choose “Collisions”, drag “Temperature” from 27 °C up to 327 °C and read the share of hard hits.',
+    explain: 'The share jumps from about 1.2 % to 11 %, nine times more. The molecules move only 1.4 times as fast, so they meet only a little more often. But far more of their hits are now hard enough.',
   },
   quiz: [
     {

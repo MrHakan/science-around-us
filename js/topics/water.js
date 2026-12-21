@@ -50,7 +50,8 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>The particle simulation lives in two flat dimensions, where frozen water forms a flat hexagonal ring lattice with up to three hydrogen bonds per interior molecule rather than three-dimensional ice’s tetrahedral four-neighbour network. Real molecules tumble and swap hydrogen bonds trillions of times a second rather than at slow, watchable speeds. The density readout reports real three-dimensional water values so the numbers stay accurate while the 2-D chamber illustrates the open-lattice expansion visually.</p>',
+        '<p>The ice in “Molecules” is a true piece of ordinary ice, with every molecule and hydrogen in an allowed place, and the lid follows the measured density. The liquid, however, is a simple crowd of balls that jostle and point their hydrogens at neighbours. Real molecules do this about a trillion times faster. Real water also likes to stay liquid a few degrees below zero until a first crystal forms.</p>',
+        '<p>The lake cools through its surface alone, without wind, sun or snow. The pipe is given a typical strength of 300 bar; real pipes vary a lot, and freezing takes hours. On the road, the amount of melted ice follows the measured freezing points of salt water, but the arrows for leaving and returning molecules exaggerate the difference between them.</p>',
       ].join(''),
     },
   ],
@@ -69,10 +70,11 @@ export default {
     meaning: 'Liquid water reaches its highest density near 4 °C as the open ice lattice collapses into tighter packing; freezing expands the volume by about 9 percent.',
   },
   tryThis: [
-    'Click “Ice (−10 °C)” and watch the water molecules lock into open six-sided rings while the level gauge rises.',
-    'Click “Room (20 °C)”. The rings collapse into a denser, shifting crowd whose hydrogen bonds keep breaking and reforming.',
-    'Click “Steam (110 °C)” or drag Temperature past 100 °C. Hydrogen bonds drop near zero as molecules fly freely.',
-    'At 20 °C, check the boiling-point chart: water (H₂O) is the only one of the eight molecules that stays liquid.',
+    'In “Molecules”, press “Freeze the water”. The crowd turns into rows and the lid rises past the red line.',
+    'Turn the ice so that you look at it from the front. Open six-sided tunnels run through the whole crystal.',
+    'Raise “Temperature” from 4 °C to 95 °C. The lid creeps up a little: warm water needs more room too, but far less than ice.',
+    'Open “Frozen lake” and compare the bottom of the lake with “Pretend ice sinks” switched off and on.',
+    'Open “Icy road”, spread 40 g/m² of salt and lower “Road temperature” step by step. Find out where salt stops working.',
   ],
   predict: {
     question: 'You cool liquid water below 0 °C so it freezes into ice. What happens to the space the water takes up?',
@@ -82,8 +84,8 @@ export default {
       'It stays the same, so the level holds',
     ],
     answer: 1,
-    check: 'Click “Ice (−10 °C)”, then watch the level gauge beside the molecules and the Water density readout.',
-    explain: 'Hydrogen bonds lock the molecules into open six-sided rings with empty space inside. The ice takes up more room, so its density drops to about 0.92 g/cm³ and it floats on liquid water.',
+    check: 'In “Molecules”, press “Freeze the water” and watch the lid. The red line marks where it stood at 4 °C.',
+    explain: 'The lid ends up about 9 percent higher. Hydrogen bonds hold the molecules in open six-sided rings with empty space inside, so the density drops to about 0.92 g/cm³ and ice floats on liquid water.',
   },
   quiz: [
     {

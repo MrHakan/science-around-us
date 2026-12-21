@@ -14,9 +14,9 @@ export default {
   label: 'A kitchen scale with a sample on it, and behind it one mole each of water, carbon, iron, salt, gold and sugar',
   shadow: 7,
   views: {
-    home: { from: [0.4, 4.6, 9.4], at: [0, 0.85, 0] },
+    home: { from: [0.4, 5.6, 9.2], at: [0, 0.95, 0.1] },
     scale: { from: [0.3, 2.6, 6], at: [0, 0.75, 1.4] },
-    nuts: { from: [0.4, 4.3, 8.6], at: [0, 1, 0] },
+    nuts: { from: [0.4, 5.2, 8.2], at: [0, 0.8, 0.65] },
     ball: { from: [0.3, 3, 9.6], at: [0, 1.75, 0] },
     crystal: { from: [2.9, 2.6, 6.2], at: [2.1, 1.75, 0] },
     breath: { from: [0, 2.9, 10.6], at: [0, 1.9, 0] },
@@ -64,9 +64,9 @@ function ago(v) {
 }
 
 function kitchenScale(s, root, z = 0) {
-  const g = s.group(s.box(2.7, 0.34, 2.1, 'white', { r: 0.12, at: [0, 0.17, 0] }), s.box(2.4, 0.07, 1.6, 'steel', { r: 0.03, at: [0, 0.38, -0.14], rough: 0.4 }), s.box(1.2, 0.2, 0.04, 'ink', { r: 0.02, at: [0, 0.18, 1.05] }));
+  const g = s.group(s.box(2.7, 0.34, 2.1, 'white', { r: 0.12, at: [0, 0.17, 0] }), s.box(2.4, 0.07, 1.6, 'steel', { r: 0.03, at: [0, 0.38, -0.14], rough: 0.4 }), s.box(1.2, 0.25, 0.04, 'sky', { r: 0.02, at: [0, 0.18, 1.05] }));
   g.position.z = z; root.add(g);
-  g.tag = s.label('', () => root.visible && [0, 0.18, z + 1.1], { side: 'center' });
+  g.tag = s.label('', () => root.visible && [0, 0.18, z + 1.1], { side: 'center', plain: true });
   g.top = 0.42;
   return g;
 }
@@ -75,18 +75,18 @@ function kitchenScale(s, root, z = 0) {
 
 function moles(s) {
   const { p } = s, root = s.add(s.group()); root.key = 'mole';
-  root.add(s.box(9.4, 0.18, 2.3, 'wood', { r: 0.05, at: [0, 0.09, -1.5] }));
-  const scale = kitchenScale(s, root, 1.75), rand = s.rng(4), X = { water: -4.1, carbon: -3.1, iron: -2.05, salt: -0.65, gold: 0.75, sugar: 2.85 };
+  root.add(s.box(9.8, 0.16, 2.1, 'wood', { r: 0.05, at: [0, 0.98, -1.5] }), ...[-4.8, 4.8].map((x) => s.box(0.12, 0.9, 1.9, 'wood', { r: 0.03, at: [x, 0.45, -1.5] })));
+  const scale = kitchenScale(s, root, 1.75), rand = s.rng(4), X = { water: -3.85, carbon: -2.65, iron: -1.35, salt: 0.1, gold: 1.55, sugar: 3.3 };
   const cube = (key, name, opts) => { const a = Math.cbrt(STUFF[key][1] / STUFF[key][2]) * CM; return s.box(a, a, a, name, { r: 0.02, at: [0, a / 2, 0], ...opts }); };
   const G = {
-    water: s.group(vessel(s, { kind: 'glass', r: 0.42, h: 1.75, level: 0.3 })),
+    water: s.group(vessel(s, { kind: 'glass', r: 0.55, h: 1.15, level: 0.3 })),
     carbon: s.group(cube('carbon', 'black', { rough: 0.55 })), iron: s.group(cube('iron', 'iron', { rough: 0.35, metal: 0.25 })), gold: s.group(cube('gold', 'gold', { rough: 0.25, metal: 0.25 })),
     salt: s.group(), sugar: s.group(),
   };
   // Salt: a heap of 27 cm³ (a cone 5.5 as high as it is wide in tenths). Sugar: 60 lumps, together 215 cm³.
   { const r = Math.cbrt((3 * 27.06) / (0.55 * Math.PI)) * CM, prof = []; for (let i = 0; i <= 14; i++) { const u = i / 14; prof.push([r * 1.04 * (1 - u), 0.55 * r * (1 - (1 - u) ** 1.35)]); } G.salt.add(s.lathe([[0, 0], ...prof], 'white')); const m = s.many('ball', 90, 'white', { r: 0.022, seg: 1 }); G.salt.add(m.mesh); for (let i = 0; i < 90; i++) { const a = rand() * 6.283, q = r * rand.range(0.86, 1.25); m.at(i, Math.cos(a) * q, 0.02, Math.sin(a) * q); } m.done(); }
   { const a = Math.cbrt(342.3 / 1.59 / 60) * CM; for (let i = 0; i < 60; i++) G.sugar.add(s.box(a * 0.95, a * 0.95, a * 0.95, 'white', { r: 0.025, at: [((i % 5) - 2) * a, a * (0.48 + Math.floor(i / 20)), (Math.floor(i / 5) % 4 - 1.5) * a], rot: [0, rand.range(-0.06, 0.06), 0] })); }
-  const items = Object.entries(G).map(([key, g]) => { root.add(g); const it = { key, g, u: key === p.what ? 1 : 0, k: 1, x: X[key] }; s.label(`${STUFF[key][0]} <b>${fmt(STUFF[key][1], 0)} g</b>`, () => root.visible && [it.x, 0.02, -0.28], { side: 'bottom', plain: true }); return it; });
+  const items = Object.entries(G).map(([key, g]) => { root.add(g); const it = { key, g, u: key === p.what ? 1 : 0, k: 1, x: X[key] }; s.label(`${STUFF[key][0]} <b>${fmt(STUFF[key][1], 0)} g</b>`, () => root.visible && [it.x, 0.93, -0.42], { side: 'bottom', plain: true }); return it; });
   s.anchor('scale', () => root.visible && [1.1, 0.3, 2.75]); s.anchor('sugar', () => root.visible && [G.sugar.position.x + 0.6, G.sugar.position.y + 0.9, G.sugar.position.z + 0.5]);
   s.anchor('gold', () => root.visible && [G.gold.position.x + 0.1, G.gold.position.y + 0.4, G.gold.position.z + 0.25]); s.anchor('water', () => root.visible && [G.water.position.x, G.water.position.y + 0.3, G.water.position.z + 0.35]);
   s.anchor('reading', () => root.visible ? [0.55, 0.18, 2.85] : nutsVisible() && [0.55, 0.18, 1.12]);
@@ -99,9 +99,9 @@ function moles(s) {
       for (const it of items) {
         const on = it.key === p.what; it.u += ((on ? 1 : 0) - it.u) * Math.min(1, dt * 4); if (Math.abs(it.u - (on ? 1 : 0)) < 0.002) it.u = on ? 1 : 0;
         const n = on ? p.amount : 1; it.k += (n - it.k) * Math.min(1, dt * 5); const u = it.u, k = it.key === 'water' ? 1 : Math.cbrt(it.k);
-        it.g.position.set(lerp(it.x, 0, u), lerp(0.18, scale.top, u) + Math.sin(u * Math.PI) * 0.9, lerp(-1.5, 1.6, u)); it.g.scale.setScalar(k);
+        it.g.position.set(lerp(it.x, 0, u), lerp(1.06, scale.top, u) + Math.sin(u * Math.PI) * 0.9, lerp(-1.5, 1.6, u)); it.g.scale.setScalar(k);
         if (on) grams = STUFF[it.key][1] * it.k * clamp((u - 0.8) * 5, 0, 1);
-        if (it.key === 'water') { const L = (it.k * 18.02) / (Math.PI * (0.375 / CM) ** 2) * CM / 1.75; if (Math.abs(L - lev) > 0.002) G.water.children[0].level(lev = L); }
+        if (it.key === 'water') { const L = (it.k * 18.02) / (Math.PI * (0.49 / CM) ** 2) * CM / 1.15; if (Math.abs(L - lev) > 0.002) G.water.children[0].level(lev = L); }
       }
       scale.tag.set(`<b>${fmt(grams, 1)} g</b>`);
       if ((clock += dt) < 0.12) return; clock = 0;
@@ -120,10 +120,10 @@ function nuts(s) {
   const R = 0.2, H = 0.15, ring = new THREE.LatheGeometry([[0.1, -H / 2], [R, -H / 2], [R, H / 2], [0.1, H / 2], [0.1, -H / 2]].map(([x, y]) => new THREE.Vector2(x, y)), 6);
   const m = s.many(ring.toNonIndexed(), N, 'steel', { rough: 0.35, metal: 0.2, flat: true, side: 'double' }); m.mesh.geometry.computeVertexNormals(); root.add(m.mesh);
   // Places in the heap, filled from below; and places in stacks of ten.
-  const heap = []; for (let y = 0.12; heap.length < N; y += 0.19) { const wide = y < 0.6 ? 0.62 + y * 1.05 : 1.25 - (y - 0.6) * 1.15; for (let r = 0; r <= wide && heap.length < N; r += 0.33) { const c = Math.max(1, Math.round((6.283 * r) / 0.37)); for (let i = 0; i < c && heap.length < N; i++) { const a = (i / c) * 6.283 + y * 7; heap.push([Math.cos(a) * r + rand.range(-0.04, 0.04), scale.top + y + rand.range(-0.03, 0.03), -0.1 + Math.sin(a) * r]); } } }
-  const E = new THREE.Euler(), up = new THREE.Quaternion(), P = heap.map((h, i) => ({ h, q: new THREE.Quaternion().setFromEuler(E.set(rand.gauss() * 0.55, rand() * 6, rand.gauss() * 0.55)), st: [-3.6 + (Math.floor(i / 10) % 12) * 0.655, H / 2 + (i % 10) * (H + 0.012), Math.floor(i / 120) * 0.62 + 1.75], u: 0, on: 0 }));
+  const heap = []; for (let y = 0.12; heap.length < N; y += 0.19) { const wide = y < 0.6 ? 0.62 + y * 1.05 : Math.max(0.1, 1.5 - (y - 0.6) * 0.92); for (let r = 0; r <= wide && heap.length < N; r += 0.33) { const c = Math.max(1, Math.round((6.283 * r) / 0.37)); for (let i = 0; i < c && heap.length < N; i++) { const a = (i / c) * 6.283 + y * 7; heap.push([Math.cos(a) * r + rand.range(-0.04, 0.04), scale.top + y + rand.range(-0.03, 0.03), -0.1 + Math.sin(a) * r]); } } }
+  const E = new THREE.Euler(), up = new THREE.Quaternion(), P = heap.map((h, i) => ({ h, q: new THREE.Quaternion().setFromEuler(E.set(rand.gauss() * 0.55, rand() * 6, rand.gauss() * 0.55)), st: [-2.97 + (Math.floor(i / 10) % 12) * 0.54, H / 2 + (i % 10) * (H + 0.012), 2.35 - Math.floor(i / 120) * 0.6], u: 0, on: 0 }));
   const q = new THREE.Quaternion(); let state = 'heap', clock = 1, since = 0;
-  s.anchor('heap', () => root.visible && [0.35, state === 'stack' ? 0.6 : scale.top + (state === 'ten' ? 0.25 : 0.85), state === 'stack' ? 2.6 : 0.4]); s.anchor('stack', () => root.visible && state === 'stack' && [P[115].st[0], 1.55, P[115].st[2]]);
+  s.anchor('heap', () => root.visible && [0.35, state === 'stack' ? 0.9 : scale.top + (state === 'ten' ? 0.25 : 0.85), state === 'stack' ? 2.6 : 0.4]); s.anchor('stack', () => root.visible && state === 'stack' && [P[105].st[0], 1.6, P[105].st[2]]);
   const show = (v) => { state = v; since = 0; };
   return {
     root, show, reset() { s.set('scoops', 3); show('heap'); },
@@ -160,7 +160,7 @@ function ball(s) {
   // The view through an imaginary lens: two thin lines from a speck on the ball to the block.
   const speck = s.ring(0.07, 0.018, 'accent', { at: [-1.02, 2.25, 0.42], rot: [0, 1.2, 0] }); root.add(speck);
   for (const y of [3.25, 0.62]) root.add(s.tube([[-1.0, 2.25 + (y > 2 ? 0.07 : -0.07), 0.42], [1.0, y, 0.3]], 0.012, 'accent', { cast: false }));
-  s.label('magnified about 200 million times', () => root.visible && [2.3, 0.42, 0.9], { side: 'bottom', plain: true });
+  s.label('magnified about 50 million times', () => root.visible && [2.3, 0.42, 0.9], { side: 'bottom', plain: true });
   s.anchor('ball', () => root.visible && [-2.7, 2.5, 1.1]); const v = new THREE.Vector3(); s.anchor('crystal', () => root.visible && block.localToWorld(v.set(1.47, 1.47, 1.47))); s.anchor('cell', () => root.visible && block.localToWorld(v.set(0.49, 0.2, 1.47)));
   let clock = 1, was = null; const orange = s.tone('accent'), grey = s.tone('#9fa8b8');
   return {
@@ -178,21 +178,21 @@ function ball(s) {
 
 function breath(s) {
   const { p, THREE } = s, root = s.add(s.group()), rand = s.rng(31), E = s.group(), R = 1.75;
-  const earth = globe(s, { r: R }), dots = s.many('ball', 900, 'gold', { r: 0.03, seg: 1, glow: 0.5, cast: false }); E.add(earth, dots.mesh); E.position.set(-2.5, 2.15, 0); root.add(E);
+  const earth = globe(s, { r: R }), dots = s.many('ball', 900, 'yellow', { r: 0.032, seg: 1, glow: 0.12, cast: false }); E.add(earth, dots.mesh); E.position.set(-2.5, 2.15, 0); root.add(E);
   E.add(s.ball(R + 0.27, 'sky', { opacity: 0.16, cast: false }));
   const D = Array.from({ length: 900 }, () => ({ lon: rand.range(-180, 180), north: Math.asin(rand()) * 57.3, south: rand() < 0.5, cross: -Math.log(1 - rand() * 0.98), h: rand.range(0.03, 0.25), w: rand.gauss() }));
   const spot = (lat, lon, h) => { const a = lat / 57.2958, o = lon / 57.2958, r = R + h; return [Math.cos(a) * Math.cos(o) * r, Math.sin(a) * r, -Math.cos(a) * Math.sin(o) * r]; };
   // Air circles the globe in weeks, fills one half of it in months, and reaches the other half in about a year.
-  const place = (v) => { const d = 10 ** (v * 0.5878), wide = 1 - Math.exp(-d / 14), tall = 1 - Math.exp(-d / 60); D.forEach((o, i) => { const c = o.south ? clamp(d / (o.cross * 400), 0, 1) : 0, lat = lerp(lerp(41.9 + o.w * 2.5, o.north, tall), -o.north, c * c * (3 - 2 * c)); dots.at(i, ...spot(lat, 12.5 + o.w * 4 + 28 * Math.min(d, 10) * 0.5 * (1 + 0.3 * o.w) * (1 - wide) + o.lon * wide, o.h)); }); dots.done(); };
+  const place = (v) => { const d = 10 ** (v * 0.5878), wide = 1 - Math.exp(-d / 14), tall = 1 - Math.exp(-d / 60); D.forEach((o, i) => { const c = o.south ? clamp((d - 45) / (o.cross * 400), 0, 1) : 0, lat = lerp(lerp(41.9 + o.w * 2.5, o.north, tall), -o.north, c * c * (3 - 2 * c)); dots.at(i, ...spot(lat, 12.5 + o.w * 4 + 28 * Math.min(d, 10) * 0.5 * (1 + 0.3 * o.w) * (1 - wide) + o.lon * wide, o.h)); }); dots.done(); };
   // You: a see-through chest with windpipe and lungs.
   const Y = s.group(); Y.position.set(2.35, 0, 0); root.add(Y);
   Y.add(s.ball(0.6, 'skin', { at: [0, 3.35, 0], squash: [1, 1.18, 1] })); Y.children[0].scale.set(0.92, 1.12, 0.96);
-  Y.add(s.ball(0.62, 'brown', { at: [0, 3.55, -0.12] }), s.cyl(0.24, 0.5, 'skin', { at: [0, 2.68, 0], opacity: 0.55, cast: false }), s.ball(0.1, 'skin', { at: [0, 3.3, 0.6] }), s.capsule(0.045, 0.16, 'rose', { at: [0, 3.02, 0.53], rot: [0, 0, Math.PI / 2] }));
+  Y.add(s.ball(0.62, 'brown', { at: [0, 3.55, -0.12] }), s.cyl(0.24, 0.5, 'skin', { at: [0, 2.68, 0], opacity: 0.55, cast: false }), s.ball(0.1, 'skin', { at: [0, 3.3, 0.6] }), s.capsule(0.045, 0.16, 'pink', { at: [0, 3.02, 0.53], rot: [0, 0, Math.PI / 2] }));
   for (const x of [-0.21, 0.21]) Y.add(s.ball(0.055, 'ink', { at: [x, 3.45, 0.53] }));
-  const chest = s.blob(1, 'skin', { opacity: 0.26, bump: 0.02, squash: [1.42, 1.45, 0.78], cast: false }); chest.position.y = 1.25; chest.renderOrder = 4; Y.add(chest);
-  const lungs = [-1, 1].map((k) => { const l = s.blob(0.78, 'rose', { opacity: 0.4, bump: 0.1, seed: 3 + k, squash: [0.62, 1.12, 0.62], cast: false }); l.position.set(k * 0.58, 1.35, 0.05); l.renderOrder = 3; Y.add(l); return l; });
+  const chest = s.blob(1, 'skin', { opacity: 0.15, bump: 0.02, squash: [1.42, 1.45, 0.78], cast: false }); chest.position.y = 1.25; chest.renderOrder = 4; Y.add(chest);
+  const lungs = [-1, 1].map((k) => { const l = s.blob(0.78, 'red', { opacity: 0.2, bump: 0.1, seed: 3 + k, squash: [0.62, 1.12, 0.62], cast: false }); l.position.set(k * 0.58, 1.35, 0.05); l.renderOrder = 3; Y.add(l); return l; });
   Y.add(s.tube([[0, 2.95, 0.3], [0, 2.75, 0.05], [0, 2.2, 0.02]], 0.07, 'pink', { cast: false }), s.tube([[0, 2.25, 0.02], [-0.45, 1.7, 0.05]], 0.05, 'pink', { cast: false }), s.tube([[0, 2.25, 0.02], [0.45, 1.7, 0.05]], 0.05, 'pink', { cast: false }));
-  const N = 420, air = s.many('ball', N, 'cold', { r: 0.035, seg: 2 }), mark = s.many('ball', 40, 'gold', { r: 0.085, glow: 0.45 }); Y.add(air.mesh, mark.mesh);
+  const N = 420, air = s.many('ball', N, 'cold', { r: 0.035, seg: 2 }), mark = s.many('ball', 40, 'yellow', { r: 0.12, glow: 0.15 }); Y.add(air.mesh, mark.mesh);
   const mk = () => { const a = rand() * 6.283, r = rand.range(0.3, 1.5), k = rand() < 0.5 ? -1 : 1, u = rand() * 6.283, q = Math.sqrt(rand()), up = rand.range(-1, 1); return { out: [Math.cos(a) * r * 0.9, 3 + Math.sin(a) * r * 0.75, 1 + rand() * 0.6], in: [k * 0.58 + Math.cos(u) * q * 0.36, 1.35 + up * 0.62, 0.06 + Math.sin(u) * q * 0.3], k, d: rand() * 0.55, f: rand() * 6 }; };
   const Q = Array.from({ length: N }, mk), gold = Array.from({ length: 40 }, mk), pt = new THREE.Vector3();
   const go = (o, u, t, size) => { const m1 = [0, 3.02, 0.62], m2 = [0, 2.5, 0.03], s4 = u * 4, i = Math.min(3, Math.floor(s4)), f = s4 - i, path = [o.out, m1, m2, [o.k * 0.3, 1.9, 0.04], o.in], A = path[i], B = path[i + 1]; const w = u < 0.03 || u > 0.97 ? 0.04 : 0; return pt.set(lerp(A[0], B[0], f) + Math.sin(t * 1.3 + o.f) * w, lerp(A[1], B[1], f) + Math.cos(t * 1.1 + o.f) * w, lerp(A[2], B[2], f)); };

@@ -43,7 +43,9 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>The lab shows the final equilibrium temperature — where Earth settles after decades to centuries of ocean warming — rather than the immediate temperature this year. It also combines water vapour, cloud and ice feedbacks into one climate-sensitivity number (about 3 °C per doubling of carbon dioxide, the IPCC best estimate). Real climate models divide the atmosphere and oceans into three-dimensional grids to track winds, currents, rainfall, methane, nitrous oxide and cooling from tiny airborne particles.</p>',
+        '<p><strong>Light and air:</strong> the temperature comes from a balance for the whole Earth with an upper and a deep ocean, not from counting the darts. Water vapour, clouds and melting ice are packed into one number: about 3 °C for each doubling of carbon dioxide, the best estimate of the IPCC. Methane, other gases and cooling dust are left out. Real air holds far more molecules, and infrared light is caught and sent on many times. Carbon dioxide absorbs some colours of infrared light and not others.</p>',
+        '<p><strong>Parked car:</strong> one average temperature for all the air inside, with glass and body values that fit measurements in ordinary cars. Colour, size, wind and the height of the Sun change the result.</p>',
+        '<p><strong>Whose CO₂?</strong> The heavy carbon atoms are far rarer than the gauges suggest: one in a hundred for carbon-13, one in a million million for carbon-14. Air, sea and forests swap carbon all the time, and one factor stands for that. The ring for carbon-14 leaves out the extra amount that nuclear bomb tests made in the 1950s and 1960s.</p>',
       ].join(''),
     },
   ],
@@ -62,10 +64,11 @@ export default {
     meaning: 'The extra trapped heat per square metre (radiative forcing ΔF) grows with the natural logarithm of carbon dioxide concentration C compared with its pre-industrial level C₀ (280 ppm). Every doubling of CO₂ adds about 3.7 W/m², warming Earth by about 3 °C at equilibrium.',
   },
   tryThis: [
-    'Click “1850 (280)”, “Today (420)” and “Doubled (560)” to see how equilibrium warming climbs roughly 3 °C per doubling.',
-    'Switch off “Greenhouse gases in air”: infrared rays escape straight to space and Earth’s average temperature plunges to about −18.6 °C.',
-    'Lower “Sunlight reflected” from 30 % to 27 % (less snow and ice): watch absorbed sunlight rise and push temperature sharply higher.',
-    'Notice the curve on the right: each extra 100 ppm still warms Earth, though the steepest rise happens at lower concentrations.',
+    'Follow one red dart, infrared light. When it meets a molecule it is caught, and then sent on in a new direction, up or down.',
+    'Press “Doubled (560 ppm)”. Less heat goes out than comes in, and the curve climbs towards 17 °C, three degrees above 1850.',
+    'Lower “Sunlight reflected” from 30 % to 27 %, as if snow and ice had melted. The temperature rises by several degrees.',
+    'Choose “Parked car” and open the windows. A gap of 5 % changes almost nothing; wide open, the hot air gets away.',
+    'Choose “Whose CO₂?” and try each source. Only one of them meets all three black rings.',
   ],
   predict: {
     question: 'Greenhouse gases are only a small share of the air. If you took them all away, what would happen to Earth’s average temperature?',
@@ -75,8 +78,8 @@ export default {
       'It would rise as more sunlight gets in',
     ],
     answer: 1,
-    check: 'Switch off “Greenhouse gases in air” and read “Equilibrium temperature”. Then switch it back on.',
-    explain: 'The temperature plunges from about 16 °C to about −19 °C. Without these gases, the infrared heat escapes straight to space. A small share of the air keeps the whole planet liveable.',
+    check: 'In “Light and air”, switch off “Greenhouse gases in the air” and watch the thermometer. Then switch it back on.',
+    explain: 'The temperature falls from about 15 °C to about −19 °C. Without these gases, the infrared light escapes straight to space. A small share of the air keeps the whole planet liveable.',
   },
   quiz: [
     {

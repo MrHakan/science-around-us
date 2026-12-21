@@ -1,0 +1,60 @@
+export default [
+  {
+    slug: 'why-does-the-moon-not-fall-down',
+    q: 'Why does the Moon not fall down?',
+    path: ['gravity', 'forces-motion'],
+    answer: 'It does fall, all the time. But it also moves sideways, at about one kilometre per second. While it falls towards the Earth it moves so far to the side that it always misses. Falling and missing for ever is what we call an orbit.',
+    steps: [
+      { title: 'Shoot a ball sideways', text: 'Imagine a cannon far above the air. It shoots a ball sideways at 4 kilometres per second. The Earth pulls the ball down, so its path bends, and it soon hits the ground.', view: 'top', set: { mode: 'cannon', speed: 4 }, act: 'fire', speed: 0.35, hold: 10, memos: [{ at: 'cannon', title: 'Newton’s cannon', text: 'Isaac Newton thought this up more than 300 years ago.' }] },
+      { title: 'Shoot faster', text: 'At 7 kilometres per second the ball gets much farther. The Earth is round, so the ground bends away under the ball while it falls. That gives it more time.', view: 'home', set: { speed: 7 }, act: 'fire', speed: 0.5, hold: 11, memos: [{ at: 'ball', title: 'Still falling', text: 'But the ground keeps dropping away beneath it.' }] },
+      { title: 'Fast enough to miss', text: 'At 7.67 kilometres per second, the ground bends away exactly as fast as the ball falls. The ball never gets any lower. It falls all the way around the Earth and comes back to the cannon.', set: { speed: 7.67 }, act: 'fire', hold: 14, memos: [{ at: 'ball', title: 'An orbit', text: 'Falling, and always missing the ground.' }] },
+      { title: 'What if the Earth let go?', text: 'Now look at the Moon. If the Earth stopped pulling, the Moon would not stay in the sky. It would fly straight on, at one kilometre per second, and never come back.', view: 'moon', set: { mode: 'moon', pull: false, pace: 1.02 }, speed: 0.45, hold: 11, memos: [{ at: 'moonball', title: 'Straight on', text: 'That is what things do when nothing pulls on them.' }] },
+      { title: 'The Moon falls every second', text: 'With the pull switched on, the Moon falls away from that straight line. In one day it moves 88,000 kilometres sideways and falls 10,000 kilometres. So its path bends round the Earth, and it gets no closer.', view: 'start', set: { pull: true }, speed: 0.15, hold: 15, memos: [{ at: 'ghost', title: 'Without the Earth', text: 'It would be here.' }, { at: 'moonball', title: 'With the Earth', text: 'It is here. The gap is the fall.' }] },
+      { title: 'Only a slow Moon would come down', text: 'If something slowed the Moon to a tenth of its speed, it would really drop on us, after about five days. But space is almost empty. Nothing is there to slow it down.', view: 'moon', set: { pace: 0.1 }, speed: 0.5, hold: 11, memos: [{ at: 'moonball', text: 'Too slow to miss.' }] },
+    ],
+    sources: [
+      { title: 'University Physics Volume 1, section 13.4: Satellite Orbits and Energy', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-1/pages/13-4-satellite-orbits-and-energy' },
+      { title: 'University Physics Volume 1, section 13.1: Newton’s Law of Universal Gravitation', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-1/pages/13-1-newtons-law-of-universal-gravitation' },
+      { title: 'Moon Fact Sheet', by: 'NASA', url: 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html' },
+    ],
+  },
+  {
+    slug: 'why-do-astronauts-float',
+    q: 'Why do astronauts float?',
+    path: ['gravity', 'forces-motion', 'relativity'],
+    answer: 'Not because gravity is gone. Up at the space station it is still almost as strong as on the ground. Astronauts float because they and their station are falling together around the Earth, so the floor never pushes against their feet.',
+    steps: [
+      { title: 'Your weight is a push from below', text: 'This person stands on a bathroom scale in a lift. The Earth pulls down, and the floor pushes up. What you feel as your weight is that push under your feet.', view: 'cabin', set: { mode: 'cabin', place: 'lift' }, speed: 0.25, hold: 10, memos: [{ at: 'scale', title: 'It shows 70 kilograms', text: 'It measures how hard the feet press on it.' }] },
+      { title: 'Now cut the rope', text: 'Think of a lift with no brakes, falling freely. (Real lifts do have brakes.) At once the scale shows zero, the feet lift off and the apple rises from its shelf. Everything floats.', act: 'cut', speed: 0.28, hold: 12, memos: [{ at: 'scale', title: 'Zero', text: 'Feet and floor no longer press on each other.' }, { at: 'apple', title: 'The apple floats too' , text: 'The shelf falls away as fast as the apple does.' }] },
+      { title: 'Everything falls alike', text: 'Gravity has not stopped. It pulls the cabin, the person and the apple faster and faster, all in the same way. That is why nothing gets ahead and nothing pushes.', act: 'cut', speed: 0.28, hold: 12, memos: [{ at: 'person', title: 'Pulled as hard as before', text: 'Only the push from the floor has gone.' }] },
+      { title: 'A fall that never ends', text: 'A lift soon hits the bottom. A space station does not, because it moves sideways at 7.67 kilometres per second. It falls around the Earth, once every 92 minutes. Up there, gravity still has 89 percent of its strength on the ground.', view: 'home', act: 'iss', hold: 14, memos: [{ at: 'ball', title: 'The path of the station', text: 'About 400 kilometres up. On this globe that is a thin gap.' }] },
+      { title: 'Inside the station', text: 'So for the crew it is like living in the falling lift, for months. Station, people, apples and water drops all fall together. From inside, it looks as if gravity had been switched off.', view: 'cabin', set: { mode: 'cabin', place: 'orbit' }, hold: 13, memos: [{ at: 'window', title: 'The Earth goes by', text: 'It pulls on everything in here.' }, { at: 'apple', text: 'Let go of an apple and it stays beside you.' }] },
+    ],
+    sources: [
+      { title: 'University Physics Volume 1, section 5.4: Mass and Weight', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-1/pages/5-4-mass-and-weight' },
+      { title: 'University Physics Volume 1, section 13.4: Satellite Orbits and Energy', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-1/pages/13-4-satellite-orbits-and-energy' },
+      { title: 'Thought Experiments in Teaching Free-Fall Weightlessness: A Critical Review and an Exploration of Mercury’s Behavior in “Falling Elevator”', by: 'J. Sliško, A. Corona Cruz', year: 2016, url: 'https://doi.org/10.12973/eurasia.2017.00671a' },
+      { title: 'Advantages and Limitations of Current Microgravity Platforms for Space Biology Research', by: 'F. Ferranti, M. Del Bianco, C. Pacelli', year: 2020, url: 'https://doi.org/10.3390/app11010068' },
+    ],
+  },
+  {
+    slug: 'do-heavy-things-fall-faster',
+    q: 'Do heavy things fall faster?',
+    path: ['gravity', 'forces-motion', 'flight'],
+    answer: 'No. Without air, everything falls equally fast. A heavy ball is pulled harder, but it is also harder to get moving, and the two cancel exactly. A feather is late only because the air holds it back.',
+    steps: [
+      { title: 'Iron against wood', text: 'Two balls of the same size drop from 5 metres. The iron one weighs 7 kilograms, twelve times as much as the wooden one. They land together, after one second.', view: 'drop', set: { mode: 'drop', thing: 'wood', air: 'air' }, act: 'drop', speed: 0.45, hold: 11, memos: [{ at: 'iron', title: '7.1 kilograms' , text: 'Not ahead at all.' }, { at: 'light', title: '0.6 kilograms', text: 'Falls just as fast.' }] },
+      { title: 'Why the heavy one does not win', text: 'The Earth pulls the iron ball twelve times harder. But there is also twelve times as much stuff to get moving. Twelve times the pull on twelve times the stuff: the speed grows in the same way.', act: 'drop', speed: 0.2, hold: 12, memos: [{ at: 'iron', title: 'A big pull', text: 'On a ball that is hard to get moving.' }, { at: 'light', title: 'A small pull', text: 'On a ball that is easy to get moving.' }] },
+      { title: 'So why is a feather late?', text: 'Because of the air. A feather is light and wide, so the air soon pushes up as hard as the Earth pulls down. From then on it no longer speeds up. It floats down at walking pace.', set: { thing: 'feather' }, act: 'drop', speed: 0.6, hold: 12, memos: [{ at: 'drag', title: 'The air pushes up', text: 'Blue arrow and red arrow are equally long.' }] },
+      { title: 'Take the air away', text: 'Now the air is pumped out of both tubes. The feather drops like a stone. Iron ball and feather land at the same moment.', set: { air: 'none' }, act: 'drop', speed: 0.32, hold: 11, memos: [{ at: 'light', text: 'Nothing holds it back now.' }] },
+      { title: 'A hammer and a feather on the Moon', text: 'The Moon has no air. In 1971 the astronaut David Scott let go of a hammer and a falcon feather there, in front of a camera. Both fell slowly, because the Moon pulls less, and both landed together.', set: { air: 'moon' }, act: 'drop', speed: 0.5, hold: 13, memos: [{ at: 'light', title: 'Side by side', text: 'On the Moon a fall from 5 metres takes two and a half seconds.' }] },
+      { title: 'How sure are we?', text: 'A French satellite called MICROSCOPE compared two different metals while they fell around the Earth for months. Any difference would have to be smaller than about one part in a hundred million million.', set: { air: 'none', thing: 'wood' }, act: 'drop', speed: 0.32, hold: 12, memos: [{ at: 'light', text: 'What a thing is made of makes no difference that anyone can find.' }] },
+    ],
+    sources: [
+      { title: 'MICROSCOPE Mission: Final Results of the Test of the Equivalence Principle', by: 'P. Touboul et al.', year: 2022, url: 'https://doi.org/10.1103/PhysRevLett.129.121102' },
+      { title: 'The Apollo 15 Hammer-Feather Drop', by: 'NASA', url: 'https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_15_feather_drop.html' },
+      { title: 'University Physics Volume 1, section 3.5: Free Fall', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-1/pages/3-5-free-fall' },
+      { title: 'University Physics Volume 1, section 6.4: Drag Force and Terminal Speed', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-1/pages/6-4-drag-force-and-terminal-speed' },
+    ],
+  },
+];

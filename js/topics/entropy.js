@@ -47,7 +47,9 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>The simulation models gas as flat hard discs in two dimensions, with at most 100 particles instead of the roughly 10<sup>23</sup> molecules in a real container. With so few particles, random fluctuations around equilibrium stay clearly visible. Real molecules also rotate, vibrate and attract one another, and a real box slowly exchanges heat with the room outside, whereas this box is completely insulated from its surroundings.</p>',
+        '<p>In “Hot coffee”, energy moves only by hopping from ball to ball, and the room is a closed box not much bigger than the mug. A real mug also cools because warm air rises, steam escapes and the mug glows with invisible heat radiation. A real room is so large that it hardly gets warmer.</p>',
+        '<p>“Gas in a box” has at most 200 particles instead of the roughly 10<sup>23</sup> molecules in a real container. They meet the walls and are knocked aside at random, but they do not attract each other. With so few particles, the counts on both sides wobble a lot.</p>',
+        '<p>In “Stirring an egg” the whisk moves the egg by an exact rule that can be run backwards, plus a small random step for every ball. In “Boiling an egg”, nine short chains stand for the many kinds of protein in egg white, which unfold one after another between about 60 and 85 °C.</p>',
       ].join(''),
     },
   ],
@@ -66,21 +68,22 @@ export default {
     meaning: 'Boltzmann’s entropy formula: entropy S grows with the logarithm of W, the number of microscopic particle arrangements that match the same large-scale state. k<sub>B</sub> is Boltzmann’s constant, 1.38 × 10⁻²³ J/K.',
   },
   tryThis: [
-    'Watch the red hot particles hit the vibrating middle wall until both temperature lines meet in the graph below.',
-    'Switch to “Spreading out” and lower “Number of particles” to 10. Notice how the left and right counts wobble around 5 / 5.',
-    'Raise “Number of particles” to 80 and click “Wait for return”. Check the odds readout to see why the gas stays mixed.',
-    'In “Spreading out”, drag the centre gate down to trap whatever particles happen to be on each side.',
+    'In “Hot coffee”, press “Start again” and watch the two curves meet. Then raise “Hops per second” to 8. The packets hop wildly, yet the temperatures stay the same.',
+    'Choose “Gas in a box” and set “Number of particles” to 3. Count how often all three are back on the left within a minute.',
+    'Raise “Number of particles” to 30 and read the odds: 1 in more than a billion.',
+    'Switch on “Wall in the middle” when the gas has spread. The wall traps whatever happens to be on each side.',
+    'In “Stirring an egg”, press “Stir”, then “Stir backwards”. Try the same with “Random jiggling” switched off.',
   ],
   predict: {
-    question: 'In “Heat flow”, a wall stops the hot particles on the left from ever reaching the cold side. What will happen to the two temperatures?',
+    question: 'Packets of energy hop from ball to ball by pure chance, outwards as easily as inwards. What happens to the hot coffee?',
     options: [
-      'They stay apart, because no particle can cross',
-      'They meet in the middle, as the wall passes energy on',
-      'The hot side cools, but the cold side stays cold',
+      'It stays hot, because hops in and out cancel',
+      'It cools until coffee and room are equally warm',
+      'It sometimes cools and sometimes gets hotter',
     ],
     answer: 1,
-    check: 'Press “Reset” in “Heat flow” and watch the red and blue temperature lines in the graph below the box.',
-    explain: 'Fast particles make the wall atoms jiggle harder, and the wall kicks the slow particles on the other side. No particle crosses, yet energy flows from hot to cold until both lines meet at the dashed equilibrium line.',
+    check: 'Choose “Hot coffee”, press “Start again” and compare the packets that hopped out with those that hopped back in.',
+    explain: 'Each packet is as likely to hop in as out. But at first there are far more packets inside, so more cross outwards. The flow only balances when both sides hold the same share.',
   },
   quiz: [
     {

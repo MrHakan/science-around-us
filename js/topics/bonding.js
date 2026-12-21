@@ -49,7 +49,8 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>For covalent and ionic pairs, the lab draws just two isolated atoms connected by a single bond. Real compounds form three-dimensional molecules (such as tetrahedral methane) or vast lattices containing trillions of alternating ions (a single grain of salt is a huge Na<sup>+</sup>/Cl<sup>−</sup> checkerboard, not isolated NaCl pairs). Some atoms also share two or three pairs of electrons in double or triple bonds, and real electron clouds are quantum orbitals rather than moving dots.</p>',
+        '<p>The shared cloud is computed from a simple wave, one bump on each atom, weighted by how hard the atoms pull. Real clouds have more complicated shapes. The other outer electrons are drawn as counted dots riding on a shell; in truth they are clouds as well. Only single bonds are shown, although many atoms share two or three pairs. The energy valleys use measured distances and bond energies.</p>',
+        '<p>In “Make salt”, 64 particles stand in for a grain of salt with about a billion billion of them, and real crystals begin at many places at once. All sizes and distances there are to scale. In “Diamond, graphite”, the diamond leans by exactly as much as its measured stiffness allows, and the sheets slip at the push measured for perfect graphite. Pencil lead is a mixture of graphite flakes and clay, so it is less tidy.</p>',
       ].join(''),
     },
   ],
@@ -68,21 +69,22 @@ export default {
     meaning: 'The electronegativity difference Δχ between two bonded atoms predicts where the bond sits on the continuum: non-polar covalent (&lt; ~0.4), polar covalent (~0.4–1.8) or mostly ionic (&gt; ~1.8).',
   },
   tryThis: [
-    'Click Cl₂, CH₄, HCl, H₂O and NaCl in order. Watch the electron cloud bulge toward the stronger atom until it jumps across.',
-    'Click “Cu metal” (or pick any two metals like Fe and Al) to switch into the roaming electron-sea view.',
-    'Drag either atom sideways to stretch the bond, then let go and watch the pair spring back.',
-    'Pick sodium (Na) and fluorine (F) for the biggest pull difference in the lab (3.05, about 90 percent ionic).',
+    'In “Two atoms”, choose Cl–Cl, H–Cl, H–O (water) and Na–Cl in order. Watch the cloud of blue dots gather around the stronger atom.',
+    'With Na–Cl chosen, set “Pull them apart” to 100 % and come back slowly. The electron crosses over at about 80 %.',
+    'Choose Cl–Cl and pull the atoms apart. The ball climbs out of the energy valley, and each atom takes one electron home.',
+    'Open “A metal” and move “Slide the layers”. The copper layers move on, and the free electrons keep holding them together.',
+    'Open “Diamond, graphite” and raise “Push the top sideways” from 0 to 1 GPa. Graphite slides at once; diamond does not move visibly.',
   ],
   predict: {
-    question: 'You click Cl₂, then HCl, H₂O and NaCl in turn. How does the bond change from one to the next?',
+    question: 'You choose Cl–Cl, then H–Cl, H–O (water) and Na–Cl in turn. How does the bond change from one to the next?',
     options: [
       'It jumps suddenly from shared to ionic at one point',
       'The electrons shift a little more toward one atom each time',
       'It stays the same, because every bond shares equally',
     ],
     answer: 1,
-    check: 'Click Cl₂, HCl, H₂O and NaCl in turn. Watch the pin on the scale and the “Ionic share” readout.',
-    explain: 'The pin slides along one smooth scale, and the ionic share climbs from 0 % to about 21 %, 32 % and 71 %. Covalent and ionic bonds are two ends of one scale, not separate boxes.',
+    check: 'In “Two atoms”, choose Cl–Cl, H–Cl, H–O (water) and Na–Cl in turn. Read “ionic share” under “Electrons” each time.',
+    explain: 'The ionic share climbs from 0 % to about 21 %, 32 % and 71 %, and the cloud of dots moves along. Covalent and ionic bonds are two ends of one scale, not separate boxes.',
   },
   quiz: [
     {

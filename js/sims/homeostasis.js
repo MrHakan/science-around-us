@@ -123,7 +123,7 @@ function warmth(s) {
 function sugar(s) {
   const { p, THREE: T } = s, { root, take } = own(s), rand = s.rng(17), VY = 2.15, VR = 0.72, V = 8;
   take(s.cyl(VR, V, 'blood', { open: true, opacity: 0.16, side: 'double', rot: [0, 0, Math.PI / 2], at: [0, VY, 0], cast: false }));
-  const X = [-2.5, 0, 2.5], body = X.map((x) => take(s.box(2, 1.05, 1.4, 'muscle', { r: 0.18, opacity: 0.5, at: [x, 0.55, 0], cast: false })));
+  const X = [-2.5, 0, 2.5]; X.forEach((x) => take(s.box(2, 1.05, 1.4, 'muscle', { r: 0.18, opacity: 0.5, at: [x, 0.55, 0], cast: false })));
   const pan = take(s.group(...[-0.75, -0.45, -0.15, 0.15, 0.45, 0.72].map((x, i) => s.blob(0.26 - Math.abs(x) * 0.08, 'sand', { bump: 0.18, seed: i, at: [x, 3.62 + 0.08 * Math.sin(i * 2), 0] })))), islets = [-0.55, -0.1, 0.35].map((x) => { const m = take(s.ball(0.12, 'violet', { at: [x, 3.6, 0.24] })); m.material = m.material.clone(); return m; });
   take(s.tube([[-4.4, 4.3, 0], [-3.3, 4.35, 0], [-3.2, 3.95, 0], [-4.1, 3.85, 0], [-4.1, 3.45, 0], [-3.1, 3.4, 0], [-2.9, 3, 0]], 0.17, 'orange', { opacity: 0.75 }));
   const liver = take(s.blob(0.75, 'brick', { bump: 0.1, seed: 2, squash: [1.25, 0.62, 0.7], at: [3.2, 3.75, 0] }));
@@ -176,12 +176,13 @@ function sugar(s) {
       const kWant = Math.round(Math.min(I, 10) * 7); let kHave = 0; for (const q of K) if (q.on) kHave += 1; let add = kWant - kHave;
       keySpot = false;
       K.forEach((q, i) => {
+        if (i < doors.length) { q.on = 0; if (S > 0.35 + i * 0.05) { const d = doors[i]; keys.turn(i, d.x + 0.3, 1.27, 0.27, 1, Q0.identity()); if (i === 3) keySpot = [d.x + 0.3, 1.27, 0.27]; } else keys.hide(i); return; }
         if (!q.on) { if (add > 0) { add -= 1; inVessel(q); q.on = 2; q.u = 0; q.x = rand.range(-0.8, 0.8); q.src = depot > 0.2 && p.body === 'type1' ? [-0.2, 3.1, 0.7] : [rand.range(-0.5, 0.4), 3.55, 0.25]; } else { keys.hide(i); return; } } else if (add < -1 && q.on === 1) { add += 1; q.on = 0; keys.hide(i); return; }
-        let x, y, z; if (q.on === 2) { q.u += dt * 0.8; x = q.src[0] + (q.x - q.src[0]) * q.u; y = q.src[1] + (VY + q.oy - q.src[1]) * q.u; z = q.src[2] + (q.oz - q.src[2]) * q.u; if (q.u >= 1) q.on = 1; } else if (i < doors.length && S > 0.5) { const d = doors[i]; x = d.x + 0.3; y = 1.27; z = 0.27; if (i === 3) keySpot = [x, y, z]; } else { q.x += dt * 0.55; if (q.x > V / 2) q.x -= V; x = q.x; y = VY + q.oy; z = q.oz; }
-        keys.turn(i, x, y, z, 1, Q0.setFromEuler(e.set(i < doors.length ? 0 : i + t, 0, i < doors.length ? 0 : i * 2)));
+        let x, y, z; if (q.on === 2) { q.u += dt * 0.8; x = q.src[0] + (q.x - q.src[0]) * q.u; y = q.src[1] + (VY + q.oy - q.src[1]) * q.u; z = q.src[2] + (q.oz - q.src[2]) * q.u; if (q.u >= 1) q.on = 1; } else { q.x += dt * 0.55; if (q.x > V / 2) q.x -= V; x = q.x; y = VY + q.oy; z = q.oz; }
+        keys.turn(i, x, y, z, 1, Q0.setFromEuler(e.set(i + t, 0, i * 2)));
       });
       keys.done(); if (!keySpot) keySpot = [doors[3].x + 0.3, 1.2, 0.27];
-      pan.scale.setScalar(1 + 0.02 * Math.sin(t * 3)); liver.rotation.y = 0.03 * Math.sin(t); body.length;
+      pan.scale.setScalar(1 + 0.02 * Math.sin(t * 3)); liver.rotation.y = 0.03 * Math.sin(t);
       if ((clock += dt) < 0.15) return; clock = 0;
       s.read('a', `${fmt(G, 1)} mmol of sugar in a litre of blood`); s.read('b', f.Ra > 0.02 ? 'Sugar from the meal, some from the liver' : 'A little sugar from the liver'); s.read('c', walkLeft > 0 ? 'Working muscles take in more' : open > 0.45 ? 'Cells take in a lot' : 'Cells take in a little');
       s.read('d', p.body === 'type1' ? (I > 0.4 ? 'Injected insulin opens the doors' : 'No insulin: the doors stay almost shut') : `Insulin ${fmt(I, 1)} × the fasting level`);

@@ -48,7 +48,9 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>The diagram draws Bohr-style rings to make the energy rungs easy to picture, whereas real atomic electrons live in three-dimensional probability clouds called orbitals. The lab also omits fine splitting caused by electron spin, selection rules that make some jumps far rarer than others, and the broad thermal glow of dense solids. Still, the wavelengths shown for hydrogen and the NIST element lines are the real measured colours of those atoms.</p>',
+        '<p>In “Energy stairs” the electron is drawn as a ball on a step. A step is really a state of the whole atom, and an electron in it is a cloud, not a ball at a certain place. The stairs of neon and sodium show only the few steps that make their best-known colours, and the first step of neon is drawn far too low. The lab lets any jump happen, though some are much rarer than others. The wavelengths are the measured ones.</p>',
+        '<p>The tube in “Glowing gas” holds some thirty atoms instead of billions of billions, and sodium has to be hot before it becomes a gas. “Inside a laser” slows light down more than a hundred million times. In most real lasers the exit mirror lets out only a few hundredths of the light at each pass, not half.</p>',
+        '<p>“Glow star” calculates how fast warmth frees electrons from traps of different depth. The depths are typical values, not those of one product. Caught electrons can also be trapped again on their way, which the lab leaves out.</p>',
       ].join(''),
     },
   ],
@@ -57,6 +59,7 @@ export default {
     'Yellow sodium street lamps and green-white fluorescent tubes (which start from mercury vapour) owe their colour directly to atomic energy gaps.',
     'Firework colours come from heating metal salts — sodium for yellow, strontium for red, copper for blue — until their atoms jump and glow.',
     'LEDs in phone screens and household bulbs make electrons drop across a tuned energy gap inside a semiconductor crystal.',
+    'Glow-in-the-dark stars store lamp light in electron traps and give it back slowly as the electrons shake free.',
   ],
   misconception: {
     wrong: 'Atoms glow with a single colour because each element reflects that colour from white light.',
@@ -67,10 +70,11 @@ export default {
     meaning: 'A photon’s energy equals the gap ΔE between two atomic energy levels. Here h is Planck’s constant (about 6.63 × 10⁻³⁴ J·s), f is frequency, c is the speed of light and λ is wavelength.',
   },
   tryThis: [
-    'Click “Show all 4 visible lines” to fill the hydrogen colour strip with its four visible lines.',
-    'Click step 3 and then step 2 on the hydrogen ladder to release the red 656.3 nm photon.',
-    'Jump down to step 1 (such as 2 to 1). The energy drop is over five times bigger, pushing the photon into invisible ultraviolet.',
-    'Switch between H, He, Ne, Na and Hg to compare barcodes, then toggle “Absorption spectrum” to see dark starlight lines.',
+    'Under “Gas in the tube”, go from “Neon” to “Sodium” to “Mercury” and compare the lines on the screen.',
+    'Choose “Energy stairs”. Hydrogen falls from step 3 to step 2 and gives red light. Now lift the electron to step 4, 5 or 6: the light turns blue-green, then violet.',
+    'Let it fall to step 1 instead. The energy of the drop is more than five times bigger, and the light is ultraviolet, which nobody can see.',
+    'Choose “Inside a laser” and pull “Power for lifting electrons” down to 5 %. The beam dies. Raise it again and wait.',
+    'Choose “Glow star” and press “Lights off”. Then warm the star to 60 °C: it glows brighter, but not for long.',
   ],
   predict: {
     question: 'Hydrogen gives off four bright visible colours. White light then shines through cool hydrogen gas. Where will the dark, missing colours appear?',
@@ -80,7 +84,7 @@ export default {
       'Spread evenly across the whole rainbow',
     ],
     answer: 0,
-    check: 'Click “Show all 4 visible lines”, then switch on “Absorption spectrum (dark lines)” and compare where the lines sit.',
+    check: 'Choose “Hydrogen” as the gas and look at the lines on the screen. Then switch on “Send white light through cool gas” and compare.',
     explain: 'The dark lines sit at exactly the same wavelengths as the bright ones. An atom absorbs only photons that match a gap on its own ladder, the same gaps it uses to give off light.',
   },
   quiz: [

@@ -43,7 +43,8 @@ export default {
       title: 'What the lab leaves out', deeper: true,
       body: [
         '<p>Human body cells juggle 46 chromosomes; the lab shows only 4 (two pairs) so you can trace every strand by eye. Real DNA copying takes hours and checks billions of letters with proof-reading enzymes, and chromosome swapping in meiosis exchanges many segments rather than one neat tip.</p>',
-        '<p>In the tissue view, real tumours usually require several separate mutations gathered over years. Real cancer cells also coax nearby blood vessels to feed them and learn to slip past the immune system.</p>',
+        '<p>In “A healing cut” the cells are drawn far too large, and the days are typical for a small, clean cut. Deep, dirty or badly bleeding wounds need medical care, and healing slows with age and some illnesses.</p>',
+        '<p>“Skin in the sun” squeezes a whole life into a small block. The patches start at fixed ages so that you can compare, while in reality they are a matter of chance. Most people never get a dangerous one, and strong sun is only one of several causes of skin cancer.</p>',
       ].join(''),
     },
   ],
@@ -62,10 +63,10 @@ export default {
     meaning: 'Starting from one cell, n rounds of mitosis produce 2ⁿ cells if every cell divides. Ten rounds yield 1 024 cells; 45 rounds exceed 30 trillion.',
   },
   tryThis: [
-    'Watch Mitosis play from Start to 2 identical cells. Notice both new cells hold the exact same four chromosomes as the starting cell.',
-    'Switch Mode to Meiosis and step through to 4 unique cells. Each cell gets only two chromosomes, with swapped colour tips.',
-    'Switch Mode to Tissue and click Make a wound with Brake damage at 0 %. Watch healthy cells fill the gap and stop.',
-    'Raise Brake damage past 50 % in Tissue mode. Mutated cells ignore crowding and pile up above the single layer.',
+    'Press “Play” and watch one cell become two. Count the chromosomes at the end: both new cells hold the same four as the first cell.',
+    'Choose “Eggs and sperm” and press “Play” again. This time you get four cells with two chromosomes each, and some tips have changed colour.',
+    'Choose “A healing cut” and slide “Days since the cut” from 0 to 13. Skin cells creep in from both sides and stop when they meet.',
+    'Choose “Skin in the sun” and slide “Years of life so far” to 60. Then switch on “Shade, clothes, sunscreen” and compare.',
   ],
   predict: {
     question: 'A cell with four chromosomes divides by mitosis into two cells. How many chromosomes will each new cell hold?',
@@ -75,7 +76,7 @@ export default {
       'Eight, twice as many as before',
     ],
     answer: 1,
-    check: 'With Mode on “Mitosis”, press “Next stage” until two cells appear. Count the chromosomes in each and read “Chromosomes / cell”.',
+    check: 'With “One cell to two” chosen, press “Next stage” until two cells appear. Count the chromosomes in each.',
     explain: 'Each new cell holds the same four chromosomes as the starting cell. The cell copied its DNA before splitting, so it shares out two full sets instead of cutting one set in half.',
   },
   quiz: [

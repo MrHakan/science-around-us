@@ -21,7 +21,7 @@ export default {
   },
   params: {
     mode: { label: 'Show', value: 'engine', options: [{ value: 'engine', label: 'Engine' }, { value: 'fridge', label: 'Fridge' }, { value: 'pump', label: 'Heat pump' }] },
-    speed: { label: 'Turns per second (slow motion)', min: 0, max: 1.2, step: 0.05, value: 0.35, digits: 2, when: (p) => p.mode === 'engine' },
+    speed: { label: 'Turns per second (slow motion)', min: 0, max: 1.2, step: 0.01, value: 0.35, digits: 2, when: (p) => p.mode === 'engine' },
     ratio: { label: 'Squeeze (compression ratio)', min: 4, max: 14, step: 1, value: 10, when: (p) => p.mode === 'engine' },
     spark: { label: 'Spark plug', value: true, when: (p) => p.mode === 'engine' },
     comp: { label: 'Compressor switched on', value: true, when: (p) => p.mode === 'fridge' },
@@ -29,7 +29,7 @@ export default {
     out: { label: 'Outdoor temperature', min: -20, max: 15, step: 1, value: 5, unit: '°C', when: (p) => p.mode === 'pump' },
     flow: { label: 'Water in the radiators', min: 30, max: 65, step: 1, value: 45, unit: '°C', when: (p) => p.mode === 'pump' },
   },
-  actions: { warm: 'Put warm food in the fridge', bang: 'Show the push', again: 'Start again' },
+  actions: { suck: 'Suck in', squeeze: 'Squeeze', bang: 'Push', blow: 'Blow out', warm: 'Put warm food in the fridge', again: 'Start again' },
   readouts: { a: 'Now', b: 'Energy in', c: 'Energy out', d: 'In short' },
   notes: {
     piston: { title: 'Piston', text: 'The hot gas pushes it down. That push is where the motion comes from.' },
@@ -46,9 +46,10 @@ export default {
     const { p } = s;
     s.ground(-0.01);
     const scenes = { engine: engine(s), fridge: fridge(s), pump: houses(s) };
+    const stroke = (deg) => { if (p.mode !== 'engine') s.set('mode', 'engine'); scenes.engine.start(deg); };
     return {
       on: { mode(v) { for (const [k, m] of Object.entries(scenes)) m.root.visible = k === v; scenes[v].start(); }, ratio() { scenes.engine.solve(); }, spark() { scenes.engine.solve(); } },
-      act: { warm() { if (p.mode !== 'fridge') s.set('mode', 'fridge'); scenes.fridge.start(); }, bang() { if (p.mode !== 'engine') s.set('mode', 'engine'); scenes.engine.start(335); }, again() { scenes[p.mode].start(); } },
+      act: { warm() { if (p.mode !== 'fridge') s.set('mode', 'fridge'); scenes.fridge.start(); }, suck: () => stroke(20), squeeze: () => stroke(215), bang: () => stroke(342), blow: () => stroke(550), again() { scenes[p.mode].start(); } },
       update(dt, t) { scenes[p.mode].update(dt, t); },
       chart(ctx, w, h, c) { scenes[p.mode].chart(ctx, w, h, c); },
     };
@@ -105,7 +106,7 @@ function engine(s) {
   s.label('air and fuel', () => root.visible && [-2.6, head.position.y + 1.65, 0], { side: 'top', plain: true }); s.label('exhaust gas', () => root.visible && [2.6, head.position.y + 1.65, 0], { side: 'top', plain: true });
   let deg = 0, clock = 0, crown = 4;
   const at = (x, y, z) => () => root.visible && [x, typeof y === 'function' ? y() : y, z];
-  s.anchor('piston', at(-0.75, () => crown - 0.25, 1.15)); s.anchor('crank', at(0.35, 1.2, 0.5)); s.anchor('wheel', at(-0.95, 2, -1.6)); s.anchor('gas', at(0.3, () => (crown + head.position.y) / 2, 0.6)); s.anchor('intake', at(-1.9, () => head.position.y + 1.3, 0.1)); s.anchor('exhaust', at(1.9, () => head.position.y + 1.3, 0.1)); s.anchor('plug', at(0, () => head.position.y + 0.85, 0.25));
+  s.anchor('piston', at(-0.75, () => crown - 0.25, 1.15)); s.anchor('crank', at(0.35, 1.2, 0.5)); s.anchor('wheel', at(1.02, 1.95, -1.6)); s.anchor('gas', at(0.3, () => (crown + head.position.y) / 2, 0.6)); s.anchor('intake', at(-1.9, () => head.position.y + 1.3, 0.1)); s.anchor('exhaust', at(1.9, () => head.position.y + 1.3, 0.1)); s.anchor('plug', at(0, () => head.position.y + 0.85, 0.25));
   const cool = s.tone('sky'), green = s.tone('green'), hot = s.tone('orange'), red = s.tone('hot'), grey = s.tone('grey'), mix = new THREE.Color(), pos = new THREE.Vector3();
   return {
     root, solve,
@@ -119,7 +120,7 @@ function engine(s) {
       const Tn = T[i], v = 0.5 * Math.sqrt(Tn / 320), room = head.position.y - 0.12 - crown - 0.09, full = (crown - pin(Math.PI) - 0.35) / (2 * RC); // full: 1 at the top, 0 at the bottom
       Q.forEach((q, n) => {
         const inn = st === 0 ? clamp((1 - full) * 1.25 - q.k * 0.95, 0, 0.3) / 0.3 : 1, gone = st === 3 ? clamp(full * 1.25 - q.k * 0.95, 0, 0.3) / 0.3 : 0;
-        const slow = Math.min(1, p.speed * 3); q.x += q.vx * v * dt * slow; q.z += q.vz * v * dt * slow; q.u += (q.vu * v * dt * slow) / Math.max(0.35, room);
+        const slow = p.speed ? clamp(p.speed * 3, 0.3, 1) : 0; q.x += q.vx * v * dt * slow; q.z += q.vz * v * dt * slow; q.u += (q.vu * v * dt * slow) / Math.max(0.35, room);
         const r = Math.hypot(q.x, q.z); if (r > 1.24) { const nx = q.x / r, nz = q.z / r, d = q.vx * nx + q.vz * nz; if (d > 0) { q.vx -= 2 * d * nx; q.vz -= 2 * d * nz; } q.x = nx * 1.24; q.z = nz * 1.24; } if (q.u < 0) { q.u = 0; q.vu = Math.abs(q.vu); } if (q.u > 1) { q.u = 1; q.vu = -Math.abs(q.vu); }
         let x = q.x, z = q.z, yy = crown + 0.09 + q.u * Math.max(0, room), k = 1;
         if (inn < 1) { if (inn <= 0) return gas.hide(n); ways[0].getPoint(1 - Math.min(1, inn * 1.4), pos); const e = clamp((inn - 0.71) / 0.29, 0, 1); x += (pos.x - x) * (1 - e); z += (pos.z - z) * (1 - e); yy += (pos.y + head.position.y - yy) * (1 - e); k = Math.min(1, inn * 4); }

@@ -50,13 +50,14 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>The lab solves the classic 1952 squid-axon Hodgkin–Huxley equations for one patch of membrane and scales myelinated versus unmyelinated travel speed visually so both are easy to watch on screen. Real human neurons use dozens of ion-channel subtypes, combine excitatory and inhibitory inputs across complex dendritic trees, and can adjust synaptic strength over time when you learn.</p>',
+        '<p>“One nerve cell” solves the classic 1952 equations of Hodgkin and Huxley for a squid’s nerve fibre, cut into 90 short pieces. The spike runs about 450 times slower than in life. Only a few ions are drawn, and far too many of them seem to cross: in a real spike only a tiny share moves. Real myelinated fibres are much faster than this short model shows, up to about 100 metres a second.</p>',
+        '<p>In “Reflex” the times are typical values for a grown-up; people differ, and the muscles of shoulder and body take part too. In “Sleeping foot” the numbness and the tingling follow a simple rule of thumb about supply and recovery, not a full model. Numbness that does not go away, or that comes without a cause, belongs in front of a doctor.</p>',
       ].join(''),
     },
   ],
   everyday: [
     'Local anaesthetics at the dentist block sodium channels so pain neurons cannot cross threshold.',
-    'When your foot “falls asleep”, pressure temporarily slows signals along myelinated fibres until circulation returns.',
+    'When your foot “falls asleep”, pressure on a nerve and its tiny blood vessels blocks its signals for a while.',
     'Touching a hot stove triggers a spinal reflex in milliseconds because myelinated nerves carry signals at tens of metres per second.',
     'Multiple sclerosis damages the myelin sleeve, slowing or interrupting nerve signals between brain and body.',
   ],
@@ -69,10 +70,11 @@ export default {
     meaning: 'Membrane voltage V changes as stimulus current I_stim and ion flows through sodium (I_Na), potassium (I_K) and leak (I_L) channels charge the membrane capacitance C_m.',
   },
   tryThis: [
-    'Click Send pulse (or click the cell body) and watch an electrical spike shoot down the axon and peak near +35 mV on the graph.',
-    'Click Weak pulse (4 µA/cm²). The voltage nudges up to about −65 mV, misses the −55 mV threshold, and falls back without firing.',
-    'Switch on Steady stimulus and drag Stimulus strength from 8 to 28 µA/cm². More spikes fire each second, and each still shoots above 0 mV.',
-    'Switch Myelin sleeves off and on while firing. Watch the signal shift from a slow creep to fast jumps between gaps.',
+    'Press “Send a pulse” and watch the red spike run along the fibre. Orange sodium rushes in, then green potassium flows out.',
+    'Press “Weak pulse”. The voltage rises a little near the cell body and fades away. Below the tipping point, nothing is sent.',
+    'Switch on “Steady push” and drag “Push strength” from 14 to 40. More spikes run each second, and none of them is taller.',
+    'Switch on “Myelin sleeves” and send another pulse. It now jumps from gap to gap and arrives much sooner.',
+    'Choose “Reflex” and press “Touch the hot pan”. Compare the time the hand leaves with the time the brain feels pain.',
   ],
   predict: {
     question: 'A steady push keeps a neuron firing. You make that push much stronger. What happens to the spikes?',
@@ -82,8 +84,8 @@ export default {
       'The spikes stop altogether',
     ],
     answer: 1,
-    check: 'Switch on “Steady stimulus”, drag “Stimulus strength” from 8 to 28, and compare “Firing rate” and the peaks on the graph.',
-    explain: 'The firing rate climbs from about 60 to about 100 spikes each second. The peaks do not grow taller; they even sink a little. A neuron signals a stronger push by firing more often.',
+    check: 'Switch on “Steady push”, drag “Push strength” from 14 to 40, and compare the spikes a second and their peaks on the graph.',
+    explain: 'The rate climbs from about 60 to about 90 spikes each second. The peaks do not grow taller; they even sink a little. A neuron signals a stronger push by firing more often.',
   },
   quiz: [
     {

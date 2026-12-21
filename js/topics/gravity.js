@@ -43,7 +43,8 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>The lab treats Earth as a smooth, non-rotating sphere with no air, so the cannonball never burns up or slows down from atmospheric drag. Real low-Earth satellites still brush thin outer air and need occasional boosts, and our model omits the gravitational pulls of the Moon and Sun as well as the tiny corrections from Einstein’s general relativity. Even so, it uses Earth’s real mass and radius, so the orbital speeds, periods and escape threshold match reality.</p>',
+        '<p>The lab treats Earth as a smooth, non-rotating sphere with no air, so the cannonball never burns up or slows down. Real low-Earth satellites still brush thin outer air and need occasional boosts. The pulls of the Sun and the other planets are left out, and so are the tiny corrections from Einstein’s general relativity. But the real mass and radius of Earth are used, so the speeds and times match reality.</p>',
+        '<p>In the “Moon” scene, Earth and Moon are drawn six times too big, or you would hardly see them, and the orbit is a circle; the real one is slightly oval. In the drop test, the things are drawn about three times too big and fall at half speed. The red arrow of the feather is drawn much too long compared with that of the iron ball. In a real space station, a trace of air and other small effects leave a tiny push of about a millionth of normal weight.</p>',
       ].join(''),
     },
   ],
@@ -62,10 +63,11 @@ export default {
     meaning: 'The gravitational pull F between two masses m₁ and m₂ separated by centre-to-centre distance r. G is Newton’s gravitational constant, 6.67 × 10⁻¹¹ N·m²/kg².',
   },
   tryThis: [
-    'Click “Too slow” (5.0 km/s) and watch the cannonball curve down and crash into Earth.',
-    'Click “ISS orbit” (7.67 km/s at 400 km). The orbit closes cleanly in about 92 minutes while gravity stays at 89 % of surface strength.',
-    'Click “Oval orbit” (9.40 km/s). The path stretches into an oval, and the craft moves visibly faster near Earth than at the far side.',
-    'Drag “Launch speed” past 10.9 km/s (at 400 km altitude) to cross escape velocity. The path opens up and never loops back.',
+    'Press “Space station speed”. The orbit closes in about 92 minutes, and gravity up there still has 89 % of its ground value.',
+    'Bring “Launch speed” down to 6 km/s, then to 3. The ball now hits the ground, and the slower one lands closer.',
+    'Drag “Launch speed” past 10.9 km/s. The path opens up and never loops back.',
+    'Set “Show” to “Moon” and switch off “The Earth pulls”. The Moon leaves in a straight line.',
+    'Press “Cut the lift rope” and watch the scale. Then set “Cabin” to “Space station” and compare.',
   ],
   predict: {
     question: 'The cannonball circles Earth 400 km up, the height where astronauts float inside the space station. How strong is gravity up there?',
@@ -75,8 +77,8 @@ export default {
       'Almost as strong as on the ground',
     ],
     answer: 2,
-    check: 'Click “ISS orbit” and read “Gravity here” in the readouts.',
-    explain: 'Gravity reads about 8.7 m/s², 89 % of its strength on the ground. The cannonball stays up only because it moves sideways fast enough to keep missing Earth.',
+    check: 'Press “Space station speed” and read “Pull of gravity”.',
+    explain: 'It reads about 8.7 m/s², 89 % of its strength on the ground. The cannonball stays up only because it moves sideways fast enough to keep missing Earth.',
   },
   quiz: [
     {

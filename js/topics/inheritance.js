@@ -21,7 +21,7 @@ export default {
       body: [
         '<p>When a pea plant carries one yellow allele and one green allele, its seeds are yellow. The yellow allele is <span class="term" data-def="A gene version that shows up in the trait even when only one copy is present.">dominant</span>, while the green allele is <span class="term" data-def="A gene version that is masked by a dominant one and only shows up when both copies match.">recessive</span>. The recessive allele is not erased. It is only masked, and it can pass unchanged to the next generation.</p>',
         '<p>When parents make egg or pollen cells — called <span class="term" data-def="An egg, sperm or pollen cell that carries one random copy of each gene.">gametes</span> — each gamete gets only one allele from each pair at random. A <span class="term" data-def="A grid that lists every equally likely combination of alleles a child could inherit from two parents.">Punnett square</span> lists every equally likely combination.</p>',
-        '<p>Cross two yellow pea plants that each carry a hidden green allele. Three of the four boxes give yellow seeds and one gives green — a 3 : 1 ratio. Look in the lab above to see that four-box grid in action.</p>',
+        '<p>Cross two yellow pea plants that each carry a hidden green allele. Three of the four boxes give yellow seeds and one gives green — a 3 : 1 ratio. The tray in the lab above is exactly this four-box grid.</p>',
       ].join(''),
     },
     {
@@ -55,7 +55,9 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>Genes located close together on the same chromosome tend to travel as a linked package rather than sorting independently, unless chromosome segments swap during meiosis. The model also leaves out sex-linked genes on the X and Y chromosomes, incomplete dominance (where heterozygotes show an intermediate blend), new mutations, and the environment’s role in shaping how genes are expressed.</p>',
+        '<p>The tray follows one gene at a time. Genes located close together on the same chromosome tend to travel as a linked package. The lab also leaves out genes on the X and Y chromosomes, versions that blend instead of hiding each other, and new mutations. For eye colour it uses only the most important switch.</p>',
+        '<p>The faces in “A family” are built from made-up genes. Each bar holds five pieces that push ten features a little, and the child’s face is the sum. Real faces work in the same way, but with thousands of genes that interact, plus everything that happens as you grow.</p>',
+        '<p>“Inside an eye” shows a few grains of pigment instead of millions, and light as single coloured balls.</p>',
       ].join(''),
     },
   ],
@@ -74,10 +76,11 @@ export default {
     meaning: 'For independent alleles, the probability of inheriting one specific allele from each parent is the product of their individual chances — giving ½ × ½ = ¼ for each box of a 2 × 2 square.',
   },
   tryThis: [
-    'Click “1 offspring” a few times, then “10 offspring”. Notice how small groups wander far from the expected 3 : 1 ratio.',
-    'Click “100 offspring” twice and watch the solid bars settle onto the hollow expected outlines.',
-    'Switch Trait to “ABO blood”. Two parents with types A and B can have children with all four blood types: A, B, AB and O.',
-    'Switch to “2 pea genes” to see the 16-box grid and watch the 9 : 3 : 3 : 1 ratio appear as you add offspring.',
+    'Press “Start again”, then “1 more” a few times and “10 more”. With few peas the tubes often miss the black rings by a lot.',
+    'Now press “100 more” twice. The tubes settle close to the rings: three quarters yellow, one quarter green.',
+    'Switch “Trait” to “Blood type”. A parent with type A and one with type B can have children of all four types: A, B, AB and O.',
+    'Set “Parents” to “Both pure”. Now every pea is yellow, although each one carries a hidden green version.',
+    'Choose “A family” and slide “Draw of the genes”. Each number is another child of the same two parents.',
   ],
   predict: {
     question: 'Two yellow pea plants that each carry a hidden green allele have just 10 offspring. Will exactly 3 in every 4 be yellow?',
@@ -87,7 +90,7 @@ export default {
       'No, it will be nearer 1 : 1',
     ],
     answer: 1,
-    check: 'Click “Clear”, then “10 offspring”. Compare the solid bars with the hollow expected outlines.',
+    check: 'Press “Start again”, then “10 more”. Compare the tubes with the black rings. Repeat it a few times.',
     explain: 'A 3 : 1 ratio is a chance for each offspring, not a quota. With only ten, the counts often wander far from it; with hundreds, they settle close to it.',
   },
   quiz: [
