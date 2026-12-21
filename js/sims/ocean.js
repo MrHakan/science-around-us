@@ -173,6 +173,7 @@ function world(s) {
   root.add(s.cyl(0.95, 0.24, 'wood', { top: 0.7, at: [0, -2.86, 0] }), s.ring(0.72, 0.07, 'darkwood', { at: [0, -2.52, 0], rot: [Math.PI / 2, 0, 0] }));
   const pos = (lat, lon, h, v) => { const a = lat * DEG, l = lon * DEG, r = R + h, c = Math.cos(a) * r; return v.set(-c * Math.sin(l), Math.sin(a) * r, -c * Math.cos(l)); };
   const spot = (lat, lon, h = 0.05) => pos(lat, lon, h, new V3()).add(root.position).toArray();
+  const facing = (lat, lon) => { const n = pos(lat, lon, 0, new V3()); return n.clone().normalize().dot(s.camera.position.clone().sub(root.position)) > R * 1.1 && spot(lat, lon); }; // hidden on the far side
   const X = new V3(), E = new V3(), Nn = new V3(), U = new V3(), D = new V3(), Q = new THREE.Quaternion(), M = new THREE.Matrix4();
   // Turn something so that its y axis points along (east, north) and its z axis away from the Earth.
   const aim = (lat, lon, e, n) => { const l = lon * DEG; pos(lat, lon, 0, U).normalize(); E.set(-Math.cos(l), 0, Math.sin(l)); Nn.crossVectors(U, E); D.copy(E).multiplyScalar(e).addScaledVector(Nn, n).normalize(); X.crossVectors(D, U); M.makeBasis(X, D, U); return Q.setFromRotationMatrix(M); };
@@ -196,8 +197,8 @@ function world(s) {
   const q3 = [0, 0, 0], on = (f) => () => root.visible && f();
   const far = (a, b, c, d) => Math.acos(clamp(Math.sin(a * DEG) * Math.sin(c * DEG) + Math.cos(a * DEG) * Math.cos(c * DEG) * Math.cos((b - d) * DEG), -1, 1)) * 6371;
   s.anchor('duck', on(() => duck.position.clone().add(root.position).toArray())); s.anchor('spill', on(() => spot(...PLACES[p.place], 0.1))); s.anchor('sitka', on(() => spot(57, -135.5))); s.anchor('coast', on(() => spot(56, -160, 0.1)));
-  s.anchor('kuroshio', on(() => spot(33, 141))); s.anchor('patch', on(() => spot(31, -145))); s.anchor('bering', on(() => spot(66, -169))); s.anchor('ice', on(() => spot(84, -10))); s.anchor('westerly', on(() => spot(43, -165, 0.22)));
-  s.label('Sitka', on(() => p.place === 'pacific' && spot(57, -135.5)), { side: 'right', plain: true });
+  s.anchor('kuroshio', on(() => facing(33, 141))); s.anchor('patch', on(() => facing(31, -145))); s.anchor('bering', on(() => spot(66, -169))); s.anchor('ice', on(() => spot(84, -10))); s.anchor('westerly', on(() => spot(43, -165, 0.22)));
+  s.label('Sitka', on(() => p.place === 'pacific' && facing(57, -135.5)), { side: 'right', plain: true });
   const api = {
     root,
     place() {

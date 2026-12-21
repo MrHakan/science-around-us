@@ -58,7 +58,8 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>The plank is weightless and perfectly stiff, and the pivot has no friction. A real plank’s own weight adds a turning effect whenever the pivot is not at its middle. Each weight acts at the middle of its box. The lab quotes turning effects for the level plank: when it tilts, both sides shrink by the same factor, so the result does not change. The plank swings at a set pace instead of speeding up as a real one would, and within 2 % the two sides count as balanced and the plank settles level. A real balanced seesaw would stay at whatever tilt it had.</p>',
+        '<p>The plank and the bar are perfectly stiff, and their own weight is ignored. A real 3-metre steel bar would help you a little with its weight, and it would bend. Turning effects are quoted for the level plank: when it tilts, both sides shrink by the same factor, so the result does not change. Within 2 % the two sides count as balanced and the plank settles level.</p>',
+        '<p>The door closer pushes back with a steady 18 N·m. Real ones push harder near the closed position and have valves that slow the door. The car weighs 900 kg, and its springs are left out. The jack has a thread of 4 mm per turn; with ordinary rubbing in the thread, about a third of your work reaches the car.</p>',
       ].join(''),
     },
   ],
@@ -78,21 +79,22 @@ export default {
     meaning: 'The moment (turning effect) M, in newton-metres, is the force F times its perpendicular distance d from the pivot. A lever balances when the clockwise moments add up to the anticlockwise moments.',
   },
   tryThis: [
-    'Drag weight A toward the pivot. At 2 m the result says “Balanced”: 30 kg at 2 m matches 60 kg at 1 m.',
-    'Raise the mass of B to 120 kg. Now drag A out to the end of the plank, 4 m out. The two sides balance again.',
-    'Press “Crowbar set-up”. A 20 kg push balances a 100 kg stone, and the movement readout shows its end moves five times as far.',
-    'Drag the pivot (the triangle) left and right. The closer a weight sits to the pivot, the less it counts.',
+    'Drag the left person on the seesaw towards the middle. At 2 m the result says “Balanced”: 30 kg at 2 m matches 60 kg at 1 m.',
+    'Set “Right person” to 120 kg at 1 m. Now move the left person out to 3.6 m. It is not enough: 30 kg would need 4 m.',
+    'Set “Show” to “Door”. With “Push” at 30 N, bring “Distance from the hinge” down in steps. Below 60 cm the door stays shut.',
+    'Set “Show” to “Car” and shorten “Your end of the bar”. Below about 1.1 m even your whole weight no longer lifts the car.',
+    'Press “Turn the jack” and compare the two distances: many metres for the hand, a few centimetres for the car.',
   ],
   predict: {
-    question: 'Weight A (30 kg) sits 3 m left of the pivot. Weight B (60 kg) sits 1 m to the right. Where must A sit to balance B?',
+    question: 'A 30 kg child sits 3 m left of the pivot, a 60 kg adult 1 m to the right. Where must the child sit to balance the adult?',
     options: [
-      '1 m from the pivot, like B',
+      '1 m from the pivot, like the adult',
       '2 m from the pivot',
-      'Nowhere: B is heavier',
+      'Nowhere: the adult is heavier',
     ],
     answer: 1,
-    check: 'Drag weight A toward the pivot and watch the Result readout.',
-    explain: 'Balance means equal turning effects. B gives 60 kg times 1 m. A matches that at 2 m, because 30 kg times 2 m is the same. Half the weight needs twice the distance.',
+    check: 'Set “Show” to “Seesaw” and lower “Left distance” until the result says “Balanced”.',
+    explain: 'Balance means equal turning effects. The adult gives 60 kg times 1 m. The child matches that at 2 m, because 30 kg times 2 m is the same. Half the weight needs twice the distance.',
   },
   quiz: [
     {

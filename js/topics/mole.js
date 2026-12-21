@@ -51,7 +51,7 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>The kitchen scale treats every sample as pure and uniform, and uses room-temperature densities without air bubbles or packing gaps in powders like sugar and salt. In the water recipe mode, the reaction runs completely to the end without showing the spark needed to start it or the heat released as the gases burn. Real gas volumes also vary slightly from 24 litres per mole depending on temperature and pressure (22.4 litres at 0 °C and 1 atmosphere).</p>',
+        '<p>The samples on the shelf are pure and have the right size compared with each other, but salt is drawn as a tidy heap without the air between its grains. The nuts are all exactly alike; real ones differ a little, and so do the atoms of many elements. The silicon ball leaves out a thin skin of oxide and the few missing atoms that researchers had to correct for.</p><p>For Caesar’s breath we take half a litre and assume it is mixed evenly through all the air. Some of its molecules have since reacted or dissolved in the sea, so the true number is a little lower. The layer of air around the globe is drawn about twenty times too thick.</p>',
       ].join(''),
     },
   ],
@@ -70,20 +70,20 @@ export default {
     meaning: 'The number of moles n equals the sample mass m (in grams) divided by the molar mass M (in grams per mole). The particle count N equals n times the Avogadro constant N<sub>A</sub> (6.022 140 76 × 10²³ mol⁻¹).',
   },
   tryThis: [
-    'Switch between Water, Carbon, Iron, Salt, Gold and Sugar at 1.0 mol. Notice the particle count stays fixed while the scale weight changes dramatically.',
-    'Compare Gold and Sugar at 1.0 mol: gold is much denser, so a tiny block weighs nearly 200 g.',
-    'Drag the Amount slider up to 3.0 mol and watch the mass, volume and particle count all triple together.',
-    'Switch to “Water recipe” and raise Oxygen past half of Hydrogen. Hydrogen runs out first and extra oxygen is left over.',
+    'Put Water, Carbon, Iron, Salt, Gold and Sugar on the scale one after the other, always at 1.0 mol. The weight changes every time, the number of particles never does.',
+    'Compare Gold with Water. The gold cube is smaller than the sip of water, but weighs eleven times as much.',
+    'Choose “Count by weighing”, set “Scoops of nuts” to 1 and work out the number from the weight. Then press “Count to check”.',
+    'Choose “Caesar’s breath” and press “Take a breath” ten times. The average settles somewhere between one and two.',
   ],
   predict: {
     question: 'The scale shows 1 mole of water weighing about 18 grams. You swap in 1 mole of gold. What will the scale show?',
     options: [
       'The same 18 grams, since a mole is a fixed amount',
       'About eleven times more than the water',
-      'Less, because the gold block is so much smaller',
+      'Less, because the gold cube is so much smaller',
     ],
     answer: 1,
-    check: 'Keep Amount at 1.0 mol, switch Substance from Water to Gold, and read Mass on scale.',
+    check: 'Choose “One mole”, keep “Amount” at 1.0 mol, switch “On the scale” from Water to Gold, and read the scale.',
     explain: 'A mole is a count of particles, not a weight. Each gold atom is about eleven times heavier than a water molecule, so the same count weighs about 197 grams instead of 18.',
   },
   quiz: [

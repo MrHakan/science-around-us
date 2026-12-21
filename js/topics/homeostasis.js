@@ -50,7 +50,8 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>The lab uses a simplified three-compartment model of gut absorption, blood glucose and pancreatic hormones. It leaves out stress hormones such as adrenaline and cortisol that raise blood sugar, assumes liver glycogen stores never run dry, and treats every meal as having the same absorption speed rather than distinguishing slow whole grains from fast sugary drinks.</p>',
+        '<p>“Body heat” treats the body as two stores of heat, a core and a skin, for a 70 kg adult standing in still air. Real hands and feet cool far faster than the chest, and wind, wet clothes, age and body size change everything. The strength of shivering follows a published formula for young men at rest.</p>',
+        '<p>“Blood sugar” is a small balance of sugar from gut and liver, insulin and uptake by cells. It leaves out stress hormones, treats every meal as the same, and lets the liver never run dry. Each ball stands for an enormous number of molecules. Without any insulin a real body also breaks down fat so fast that the blood turns acid, which is dangerous. The model shows the idea and must never be used to work out a dose.</p>',
       ].join(''),
     },
   ],
@@ -69,21 +70,22 @@ export default {
     meaning: 'In negative feedback, the corrective push opposes the error (G − G₀) between current glucose G and its set point G₀ (about 5 mmol/L); k is the feedback strength.',
   },
   tryThis: [
-    'Click “Eat meal” in Healthy mode. Watch glucose climb past 7 mmol/L while insulin surges and brings it smoothly back to 5 mmol/L.',
-    'Click “Exercise” in Healthy mode. Glucose dips slightly, glucagon rises, and the liver steadies the level.',
-    'Switch Condition to “Type 2”, then click “Eat meal” again. Notice the higher peak and how slowly blood glucose comes back down.',
-    'Switch to “Type 1” and click “Eat meal”. Glucose stays high — now click “Insulin dose” to pull it back into the green band.',
+    'Choose “Blood sugar” and press “Eat a meal”. Sugar climbs past 7, violet insulin follows, and within two hours the level is back near 5.',
+    'Set “Body” to “Type 2 diabetes” and eat again. The peak is about twice as high and comes down much more slowly.',
+    'Set “Body” to “Type 1 diabetes” and eat. The doors stay almost shut. Then press “Inject insulin” and watch them open.',
+    'Choose “Body heat” and press “Step into the cold”. The vessels under the skin narrow first, then the muscles begin to shiver.',
+    'Switch off “Muscles may shiver” at 0 °C and watch the core thermometer sink. Then put on the “Winter coat”.',
   ],
   predict: {
-    question: 'In Healthy mode you click “Eat meal” and blood glucose climbs above 7 mmol/L. What happens next?',
+    question: 'A healthy body eats a meal and its blood sugar climbs above 7. What happens next?',
     options: [
       'It stays high until you exercise it off',
       'Insulin rises and brings it back to about 5',
       'Glucagon rises and brings it back to about 5',
     ],
     answer: 1,
-    check: 'Click “Eat meal” and follow the solid glucose line and the dashed insulin line on the graph.',
-    explain: 'The dashed insulin line surges as glucose climbs. Insulin makes cells take in and store glucose, so the level slides back to about 5 mmol/L within about two hours. That push back toward the target is negative feedback.',
+    check: 'Choose “Blood sugar”, press “Eat a meal” and follow the solid sugar line and the dashed insulin line on the graph.',
+    explain: 'Insulin surges as sugar climbs. It makes cells take sugar in and store it, so the level slides back to about 5 mmol/L within about two hours. That push back toward the target is negative feedback.',
   },
   quiz: [
     {

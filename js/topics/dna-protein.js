@@ -53,8 +53,8 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>Real genes in plants and animals are interrupted by non-coding stretches called <span class="term" data-def="Non-coding stretches inside a gene that are snipped out of messenger RNA before a ribosome reads it.">introns</span> that are snipped out before the mRNA reaches a ribosome.</p>',
-        '<p>The lab also leaves out transfer RNA (tRNA) adaptors that deliver each amino acid, regulatory switches that control how much protein a cell makes, and the crucial folding step that turns a flat chain of amino acids into a working three-dimensional protein.</p>',
+        '<p>The gene in the lab is far shorter than any real one. Real genes in plants and animals are also interrupted by non-coding stretches called <span class="term" data-def="Non-coding stretches inside a gene that are snipped out of messenger RNA before a ribosome reads it.">introns</span> that are snipped out before the message reaches a ribosome. The lab leaves out the adaptors (transfer RNA) that bring each amino acid, and the folding that turns a flat chain into a working protein.</p>',
+        '<p>In “Three kinds of cell” the lamps show a made-up pattern. The share is realistic, though: a cell uses roughly half of its genes. “mRNA vaccine” is not to scale. A real bubble is about a hundred times narrower than a cell, it carries several messages, and many other immune cells take part.</p>',
       ].join(''),
     },
   ],
@@ -73,13 +73,14 @@ export default {
     meaning: 'Reading four bases three at a time creates 64 triplets — enough to code all 20 amino acids with backup codons left over.',
   },
   tryThis: [
-    'Click letter 6 (the T at the end of GCT). The RNA codon changes, yet the amino acid stays Ala — a silent mutation.',
-    'Click letter 13 (the first A of AAG) until it becomes T. The codon turns into UAG (STOP), cutting the protein short.',
-    'Click “Reset”, click a letter near the start, then click “Insert base”. Every later three-letter group shifts and scrambles the protein.',
-    'Switch “Top DNA strand” to “Template strand” to see how messenger RNA pairs with the template and mirrors the coding strand.',
+    'Press “Read the gene” and watch. The ladder opens, a message grows, and then the ribosome turns three letters at a time into a chain.',
+    'Slide “Progress” to 100 % and choose the spelling “Harmless swap”. One letter is different, yet the chain stays the same: Met, Ala, Phe and so on.',
+    'Choose “Early stop”. One swapped letter turns AAG into UAG, which means stop. Only four building blocks remain.',
+    'Choose “One letter lost”. From there on every word of three letters shifts, and all the building blocks after the first are wrong.',
+    'Choose “Three kinds of cell” and switch between them. The thread of DNA stays the same, but other lamps light up.',
   ],
   predict: {
-    question: 'Letter 6 of the DNA is the T at the end of GCT. You change it to C. What happens to the protein?',
+    question: 'Letter 6 of this gene is the T at the end of GCT. You change it to C. What happens to the protein?',
     options: [
       'One amino acid is swapped for another',
       'Nothing: it is exactly the same protein',
@@ -87,7 +88,7 @@ export default {
       'Every amino acid after it changes',
     ],
     answer: 1,
-    check: 'Click letter 6 of the top DNA strand once, then read “Protein chain” and “Effect of change”.',
+    check: 'Slide “Progress” to 100 %, then switch “Spelling of the gene” from “Correct” to “Harmless swap” and compare the two chains.',
     explain: 'GCU and GCC both spell the same amino acid, alanine, so the protein does not change: a silent mutation. Most amino acids have several spellings that differ only in the third letter.',
   },
   quiz: [

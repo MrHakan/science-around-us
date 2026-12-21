@@ -46,6 +46,7 @@ export const SOURCES = {
     {"title":"OpenStax University Physics Vol. 1, 12.1 — Conditions for Static Equilibrium","url":"https://openstax.org/books/university-physics-volume-1/pages/12-1-conditions-for-static-equilibrium"},
     {"title":"OpenStax College Physics 2e, 9.5 — Simple Machines","url":"https://openstax.org/books/college-physics-2e/pages/9-5-simple-machines"},
     {"title":"OpenStax College Physics 2e, 9.6 — Forces and Torques in Muscles and Joints","url":"https://openstax.org/books/college-physics-2e/pages/9-6-forces-and-torques-in-muscles-and-joints"},
+    {"title":"University Physics Volume 1, section 10.6: Torque","by":"OpenStax","url":"https://openstax.org/books/university-physics-volume-1/pages/10-6-torque"},
   ],
   "gravity": [
     {"title":"OpenStax University Physics Vol. 1, ch. 13 — Gravitation","url":"https://openstax.org/books/university-physics-volume-1/pages/13-introduction"},
@@ -286,6 +287,12 @@ export const SOURCES = {
     {"title":"OpenStax Chemistry 2e, ch. 4 — Stoichiometry of Chemical Reactions","url":"https://openstax.org/books/chemistry-2e/pages/4-introduction"},
     {"title":"BIPM — SI base unit: mole","url":"https://www.bipm.org/en/si-base-units/mole"},
     {"title":"NIST CODATA — Avogadro constant","url":"https://physics.nist.gov/cgi-bin/cuu/Value?na"},
+    {"title":"The Mass of the Atmosphere: A Constraint on Global Analyses","by":"K. E. Trenberth, L. Smith","year":2005,"url":"https://doi.org/10.1175/JCLI-3299.1"},
+    {"title":"Tropospheric SF6: Observed latitudinal distribution and trends, derived emissions and interhemispheric exchange time","by":"L. S. Geller et al.","year":1997,"url":"https://doi.org/10.1029/97GL00523"},
+    {"title":"Chemistry 2e, section 9.2: Relating Pressure, Volume, Amount, and Temperature: The Ideal Gas Law","by":"OpenStax","url":"https://openstax.org/books/chemistry-2e/pages/9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law"},
+    {"title":"Silicon spheres for the future realization of the kilogram and the mole","by":"H. Bettin, K. Fujii, A. Nicolaus","year":2019,"url":"https://doi.org/10.1016/j.crhy.2018.12.005"},
+    {"title":"Improved measurement results for the Avogadro constant using a 28Si-enriched crystal","by":"Y. Azuma et al.","year":2015,"url":"https://doi.org/10.1088/0026-1394/52/2/360"},
+    {"title":"Chemistry 2e, section 3.1: Formula Mass and the Mole Concept","by":"OpenStax","url":"https://openstax.org/books/chemistry-2e/pages/3-1-formula-mass-and-the-mole-concept"},
   ],
   "reaction-rates": [
     {"title":"OpenStax Chemistry 2e, ch. 12 — Kinetics","url":"https://openstax.org/books/chemistry-2e/pages/12-introduction"},
@@ -389,6 +396,12 @@ export const SOURCES = {
     {"title":"OpenStax Biology 2e, ch. 14 — DNA Structure and Function","url":"https://openstax.org/books/biology-2e/pages/14-introduction"},
     {"title":"OpenStax Biology 2e, ch. 15 — Genes and Proteins","url":"https://openstax.org/books/biology-2e/pages/15-introduction"},
     {"title":"NHGRI Talking Glossary of Genetic Terms — Codon","url":"https://www.genome.gov/genetics-glossary/Codon"},
+    {"title":"The complete sequence of a human genome","by":"S. Nurk et al.","year":2022,"url":"https://doi.org/10.1126/science.abj6987"},
+    {"title":"Biology 2e, section 15.1: The Genetic Code","by":"OpenStax","url":"https://openstax.org/books/biology-2e/pages/15-1-the-genetic-code"},
+    {"title":"Biology 2e, section 16.1: Regulation of Gene Expression","by":"OpenStax","url":"https://openstax.org/books/biology-2e/pages/16-1-regulation-of-gene-expression"},
+    {"title":"A Comprehensive Review of mRNA Vaccines","by":"V. Gote et al.","year":2023,"url":"https://doi.org/10.3390/ijms24032700"},
+    {"title":"mRNA vaccines — a new era in vaccinology","by":"N. Pardi et al.","year":2018,"url":"https://doi.org/10.1038/nrd.2017.243"},
+    {"title":"Revolutionizing immunization: a comprehensive review of mRNA vaccine technology and applications","by":"K. Y. Leong et al.","year":2025,"url":"https://doi.org/10.1186/s12985-025-02645-6"},
   ],
   "cell-division": [
     {"title":"OpenStax Biology 2e, ch. 10 — Cell Reproduction","url":"https://openstax.org/books/biology-2e/pages/10-introduction"},
@@ -440,6 +453,14 @@ export const SOURCES = {
   "homeostasis": [
     {"title":"OpenStax Biology 2e, ch. 33 — The Animal Body: Basic Form and Function","url":"https://openstax.org/books/biology-2e/pages/33-introduction"},
     {"title":"OpenStax Biology 2e, ch. 41 — Osmotic Regulation and Excretion","url":"https://openstax.org/books/biology-2e/pages/41-introduction"},
+    {"title":"Shivering thermogenesis in humans: Origin, contribution and metabolic requirement","by":"F. Haman, D. P. Blondin","year":2017,"url":"https://doi.org/10.1080/23328940.2017.1328999"},
+    {"title":"Skin temperature: its role in thermoregulation","by":"A. A. Romanovsky","year":2014,"url":"https://doi.org/10.1111/apha.12231"},
+    {"title":"Measurement and prediction of peak shivering intensity in humans","by":"D. A. Eyolfson et al.","year":2001,"url":"https://doi.org/10.1007/s004210000329"},
+    {"title":"Anatomy and Physiology 2e, section 24.6: Energy and Heat Balance","by":"OpenStax","url":"https://openstax.org/books/anatomy-and-physiology-2e/pages/24-6-energy-and-heat-balance"},
+    {"title":"Pathophysiology of diabetes: An overview","by":"M. Z. Banday, A. S. Sameer, S. Nissar","year":2020,"url":"https://doi.org/10.4103/ajm.ajm_53_20"},
+    {"title":"Insulin signalling and GLUT4 trafficking in insulin resistance","by":"J. van Gerwen, A. S. Shun-Shion, D. J. Fazakerley","year":2023,"url":"https://doi.org/10.1042/BST20221066"},
+    {"title":"Exercise, GLUT4, and Skeletal Muscle Glucose Uptake","by":"E. A. Richter, M. Hargreaves","year":2013,"url":"https://doi.org/10.1152/physrev.00038.2012"},
+    {"title":"Anatomy and Physiology 2e, section 17.9: The Endocrine Pancreas","by":"OpenStax","url":"https://openstax.org/books/anatomy-and-physiology-2e/pages/17-9-the-endocrine-pancreas"},
   ],
   "neurons": [
     {"title":"OpenStax Biology 2e, ch. 35 — The Nervous System","url":"https://openstax.org/books/biology-2e/pages/35-introduction"},

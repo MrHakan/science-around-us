@@ -187,7 +187,7 @@ function fridge(s) {
       turn += ((p.door ? 1.25 : 0) - turn) * Math.min(1, dt * 4); door.rotation.y = -turn;
       if (Tin < 3.5) on = false; if (Tin > 5.5) on = true; const run = p.comp && on;
       const leak = (1.5 + (p.door ? 24 : 0)) * (Tk - Tin), Qc = run ? W * COP : 0, Qh = run ? W * (COP + 1) : 0;
-      Tin += ((leak - Qc) * h) / 7e4; Tk += ((Qh - leak - 10 * (Tk - 20)) * h) / 3e5;
+      Tin += ((leak - Qc) * h) / 8.5e4; Tk += ((Qh - leak - 10 * (Tk - 20)) * h) / 3e5;
       flow += ((run ? 1 : 0) - flow) * Math.min(1, dt * 3); phase = (phase + flow * dt * 0.05) % 1;
       for (let i = 0; i < N; i++) { const d = inv((i / N + phase) % 1), z = spot(d, tmp), T = Tin + (warm(d, z) - Tin) * Math.max(flow, z ? 0.25 : 0.1), j = z === 5 ? 0 : 0.045; ref.at(i, tmp.x + Math.sin(i * 7.1) * j, tmp.y + Math.cos(i * 5.3) * j, tmp.z + Math.sin(i * 3.7) * j, z === 5 ? 0.6 : 1); ref.tint(i, T < 20 ? mix.lerpColors(cold, mid, clamp((T + 20) / 45, 0, 1)) : mix.lerpColors(mid, hot, clamp((T - 30) / 25, 0, 1))); } ref.done();
       const b = 0.06 * Math.sin(t * 5), k = flow * clamp((Tin + 12) / 20, 0.5, 1.2); inward.forEach(([a, x, y]) => { a.set([x, y + b, 0], [x, y + b + 0.7 * k, -0.4]); a.visible = flow > 0.1; }); outward.forEach(([a, x, y]) => { a.set([x, y + b, 0.35], [x, y + b + 0.95 * flow, 0.35]); a.visible = flow > 0.1; }); volt.set([3.4 + b, 0.95, 0.9], [2.55 + b, 0.72, 0.5]); volt.visible = flow > 0.1;
