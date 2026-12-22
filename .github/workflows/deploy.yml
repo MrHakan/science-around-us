@@ -42,8 +42,10 @@ jobs:
       - name: Install browser test dependency
         run: npm ci --ignore-scripts
 
+      # Without --with-deps: the runner image already has the system libraries of a browser, and fetching the
+      # font packages from the Ubuntu mirror has taken up to 19 of the 25 minutes.
       - name: Install Chromium
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install chromium
 
       - name: Build the pre-rendered pages
         run: npm run build
