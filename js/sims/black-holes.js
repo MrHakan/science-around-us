@@ -65,15 +65,18 @@ export default {
       const band = T.exp(T.dot(d, T.vec3(0.35, 0.86, -0.37)).mul(3.2).pow2().negate()), haze = T.sin(d.x.mul(9).add(T.sin(d.y.mul(13)).mul(1.7))).mul(T.sin(d.z.mul(11).add(d.x.mul(5)))).mul(0.28).add(0.72);
       return out.add(T.vec3(0.03, 0.028, 0.043).mul(band).mul(haze)).add(T.vec3(0.004, 0.006, 0.014));
     });
-    const STEPS = s.low ? 64 : 110, H = s.low ? 0.13 : 0.085;
+    const STEPS = s.low ? 44 : 110, H = s.low ? 0.19 : 0.085;
     const trace = T.Fn(() => {
       const v = T.normalize(T.positionWorld.sub(T.cameraPosition)).toVar(), x = T.cameraPosition.sub(uAt).div(uSize).toVar();
       const c = T.cross(x, v), force = T.dot(c, c).mul(-1.5).mul(uBend).toVar(), light = T.vec3(0).toVar(), clear = T.float(1).toVar();
+      // Rays that pass far from the hole bend little and evenly: they can take longer steps.
+      const stride = T.smoothstep(9, 14, T.length(c)).mul(1.6).add(1).mul(H).toVar();
       T.Loop(STEPS, () => {
+        T.If(uHole.lessThan(0.5).and(uDisc.lessThan(0.01)), () => { T.Break(); }); // nothing here but stars
         const r = T.length(x).toVar();
         T.If(r.lessThan(1).and(uHole.greaterThan(0.5)), () => { clear.assign(0); T.Break(); });
         T.If(r.greaterThan(22).and(T.dot(x, v).greaterThan(0)), () => { T.Break(); });
-        const dt = r.mul(H).toVar(), half = v.add(x.mul(force.div(r.pow(5))).mul(dt.mul(0.5))).toVar(), y = x.add(half.mul(dt)).toVar(), r2 = T.length(y);
+        const dt = r.mul(stride).toVar(), half = v.add(x.mul(force.div(r.pow(5))).mul(dt.mul(0.5))).toVar(), y = x.add(half.mul(dt)).toVar(), r2 = T.length(y);
         v.assign(half.add(y.mul(force.div(r2.pow(5))).mul(dt.mul(0.5))));
         T.If(x.y.mul(y.y).lessThan(0).and(uDisc.greaterThan(0.01)), () => {
           const hit = T.mix(x, y, x.y.div(x.y.sub(y.y))).toVar(), q = T.length(hit.xz).toVar();

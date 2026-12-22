@@ -21,7 +21,7 @@ export default {
       body: [
         '<p>Natural selection can only sort variation that already exists. New variation enters a population through <span class="term" data-def="A random copying change in DNA that can create a new version of a trait.">mutation</span> — random copying changes in DNA.</p>',
         '<p>Sexual reproduction then shuffles those differences into fresh combinations. Most mutations are neutral or harmful. Every so often, one improves camouflage, speed or resistance to a toxin.</p>',
-        '<p>If you set the mutation rate to zero in the lab, variation gradually shrinks. Eventually, natural selection has nothing left to sort.</p>',
+        '<p>Choose “Never a dark one” in the lab. The bark turns black and the birds hunt as before, yet the moths stay pale. Without variation, natural selection has nothing to sort.</p>',
       ].join(''),
     },
     {
@@ -29,7 +29,7 @@ export default {
       body: [
         '<p>Not every evolutionary change is a helpful <span class="term" data-def="A trait shaped by natural selection that helps an organism survive or reproduce in its surroundings.">adaptation</span>. In any finite group, sheer luck also matters — which individuals happen to escape a storm or find a mate.</p>',
         '<p>Biologists call this random wandering <span class="term" data-def="Random changes in how common traits are from one generation to the next, caused by chance rather than better survival.">genetic drift</span>. The smaller the population, or the weaker natural selection is (in the lab, how hard birds hunt), the bigger a role chance plays.</p>',
-        '<p>Turn bird hunting strength down to zero in the lab. Watch the average moth shade wander on its own instead of tracking the bark.</p>',
+        '<p>In the lab, choose “Only 60, half dark”, set the soot to “Never” and “How hard birds hunt” to 0. The share of dark moths wanders up and down although nothing favours either colour.</p>',
       ].join(''),
     },
     {
@@ -49,7 +49,9 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>In real peppered moths, dark colour was controlled mainly by a single dominant allele rather than a smooth continuous dial, and sexual reproduction shuffles and combines alleles from two parents instead of cloning one survivor. The model also keeps population size fixed at 48 moths, ignores migration between nearby woodlands, and tracks only one trait rather than the trade-offs and speciation that unfold over thousands of generations.</p>',
+        '<p>“Moths on bark” shows 46 moths as a sample of a large population. The strength of selection is set so that the curve roughly follows the counts from the Manchester area; the year-by-year soot is a simple guess. Real peppered moths rest more often on branches than on trunks, never sit this close together, and there are also shades in between.</p>',
+        '<p>“Bacteria” shows a couple of hundred cells instead of billions, and starts with one resistant cell so that you can see it. In a real infection your immune system fights too. “The giant plate” follows the size and the doses of the real experiment, but where and when a mutant appears is drawn by lot, and the colours are only there to tell the families apart.</p>',
+        '<p>The lab also follows one trait at a time. Real species face many trade-offs at once, and new species arise only over far longer times.</p>',
       ].join(''),
     },
   ],
@@ -68,10 +70,11 @@ export default {
     meaning: 'The breeder’s equation: the evolutionary shift R in one generation equals heritability h² (the fraction of variation due to genes) times selection S (how strongly survivors differ from the population average).',
   },
   tryThis: [
-    'Click “Pollution” to darken the bark. Watch birds eat pale moths as dark moths take over across generations.',
-    'Click “Clean air” to lighten the bark again, then click “+10 generations” to watch pale moths bounce back.',
-    'Drag “Bird hunting strength” down to 0%. Survival becomes pure chance, so the average shade wanders instead of tracking the bark.',
-    'Set “Mutation rate” to 0% once the moths look uniform, then click “Pollution” — without variety, evolution stalls.',
+    'Press “Play” in “Moths on bark”. The dark moths take over after 1848, and in clean air the pale ones come back.',
+    'Choose “Never a dark one” and press “Play” again. The bark turns black, but without variety nothing can evolve.',
+    'Choose “Only 60, half dark”, set the soot to “Never” and “How hard birds hunt” to 0. Now only luck moves the curve.',
+    'In “Bacteria” compare 0 and 1 for “Resistant ones at the start”. With 0 the medicine wins, with 1 it fails.',
+    'In “The giant plate” compare “Step by step” with “All at once”. Without the steps no bacteria reach the middle.',
   ],
   predict: {
     question: 'The bark turns dark with soot. Over the next generations the moths get darker too. How does that happen?',
@@ -81,8 +84,8 @@ export default {
       'Newborn moths take on the colour of the bark',
     ],
     answer: 1,
-    check: 'Click “Pollution”, then “+10 generations”, and compare “Average moth shade” before and after.',
-    explain: 'No moth changes colour during its life. Birds find pale moths on dark bark more easily, so dark moths leave more young and the average shade climbs.',
+    check: 'Press “Play” in “Moths on bark” and compare “Result” around 1850 and around 1890. Then repeat it with “Never a dark one”.',
+    explain: 'No moth changes colour during its life. Birds find pale moths on dark bark more easily, so dark moths leave more young. If there is no dark moth to begin with, nothing changes at all.',
   },
   quiz: [
     {

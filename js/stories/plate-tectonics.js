@@ -1,0 +1,62 @@
+export default [
+  {
+    slug: 'why-do-earthquakes-happen-where-they-do',
+    q: 'Why do earthquakes happen where they do?',
+    path: ['plate-tectonics', 'heat', 'forces-motion'],
+    answer: 'The outer shell of the Earth is broken into plates, and these move a few centimetres each year. At their edges the rock is hooked together. It bends for decades or centuries, until it suddenly slips. That is why nearly all strong earthquakes lie on narrow lines round the plates.',
+    steps: [
+      { title: '35 years of earthquakes', text: 'Each dot is a strong earthquake, at the place where it really happened between 1990 and 2025. They pop up one after the other. Soon you see that they are not spread evenly. The middle of the Pacific stays almost empty.', view: 'home', set: { mode: 'quakes', side: 'pacific', edges: false }, act: 'replay', hold: 19, memos: [{ at: 'japan', title: 'Japan', text: 'Hardly any country is shaken more often.' }] },
+      { title: 'The dots draw a map', text: 'Now we add the edges of the plates as black lines. Almost all dots lie on them or close by. One line even runs down the middle of the Atlantic, where no human lives. There, two plates move apart.', set: { side: 'atlantic', edges: true }, hold: 15, memos: [{ at: 'iceland', title: 'Under the sea', text: 'Here the plates part, and the earthquakes are shallow.' }, { at: 'andes', title: 'The Andes', text: 'Here ocean floor pushes under a continent.' }] },
+      { title: 'Down with the plate', text: 'Orange dots are shallow, red and violet ones deep. The deep ones only occur where an old, heavy ocean plate sinks into the Earth. It breaks and bends on the way, down to almost 700 km. The curve below shows this from the side.', set: { side: 'pacific' }, hold: 16, memos: [{ at: 'deep', title: 'Tonga', text: 'Most of the deepest earthquakes in the world happen here.' }] },
+      { title: 'Hooked together', text: 'Now go to an edge where two plates slide past each other. Far away they move all the time, about as fast as your fingernails grow. But at the crack the rough rock is stuck. The fences were straight once. Now the ground bends.', view: 'fault', set: { mode: 'fault', grip: 0.6, speed: 2.5 }, hold: 14, memos: [{ at: 'locked', title: 'Stuck', text: 'The redder this crack is, the harder the rock pulls.' }, { at: 'fencing', title: 'A bent fence', text: 'It shows how far the ground has been stretched.' }] },
+      { title: 'The jump', text: 'The pull beats the friction. Within seconds the ground on both sides jumps by more than three metres and is straight again. The energy of 150 years runs through the rock as waves. This is a quake of magnitude 7.5, about as strong as the one near İzmit in 1999.', view: 'fence', act: 'slip', hold: 14, memos: [{ at: 'fencing', title: 'Broken in two', text: 'Each half is straight again, but they no longer meet.' }] },
+      { title: 'We know where, not when', text: 'So the map tells where strong earthquakes can come. In the Alps, in Turkey, Iran and the Himalaya, plates push against each other. When it will happen, nobody can say. That is why strong houses are the best protection.', view: 'home', set: { mode: 'quakes', side: 'asia', edges: true }, hold: 16, memos: [{ at: 'himalaya', title: 'Himalaya', text: 'India pushes north into Asia by about four centimetres a year.' }] },
+    ],
+    sources: [
+      { title: 'Geologically current plate motions', by: 'C. DeMets, R. G. Gordon, D. F. Argus', year: 2010, url: 'https://doi.org/10.1111/j.1365-246X.2009.04491.x' },
+      { title: 'An updated digital model of plate boundaries', by: 'P. Bird', year: 2003, url: 'https://doi.org/10.1029/2001GC000252' },
+      { title: 'USGS — The Science of Earthquakes', by: 'US Geological Survey', url: 'https://www.usgs.gov/programs/earthquake-hazards/science-earthquakes' },
+      { title: 'Submarine fault scarps in the Sea of Marmara pull-apart (North Anatolian Fault): Implications for seismic hazard in Istanbul', by: 'R. Armijo et al.', year: 2005, url: 'https://doi.org/10.1029/2004GC000896' },
+    ],
+  },
+  {
+    slug: 'why-do-volcanoes-erupt',
+    q: 'Why do volcanoes erupt?',
+    path: ['plate-tectonics', 'mixtures', 'rocks'],
+    answer: 'Because of gas. Molten rock deep down holds water and other gases, as a closed bottle holds fizz. When it rises, the pressure falls and bubbles form. They push the magma out. If it is runny, the gas escapes and lava flows. If it is thick, the bubbles tear it to ash.',
+    steps: [
+      { title: 'Water makes rock melt', text: 'Under this coast an old ocean plate sinks into the Earth. It carries sea water along, locked up in its minerals. At about 100 km depth the water is squeezed out. It rises into the hot rock above and makes some of it melt, as salt makes ice melt.', view: 'sinking', set: { mode: 'volcano', gas: 4, magma: 'thick' }, hold: 16, memos: [{ at: 'wet', title: 'Water on its way up', text: 'Without it, the rock here would stay solid.' }] },
+      { title: 'A store under the mountain', text: 'Molten rock is lighter than solid rock, so it rises. This molten rock is called magma. A few kilometres under the volcano it collects in a chamber. It can wait there for hundreds of years.', view: 'volcano', hold: 13, memos: [{ at: 'room', title: 'Magma chamber', text: 'About 900 °C hot, and under the weight of kilometres of rock.' }] },
+      { title: 'Like opening a bottle', text: 'Four percent of this magma is water. Deep down, the pressure keeps it dissolved. Open a bottle of fizzy water and bubbles appear. In the pipe it is the same: about 3.7 km under the crater the first bubbles form, and on the way up they swell.', view: 'pipe', hold: 16, memos: [{ at: 'bubbles', title: 'More and more gas', text: 'The curve shows it: near the top, most of the space is gas.' }] },
+      { title: 'Thick magma: ash', text: 'This magma is as sticky as cold honey, or much stickier. The bubbles cannot get out. When they fill about three quarters of the space, the magma bursts into glass splinters. They shoot up as a cloud of ash, often more than 20 km high.', view: 'volcano', act: 'erupt', hold: 15, memos: [{ at: 'ash', title: 'Ash is rock', text: 'Tiny sharp pieces of the walls between the bubbles.' }] },
+      { title: 'Runny magma: rivers of lava', text: 'On Hawaii and Iceland the magma is hotter and runny. Bubbles rise through it and escape. They throw up a fountain of glowing drops, and the rest flows down the slope. You can often walk away from such lava.', set: { magma: 'runny', gas: 1.5 }, act: 'erupt', hold: 15, memos: [{ at: 'lava', title: 'Lava', text: 'Magma that has reached the surface, about 1,100 °C hot.' }] },
+      { title: 'The plug', text: 'Thick magma that has lost most of its gas is squeezed out like toothpaste and sets as a plug. It looks harmless. But under it, pressure can build up again. So scientists watch for small earthquakes, escaping gas and ground that swells.', view: 'pipe', set: { magma: 'thick', gas: 0.6 }, act: 'erupt', hold: 16, memos: [{ at: 'vent', title: 'A lava dome', text: 'If it breaks, the gas below is suddenly set free.' }] },
+    ],
+    sources: [
+      { title: 'Controls on explosive-effusive volcanic eruption styles', by: 'M. Cassidy et al.', year: 2018, url: 'https://doi.org/10.1038/s41467-018-05293-3' },
+      { title: 'Explosive volcanic eruptions — IV. The control of magma properties and conduit geometry on eruption column behaviour', by: 'L. Wilson, R. S. J. Sparks, G. P. L. Walker', year: 1980, url: 'https://doi.org/10.1111/j.1365-246X.1980.tb02613.x' },
+      { title: 'Mantle Melting as a Function of Water Content beneath the Mariana Arc', by: 'K. A. Kelley et al.', year: 2010, url: 'https://doi.org/10.1093/petrology/egq036' },
+      { title: 'The size range of bubbles that produce ash during explosive volcanic eruptions', by: 'K. Genareau et al.', year: 2013, url: 'https://doi.org/10.1186/2191-5040-2-4' },
+    ],
+  },
+  {
+    slug: 'why-do-africa-and-south-america-fit',
+    q: 'Why do Africa and South America fit together?',
+    path: ['plate-tectonics', 'rocks', 'tree-of-life'],
+    answer: 'Because they were one continent until about 130 million years ago. Then the land tore apart, and hot rock rose into the crack. It became new sea floor, strip by strip. The same rocks and the same fossils lie on both sides, and the ocean still grows by about three centimetres a year.',
+    steps: [
+      { title: 'Two coasts that match', text: 'Look at the bulge of Brazil and the bend in the coast of Africa. They look like two pieces of a jigsaw. People noticed this as soon as there were good maps, more than 400 years ago. Is it chance?', view: 'drift', set: { mode: 'drift', ago: 0, marks: true }, hold: 14, memos: [{ at: 'brazil', title: 'The bulge', text: 'It would fit into the corner on the other side.' }, { at: 'africa', title: 'The corner', text: 'Now called the Gulf of Guinea.' }] },
+      { title: 'The same animal on both sides', text: 'About 280 million years ago a small reptile called Mesosaurus lived in shallow water. Its bones are found in southern Brazil, in Uruguay, Namibia and South Africa, and nowhere else. It could not have swum across an ocean.', hold: 15, memos: [{ at: 'reptile', title: 'Mesosaurus', text: 'About one metre long, with a paddling tail.' }] },
+      { title: 'Push them together', text: 'We turn South America back towards Africa. The coasts close up. The brown areas are very old rock, about two billion years. In Brazil they stop at the beach. In Africa they go on, as if somebody had torn a printed page.', set: { ago: 132 }, hold: 14, memos: [{ at: 'africa', title: 'One old piece of land', text: 'The brown areas lie next to each other again.' }] },
+      { title: 'The ocean opens', text: 'Let time run. The land tears, first in the south. Hot rock rises into the gap, cools down and becomes sea floor. Then this floor tears in the middle, and new rock follows. The continents ride away on their plates.', act: 'open', hold: 19, memos: [{ at: 'ridge', title: 'The seam', text: 'New sea floor is always made here, in the middle.' }] },
+      { title: 'The sea floor keeps time', text: 'Red strips are young, blue ones old. They run like growth rings, the same on both sides. Drill holes and magnetic stripes in the rock have confirmed it. The oldest floor lies at the two coasts.', view: 'floor', set: { ago: 0 }, hold: 15, memos: [{ at: 'ridge', title: 'Made today', text: 'Under some 2,500 metres of water.' }, { at: 'oldfloor', title: 'Oldest strip', text: 'About 130 million years, from the time of the dinosaurs.' }] },
+      { title: 'It goes on', text: 'Satellites measure that the two continents still part by about three centimetres a year. That is about the width of two fingers. Since Columbus sailed in 1492, the Atlantic has become some 15 metres wider.', view: 'drift', hold: 13, memos: [{ at: 'ridge', title: 'Still open', text: 'The seam runs on north and comes ashore in Iceland.' }] },
+    ],
+    sources: [
+      { title: 'Kinematics of the South Atlantic rift', by: 'C. Heine, J. Zoethout, R. D. Müller', year: 2013, url: 'https://doi.org/10.5194/se-4-215-2013' },
+      { title: 'A harbinger of plate tectonics: a commentary on Bullard, Everett and Smith (1965) ‘The fit of the continents around the Atlantic’', by: 'J. F. Dewey', year: 2015, url: 'https://doi.org/10.1098/rsta.2014.0227' },
+      { title: 'A Global Data Set of Present-Day Oceanic Crustal Age and Seafloor Spreading Parameters', by: 'M. Seton et al.', year: 2020, url: 'https://doi.org/10.1029/2020GC009214' },
+      { title: 'Linking the basement geology along the Africa-South America coasts in the South Atlantic', by: 'J. Konopásek et al.', year: 2016, url: 'https://doi.org/10.1016/j.precamres.2016.05.011' },
+    ],
+  },
+];

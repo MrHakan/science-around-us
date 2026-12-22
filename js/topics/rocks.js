@@ -58,8 +58,10 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>The jar treats every grain as a quartz sphere in still water and ignores grains bumping into each other. Real clay is made of flat flakes that can clump together and sink faster, or stay floating for weeks. Plant remains in soil float. The grains are drawn far bigger than life, the soil mix is made up, and the layer thicknesses ignore the space between grains. Time runs faster than real life by the speed-up factor shown.</p>',
-        '<p>The rock-cycle mode shows a few textbook pathways. Real rocks are mixtures, the changes depend on temperature, pressure and fluids, and each step can take millions of years. Plate movements, which drive the burial and melting, are not shown.</p>',
+        '<p><b>Rock cycle.</b> The lab shows one simple trip in about 200 million years. Real rocks take short cuts, turn back or stay where they are for billions of years. Most never melt again. Pure quartz and pure marble melt only at far higher temperatures; they are taken up by magma from the rock around them. The plates that push the rock down and lift it up are not shown.</p>',
+        '<p><b>Fossil.</b> The shell is drawn much too big beside the person, and the time scale is not even: each part of the slider stands for a far longer time than the one before. The share of new crystals is made up. Fossils form in several other ways too. A shell can dissolve completely and leave a hollow print, wood can be soaked with silica, and insects can be trapped in resin.</p>',
+        '<p><b>Beach sand.</b> The curves for quartz, feldspar and mica are a plain rule of thumb, not measurements. Real sand depends on the rock it came from, the climate and the time it rested in soils, more than on the distance alone. Quartz grains lose their edges only very slowly in water. Wind in deserts rounds them faster, and many round grains have been through the rock cycle more than once.</p>',
+        '<p><b>Settling jar.</b> The jar treats every grain as quartz in still water, and grains do not bump into each other. Real clay is made of flat flakes that can clump together and sink faster, or stay floating for weeks. Plant remains in soil float. The grains are drawn far bigger than life, and the soil mix is made up.</p>',
       ].join(''),
     },
   ],
@@ -79,11 +81,11 @@ export default {
     meaning: 'Stokes’ law: the sinking speed v of a small grain grows with the square of its size d. Twice the size sinks four times as fast.',
   },
   tryThis: [
-    'Watch the jar as the page opens: gravel and sand already lie at the bottom while silt and clay still cloud the water.',
-    'Set Speed-up to ×1 and press Shake the jar. The gravel lands almost at once; most of the sand takes several seconds.',
-    'Set Speed-up to ×1,000 and shake again. Within seconds the silt settles on top of the sand, while clay keeps the water cloudy.',
-    'Set Speed-up to ×100,000. The clay settles last; “Since shaking” shows it took hours to days in real life.',
-    'Choose Rock cycle and press Weathering & erosion, Burial, then Heat & pressure. Granite becomes sand, then sandstone, then quartzite.',
+    'Press “Once round the cycle” and follow the orange stone. Granite becomes sand, sandstone, quartzite, magma and then granite again.',
+    'Set “On the sea floor settles” to Mud or Shells and move “Trip round the cycle” to 48 % and then to 60 %. Mud becomes shale and slate; shells become limestone and marble.',
+    'Choose Fossil and press “Let the animal sink”. Then switch off “Buried quickly” and press it again: this time nothing is left.',
+    'Choose Beach sand and press “Send the grains to sea”. The share of quartz grows from 30 % to almost 90 %. Then compare the sand of a coral reef and of a volcano.',
+    'Choose Settling jar, set “Speed-up” to ×10,000 and press “Shake the jar”. The clay lands last, after about five hours of real time.',
   ],
   predict: {
     question: 'You shake a jar of soil and water and put it down. Which grains reach the bottom first?',
@@ -93,8 +95,8 @@ export default {
       'All grains land at the same time',
     ],
     answer: 1,
-    check: 'Set Speed-up to ×1, press Shake the jar and watch the bottom of the jar.',
-    explain: 'Gravel lands in under a second and typical sand in about 5 seconds. Silt takes minutes and clay hours to days. Sinking speed grows with the square of the grain size.',
+    check: 'Choose Settling jar, set “Speed-up” to ×1, press “Shake the jar” and watch the bottom.',
+    explain: 'Gravel lands in under a second and typical sand in about 4 seconds. Silt takes minutes and clay hours to days. Sinking speed grows with the square of the grain size.',
   },
   quiz: [
     {

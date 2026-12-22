@@ -50,7 +50,9 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>The lab simulates at most 400 nuclei instead of the 10<sup>20</sup> or more found in a real sample, which is why you can see visible random jitter around the smooth exponential curve. It also models a single one-step decay to a stable daughter nucleus; real heavy elements such as uranium-238 pass through a whole chain of intermediate radioactive isotopes before ending at stable lead-206. Time is sped up by many orders of magnitude so you can watch days, millennia and billions of years unfold in seconds.</p>',
+        '<p>“A crowd of atoms” shows at most 400 atoms instead of the 10<sup>20</sup> or more in a real sample, so chance makes the blue curve wobble around the grey one. Every atom decays in a single step to a stable one. Uranium-238 really passes through a whole chain of other radioactive atoms before it ends as lead-206.</p>',
+        '<p>A nucleus is not a heap of little balls, and you can never point to the neutron that changed. In beta decay an almost invisible particle, an antineutrino, leaves together with the electron. About one in nine potassium-40 atoms takes another way and becomes argon-40.</p>',
+        '<p>In “The mummy” the machine shows far too many carbon-14 atoms, and the ages come straight from the half-life of 5 730 years. Real laboratories correct them with a curve made from tree rings and other dated samples. The doses in “The banana” are averages. They differ from place to place and from flight to flight.</p>',
       ].join(''),
     },
   ],
@@ -69,11 +71,11 @@ export default {
     meaning: 'The expected number of undecayed nuclei N(t) remaining from an initial sample N₀ after elapsed time t, where t½ is the isotope’s half-life.',
   },
   tryThis: [
-    'Click “+1 half-life” once. About half the dots turn hollow and the solid line drops near the ½ mark.',
-    'Click “+1 half-life” a second time. Roughly a quarter of the nuclei remain — it does not hit zero.',
-    'Slide “Sample size” down to 25 and watch the curve turn jagged. Raise it to 400 to watch it hug the smooth dashed line.',
-    'Drag the “Half-life” slider left and right to make the dashed curve steepen or flatten right away.',
-    'Switch between Carbon-14, Iodine-131 and Uranium-238 to see the same half-life pattern across days, thousands of years and billions of years.',
+    'Press “Wait one half-life”. About half of the golden atoms turn blue, and the red dot on the curve drops to about one half.',
+    'Press “Wait one half-life” again. Roughly a quarter is left. It does not drop to zero.',
+    'Slide “Atoms at the start” down to 25 and press “Take fresh atoms” a few times before you wait. Now chance shows: the blue curve strays from the grey one.',
+    'Choose “One nucleus” and press “Let one nucleus decay”. Compare carbon-14 with uranium-238, which loses four particles at once.',
+    'Choose “The mummy” and slide “Years since death” up to 50,000. Hardly any carbon-14 is left, so the method ends there.',
   ],
   predict: {
     question: 'A sample of unstable nuclei waits for two half-lives. How much of the sample is still undecayed?',
@@ -83,7 +85,7 @@ export default {
       'About half of the nuclei',
     ],
     answer: 1,
-    check: 'Click “+1 half-life” twice, then read “Still undecayed” next to “Half-lives passed”.',
+    check: 'Press “Wait one half-life” twice, then read how many atoms are left.',
     explain: 'Each half-life halves whatever is left: about 50 % after one and about 25 % after two. Chance moves the count a little, but the sample does not run out.',
   },
   quiz: [

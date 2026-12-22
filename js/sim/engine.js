@@ -278,7 +278,10 @@ export async function mountSim(lab, spec, { aspect = 16 / 10, minHeight = 300, m
       get speed() { return speed; },
       set: assign,
       /** Name a place that notes, memos and stories can point at. */
-      anchor(name, target) { anchors[name] = target; return target; },
+      anchor(name, target) {
+        if (name in anchors) console.error(`${spec.id}: anchor "${name}" is defined twice; the first one is lost`);
+        anchors[name] = target; return target;
+      },
       /** A text tag that follows a 3D point. */
       label: (text, target, opts) => overlay.label(text, target, opts),
       /** A tag that is a link to another page of the site. */

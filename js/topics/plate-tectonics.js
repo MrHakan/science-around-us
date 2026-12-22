@@ -44,8 +44,10 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>The stick-and-slip model uses a single rigid block on one spring rather than a three-dimensional crust full of branched faults, layered rock and travelling seismic waves. Real faults vary in strength from place to place and transfer stress to neighbouring faults, which is why real earthquakes do not arrive on a neat schedule.</p>',
-        '<p>The boundary cross-sections exaggerate vertical thickness so crust, trenches and mountains stay visible, and they leave out erosion, sediment build-up and complex rock folding. Even so, both views show the real drivers: steady plate motion builds stress until rock slips, and millions of years of slow drift reshape oceans and continents.</p>',
+        '<p><strong>Earthquakes:</strong> the dots are real. They come from the catalogue of the US Geological Survey and show earthquakes of magnitude 6.6 and more from 1990 to 2025. Where many happened at the same place, only one is drawn. The lines are simplified.</p>',
+        '<p><strong>Stuck fault:</strong> the bend of the ground is drawn a few thousand times too large. A real fault has bends and branches, and each earthquake changes the pull on its neighbours. That is why real earthquakes do not keep to a timetable. The magnitude assumes that a longer jump goes with a longer crack.</p>',
+        '<p><strong>Volcano:</strong> the picture is not to scale. The rock melts at about 100 km depth, the chamber lies only a few kilometres down. The share of gas is calculated for water as the only gas, and for magma that rises so slowly that all bubbles can form. Whether real magma flows or explodes also depends on its crystals, on how fast it rises and on ground water.</p>',
+        '<p><strong>Drifting continents:</strong> Africa is held still, although it moved as well, and all other continents are left out. The turning of South America follows measured sea floor, but with few steps. The brown areas and the reptiles only mark regions. The reptiles are thousands of times too large.</p>',
       ].join(''),
     },
   ],
@@ -64,10 +66,11 @@ export default {
     meaning: 'Earthquake energy E rises sharply with magnitude M. Each step of 1 in magnitude means about 32 times more energy, and 2 steps mean 1 000 times more.',
   },
   tryThis: [
-    'Watch the moving plate stretch the spring: stress climbs steadily until friction breaks and the block jumps forward.',
-    'Raise Rock friction near 0.9: quakes happen less often, but each jump is bigger and reaches a higher magnitude.',
-    'Increase Plate speed to 10 cm/yr and watch earthquakes strike much more frequently on the stress graph.',
-    'Switch Model to Plate boundaries and drag Time from 0 to 40 million years across all three boundary types.',
+    'Press “Replay 35 years of earthquakes”, then switch on “Show the edges of the plates”. How many dots lie far from a line?',
+    'Choose “Stuck fault” and press “Let the rock slip”. Watch the fences jump, and read the magnitude.',
+    'In “Stuck fault”, raise “Plate speed” to 10 cm/year. The pull builds up four times faster, and earthquakes come more often.',
+    'Choose “Volcano” and press “Erupt”. Then change “The magma is” to runny and press it again.',
+    'Choose “Drifting continents” and drag “Million years ago” from 0 to 132. Watch the old brown rock and the fossils meet.',
   ],
   predict: {
     question: 'You make the rock along the fault rougher, so it grips harder. What happens to the earthquakes?',
@@ -77,8 +80,8 @@ export default {
       'They come less often but are bigger',
     ],
     answer: 2,
-    check: 'Drag “Rock friction” up to about 0.9. Watch how often the stress graph drops and the magnitude in “Last earthquake”.',
-    explain: 'Rougher rock holds on longer, so the spring stretches further before the block slips. Quakes come less often, but each jump is bigger and reaches a higher magnitude.',
+    check: 'Choose “Stuck fault” and set “Rock friction” to 0.9. Watch how long the curve climbs, and compare the magnitudes above it.',
+    explain: 'Rougher rock holds on longer, so more slip is stored before it gives way. Earthquakes come less often, but each jump is longer and reaches a higher magnitude.',
   },
   quiz: [
     {

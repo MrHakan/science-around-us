@@ -50,8 +50,9 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>The lab builds only unbranched, single-bonded alkanes. Real fuels contain many branched isomers (molecules with the same formula but side branches, which pack less tightly and have slightly lower boiling points than straight chains), as well as rings and double bonds.</p>',
-        '<p>Real carbon bonds also sit in three dimensions at about 109.5° tetrahedral angles, and long chains bend, rotate and tangle constantly in thermal motion rather than lying flat in a rigid zig-zag.</p>',
+        '<p>Under “Chains” all molecules are stiff, straight chains with single bonds. Real chains bend, twist and tangle. Real fuels also contain branched chains, which pack less tightly and usually boil a little lower, as well as rings and double bonds. A real gas would fill a box hundreds of times larger.</p>',
+        '<p>The pocket under “Mirror twins” is a mould made for this lab from the shape of one twin. It is not the measured shape of a receptor. Real pockets are soft, and the wrong twin can shift a little and still trigger them weakly.</p>',
+        '<p>The “Oil field” is an imagined one with typical depths, times and temperatures. Natural gas, which often sits on top of the oil, is missing. The “Refinery” shows only the first step. Later ones cut long chains, reshape straight ones and remove sulphur. In many countries some ethanol is mixed in as well.</p>',
       ].join(''),
     },
   ],
@@ -70,10 +71,11 @@ export default {
     meaning: 'In a straight-chain alkane with n carbon atoms (n ≥ 2) and only single bonds, every internal carbon holds two hydrogens and the two end carbons hold three, giving 2n + 2 hydrogens in total. Branched alkanes without rings have the same formula.',
   },
   tryThis: [
-    'Drag the “Carbons in chain” slider from 1 to 20 and watch the boiling point cross room temperature (25 °C) between 4 and 5 carbons.',
-    'Switch on “Show attraction between chains” and slide from 2 to 16 carbons. Longer chains gain many more contact spots, so they need more heat to boil.',
-    'Switch between “Atoms” and “Zig-zag” to see the shorthand chemists use to draw long carbon skeletons cleanly.',
-    'Drag directly across the boiling-point chart at the bottom to step from natural gas through petrol and diesel to candle wax.',
+    'Show “Chains” and move “Carbons in the chain” from 1 to 20. At 25 °C the box turns from gas to liquid between 4 and 5 carbons, and to a solid at 18.',
+    'With 8 carbons, press “Run the experiment”. The frozen block melts at −57 °C and boils away at 126 °C.',
+    'Show “Mirror twins”, put the “Right twin” in the pocket and turn it all the way round. It hits the wall at every angle.',
+    'Show “Oil field” and drag “Time” slowly to 150 million years. Watch when the first drops of oil appear and where they are caught.',
+    'Show “Refinery” and open one tap after the other. The lower the tap, the longer the chains.',
   ],
   predict: {
     question: 'Butane, with 4 carbons, is the gas inside a lighter. Add one more carbon to the chain. What is the new molecule like at room temperature?',
@@ -83,7 +85,7 @@ export default {
       'A waxy solid, like candle wax',
     ],
     answer: 1,
-    check: 'Drag “Carbons in chain” from 4 to 5 and read the “At room temp (25 °C)” readout.',
+    check: 'Leave “Temperature” at 25 °C, move “Carbons in the chain” from 4 to 5 and read “State”.',
     explain: 'Pentane boils at 36.1 °C, above room temperature, so it is a liquid. One extra carbon gives each chain more contact with its neighbours, so they cling together harder.',
   },
   quiz: [

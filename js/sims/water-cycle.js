@@ -107,7 +107,7 @@ function mountain(s) {
   s.label('invisible vapour', on(() => [-2.6, 1.3, 0.5]), { side: 'top', plain: true });
   const far = s.label('', on(() => [3.9, 0.3, 1.2]), { side: 'bottom', tone: 'hot' }), near = s.label('', on(() => [-3.4, 0.05, 1.9]), { side: 'bottom', tone: 'cold' });
   s.anchor('base', on(() => m.wet && [-0.35, Math.max(m.base + 0.1, land(-0.35, 1.3) + 0.5), 1.3])); s.anchor('parcel', on(() => parcel.position.toArray()));
-  s.anchor('sea', on(() => [-3.3, 0.05, 1])); s.anchor('rain', on(() => [0, land(0, 1) + 0.4, 1.2])); s.anchor('river', on(() => [-1.75, land(-1.75, 1.12) + 0.05, 1.12])); s.anchor('far', on(() => [3, land(3, 1) + 0.05, 1.2])); s.anchor('cloud', on(() => m.wet && [0.6, path(0.6, 0.8) + 0.15, 0.6]));
+  s.anchor('sea', on(() => [-3.3, 0.05, 1])); s.anchor('rain', on(() => [0, land(0, 1) + 0.4, 1.2])); s.anchor('river', on(() => [-1.75, land(-1.75, 1.12) + 0.05, 1.12])); s.anchor('far', on(() => [3, land(3, 1) + 0.05, 1.2]));
   const grass = s.tone('grass'), sand = s.tone('sand'), rock = s.tone('rock'), white = s.tone('white'), mix = new THREE.Color();
   return {
     root,
