@@ -260,6 +260,8 @@ export const QUESTIONS = [
   {"slug":"why-does-the-sun-make-you-brown","q":"Why does the Sun make you brown?","sim":"skin","field":"biology","path":["skin","photons","cells"]},
   {"slug":"how-can-you-feel-a-hair","q":"How can you feel a single hair on your arm?","sim":"skin","field":"biology","path":["skin","neurons","electric-charge"]},
   {"slug":"why-do-you-get-goosebumps","q":"Why do you get goosebumps?","sim":"skin","field":"biology","path":["skin","evolution","homeostasis"]},
+  {"slug":"what-does-adrenaline-do-to-you","q":"What does a fright do to your body?","sim":"hormones","field":"biology","path":["hormones","circulation","neurons"]},
+  {"slug":"why-do-teenagers-shoot-up","q":"Why do teenagers suddenly shoot up?","sim":"hormones","field":"biology","path":["hormones","skeleton","cell-division"]},
   {"slug":"why-do-you-shiver","q":"Why do you shiver when you are cold?","sim":"homeostasis","field":"biology","path":["homeostasis","muscles","heat"]},
   {"slug":"what-goes-wrong-in-diabetes","q":"What goes wrong in diabetes?","sim":"homeostasis","field":"biology","path":["homeostasis","digestion","cells"]},
   {"slug":"why-do-you-get-jet-lag","q":"Why do you get jet lag?","sim":"body-clock","field":"biology","path":["body-clock","seasons","neurons"]},

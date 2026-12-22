@@ -1206,6 +1206,15 @@ export const SOURCES = {
     {"title":"Physiological correlates and emotional specificity of human piloerection","by":"M. Benedek, C. Kaernbach","year":2011,"url":"https://doi.org/10.1016/j.biopsycho.2010.12.012"},
     {"title":"Anatomy and Physiology 2e, ch. 5.2: Accessory Structures of the Skin","by":"OpenStax","year":2022,"url":"https://openstax.org/books/anatomy-and-physiology-2e/pages/5-2-accessory-structures-of-the-skin"},
   ],
+  "hormones": [
+    {"title":"Biology 2e, ch. 37.1: Types of Hormones","by":"OpenStax","year":2018,"url":"https://openstax.org/books/biology-2e/pages/37-1-types-of-hormones"},
+    {"title":"Anatomy and Physiology 2e, ch. 17.6: The Adrenal Glands","by":"OpenStax","year":2022,"url":"https://openstax.org/books/anatomy-and-physiology-2e/pages/17-6-the-adrenal-glands"},
+    {"title":"Pubertal growth and epiphyseal fusion","by":"K. S. Shim","year":2015,"url":"https://doi.org/10.6065/apem.2015.20.1.8"},
+    {"title":"Estrogen Resistance Caused by a Mutation in the Estrogen-Receptor Gene in a Man","by":"E. P. Smith et al.","year":1994,"url":"https://doi.org/10.1056/NEJM199410203311604"},
+    {"title":"Adrenaline: insights into its metabolic roles in hypoglycaemia and diabetes","by":"A. J. M. Verberne et al.","year":2016,"url":"https://doi.org/10.1111/bph.13458"},
+    {"title":"Anatomy and Physiology 2e, ch. 15.1: Divisions of the Autonomic Nervous System","by":"OpenStax","year":2022,"url":"https://openstax.org/books/anatomy-and-physiology-2e/pages/15-1-divisions-of-the-autonomic-nervous-system"},
+    {"title":"A new family of mathematical models describing the human growth curve","by":"M. A. Preece, M. J. Baines","year":1978,"url":"https://doi.org/10.1080/03014467800002601"},
+  ],
   "homeostasis": [
     {"title":"OpenStax Biology 2e, ch. 33 — The Animal Body: Basic Form and Function","url":"https://openstax.org/books/biology-2e/pages/33-introduction"},
     {"title":"OpenStax Biology 2e, ch. 41 — Osmotic Regulation and Excretion","url":"https://openstax.org/books/biology-2e/pages/41-introduction"},
