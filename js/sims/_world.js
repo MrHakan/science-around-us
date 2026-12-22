@@ -35,7 +35,13 @@ export default {
     const peak = { x: -2.7, z: -1.7 };
     // The river runs from the foot of the volcano to the southern beach; each point: x, z.
     const course = new THREE.CatmullRomCurve3([[-1.75, -0.5], [-1.35, 0.35], [-0.45, 0.62], [0.22, 1.2], [-0.12, 2], [0.42, 2.75], [0.5, 3.5], [0.62, 4.1]].map(([x, z]) => new THREE.Vector3(x, 0, z))).getSpacedPoints(60);
-    const bank = (x, z) => { let d = 9; if (x > -2.2 && x < 1.3 && z > -1) for (const q of course) d = Math.min(d, Math.hypot(x - q.x, z - q.z)); return d; };
+    // Distance to a line of points, looked up in a grid: the ground asks for it half a million times.
+    const G = 150, distances = (line) => {
+      const D = new Float32Array((G + 1) * (G + 1));
+      for (let k = 0, q = 0; k <= G; k++) for (let i = 0; i <= G; i++, q++) { const x = (i / G - 0.5) * 13, z = (k / G - 0.5) * 13; let d = 1e9; for (const o of line) { const u = x - o.x, v = z - o.z, e = u * u + v * v; if (e < d) d = e; } D[q] = Math.sqrt(d); }
+      return (x, z) => { const u = clamp((x / 13 + 0.5) * G, 0, G - 0.001), v = clamp((z / 13 + 0.5) * G, 0, G - 0.001), i = u | 0, k = v | 0, f = u - i, g = v - k, q = k * (G + 1) + i; return (D[q] * (1 - f) + D[q + 1] * f) * (1 - g) + (D[q + G + 1] * (1 - f) + D[q + G + 2] * f) * g; };
+    };
+    const bank = distances(course);
     const ground = (x, z) => {
       const r = Math.hypot(x * 0.86, z * 1.1), edge = 1 - r / 4.7 + 0.1 * wobble(x * 0.6, z * 0.6, 2);
       const v = Math.hypot(x - peak.x, z - peak.z), cone = Math.max(0, 2.75 - v * 1.45) * 1.05, crater = Math.max(0, 0.5 - v) * 2.1;
@@ -48,14 +54,14 @@ export default {
     const isle = s.surface(s.low ? 80 : 170, s.low ? 80 : 170, 13, 13, 'white', { rough: 0.95 });
     round(isle, 1);
     isle.set(land);
-    const trail = new THREE.CatmullRomCurve3([[2.5, -0.75], [1.75, -0.15], [1.05, 0.15], [0.75, 0.95], [0.22, 1.2], [-0.35, 1.5], [-1, 1.95], [-1.9, 2.1]].map(([x, z]) => new THREE.Vector3(x, 0, z))).getSpacedPoints(70);
+    const trail = new THREE.CatmullRomCurve3([[2.5, -0.75], [1.75, -0.15], [1.05, 0.15], [0.75, 0.95], [0.22, 1.2], [-0.35, 1.5], [-1, 1.95], [-1.9, 2.1]].map(([x, z]) => new THREE.Vector3(x, 0, z))).getSpacedPoints(70), onPath = distances(trail);
     // The ground colours are painted pixel by pixel: corner colours would leave a jagged beach.
     const tint = (x, z, y) => {
       const out = Math.hypot(x - peak.x, z - peak.z), way = Math.atan2(z - peak.z, x - peak.x);
       if (out < 0.34) return mixC.copy(lava);
       // Two tongues of lava on the side that faces the reader.
       for (const [dir, far, wide] of [[1.15, 1.25, 0.075], [2.1, 0.85, 0.06]]) if (out < far && Math.abs(way - dir - 0.22 * Math.sin(out * 5 + dir)) * out < wide * (1.25 - out / far)) return mixC.copy(lava).lerp(dark, 0.55 * (out / far));
-      if (y < 0.75 && trail.some((q) => Math.hypot(x - q.x, z - q.z) < 0.075)) return mixC.copy(path);
+      if (y < 0.75 && onPath(x, z) < 0.075) return mixC.copy(path);
       if (y > 1.7) return mixC.lerpColors(rock, dark, Math.min(1, (y - 1.7) * 0.8));
       if (y > 0.75) return mixC.lerpColors(grass, rock, Math.min(1, (y - 0.75) * 1.4));
       return mixC.lerpColors(sand, grass, clamp((y - 0.15) / 0.035, 0, 1));
@@ -99,8 +105,10 @@ export default {
     put(house(s, { w: 0.66, h: 0.44, d: 0.5, wall: 'white', roof: 'orange', lit: c.dark }), 0.7, -1.7, 0.6, -0.03);
     for (const [x, z, h, kind] of [[-0.75, 1.15, 1.25, 'round'], [-1.45, 1.55, 0.9, 'round'], [-0.8, 2.5, 0.85, 'round'], [1.05, 2.1, 0.7, 'round'], [-1.5, 2.75, 0.7, 'round'], [-2.9, 1.15, 0.95, 'pine'], [-2.4, 1.6, 0.8, 'pine'], [-3.35, 0.7, 0.75, 'pine'], [0.2, -2.7, 0.8, 'pine'], [-0.5, -3, 0.95, 'pine'], [3.2, 0.3, 0.6, 'round'], [1.6, -2.5, 0.8, 'pine']]) put(tree(s, { h, kind, seed: x * 3 }), x, z, x, -0.03);
     put(person(s, { h: 0.42, shirt: 'red' }), 2, 1.35, 0.4); const walker = put(person(s, { h: 0.42, shirt: 'yellow' }), 1.2, 0.5, 1.2);
-    const herd = [put(cow(s, { h: 0.2 }), 1.95, 2.15, 0.6), put(cow(s, { h: 0.19 }), 2.6, 1.9, -2.4), put(horse(s, { h: 0.24 }), 2.75, 2.5, 2.7)];
-    const pet = put(dog(s, { h: 0.1 }), 1, 0.9);
+    // These are a few pixels high: their light versions look the same and are ready much sooner.
+    const tiny = Object.create(s, { low: { value: true } });
+    put(cow(tiny, { h: 0.2 }), 1.95, 2.15, 0.6); put(cow(tiny, { h: 0.19 }), 2.6, 1.9, -2.4); put(horse(tiny, { h: 0.24 }), 2.75, 2.5, 2.7);
+    const pet = put(dog(tiny, { h: 0.1 }), 1, 0.9);
     // A small stone bridge where the path meets the river, and two wind turbines on the western point.
     const way = Math.atan2(-(trail[43].z - trail[37].z), trail[43].x - trail[37].x);
     const arch = bridge(s, { kind: 'arch', l: 0.75, h: 0.13, w: 0.24 }); arch.position.set(0.22, ground(0.22, 1.2) - 0.06, 1.2); arch.rotation.y = way; root.add(arch);
