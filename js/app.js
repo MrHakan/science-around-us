@@ -373,7 +373,7 @@ function renderAbout() {
       <article class="prose">
         <p class="kicker">About this guide</p>
         <h1>How the topics were chosen</h1>
-        <p>The list is not a syllabus. It is the smallest set of ideas that, together, explain most of what an ordinary day puts in front of you: why things fall, float, cool, burn, rust, glow, grow, get sick and get better. To pick them, the major attempts to name science’s core ideas were read side by side and the ideas they agree on were kept.</p>
+        <p>The list is not a syllabus. Its core is a small set of ideas that, together, explain most of what an ordinary day puts in front of you: why things fall, float, cool, burn, rust, glow, grow, get sick and get better. To pick them, the major attempts to name science’s core ideas were read side by side and the ideas they agree on were kept. In a second round the guide was compared with school books, chapter by chapter, and the ideas that were still missing were added.</p>
         <h2>Sources compared</h2>
         <ul>
           <li><a href="https://www.interacademies.org/sites/default/files/publication/principles-and-big-ideas-of-science-education.pdf">Principles and Big Ideas of Science Education</a> (Wynne Harlen et al., 2010) — ten “ideas of science” that every school leaver should reach, from “all material is made of very small particles” to “the diversity of organisms is the result of evolution”.</li>

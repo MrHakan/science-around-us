@@ -8,15 +8,19 @@ notes that pop up beside the thing they explain. Then take the model over and tr
 
 ## What is inside
 
-- **235 everyday questions**, each with its own address and a short animated explanation on a 3D model: the camera moves,
+- **384 everyday questions**, each with its own address and a short animated explanation on a 3D model: the camera moves,
   the model changes, memos appear on the spot, and every answer lists its sources. Play, pause, step back or have it read aloud.
-- **100 ideas** in four fields — physics (35), chemistry (20), biology (25), Earth & space (20) — chosen by comparing the main
+- **160 ideas** in four fields — physics (55), chemistry (31), biology (42), Earth & space (32) — chosen by comparing the main
   "big ideas of science" frameworks (Harlen's *Big Ideas of Science Education*, the NGSS core ideas,
   Atkins' *Galileo's Finger*, the AP course frameworks, Project 2061 and Feynman). The research and the brief
   for the pages are in [`docs/curriculum.md`](docs/curriculum.md).
-- **A 3D lab on every page**: 100 models built with three.js on WebGPU (WebGL 2 where WebGPU is missing), with controls, live
+- **A 3D lab on every page**: 160 models built with three.js on WebGPU (WebGL 2 where WebGPU is missing), with controls, live
   readouts and "i" notes. They compute what they show: particles, orbits, circuits, cells, waves, populations.
-- **More than 900 references**, most of them open access, collected on one Sources page.
+- **Real things to look at**: organs and bones from open anatomy atlases that can be cut open, planets from NASA maps, scanned wood,
+  stone and soil, and about 100 shared models of people, animals, houses, ships, machines and lab glass.
+- **Find your chapter**: a page that leads from the chapters of the free OpenStax textbooks and the official science programmes of
+  Türkiye to the models that show them.
+- **More than 1,400 references**, most of them open access, collected on one Sources page.
 - **A small island on the home page** whose signs lead to questions.
 - **Start with the basics**: 18 foundation ideas in an order where each needs only the ones before it.
 - **Science at sea**: a 9-step path from buoyancy and ship stability to tides, waves, currents and navigation.
@@ -47,6 +51,7 @@ SITE_DIR=_site npm run serve   # preview the built site exactly as GitHub Pages 
 
 ```sh
 npm run look -- atoms          # contact sheet of a model's views and story steps → test-results/look-atoms.png
+npm run props -- "organ(s, 'heart')" car    # any shared models side by side → test-results/props.png
 npm run check -- atoms         # rules for one idea's text, model and stories
 npm run index                  # after adding or renaming a question or a source
 npm run vendor                 # rebuild js/vendor/ (only when three.js is updated; needs npm ci)
@@ -79,8 +84,10 @@ pushes to `main` deploy to GitHub Pages.
 | `js/topics/<id>.js` | the text of one idea |
 | `js/sims/<id>.js` | its 3D model |
 | `js/stories/<id>.js` | the questions that model answers |
+| `js/textbooks.js` | from textbook chapters to ideas |
 | `js/questions.js`, `js/sources.js` | indexes written by `npm run index` |
 | `js/sim/` | the 3D engine: stage and camera, shapes, ready-made models, labels and memos, story player |
+| `assets/` | surface scans, planet maps, organ meshes ([credits](docs/credits.md)) |
 | `js/kit.js` | controls, readouts, animation clock, 2D chart helpers |
 | `js/learn.js` | "Guess first", "Check yourself" and spaced review (localStorage) |
 | `js/graph.js` | home-page concept map |
@@ -95,6 +102,9 @@ pushes to `main` deploy to GitHub Pages.
 [Natural Earth](https://www.naturalearthdata.com/) through [world-atlas](https://github.com/topojson/world-atlas). The data sets inside single models (plate edges, earthquakes, protein
 sequences, ozone, ice cores) keep their own terms; they are listed in [docs/overhaul.md](docs/overhaul.md) and credited on the
 About page.
+Organs and bones: [Human Reference Atlas](https://humanatlas.io/3d-reference-library) (HuBMAP) and [BodyParts3D](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html)
+(© The Database Center for Life Science), both CC BY 4.0. Planets: NASA, NOAA and [Solar System Scope](https://www.solarsystemscope.com/textures/) (CC BY 4.0).
+Surface scans: [Poly Haven](https://polyhaven.com/) (CC0). Every file with its makers: [docs/credits.md](docs/credits.md).
 Element data: [PubChem periodic table](https://pubchem.ncbi.nlm.nih.gov/periodic-table/) (NCBI, public domain).
 References are listed on the site's [Sources](https://mrhakan.github.io/science-around-us/sources/) page.
 

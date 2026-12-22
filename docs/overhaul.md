@@ -2,7 +2,8 @@
 
 Goal: every idea gets a real 3D model; every everyday question opens an animated explanation on such a model, with
 memos that pop up beside the things they explain; and the guide grows from 67 to 100 ideas and from 16 to 235
-questions, backed by open-access science.
+questions, backed by open-access science. A second round compares the guide with school books, adds 60 ideas (160 ideas, 384 questions)
+and rebuilds the 3D objects in high quality.
 
 ## Decisions
 
@@ -27,6 +28,9 @@ questions, backed by open-access science.
 | [USGS](https://earthquake.usgs.gov/) earthquake catalogue | public domain | plate tectonics |
 | [UniProt](https://www.uniprot.org/) protein sequences | CC BY 4.0 (credited on the About page) | tree of life |
 | [NASA Ozone Watch](https://ozonewatch.gsfc.nasa.gov/) | public domain | ozone |
+| [Human Reference Atlas](https://humanatlas.io/3d-reference-library) and [BodyParts3D](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html) | CC BY 4.0 (credited on the About page) | 23 organs, bones |
+| NASA, NOAA, [Solar System Scope](https://www.solarsystemscope.com/textures/) maps | free with credit / CC BY 4.0 | Earth, Moon, planets |
+| [Poly Haven](https://polyhaven.com/) surface scans | CC0 | wood, stone, bricks, soil, fabric |
 | LR04 stack (Lisiecki & Raymo 2005), EPICA Dome C ice cores | published data, cited in the stories | ice ages |
 
 Development only: [esbuild](https://esbuild.github.io/) (bundles three.js once, `npm run vendor`),
@@ -60,6 +64,22 @@ under the reader's control (the contiguity, segmenting and signalling principles
 - **Chemistry:** soap, crystals, batteries, cooking, ozone
 - **Biology:** gene editing, embryo, muscles, plants, vision, learning, body clock, flocking
 - **Earth & space:** solar system, eclipses, atmosphere, storms, lightning, ice ages, aurora, black holes, galaxies
+
+## Second round: school books and better objects
+
+- **Which ideas:** the tables of contents of five OpenStax books (Physics, Chemistry 2e, Biology 2e, Anatomy and Physiology 2e, Astronomy 2e) and the content
+  lists of the official programmes of Türkiye (Fen Bilimleri 3–8; Fizik, Kimya, Biyoloji and Coğrafya 9–12) were laid beside the 100 ideas. Chapters without a model became
+  the 60 new ideas. `js/textbooks.js` keeps the map; the Textbooks page shows it. No text was taken from any book.
+  - **Physics:** motion graphs, projectiles, circular motion, springs, drag, bridges, gas laws, fluid flow, thermal expansion, resistance, capacitors, motors, musical
+    sounds, lenses, light as a wave, spectra, photons, medical imaging, nuclear energy, particles
+  - **Chemistry:** molecular shapes, recipes (stoichiometry), solubility, titration, electrolysis, metals, organic families, colloids, dyes, clean water, nano
+  - **Biology:** breathing, kidneys, skeleton, skin, hearing, smell and taste, hormones, blood, brain, meiosis, photosynthesis, flowers, copying DNA, viruses, populations,
+    carbon and nitrogen cycles, animal bodies
+  - **Earth & space:** orbits, comets, other worlds, star distances, exoplanets, rivers, glaciers, soil, the inside of the Earth, deep time, winds, clean power
+- **Light and materials:** a studio lit by soft boxes (image-based light), ambient occlusion, bevelled edges, scanned surfaces laid on from three sides. Slow
+  devices and tests run without them.
+- **Shapes:** a sculpting tool (signed distance fields turned into one skin) and lofts replace stacks of cylinders. About 100 shared models, real organs and planets: see
+  the table in [sims.md](sims.md) and the [credits](credits.md).
 
 ## Order of work
 

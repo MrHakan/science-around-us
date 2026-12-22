@@ -107,7 +107,7 @@ async function content(route, up) {
     return {
       title: 'About — Around Us',
       description: 'How the ideas on Around Us were chosen, how the questions and 3D models work, where the facts come from, and how to use it all with a keyboard.',
-      body: '<div class="page"><h1>How the topics were chosen</h1><p>The list is the smallest set of ideas that, together, explain most of what an ordinary day puts in front of you. It was chosen by comparing the major attempts to name science’s core ideas.</p></div>',
+      body: '<div class="page"><h1>How the topics were chosen</h1><p>The core of the list is a small set of ideas that, together, explain most of what an ordinary day puts in front of you. It was chosen by comparing the major attempts to name science’s core ideas.</p></div>',
     };
   }
   if (topic) {

@@ -74,7 +74,7 @@ function woodFire(s) {
   const { p } = s, root = s.add(s.group()), rand = s.rng(8), X = 1.3;
   floor(s, root); fireplace(s, root, X);
   const wood = timber(s), { heat, bark, ends } = wood;
-  for (const [y, z, r, n] of [[0.28, 0.5, 0, 0], [0.28, -0.5, 0, 1], [0.72, 0, 1, 2], [1.14, 0.36, 0, 3], [1.14, -0.36, 0, 4]]) { const L = wood.log(n * 1.7); L.position.set(X, y, z); L.rotation.y = r ? 1.2 : 0.12 * (n - 2); root.add(L); }
+  for (const [y, z, r, n] of [[0.28, 0.5, 0, 0], [0.28, -0.5, 0, 1], [0.72, 0, 1, 2], [1.11, 0.36, 0, 3], [1.11, -0.36, 0, 4]]) { const L = wood.log(n * 1.7); L.position.set(X, y, z); L.rotation.y = r ? 1.2 : 0.12 * (n - 2); root.add(L); }
   // Embers under the logs: they glow by the heat of the wood.
   const coals = s.many(new s.THREE.DodecahedronGeometry(1, 0), 150, 'white', { flat: true, rough: 0.95 }), CL = Array.from({ length: 150 }, (_, i) => { const a = rand() * 6.283, q = Math.sqrt(rand()), k = rand.range(0.05, 0.12); coals.at(i, X + Math.cos(a) * q * 1.2, 0.04 + (1 - q) * 0.12, Math.sin(a) * q * 0.85, k); return [rand(), rand() * 6]; }), tint = new s.THREE.Color(); coals.done(); root.add(coals.mesh);
   const flames = Array.from({ length: 9 }, (_, i) => { const f = flame(s, { size: 1.3 + (i % 3) * 0.35 }); f.position.set(X - 0.8 + (i % 5) * 0.4, 0.8 + (i % 2) * 0.35, ((i % 3) - 1) * 0.42); root.add(f); return f; });
@@ -108,7 +108,7 @@ function woodFire(s) {
       burning += (r - burning) * Math.min(1, dt * 5);
       const lit = burning > 0.06;
       flames.forEach((f, i) => f.flicker(t + i * 1.3, lit ? clamp(burning, 0, 1.4) * 0.85 : 0));
-      const hot = clamp((T - 250) / 450, 0, 1); heat.value = hot; bark.color.copy(s.tone('bark')).lerp(s.tone('black'), 0.35 + 0.5 * hot); ends.color.setScalar(0.62 - 0.34 * hot); ends.emissiveIntensity = hot * (0.42 + 0.06 * Math.sin(t * 2.3));
+      const hot = clamp((T - 250) / 450, 0, 1); heat.value = hot; bark.color.copy(s.tone('bark')).lerp(s.tone('black'), 0.35 + 0.5 * hot); ends.color.setScalar(0.62 - 0.34 * hot); ends.emissiveIntensity = hot * (0.4 + 0.08 * Math.sin(t * 2.3));
       CL.forEach(([d, a], i) => { const g = clamp(hot * 1.5 - d * 0.7, 0, 1) * (0.8 + 0.2 * Math.sin(t * 1.7 + a)); coals.tint(i, tint.setRGB(0.035 + 1.5 * g, 0.03 + 0.42 * g * g, 0.028 + 0.06 * g * g)); });
       const have = { heat: T > 270, oxygen: p.oxygen >= 16, fuel: F > 0.05 };
       for (const b of bars) { b.fall += ((have[b.name] ? 0 : 1) - b.fall) * Math.min(1, dt * 4); const [x, y, a] = b.home; b.position.set(x + (b.name === 'heat' ? -0.35 : b.name === 'fuel' ? 0.35 : 0) * b.fall, y + (0.12 - y) * b.fall, 0.55 * b.fall); b.rotation.z = a + (Math.PI / 2 * Math.sign(a || 1) - a) * b.fall * (b.name === 'oxygen' ? 0 : 1); b.children[0].material.color.copy(s.tone(b.name === 'oxygen' ? 'cold' : b.name === 'heat' ? 'hot' : 'wood')).lerp(s.tone('faint'), b.fall * 0.7); }
@@ -127,7 +127,7 @@ function woodFire(s) {
 /** Trampled earth in the grass, with a ring of field stones. */
 function fireplace(s, root, X) {
   const { THREE } = s, r = s.rng(4), g = s.group(); g.position.x = X; g.scale.z = 0.84; root.add(g);
-  g.add(s.lathe([[0.001, 0.03], [1.9, 0.03], [2.4, 0.02], [2.72, -0.01]], 'grass', { seg: 64, side: undefined }), s.lathe([[0.001, 0.05], [1.5, 0.045], [1.85, 0.034]], 'soil', { seg: 48, side: undefined }));
+  g.add(s.lathe([[2.72, -0.01], [2.4, 0.02], [1.9, 0.03], [0.001, 0.03]], 'grass', { seg: 64, side: undefined }), s.lathe([[1.85, 0.034], [1.5, 0.045], [0.001, 0.05]], 'soil', { seg: 48, side: undefined }));
   for (let i = 0; i < 12; i++) { const a = (i / 12) * 6.283 + r.range(-0.08, 0.08), k = r.range(0.21, 0.29), m = s.blob(k, 'stone', { seg: 4, seed: i * 3 + 1, bump: 0.24, squash: [1.15, 0.8, 1.15], tex: 'stone', texSize: 1.2 }); m.position.set(Math.cos(a) * 1.72, k * 0.55, Math.sin(a) * 1.68); m.rotation.y = r() * 6; g.add(m); }
   const blades = s.many(new THREE.ConeGeometry(0.016, 1, 4).translate(0, 0.5, 0), 420, 'leaf', { side: 'double', cast: false }), q = new THREE.Quaternion(), e = new THREE.Euler(), c = s.tone('leaf'), hay = s.tone('grass'); g.add(blades.mesh);
   for (let i = 0; i < 420; i++) { const n = Math.floor(i / 7), a = n * 2.4, d = 2.08 + ((n * 7) % 10) * 0.055, h = r.range(0.1, 0.24); blades.turn(i, Math.cos(a) * d + r.range(-0.05, 0.05), 0.01, Math.sin(a) * d + r.range(-0.05, 0.05), [1, h, 1], q.setFromEuler(e.set(r.range(-0.5, 0.5), 0, r.range(-0.5, 0.5)))).tint(i, c.clone().lerp(hay, r())); } blades.done();
@@ -137,7 +137,7 @@ function timber(s) {
   const { THREE } = s, T = s.TSL, N = 60, L = 22, heat = T.uniform(0), bark = s.mat('bark', {}, 'x').clone();
   { const n = T.abs(T.mx_noise_float(T.positionLocal.mul(T.vec3(3.6, 12, 12)))), wave = T.mx_noise_float(T.positionLocal.mul(1.9).add(T.time.mul(0.35))).mul(0.9).add(0.55); bark.emissiveNode = T.color('#ff5a12').mul(T.smoothstep(0.08, 0.0, n)).mul(T.smoothstep(0.3, 1.0, wave)).mul(heat).mul(1.2); }
   const rings = s.paint(160, 160, (ctx) => { ctx.fillStyle = '#d6ae7c'; ctx.fillRect(0, 0, 160, 160); ctx.strokeStyle = 'rgba(116,74,38,.65)'; for (let r = 4; r < 80; r += 5 + 2 * Math.sin(r)) { ctx.beginPath(); for (let k = 0; k <= 60; k++) { const a = (k / 60) * 6.2832, q = r * (1 + 0.04 * Math.sin(a * 3 + 1)); ctx.lineTo(80 + Math.cos(a) * q, 80 + Math.sin(a) * q); } ctx.lineWidth = 1.5; ctx.stroke(); } ctx.lineWidth = 2; for (const a of [0.5, 2.4, 4.3]) { ctx.beginPath(); ctx.moveTo(80, 80); ctx.lineTo(80 + Math.cos(a) * 66, 80 + Math.sin(a) * 66); ctx.stroke(); } });
-  const face = new THREE.CircleGeometry(0.222, 32), first = s.textured(face, rings, { rough: 0.85 }), ends = first.material; ends.emissive = new THREE.Color('#ff5a14'); ends.emissiveIntensity = 0;
+  const face = new THREE.CircleGeometry(0.222, 32), first = s.textured(face, rings, { rough: 0.85 }), ends = first.material; ends.emissive = new THREE.Color('#ff5a14'); ends.emissiveMap = rings; ends.emissiveIntensity = 0;
   return { heat, bark, ends, log(seed) {
     const P = [], I = []; for (let i = 0; i <= L; i++) for (let j = 0; j < N; j++) { const x = (i / L - 0.5) * 2.3, a = (j / N) * 6.2832, r = 0.222 + 0.012 * Math.sin(a * 3 + x + seed) + 0.009 * Math.sin(a * 11 + Math.sin(x * 4 + seed) * 1.5) + 0.004 * Math.sin(a * 23 + x * 8) - Math.max(0, Math.abs(x) - 1.12) * 0.4; P.push(x, Math.sin(a) * r, Math.cos(a) * r); if (i < L) { const k = i * N + j, n = i * N + (j + 1) % N; I.push(k, k + N, n, n, k + N, n + N); } }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setIndex(I); g.computeVertexNormals(); const m = new THREE.Mesh(g, bark); m.castShadow = m.receiveShadow = true;
@@ -241,12 +241,14 @@ function warmer(s) {
   const holes = s.many(new THREE.CylinderGeometry(0.032, 0.032, 0.05, 12), 40, 'black', { cast: false }), hq = new THREE.Quaternion(), hn = new THREE.Vector3(); iron.add(holes.mesh); for (let i = 0; i < 40; i++) { const x = -1.85 + (i % 10) * 0.411, z = -1.02 + Math.floor(i / 10) * 0.25, e = 0.02, f = upper.rise; hn.set(f(x - e, z) - f(x + e, z), 2 * e, f(x, z - e) - f(x, z + e)).normalize(); holes.turn(i, x, SEAM + f(x, z) - 0.012, z, 1, hq.setFromUnitVectors(new THREE.Vector3(0, 1, 0), hn)); } holes.done();
   const film = { opacity: 0.4, rough: 0.12, cast: false }, seal = s.group(s.mesh(cushion(s, W + 0.7, D + 0.5, 1.12), 'teal', { ...film, at: [0, SEAM, 0] }), s.box(0.22, 0.03, D + 0.62, 'teal', { opacity: 0.6, at: [W / 2 + 0.42, SEAM, 0] }), s.box(0.22, 0.03, D + 0.62, 'teal', { opacity: 0.6, at: [-W / 2 - 0.42, SEAM, 0] })); iron.add(seal); seal.children[0].renderOrder = 4;
   // Grains: two thirds iron, the rest charcoal and salt. Each one is dropped and comes to rest on those below it.
-  const G = [], N = s.low ? 300 : 620;
-  for (let i = 0; i < N; i++) {
+  const G = [], TRIES = s.low ? 300 : 640;
+  for (let i = 0; i < TRIES; i++) {
     const kind = i % 6 < 4 ? 0 : i % 6 === 4 ? 1 : 2, k = rand.range(0.7, 1.35), r = 0.115 * k * (kind === 2 ? 0.55 : 1); let best = null;
     for (let tries = 0; tries < 6; tries++) { const x = rand.range(-W / 2 + 0.2, W / 2 - 0.2), z = rand.range(-D / 2 + 0.2, D / 2 - 0.2); let y = SEAM - 0.11 * Math.sqrt((1 - ((2 * x) / W) ** 6) * (1 - ((2 * z) / D) ** 4)) + r; for (const g of G) { const d2 = (g.x - x) ** 2 + (g.z - z) ** 2, m = (g.r + r) * 0.94; if (d2 < m * m) y = Math.max(y, g.y + Math.sqrt(m * m - d2)); } const room = SEAM + 0.86 * upper.rise(x, z) * (z > 0 ? 1 - 0.22 * z : 1) - r - y; if (!best || room > best.room) best = { x, y, z, room }; if (room > 0.25) break; }
+    if (best.room < 0) continue;
     G.push({ ...best, k, r, kind, d: rand(), pulse: 0, open: true });
   }
+  const N = G.length;
   // Only grains with nothing above them can be reached by the air.
   for (const g of G) g.open = !G.some((o) => o.y > g.y + 0.06 && (o.x - g.x) ** 2 + (o.z - g.z) ** 2 < (o.r * 0.9) ** 2);
   const TOP = G.filter((g) => g.open && !g.kind), SHOWN = TOP.reduce((a, g) => (Math.abs(g.x - 0.35) + Math.abs(g.z - 0.55) < Math.abs(a.x - 0.35) + Math.abs(a.z - 0.55) ? g : a));
