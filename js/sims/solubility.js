@@ -152,7 +152,7 @@ function curve(s, zoom) {
   // Three habits: long needles, cubes, slanted blocks.
   const needle = new THREE.CylinderGeometry(0.075, 0.075, 1, 6).translate(0, 0.5, 0), cube = new THREE.BoxGeometry(0.19, 0.19, 0.19).translate(0, 0.095, 0), block = new THREE.BoxGeometry(0.15, 0.13, 0.22).applyMatrix4(new THREE.Matrix4().makeShear(0, 0, 0.4, 0, 0, 0)).translate(0, 0.065, 0);
   const n = 130, G = { niter: needle, salt: cube, sugar: block }, crowd = Object.fromEntries(Object.entries(G).map(([k, g]) => { const m = s.many(g, n, SOLID[k].col, { rough: 0.2, opacity: k === 'sugar' ? 1 : 0.94 }); root.add(m.mesh); return [k, m]; }));
-  const E = Array.from({ length: n }, (_, i) => { const r = Math.sqrt((i + 0.5) / n) * (R - 0.12), a = i * 2.399; return { x: Math.cos(a) * r, z: Math.sin(a) * r, y: rand() * 0.05, late: rand(), turn: rand() * 6.3, lean: rand.range(0.1, 1.15), len: rand.range(0.5, 1) }; }), q = new THREE.Quaternion(), e = new THREE.Euler();
+  const E = Array.from({ length: n }, (_, i) => { const r = Math.sqrt((i + 0.5) / n) * (R - 0.12), a = i * 2.399; return { x: Math.cos(a) * r, z: Math.sin(a) * r, y: rand() * 0.05, late: rand(), turn: rand() * 6.3, lean: rand.range(0.1, 1.15), len: rand.range(0.5, 1) }; }), q = new THREE.Quaternion(), e = new THREE.Euler(), Y1 = new THREE.Vector3(0, 1, 0), tip = new THREE.Vector3(); // needles lean towards the middle
   let T = 70, held = 0, solid = 0, clock = 1, trail = [], first = true; // at the first glance the beaker is cooling down
   const at = [X + R * 0.6, Y + 0.18, R * 0.7];
   s.anchor('crystals', () => root.visible && solid > 3 && [X + 0.1, Y + 0.16, R * 0.7]); s.anchor('gauge', () => root.visible && [X + 0.5, Y + 0.4 + 1.9 * (T / 100), -0.15]);
@@ -174,7 +174,7 @@ function curve(s, zoom) {
       const last = trail[trail.length - 1]; if (!last || Math.abs(last[0] - T) > 0.6) { trail.push([T, held]); if (trail.length > 260) trail.shift(); }
       const m = crowd[p.solid], use = clamp(solid / 90, 0, 1); E.forEach((o, i) => {
         const k = smooth((use * 1.35 - o.late * 0.75) / 0.6); if (k < 0.02) { m.hide(i); return; }
-        const up = p.solid === 'niter'; e.set(up ? o.lean * Math.sin(o.turn) : 0, o.turn, up ? o.lean * Math.cos(o.turn) : 0); q.setFromEuler(e); const len = up ? 0.75 * o.len * k : k; m.turn(i, X + o.x * (up ? 0.86 : 1), Y + 0.05 + (up ? 0 : o.y + (i % 3) * 0.12 * use), o.z * (up ? 0.86 : 1), up ? [0.5 + k * 0.6, len, 0.5 + k * 0.6] : [k, k, k], q);
+        const up = p.solid === 'niter'; if (up) q.setFromUnitVectors(Y1, tip.set(Math.sin(o.turn) * 0.5 - o.x * o.lean, 0.45, Math.cos(o.turn) * 0.5 - o.z * o.lean).normalize()); else q.setFromEuler(e.set(0, o.turn, 0)); const len = up ? 0.75 * o.len * k : k; m.turn(i, X + o.x * (up ? 0.86 : 1), Y + 0.05 + (up ? 0 : o.y + (i % 3) * 0.12 * use), o.z * (up ? 0.86 : 1), up ? [0.5 + k * 0.6, len, 0.5 + k * 0.6] : [k, k, k], q);
       }); m.done();
       const S = SOLID[p.solid]; zoom.show({ a: S.a, b: S.b, share: this.share(), from: at, cold: 0.5 + T / 90 });
       if ((clock += dt) < 0.15) return; clock = 0; const L = limit(p.solid, T);
@@ -257,7 +257,7 @@ function pack(s, zoom) {
 function honey(s, zoom) {
   const { p, THREE } = s, root = s.add(s.group()), rand = s.rng(21), X = -2.15, R = 1.12, H = 2.35;
   root.add(table(s, { w: 9.4, d: 3.6, h: 0.14, y: 0, name: 'planks' }));
-  const skin = [[0.001, 0.02], [R - 0.2, 0.02], [R - 0.08, 0.05], [R, 0.16], [R, H * 0.8], [R - 0.03, H * 0.88], [R - 0.16, H * 0.95], [R - 0.17, H * 1.12], [R - 0.15, H * 1.13]], jar = s.group(s.lathe(skin, 'glass', { opacity: 0.06, rough: 0.05, seg: 72, cast: false, side: undefined }), ...[1, 1.05].map((y) => s.ring(R - 0.16, 0.02, 'glass', { at: [0, H * y, 0], rot: [Math.PI / 2, 0, 0], opacity: 0.5, cast: false }))), syrup = s.lathe([[0.001, 0.07], [R - 0.2, 0.07], [R - 0.05, 0.18], [R - 0.05, H * 0.79], [R - 0.08, H * 0.86], [0.001, H * 0.86]], '#d98200', { opacity: 0.86, rough: 0.42, glow: 0.22, side: undefined, seg: 72 }); syrup.material = syrup.material.clone(); jar.position.set(X, 0, 0); syrup.position.set(X, 0, 0); jar.renderOrder = 3; root.add(syrup, jar);
+  const skin = [[0.001, 0.02], [R - 0.2, 0.02], [R - 0.08, 0.05], [R, 0.16], [R, H * 0.8], [R - 0.03, H * 0.88], [R - 0.16, H * 0.95], [R - 0.17, H * 1.12], [R - 0.15, H * 1.13]], jar = s.group(s.lathe(skin, 'glass', { opacity: 0.06, rough: 0.05, seg: 72, cast: false, side: undefined }), ...[1, 1.05].map((y) => s.ring(R - 0.16, 0.02, 'glass', { at: [0, H * y, 0], rot: [Math.PI / 2, 0, 0], opacity: 0.5, cast: false }))), syrup = s.lathe([[0.001, 0.07], [R - 0.2, 0.07], [R - 0.05, 0.18], [R - 0.05, H * 0.79], [R - 0.08, H * 0.86], [0.001, H * 0.86]], '#d0921a', { opacity: 0.86, rough: 0.42, glow: 0.22, side: undefined, seg: 72 }); syrup.material = syrup.material.clone(); jar.position.set(X, 0, 0); syrup.position.set(X, 0, 0); jar.renderOrder = 3; root.add(syrup, jar);
   // Lid with a screw thread leaning on the jar, and a wooden honey dipper.
   const lid = s.group(s.cyl(R * 0.9, 0.28, 'gold', { rough: 0.35, seg: 64 }), s.cyl(R * 0.74, 0.02, 'gold', { at: [0, 0.145, 0], rough: 0.3, seg: 64 })); for (let i = 0; i < (s.low ? 0 : 44); i++) lid.add(s.box(0.035, 0.22, 0.02, 'gold', { at: [Math.cos(i * 0.1428) * R * 0.905, 0, Math.sin(i * 0.1428) * R * 0.905], rot: [0, -i * 0.1428 + Math.PI / 2, 0], r: 0, cast: false })); lid.position.set(X - 1.35, 0.16, 1.05); root.add(lid);
   const stick = s.group(s.cyl(0.055, 2.7, 'wood', { at: [0, 1.75, 0] }), s.ball(0.08, 'wood', { at: [0, 3.1, 0] })); for (let i = 0; i < 7; i++) stick.add(s.cyl([0.16, 0.24, 0.28, 0.29, 0.27, 0.22, 0.14][i], 0.05, 'wood', { at: [0, 0.1 + i * 0.085, 0], seg: 28 })); stick.add(s.cyl(0.09, 0.62, 'wood', { at: [0, 0.35, 0] })); stick.position.set(X + 0.1, 0.8, 0.1); stick.rotation.z = -0.3; root.add(stick);
@@ -265,7 +265,7 @@ function honey(s, zoom) {
   const n = s.low ? 260 : 620, C = s.many(rosette, n, '#f6e7bd', { rough: 0.35 }), E = Array.from({ length: n }, () => { const r = Math.sqrt(rand()) * (R - 0.16), a = rand() * 6.3, y = rand() ** 1.25; return { x: Math.cos(a) * r, z: Math.sin(a) * r, y: 0.14 + y * (H * 0.86 - 0.24), late: y * 0.62 + rand() * 0.38, size: rand.range(0.6, 1.25), q: new THREE.Quaternion().setFromEuler(new THREE.Euler(rand() * 6, rand() * 6, rand() * 6)) }; }).sort((a, b) => a.late - b.late); root.add(C.mesh);
   const calendar = s.label('', () => root.visible && [X, H + 1.15, 0], { side: 'top', priority: 2 });
   let day = 0, x = 0, clock = 1, data = [], seen = '';
-  const GOLD = new THREE.Color('#d98200'), CREAM = new THREE.Color('#ead39a'), from = [X + R * 0.75, 0.6, R * 0.6];
+  const GOLD = new THREE.Color('#d0921a'), CREAM = new THREE.Color('#ead39a'), from = [X + R * 0.75, 0.6, R * 0.6];
   s.anchor('grain', () => root.visible && x > 0.08 && [X - 0.3, 0.45, R * 0.85]); s.anchor('syrup', () => root.visible && [X + 0.45, H * 0.7, R * 0.8]); s.anchor('spoon', () => root.visible && [X + 0.62, 2.6, 0.1]);
   const G = { a: ['#e9b64f', 0.17], b: ['#e9b64f', 0.17] }, most = () => clamp(1 - (HONEY[p.kind].wat * along(GLUCOSE, 10, clamp(p.store, 0, 60))) / HONEY[p.kind].glu, 0, 1);
   return {

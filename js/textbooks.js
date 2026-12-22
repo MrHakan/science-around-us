@@ -20,7 +20,7 @@ export const TEXTBOOKS = [
       ['5 Thermochemistry', 'reaction-energy'], ['6 Electronic structure and periodic properties', 'spectra quantum periodic-table'], ['7 Chemical bonding and molecular geometry', 'bonding molecular-shapes'], ['8 Advanced theories of covalent bonding', 'molecular-shapes carbon'],
       ['9 Gases', 'gas-laws atoms'], ['10 Liquids and solids', 'surface-tension phase-changes crystals materials'], ['11 Solutions and colloids', 'solubility colloids membranes soap'], ['12 Kinetics', 'reaction-rates enzymes'], ['13 Fundamental equilibrium concepts', 'equilibrium'],
       ['14 Acid–base equilibria', 'acids-bases titration'], ['15 Equilibria of other reaction classes', 'solubility'], ['16 Thermodynamics', 'entropy reaction-energy'], ['17 Electrochemistry', 'batteries electrolysis redox'],
-      ['18 Representative metals, metalloids and nonmetals', 'metals periodic-table ozone'], ['19 Transition metals and coordination chemistry', 'metals nano'], ['20 Organic chemistry', 'organic-families carbon polymers medicines cooking'], ['21 Nuclear chemistry', 'nuclear nuclear-energy'],
+      ['18 Representative metals, metalloids and nonmetals', 'metals periodic-table ozone'], ['19 Transition metals and coordination chemistry', 'metals nano'], ['20 Organic chemistry', 'organic-families carbon polymers dyes cooking'], ['21 Nuclear chemistry', 'nuclear nuclear-energy'],
     ],
   },
   {
@@ -76,7 +76,7 @@ export const TEXTBOOKS = [
     units: [
       ['9.1 Atomdan periyodik tabloya', 'atomic-structure periodic-table spectra'], ['9.2 Etkileşimler, katılar ve sıvılar', 'bonding molecular-shapes crystals surface-tension'], ['9.3 Nanoparçacıklar ve ekolojik sürdürülebilirlik', 'nano metals'], ['10.1 Kimyasal tepkimeler ve mol; gazlar', 'reactions mole recipes gas-laws'],
       ['10.2 Çözeltiler, çözünürlük, koligatif özellikler', 'solubility mixtures colloids water'], ['10.3 Yeşil kimya ve atmosfer', 'ozone greenhouse clean-water'], ['11.1 Tepkimelerde enerji ve hız', 'reaction-energy reaction-rates'], ['11.2 Denge; asit ve baz çözeltileri', 'equilibrium acids-bases titration'],
-      ['11.3 Nanoteknoloji, yeşil hidrojen, mikroplastikler', 'nano electrolysis polymers'], ['12.1 Redoks, galvanik ve elektrolitik hücreler, korozyon', 'redox batteries electrolysis'], ['12.2 Organik kimya', 'carbon organic-families molecular-shapes soap'], ['12.3 Yeşil kimya ve sürdürülebilirlik', 'polymers semiconductors medicines'],
+      ['11.3 Nanoteknoloji, yeşil hidrojen, mikroplastikler', 'nano electrolysis polymers'], ['12.1 Redoks, galvanik ve elektrolitik hücreler, korozyon', 'redox batteries electrolysis'], ['12.2 Organik kimya', 'carbon organic-families molecular-shapes soap'], ['12.3 Yeşil kimya ve sürdürülebilirlik', 'polymers semiconductors dyes'],
     ],
   },
   {

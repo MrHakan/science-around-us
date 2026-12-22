@@ -33,7 +33,7 @@ const SHORT = {
   'thermal-expansion': 'Expansion', resistance: 'Volts & amps', capacitors: 'Capacitors', 'electric-motors': 'Motors', 'musical-sounds': 'Music', lenses: 'Lenses', 'wave-optics': 'Light waves',
   spectra: 'Spectra', photons: 'Photons', 'medical-imaging': 'X-rays & MRI', 'nuclear-energy': 'Reactors', particles: 'Quarks',
   'molecular-shapes': 'Molecule shapes', recipes: 'Recipes', solubility: 'Dissolving', titration: 'Titration', electrolysis: 'Electrolysis', metals: 'Metals', 'organic-families': 'Alcohols & fats',
-  colloids: 'Milk & fog', medicines: 'Medicines', 'clean-water': 'Clean water', nano: 'Nano',
+  colloids: 'Milk & fog', dyes: 'Dyes', 'clean-water': 'Clean water', nano: 'Nano',
   breathing: 'Lungs', kidneys: 'Kidneys', skeleton: 'Bones', skin: 'Skin', hearing: 'Hearing', 'smell-taste': 'Smell & taste', hormones: 'Hormones', blood: 'Blood', brain: 'Brain', meiosis: 'Egg & sperm',
   photosynthesis: 'Photosynthesis', flowers: 'Flowers', 'dna-copying': 'Copying DNA', viruses: 'Viruses', populations: 'Populations', 'nutrient-cycles': 'Carbon cycle', 'animal-bodies': 'Animals',
   orbits: 'Orbits', comets: 'Comets', 'other-worlds': 'Mars & Venus', 'star-distances': 'Star distances', exoplanets: 'Exoplanets', rivers: 'Rivers', glaciers: 'Glaciers', soil: 'Soil',

@@ -1,7 +1,8 @@
 // Three models: the double loop of heart, lungs and muscle (heart rate from running speed, oxygen from the
 // Fick balance), one air sac of a lung, and a vein under the skin lit by a small Monte Carlo of light.
 import { fmt, clamp, lerp } from '../kit.js';
-import { person, bloodCell } from '../sim/props.js';
+import { person, bloodCell, organ } from '../sim/props.js';
+import { rimmed } from '../sim/surfaces.js';
 
 export default {
   id: 'circulation',
@@ -50,43 +51,55 @@ export default {
   },
 };
 
+/** Turns a skin into tinted glass: clear where you look straight through it, denser towards its edges. */
+const clear = (m, rim, opacity) => { m.material = m.material.clone(); Object.assign(m.material, { side: 0, transparent: true, depthWrite: false, opacity }); rimmed(m.material, rim); m.castShadow = m.receiveShadow = false; return m; };
 const own = (s) => { const root = s.add(s.group()); return { root, take: (m) => { root.add(m.mesh || m); return m; } }; };
 
 // ---------- 1. the double loop ----------
 
 function loops(s) {
   const { p, THREE: T } = s, { root, take } = own(s);
-  const soft = { cast: false, receive: false, side: 'double' };
-  // Four chambers. We look at the chest from the front, so the person's right side is on our left.
-  const chamber = (name, x, y, r, k) => { const m = take(s.ball(r, name, { opacity: 0.5, ...soft })); m.position.set(x, y, 0.05); m.scale.set(...k); m.k = k; return m; };
-  const ra = chamber('violet', -0.62, 3.3, 0.42, [1, 0.85, 0.9]), la = chamber('red', 0.55, 3.35, 0.4, [1, 0.8, 0.9]), rv = chamber('violet', -0.42, 2.45, 0.52, [0.95, 1.25, 0.9]), lv = chamber('red', 0.42, 2.38, 0.58, [0.95, 1.35, 0.95]);
+  const soft = { cast: false, receive: false, side: 'double' }, HEART = [0.3, 3.05, 0.3];
+  // A scanned heart, turned until its cut face looks at us: the two upper chambers above, the two pumps below.
+  // We look at the chest from the front, so the person's right side is on our left; it is tinted violet (dark blood).
+  const heart = take(organ(s, 'heart', { size: 3.5, cut: 'chambers', parts: { aorta: false, pulmonaryArtery: false, venaCava: false, pulmonaryVeins: false, coronaryArteries: false, cardiacVeins: false, rightVentricle: '#8d5570', rightAtrium: '#93607d' } }));
+  heart.rotation.set(0.913, 0, -0.96, 'ZYX'); heart.position.set(...HEART);
+  // Each half squeezes towards its own middle; the valves ride along.
+  const squeeze = (names, x, y) => { const m = names.map((n) => heart.parts[n]), c = new T.Vector3(x - HEART[0], y - HEART[1], -0.35).applyQuaternion(heart.quaternion.clone().invert()); return (k) => m.forEach((o) => { o.scale.setScalar(k); o.position.copy(c).multiplyScalar(1 - k); }); };
+  const upper = squeeze(['leftAtrium', 'rightAtrium'], -0.1, 3.45), lower = squeeze(['leftVentricle', 'rightVentricle', 'septum', 'papillaryMuscles'], 0.1, 2.35), doors = squeeze(['mitralValve', 'tricuspidValve', 'aorticValve', 'pulmonaryValve'], 0, 3);
   const node = take(s.ball(0.09, 'nerve', { at: [-0.95, 3.62, 0.3], glow: 0.4 }));
   take(s.tube([[-0.55, 6.6, -0.2], [-0.75, 5.4, 0.5], [-0.9, 4.4, 0.55], [-0.95, 3.62, 0.3]], 0.035, 'nerve', { cast: false }));
   const spark = take(s.many('ball', 5, 'nerve', { r: 0.075, glow: 0.6, cast: false }));
   const nerve = new T.CatmullRomCurve3([[-0.55, 6.6, -0.2], [-0.75, 5.4, 0.5], [-0.9, 4.4, 0.55], [-0.95, 3.62, 0.3]].map((q) => new T.Vector3(...q)));
-  const lung = [-1, 1].map((k) => take(s.blob(0.95, 'pink', { bump: 0.09, seed: 3 + k, squash: [0.78, 1.12, 0.7], opacity: 0.32, at: [k * 1.75, 4.75, 0], ...soft })));
-  const muscle = take(s.box(3.1, 1.5, 0.9, 'muscle', { r: 0.25, opacity: 0.42, at: [0, 0.35, 0], ...soft })); muscle.material = muscle.material.clone();
+  const lung = take(organ(s, 'lungs', { size: 3.9, opacity: 0.3 })); lung.position.set(0, 5, -0.1);
+  for (const [k, m] of Object.entries(lung.parts)) if (/Upper|Middle|Lower/.test(k)) clear(m, 0.6, 0.2); else { m.material = m.material.clone(); m.material.opacity = 0.75; }
+  // The muscle is cut open lengthwise: bundles of striped fibres behind, the finest vessels in front of them, a tendon at each end.
+  const muscle = take(s.group()), flesh = s.mat('muscle', { rough: 0.5 }).clone(); muscle.position.y = 0.35;
+  if (!s.low) { const X = s.TSL; flesh.colorNode = X.materialColor.mul(X.sin(X.positionGeometry.x.mul(95)).mul(0.09).add(X.mx_noise_float(X.positionGeometry.mul(X.vec3(1.2, 16, 16))).mul(0.16)).add(1)); }
+  const strand = (y, z, r) => { const m = s.loft(Array.from({ length: 13 }, (_, i) => { const u = i / 6 - 1, k = 1 - 0.42 * u ** 4; return { at: [u * 1.62, y * k, z * k - 0.05 * u * u], r: r * (0.42 + 0.58 * Math.sqrt(Math.max(0, 1 - u ** 6))) }; }), 'muscle', { cast: false, seg: 18, steps: 2 }); m.material = flesh; muscle.add(m); };
+  for (let i = 0; i < 8; i++) strand((i - 3.5) * 0.19, -0.34 - 0.05 * (i % 2), 0.115); for (let i = 0; i < 7; i++) strand((i - 3) * 0.2, -0.52, 0.125);
+  for (const k of [-1, 1]) muscle.add(s.loft([[1.45, -0.42, 0.5, 0.2], [1.75, -0.44, 0.34, 0.13], [2.15, -0.46, 0.14, 0.09], [2.7, -0.5, 0.1, 0.07]].map(([x, z, h, d]) => ({ at: [k * x, (x - 1.45) * -0.12, z], r: [k > 0 ? h : h, d] })), 'bone', { cast: false }));
   // Vessels: a trunk that fans out into fine lines in the lungs and in the muscle, and collects again.
   const lines = [];
   for (let i = 0; i < 8; i++) {
     const k = i % 2 ? 1 : -1, row = Math.floor(i / 2) - 1.5, z = (i % 3) * 0.16 - 0.16, y = 0.35 + (i - 3.5) * 0.15;
-    lines.push([[-0.62, 3.3, 0], [-0.5, 2.6, 0.05], [-0.3, 2.2, 0.05], [-0.12, 3, 0.3], [-0.05, 4, 0.2], [k * 0.7, 4.5 + row * 0.1, 0.05], [k * 1.5, 4.75 + row * 0.42, z], [k * 2.15, 4.75 + row * 0.36, z], [k * 1.9, 4.1 + row * 0.1, -0.3], [k * 0.75, 3.75, -0.3], [0.5, 3.45, -0.05], [0.45, 2.6, 0], [0.35, 2.05, 0], [0.25, 2.9, -0.1], [0.3, 3.85, -0.05], [1.2, 4, -0.25], [2.6, 3.4, 0], [2.75, 1.8, 0], [2.4, 0.7, 0], [1.4, y, z], [0, y + 0.03, z], [-1.4, y, z], [-2.4, 0.7, 0], [-2.75, 1.8, 0], [-2.5, 3.2, 0], [-1.4, 3.65, 0], [-0.62, 3.3, 0]]);
+    lines.push([[-0.62, 3.6, 0.1], [-0.55, 2.85, 0.1], [-0.42, 2.2, 0.12], [-0.3, 2.9, 0.42], [-0.12, 4, 0.42], [k * 0.62, 4.5 + row * 0.1, 0.05], [k * 1.1, 4.8 + row * 0.44, z], [k * 1.68, 4.75 + row * 0.42, z], [k * 1.45, 4.05 + row * 0.1, -0.3], [k * 0.7, 3.95, -0.2], [0.18, 3.65, 0.08], [0.34, 2.85, 0.1], [0.62, 2.1, 0.12], [0.58, 2.9, 0.42], [0.62, 3.9, 0.35], [1.3, 4.05, 0], [2.6, 3.4, 0], [2.75, 1.8, 0], [2.4, 0.7, 0], [1.4, y, z], [0, y + 0.03, z], [-1.4, y, z], [-2.4, 0.7, 0], [-2.75, 1.8, 0], [-2.5, 3.3, 0], [-1.4, 3.85, 0.05], [-0.62, 3.6, 0.1]]);
   }
   const curves = lines.map((pts) => new T.CatmullRomCurve3(pts.map((q) => new T.Vector3(...q)), false, 'centripetal')), look = curves.map((c) => c.getSpacedPoints(300));
   // Drawn as pipes: thick where all lines run together, fine in the beds.
-  const pipe = (a, b, r, name, which = [0]) => { for (const w of which) take(s.tube(look[w].slice(a, b).filter((_, i, q) => i % 5 === 0 || i === q.length - 1), r, name, { opacity: 0.22, ...soft, seg: 60 })); };
+  const pipe = (a, b, r, name, which = [0]) => { for (const w of which) clear(take(s.tube(look[w].slice(a, b).filter((_, i, q) => i % 5 === 0 || i === q.length - 1), r, name, { opacity: 0.22, ...soft, seg: 60 })), 0.6, 0.2); };
   const share = look[0].map((q) => q); // same index means the same part of the route in every line
   const near = (x, y) => { let best = 0, d = 99; share.forEach((q, i) => { const e = Math.hypot(q.x - x, q.y - y); if (e < d) { d = e; best = i; } }); return best; };
-  const iAorta = near(1.2, 4), iIn = near(1.4, lines[0][19][1]), iOut = near(-1.4, lines[0][21][1]), iLungIn = near(-0.7, 4.35), iLungOut = near(-1.9, 3.95);
+  const iAorta = near(1.2, 4), iIn = near(1.4, lines[0][19][1]), iOut = near(-1.4, lines[0][21][1]), iLungIn = near(-0.7, 4.35), iLungOut = near(-1.45, 3.95);
   pipe(iAorta - 14, iIn - 6, 0.17, 'red'); pipe(iOut + 6, 296, 0.2, 'violet'); pipe(iLungIn - 26, iLungIn + 2, 0.15, 'violet', [0]); pipe(iLungIn - 8, iLungIn + 4, 0.12, 'violet', [1]);
   pipe(iLungOut, iLungOut + 22, 0.13, 'red', [0, 1]); pipe(iIn - 8, iOut + 8, 0.055, 'pink', [0, 2, 4, 6, 1, 3, 5, 7]); pipe(iLungIn, iLungOut, 0.05, 'pink', [0, 2, 4, 6, 1, 3, 5, 7]);
   const N = 190, cells = take(s.many(bloodCell(s, { r: 0.085 }).geometry, N, 'blood', { cast: false })), rand = s.rng(9);
   const Q = Array.from({ length: N }, (_, i) => ({ u: rand(), l: i % 8, dx: rand.gauss() * 0.035, dy: rand.gauss() * 0.035, dz: rand.gauss() * 0.035 })), quat = new T.Quaternion(), eul = new T.Euler();
   const bright = s.tone('#e23b2e'), dark = s.tone('#4d1620'), mix = new T.Color(), good = s.tone('muscle'), bad = s.tone('#6b5a72');
   const runner = take(person(s, { h: 2.3, shirt: 'accent' })); runner.position.set(4.6, 0.2, 0); runner.rotation.y = -0.9;
-  s.label('lungs', () => root.visible && [2.4, 5.6, 0], { side: 'right', plain: true }); s.label('muscle', () => root.visible && [0, -0.45, 0.4], { side: 'bottom', plain: true });
+  s.label('lungs', () => root.visible && [1.75, 5.9, 0], { side: 'right', plain: true }); s.label('muscle', () => root.visible && [0, -0.38, 0.1], { side: 'bottom', plain: true });
   s.label('nerve from the brain', () => root.visible && [-0.6, 6.2, 0], { side: 'left', plain: true });
-  s.anchor('heart', () => root.visible && [0.45, 2.1, 0.55]); s.anchor('muscle', () => root.visible && [0.9, 0.55, 0.5]); s.anchor('node', () => root.visible && node.position); s.anchor('artery', () => root.visible && [2.75, 1.9, 0.15]); s.anchor('veinBack', () => root.visible && [-2.75, 1.9, 0.2]); s.anchor('lung', () => root.visible && [1.9, 4.9, 0.5]);
+  s.anchor('heart', () => root.visible && [0.45, 2.1, 0.55]); s.anchor('muscle', () => root.visible && [0.9, 0.55, 0.5]); s.anchor('node', () => root.visible && node.position); s.anchor('artery', () => root.visible && [2.75, 1.9, 0.15]); s.anchor('veinBack', () => root.visible && [-2.75, 1.9, 0.2]); s.anchor('lung', () => root.visible && [1.5, 4.9, 0.4]);
   let hr = 70, phase = 0, sv = 75, clock = 0, stride = 0, lack = 0;
   return {
     root,
@@ -101,7 +114,7 @@ function loops(s) {
       phase = (phase + (dt * hr) / 60) % 1;
       // One beat: the upper chambers squeeze first, then the big lower ones.
       const bump = (a, w) => { const d = Math.abs(phase - a); return d < w ? 0.5 + 0.5 * Math.cos((Math.PI * d) / w) : 0; }, up = bump(0.14, 0.12), low = bump(0.42, 0.2), fill = 0.9 + sv / 700;
-      for (const m of [ra, la]) m.scale.set(...m.k.map((k) => k * (1.04 - 0.16 * up + 0.05 * low))); for (const m of [rv, lv]) m.scale.set(...m.k.map((k) => k * fill * (1.03 + 0.03 * up - 0.24 * low)));
+      upper(1.02 - 0.1 * up + 0.03 * low); lower((fill / 1.03) * (1.02 + 0.02 * up - 0.15 * low)); doors(1 - 0.06 * low);
       node.scale.setScalar(1 + 0.8 * bump(0.02, 0.08));
       const gush = 0.45 + 1.7 * low, step = (dt * flow * gush) / 105;
       Q.forEach((c, i) => {
@@ -114,8 +127,8 @@ function loops(s) {
       cells.done();
       const beat = nerve; for (let i = 0; i < 5; i++) { const u = (t * (0.15 + work * 0.5) + i / 5) % 1, q = beat.getPoint(u); if (p.boost && work > 0.03) spark.at(i, q.x, q.y, q.z); else spark.hide(i); } spark.done();
       stride += dt * (p.speed < 0.3 ? 0 : 5 + p.speed * 0.55); runner.walk(stride, p.speed < 0.3 ? 0 : clamp(0.35 + p.speed * 0.055, 0, 1));
-      const pull = p.speed < 0.3 ? 0 : 0.05 * Math.sin(stride); muscle.scale.set(1 - pull, 1 + pull, 1 + pull); muscle.material.color.lerpColors(good, bad, clamp(lack * 1.8, 0, 1));
-      const br = 1 + 0.045 * Math.sin(t * (1.5 + x * 3.2)) * (0.6 + x); lung.forEach((l) => l.scale.setScalar(br));
+      const pull = p.speed < 0.3 ? 0 : 0.05 * Math.sin(stride); muscle.scale.set(1 - pull, 1 + pull, 1 + pull); flesh.color.lerpColors(good, bad, clamp(lack * 1.8, 0, 1));
+      const br = 1 + 0.045 * Math.sin(t * (1.5 + x * 3.2)) * (0.6 + x); lung.scale.setScalar(br);
       if ((clock += dt) < 0.15) return; clock = 0;
       s.read('a', `${fmt(hr)} beats a minute, ${fmt(sv)} ml each`); s.read('b', `${fmt(flow, 1)} litres a minute`); s.read('c', `${fmt(got, 1)} of ${fmt(use, 1)} litres a minute`); s.read('d', use > can * 1.03 ? 'Legs burn: too little oxygen' : p.speed < 0.3 ? 'Resting' : x > 0.85 ? 'As hard as this heart can go' : 'The muscle gets what it needs');
     },
@@ -127,11 +140,17 @@ function loops(s) {
 function airSac(s) {
   const { p, THREE: T } = s, { root, take } = own(s), rand = s.rng(14), C = new T.Vector3(0, 1.9, 0);
   const sac = take(s.ball(1.5, 'pink', { opacity: 0.2, side: 'double', cast: false, at: [0, 1.9, 0], seg: 48 }));
-  for (const [x, y, z, r] of [[-1.9, 3.3, -0.9, 1], [1.8, 3.4, -1, 1.05], [0, 3.95, -1.2, 0.95]]) take(s.ball(r, 'pink', { opacity: 0.16, side: 'double', cast: false, at: [x, y, z] }));
-  take(s.tube([[0, 5.4, -0.2], [0.1, 4.4, 0], [0, 3.3, 0]], 0.34, 'skin', { opacity: 0.35, side: 'double', cast: false }));
+  clear(sac, 0.7, 0.16);
+  // Its neighbours hang on the same twig of the airway like grapes, wrapped in the same net of fine vessels.
+  const grapes = [[-1.95, 3.25, -1.25, 1.02], [1.9, 3.3, -1.3, 1.05], [0.05, 3.85, -1.75, 1], [-2.25, 1.75, -1.95, 0.95], [2.3, 1.75, -1.95, 0.98], [-0.95, 4.75, -1.75, 0.8], [1.15, 4.7, -1.75, 0.82]];
+  take(s.sculpt([...grapes.map(([x, y, z, r]) => ({ ball: [x, y, z], r, melt: 0.12 })), { limb: [[0.1, 3.2, -1], [0.1, 6.3, -1.5]], r: [0.42, 0.4], melt: 0.3 }], '#d8958c', { cell: 0.11, melt: 0.12, rough: 0.5, cast: false, receive: true }));
+  clear(take(s.loft([[0, 3.1, -0.2, 0.62], [0.02, 3.5, -0.45, 0.4], [0.05, 3.95, -0.85, 0.36], [0.1, 4.4, -1.15, 0.4]].map(([x, y, z, r]) => ({ at: [x, y, z], r })), '#d8958c', { cast: false })), 0.7, 0.16); // the way in for the air
+  for (let i = 0; i < 5; i++) take(s.ring(0.42, 0.05, 'muscle', { at: [0.1, 5.35 + i * 0.2, -1.36 - i * 0.03], rot: [Math.PI / 2 - 0.15, 0.1 * Math.sin(i * 2), 0], cast: false })); // muscle round the twig
+  const net = s.rng(3); grapes.slice(0, 7).forEach(([x, y, z, r], i) => { for (let k = 0; k < 3; k++) { const a0 = net.range(-0.5, 0.5) + k * 1.05, tilt = net.range(-0.5, 0.5); take(s.tube(Array.from({ length: 9 }, (_, j) => { const u = -1.25 + j * 0.31, w = 0.12 * Math.sin(j * 1.9 + i), c = Math.cos(u), q = [Math.sin(u) * Math.cos(a0) - w * Math.sin(a0), Math.sin(u) * Math.sin(a0) + w * Math.cos(a0) + tilt * c * 0.5, c]; const l = Math.hypot(...q); return [x + (q[0] / l) * r * 1.02, y + (q[1] / l) * r * 1.02, z + (q[2] / l) * r * 1.02]; }), 0.045, k === 1 ? '#a8435a' : '#c2413a', { cast: false, seg: 50 })); } });
   // The capillary wraps round the front of the sac.
   const pts = [[-3.6, 0.5, 0.3], [-2.4, 0.75, 0.6]]; for (let i = 0; i <= 14; i++) { const a = Math.PI * (0.93 - (i / 14) * 0.86); pts.push([Math.cos(a) * 1.72, 1.9 - Math.sin(a) * 0.95, 0.35 + Math.sin(a) * 1.05]); } pts.push([2.4, 0.75, 0.6], [3.6, 0.5, 0.3]);
-  const curve = new T.CatmullRomCurve3(pts.map((q) => new T.Vector3(...q))), path = curve.getSpacedPoints(200); take(s.tube(pts, 0.27, 'blood', { opacity: 0.2, side: 'double', cast: false, seg: 120 }));
+  const curve = new T.CatmullRomCurve3(pts.map((q) => new T.Vector3(...q))), path = curve.getSpacedPoints(200); clear(take(s.tube(pts, 0.27, 'blood', { cast: false, seg: 120 })), 0.7, 0.16);
+  for (const [i, k] of [[74, 1], [103, 1], [131, 1]]) { const m = take(s.ball(0.1, 'violet', { cast: false, at: [path[i].x, path[i].y - 0.25 * k, path[i].z + 0.06] })); m.scale.set(1.9, 0.5, 1); } // nuclei of the thin wall cells
   const N = 15, cells = take(s.many(bloodCell(s, { r: 0.25 }).geometry, N, 'blood', { cast: false })), load = Array.from({ length: N }, (_, i) => (i / N > 0.5 ? 4 : 1)), U = Array.from({ length: N }, (_, i) => i / N);
   const M = 200, dots = take(s.many('ball', M, 'red', { r: 0.055, cast: false })), KIND = ['red', 'sky', '#55565a'], G = []; // oxygen, nitrogen, carbon dioxide
   const inside = (g) => { do { g.v.set(rand.range(-1, 1), rand.range(-1, 1), rand.range(-1, 1)); } while (g.v.lengthSq() > 0.9); g.v.multiplyScalar(1.4); return g; };
@@ -171,9 +190,13 @@ const LIGHT = [['red', 1.9, 0.018, 1.4], ['green', 3, 0.27, 28], ['blue', 4.6, 0
 
 function skin(s) {
   const { p, THREE: T } = s, { root, take } = own(s), TOP = 1.2, W = 7, D = 2.8, R = 1, BINS = 10, B = 0.4, rand = s.rng(31);
-  take(s.box(W, 4.2, D, 'skin', { at: [0, TOP - 2.12, -D / 2], rough: 0.95 })); take(s.box(W, 0.55, D + 0.02, 'fat', { at: [0, -3.2, -D / 2] }));
+  // Skin in layers: the thin outer skin, the tough layer woven from fibres, and fat below, in lumps.
+  const weave = (m, ...k) => { if (!s.low) { const X = s.TSL, P = X.positionGeometry; m.material = m.material.clone(); m.material.colorNode = X.materialColor.mul(X.mx_noise_float(P.mul(X.vec3(...k)).add(X.vec3(0, X.sin(P.x.mul(2.2)).mul(k[1] * 0.12), 0))).mul(0.17).add(X.mx_noise_float(P.mul(X.vec3(k[1] * 0.7, k[1], k[2]))).mul(0.08)).add(1)); } return m; };
+  take(weave(s.box(W, 4.2, D, '#e2ab90', { at: [0, TOP - 2.14, -D / 2], rough: 0.85, r: 0.01 }), 1.3, 9, 9)); take(weave(s.box(W + 0.012, 0.13, D + 0.012, '#c78a68', { at: [0, TOP - 0.09, -D / 2], rough: 0.8, r: 0.01 }), 5, 14, 9));
+  take(s.box(W, 0.6, D - 0.1, '#e8c25f', { at: [0, -3.2, -D / 2 - 0.05] })); const lumps = take(s.many('ball', 64, 'fat', { r: 0.3, cast: false, rough: 0.35 })), pack = s.rng(12);
+  for (let i = 0; i < 64; i++) { const row = i % 2, side = i > 47; lumps.at(i, side ? (i % 4 < 2 ? -1 : 1) * (W / 2 - 0.13) : -W / 2 + 0.2 + Math.floor(i / 2) * 0.287 + pack.range(-0.11, 0.11), -3.02 - row * 0.33 + pack.range(-0.1, 0.06), side ? -0.3 - (Math.floor((i - 48) / 4) + row * 0.5) * 0.62 : -0.14, pack.range(0.55, 1.05)); } lumps.done();
   const face = take(s.surface(56, 2, W, D, 'skin', { paint: true })); face.position.set(0, TOP, -D / 2);
-  const vein = take(s.group(s.cyl(R, D + 0.12, '#5e1722', { rot: [Math.PI / 2, 0, 0], at: [0, 0, -D / 2 + 0.05] }), s.ring(R, 0.06, 'pink', { at: [0, 0, 0.1] })));
+  const vein = take(s.group(s.cyl(R, D + 0.12, '#5e1722', { rot: [Math.PI / 2, 0, 0], at: [0, 0, -D / 2 + 0.05] }), s.lathe([[R - 0.02, 0], [R + 0.1, 0], [R + 0.13, 0.06], [R + 0.1, 0.12], [R + 0.01, 0.13], [R - 0.03, 0.09], [R - 0.02, 0]], '#d58a86', { rot: [Math.PI / 2, 0, 0], seg: 72, rough: 0.45 }), s.ring(R + 0.105, 0.03, 'muscle', { at: [0, 0, 0.1] })));
   const drops = take(s.many(bloodCell(s, { r: 0.13 }).geometry, 34, '#7d1f2b', { cast: false })), spots = Array.from({ length: 34 }, () => { const a = rand() * 6.28, r = Math.sqrt(rand()) * 0.82; return [Math.cos(a) * r, Math.sin(a) * r, rand() * 6]; }), q = new T.Quaternion(), e = new T.Euler();
   const cards = [-1, 1].map((k) => take(s.box(2.75, 0.05, D + 0.5, 'white', { at: [k * 2.0, TOP + 0.09, -D / 2 + 0.1] }))); cards.push(...[0, 1].map((k) => take(s.box(1.3, 0.05, 0.35, 'white', { at: [0, TOP + 0.09, k ? 0.15 : -D - 0.0] }))));
   const back = LIGHT.map(() => new Float64Array(BINS)), sent = LIGHT.map(() => new Float64Array(BINS));

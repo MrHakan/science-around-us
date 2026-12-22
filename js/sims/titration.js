@@ -251,15 +251,18 @@ function blood(s, cell) {
   return {
     root,
     start() { wide = false; A = input = fixed = min = fast = 0; co2 = 40; vent = 1; data = []; cell.root.visible = true; cell.show(count(), { from, tone: '#5d86c9', second: '#3a3a3c', instant: true }); },
-    lemon() { input += 3; rate = 0.25; wide = false; }, sprint() { input += 11; rate = 6; wide = false; }, wait() { fixed += 5; fast = 1440; wide = true; },
+    lemon() { input += 3; rate = 0.25; wide = false; }, sprint() { input += 11; rate = 6; wide = false; }, wait() { fixed += 6; fast = 1440; wide = true; data = []; },
     chart(ctx, w, h, c) {
       const span = wide ? 1500 : 90, t0 = Math.max(0, min - span), m = axes(ctx, w, h, c, { xmin: t0, xmax: t0 + span, ymin: 7.1, ymax: 7.7, ticks: [7.1, 7.4, 7.7], x: wide ? 'one day →' : `minutes, ${fmt(t0)} to ${fmt(t0 + span)} →`, series: [] });
       ctx.globalAlpha = 0.18; ctx.fillStyle = c.good; ctx.fillRect(m.mx(t0), m.my(7.45), m.mx(t0 + span) - m.mx(t0), m.my(7.35) - m.my(7.45)); ctx.globalAlpha = 1; label(ctx, 'healthy: 7.35 to 7.45', w - 20, m.my(7.45) - 5, { color: c.good, size: 11, align: 'right' });
       ctx.strokeStyle = c.hot; ctx.lineWidth = 2.6; ctx.beginPath(); data.filter((d) => d[0] >= t0).forEach((d, i) => ctx[i ? 'lineTo' : 'moveTo'](m.mx(d[0]), m.my(clamp(d[1], 7.1, 7.7)))); ctx.stroke(); spot(ctx, m.mx(min), m.my(clamp(pH, 7.1, 7.7)), c.hot);
+      if (wide) { // the store of bicarbonate over the day, on a scale of its own
+        const y = (b) => m.my(7.12 + ((b - 16) / 10) * 0.24); ctx.strokeStyle = c.cold; ctx.lineWidth = 2.4; ctx.beginPath(); data.filter((d) => d[0] >= t0).forEach((d, i) => ctx[i ? 'lineTo' : 'moveTo'](m.mx(d[0]), y(d[2]))); ctx.stroke(); spot(ctx, m.mx(min), y(HCO()), c.cold); label(ctx, `bicarbonate: ${fmt(HCO(), 0)} mmol per litre`, w - 20, m.my(7.12) - 2, { color: c.cold, size: 12, align: 'right' });
+      }
     },
     update(dt, t) {
       const real = fast > 0 ? Math.min(fast, dt * 150) : dt * 3, n = 8; if (fast > 0) fast -= real; for (let i = 0; i < n; i++) step(real / n); pH = ph(); // three minutes per second
-      if (!data.length || min - data[data.length - 1][0] > (fast > 0 ? 4 : 0.25)) { data.push([min, pH]); if (data.length > 900) data.shift(); }
+      if (!data.length || min - data[data.length - 1][0] > (fast > 0 ? 4 : 0.25)) { data.push([min, pH, HCO()]); if (data.length > 900) data.shift(); }
       phase += dt * (1.6 * clamp(vent, 0, 2.4)); const swell = p.breath === 'held' ? 0.03 : 0.028 * Math.sin(phase) * (0.7 + 0.5 * vent); for (const k of ['rightUpper', 'rightMiddle', 'rightLower', 'leftUpper', 'leftLower']) { const m = lungs[0].parts?.[k]; if (m) m.scale.setScalar(1 + swell); }
       W.forEach((o, i) => { o.f += dt * 0.5; if (o.f > 1) o.f -= 1; if (vent < 0.1 || i > 11 * vent * (co2 / 40)) { puffs.hide(i); return; } puffs.at(i, X + Math.cos(o.a) * (0.06 + o.f * 0.4), Y + 1.9 + o.f * 1.05, Math.sin(o.a) * (0.05 + o.f * 0.25), 0.6 + o.f * 0.5); }); puffs.done();
       urine.visible = true; const u = 0.35 + clamp((24 - HCO()) * 0.06, 0, 0.6); urine.set([X + 0.62, Y - 1.0, 0.3], [X + 0.62 + u, Y - 1.0 - u * 0.75, 0.45]);

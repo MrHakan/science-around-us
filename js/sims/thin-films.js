@@ -77,10 +77,18 @@ export default {
 function bubble(s) {
   const { p, THREE } = s, root = s.add(s.group()), rand = s.rng(5), R = 1.6, C = new THREE.Vector3(0.95, 2.25, 0), WAY = 8;
   const table = new Float32Array(480 * 3); for (let i = 0; i < 480; i++) table.set(rgb((l) => film(l, i * WAY) / 0.079), i * 3);
-  root.add(s.box(8.6, 5, 0.12, '#1c222b', { r: 0.05, at: [0.2, 2.5, -2.1], cast: false }));
-  const kid = person(s, { h: 2.1, shirt: 'yellow' }); kid.position.set(-2.6, 0, 0); kid.rotation.y = Math.PI / 2; kid.pose({ rArm: [-1.25, 0, 0.1], rFore: [-0.75, 0, 0] }); root.add(kid);
-  const wand = s.group(s.ring(0.17, 0.02, 'red', { rot: [0, Math.PI / 2, 0], at: [0, 0.2, 0] }), s.cyl(0.02, 0.42, 'red', { at: [0, -0.2, 0] })); wand.position.set(-1.9, 1.98, 0.24); wand.rotation.z = -0.15; root.add(wand);
-  const skin = (r, nx, ny) => { const g = new THREE.SphereGeometry(r, nx, ny); g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count * 3), 3)); const m = s.mesh(g, '#ffffff', { plain: true, opacity: 0.94, vertexColors: true }); root.add(m); return m; };
+  // A dark curtain on a rail, so that the faint colours stand out.
+  const drape = new THREE.PlaneGeometry(8.8, 4.95, 200, 6), dp = drape.attributes.position; for (let i = 0; i < dp.count; i++) { const x = dp.getX(i), low = 0.5 - dp.getY(i) / 4.95; dp.setZ(i, (0.1 + 0.06 * low) * Math.sin(x * 8.5 + 0.7 * Math.sin(x * 1.7)) + 0.03 * Math.sin(x * 21)); } drape.computeVertexNormals();
+  root.add(s.mesh(drape, '#262c37', { at: [0.2, 2.5, -2.1], tex: 'fabric', texSize: 0.6, cast: false }), s.cyl(0.045, 9.2, 'steel', { at: [0.2, 5.03, -2.1], rot: [0, 0, Math.PI / 2] }), ...[-1, 1].flatMap((k) => [s.ball(0.085, 'steel', { at: [0.2 + k * 4.62, 5.03, -2.1] }), s.cyl(0.05, 5, 'steel', { at: [0.2 + k * 4.5, 2.5, -2.1] }), s.cyl(0.32, 0.06, 'black', { at: [0.2 + k * 4.5, 0.03, -2.1] })]), s.box(9.8, 0.1, 5, 'planks', { at: [0.2, -0.055, -0.2] }));
+  const kid = person(s, { h: 1.95, shirt: 'yellow', child: true }); kid.position.set(-2.6, 0, 0); kid.rotation.y = Math.PI / 2; kid.pose({ rArm: [-1.3, 0, 0.12], rFore: [-1.0, 0, 0.25], lArm: [-0.35, 0, 0.12], lFore: [-0.9, 0, 0], head: [-0.05, 0, 0] }); root.add(kid);
+  // The wand in the hand of the child, and a tub of soapy water on the floor.
+  const wand = s.group(s.ring(0.16, 0.018, 'red', { rot: [0, Math.PI / 2, 0], at: [0, 0.36, 0] }), ...Array.from({ length: 12 }, (_, i) => s.ball(0.012, 'red', { at: [0, 0.36 + 0.18 * Math.sin((i * Math.PI) / 6), 0.18 * Math.cos((i * Math.PI) / 6)] })), s.cyl(0.017, 0.42, 'red', { at: [0, 0, 0] })); kid.updateMatrixWorld(true); kid.joints.rFore.localToWorld(wand.position.set(0.0, -0.27, 0.025)); wand.rotation.z = -0.12; root.add(wand);
+  root.add(s.lathe([[0, 0.02], [0.3, 0.02], [0.4, 0.42], [0.44, 0.43], [0.44, 0.4], [0.33, 0], [0, 0]].reverse(), 'teal', { at: [-3.2, 0, 1], rough: 0.4 }), s.disc(0.375, 'water', { at: [-3.2, 0.34, 1], rough: 0.1 }), ...[[0.12, 0.1, 0.09], [-0.1, 0.05, 0.12], [0.02, -0.16, 0.08], [-0.2, -0.12, 0.07], [0.22, -0.05, 0.06]].map(([x, z, r]) => s.ball(r, 'foam', { at: [-3.2 + x, 0.35, 1 + z], opacity: 0.6, rough: 0.1, cast: false })));
+  const skin = (r, nx, ny) => { const g = new THREE.SphereGeometry(r, nx, ny); g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count * 3), 3)); const m = s.mesh(g, '#ffffff', { plain: true, opacity: 0.94, vertexColors: true }); root.add(m);
+    // Clearer where you look straight through, fuller towards the rim, with the bright image of a window near the top.
+    if (!s.low) { m.material = m.material.clone(); const T = THREE.TSL, face = T.abs(T.dot(T.normalView, T.positionViewDirection)); m.material.opacityNode = T.mix(0.98, 0.74, T.pow(face, 1.6)); }
+    for (const [x, y, w, o] of [[-0.42, 0.5, 0.26, 0.85], [0.4, -0.52, 0.16, 0.4]]) { const pane = s.mesh(new THREE.SphereGeometry(r * 1.004, 12, 8, Math.PI / 2 - w, w * 2, Math.PI / 2 - w * 1.2, w * 2.4), 'white', { plain: true, opacity: o, cast: false }); pane.rotation.set(-y, x, 0); m.add(pane); }
+    return m; };
   const big = skin(R, 72, 54), kids = [[-0.9, 3.7, 0.4, 0.3], [2.9, 3.9, -0.6, 0.36], [3.2, 1.3, 0.5, 0.24], [-0.7, 2.6, 0.7, 0.17], [2.7, 2.7, 0.9, 0.15]].map(([x, y, z, r]) => { const m = skin(r, 20, 14); m.home = new THREE.Vector3(x, y, z); m.t = rand.range(260, 700); return m; });
   const drops = s.many('ball', 60, 'water', { r: 0.035 }), D = Array.from({ length: 60 }, () => ({ q: new THREE.Vector3(), v: new THREE.Vector3() })); root.add(drops.mesh);
   const view = new THREE.Vector3(), n = new THREE.Vector3(), v = new THREE.Vector3(); let age = 0, end = 17, run = false, burst = 0, tick = 1, clock = 0, centre = 420;
@@ -146,22 +154,27 @@ function slab(s) {
 
 function butterfly(s) {
   const { p, THREE } = s, root = s.add(s.group()), G = s.group(); root.visible = false;
-  const perch = leaf(s, { size: 3.2 }); perch.rotation.set(0, 2.5, 0); perch.position.set(1.7, 0.25, -1); root.add(perch, G); G.position.y = 1;
-  const smooth = (pts) => new THREE.CatmullRomCurve3(pts.map(([x, y]) => new THREE.Vector3(x, y, 0)), true, 'catmullrom', 0.6).getPoints(60).map((q) => [q.x, q.y]);
-  const FORE = smooth([[0.05, 0.12], [0.6, 0.85], [1.5, 1.62], [2.3, 1.78], [2.42, 1.4], [2.02, 0.7], [1.72, 0.05], [0.9, -0.12], [0.05, -0.1]]), HIND = smooth([[0.05, 0.05], [0.9, 0.02], [1.7, -0.12], [2.0, -0.72], [1.75, -1.4], [1.1, -1.75], [0.5, -1.45], [0.12, -0.6]]);
+  const perch = leaf(s, { size: 6.4 }); perch.rotation.set(0.05, 2.75, 0.04); perch.position.set(3, 0.42, 1.0); root.add(perch, G, s.tube([[3, 0.42, 1], [3.5, 0.2, 1.25], [3.9, 0.05, 1.6]], 0.06, 'leaf')); G.position.y = 1.12;
+  const smooth = (pts) => new THREE.CatmullRomCurve3(pts.map(([x, y]) => new THREE.Vector3(x, y, 0)), true, 'catmullrom', 0.6).getPoints(90).map((q) => [q.x, q.y]);
+  // The edge is lightly scalloped, and every layer of a wing is bent in the same way: arched along its length, low at the hem.
+  const scallop = (o, [cx, cy], n) => o.map(([x, y]) => { const a = Math.atan2(y - cy, x - cx), far = Math.max(0, Math.min(1, (Math.hypot(x, y) - 1) / 0.8)), k = 1 - 0.028 * far * (0.5 + 0.5 * Math.cos(a * n)); return [cx + (x - cx) * k, cy + (y - cy) * k]; }), arch = (x, y) => 0.13 * Math.sin(Math.min(1, x / 2.5) * Math.PI) - 0.035 * (x * x + y * y) / 3;
+  const FORE = scallop(smooth([[0.05, 0.12], [0.6, 0.85], [1.5, 1.62], [2.3, 1.78], [2.42, 1.4], [2.02, 0.7], [1.72, 0.05], [0.9, -0.12], [0.05, -0.1]]), [1.05, 0.62], 13), HIND = scallop(smooth([[0.05, 0.05], [0.9, 0.02], [1.7, -0.12], [2.0, -0.72], [1.75, -1.4], [1.1, -1.75], [0.5, -1.45], [0.12, -0.6]]), [0.85, -0.75], 15);
   const inner = (o, [cx, cy], k) => o.map(([x, y]) => [cx + (x - cx) * k, cy + (y - cy) * k]);
-  const shine = s.mat('#ffffff', { rough: 0.5, key: 1 }).clone(), wings = [1, -1].map((m) => {
-    const h = s.group(), w = s.group(), add = (o, y, name, dep = 0.012) => { const q = s.extrude(o, dep, name, { rot: [-Math.PI / 2, 0, 0], side: 'double' }); q.position.y = y; w.add(q); return q; };
-    for (const [o, c, lift] of [[HIND, [0.85, -0.75], 0], [FORE, [1.05, 0.62], 0.03]]) { add(o, lift, 'ink', 0.02); add(inner(o, c, 0.8), lift + 0.016, shine); add(inner(o, c, 0.97), lift - 0.016, 'brown'); }
-    for (const [x, y] of [[2.12, 1.52], [2.2, 1.25], [2.02, 0.95], [1.86, 0.62]]) w.add(s.cyl(0.045, 0.02, 'white', { at: [x, 0.045, -y], cast: false }));
-    for (const [x, y] of [[0.95, -0.85], [1.35, -1.0], [1.2, 0.45]]) w.add(s.cyl(0.13, 0.012, 'yellow', { at: [x, -0.03, -y], cast: false }), s.cyl(0.07, 0.014, 'black', { at: [x, -0.034, -y], cast: false }));
-    for (const [x, y, x2, y2] of [[0.2, 0.15, 1.95, 1.4], [0.2, 0.1, 1.85, 0.8], [0.2, 0.02, 1.6, 0.18], [0.2, -0.15, 1.65, -0.6], [0.2, -0.2, 1.45, -1.25], [0.18, -0.25, 0.85, -1.4]]) { const L = Math.hypot(x2 - x, y2 - y); w.add(s.box(L, 0.012, 0.022, 'ink', { at: [(x + x2) / 2, 0.036 + (y > 0 ? 0.016 : -0.012), -(y + y2) / 2], rot: [0, Math.atan2(y2 - y, x2 - x), 0], cast: false })); }
+  // Thin sheet of a wing: rings from the middle to the outline, so that it can bend.
+  const sheet = (o, [cx, cy], y, name) => { const R = s.low ? 4 : 9, n = o.length, P = [], I = []; for (let j = 0; j <= R; j++) for (const [x, z] of o) { const u = cx + ((x - cx) * j) / R, v = cy + ((z - cy) * j) / R; P.push(u, y + arch(u, v), -v); } for (let j = 0; j < R; j++) for (let i = 0; i < n; i++) { const a = j * n + i, b = j * n + ((i + 1) % n); I.push(a, a + n, b, b, a + n, b + n); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setIndex(I); g.computeVertexNormals(); return s.mesh(g, name, { side: 'double' }); };
+  const shine = s.mat('#ffffff', { rough: 0.5, key: 1, side: 'double' }).clone(), wings = [1, -1].map((m) => {
+    const h = s.group(), w = s.group(), on = (x, y, d) => [x, arch(x, y) + d, -y];
+    for (const [o, c, lift] of [[HIND, [0.85, -0.75], 0], [FORE, [1.05, 0.62], 0.03]]) w.add(sheet(o, c, lift, 'black'), sheet(inner(o, c, 0.8), c, lift + 0.012, shine), sheet(inner(o, c, 0.985), c, lift - 0.012, 'brown'));
+    for (const [x, y] of [[2.17, 1.6], [2.24, 1.36], [2.1, 1.08], [1.93, 0.78], [1.8, 0.45]]) w.add(s.ball(0.045, 'white', { at: on(x, y, 0.032), cast: false }));
+    for (const [x, y, r] of [[0.95, -0.85, 1], [1.35, -1.0, 0.8], [1.2, 0.45, 1], [1.62, 0.95, 0.75]]) w.add(...[[0.15, 'sand', 0], [0.12, 'black', 0.006], [0.05, 'yellow', 0.012]].map(([q, c, d]) => s.cyl(q * r, 0.012, c, { at: on(x, y, (y > 0 ? 0.004 : -0.026) - d), cast: false, r: 0 })));
+    for (const [x, y, x2, y2] of [[0.2, 0.15, 1.95, 1.4], [0.2, 0.1, 1.85, 0.8], [0.2, 0.02, 1.6, 0.18], [0.2, 0.17, 1.35, 1.25], [0.2, -0.12, 1.75, -0.4], [0.2, -0.15, 1.65, -0.8], [0.2, -0.2, 1.35, -1.3], [0.18, -0.25, 0.85, -1.45]]) w.add(s.loft(Array.from({ length: 6 }, (_, i) => { const u = i / 5; return { at: on(x + (x2 - x) * u, y + (y2 - y) * u + 0.1 * Math.sin(u * Math.PI) * (y > 0 ? 1 : -0.6), y > 0 ? 0.044 : 0.014), r: 0.014 - 0.008 * u }; }), 'black', { seg: 6, steps: 3, cast: false }));
     w.scale.x = m; h.add(w); G.add(h); h.side = m; return h;
   });
-  G.add(s.capsule(0.1, 0.5, 'ink', { rot: [Math.PI / 2, 0, 0], at: [0, 0.03, 0] }), s.capsule(0.08, 0.9, 'ink', { rot: [Math.PI / 2, 0, 0], at: [0, 0.02, 0.75] }), s.ball(0.12, 'ink', { at: [0, 0.05, -0.45] }), ...[-1, 1].map((m) => s.tube([[0.04 * m, 0.1, -0.5], [0.2 * m, 0.3, -0.9], [0.42 * m, 0.42, -1.3]], 0.012, 'ink')), ...[-1, 1].flatMap((m) => [-0.2, 0, 0.2].map((z) => s.cyl(0.015, 0.72, 'ink', { at: [m * 0.2, -0.3, z], rot: [0, 0, m * 0.5] }))));
+  // Body: a furry middle part, a jointed hind part, eyes, a rolled tongue, clubbed feelers and six bent legs that stand on the leaf.
+  G.add(s.loft([[-0.62, 0.03], [-0.5, 0.115], [-0.4, 0.09], [-0.3, 0.15], [-0.05, 0.17], [0.22, 0.12], [0.3, 0.085], ...Array.from({ length: 13 }, (_, i) => [0.38 + i * 0.075, (i % 2 ? 0.105 : 0.12) * (1 - (i / 13) ** 2.2 * 0.75)]), [1.38, 0.012]].map(([z, r]) => ({ at: [0, 0.03 - 0.05 * Math.max(0, z), z], r })), 'black', { seg: 20, steps: 3, rough: 0.95, tex: 'fabric', texSize: 0.3 }), ...[-1, 1].flatMap((m) => [s.ball(0.055, 'darkwood', { at: [m * 0.085, 0.06, -0.53], rough: 0.2, tex: false }), s.tube([[0.04 * m, 0.1, -0.56], [0.2 * m, 0.3, -0.9], [0.42 * m, 0.42, -1.3]], 0.011, 'black'), s.capsule(0.026, 0.11, 'black', { at: [0.45 * m, 0.435, -1.36], rot: [1.45, 0, 0.3 * m] }), ...[[-0.24, -0.42], [-0.02, 0.05], [0.18, 0.5]].map(([z, d]) => s.tube([[m * 0.08, -0.04, z], [m * 0.34, 0.02, z + d * 0.4], [m * 0.5, -0.32, z + d * 0.8], [m * 0.62, -0.62, z + d]], 0.017, 'black', { tension: 0.25 }))]), s.ring(0.05, 0.009, 'black', { at: [0, -0.06, -0.6], rot: [0, Math.PI / 2, 0], arc: 5 }));
   G.rotation.y = 0.35; const n0 = () => (p.liquid === 'air' ? 1 : 1.36), table = {}, hue = (o) => (table[o] ??= rgb((l) => shelves(l, o === 'air' ? 1 : 1.36) * 1.12 + 0.012)), base = new THREE.Color(), nrm = new THREE.Vector3(), look = new THREE.Vector3(), sunny = new THREE.Vector3(0.25, 1, 0.35).normalize(), q = new THREE.Quaternion();
   let a = 0.3; const tip = new THREE.Vector3();
-  s.anchor('wing', () => root.visible && wings[0].localToWorld(tip.set(1.25, 0.05, -0.55)).toArray()); s.anchor('border', () => root.visible && wings[0].localToWorld(tip.set(1.35, -0.05, 0.75)).toArray());
+  s.anchor('wing', () => root.visible && wings[0].localToWorld(tip.set(1.25, 0.16, -0.55)).toArray()); s.anchor('border', () => root.visible && wings[0].localToWorld(tip.set(1.35, 0.03, 0.75)).toArray());
   return {
     root, spectrum: () => ({ f: (l) => shelves(l, n0()), top: 1, note: 'sent back by the wing scales' }),
     refresh() { shine.color.setRGB(...hue(p.liquid)); s.read('a', p.liquid === 'air' ? 'Dry wing: blue' : 'Wet with alcohol: green'); s.read('b', p.liquid === 'air' ? 'In step for blue light' : 'In step for green light'); s.read('c', p.liquid === 'air' ? 'Most of the blue, little else' : 'A little green'); },
@@ -177,9 +190,9 @@ function butterfly(s) {
 
 function ridges(s) {
   const { p, THREE } = s, root = s.add(s.group()), U = 430, P = (SHELF + GAP) / U, D = 3, X = [-3, -1, 1, 3], TOP = 0.35 + PAIRS * P; root.visible = false;
-  root.add(s.box(9, 0.35, D, 'darkwood', { at: [0, 0.02, 0] }));
-  const slabs = s.many(new THREE.BoxGeometry(1, SHELF / U, D), X.length * PAIRS, 'fat', { opacity: 0.96 }); root.add(slabs.mesh);
-  const flat = new THREE.Quaternion(), yOf = (k) => TOP - (k + 0.5) * P; X.forEach((x, j) => { root.add(s.box(0.16, PAIRS * P, D, 'fat', { at: [x, 0.2 + (PAIRS * P) / 2, 0] })); for (let k = 0; k < PAIRS; k++) slabs.turn(j * PAIRS + k, x, yOf(k), 0, [0.55 + 0.075 * k, 1, 1], flat); }); slabs.done();
+  root.add(s.box(9, 0.35, D, '#4b3426', { at: [0, 0.02, 0], rough: 0.7 }));
+  const slabs = s.many(new THREE.BoxGeometry(1, SHELF / U, D), X.length * PAIRS, '#ecc77c', { rough: 0.3 }); root.add(slabs.mesh);
+  const flat = new THREE.Quaternion(), yOf = (k) => TOP - (k + 0.5) * P; X.forEach((x, j) => { root.add(s.box(0.16, PAIRS * P, D, '#e2b968', { rough: 0.35, at: [x, 0.2 + (PAIRS * P) / 2, 0] })); for (let k = 0; k < PAIRS; k++) slabs.turn(j * PAIRS + k, x, yOf(k), 0, [0.55 + 0.075 * k, 1, 1], flat); }); slabs.done();
   const pool = s.box(9, PAIRS * P + 0.35, D + 0.1, 'water', { at: [0, 0.2 + (PAIRS * P + 0.35) / 2, 0], opacity: 0.35, cast: false }); root.add(pool);
   const come = [-2.2, -1.2].map((x) => { const a = s.arrow('sun', { r: 0.06 }); a.set([x - 1.7, 6, 0.6], [x - 1.7, TOP + 0.4, 0.6]); root.add(a); return a; });
   // One reflected wave from each of six shelves, side by side; crests at the same height mean "in step".

@@ -2,7 +2,7 @@
 // law, the path of sunlight through the air, sunlight sinking into the sea, and the wave itself beside
 // things of its own size. Colours are computed: Planck sunlight → scattering or absorption → eye response.
 import { fmt, clamp } from '../kit.js';
-import { person, tree, house, vessel, table, fish, cup, bloodCell, virus, molecule, water } from '../sim/props.js';
+import { person, tree, house, vessel, table, fish, cup, bloodCell, virus, molecule, starfield, water } from '../sim/props.js';
 
 const NM = Array.from({ length: 37 }, (_, i) => 380 + i * 10);
 const SUN = NM.map((l) => ((500 / l) ** 5 * (Math.exp(2490 / 500) - 1)) / (Math.exp(2490 / l) - 1)); // 5778 K
@@ -100,8 +100,9 @@ function skyScene(s) {
   root.add(s.disc(R, 'grass', { rough: 0.95 }), s.cyl(R, 0.16, 'soil', { at: [0, -0.09, 0], seg: 64 }));
   const who = person(s, { h: 1.35, shirt: 'orange' }); who.position.set(0, 0, 0.5); who.rotation.y = Math.PI - 0.5; who.joints.head.rotation.x = -0.35;
   const home = house(s, { w: 1.2, h: 0.7, d: 0.9 }); home.position.set(2.6, 0, -1.7); home.rotation.y = -0.6;
-  const oak = tree(s, { h: 1.7 }); oak.position.set(-2.8, 0, -1.2);
-  root.add(who, home, oak);
+  root.add(who, home); for (const [x, z, h, kind, seed] of [[-2.8, -1.2, 1.7, 'round', 1], [-1.5, -3.3, 1.5, 'pine', 2], [-2.1, -3.0, 1.15, 'pine', 3], [3.7, -0.9, 1.3, 'round', 4], [0.9, -3.8, 1.2, 'round', 2]]) { const g = tree(s, { h, kind, seed }); g.position.set(x, 0, z); root.add(g); }
+  // A garden path from the door to the reader, and a hedge beside the house.
+  root.add(s.loft([[2.36, -1.3], [2.0, -0.7], [1.75, 0.1], [1.9, 1.1], [2.5, 2.4], [2.9, 3.4]].map(([x, z], i) => ({ at: [x, 0.0, z], r: [0.013, 0.16 + 0.02 * i] })), 'sand', { tex: 'sand', seg: 12 }), ...[0, 1, 2, 3].map((i) => s.blob(0.17, 'leaf', { seed: i + 2, bump: 0.2, squash: [1.1, 0.95, 0.9], at: [3.42 + i * 0.05, 0.13, -1.95 + i * 0.28] })));
   // The back half of the sky, seen from inside; every point gets the colour the person sees there.
   const g = new THREE.SphereGeometry(R, 44, 22, Math.PI, Math.PI, 0, Math.PI / 2);
   g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count * 3), 3));
@@ -177,10 +178,13 @@ function skyScene(s) {
 function pathScene(s) {
   const { p, THREE } = s, root = s.add(s.group()), rand = s.rng(9), R = 9, H = 1.35;
   // A slice of the round Earth with its layer of air, in front of black space.
-  const slice = (r0, r1, a, depth, name, o) => { const pts = []; for (let i = 0; i <= 40; i++) { const q = -a + (i / 20) * a; pts.push([r1 * Math.sin(q), r1 * Math.cos(q) - R]); } for (let i = 40; i >= 0; i--) { const q = -a + (i / 20) * a; pts.push([r0 * Math.sin(q), r0 * Math.cos(q) - R]); } root.add(s.extrude(pts, depth, name, o)); };
-  slice(R - 0.9, R - 0.12, 0.66, 2.4, 'soil', {}); slice(R - 0.12, R, 0.66, 2.4, 'grass', {});
-  slice(R, R + H * 0.5, 0.66, 2.36, 'sky', { opacity: 0.32, plain: true }); slice(R + H * 0.5, R + H, 0.66, 2.36, 'sky', { opacity: 0.16, plain: true });
-  root.add(s.box(12.6, 6, 0.1, '#0b1022', { plain: true, at: [-0.3, 1.2, -1.4] }));
+  const slice = (r0, r1, a, depth, name, o = {}) => { const pts = []; for (let i = 0; i <= 40; i++) { const q = -a + (i / 20) * a; pts.push([r1 * Math.sin(q), r1 * Math.cos(q) - R]); } for (let i = 40; i >= 0; i--) { const q = -a + (i / 20) * a; pts.push([r0 * Math.sin(q), r0 * Math.cos(q) - R]); } root.add(s.extrude(pts, depth, name, o)); };
+  slice(R - 7, R - 0.95, 0.8, 2.36, 'rock', { texSize: 2.6 }); slice(R - 0.95, R - 0.12, 0.8, 2.4, 'soil', {}); slice(R - 0.12, R, 0.8, 2.42, 'grass', {});
+  // Air thins out upwards: six shells, each paler than the one below.
+  for (let k = 0; k < 6; k++) slice(R + (H * k) / 6, R + (H * (k + 1)) / 6, 0.8, 0.8, '#6fb1ea', { opacity: 0.46 * 0.64 ** k, plain: true, at: [0, 0, -0.78] }); // behind the people and houses, so that these stay clear
+  root.add(s.ball(70, '#0b1022', { side: 'back', plain: true, cast: false }), starfield(s, { n: 420, r: 45, size: 0.16 }));
+  // Small things to stand on the round ground: q is the angle from the top.
+  const plant = (o, q, z) => { o.position.set(R * Math.sin(q), R * Math.cos(q) - R - 0.01, z); o.rotation.z = -q; root.add(o); }; plant(house(s, { w: 0.62, h: 0.42, d: 0.5 }), 0.25, 0.1); [[0.14, -0.1, 0.6, 1], [0.35, 0.3, 0.62, 2], [0.42, -0.1, 0.5, 3], [0.5, 0.5, 0.55, 4], [-0.24, -0.2, 0.36, 2], [-0.5, 0.2, 0.42, 3], [-0.56, -0.1, 0.5, 1]].forEach(([q, z, h, seed]) => plant(tree(s, { h, seed }), q, z));
   const who = person(s, { h: 0.68, shirt: 'orange' }); who.rotation.y = -Math.PI / 2; who.position.z = 0.1; root.add(who);
   const SEG = 26, beam = s.many(new THREE.CylinderGeometry(0.13, 0.13, 1, 14), SEG + 8, 'white', { plain: true, opacity: 0.98 }); root.add(beam.mesh); beam.mesh.renderOrder = 6;
   const N = 120, dots = s.many('ball', N, 'white', { r: 0.05, cast: false, plain: true, opacity: 0.98 }); root.add(dots.mesh); dots.mesh.renderOrder = 7;
@@ -232,7 +236,9 @@ function seaScene(s) {
   root.visible = false;
   const sea = water(s, { w: 5.6, d: 2.8, h: H, opacity: 0.5 }); sea.position.x = -0.5; root.add(sea);
   sea.traverse((o) => { if (o.material) o.material = o.material.clone(); });
-  root.add(s.box(5.7, 0.16, 2.9, 'sand', { at: [-0.5, -H - 0.11, 0] }));
+  root.add(s.box(5.7, 0.16, 2.9, 'sand', { at: [-0.5, -H - 0.11, 0], tex: 'sand' }));
+  // Stones and weeds on the sea floor.
+  root.add(...[[1.7, -0.75, 0.3, 3], [1.25, -0.95, 0.2, 5], [2.0, -0.3, 0.17, 7], [-3.0, 0.9, 0.16, 9]].map(([x, z, r, seed]) => s.blob(r, 'rock', { seed, bump: 0.28, squash: [1.2, 0.75, 1], at: [x, -H + r * 0.3, z] })), ...[[1.45, -0.7, 0.9], [1.6, -1.0, 1.15], [1.9, -0.9, 0.75], [0.95, -1.05, 0.7]].map(([x, z, h], i) => s.tube([0, 0.25, 0.5, 0.75, 1].map((u) => [x + 0.07 * Math.sin(u * 7 + i), -H - 0.02 + u * h, z + 0.05 * Math.cos(u * 6 + i)]), 0.03, 'leaf')));
   for (let i = 0; i <= 4; i++) { const y = -i * 5 * M; root.add(s.box(0.16, 0.02, 0.02, 'ink', { at: [2.4, y, 1.42] })); s.label(i ? `${i * 5} m` : 'surface', () => root.visible && [2.45, y, 1.42], { side: 'right', plain: true }); }
   const late = s.group(); late.renderOrder = 6; root.add(late); // drawn after the water, so its tint does not count twice
   // Five shafts of sunlight at the back: the width shows how much of each colour is left.
@@ -243,9 +249,13 @@ function seaScene(s) {
   // A white plate and a red fish on a line.
   const plate = s.cyl(0.42, 0.05, '#ffffff', { plain: true, seg: 48 }); plate.material = plate.material.clone(); plate.material.transparent = true;
   const red = fish(s, { size: 0.85, name: '#d32a1e' }), skin = s.mat('#d32a1e', { plain: true }).clone(); skin.transparent = true; red.children.slice(0, 3).forEach((o) => o.traverse((k) => { if (k.isMesh) k.material = skin; }));
-  const line = s.cyl(0.012, 1, 'ink', { seg: 6 }); red.renderOrder = 6; late.add(plate, red); root.add(line, s.box(0.5, 0.1, 0.24, 'wood', { at: [1.05, 0.1, 0.55] }));
+  const dinghy = s.group(s.group(s.ring(0.34, 0.085, 'orange', { rough: 0.4 }), s.disc(0.33, 'black', { rot: [0, 0, 0], at: [0, 0, -0.03], side: 'double' })), ...[-0.13, 0.17].map((x) => s.capsule(0.045, 0.34, 'orange', { at: [x, 0.03, 0], rot: [Math.PI / 2, 0, 0], rough: 0.4 })), s.tube([[-0.42, 0.1, 0.1], [-0.1, 0.13, 0.4], [0.05, 0.05, 0.62]], 0.012, 'wood', { seg: 8 })); dinghy.children[0].rotation.x = -Math.PI / 2;
+  const line = s.cyl(0.012, 1, 'black', { seg: 6 }); red.renderOrder = 6; late.add(plate, red); root.add(line, dinghy);
+  // A rubber dinghy holds the line.
+  dinghy.children[0].scale.set(1.15, 0.72, 1); dinghy.position.set(1.02, 0.07, 0.55);
   // The glass of water on dry land.
-  root.add(table(s, { w: 1.7, d: 1.5, y: 0, legs: 0 }).translateX(3.95).translateZ(0.2), s.box(0.5, 4.5, 0.5, 'stone', { at: [3.95, -2.4, 0.2] }));
+  root.add(table(s, { w: 1.25, d: 1.1, h: 0.07, y: 0, legs: 0.45 }).translateX(3.95).translateZ(0.2), s.box(1.76, 0.14, 1.9, 'concrete', { at: [3.95, -0.59, 0.1] }), s.box(1.66, 4.0, 1.8, 'stone', { at: [3.95, -2.66, 0.1], tex: 'stone' })); // a quay of stone
+
   const glass = vessel(s, { kind: 'glass', r: 0.3, h: 0.85, level: 0.8, liquid: 'white' }); glass.position.set(3.85, 0, 0.35); root.add(glass);
   glass.liquid.material.opacity = 0.2;
   const lemon = s.ball(0.17, 'yellow', { at: [3.75, 0.17, -0.25] }); lemon.scale.set(1.25, 1, 1); root.add(lemon);

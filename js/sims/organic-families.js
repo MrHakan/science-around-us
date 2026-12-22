@@ -300,7 +300,7 @@ function scents(s) {
     },
     chart(ctx, w, h, c) {
       // A shelf of eight: which partners give which smell.
-      const cols = ['methyl', 'ethyl', 'isoamyl', 'octyl'], heads = ['methanol', 'ethanol', 'isoamyl alcohol', 'octanol'], x0 = 92, cw = (w - x0 - 16) / 4, rh = (h - 34) / 2; heads.forEach((q, i) => label(ctx, q, x0 + (i + 0.5) * cw, 18, { color: cols[i] === p.alcohol ? c.ink : c.muted, size: 11.5, align: 'center' }));
+      const cols = ['methyl', 'ethyl', 'isoamyl', 'octyl'], heads = ['methanol', 'ethanol', 'isoamyl alcohol', 'octanol'], x0 = 92, cw = (w - x0 - 16) / 4, rh = (h - 34) / 2; heads.forEach((q, i) => label(ctx, w < 460 ? q.split(' ')[0] : q, x0 + (i + 0.5) * cw, 18, { color: cols[i] === p.alcohol ? c.ink : c.muted, size: w < 460 ? 10.5 : 11.5, align: 'center' }));
       ['acetic', 'butyric'].forEach((a, r) => { label(ctx, `${a} acid`, x0 - 10, 28 + (r + 0.5) * rh + 4, { color: a === p.acid ? c.ink : c.muted, size: 11.5, align: 'right' }); cols.forEach((b, i) => { const on = a === p.acid && b === p.alcohol, x = x0 + i * cw + 3, y = 28 + r * rh + 3; ctx.fillStyle = on ? c.accent : c.rule; ctx.globalAlpha = on ? 1 : 0.45; ctx.beginPath(); ctx.roundRect(x, y, cw - 6, rh - 6, 6); ctx.fill(); ctx.globalAlpha = 1; label(ctx, cw < 118 ? SCENT[a][b][1].replace(' remover', '') : SCENT[a][b][1], x + cw / 2 - 3, y + rh / 2 + 1, { color: on ? c.panel : c.ink, size: w < 420 ? 9.5 : 12, align: 'center' }); }); });
     },
   };
@@ -352,7 +352,7 @@ function fats(s) {
     chart(ctx, w, h, c) {
       const tone = { butter: c.warn, coconut: c.muted, olive: c.good }, { mx, my } = plot(ctx, { x: 58, y: 12, w: w - 82, h: h - 38, xmin: -20, xmax: 60, ymin: 0, ymax: 100, grid: 4, c, series: [...Object.entries(FATS).map(([k, f]) => ({ data: f.solid, color: tone[k], width: k === p.fat && !p.hydro ? 3.2 : 1.5 })), ...(p.hydro ? [{ data: HARD, color: c.accent, width: 3.2 }] : []), { data: [[p.temp, 0], [p.temp, 100]], color: c.ink, width: 1.2, dash: [3, 4] }] });
       label(ctx, 'all solid', 52, my(100) + 5, { color: c.muted, size: 11, align: 'right' }); label(ctx, 'all liquid', 52, my(0) + 3, { color: c.muted, size: 11, align: 'right' }); label(ctx, '−20 °C', mx(-20), h - 9, { color: c.muted, size: 11 }); label(ctx, '60 °C', mx(60), h - 9, { color: c.muted, size: 11, align: 'right' });
-      label(ctx, 'olive oil', mx(-5), my(40) + 4, { color: tone.olive, size: 12 }); label(ctx, 'butter', mx(27) + 4, my(12) - 4, { color: tone.butter, size: 12 }); label(ctx, 'coconut fat', mx(16) + 8, my(70), { color: tone.coconut, size: 12 }); if (p.hydro) label(ctx, 'hydrogen added', mx(46), my(94), { color: c.accent, size: 12 });
+      label(ctx, 'olive oil', mx(-5), my(40) + 4, { color: tone.olive, size: 12 }); label(ctx, 'butter', mx(27) + 4, my(12) - 4, { color: tone.butter, size: 12 }); label(ctx, 'coconut fat', mx(16) + 8, my(70), { color: tone.coconut, size: 12 }); if (p.hydro) label(ctx, 'hydrogen added', mx(50), my(58), { color: c.accent, size: 12, align: 'right' });
       ctx.fillStyle = c.accent; ctx.beginPath(); ctx.arc(mx(p.temp), my(solidShare(p.fat, p.temp, p.hydro)), 5.5, 0, 7); ctx.fill();
     },
   };

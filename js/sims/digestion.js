@@ -1,7 +1,10 @@
 // Three models: a meal of chain molecules travelling through a see-through gut (one chain = one gram,
 // real transit times on a squeezed clock), the finger-like villi that catch single sugars, and the
 // stomach wall, where acid from above meets bicarbonate from below inside a layer of mucus.
-import { fmt, clamp, lerp } from '../kit.js';
+import { fmt, clamp } from '../kit.js';
+import { organ } from '../sim/props.js';
+import { rimmed } from '../sim/surfaces.js';
+import { wobble } from '../sim/shapes.js';
 
 // The slider runs evenly along the journey; the clock does not. [slider %, hours after the meal]
 const CLOCK = [[0, 0], [8, 0.02], [12, 0.03], [36, 3], [72, 7], [100, 30]];
@@ -18,7 +21,7 @@ export default {
   camera: { under: true },
   views: {
     home: { from: [2.2, 3.6, 13.4], at: [0, 2.75, 0], tall: true },
-    mouth: { from: [1.7, 5.5, 3.9], at: [0.05, 5.15, 0.1], tall: true },
+    mouth: { from: [3.1, 5.5, 3.3], at: [0.1, 5.1, 0.2], tall: true },
     belly: { from: [1.5, 3, 7], at: [0.15, 2.85, 0], tall: true },
     small: { from: [0.8, 1.7, 5.4], at: [0, 1.25, 0], tall: true },
     large: { from: [1.2, 1.6, 7], at: [0.1, 1.15, 0], tall: true },
@@ -59,45 +62,66 @@ export default {
   },
 };
 
+const VEIN = '#5b7ba6';
+/** Living tissue under the microscope: rounded cells side by side. scale: cells per unit on each axis; a small number draws them out into fibres. */
+function living(s, m, scale, depth) {
+  if (s.low) return m;
+  const X = s.TSL, d = X.mx_worley_noise_float(X.positionGeometry.mul(X.vec3(...scale))).toVar();
+  m.material = m.material.clone(); m.material.colorNode = X.materialColor.mul(X.float(1 + depth * 0.4).sub(d.mul(depth)));
+  return m;
+}
+/** Turns a skin into tinted glass: clear where you look straight through it, denser towards its edges. */
+const clear = (m, rim, opacity) => { m.material = m.material.clone(); Object.assign(m.material, { side: 0, transparent: true, depthWrite: false, opacity }); rimmed(m.material, rim); m.castShadow = m.receiveShadow = false; return m; };
 const own = (s) => { const root = s.add(s.group()); return { root, take: (m) => { root.add(m.mesh || m); return m; } }; };
 
 // ---------- 1. the whole gut ----------
 
+// The organs are scans of one body, so its own millimetres are used: 1 unit = 130 mm, y = 757 mm is the bottom.
+const MM = 1 / 130, body = (x, y, z) => [x * MM, (y - 757) * MM - 0.45, (z - 100) * MM];
+// Middle line of the small intestine of that body, 3.3 metres in steps of 15 mm: [x + 130, y − 750, z], two digits each, base 36.
+const SMALL = '3490462x8s3z2n8v3o2d8p3g288c3a257x38257i3829753c2k6y3j2x6u3p3a6y3t3m753v3p7j3y417p3v4f7n3w4c7c3u4l713t4y753q5b7a3o5p7f3r637e3u627a3z5q76425f70495d6s4j5m6p495z6s43676t3t626n3z5s6d435f6f46526e4c4o6j4g4e6k4q4a6o4u4i6c4r4o674h4f664n4c6h4x48694s4b5w4n4n5r4j4u5l49585h4a5m5h485y5o436b5q3y6f5t3v655i3v5x563y5v4v3y5x4x3x5n4q465d4o4g534u4l4t534n4g4x4q424u4r3p4x4u3o554s41504t4b4t4p4n4v4n50504i5d4x4c5n4z465q5d475j5m48575q4g4z614h5d604c4z5x4h4n5s4m4a5k4l405d4o3p594u3a5c4s2w594u325g4q3g5l4r3r5t4m3n5p4o3j634o3d6d4q30694m2r6h4l2f6p4l2l6u4j306w4n3c6q4n3k6e4o3n604o39654r2v664o2h654m236a4i1r6b4g1z6d4k216p4b1v6y421m733r1o713t1l6o3r1g6a3l1l613t1w5w40255r4a2h5n4f2o5c4n2j5a4h2a5c461z573x1p4z3q1s4r3q214x3y2c4y482e4t472b4m462k4h4h2i4b4d2f4a4e2q4k4h314o4m3c4q4r374j4n3j4b4l3x4g4n3o4i4p3y4i4o4b4e4n4e494n4d484o4q4f4o514h4g554j4f514b4g4v3x4g51414e5e42475r4442654a40684e3z6441455z3o415q3d405h314555364b5f33435r383y5l3i425d3947523e4e4o3i4i4b3f4k4m3l4i4l3i4i463j4j3s3n4j3m3l4h3r3m4f3d3p4g303w4g2y444i33424e2r3w4d2d3s4b283g452239462g3d442v3d442t3g472r3b442v2x49342o43372y453l2v443j37413632462z2p442u2o47382p433i2z413s393y443g41413943422u463v2p45492s464o2r47522u48532i444r2g434g283x44273q3p2b3n402d3n3q243p3i1s3p3r1o3p3g1y3s3d2c3o3b2k3n3b2k3p302a3p2n223s2n223r2t2f3n2s2h3n2h2p3m2f2v3m2n2p3k2c2i3r272e3s2b2f3o1z2m3p1o2u3m1r2s3o1q2v3p1m393p1l3m3p1n3l3n1w3w3l1y483e1q4j37';
+const small = Array.from({ length: SMALL.length / 6 }, (_, i) => [130, -750, 0].map((o, k) => parseInt(SMALL.slice(i * 6 + k * 2, i * 6 + k * 2 + 2), 36) - o));
+
 function wholeGut(s) {
   const { p, THREE: T } = s, { root, take } = own(s);
-  const glass = { opacity: 0.13, side: 'double', cast: false, receive: false };
   // The body, seen from the front (the stomach is on the person's left, so on our right).
-  const trunk = take(s.lathe([[0.25, -0.5], [1.15, -0.45], [1.5, 0.2], [1.42, 1.4], [1.5, 2.6], [1.62, 3.5], [1.3, 4.05], [0.5, 4.3], [0.42, 4.65]], 'skin', glass)); trunk.scale.z = 0.62;
-  const head = take(s.ball(0.78, 'skin', { ...glass, at: [0, 5.35, 0.05] })); head.scale.set(0.88, 1.1, 1);
-  // One pipe whose width changes along the way.
-  const pipe = (pts, radii, name, opacity) => {
-    const curve = new T.CatmullRomCurve3(pts.map((q) => new T.Vector3(...q))), n = pts.length * 14, g = new T.TubeGeometry(curve, n, 1, 18), pos = g.attributes.position, v = new T.Vector3();
-    for (let i = 0; i <= n; i++) {
-      const c = curve.getPointAt(i / n), f = (i / n) * (radii.length - 1), k = Math.min(radii.length - 2, Math.floor(f)), r = lerp(radii[k], radii[k + 1], f - k);
-      for (let j = 0; j <= 18; j++) { const m = i * 19 + j; v.fromBufferAttribute(pos, m).sub(c).multiplyScalar(r).add(c); pos.setXYZ(m, v.x, v.y, v.z); }
-    }
-    g.computeVertexNormals();
-    take(s.mesh(g, name, { opacity, side: 'double', cast: false, receive: false, rough: 0.5 }));
-    return Array.from({ length: 241 }, (_, i) => curve.getPointAt(i / 240));
-  };
-  const coil = [];
-  for (let row = 0; row < 5; row++) { const y = 1.55 - row * 0.3, d = row % 2 ? 1 : -1; for (const x of [-0.62, 0, 0.62]) coil.push([x * -d, y - (x * d === 0.62 ? 0.02 : 0), 0.34 - Math.abs(x) * 0.18]); }
+  const clay = (list, cell) => clear(take(s.sculpt(list.map((q) => ({ ...q, ...(q.ball ? { ball: body(...q.ball) } : { limb: q.limb.map((v) => body(...v)) }), r: Array.isArray(q.r) ? q.r.map((x) => x * MM) : q.r * MM, melt: q.melt * MM })), 'skin', { cell })), 0.5, 0.07);
+  const pair = (q) => [q, { ...q, ...(q.ball ? { ball: [-q.ball[0], q.ball[1], q.ball[2]], turn: q.turn?.map((x, i) => (i ? -x : x)) } : { limb: q.limb.map(([x, y, z]) => [-x, y, z]) }) }];
+  clay([
+    { ball: [0, 1235, 98], r: [142, 165, 100], melt: 40 }, { ball: [0, 1060, 104], r: [128, 170, 98], melt: 80 }, { ball: [0, 900, 98], r: [158, 125, 104], melt: 80 },
+    { limb: [[0, 1370, 62], [0, 1470, 78]], r: [62, 54], melt: 45 }, ...pair({ limb: [[0, 1372, 55], [150, 1338, 60]], r: [52, 50], melt: 60 }), ...pair({ limb: [[172, 1322, 62], [205, 1200, 70]], r: [54, 47], melt: 30 }),
+    ...pair({ ball: [68, 1265, 168], r: [72, 58, 36], melt: 50 }), ...pair({ limb: [[80, 860, 92], [86, 740, 92]], r: [84, 78], melt: 25 }), { ball: [0, 700, 92], r: [260, 46, 200], cut: true, melt: 8 },
+    { ball: [0, 1560, 78], r: [79, 92, 102], melt: 20 }, { ball: [0, 1490, 122], r: [61, 82, 66], melt: 45 }, { limb: [[0, 1545, 178], [0, 1505, 203]], r: [9, 13], melt: 14 }, { ball: [0, 1428, 160], r: [27, 20, 22], melt: 34 }, { limb: [[-15, 1469, 182], [15, 1469, 182]], r: 9, melt: 12 },
+    ...pair({ ball: [82, 1508, 76], r: [9, 33, 20], turn: [0.2, 0.35, 0], melt: 8 }),
+  ], 0.07);
+  // Skull, jaw and tongue around the mouth; the jaw chews.
+  const skull = take(organ(s, 'skull', { size: 214.6 * MM, opacity: 0.14 })), tongue = take(organ(s, 'mouth', { size: 86.4 * MM, opacity: 0.4, parts: { upperTeeth: false, lowerTeeth: false, upperGum: false, lowerGum: false, palate: false } }));
+  skull.position.set(...body(-0.8, 1529, 86.7)); tongue.position.set(...body(-10, 1434, 126));
+  for (const k of ['upperTeeth', 'lowerTeeth']) { const m = skull.parts[k]; m.material = m.material.clone(); m.material.opacity = 0.6; }
+  const HINGE = [0, (1500 - 1529) * MM, (98 - 86.7) * MM];
+  const chew = (a) => { for (const m of [skull.parts.jaw, skull.parts.lowerTeeth]) { m.rotation.x = a; m.position.set(0, HINGE[1] - (HINGE[1] * Math.cos(a) - HINGE[2] * Math.sin(a)), HINGE[2] - (HINGE[1] * Math.sin(a) + HINGE[2] * Math.cos(a))); } };
+  // The food pipe, stomach and gut are see-through, so that the meal can be followed.
+  const gut = take(organ(s, ['esophagus', 'stomach', 'smallIntestine', 'largeIntestine'], { size: 633.1 * MM, opacity: 0.3 })); gut.position.set(...body(-4.8, 1073.9, 104.1));
+  for (const m of new Set(Object.values(gut.parts))) clear(m, 0.75, m.name === 'jejunum' || m.name === 'ileum' ? 0.24 : 0.3);
+  const throat = clear(take(s.loft([[0, 1462, 122, 10], [0, 1455, 104, 14], [0, 1435, 92, 13], [0, 1410, 94, 11], [0, 1388, 94, 10]].map(([x, y, z, r]) => ({ at: body(x, y, z), r: r * MM })), 'pink')), 0.5, 0.25); throat.renderOrder = 1;
+  const liver = take(organ(s, 'liver', { size: 230.1 * MM, cut: 'x', at: 0.12 })), pancreas = take(organ(s, 'pancreas', { size: 144.5 * MM }));
+  // The left lobe of the liver is cut off, because it covers the stomach.
+  liver.position.set(...body(-10.3, 1113.5, 136.5)); pancreas.position.set(...body(8, 1041.2, 121));
+  // The way of the food through these organs.
+  const line = (pts) => { const curve = new T.CatmullRomCurve3(pts.map((q) => new T.Vector3(...body(...q)))), N = Math.max(240, pts.length * 5); curve.arcLengthDivisions = N * 2; return Object.assign(curve.getSpacedPoints(N), { long: curve.getLength() }); };
   const path = [
-    pipe([[0, 5.05, 0.85], [0, 5.06, 0.5], [0, 5, 0.18], [0, 4.7, 0]], [0.1, 0.22, 0.2, 0.12], 'pink', 0.35),
-    pipe([[0, 4.7, 0], [0, 4, -0.05], [0.05, 3.3, 0]], [0.12, 0.11, 0.13], 'pink', 0.4),
-    pipe([[0.05, 3.3, 0], [0.55, 3.2, 0.08], [0.92, 2.75, 0.12], [0.6, 2.25, 0.18], [0, 2.2, 0.15], [-0.35, 2.15, 0.08]], [0.14, 0.4, 0.5, 0.42, 0.24, 0.1], 'red', 0.24),
-    pipe([[-0.35, 2.15, 0.08], [-0.72, 1.95, 0.05], [-0.55, 1.68, 0.1], ...coil, [-0.7, 0.2, 0.2], [-1, 0.28, 0.1]], [0.11, 0.15], 'orange', 0.26),
-    pipe([[-1, 0.28, 0.1], [-1.1, 0.8, 0], [-1.05, 1.6, 0], [-0.6, 1.86, 0.02], [0.3, 1.82, 0.05], [0.98, 1.7, 0], [1.1, 1, 0], [1, 0.4, 0], [0.5, 0.08, 0], [0.05, 0, 0], [0, -0.45, 0]], [0.24, 0.24, 0.23, 0.22, 0.22, 0.2, 0.18, 0.15], 'brown', 0.3),
+    line([[0, 1464, 172], [0, 1466, 150], [0, 1465, 128], [0, 1452, 103], [0, 1430, 92]]),
+    line([[0, 1430, 92], [0, 1400, 95], [0, 1328, 83], [0, 1250, 71], [2, 1185, 82], [8, 1135, 108]]),
+    line([[8, 1135, 108], [30, 1130, 106], [54, 1112, 134], [60, 1086, 150], [42, 1066, 162], [10, 1062, 162], [-16, 1072, 152]]),
+    line(small),
+    line([[-72, 893, 126], [-88, 898, 120], [-99, 932, 113], [-100, 962, 112], [-94, 994, 114], [-90, 1023, 115], [-82, 1044, 128], [-62, 1031, 150], [-27, 1019, 170], [18, 1017, 175], [60, 1030, 150], [84, 1046, 130], [96, 1042, 124], [84, 1014, 114], [90, 969, 109], [94, 926, 107], [88, 888, 113], [72, 868, 115], [50, 856, 110], [31, 849, 95], [14, 842, 80], [6, 836, 50], [12, 818, 40], [6, 790, 36], [0, 757, 30]]),
   ];
-  const liver = take(s.blob(0.62, 'brick', { bump: 0.1, seed: 3, squash: [1.15, 0.62, 0.7], at: [-0.68, 2.82, 0.08], cast: false })); liver.rotation.z = -0.25;
-  take(s.ball(0.13, 'green', { at: [-0.72, 2.32, 0.36], cast: false }));
-  take(s.capsule(0.09, 0.7, 'sand', { at: [0.05, 1.98, -0.28], rot: [0, 0, 1.45], cast: false }));
-  // Vessels collect behind the small intestine and lead to the liver.
-  const hub = [0, 1.05, -0.42];
-  for (const [x, y] of [[-0.6, 1.5], [0.6, 1.4], [-0.6, 0.6], [0.6, 0.7], [0, 0.35]]) take(s.tube([[x, y, 0.02], [x * 0.5, (y + 1) / 2, -0.25], hub], 0.028, 'blood', { cast: false }));
-  take(s.tube([hub, [-0.12, 1.8, -0.45], [-0.45, 2.5, -0.2]], 0.055, 'blood', { cast: false }));
-  s.label('liver', () => root.visible && [-1.2, 3.05, 0.2], { side: 'left', plain: true }); s.label('stomach', () => root.visible && [1.4, 2.8, 0.2], { side: 'right', plain: true });
-  s.label('small intestine', () => root.visible && [-0.62, 0.95, 0.3], { side: 'left', plain: true }); s.label('large intestine', () => root.visible && [1.25, 1.1, 0], { side: 'right', plain: true });
+  // Vessels collect the food behind the small intestine and lead to the liver.
+  const hub = body(-3, 1012, 104), gate = body(-28, 1088, 140), twig = (...q) => take(s.loft(q.map(([x, y, z, r]) => ({ at: body(x, y, z), r: r * MM })), '#5b7ba6', { rough: 0.42 }));
+  twig([-3, 1010, 104, 6], [-6, 1045, 106, 7], [-14, 1075, 124, 7.5], [-28, 1088, 138, 7]); twig([-3, 1014, 104, 5], [-2, 960, 100, 4.4], [-10, 905, 102, 3.4], [-30, 868, 112, 2.2]);
+  for (const [x, y, x2, y2] of [[-2, 990, 62, 1006], [-2, 962, 68, 968], [-4, 935, 62, 925], [-8, 912, 46, 880], [-2, 975, -50, 985], [-4, 945, -54, 948], [-9, 908, -50, 905]]) twig([x, y, 101, 3], [(x + x2) / 2, (y + y2) / 2 + 5, 98, 2.6], [x2, y2, 112, 1.6]);
+  s.label('liver', () => root.visible && body(-128, 1140, 130), { side: 'left', plain: true }); s.label('stomach', () => root.visible && body(100, 1112, 130), { side: 'right', plain: true });
+  s.label('small intestine', () => root.visible && body(-50, 850, 150), { side: 'left', plain: true }); s.label('large intestine', () => root.visible && body(116, 950, 110), { side: 'right', plain: true });
 
   // Every gram is one chain of eight links. Each chain and each link gets its own fixed timing.
   const MAX = 100, LINKS = 8, rand = s.rng(12), D = 0.085;
@@ -127,20 +151,20 @@ function wholeGut(s) {
         const oily = c.kind === 'fat', drop = oily && q < 41;
         if (drop && k) { beads.hide(id); continue; }
         let sec = 0; while (sec < 4 && q >= START[sec + 1]) sec++;
-        const f = clamp((q - START[sec]) / (START[sec + 1] - START[sec]), 0, 1), P = path[sec], wide = [0.13, 0.05, 0.33, 0.085, 0.13][sec];
+        const f = clamp((q - START[sec]) / (START[sec + 1] - START[sec]), 0, 1), P = path[sec], last = P.length - 1, wide = [0.1, 0.03, 0.3, 0.035, 0.1][sec];
         // Position of the piece this link belongs to, then of the link inside the piece.
-        const spread = sec === 2 ? 0.34 : 0.06, u = clamp(sec === 2 ? 0.42 + f * 0.2 + lead[0] * spread : f + lead[0] * spread, 0, 1), m = Math.min(239, Math.floor(u * 240));
-        v.copy(P[m]).lerp(P[m + 1], u * 240 - m); w.copy(P[m + 1]).sub(P[m]).normalize();
+        const mid = (k % n) - (n - 1) / 2, spread = sec === 2 ? 0.34 : 0.06, u = clamp(sec === 2 ? 0.42 + f * 0.2 + lead[0] * spread : f + lead[0] * spread + (drop ? 0 : (mid * D * 0.8) / P.long), 0, 1), m = Math.min(last - 1, Math.floor(u * last));
+        v.copy(P[m]).lerp(P[m + 1], u * last - m); w.copy(P[m + 1]).sub(P[m]).normalize();
         const swirl = sec === 2 ? t * 0.8 + lead[2] * 3 : lead[2] * 3, r = wide * (sec === 2 ? (u < 0.15 || u > 0.8 ? 0.35 : 0.9) : 1) * Math.sqrt(Math.abs(lead[1]));
-        const jaw = sec === 0 ? Math.abs(Math.sin(t * 5)) * 0.05 : 0;
+        const jaw = sec === 0 ? Math.abs(Math.sin(t * 3.5)) * 0.04 : 0;
         v.x += Math.cos(swirl) * r; v.y += Math.sin(swirl) * r * 0.8 + jaw * lead[1]; v.z += Math.sin(swirl + 1) * r * 0.8;
-        const mid = (k % n) - (n - 1) / 2, curl = k * 0.9 + lead[2] * 4;
-        if (!drop) { v.addScaledVector(w, mid * D * 0.8); v.x += Math.sin(curl) * 0.035; v.z += Math.cos(curl) * 0.035; }
-        let size = drop ? 2.7 : oily ? 0.85 : 1;
+        const curl = k * 0.9 + lead[2] * 4;
+        if (!drop) { if (sec === 2) v.addScaledVector(w, mid * D * 0.8); v.x += Math.sin(curl) * 0.03; v.z += Math.cos(curl) * 0.03; }
+        let size = drop ? [1.7, 1.4, 2.4, 1.6, 1][sec] : oily ? 0.85 : 1;
         if (c.kind !== 'fibre' && q > out) {
           // Through the wall, into a vessel, up to the liver.
           const g = clamp((q - out) / 7, 0, 1);
-          if (g < 0.5) v.lerp(w.set(...hub), g * 2); else v.set(...hub).lerp(w.set(-0.45, 2.5, -0.2), g * 2 - 1);
+          if (g < 0.5) v.lerp(w.set(...hub), g * 2); else v.set(...hub).lerp(w.set(...gate), g * 2 - 1);
           crossed += 1; size *= g >= 1 ? 0 : 1;
         }
         if (c.kind === 'fibre' && sec === 4 && j[3] < f * 0.55) size = 0; // eaten by gut bacteria
@@ -151,8 +175,8 @@ function wholeGut(s) {
     beads.done();
     return crossed / LINKS;
   }
-  s.anchor('mouth', () => root.visible && [0, 5.08, 0.75]); s.anchor('stomach', () => root.visible && [1.1, 2.55, 0.5]); s.anchor('small', () => root.visible && [0.55, 0.95, 0.42]);
-  s.anchor('large', () => root.visible && [1.12, 0.9, 0.2]); s.anchor('liver', () => root.visible && [-0.8, 2.85, 0.5]); s.anchor('food', () => root.visible && (tail || [0, 1, 0.4]));
+  s.anchor('mouth', () => root.visible && body(16, 1466, 168)); s.anchor('stomach', () => root.visible && body(84, 1100, 178)); s.anchor('small', () => root.visible && body(52, 912, 168));
+  s.anchor('large', () => root.visible && body(108, 950, 130)); s.anchor('liver', () => root.visible && body(-70, 1110, 206)); s.anchor('food', () => root.visible && (tail || body(0, 880, 150)));
   const PLACE = [[8, 'In the mouth'], [12, 'Going down the gullet'], [38, 'In the stomach'], [75, 'In the small intestine'], [101, 'In the large intestine']];
   return {
     root, fill,
@@ -161,6 +185,7 @@ function wholeGut(s) {
     update(dt, t) {
       if (p.run) { at += dt * 2.6; if (at > 104) at = 0; own2 = Math.round(clamp(at, 0, 100) * 2) / 2; if (own2 !== p.time) s.set('time', own2); }
       const blood = draw(t);
+      chew(at < 9 ? 0.05 + 0.05 * Math.sin(t * 7) : 0.01);
       if ((clock += dt) < 0.12) return; clock = 0;
       const kcal = starch * 4 + protein * 4 + p.fat * 9;
       s.read('a', PLACE.find(([q]) => at < q)?.[1] || 'Gone'); s.read('b', `${fmt(kcal)} kcal`); s.read('c', `${fmt(blood)} of ${sum} g`); s.read('d', `${clockText(clamp(at, 0, 100))} after the meal`);
@@ -173,26 +198,45 @@ function wholeGut(s) {
 function villi(s) {
   const { p, THREE: T } = s, { root, take } = own(s);
   const W = 6.4, D = 3.4, R = 0.3, FULL = 2, rand = s.rng(4);
-  take(s.box(W, 0.5, D, 'pink', { r: 0.05, at: [0, -0.25, 0] }));
-  take(s.box(W, 0.22, D, 'muscle', { at: [0, -0.62, 0] }));
-  take(s.box(W, 4.5, 0.14, 'muscle', { at: [0, 1.52, -D / 2 - 0.1], cast: false })); // the far side of the tube
   const spots = [];
   for (let i = 0; i < 7; i++) for (let j = 0; j < 4; j++) spots.push([-2.75 + i * 0.9 + (j % 2) * 0.2, -1.25 + j * 0.84]);
+  // The wall in layers: lining with small pits between the villi, a pale layer with vessels, two layers of muscle.
+  const LINING = '#e08f80', F = D / 2, edge = [[-W / 2, -0.42], [-W / 2, 0]];
+  for (const [x] of spots.filter((q) => q[1] > 0.9)) for (const k of [-0.47, 0.44]) edge.push([x + k - 0.055, 0], [x + k - 0.05, -0.24], [x + k - 0.025, -0.3], [x + k + 0.025, -0.3], [x + k + 0.05, -0.24], [x + k + 0.055, 0]);
+  edge.push([W / 2, 0], [W / 2, -0.42]);
+  take(living(s, s.extrude(edge, 0.3, LINING, { cast: false, rough: 0.5 }), [13, 13, 13], 0.3)).position.z = F - 0.15;
+  take(living(s, s.box(W, 0.42, D - 0.3, LINING, { at: [0, -0.21, -0.15], r: 0.01, cast: false, rough: 0.5 }), [13, 13, 13], 0.3));
+  take(living(s, s.box(W, 0.3, D, '#ecc6a6', { at: [0, -0.57, 0], r: 0.02, cast: false }), [5, 14, 14], 0.16));
+  take(living(s, s.box(W, 0.22, D, 'muscle', { at: [0, -0.83, 0], r: 0.02, cast: false }), [16, 16, 1.5], 0.3));
+  take(living(s, s.box(W, 0.18, D, 'muscle', { at: [0, -1.03, 0], r: 0.02, cast: false }), [1.5, 22, 22], 0.34));
+  take(s.cyl(0.075, W + 0.04, 'blood', { at: [0, -0.54, F - 0.03], rot: [0, 0, Math.PI / 2] })); take(s.cyl(0.095, W + 0.04, VEIN, { at: [0, -0.57, F - 0.32], rot: [0, 0, Math.PI / 2] }));
+  // One living finger, a unit tall: four shapes, each a little bent.
+  const finger = (n) => s.loft([...Array.from({ length: 17 }, (_, i) => [i / 20, 0.97 + 0.27 * Math.exp(-i * 0.9) + 0.02 * Math.sin(i * 0.8 + n)]), ...Array.from({ length: 14 }, (_, i) => [0.8 + 0.2 * Math.sin((i / 13) * 1.56), 0.97 * Math.cos((i / 13) * 1.56)]).slice(1)].map(([y, k], i) => ({ at: [Math.sin(y * 2.6 + n * 1.7) * 0.05 * y, y, Math.cos(y * 2.2 + n * 2.3) * 0.04 * y], r: [R * k * (1 + 0.04 * Math.sin(y * 9 + n)), R * k * (1 + 0.04 * Math.cos(y * 8 + n * 2))] })), LINING, { side: undefined, cast: false, seg: 36, steps: 1, rough: 0.45 });
+  const shapes = [0, 1, 2, 3].map((n) => living(s, finger(n), [15, 30, 15], 0.42)), glass = [0, 1, 2, 3].map((n) => clear(finger(n), 0.75, 0.24));
+  // Artery up, vein down, fine vessels between them, and a pale lymph vessel in the middle.
+  const V = (pts, r, name) => s.tube(pts, r, name, { cast: false, seg: 26 }), loops = [];
+  const vessels = [V([[-0.13, 0, 0.05], [-0.16, 0.4, 0.05], [-0.12, 0.8, 0.05], [-0.02, 0.9, 0.06]], 0.034, 'blood'), V([[0.13, 0, 0.05], [0.16, 0.4, 0.05], [0.12, 0.8, 0.05], [-0.02, 0.9, 0.06]], 0.038, VEIN), V([[0, 0, -0.03], [0.02, 0.4, -0.03], [0, 0.78, -0.02]], 0.045, 'fat')];
+  for (let k = 0; k < 6; k++) { const y = 0.12 + k * 0.125; vessels.push(V([[-0.15, y, 0.05], [-0.1, y + 0.05, 0.17], [0.03, y + 0.02, 0.2], [0.12, y + 0.06, 0.15], [0.15, y + 0.03, 0.05]], 0.013, k % 2 ? 'muscle' : 'blood')); }
   const fingers = spots.map(([x, z], i) => {
-    const near = z > 0.9, g = s.group();
-    const skin = s.lathe([[R * 1.12, 0], [R, 0.18], [R, 0.8], [R * 0.93, 0.92], [R * 0.6, 0.985], [0, 1]], 'pink', { opacity: near ? 0.26 : 0.9, side: undefined, cast: false });
-    // Artery up, vein down: a loop inside every villus.
-    const loop = s.tube([[-0.13, 0, 0.05], [-0.15, 0.45, 0.05], [-0.1, 0.82, 0.05], [0.1, 0.82, 0.05], [0.15, 0.45, 0.05], [0.13, 0, 0.05]], 0.035, 'blood', { cast: false });
-    g.add(skin, loop); g.position.set(x, 0, z); g.rotation.y = i; take(g);
+    const near = z > 0.9, g = s.group(), body = (near ? glass : shapes)[i % 4].clone();
+    if (near) g.add(...vessels.map((m) => m.clone())); else body.rotation.y = i * 1.3;
+    g.add(body); g.position.set(x, 0, z); take(g); loops.push(g);
     return g;
   });
-  for (const z of spots.slice(0, 4).map((q) => q[1])) take(s.cyl(0.07, W, 'blood', { at: [0, -0.12, z], rot: [0, 0, Math.PI / 2] }));
+  // The far side of the tube curves up behind, with villi of its own.
+  const BR = 2.5, arc = (a, k) => [-F - Math.sin(a) * (BR + k), BR - Math.cos(a) * (BR + k)], A1 = 1.95, ribs = Array.from({ length: 25 }, (_, i) => (i / 24) * A1);
+  const shell = (k0, k1, name, how) => { const m = take(living(s, s.extrude([...ribs.map((a) => arc(a, k0)), ...ribs.map((a) => arc(a, k1)).reverse()], W, name, { cast: false, rough: 0.5 }), how, 0.3)); m.rotation.y = -Math.PI / 2; return m; };
+  // extrude pushes along z; turned by −90° its outline x runs along the scene's z
+  shell(0, 0.42, LINING, [13, 13, 13]); shell(0.42, 0.72, '#ecc6a6', [14, 14, 5]); shell(0.72, 1.12, 'muscle', [16, 16, 1.5]);
+  const BACK = 45, far = take(s.many(finger(1).geometry, BACK, LINING, { cast: false, rough: 0.45 })), lean = new T.Quaternion(), AX = new T.Vector3(1, 0, 0);
   const N = 300, sugar = take(s.many('ball', N, 'white', { r: 0.07, cast: false })), Q = [];
   const gold = s.tone('yellow'), pale = s.tone('white');
   let h = FULL, caught = 0, rate = 0, clock = 0, last = [0, 1, 1];
   const fresh = (q, high) => { q.x = rand.range(-W / 2, W / 2); q.z = rand.range(-D / 2, D / 2); q.y = high ? rand.range(3, 3.6) : rand.range(h + 0.2, 3.6); q.in = -1; return q; };
-  function start() { for (let i = 0; i < N; i++) Q[i] = fresh(Q[i] || {}, false); caught = rate = 0; shape(); }
-  function shape() { h = 0.02 + (FULL * p.villi) / 100; fingers.forEach((g, i) => { g.scale.y = h * (0.92 + 0.16 * ((i * 7) % 5) / 5); g.visible = p.villi > 1; }); }
+  function start() { for (let i = 0; i < N; i++) { Q[i] = fresh(Q[i] || {}, false); sugar.tint(i, pale); } caught = rate = 0; shape(); }
+  function shape() { h = 0.02 + (FULL * p.villi) / 100; fingers.forEach((g, i) => { g.scale.y = h * (0.92 + 0.16 * ((i * 7) % 5) / 5); g.visible = p.villi > 1; });
+    for (let i = 0; i < BACK; i++) { const a = 0.24 + Math.floor(i / 9) * 0.36, [z, y] = arc(a, 0); lean.setFromAxisAngle(AX, a); far.turn(i, -2.85 + (i % 9) * 0.7 + (Math.floor(i / 9) % 2) * 0.1, y, z, p.villi > 1 ? [0.95, h * 0.62 * (0.9 + 0.2 * ((i * 5) % 7) / 7), 0.95] : 0, lean); }
+    far.done(); }
   s.anchor('finger', () => root.visible && [spots[15][0], h * 0.75, spots[15][1] + 0.3]); s.anchor('blood', () => root.visible && [spots[15][0], Math.min(h * 0.4, 0.8), spots[15][1] + 0.1]); s.anchor('sugar', () => root.visible && last);
   return {
     root, start, shape,
@@ -230,18 +274,25 @@ function villi(s) {
 function stomachWall(s) {
   const { p } = s, { root, take } = own(s);
   const W = 6, D = 3, THICK = 1.7, TOP = 3.7, rand = s.rng(21);
-  take(s.box(W, 0.3, D, 'muscle', { at: [0, -0.65, 0] }));
-  const cellCount = 40, block = s.mesh(new s.THREE.BoxGeometry(0.7, 0.5, 0.68, 1, 1, 1), 'pink').geometry;
-  const cells = take(s.many(block, cellCount, 'pink', { cast: false })), core = take(s.many('ball', cellCount, 'violet', { r: 0.12, cast: false }));
+  // Below the cells: a pale layer with fine vessels, then muscle.
+  take(living(s, s.box(W, 0.36, D, '#ecc6a6', { at: [0, -0.77, 0], r: 0.02 }), [5, 14, 14], 0.16)); take(living(s, s.box(W, 0.34, D, 'muscle', { at: [0, -1.12, 0], r: 0.03 }), [1.5, 20, 20], 0.34));
+  for (const [y, z, r, n] of [[-0.78, D / 2 - 0.02, 0.06, 'blood'], [-0.8, D / 2 - 0.3, 0.075, VEIN]]) take(s.cyl(r, W + 0.05, n, { at: [0, y, z], rot: [0, 0, Math.PI / 2] }));
+  const cellCount = 40, block = s.box(0.735, 0.6, 0.59, 'pink', { r: 0.1 }).geometry, lid = s.box(0.62, 0.2, 0.5, 'pink', { r: 0.095 }).geometry;
+  // Each cell holds its nucleus at the bottom and a store of ready mucus under its top.
+  const cells = take(s.many(block, cellCount, 'pink', { cast: false, rough: 0.5 })), store = take(s.many(lid, cellCount, 'white', { cast: false, rough: 0.35 })), core = take(s.many('ball', cellCount, 'violet', { r: 0.11, cast: false }));
   const spots = Array.from({ length: cellCount }, (_, i) => [-W / 2 + 0.375 + (i % 8) * 0.75, -D / 2 + 0.3 + Math.floor(i / 8) * 0.6]);
   const hurt = new Float32Array(cellCount);
-  const gel = take(s.box(W, 1, D, 'ice', { opacity: 0.34, cast: false, receive: false })); gel.renderOrder = 2;
+  const slab = new s.THREE.BoxGeometry(W, 1, D, 48, 1, 24), top = slab.attributes.position; // a soft, uneven top
+  for (let i = 0; i < top.count; i++) if (top.getY(i) > 0) top.setY(i, 0.5 + 0.035 * wobble(top.getX(i) * 1.6, 0, top.getZ(i) * 1.8));
+  slab.computeVertexNormals(); const gel = take(s.mesh(slab, 'ice', { opacity: 0.34, cast: false, receive: false })); gel.renderOrder = 2;
   const N = 150, acid = take(s.many('ball', N, 'hot', { r: 0.06, cast: false })), base = take(s.many('ball', N, 'cold', { r: 0.06, cast: false }));
   const A = [], B = [], sparks = [], flash = take(s.many('ball', 40, 'white', { r: 0.1, cast: false, opacity: 0.8 }));
-  const pepsin = take(s.many(new s.THREE.TorusGeometry(0.13, 0.055, 8, 18, 4.6), 14, 'violet', { cast: false }));
+  // Pepsin: a lumpy protein folded around a deep cleft, where the cutting happens.
+  const hook = s.sculpt(Array.from({ length: 9 }, (_, i) => { const a = (i / 8) * 4.4; return { ball: [Math.cos(a) * 0.125, Math.sin(a) * 0.125, 0.025 * Math.sin(i * 2.3)], r: 0.068 + 0.016 * Math.sin(i * 1.9 + 1) }; }), 'violet', { cell: 0.018, melt: 0.035 });
+  const pepsin = take(s.many(hook.geometry, 14, 'violet', { cast: false, rough: 0.5 }));
   const E = Array.from({ length: 14 }, () => ({ x: rand.range(-W / 2, W / 2), z: rand.range(-D / 2, D / 2), y: rand.range(2, TOP), a: rand() * 6 })), quat = new s.THREE.Quaternion(), eul = new s.THREE.Euler();
   let thick = THICK, ph = 7, clock = 0, spare = 0;
-  const pink = s.tone('pink'), dead = s.tone('brown'), mix = new s.THREE.Color();
+  const pink = s.tone('#e08f80'), pale = s.tone('#f3cfc4'), dead = s.tone('brown'), mix = new s.THREE.Color();
   const put = (q, y) => { q.x = rand.range(-W / 2, W / 2); q.z = rand.range(-D / 2, D / 2); q.y = y; q.on = true; return q; };
   function start() {
     thick = 0.02 + (THICK * p.mucus) / 100; hurt.fill(0); ph = 7;
@@ -273,8 +324,8 @@ function stomachWall(s) {
       for (let i = 0; i < 40; i++) { const f = sparks[i]; if (f) { f[3] -= dt * 2; flash.at(i, f[0], f[1], f[2], Math.max(0, f[3])); } else flash.hide(i); } while (sparks.length && sparks[0][3] <= 0) sparks.shift(); flash.done();
       E.forEach((q, i) => { step(q, fast * 0.4); q.y = clamp(q.y, thick + 0.2, TOP); q.a += dt; quat.setFromEuler(eul.set(q.a, i, q.a * 0.6)); pepsin.turn(i, q.x, q.y, q.z, 1, quat); }); pepsin.done();
       let bad = 0;
-      spots.forEach(([x, z], j) => { hurt[j] = Math.max(0, hurt[j] - dt * 0.055); if (hurt[j] > 0.5) bad += 1; const k = 1 - 0.32 * hurt[j]; cells.turn(j, x, -0.25 - 0.1 * hurt[j], z, [k, k, k], quat.identity()); cells.tint(j, mix.lerpColors(pink, dead, hurt[j])); core.at(j, x, -0.12 - 0.1 * hurt[j], z + 0.24, 1); });
-      cells.done(); core.done();
+      spots.forEach(([x, z], j) => { hurt[j] = Math.max(0, hurt[j] - dt * 0.055); if (hurt[j] > 0.5) bad += 1; const k = 1 - 0.32 * hurt[j]; cells.at(j, x, -0.3 - 0.1 * hurt[j], z, k); cells.tint(j, mix.lerpColors(pink, dead, hurt[j])); core.at(j, x, -0.44 - 0.06 * hurt[j], z + 0.23 * k, k); store.at(j, x, -0.115 - 0.2 * hurt[j], z + 0.06 * k, k * (1 - 0.5 * hurt[j])); store.tint(j, mix.lerpColors(pale, dead, hurt[j])); });
+      cells.done(); core.done(); store.done();
       ph += (clamp(7 - 0.6 * (dt > 0 ? hits / dt : 0), -4, 7) - ph) * Math.min(1, dt * 0.7);
       if ((clock += dt) < 0.25) return; clock = 0;
       s.read('a', 'Stomach juice: about pH 2'); s.read('b', `At the cells: about pH ${fmt(clamp(ph, 2, 7), 0)}`); s.read('c', `${bad} of ${cellCount} cells damaged`); s.read('d', ph < 4.5 ? 'Acid is burning the cells' : bad > 2 ? 'New cells are healing the wall' : 'The wall is safe');

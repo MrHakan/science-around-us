@@ -1,14 +1,14 @@
 // Three ways to feel size: a dive through 42 steps of ten in which every object keeps its real size and
 // place, cubes built from cubes, and an ant that grows until its legs give way.
 import { fmt, clamp } from '../kit.js';
-import { person, house, globe, sun, virus, bacterium, bloodCell, dna, cup } from '../sim/props.js';
+import { person, house, globe, sun, virus, bacterium, bloodCell, dna, cup, table, leaf } from '../sim/props.js';
 
 const FILL = 0.45; // an object is in focus when it fills this part of the view's width
 const UNITS = 10; // the view is 10 scene units wide, whatever that means in metres
 const HOLD = 50; // model ant: legs that can just hold 50 times its own weight
 
-// Outline of an apple: a ball with a dent at the top and the bottom.
-const APPLE = Array.from({ length: 29 }, (_, i) => { const a = (Math.PI * i) / 28; return [0.48 * Math.sin(a) ** 0.9 * (1 - 0.1 * Math.cos(a)), -0.44 * Math.cos(a) + 0.09 * Math.exp(-((a / 0.4) ** 2)) - 0.17 * Math.exp(-(((Math.PI - a) / 0.5) ** 2))]; });
+// Outline of an apple: a dent below, broad shoulders, a deep dent for the stalk.
+const APPLE = [[0, -0.33], [0.09, -0.4], [0.22, -0.43], [0.36, -0.34], [0.46, -0.15], [0.495, 0.06], [0.46, 0.25], [0.35, 0.39], [0.21, 0.43], [0.1, 0.38], [0, 0.28]];
 const sup = (n) => String(n).replace(/./g, (d) => (d === '-' ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]));
 const ten = (z) => `10${sup(Math.round(z))} m`;
 /** Length in the unit people use for it. */
@@ -74,14 +74,14 @@ function dive(s) {
     [5.3e-7, 'one wave of green light', 0.35, () => { const pts = []; for (let i = -14; i <= 14; i++) pts.push([i / 14, 0.17 * Math.sin((i / 14) * Math.PI * 2), 0]); return s.tube(pts, 0.022, 'green', { seg: 120, rot: [0, 0.25, 0] }); }],
     [2e-6, 'bacterium', 0.35, () => bacterium(s, { l: 1 })],
     [7.5e-6, 'red blood cell', 0.45, () => { const c = bloodCell(s, { r: 0.5 }); c.rotation.set(0.9, 0, 0.2); return s.group(c); }],
-    [8e-5, 'human hair', 1.35, () => { const g = s.group(s.cyl(0.5, 5, 'brown', { rough: 0.6 })); for (let i = 0; i < 14; i++) g.add(s.lathe([[0.5, 0], [0.53, 0.06], [0.5, 0.36]], 'darkwood', { at: [0, -2.4 + i * 0.36, 0], rot: [0.03, i, 0.04] })); return g; }],
+    [8e-5, 'human hair', 1.35, () => hairModel(s)],
     [5e-3, 'ant', 0.35, () => { const a = ant(s); a.pose(1, 1); a.scale.setScalar(0.2); const g = s.group(a); a.position.y = -0.3; return g; }],
-    [0.08, 'apple', 0.62, () => s.group(s.lathe(APPLE, 'red', { side: undefined }), s.cyl(0.02, 0.26, 'darkwood', { at: [0.02, 0.4, 0], rot: [0, 0, -0.2] }), s.extrude([[0, 0], [0.14, 0.08], [0.3, 0.05], [0.16, -0.05]], 0.02, 'leaf', { at: [0.02, 0.46, 0] }))],
+    [0.08, 'apple', 0.62, () => { const line = new s.THREE.SplineCurve(APPLE.map((q) => new s.THREE.Vector2(...q))).getPoints(60).map((v) => [Math.max(0, v.x), v.y]), blade = leaf(s, { size: 0.42 }); blade.position.set(0.02, 0.5, 0); blade.rotation.set(0.5, 0.3, 0.35); return s.group(s.lathe(line, 'red', { side: undefined, rough: 0.28, seg: 72 }), s.tube([[0, 0.26, 0], [0.012, 0.42, 0], [0.06, 0.6, 0.02]], 0.022, 'darkwood'), blade); }],
     [1.7, 'person', 0.58, () => { const m = person(s, { h: 1 }); m.position.y = -0.5; m.rotation.y = 0.5; return s.group(m); }],
     [10, 'house', 0.62, () => { const m = house(s, { w: 1, h: 0.5, d: 0.7 }); m.position.y = -0.4; m.rotation.y = 0.4; return s.group(m, s.disc(0.8, 'grass', { at: [0, -0.4, 0] })); }],
-    [8.8e3, 'Mount Everest', 0.53, () => s.group(s.lathe([[1.1, -0.5], [0.7, -0.25], [0.42, 0.05], [0.2, 0.32], [0, 0.5]], 'rock', { seg: 9, flat: true }), s.lathe([[0.31, 0.19], [0.2, 0.335], [0, 0.515]], 'white', { seg: 9, flat: true, at: [0, 0.01, 0] }))],
-    [1.27e7, 'Earth', 0.6, () => { const g = globe(s, { r: 0.5 }); g.rotation.y = -0.4; return g; }],
-    [1.39e9, 'the Sun', 0.6, () => s.ball(0.5, 'sun', { glow: 0.5, cast: false })],
+    [8.8e3, 'Mount Everest', 0.53, () => s.group(mountain(s))],
+    [1.27e7, 'Earth', 0.6, () => { const g = globe(s, { r: 0.5, real: true }); g.rotation.y = -0.4; return g; }],
+    [1.39e9, 'the Sun', 0.6, () => sun(s, { r: 0.5 })],
     [9e12, 'Solar System, out to Neptune', 0.42, () => tilt(s.ball(0.012, 'sun', { glow: 0.6 }), ...[0.5, 0.32, 0.16, 0.0865, 0.0254, 0.0167].map(orbit), s.ball(0.014, 'blue', { at: [0.35, 0, 0.357] }), s.ball(0.014, 'teal', { at: [-0.3, 0, 0.11] }), s.ball(0.02, 'sand', { at: [-0.1, 0, -0.125] }), s.ball(0.02, 'orange', { at: [0.083, 0, 0.025] }))],
     [2.3e17, 'Orion Nebula, a birthplace of stars', 0.5, () => s.group(...[[0, 0, 0, 0.3, 'pink'], [0.2, 0.1, 0.05, 0.2, 'violet'], [-0.2, 0.05, 0, 0.22, 'pink'], [0.04, 0.2, -0.1, 0.18, 'violet'], [-0.06, -0.14, 0.1, 0.2, 'blue']].map(([x, y, z, r, c], i) => s.blob(r, c, { opacity: 0.3, seed: i, bump: 0.35, at: [x, y, z], cast: false })), dots(60, 'yellow', 0.008, () => [rand.gauss() * 0.16, rand.gauss() * 0.13, rand.gauss() * 0.16]))],
     [9.5e20, 'the Milky Way', 0.42, () => tilt(s.ball(0.06, 'orange', { glow: 0.4, cast: false }), dots(1100, 'violet', 0.0045, (i) => { const r = 0.03 + 0.47 * Math.sqrt(rand()), arm = (i % 4) * (Math.PI / 2), a = arm + 5.4 * Math.log(r / 0.03 + 1) + rand.gauss() * 0.24; return [r * Math.cos(a), rand.gauss() * 0.008, r * Math.sin(a)]; }))],
@@ -136,14 +136,38 @@ function dive(s) {
   };
 }
 
+/** A piece of human hair, one unit thick: thin scales lie over each other like roof tiles, with ragged edges. */
+function hairModel(s) {
+  const T = s.THREE, nu = s.low ? 40 : 110, nv = s.low ? 110 : 280, P = [], C = [], I = [], low = s.tone('#54341f'), high = s.tone('#9a6b47'), c = new T.Color();
+  for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) {
+    const a = (i / nu) * Math.PI * 2, y = -2.5 + (5 * j) / nv, row = y / 0.4 + 0.2 * Math.sin(3 * a + 1.3) + 0.1 * Math.sin(7 * a + 0.5) + 0.05 * Math.sin(15 * a), f = row - Math.floor(row), lift = Math.min(f, (1 - f) * 9), r = 0.485 + 0.036 * lift;
+    P.push(Math.cos(a) * r, y, Math.sin(a) * r); c.lerpColors(low, high, 0.35 + 0.65 * lift ** 1.5).multiplyScalar(0.96 + 0.04 * Math.sin(a * 60 + Math.floor(row) * 2)).toArray(C, C.length);
+    if (i < nu && j < nv) { const q = j * (nu + 1) + i; I.push(q, q + nu + 1, q + 1, q + 1, q + nu + 1, q + nu + 2); }
+  }
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('color', new T.Float32BufferAttribute(C, 3)); g.setIndex(I); g.computeVertexNormals();
+  return s.group(s.mesh(g, '#ffffff', { vertexColors: true, rough: 0.45 }), s.cyl(0.47, 4.99, '#6b4630'));
+}
+
+/** Mount Everest, one unit high from sea level: three ridges, gullies between them, snow where it is high and not too steep. */
+function mountain(s) {
+  const T = s.THREE, n = s.low ? 70 : 190, g = new T.PlaneGeometry(2.4, 1.0, n, Math.round(n * 0.6)).rotateX(-Math.PI / 2), P = g.attributes.position, C = new Float32Array(P.count * 3), rock = s.tone('rock'), dark = s.tone('#5d564e'), snow = s.tone('white'), c = new T.Color();
+  const band = s.tone('#b79a68'), fold = (x, z) => { let q = 0, a = 0.5, f = 3.1; for (let i = 0; i < 5; i++) { q += a * (1 - Math.abs(Math.sin(x * f + 1.7 * i + 0.8 * Math.sin(z * f * 0.7 + i))) - Math.abs(Math.sin(z * f * 0.93 + 2.3 * i + 0.9 * Math.sin(x * f * 0.6)))); a *= 0.52; f *= 1.95; } return q; };
+  // Three great faces between three ridges; gullies run down the faces, the foot is squeezed so that it stays narrow from front to back.
+  const high = (x, z0) => { const z = z0 * 2.4, d = Math.hypot(x, z), a = Math.atan2(z, x) + 0.25 * Math.sin(d * 5), ridge = Math.max(...[0.15, 2.85, 1.35].map((q) => Math.max(0, Math.cos(a - q)) ** 9)), p = Math.max(0, 1 - d / (0.86 + 0.3 * ridge)), gully = Math.abs(Math.sin(a * 5.5 + 1.6 * Math.sin(d * 7))) + 0.5 * Math.abs(Math.sin(a * 13 + 2 * Math.sin(d * 11))); return Math.max(-0.5, -0.5 + p ** (1.3 - 0.42 * ridge) - 0.1 * gully * Math.min(1, d * 2.6) * p ** 0.5 + fold(x, z) * 0.13 * Math.min(1, d * 4) * p ** 0.6); };
+  for (let i = 0; i < P.count; i++) P.setY(i, high(P.getX(i), P.getZ(i))); g.computeVertexNormals(); const N = g.attributes.normal;
+  for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i), z = P.getZ(i), f = fold(x * 4, z * 7), layer = y + 0.05 * x + 0.02 * f, lie = clamp((y + 0.2 + f * 0.1) / 0.1, 0, 1) * clamp((N.getY(i) - 0.5 + y * 0.12 + f * 0.06) / 0.07, 0, 1); c.lerpColors(rock, dark, clamp(0.55 + f * 0.8 + 0.25 * Math.sin(layer * 70), 0, 1)).lerp(band, layer > 0.29 && layer < 0.34 ? 0.75 : 0).lerp(snow, lie).toArray(C, i * 3); }
+  g.setAttribute('color', new T.BufferAttribute(C, 3)); const I = g.index, keep = []; for (let i = 0; i < I.count; i += 3) { const q = I.getX(i), x = P.getX(q), z = P.getZ(q); if (Math.hypot(x, z * 2.4) < 1.14) keep.push(q, I.getX(i + 1), I.getX(i + 2)); } g.setIndex(keep);
+  return s.mesh(g, '#ffffff', { vertexColors: true, rough: 0.9, side: 'double' });
+}
+
 // ---------- cubes built from cubes ----------
 
 function cubes(s) {
   const { p } = s, root = s.add(s.group()), U = 0.72;
-  const base = s.box(4.6, 0.12, 4.6, 'wood', { r: 0.03, at: [0, -0.06, 0] }); root.add(base);
-  const geo = new s.THREE.BoxGeometry(U * 0.94, U * 0.94, U * 0.94), foot = new s.THREE.BoxGeometry(U * 0.94, 0.05, U * 0.94);
-  const m = s.many(geo, 125, 'sand'), f = s.many(foot, 25, 'hot'), one = s.box(U * 0.94, U * 0.94, U * 0.94, 'accent', { at: [-3.1, U * 0.5, 1.2] });
-  root.add(m.mesh, f.mesh, one, s.ground(-0.12));
+  const base = table(s, { w: 9, d: 5.4, h: 0.14, y: 0, name: 'darkwood' }); base.position.x = -0.6; root.add(base);
+  const geo = s.box(U * 0.94, U * 0.94, U * 0.94, 'sand', { r: 0.03 }).geometry, foot = new s.THREE.BoxGeometry(U * 0.94, 0.05, U * 0.94);
+  const m = s.many(geo, 125, 'sand', { tex: 'wood', texSize: 1.3 }), f = s.many(foot, 25, 'hot'), one = s.box(U * 0.94, U * 0.94, U * 0.94, 'accent', { at: [-3.1, U * 0.5 + 0.03, 1.2], r: 0.03, tex: 'wood', texSize: 1.3 });
+  root.add(m.mesh, f.mesh, one, s.box(U * 0.94, 0.05, U * 0.94, 'hot', { at: [-3.1, 0.02, 1.2] }), s.ground(-0.14));
   const pale = s.tone('sand'), deep = s.tone('orange'), c = new s.THREE.Color();
   s.label('1 cube on 1 tile', () => root.visible && [-3.1, U, 1.2], { side: 'top' });
   const tag = s.label('', () => root.visible && [0, n * U + 0.15, 0], { side: 'top' }), low = s.label('', () => root.visible && [n * U * 0.5, 0.05, n * U * 0.5], { side: 'right', tone: 'hot' });
@@ -175,15 +199,24 @@ function cubes(s) {
 
 /** Ant facing −x, about 5 units long. .pose(0 lying … 1 standing, leg thickness) */
 function ant(s) {
-  const g = s.group(), body = s.group(), K = 'brick'; g.add(body);
-  const egg = (r, x, y, sx, sy, sz) => { const b = s.ball(r, K, { at: [x, y, 0], rough: 0.45 }); b.scale.set(sx, sy, sz); body.add(b); return b; };
-  egg(0.95, 1.65, 0.28, 1.22, 0.95, 1); egg(0.2, 0.62, 0.02, 1, 1.5, 1); egg(0.55, -0.2, 0.12, 1.35, 0.85, 0.8); egg(0.66, -1.62, 0.18, 0.98, 0.92, 1);
+  const g = s.group(), body = s.group(), K = '#a4472c', DARK = '#6d2b1b', gloss = { rough: 0.34 }; g.add(body);
+  const twin = (part) => [1, -1].map((z) => ({ ...part, ball: [part.ball[0], part.ball[1], z * part.ball[2]] }));
+  // Abdomen, waist with its knot, chest in three humps, neck and a heart-shaped head: one hard, shiny skin.
+  body.add(s.sculpt([{ ball: [1.65, 0.28, 0], r: [1.159, 0.9025, 0.95], melt: 0.1 }, { limb: [[2.55, 0.2, 0], [2.9, 0.1, 0]], r: [0.24, 0.06], melt: 0.2 }, { limb: [[0.25, 0.0, 0], [0.9, 0.05, 0]], r: [0.13, 0.12], melt: 0.1 }, { ball: [0.58, 0.14, 0], r: [0.13, 0.27, 0.2], melt: 0.08 }, { ball: [0.12, 0.05, 0], r: [0.34, 0.3, 0.3], melt: 0.1 }, { ball: [-0.34, 0.2, 0], r: [0.42, 0.38, 0.37], melt: 0.1 }, { ball: [-0.72, 0.1, 0], r: [0.24, 0.27, 0.27], melt: 0.1 }, { limb: [[-0.8, 0.12, 0], [-1.15, 0.14, 0]], r: [0.15, 0.15], melt: 0.06 },
+    { ball: [-1.62, 0.2, 0], r: [0.56, 0.5, 0.56], melt: 0.1 }, ...twin({ ball: [-1.38, 0.32, 0.27], r: 0.34, melt: 0.12 }), { ball: [-2.02, 0.02, 0], r: [0.24, 0.3, 0.4], melt: 0.14 }], K, { cell: 0.075, melt: 0.1, ...gloss }));
+  for (const x of [0.92, 1.36, 1.86, 2.32]) { const q = Math.sqrt(1 - ((x - 1.65) / 1.159) ** 2), b = s.ring(1, 0.018, DARK, { at: [x, 0.28, 0], rot: [0, Math.PI / 2, 0], ...gloss }); b.scale.set(0.95 * q, 0.9025 * q, 1); body.add(b); }
   for (const z of [-1, 1]) {
-    body.add(s.ball(0.13, 'black', { at: [-1.86, 0.4, z * 0.5], seg: 16 }), s.tube([[-2.0, 0.42, z * 0.18], [-2.35, 0.95, z * 0.42], [-3.0, 0.75, z * 0.62]], 0.045, K), s.tube([[-2.15, -0.02, z * 0.3], [-2.55, -0.08, z * 0.32], [-2.62, -0.1, z * 0.04]], 0.07, 'darkwood'));
+    // Eye, antenna with its elbow and beads, jaw with teeth.
+    const eye = s.ball(0.14, 'black', { at: [-1.86, 0.36, z * 0.46], rough: 0.12, seg: 24 }); eye.scale.set(0.8, 1, 0.55); eye.rotation.y = z * -0.5; body.add(eye);
+    const feeler = [[-2.18, 0.38, 0.2], [-2.45, 0.78, 0.36], [-2.62, 1.08, 0.48], [-2.95, 0.98, 0.56], [-3.28, 0.78, 0.6], [-3.55, 0.6, 0.6]]; body.add(s.loft(feeler.map(([x, y, q], i) => ({ at: [x, y, q * z], r: [0.055, 0.045, 0.05, 0.04, 0.05, 0.03][i] })), K, { seg: 14, steps: 6, ...gloss })); for (let i = 0; i < 8; i++) { const u = i / 7; body.add(s.ball(0.056 - Math.abs(u - 0.7) * 0.01, K, { at: [-2.72 - u * 0.78, 1.06 - u * 0.44 - 0.06 * Math.sin(u * 3), z * (0.5 + 0.1 * Math.sin(u * 1.6))], seg: 12, ...gloss })); }
+    body.add(s.loft([{ at: [-2.12, -0.1, z * 0.26], r: [0.12, 0.08] }, { at: [-2.42, -0.16, z * 0.32], r: [0.1, 0.06] }, { at: [-2.62, -0.18, z * 0.2], r: [0.06, 0.045] }, { at: [-2.7, -0.18, z * 0.03], r: [0.015, 0.012] }], DARK, { seg: 16, ...gloss })); for (const [x, q] of [[-2.5, 0.2], [-2.58, 0.13]]) body.add(s.cone(0.035, 0.09, DARK, { at: [x, -0.17, z * q], rot: [z * Math.PI / 2, 0, 0], seg: 10 }));
     for (let i = 0; i < 4; i++) body.add(s.ball(0.05, 'black', { at: [1.0 + i * 0.42, 0.28, z * (0.86 + 0.13 * Math.sin(i * 1.05))], seg: 10, cast: false }));
   }
-  const legs = [];
-  for (const z of [-1, 1]) for (const [hx, fx] of [[-0.62, -1.9], [-0.2, -0.1], [0.22, 1.75]]) { const r = s.rope(3, K, { r: 0.09 }); g.add(r.bodies.mesh, r.joints.mesh); legs.push({ r, hx, fx, z }); }
+  // Short stiff hairs on the abdomen.
+  const T = s.THREE, up = new T.Vector3(0, 1, 0), out = new T.Vector3(), turn = new T.Quaternion(), rand = s.rng(11), bristles = s.many(new T.ConeGeometry(0.009, 0.16, 5).translate(0, 0.07, 0), 90, '#d9a06a', { cast: false }); for (let i = 0; i < 90; i++) { const a = rand() * 6.283, y = rand.range(-0.35, 1), q = Math.sqrt(1 - y * y), n = [Math.cos(a) * q, y, Math.sin(a) * q]; out.set(n[0] / 1.159, n[1] / 0.9025, n[2] / 0.95).normalize(); out.x += 0.5; bristles.turn(i, 1.65 + n[0] * 1.159, 0.28 + n[1] * 0.9025, n[2] * 0.95, 1, turn.setFromUnitVectors(up, out.normalize())); } bristles.done(); body.add(bristles.mesh);
+  // Legs: thigh, shin and a thin foot, each a tapering piece stretched between its joints.
+  const legs = [], piece = (r0, r1, bulge = 0) => { const m = s.sculpt([{ limb: [[0, 0, 0], [0, 1, 0]], r: [r0, r1] }, ...(bulge ? [{ ball: [0, 0.35, 0], r: [r0 * bulge, 0.42, r0 * bulge] }] : [])], K, { cell: 0.028, melt: 0.05, ...gloss }); g.add(m); return m; }, lay = (m, a, b, k) => { out.set(b[0] - a[0], b[1] - a[1], b[2] - a[2]); const l = out.length() || 1; m.position.set(...a); m.scale.set(k, l, k); m.quaternion.setFromUnitVectors(up, out.divideScalar(l)); };
+  for (const z of [-1, 1]) for (const [hx, fx] of [[-0.62, -1.9], [-0.2, -0.1], [0.22, 1.75]]) legs.push({ thigh: piece(0.085, 0.07, 1.25), shin: piece(0.07, 0.045), foot: piece(0.045, 0.03), hx, fx, z });
   g.pose = (stand, thick, shake = 0) => {
     const y = 0.72 + 1.08 * stand; body.position.set(0, y + shake, 0);
     for (const l of legs) {
@@ -191,7 +224,7 @@ function ant(s) {
       const d = [0, 1, 2].map((n) => f[n] - h[n]), D = Math.hypot(...d), A = 1.5, B = 2.1, along = clamp((A * A - B * B + D * D) / (2 * D), -A, A), up = Math.sqrt(Math.max(0, A * A - along * along));
       const flat = Math.hypot(d[0], d[2]) || 1, e = [-d[1] * d[0] / flat / D, flat / D, -d[1] * d[2] / flat / D]; // at right angles to hip–foot, pointing up
       const knee = [0, 1, 2].map((n) => h[n] + (d[n] / D) * along + e[n] * up);
-      l.r.set([h, knee, f], 0.085 * thick); l.knee = knee;
+      const ankle = [0, 1, 2].map((n) => knee[n] + (f[n] - knee[n]) * 0.78); ankle[1] = Math.max(ankle[1], 0.05 * thick); lay(l.thigh, h, knee, thick); lay(l.shin, knee, ankle, thick); lay(l.foot, ankle, [f[0] + (f[0] - h[0]) * 0.04, 0.04 * thick, f[2] + (f[2] - h[2]) * 0.08], thick); l.knee = knee;
     }
     return g;
   };
@@ -201,11 +234,11 @@ function ant(s) {
 
 function giant(s) {
   const { p } = s, root = s.add(s.group());
-  const bug = ant(s); root.add(bug, s.ground(0));
+  const bug = ant(s); root.add(bug, s.ground(0), s.disc(6.4, '#cbbb98', { tex: 'sand', texSize: 1.6, at: [0.6, 0.003, 0], seg: 96 }));
   // Things to compare with: [real length in mm, model of length 1 standing on the floor]
-  const rice = s.ball(0.5, 'white', { at: [0, 0.18, 0] }); rice.scale.set(1, 0.36, 0.36);
+  const rice = s.loft([[-0.5, 0.02], [-0.42, 0.09], [-0.25, 0.15], [0.05, 0.17], [0.3, 0.14], [0.44, 0.09], [0.5, 0.05]].map(([x, q]) => ({ at: [x, 0.17, 0], r: q })), 'white', { rough: 0.3 });
   const person1 = person(s, { h: 1, shirt: 'teal' }), mug = cup(s, { r: 0.42, h: 1 });
-  const REF = [[1, 'grain of sand', s.blob(0.5, 'gold', { bump: 0.3, seg: 2, flat: true }), 0.6], [7, 'grain of rice', s.group(rice), 0.4], [24, 'coin', s.group(s.cyl(0.5, 0.09, 'gold', { at: [0, 0.5, 0], rot: [Math.PI / 2, 0, 0.2] })), 1], [95, 'mug', s.group(mug), 1], [1700, 'person', s.group(person1), 1]].map(([mm, name, g, h]) => { root.add(g); g.rotation.y = -0.5; const q = { mm, g, h, r: 0 }; s.label(name, () => root.visible && g.visible && q.r > 0.35 && [g.position.x, q.r * h, 0], { side: 'top', plain: true }); return q; });
+  const REF = [[1, 'grain of sand', s.blob(0.5, '#d8ae62', { bump: 0.32, seg: 3, flat: true, rough: 0.25, at: [0, 0.42, 0] }), 0.6], [7, 'grain of rice', s.group(rice), 0.4], [24, 'coin', s.group(s.lathe([[0, -0.03], [0.44, -0.03], [0.45, -0.045], [0.49, -0.045], [0.5, -0.035], [0.5, 0.035], [0.49, 0.045], [0.45, 0.045], [0.44, 0.03], [0, 0.03]], 'gold', { at: [0, 0.5, 0], rot: [Math.PI / 2, 0, 0.2] }), s.extrude(Array.from({ length: 10 }, (_, i) => { const a = (i / 10) * Math.PI * 2 + Math.PI / 2, q = i % 2 ? 0.13 : 0.32; return [Math.cos(a) * q, 0.5 + Math.sin(a) * q]; }), 0.075, 'gold', { bevel: 0.004 })), 1], [95, 'mug', s.group(mug), 1], [1700, 'person', s.group(person1), 1]].map(([mm, name, g, h]) => { root.add(g); g.rotation.y = -0.5; const q = { mm, g, h, r: 0 }; s.label(name, () => root.visible && g.visible && q.r > 0.35 && [g.position.x, q.r * h, 0], { side: 'top', plain: true }); return q; });
   const weight = s.arrow('hot', { r: 0.075 }), hold = s.arrow('good', { r: 0.075 }); root.add(weight, hold);
   const wTag = s.label('its weight', () => root.visible && weight.visible && [weight.position.x, weight.position.y, 1.5], { side: 'left', tone: 'hot' });
   s.label('the legs can hold', () => root.visible && hold.tip, { side: 'left', tone: 'good' });

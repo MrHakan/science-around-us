@@ -1,6 +1,7 @@
 // Energy changes its form but the total stays the same: a roller coaster on real rails, a bouncing ball, and a
 // look inside the ball. Friction and squashing move energy into heat; the glass column always stays equally full.
 import { fmt, clamp, lerp, label } from '../kit.js';
+import { person, tree } from '../sim/props.js';
 
 const G = 9.81, U = 0.1; // coaster: one scene unit is 10 metres
 const BALLS = { super: { name: 'bouncy ball', e: 0.9, m: 0.045, c: 'violet' }, tennis: { name: 'tennis ball', e: 0.74, m: 0.058, c: 'yellow' }, clay: { name: 'lump of clay', e: 0.12, m: 0.08, c: 'brown' } }; // e: speed after a bounce ÷ speed before
@@ -73,17 +74,46 @@ function column(s) {
 
 // ---------- the roller coaster ----------
 
+/** Lawn, trees, and the platform where the ride ends. */
+function fairground(s, root) {
+  const lawn = s.disc(1, 'grass', { rough: 1, at: [0.2, 0.004, -0.1], texSize: 1.3 }); lawn.geometry.scale(7.2, 3.5, 1); root.add(lawn);
+  for (const [x, z, h, seed, kind] of [[-5.6, -1.5, 1.5, 1, 'round'], [-3.6, -2.5, 1.15, 4, 'round'], [1.2, -2.6, 1.3, 2, 'round'], [2.3, -2.2, 0.95, 6, 'pine'], [0.5, -2.3, 0.8, 3, 'pine'], [-1.6, -2.7, 1.0, 5, 'pine']]) { const q = tree(s, { h, seed, kind }); q.position.set(x, 0, z); root.add(q); }
+  const hut = s.group(s.box(1.5, 0.34, 0.5, 'planks', { at: [0, 0.17, 0], texSize: 0.8 }), s.extrude([[-0.42, 0], [0.42, 0], [0.36, 0.05], [0, 0.2], [-0.36, 0.05]], 1.7, 'red', { rot: [0, Math.PI / 2, 0], at: [0, 1.02, 0], bevel: 0.01, rough: 0.5 })); for (const x of [-0.68, 0.68]) for (const z of [-0.2, 0.2]) hut.add(s.cyl(0.02, 0.7, 'white', { at: [x, 0.68, z] })); for (const [x, c, h] of [[-0.3, 'violet', 0.34], [0.15, 'green', 0.36]]) { const q = person(s, { h, shirt: c, hairstyle: x < 0 ? 'long' : 'short' }); q.position.set(x, 0.34, 0.08); hut.add(q); }
+  hut.position.set(3.85, 0, -0.62); root.add(hut);
+}
+
+/** One wagon of the train, 0.46 long, wheels on the rails at y = 0.03: tub, two seats with a lap bar, and riders with their arms up. The first one has a pointed nose. */
+function wagon(s, i) {
+  const g = s.group(), c = i ? 'accent' : 'orange', gloss = { rough: 0.3 };
+  g.add(s.loft([{ at: [-0.23, 0.14, 0], r: [0.04, 0.1] }, { at: [-0.21, 0.145, 0], r: [0.075, 0.135] }, { at: [0.0, 0.14, 0], r: [0.08, 0.145] }, { at: [0.17, 0.13, 0], r: [0.07, 0.14] }, ...(i ? [{ at: [0.215, 0.125, 0], r: [0.045, 0.11] }] : [{ at: [0.27, 0.115, 0], r: [0.045, 0.1] }, { at: [0.33, 0.105, 0], r: [0.012, 0.03] }])], c, { power: 4, seg: 36, ...gloss }));
+  g.add(s.box(0.36, 0.02, 0.292, 'white', { at: [-0.02, 0.13, 0], r: 0.008, ...gloss }), s.box(0.27, 0.05, 0.24, '#2d2c2a', { at: [-0.06, 0.205, 0], r: 0.015 }), s.box(0.4, 0.025, 0.12, 'iron', { at: [0, 0.058, 0] }));
+  for (const z of [-0.12, 0.12]) for (const x of [-0.15, 0.14]) g.add(s.cyl(0.032, 0.03, 'black', { rot: [Math.PI / 2, 0, 0], at: [x, 0.052, z] }), s.cyl(0.015, 0.034, 'steel', { rot: [Math.PI / 2, 0, 0], at: [x, 0.052, z] }));
+  for (const z of [-0.068, 0.068]) {
+    g.add(s.sculpt([{ limb: [[-0.145, 0.2, 0], [-0.175, 0.37, 0]], r: [0.022, 0.02], flat: [1, 1, 2.4] }, { limb: [[-0.176, 0.4, -0.012], [-0.176, 0.4, 0.012]], r: [0.02, 0.02] }], '#3a3836', { cell: 0.009, melt: 0.02, at: [0, 0, z] }));
+    const up = i === 1 || z > 0, cloth = [['green', 'yellow'], ['violet', 'red'], ['yellow', 'teal']][i][z > 0 ? 0 : 1], arm = (k) => (up ? [{ limb: [[-0.085, 0.31, k * 0.04], [-0.06, 0.385, k * 0.058]], r: [0.014, 0.011] }, { limb: [[-0.06, 0.385, k * 0.058], [-0.045, 0.455, k * 0.05]], r: [0.011, 0.01], name: 'skin', melt: 0.004 }] : [{ limb: [[-0.085, 0.31, k * 0.04], [-0.03, 0.265, k * 0.05]], r: [0.014, 0.011] }, { limb: [[-0.03, 0.265, k * 0.05], [0.025, 0.285, k * 0.03]], r: [0.011, 0.01], name: 'skin', melt: 0.004 }]);
+    g.add(s.sculpt([{ limb: [[-0.09, 0.22, 0], [-0.09, 0.305, 0]], r: [0.036, 0.04], flat: [0.9, 1, 1.15] }, ...arm(1), ...arm(-1), { ball: [-0.082, 0.375, 0], r: [0.036, 0.042, 0.033], name: 'skin', melt: 0.012 }, { ball: [-0.092, 0.392, 0], r: [0.038, 0.034, 0.036], name: z > 0 ? 'brown' : '#3a2a1e', melt: 0.004 }], cloth, { cell: 0.0085, melt: 0.02, at: [0, 0, z], rough: 0.8 }));
+  }
+  g.add(s.tube([[0.03, 0.2, -0.125], [0.0, 0.27, -0.125], [0.0, 0.275, -0.1], [0.0, 0.275, 0.1], [0.0, 0.27, 0.125], [0.03, 0.2, 0.125]], 0.009, 'steel', { seg: 50 }));
+  return g;
+}
+
 function coaster(s, col) {
-  const { p } = s, { THREE } = s, root = s.add(s.group()), N = 240, rails = [-1, 1].map(() => s.rope(N, 'red', { r: 0.028 })), spine = s.rope(N, 'iron', { r: 0.045 }), ties = s.many(new THREE.BoxGeometry(0.04, 0.03, 0.3), 60, 'steel'), posts = s.many(new THREE.CylinderGeometry(0.035, 0.05, 1, 10).translate(0, 0.5, 0), 26, 'white'); for (const r of [...rails, spine]) root.add(r.bodies.mesh, r.joints.mesh); root.add(ties.mesh, posts.mesh);
+  const { p } = s, { THREE } = s, root = s.add(s.group()), N = 240, rails = [-1, 1].map(() => s.rope(N, 'red', { r: 0.028 })), spine = s.rope(N, 'iron', { r: 0.045 }), ties = s.many(new THREE.BoxGeometry(0.04, 0.03, 0.3), 60, 'steel'), POSTS = 24, legs = s.many(new THREE.CylinderGeometry(0.024, 0.032, 1, 12).translate(0, 0.5, 0), POSTS * 5, 'white', { rough: 0.5 }), feet = s.many(new THREE.CylinderGeometry(0.07, 0.08, 0.05, 16), POSTS * 2, 'concrete'); for (const r of [...rails, spine]) root.add(r.bodies.mesh, r.joints.mesh); root.add(ties.mesh, legs.mesh, feet.mesh); fairground(s, root);
   const left = s.box(9.6, 0.04, 0.04, 'accent', { cast: false }), first = s.box(9.6, 0.028, 0.028, 'muted', { cast: false }); root.add(left, first); left.position.z = first.position.z = -0.3;
-  const cars = [0, 1, 2].map((i) => { const g = s.group(s.box(0.44, 0.17, 0.3, i ? 'accent' : 'orange', { r: 0.05, at: [0, 0.16, 0] }), s.box(0.06, 0.16, 0.28, 'ink', { at: [-0.17, 0.27, 0], r: 0.02 })); for (const z of [-0.075, 0.075]) g.add(s.ball(0.052, 'skin', { at: [-0.04, 0.38, z] }), s.capsule(0.045, 0.07, z > 0 ? 'green' : 'yellow', { at: [-0.05, 0.27, z] })); g.matrixAutoUpdate = true; root.add(g); return g; });
+  const cars = [0, 1, 2].map((i) => { const g = wagon(s, i); root.add(g); return g; });
   // The track: hills and dips as smooth cosine waves, laid out along a gentle S so that it really is three-dimensional.
   let P = [], S = [], LEN = 1; const smooth = (a, b, t) => a + (b - a) * (1 - Math.cos(Math.PI * t)) / 2;
   const shape = (x) => { const k = [[-4.7, p.start], [-4.2, p.start], [-2.35, 3], [-0.15, p.hill], [1.75, 3], [3.0, 11], [4.0, 3], [4.7, 3]]; let i = 0; while (i < k.length - 2 && x > k[i + 1][0]) i++; return smooth(k[i][1], k[i + 1][1], clamp((x - k[i][0]) / (k[i + 1][0] - k[i][0]), 0, 1)); };
   function rebuild() {
     P = []; S = [0]; for (let i = 0; i < N; i++) { const x = -4.7 + (9.4 * i) / (N - 1); P.push(new THREE.Vector3(x, shape(x) * U, -0.95 * Math.sin((x + 0.4) * 0.62))); if (i) S.push(S[i - 1] + P[i].distanceTo(P[i - 1])); } LEN = S[N - 1];
     rails.forEach((r, j) => r.set(P.map((q, i) => { const d = P[Math.min(N - 1, i + 1)].clone().sub(P[Math.max(0, i - 1)]), n = new THREE.Vector3(-d.z, 0, d.x).normalize().multiplyScalar((j ? 1 : -1) * 0.12); return [q.x + n.x, q.y + 0.3, q.z + n.z]; }))); spine.set(P.map((q) => [q.x, q.y + 0.2, q.z]));
-    for (let i = 0; i < 60; i++) { const f = frame((LEN * (i + 0.5)) / 60); ties.turn(i, f.at.x, f.at.y + 0.27, f.at.z, 1, f.q); } ties.done(); const up = new THREE.Quaternion(); for (let i = 0; i < 26; i++) { const q = P[Math.round((i * (N - 1)) / 25)]; posts.turn(i, q.x, 0, q.z, [1, q.y + 0.2, 1], up); } posts.done(); again();
+    for (let i = 0; i < 60; i++) { const f = frame((LEN * (i + 0.5)) / 60); ties.turn(i, f.at.x, f.at.y + 0.27, f.at.z, 1, f.q); } ties.done(); // Supports: two legs that lean against each other, a bar between them on tall ones, a brace to the next pair.
+    const turn = new THREE.Quaternion(), UP = new THREE.Vector3(0, 1, 0), way = new THREE.Vector3(), beam = (i, a, b, k = 1) => { way.set(b[0] - a[0], b[1] - a[1], b[2] - a[2]); const l = way.length(); legs.turn(i, ...a, [k, l, k], turn.setFromUnitVectors(UP, way.divideScalar(l))); };
+    let was = null; for (let i = 0; i < POSTS; i++) {
+      const k = Math.round(4 + (i * (N - 9)) / (POSTS - 1)), q = P[k], d = P[k + 1].clone().sub(P[k - 1]).setY(0).normalize(), top = q.y + 0.17, out = 0.06 + top * 0.13, a = [q.x - d.z * out, 0, q.z + d.x * out], b = [q.x + d.z * out, 0, q.z - d.x * out], at = (p0, u) => [p0[0] + (q.x - p0[0]) * u, top * u, p0[2] + (q.z - p0[2]) * u];
+      beam(i * 5, a, [q.x, top, q.z]); beam(i * 5 + 1, b, [q.x, top, q.z]); feet.at(i * 2, a[0], 0.025, a[2]); feet.at(i * 2 + 1, b[0], 0.025, b[2]); const now = top > 0.9 ? [at(a, 0.55), at(b, 0.55)] : null;
+      if (now) beam(i * 5 + 2, now[0], now[1], 0.6); else legs.hide(i * 5 + 2); if (now && was) { beam(i * 5 + 3, was[0], now[0], 0.5); beam(i * 5 + 4, was[1], now[1], 0.5); } else { legs.hide(i * 5 + 3); legs.hide(i * 5 + 4); } was = now;
+    } legs.done(); feet.done(); again();
   }
   const find = (d) => { d = clamp(d, 0, LEN); let a = 0, b = N - 1; while (b - a > 1) { const m = (a + b) >> 1; if (S[m] <= d) a = m; else b = m; } return [a, (d - S[a]) / (S[a + 1] - S[a])]; };
   const X = new THREE.Vector3(), Y = new THREE.Vector3(), Z = new THREE.Vector3(), M = new THREE.Matrix4();
@@ -115,9 +145,12 @@ function coaster(s, col) {
 
 // ---------- a ball that bounces along ----------
 
+/** The white seam of a tennis ball of radius R: one closed curve that divides the felt into two equal pieces. */
+const seam = (s, R, opts) => s.tube(Array.from({ length: 64 }, (_, i) => { const t = (i / 64) * Math.PI * 2, a = 0.72, b = 0.28, k = R * 1.002; return [k * (a * Math.cos(t) + b * Math.cos(3 * t)), k * (a * Math.sin(t) - b * Math.sin(3 * t)), k * 2 * Math.sqrt(a * b) * Math.sin(2 * t)]; }), R * 0.045, 'white', { closed: true, seg: 200, cast: false, ...opts });
+
 function bounce(s, col) {
-  const { p } = s, root = s.add(s.group()), R = 0.16, balls = Object.fromEntries(Object.entries(BALLS).map(([k, b]) => [k, k === 'clay' ? s.blob(R, b.c, { bump: 0.12, seed: 4 }) : s.ball(R, b.c)])); root.add(...Object.values(balls)); if (balls.tennis) balls.tennis.add(s.ring(R * 0.98, 0.008, 'white', { rot: [0.5, 0.4, 0] }));
-  root.add(s.box(6.6, 0.12, 1.5, 'stone', { at: [-0.45, 0.06, 0], r: 0.03 })); const rule = s.group(s.box(0.06, 3.2, 0.03, 'white', { at: [0, 1.72, 0] })); for (let i = 1; i <= 6; i++) rule.add(s.box(0.14, 0.012, 0.035, 'ink', { at: [0.03, 0.12 + i / 2, 0.005], cast: false })); rule.position.set(-3.6, 0, -0.3); root.add(rule); for (let i = 1; i <= 3; i++) s.label(`${i} m`, () => root.visible && [-3.66, 0.12 + i, -0.28], { side: 'left', plain: true });
+  const { p } = s, root = s.add(s.group()), R = 0.16, balls = Object.fromEntries(Object.entries(BALLS).map(([k, b]) => [k, k === 'clay' ? s.blob(R, b.c, { bump: 0.16, seed: 4, seg: 14 }) : k === 'tennis' ? s.ball(R, '#cddb45', { tex: 'fabric', texSize: 0.12, rough: 1 }) : s.ball(R, b.c, { rough: 0.2 })])); root.add(...Object.values(balls)); balls.tennis.add(seam(s, R)); balls.super.add(s.ring(R * 0.9, R * 0.13, '#f1a24a', { rot: [0.9, 0.3, 0], rough: 0.2 }));
+  root.add(s.box(6.6, 0.12, 1.5, 'concrete', { at: [-0.45, 0.06, 0], r: 0.015 }), s.box(6.6, 0.004, 0.07, 'white', { at: [-0.45, 0.121, 0.5], cast: false, r: 0 })); const rule = s.group(s.box(0.16, 3.2, 0.03, 'panel', { at: [0, 1.72, 0] }), s.box(0.19, 3.23, 0.02, 'wood', { at: [0, 1.72, -0.012] }), s.box(0.4, 0.04, 0.24, 'wood', { at: [0, 0.14, 0] })); for (let i = 1; i <= 6; i++) rule.add(s.box(i % 2 ? 0.09 : 0.14, 0.012, 0.035, 'ink', { at: [i % 2 ? 0.03 : 0.008, 0.12 + i / 2, 0.005], cast: false })); rule.position.set(-3.6, 0, -0.3); root.add(rule); for (let i = 1; i <= 3; i++) s.label(`${i} m`, () => root.visible && [-3.66, 0.12 + i, -0.28], { side: 'left', plain: true });
   const trail = s.rope(420, 'accent', { r: 0.012 }); root.add(trail.bodies.mesh, trail.joints.mesh); const FLOOR = 0.12, tops = Array.from({ length: 7 }, () => s.label('', () => false, { side: 'top' })); let marks = [];
   let y = 0, v = 0, x = 0, heat = 0, rest = 0, pts = [], clock = 1, hits = 0, squash = 0; const E0 = () => G * p.height, ball = () => BALLS[p.ball];
   tops.forEach((l, i) => l.move(() => root.visible && marks[i] && marks[i][1] > 0.12 && [marks[i][0], FLOOR + marks[i][1] + 2 * R, 0]));
@@ -143,7 +176,7 @@ function bounce(s, col) {
 // ---------- inside the ball ----------
 
 function inside(s, col) {
-  const { p } = s, { THREE } = s, root = s.add(s.group()), R = 0.95, rand = s.rng(8), X = -0.5, beads = []; root.add(s.box(5.2, 0.16, 2.4, 'stone', { at: [0, 0.08, 0], r: 0.03 }));
+  const { p } = s, { THREE } = s, root = s.add(s.group()), R = 0.95, rand = s.rng(8), X = -0.5, beads = []; root.add(s.box(5.2, 0.16, 2.4, 'concrete', { at: [0, 0.08, 0], r: 0.02 }));
   for (let i = -4; i <= 4; i++) for (let j = -4; j <= 4; j++) for (let k = -4; k <= 4; k++) { const a = 0.27, x = (i + (j % 2 ? 0.5 : 0) ) * a, y = j * a * 0.87, z = (k + (j % 2 ? 0.5 : 0)) * a; if (Math.hypot(x, y, z) < R - 0.1 && z < 0.3) beads.push([x, y, z, rand() * 6.28, rand() * 6.28, rand() * 6.28, rand.range(0.8, 1.25)]); }
   const many = s.many('ball', beads.length, 'white', { r: 0.085 }), tint = new THREE.Color(); root.add(many.mesh); const skin = s.mesh(new THREE.SphereGeometry(R, 48, 32, Math.PI * 0.86, Math.PI * 1.28), 'yellow', { side: 'double', opacity: 0.5 }); root.add(skin);
   const vel = s.arrow('accent', { r: 0.06 }); root.add(vel); const word = s.label('', () => root.visible && vel.visible && [X - R - 0.28, y0(), 0.2], { side: 'left', tone: 'accent' }); s.label('a hundred times slower, much enlarged', () => root.visible && [X + 0.35, 0.05, 1.3], { side: 'bottom', plain: true });

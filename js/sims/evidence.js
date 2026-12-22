@@ -61,21 +61,27 @@ export default {
 
 function trial(s) {
   const { p } = s, root = s.add(s.group()), { THREE } = s, MAX = 200, W = 3.5;
-  const body = new THREE.CapsuleGeometry(0.1, 0.24, 6, 14).translate(0, 0.22, 0);
-  const bodies = s.many(body, MAX, 'yellow'), heads = s.many('ball', MAX, 'skin', { r: 0.095 }), tiles = s.many(new THREE.CylinderGeometry(0.15, 0.15, 0.03, 20), MAX, 'grey');
-  const pills = s.many(new THREE.CapsuleGeometry(0.05, 0.08, 4, 10).rotateZ(Math.PI / 2), MAX, 'white', { rough: 0.4 });
-  root.add(bodies.mesh, heads.mesh, tiles.mesh, pills.mesh);
+  // Small figures in pyjamas and rolling hospital beds, each drawn many times. A figure stands on its feet at the origin, 0.53 high.
+  const clay = (list) => s.sculpt(list, 'white', { cell: 0.014, melt: 0.03 }).geometry, both = (fn) => [1, -1].flatMap(fn);
+  const cloth = clay([{ limb: [[0, 0.24, 0], [0, 0.37, 0]], r: [0.062, 0.066], flat: [1.15, 1, 0.85] }, ...both((k) => [{ limb: [[k * 0.034, 0.23, 0], [k * 0.04, 0.045, 0]], r: [0.04, 0.032] }, { limb: [[k * 0.082, 0.372, 0], [k * 0.105, 0.24, 0.012]], r: [0.028, 0.023], melt: 0.02 }])]);
+  const flesh = clay([{ ball: [0, 0.462, 0], r: [0.058, 0.066, 0.06] }, { limb: [[0, 0.39, 0], [0, 0.42, 0]], r: 0.026 }, { ball: [0, 0.455, 0.06], r: 0.011, melt: 0.01 }, ...both((k) => [{ ball: [k * 0.108, 0.218, 0.016], r: [0.019, 0.026, 0.021] }, { ball: [k * 0.041, 0.016, 0.018], r: [0.028, 0.018, 0.046] }])]);
+  const mop = clay([{ ball: [0, 0.482, -0.012], r: [0.064, 0.06, 0.063] }, { ball: [0, 0.445, 0.05], r: [0.056, 0.05, 0.05], cut: true, melt: 0.01 }]);
+  const bodies = s.many(cloth, MAX, 'yellow', { rough: 0.85 }), heads = s.many(flesh, MAX, 'skin'), hair = s.many(mop, MAX, 'brown', { rough: 0.8 });
+  // Beds: mattress with a pillow, blanket, frame, wheels. The blanket turns green when its owner is well.
+  const L = 0.55, mattress = s.many(s.box(L, 0.045, 0.21, 'white', { r: 0.016 }).geometry, MAX, 'white', { rough: 0.9 }), pillow = s.many(s.box(0.11, 0.035, 0.16, 'white', { r: 0.016 }).geometry, MAX, '#dfe8ee', { rough: 0.9 }), tiles = s.many(s.box(0.32, 0.02, 0.222, 'white', { r: 0.009 }).geometry, MAX, 'grey', { rough: 0.95 }), ends = s.many(s.box(0.014, 0.17, 0.2, 'white', { r: 0.006 }).geometry, MAX * 2, 'steel'), wheels = s.many(new THREE.CylinderGeometry(0.014, 0.014, 0.012, 10).rotateX(Math.PI / 2), MAX * 4, 'black');
+  const pills = s.many(new THREE.CapsuleGeometry(0.05, 0.08, 4, 10).rotateZ(Math.PI / 2), MAX, 'white', { rough: 0.4 }), locks = ['#4a3426', '#2c211b', '#8a5f3c', '#b98d55', '#8f8a83'];
+  root.add(...[bodies, heads, hair, mattress, pillow, tiles, ends, wheels, pills].map((m) => m.mesh));
   const X = 2.15, bars = [];
   for (const k of [-1, 1]) {
-    root.add(s.box(W + 0.35, 0.1, W + 0.35, 'wood', { r: 0.04, at: [k * X, 0.02, 0.3] }));
+    root.add(s.box(W + 0.4, 0.1, W + 0.4, 'wood', { at: [k * X, 0.01, 0.3] }), s.box(W + 0.28, 0.02, W + 0.28, '#dbe4e1', { at: [k * X, 0.062, 0.3], rough: 0.5, cast: false }));
     const post = s.box(0.62, 2.1, 0.3, 'glass', { opacity: 0.25, at: [k * X, 1.12, -2.1], cast: false }), fill = s.box(0.54, 1, 0.24, 'good', { at: [k * X, 0.5, -2.1] });
     root.add(post, fill); bars.push(fill);
   }
   const tag = [-1, 1].map((k, i) => s.label('', () => root.visible && [k * X, 0.12 + 2.05 * grown[i], -1.95], { side: 'top', tone: 'good' }));
   s.label('medicine', () => root.visible && [-X, 0.1, 2.25], { side: 'bottom' }); s.label('dummy pill', () => root.visible && [X, 0.1, 2.25], { side: 'bottom' });
   let who = [], T = 0, seed = 1, grown = [0, 0], rate = [0, 0], clock = 1, k = 1;
-  const q = new THREE.Quaternion(), up = new THREE.Vector3(0, 0, 1);
-  const ill = s.tone('grey'), well = s.tone('good'), young = s.tone('yellow'), old = s.tone('violet');
+  const q = new THREE.Quaternion(), face = new THREE.Quaternion(), up = new THREE.Vector3(0, 0, 1), high = new THREE.Vector3(0, 1, 0);
+  const ill = s.tone('#8fa9bd'), well = s.tone('good'), young = s.tone('yellow'), old = s.tone('violet');
   function run(fresh) {
     if (fresh) seed += 1;
     const rand = s.rng(seed * 7919 + 1253), n = Math.round(p.size), all = Array.from({ length: 2 * n }, (_, i) => ({ strong: i < n, luck: rand(), sort: rand(), when: rand() }));
@@ -93,7 +99,7 @@ function trial(s) {
     rate = [0, 1].map((g) => who.filter((w) => w.g === g && w.ok).length / n);
     T = 0; grown = [0, 0];
   }
-  s.anchor('someone', () => root.visible && who[0] && first() && [first().x, 0.35 * k, first().z + 0.1]);
+  s.anchor('someone', () => root.visible && who[0] && first() && [first().x, 0.35 * k, first().z + 0.2 * k]);
   const first = () => { const d = (w) => Math.hypot(w.x + 2.2, w.z - 1.3); return who.filter((w) => w.g === 0 && w.ok).sort((a, b) => d(a) - d(b))[0] || who[0]; };
   s.anchor('pills', () => root.visible && who.length && [-X + 0.3, 0.75 * k, 0.6]); s.anchor('groupA', () => root.visible && [-X - 0.9, 0.35, 1.2]); s.anchor('groupB', () => root.visible && [X + 0.9, 0.35, 1.2]);
   s.anchor('dummy', () => root.visible && [X + 0.9, 0.3, 1.7]);
@@ -107,18 +113,18 @@ function trial(s) {
       const done = [0, 0], n = who.length / 2;
       for (let i = 0; i < MAX; i++) {
         const w = who[i];
-        if (!w) { bodies.hide(i); heads.hide(i); tiles.hide(i); pills.hide(i); continue; }
+        if (!w) { for (const m of [bodies, heads, hair, mattress, pillow, tiles, pills]) m.hide(i); for (let j = 0; j < 4; j++) { wheels.hide(i * 4 + j); if (j < 2) ends.hide(i * 2 + j); } continue; }
         const x = w.x0 + (w.x - w.x0) * walk, z = w.z0 + (w.z - w.z0) * walk;
         const heal = w.ok ? clamp((T - 2.6 - w.when * 1.8) / 0.5, 0, 1) : 0; if (heal > 0.6) done[w.g] += 1;
-        // Ill: lying down. Well again: standing up.
-        q.setFromAxisAngle(up, (1 - heal) * 1.45);
-        const lie = (1 - heal) * 0.09 * k;
-        bodies.turn(i, x + (1 - heal) * 0.24 * k, 0.08 + lie, z, k, q).tint(i, w.strong ? young : old);
-        const a = (1 - heal) * 1.45; heads.at(i, x + (1 - heal) * 0.24 * k - Math.sin(a) * 0.5 * k, 0.08 + lie + Math.cos(a) * 0.5 * k, z, k);
-        tiles.at(i, x, 0.075, z, k).tint(i, heal > 0.6 ? well : ill);
+        // Ill: lying in bed on the back. Well again: standing beside it.
+        const a = (1 - heal) * 1.5, y = 0.075; q.setFromAxisAngle(up, a).multiply(face.setFromAxisAngle(high, (1 - heal) * Math.PI / 2));
+        const px = x + (1 - heal) * 0.235 * k, py = y + (1 - heal) * 0.185 * k, pz = z + heal * 0.165 * k;
+        bodies.turn(i, px, py, pz, k, q).tint(i, w.strong ? young : old); heads.turn(i, px, py, pz, k, q); hair.turn(i, px, py, pz, k, q).tint(i, locks[i % 5]);
+        mattress.at(i, x - 0.015 * k, y + 0.105 * k, z, k); pillow.at(i, x - 0.21 * k, y + 0.138 * k, z, k); tiles.at(i, x + 0.09 * k, y + (0.13 + 0.075 * (1 - heal)) * k, z, k).tint(i, heal > 0.6 ? well : ill);
+        for (let j = 0; j < 4; j++) { const e = j < 2 ? -1 : 1; wheels.at(i * 4 + j, x + (e * 0.27 - 0.015) * k, y + 0.014 * k, z + (j % 2 ? 0.08 : -0.08) * k, k); if (j < 2) ends.at(i * 2 + j, x + ((j ? 0.283 : -0.283) - 0.015) * k, y + (j ? 0.1 : 0.125) * k, z, k); }
         const drop = clamp((T - 1.4) / 0.9, 0, 1); if (drop > 0 && drop < 1) pills.at(i, x - 0.4 * k * (1 - drop * 0.3), (1.25 - drop * drop) * k, z, k); else pills.hide(i);
       }
-      for (const m of [bodies, heads, tiles, pills]) m.done();
+      for (const m of [bodies, heads, hair, mattress, pillow, tiles, ends, wheels, pills]) m.done();
       for (const g of [0, 1]) { grown[g] += (done[g] / n - grown[g]) * Math.min(1, dt * 7); const h = Math.max(0.004, 2.05 * grown[g]); bars[g].scale.y = h; bars[g].position.y = 0.09 + h / 2; }
       if ((clock += dt) < 0.1) return; clock = 0;
       tag.forEach((l, g) => l.set(`${done[g]} of ${n} well`));
@@ -135,7 +141,7 @@ function trial(s) {
 
 function luck(s) {
   const { p } = s, root = s.add(s.group()), BINS = 13, W = 0.66, R = 0.1;
-  root.add(s.box(BINS * W + 0.5, 0.14, 1, 'wood', { r: 0.04, at: [0, 0.03, 0] }));
+  root.add(s.box(BINS * W + 0.5, 0.14, 1, 'wood', { at: [0, 0.03, 0] }));
   for (let i = 0; i <= BINS; i++) root.add(s.box(0.025, 0.35, 0.8, 'glass', { opacity: 0.5, at: [(i - BINS / 2) * W, 0.27, 0], cast: false }));
   const zero = s.box(0.03, 3.9, 0.03, 'ink', { at: [0, 2, -0.45], cast: false }); root.add(zero);
   const balls = s.many('ball', REPEATS, 'grey', { r: R }); root.add(balls.mesh);
@@ -182,18 +188,23 @@ function luck(s) {
 function measure(s) {
   const { p } = s, root = s.add(s.group()), { THREE } = s, U = 0.235, X = 1.65, TOP = 4.75, ROW = 0.165, FLOOR = 0.12, N = 260;
   // The pendulum and its stopwatch.
-  root.add(s.box(1.9, 0.1, 1.2, 'wood', { r: 0.03, at: [-3.15, 0.05, 0] }), s.cyl(0.05, 4.1, 'darkwood', { at: [-3.95, 2.1, -0.3] }), s.box(1.1, 0.09, 0.09, 'darkwood', { at: [-3.45, 4.1, -0.3] }));
-  const arm = s.group(s.cyl(0.012, 2.35, 'ink', { at: [0, -1.18, 0], seg: 8 }), s.ball(0.2, 'accent', { at: [0, -2.45, 0], rough: 0.4 })); arm.position.set(-3.05, 4.06, -0.3); root.add(arm);
-  const watch = s.group(s.cyl(0.52, 0.14, 'steel', { rot: [Math.PI / 2, 0, 0] }), s.cyl(0.45, 0.02, 'white', { rot: [Math.PI / 2, 0, 0], at: [0, 0, 0.075], cast: false }), s.cyl(0.07, 0.16, 'steel', { at: [0, 0.6, 0] }));
-  for (let i = 0; i < 12; i++) watch.add(s.box(0.02, i % 3 ? 0.05 : 0.1, 0.01, 'ink', { at: [Math.sin((i * Math.PI) / 6) * 0.38, Math.cos((i * Math.PI) / 6) * 0.38, 0.09], rot: [0, 0, (-i * Math.PI) / 6], cast: false }));
-  const thumb = s.capsule(0.09, 0.22, 'skin', { at: [0, 0.86, 0.02] }), pointer = s.group(s.box(0.025, 0.36, 0.012, 'hot', { at: [0, 0.16, 0.1], cast: false })); watch.add(pointer, thumb);
+  root.add(s.box(1.9, 0.12, 1.2, 'darkwood', { at: [-3.15, 0.06, 0] }), s.cyl(0.045, 4.1, 'steel', { at: [-3.95, 2.15, -0.3] }), s.lathe([[0, 0.12], [0.16, 0.12], [0.16, 0.15], [0.07, 0.2], [0.06, 0.3], [0, 0.3]], 'steel', { at: [-3.95, 0, -0.3] }), s.cyl(0.035, 1.12, 'steel', { rot: [0, 0, Math.PI / 2], at: [-3.48, 4.1, -0.3] }), s.box(0.16, 0.16, 0.16, 'iron', { at: [-3.95, 4.1, -0.3], r: 0.03 }), s.cyl(0.045, 0.07, 'gold', { rot: [0, 0, Math.PI / 2], at: [-3.05, 4.1, -0.3] }));
+  const arm = s.group(s.cyl(0.007, 2.3, 'ink', { at: [0, -1.15, 0], seg: 8 }), s.ball(0.2, 'accent', { at: [0, -2.45, 0], rough: 0.25 }), s.cyl(0.035, 0.08, 'gold', { at: [0, -2.27, 0], top: 0.02 })); arm.position.set(-3.05, 4.06, -0.3); root.add(arm);
+  // The stopwatch in a hand: case with a rim, dial with sixty marks, a loop, the button on top that the thumb presses.
+  const flat = { rot: [Math.PI / 2, 0, 0] }, watch = s.group(s.lathe([[0, -0.09], [0.4, -0.09], [0.5, -0.05], [0.53, 0], [0.525, 0.045], [0.5, 0.075], [0.465, 0.085], [0.455, 0.07], [0, 0.066]], 'steel', { ...flat, seg: 72, rough: 0.22 }), s.cyl(0.455, 0.01, 'white', { ...flat, at: [0, 0, 0.072], cast: false }), s.cyl(0.06, 0.1, 'steel', { at: [0, 0.56, 0] }), s.ring(0.12, 0.018, 'steel', { at: [0, 0.64, 0] }), s.ring(0.12, 0.004, '#8d8a84', { at: [0, -0.18, 0.079], cast: false }), s.box(0.008, 0.09, 0.004, 'black', { at: [0.02, -0.15, 0.081], rot: [0, 0, -0.5], cast: false }));
+  for (const k of [-1, 1]) watch.add(s.cyl(0.035, 0.1, 'steel', { at: [k * 0.37, 0.43, 0], rot: [0, 0, -k * 0.72] }));
+  const crown = s.lathe([[0, 0], [0.085, 0], [0.09, 0.015], [0.09, 0.07], [0.075, 0.085], [0, 0.088]], 'steel', { at: [0, 0.62, 0] }), ticks = s.many(new THREE.BoxGeometry(1, 1, 0.006), 60, 'black', { cast: false }), spin = new THREE.Quaternion(), zed = new THREE.Vector3(0, 0, 1); for (let i = 0; i < 60; i++) { const a = (i * Math.PI) / 30, h = i % 15 === 0 ? 0.095 : i % 5 === 0 ? 0.07 : 0.035; ticks.turn(i, Math.sin(a) * (0.425 - h / 2), Math.cos(a) * (0.425 - h / 2), 0.08, [i % 5 ? 0.007 : 0.018, h, 1], spin.setFromAxisAngle(zed, -a)); } ticks.done(); watch.add(ticks.mesh, crown);
+  const pointer = s.group(s.box(0.018, 0.36, 0.01, 'hot', { at: [0, 0.14, 0.092], cast: false }), s.box(0.034, 0.12, 0.01, 'hot', { at: [0, -0.06, 0.092], cast: false }), s.cyl(0.03, 0.02, 'steel', { ...flat, at: [0, 0, 0.094] }));
+  const palm = s.sculpt([{ ball: [0.66, 0.02, -0.12], r: [0.2, 0.34, 0.2] }, { limb: [[0.72, -0.2, -0.12], [0.86, -0.62, -0.08]], r: [0.19, 0.15] }, ...[0.25, 0.08, -0.09, -0.25].flatMap((y, i) => [{ limb: [[0.62, y, -0.2], [0.2, y + 0.02, -0.22]], r: [0.088, 0.08], melt: 0.025 }, { limb: [[0.2, y + 0.02, -0.22], [-0.12 + i * 0.04, y + 0.03, -0.17]], r: [0.08, 0.066], melt: 0.015 }]), { ball: [0.62, 0.3, -0.03], r: [0.15, 0.17, 0.14], melt: 0.08 }], 'skin', { cell: 0.03, melt: 0.07 });
+  const thumb = s.group(s.sculpt([{ limb: [[0.62, -0.5, -0.05], [0.4, -0.12, 0.02]], r: [0.13, 0.105] }, { limb: [[0.4, -0.12, 0.02], [0.02, -0.055, 0.02]], r: [0.1, 0.078], flat: [1, 0.85, 1] }], 'skin', { cell: 0.024, melt: 0.09 }), s.sculpt([{ ball: [0.02, 0.012, 0.03], r: [0.062, 0.018, 0.05], turn: [0.25, 0, 0.08] }], '#eec3ab', { cell: 0.008, rough: 0.3 }));
+  watch.add(pointer, thumb, palm, s.lathe([[0.16, 0], [0.2, 0], [0.215, 0.05], [0.21, 0.2], [0.17, 0.2]], 'accent', { at: [0.88, -0.78, -0.08], rot: [0, 0, 0.32], tex: 'fabric', texSize: 0.2 }));
   watch.position.set(-1.75, 0.78, 0.5); watch.rotation.y = 0.12; root.add(watch);
   const dial = s.label('', () => root.visible && [-1.75, 0.18, 0.6], { side: 'bottom' });
   // The board: each reading falls past 16 rows of small nudges into its slot.
   const board = s.group(); board.position.x = X; root.add(board);
-  board.add(s.box(U * 17 + 0.2, TOP + 0.1, 0.06, 'paper', { at: [0, TOP / 2 + 0.1, -0.16] }), s.box(U * 17 + 0.3, 0.12, 0.5, 'wood', { at: [0, 0.03, 0] }));
+  board.add(s.box(U * 17 + 0.2, TOP + 0.1, 0.05, '#f1ecdf', { at: [0, TOP / 2 + 0.1, -0.16] }), s.box(U * 17 + 0.42, 0.12, 0.5, 'wood', { at: [0, 0.03, 0] }), s.box(U * 17 + 0.42, 0.1, 0.16, 'wood', { at: [0, TOP + 0.2, -0.13] }), ...[-1, 1].map((k) => s.box(0.1, TOP + 0.2, 0.16, 'wood', { at: [k * (U * 8.5 + 0.15), TOP / 2 + 0.1, -0.13] })));
   for (let i = 0; i <= 17; i++) board.add(s.box(0.02, 1.62, 0.24, 'glass', { opacity: 0.45, at: [(i - 8.5) * U, 0.9, 0], cast: false }));
-  const pegs = s.many(new THREE.CylinderGeometry(0.028, 0.028, 0.26, 10).rotateX(Math.PI / 2), (ROWS * (ROWS + 1)) / 2, 'darkwood'); board.add(pegs.mesh);
+  const pegs = s.many(new THREE.CylinderGeometry(0.026, 0.026, 0.26, 14).rotateX(Math.PI / 2), (ROWS * (ROWS + 1)) / 2, 'gold'); board.add(pegs.mesh);
   const line = s.box(0.025, 1.95, 0.02, 'good', { at: [0, 1, 0.16], cast: false }); board.add(line);
   const balls = s.many('ball', N, 'accent', { r: 0.075 }); board.add(balls.mesh);
   const mean = s.arrow('hot', { r: 0.035 }), err = s.box(1, 0.06, 0.06, 'hot', { at: [0, -0.1, 0.42], cast: false }); board.add(mean, err);
@@ -234,7 +245,7 @@ function measure(s) {
       const run = last ? last.value : 0, sd = 0.1 / p.swings / Math.sqrt(Math.max(1, shown));
       mean.visible = false; if (shown > 2) mean.set([(avg / BIN) * U, -0.12, 0.42], [(avg / BIN) * U, 0.22, 0.42]);
       err.visible = shown > 2; err.scale.x = Math.max(0.03, ((2 * sd) / BIN) * U); err.position.x = (avg / BIN) * U;
-      pointer.rotation.z = -((t % 2) / 2) * Math.PI * 2 * 0.9; thumb.position.y = 0.86 - 0.07 * Math.max(0, Math.cos(Math.PI * t)) ** 8;
+      pointer.rotation.z = -((t % 2) / 2) * Math.PI * 2 * 0.9; crown.position.y = 0.62 - 0.045 * Math.max(0, Math.cos(Math.PI * t)) ** 8; thumb.position.y = 0.845 - 0.045 * Math.max(0, Math.cos(Math.PI * t)) ** 8;
       if ((clock += dt) < 0.1) return; clock = 0;
       dial.set(last ? `latest: ${fmt(TRUE_T + run, 2)} s` : 'ready');
       s.read('a', shown ? `${shown} readings, average ${fmt(TRUE_T + avg, p.swings > 3 || shown > 40 ? 3 : 2)} s` : 'No reading yet'); s.read('b', `Single readings spread by about ±${fmt(0.1 / p.swings, 2)} s`);
