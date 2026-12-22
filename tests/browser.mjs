@@ -292,7 +292,7 @@ async function lab(page, t) {
   // The notes: back to the starting state and camera, where at least one can be seen (others may be behind the model).
   // They move with their parts, so look for a visible one until its card is open.
   await page.evaluate(() => window.__SIM__.reset());
-  await page.locator('.sim-tools button').last().click();
+  await page.locator('.sim-tools button').last().evaluate((el) => el.click());
   await page.waitForFunction(() => {
     if (document.querySelector('.sim-memo')) return true;
     const spots = [...document.querySelectorAll('.sim-spot')].filter((el) => !el.hidden && el.offsetParent);
@@ -324,6 +324,8 @@ async function story(page, q) {
   // Going back replays the earlier steps; "Try it yourself" hands over the controls.
   await page.locator('.story-back').click();
   assert.equal(await page.evaluate(() => window.__STORY__.step), data.steps.length - 2, 'back goes one step back');
+  const cam = data.steps.slice(0, -1).findLast((st) => st.view)?.view ?? 'home';
+  assert.equal(await page.evaluate(() => window.__SIM__.currentView), cam, 'back also moves the camera back');
   await page.locator('[data-tab=try]').click();
   assert.ok(await page.locator('.lab-controls:visible').count(), 'the controls appear');
   await advance(page, 0.2);

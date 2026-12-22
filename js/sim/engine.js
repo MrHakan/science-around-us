@@ -275,7 +275,7 @@ export async function mountSim(lab, spec, { aspect = 16 / 10, minHeight = 300, m
       THREE, TSL, scene, camera, renderer, lab, c, p, calm, hemi, key, spec, frame,
       root: scene,
       rng, low: lowQuality(),
-      get speed() { return speed; },
+    get speed() { return speed; },
       set: assign,
       /** Name a place that notes, memos and stories can point at. */
       anchor(name, target) {
@@ -491,8 +491,10 @@ export async function mountSim(lab, spec, { aspect = 16 / 10, minHeight = 300, m
       }
       if (lab.paused) lab.redraw();
     },
-    reset() { tweens.clear(); for (const [k, d] of Object.entries(defs)) { p[k] = d.value; if (widgets[k]) widgets[k].value = d.value; } speed = 1; build(); syncVisible(); invalidate(); },
+    /** Back to the starting state (and camera). */
+    reset({ camera = true } = {}) { tweens.clear(); for (const [k, d] of Object.entries(defs)) { p[k] = d.value; if (widgets[k]) widgets[k].value = d.value; } speed = 1; build(); syncVisible(); if (camera) view(firstView, 0); invalidate(); },
     view, act,
+    get currentView() { return currentView; },
     get speed() { return speed; },
     set speed(v) { speed = v; },
     /** Show popup memos: [{ at: anchor name, title, text }]. */

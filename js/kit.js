@@ -159,7 +159,18 @@ export function createLab({ stage, controls, field }) {
   // Readers who ask their device for reduced motion get every lab paused at first; one frame is
   // still drawn, and every control change draws another.
   let paused = prefersReducedMotion();
-  const redraw = () => { if (paused && !disposed) loops.forEach((l) => l.step(1 / 60)); };
+  // Many requests make one picture. A model that asks for a redraw while it is being drawn is not drawn again:
+  // that would run it on, frame inside frame, although it is paused.
+  let queued = 0, drawing = false;
+  const redraw = () => {
+    if (!paused || disposed || queued || drawing) return;
+    queued = requestAnimationFrame(() => {
+      queued = 0;
+      if (!paused || disposed) return;
+      drawing = true;
+      try { loops.forEach((l) => l.step(1 / 60)); } finally { drawing = false; }
+    });
+  };
 
   const onDispose = (fn) => { disposers.push(fn); };
   const on = (target, type, fn, opts) => {

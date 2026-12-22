@@ -61,13 +61,16 @@ export function playStory({ view, host, controls, story, lab, root }) {
     // Going back (or jumping) replays the changes of the steps before it, so every step always
     // starts from the same state no matter how the reader got there.
     const st = steps[n];
+    // A step without its own camera keeps the one of the step before it.
+    let cam = st.view;
     if (n !== i + 1) {
-      view.reset();
+      view.reset({ camera: false });
+      cam ??= steps.slice(0, n).findLast((x) => x.view)?.view ?? 'home';
       for (let k = 0; k < n; k++) { if (steps[k].set) view.set(steps[k].set, { seconds: 0 }); if (steps[k].act) [].concat(steps[k].act).forEach((a) => view.act(a)); }
     }
     i = n;
     view.speed = st.speed ?? 1;
-    if (st.view) view.view(st.view);
+    if (cam) view.view(cam);
     if (st.set) view.set(st.set, { seconds: st.ease ?? 1.6 });
     if (st.act) [].concat(st.act).forEach((a) => view.act(a));
     view.memos(st.memos || []);
