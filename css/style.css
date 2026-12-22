@@ -411,9 +411,9 @@ p { margin: 0 0 1em; text-wrap: pretty; }
   cursor: pointer; list-style: none; padding: 18px 22px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px;
 }
 .deeper > summary::-webkit-details-marker { display: none; }
-.deeper > summary span { font: 600 20px/1.3 var(--font-serif); }
-.deeper > summary span::before { content: "+"; display: inline-block; width: 1.1em; color: var(--accent); font-family: var(--font-ui); }
-.deeper[open] > summary span::before { content: "−"; }
+.deeper > summary > span { font: 600 20px/1.3 var(--font-serif); }
+.deeper > summary > span::before { content: "+"; display: inline-block; width: 1.1em; color: var(--accent); font-family: var(--font-ui); }
+.deeper[open] > summary > span::before { content: "−"; }
 .deeper > summary small { font: 14px var(--font-ui); color: var(--muted); }
 .deeper-body { padding: 4px 22px 24px; max-width: calc(var(--measure) + 44px); border-top: 1px solid var(--rule); }
 .deeper-body h2 { font-size: 24px; margin: 28px 0 12px; }
@@ -614,6 +614,15 @@ sub, sup { line-height: 0; }
 .q-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin: 0 0 22px; }
 .q-tools input { flex: 1 1 260px; height: 44px; padding: 0 14px; font: 16px var(--font-ui); color: var(--ink); background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; }
 .q-tools .seg-btn { min-height: 38px; }
+
+/* Textbooks: chapter by chapter */
+.book { margin: 0 0 12px; }
+.book .deeper-body { max-width: none; }
+.units { list-style: none; margin: 8px 0 14px; padding: 0; }
+.units li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 6px 24px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+.units strong { font: 600 16px/1.4 var(--font-ui); }
+.book .by { font: 14px var(--font-ui); color: var(--muted); margin: 0; }
+@media (max-width: 720px) { .units li { grid-template-columns: minmax(0, 1fr); } }
 .q-count { font: 14px var(--font-ui); color: var(--muted); margin: 0; }
 .q-group h2 { font-size: 22px; margin: 30px 0 12px; }
 .q-group h2 a { text-decoration: none; }

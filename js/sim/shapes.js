@@ -7,7 +7,7 @@ import { loftGeometry, sculpted } from './sculpt.js';
 // Everyday materials, [light theme, dark theme]. Theme names (accent, hot, cold, good, bad, warn,
 // ink, muted, faint, rule, paper, panel, physics, chemistry, biology, earth) work too, and any CSS colour.
 export const PALETTE = {
-  white: ['#fbfaf6', '#e9e5da'], bone: ['#efe6d2', '#d8ccb2'], black: ['#2b2a28', '#111110'], stone: ['#a9a297', '#8b857b'],
+  white: ['#fbfaf6', '#e9e5da'], bone: ['#efe6d2', '#d8ccb2'], black: ['#2b2a28', '#403f3c'], stone: ['#a9a297', '#8b857b'],
   steel: ['#9aa5ae', '#a9b5be'], iron: ['#6b7076', '#7b8188'], copper: ['#c57848', '#d98a57'], gold: ['#d9a93a', '#e3b64a'], zinc: ['#b9c4c9', '#bcc7cc'],
   wood: ['#b98a5a', '#a87b4e'], darkwood: ['#7d5a3c', '#75553a'], brick: ['#b5593f', '#b0573e'], concrete: ['#bdb8ad', '#8f8b82'], glass: ['#bcd8dd', '#a9cbd2'],
   water: ['#4d97b8', '#4b93b5'], deep: ['#1f5f84', '#1d587b'], ice: ['#cfe6ee', '#bcdbe6'], foam: ['#f3f9f9', '#dfeaea'], sky: ['#a9cfe6', '#5f8db0'],

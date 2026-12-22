@@ -14,7 +14,8 @@ const kept = new Map();
 
 const smin = (a, b, k) => { if (k <= 0) return Math.min(a, b); const h = Math.max(k - Math.abs(a - b), 0) / k; return Math.min(a, b) - h * h * k * 0.25; };
 
-function solid(part) {
+/** One piece of clay: its box and the distance from a point to its surface. */
+export function solid(part) {
   if (part.limb) {
     const [a, b] = part.limb, [ra, rb] = Array.isArray(part.r) ? part.r : [part.r, part.r];
     const dx = b[0] - a[0], dy = b[1] - a[1], dz = b[2] - a[2], len2 = dx * dx + dy * dy + dz * dz || 1e-9, flat = part.flat || [1, 1, 1];
@@ -38,13 +39,19 @@ function solid(part) {
   };
 }
 
+/** Distance from any point to the skin of the whole clay (negative inside). */
+export function fieldOf(parts, melt = 0.08) {
+  const solids = parts.map((p) => ({ ...solid(p), p, k: p.melt ?? melt }));
+  return (x, y, z) => { let d = 1e3; for (const s of solids) { const e = s.at(x, y, z); d = s.p.cut ? -smin(-d, e, s.k) : smin(d, e, s.k); } return d; };
+}
+
 /** Geometry with normals and a colour per corner (0 … n: which part's colour, blended). */
 export function sculptGeometry(parts, { cell = 0.05, melt = 0.08 } = {}, toneOf) {
   const solids = parts.map((p) => ({ ...solid(p), p, k: p.melt ?? melt }));
   const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
   for (const s of solids) if (!s.p.cut) for (let i = 0; i < 3; i++) { lo[i] = Math.min(lo[i], s.lo[i]); hi[i] = Math.max(hi[i], s.hi[i]); }
   const pad = cell * 2 + melt * 0.3, n = [0, 1, 2].map((i) => Math.max(4, Math.ceil((hi[i] - lo[i] + pad * 2) / cell) + 1)), o = lo.map((v) => v - pad);
-  const field = (x, y, z) => { let d = 1e3; for (const s of solids) { const e = s.at(x, y, z); d = s.p.cut ? -smin(-d, e, s.k) : smin(d, e, s.k); } return d; };
+  const field = fieldOf(parts, melt);
   const [nx, ny, nz] = n, V = new Float32Array(nx * ny * nz), id = (i, j, k) => i + nx * (j + ny * k);
   for (let k = 0; k < nz; k++) for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) V[id(i, j, k)] = field(o[0] + i * cell, o[1] + j * cell, o[2] + k * cell);
   // Surface nets: one corner in every cell that the skin passes through, joined across the edges it crosses.

@@ -109,8 +109,27 @@ always `{ at: [x,y,z], rot: [x,y,z], opacity, rough, metal, glow: 0–1, flat, s
 `s.extrude([[x, y], …], depth, colour, { bevel })` · `s.tube(points, r, colour, { closed })` · `s.blob(r, colour, { bump, seed, squash, flat, seg })` ·
 `s.mesh(geometry, colour)` · `s.group(...children)`
 
+**Sculpting.** Do not stack cylinders where the real thing is one smooth body.
+
+- `s.sculpt(parts, colour, { cell: 0.03, melt: 0.08 })` melts balls and limbs into one skin, like clay. Parts:
+  `{ ball: [x, y, z], r: 0.3 }` (`r` may be `[rx, ry, rz]`, with `turn: [x, y, z]`), `{ limb: [[x, y, z], [x, y, z], …], r: [0.12, 0.08] }` (`flat` presses
+  it), each with its own `melt`, its own colour `name`, or `cut: true` to scoop material out. `cell` is the grain: small
+  models 1/40 of their size, never finer than 1/90. The shape is cached by its recipe, so a recipe holds no random numbers.
+- `s.loft(rings, colour, { seg, steps, closed, power })` pulls a skin over rings `{ at: [x, y, z], r: [width, height] }`: hulls, fuselages, horns, trunks, pipes
+  that change width.
+- `s.box` and `s.cyl` have softly bevelled edges by themselves; `{ r: 0 }` switches that off (tiles that must join without a gap).
+
+**Real materials.** These names bring a photographed surface along, laid on from three sides, so nothing needs a UV map: wood
+darkwood planks bark plaster concrete rock soil grass bricks tiles skin. Others only on request, because their names are also used
+as plain colours: `{ tex: 'sand' | 'stone' | 'snow' | 'bone' | 'fabric' | 'leather' }` with any colour. `texSize` is the size of one repeat in
+scene units (default fits a scene 6–10 wide), `tex: false` switches it off. steel iron copper gold zinc behave like metal, glass water ice get a bright rim.
+
+**Light.** The studio light and the soft shade in corners come from the engine. `shade: 0` in the simulation file switches the soft
+shade off: do that for scenes of glowing points or thin lines. The slowest devices, and tests, run without scans, soft edges and shade (`s.low`):
+a model must still read well then.
+
 **Colours** are palette names (`js/sim/shapes.js`: white bone black stone steel iron copper gold zinc wood darkwood brick
-concrete glass water deep ice foam sky grass leaf soil sand rock lava skin blood muscle fat nerve red orange yellow green
+concrete plaster bricks tiles planks bark glass water deep ice foam sky grass leaf soil sand rock lava skin blood muscle fat nerve red orange yellow green
 teal blue violet pink brown grey sun night) or theme roles (accent hot cold good bad warn ink muted faint rule paper panel
 physics chemistry biology earth), or any CSS colour. `s.tone(name)` gives a `THREE.Color`. To recolour one object
 later, clone its material first: `m.material = m.material.clone()` (materials are shared).
@@ -184,6 +203,8 @@ export default [
 
 ## Traps others fell into
 
+- `ink`, `muted`, `paper` and `panel` swap between light and dark in the dark theme. Use them for signs and pointers. Things that are black or
+  white in reality (tyres, phones, carbon atoms, snow) are `black` and `white`.
 - `many.turn(i, x, y, z, scale, q)` needs its quaternion. Without a rotation use `many.at`.
 - `s.anchor(name)` may be defined once only, outside `update()`. Give each scene its own names; the browser console
   reports doubles.
@@ -206,7 +227,10 @@ npm run look -- my-idea views       # contact sheet of all views  → test-resul
 npm run look -- my-idea story       # one picture per story step (story:2 = the second story only)
 npm run look -- my-idea set:mode=b,speed=20 view:pump wait:3     # one hand-made shot, 3 s into the run
 npm run look -- my-idea story:1 phone      # also: dark, webgpu
+npm run props -- "person(s, { shirt: 'red' })" "s.box(1, 1, 1, 'wood')" out:mine     # any models side by side → test-results/mine.png
 ```
+
+`npm run look` renders at full quality; add `low` for the light version, `dark` for the dark theme.
 
 **Look at the pictures.** For every step ask: is the thing the text talks about in view, large enough and not covered? Does the
 memo's line end on it? Does the scene really show the change? Is it right?

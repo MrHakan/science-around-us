@@ -78,7 +78,8 @@ export function dress(material, { tex, size = 1, bump = 0.7, shade = 1 }, grain 
   const a = X.yz.sub(0.5).mul(w.x), b = Y.yz.sub(0.5).mul(w.y), c = Z.yz.sub(0.5).mul(w.z);
   const lean = (grain === 'z' ? T.vec3(0, a.x, a.y) : T.vec3(0, a.y, a.x)).add(grain === 'x' ? T.vec3(b.y, 0, b.x) : T.vec3(b.x, 0, b.y)).add(grain === 'x' ? T.vec3(c.y, c.x, 0) : T.vec3(c.x, c.y, 0));
   material.colorNode = T.materialColor.mul(T.mix(T.float(1), mixed.x.mul(2), shade));
-  if (bump) { const v = T.transformNormalToView(T.normalize(n.add(lean.mul(2 * bump)))); material.normalNode = material.side === THREE.DoubleSide ? v.mul(T.faceDirection) : v; }
+  // Lean the true normal (also that of a skin that bends with its bones) by the slope of the scan.
+  if (bump) { const v = T.normalize(T.normalViewGeometry.add(T.transformNormalToView(T.normalize(n.add(lean.mul(2 * bump))))).sub(T.transformNormalToView(n))); material.normalNode = material.side === THREE.DoubleSide ? v.mul(T.faceDirection) : v; }
   material.roughnessNode = T.clamp(T.materialRoughness.mul(mixed.w.mul(0.7).add(0.55)), 0.05, 1);
   return material;
 }

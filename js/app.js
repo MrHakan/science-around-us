@@ -314,6 +314,41 @@ async function renderSources() {
   main.querySelector('.src-list').innerHTML = `<p class="q-count">${total} references</p>${Object.entries(FIELDS).map(([k, f]) => `<section class="q-group" data-field="${k}"><h2>${f.name}</h2>${topicsIn(k).filter((t) => SOURCES[t.id]).map((t) => `<details class="deeper" style="margin:0 0 8px"><summary><span style="font-size:17px">${esc(t.title)}</span><small>${SOURCES[t.id].length}</small></summary><div class="deeper-body"><ul class="sources">${SOURCES[t.id].map(sourceItem).join('')}</ul></div></details>`).join('')}</section>`).join('')}`;
 }
 
+/** From a chapter of a school book to the models that show it. */
+async function renderTextbooks() {
+  setTitle('Textbooks');
+  const { TEXTBOOKS } = await import('./textbooks.js');
+  if (currentRoute() !== 'textbooks') return;
+  main.innerHTML = `
+    <div class="page">
+      <header class="field-hero">
+        <p class="kicker">Learning for school?</p>
+        <h1>Find your chapter</h1>
+        <p>Pick your book and open the chapter you are working on: each one leads to the 3D models that show it. The books are the free OpenStax textbooks and the official science programmes of Türkiye.</p>
+      </header>
+      <section class="section books">
+        <div class="q-tools"><input id="b-filter" type="search" placeholder="Filter: Newton, acids, hücre, fizik 11…" aria-label="Filter chapters" autocomplete="off"><p class="q-count" role="status"></p></div>
+        <div class="b-list"></div>
+      </section>
+    </div>`;
+  const input = main.querySelector('#b-filter'), list = main.querySelector('.b-list');
+  const plain = (x) => x.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i');
+  const paint = () => {
+    const words = plain(input.value).trim().split(/\s+/).filter(Boolean);
+    let count = 0;
+    list.innerHTML = TEXTBOOKS.map((b, i) => {
+      const units = b.units.filter(([unit, ideas]) => words.every((w) => plain(`${b.title} ${b.by} ${unit} ${ideas.split(' ').map((id) => topicById(id).title).join(' ')}`).includes(w)));
+      count += units.length;
+      return units.length ? `<details class="deeper book" ${words.length || i === 0 ? 'open' : ''}><summary><span lang="${b.lang || 'en'}">${esc(b.title)}</span><small>${esc(b.by)} · <span lang="${b.lang || 'en'}">${esc(b.level)}</span></small></summary>
+        <div class="deeper-body"><ol class="units">${units.map(([unit, ideas]) => `<li><strong lang="${b.lang || 'en'}">${esc(unit)}</strong><span class="chain">${ideas.split(' ').map((id) => { const t = topicById(id); return `<a class="chip" data-field="${t.field}" href="${href(id)}">${esc(t.title)}</a>`; }).join('')}</span></li>`).join('')}</ol>
+        <p class="by"><a href="${esc(b.url)}">Open the book or programme</a> · <span lang="${b.lang || 'en'}">${esc(b.free)}</span></p></div></details>` : '';
+    }).join('') || '<p>No chapter matches. Try a shorter word.</p>';
+    main.querySelector('.q-count').textContent = `${count} chapter${count === 1 ? '' : 's'}`;
+  };
+  input.addEventListener('input', paint);
+  paint();
+}
+
 function renderField(key) {
   const f = FIELDS[key];
   setTitle(f.name);
@@ -439,6 +474,11 @@ async function renderTopic(topic) {
   aside.innerHTML = `
     ${mod.everyday?.length ? `<section><h3>You meet it when…</h3><ul>${mod.everyday.map((e) => `<li>${e}</li>`).join('')}</ul></section>` : ''}
     ${mod.misconception ? `<section class="myth"><h3>Common misconception</h3><p class="wrong">${mod.misconception.wrong}</p><p class="right">${mod.misconception.right}</p></section>` : ''}`;
+  import('./textbooks.js').then(({ inTextbooks }) => {
+    const seen = new Set(), places = inTextbooks(topic.id).filter(({ book }) => !seen.has(book.id) && seen.add(book.id)).slice(0, 4);
+    if (!places.length || !aside.isConnected) return;
+    aside.insertAdjacentHTML('beforeend', `<section><h3>In your textbook</h3><ul>${places.map(({ book, unit }) => `<li lang="${book.lang || 'en'}"><strong>${esc(book.title)}</strong>: ${esc(unit)}</li>`).join('')}</ul><p><a href="${href('textbooks')}">All books and chapters</a></p></section>`);
+  }).catch(() => {});
   main.querySelector('.sources').innerHTML = (mod.sources || []).map(sourceItem).join('');
   const asked = questionsOf(topic.id);
   if (asked.length) {
@@ -487,6 +527,7 @@ function route() {
   else if (r === 'questions') renderQuestions();
   else if (r.startsWith('questions/') && questionBySlug(r.slice(10))) renderQuestion(questionBySlug(r.slice(10)));
   else if (r === 'sources') renderSources();
+  else if (r === 'textbooks') renderTextbooks();
   else if (r === 'about') renderAbout();
   else if (topic) renderTopic(topic);
   else renderNotFound(r);

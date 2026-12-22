@@ -13,6 +13,7 @@ import { fileURLToPath } from 'node:url';
 import { FIELDS, TOPICS, topicById, topicsIn } from '../js/topics.js';
 import { QUESTIONS } from '../js/questions.js';
 import { SOURCES } from '../js/sources.js';
+import { TEXTBOOKS } from '../js/textbooks.js';
 
 export const SITE_URL = 'https://mrhakan.github.io/science-around-us/';
 const BASE = new URL(SITE_URL).pathname; // '/science-around-us/'
@@ -25,7 +26,7 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 const strip = (html) => String(html).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 
 /** Every address of the site, as routes ('' is the home page). */
-export const ROUTES = ['', ...Object.keys(FIELDS), 'questions', 'sources', 'about', ...TOPICS.map((t) => t.id), ...QUESTIONS.map((q) => `questions/${q.slug}`)];
+export const ROUTES = ['', ...Object.keys(FIELDS), 'questions', 'textbooks', 'sources', 'about', ...TOPICS.map((t) => t.id), ...QUESTIONS.map((q) => `questions/${q.slug}`)];
 
 const loadModule = async (id, dir = 'topics') => (await import(new URL(`js/${dir}/${id}.js`, repo).href)).default;
 const sourceItem = (s) => `<li><a href="${esc(s.url)}">${esc(s.title)}</a>${s.by || s.year ? ` — ${esc([s.by, s.year && `(${s.year})`].filter(Boolean).join(' '))}` : ''}</li>`;
@@ -93,6 +94,13 @@ async function content(route, up) {
       title: 'Sources — Around Us',
       description: 'Every textbook chapter, paper and data source behind the ideas and questions on Around Us, wherever possible open access.',
       body: `<div class="page"><h1>Sources</h1>${TOPICS.filter((x) => SOURCES[x.id]).map((x) => `<h2><a href="${link(up, x.id)}">${esc(x.title)}</a></h2><ul>${SOURCES[x.id].map(sourceItem).join('')}</ul>`).join('')}</div>`,
+    };
+  }
+  if (route === 'textbooks') {
+    return {
+      title: 'Textbooks: find your chapter — Around Us',
+      description: 'From a chapter of a school science book to the 3D models that show it: OpenStax physics, chemistry, biology, anatomy and astronomy, and the MEB programmes for fen bilimleri, fizik, kimya, biyoloji and coğrafya.',
+      body: `<div class="page"><h1>Find your chapter</h1>${TEXTBOOKS.map((b) => `<h2 lang="${b.lang || 'en'}">${esc(b.title)} (${esc(b.by)})</h2><ul>${b.units.map(([unit, ideas]) => `<li><strong lang="${b.lang || 'en'}">${esc(unit)}</strong>: ${ideas.split(' ').map((id) => `<a href="${link(up, id)}">${esc(topicById(id).title)}</a>`).join(', ')}</li>`).join('')}</ul>`).join('')}</div>`,
     };
   }
   if (route === 'about') {
