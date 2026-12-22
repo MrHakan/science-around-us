@@ -41,7 +41,7 @@ export default {
   readouts: { a: 'Now', b: 'Rhythm', c: 'Force', d: 'In short' },
   notes: {
     coil: { title: 'A spring', text: 'Pull it twice as far, and it pulls back twice as hard. That simple rule is behind every swing in this lab.' },
-    anchor: { title: 'Anchor and wheel', text: 'With every swing the anchor lets exactly one tooth slip by. That is the tick of the clock.' },
+    anchor: { title: 'Anchor and wheel', text: 'With every swing there and back the anchor lets exactly one tooth slip by. That makes two ticks of the clock.' },
     strut: { title: 'Spring and shock absorber', text: 'The spring lets the wheel jump alone. The oil in the tube inside stops the swinging afterwards.' },
     rope: { title: 'Rubber cord', text: 'It can grow to more than twice its length. So it has a long way to stop the fall.' },
   },

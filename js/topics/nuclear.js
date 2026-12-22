@@ -43,8 +43,8 @@ export default {
     {
       title: 'How we found out', deeper: true,
       body: [
-        '<p>In 1896, Henri Becquerel discovered that uranium salts fogged photographic plates wrapped in black paper, and Marie and Pierre Curie isolated the intensely radioactive elements polonium and radium. In 1902 and 1903, Ernest Rutherford and Frederick Soddy proved that radioactive decay actually turns one element into another at a constant fractional rate.</p>',
-        '<p>In 1909 Hans Geiger and Ernest Marsden, working under Rutherford, fired alpha particles at ultra-thin gold foil; almost all passed straight through, but roughly one in several thousand bounced sharply back. In 1911 Rutherford explained the result: almost all of the atom’s mass sits in a tiny, dense nucleus at its centre. In the late 1940s, Willard Libby turned carbon-14’s slow decay into radiocarbon dating (he used a half-life of about 5 570 years; today’s measured value is 5 730), letting archaeologists measure the age of ancient wood, bone and cloth.</p>',
+        '<p>In 1896, Henri Becquerel discovered that uranium salts fogged photographic plates wrapped in black paper, and in 1898 Marie and Pierre Curie discovered the intensely radioactive elements polonium and radium. In 1902 and 1903, Ernest Rutherford and Frederick Soddy proved that radioactive decay actually turns one element into another at a constant fractional rate.</p>',
+        '<p>In 1909 Hans Geiger and Ernest Marsden, working under Rutherford, fired alpha particles at ultra-thin gold foil; almost all passed straight through, but roughly one in several thousand bounced sharply back. In 1911 Rutherford explained the result: almost all of the atom’s mass sits in a tiny, dense nucleus at its centre. In the late 1940s, Willard Libby turned carbon-14’s slow decay into radiocarbon dating (he used a half-life of about 5 570 years; later measurements give 5 700 to 5 730), letting archaeologists measure the age of ancient wood, bone and cloth.</p>',
       ].join(''),
     },
     {
@@ -123,6 +123,7 @@ export default {
   sources: [
     { title: 'OpenStax University Physics Vol. 3, ch. 10 — Nuclear Physics', url: 'https://openstax.org/books/university-physics-volume-3/pages/10-introduction' },
     { title: 'OpenStax Chemistry 2e, ch. 21 — Nuclear Chemistry', url: 'https://openstax.org/books/chemistry-2e/pages/21-introduction' },
-    { title: 'NASA Science — The Sun', url: 'https://science.nasa.gov/sun/' },
+    { title: 'Astronomy 2e, section 16.2: Mass, Energy, and the Theory of Relativity', by: 'OpenStax', url: 'https://openstax.org/books/astronomy-2e/pages/16-2-mass-energy-and-the-theory-of-relativity' },
+    { title: 'Decay radiation results: carbon-14 (NuDat 3)', by: 'National Nuclear Data Center', url: 'https://www.nndc.bnl.gov/nudat3/decaysearchdirect.jsp?nuc=14C&unc=NDS' },
   ],
 };

@@ -41,7 +41,7 @@ export default {
       title: 'How we found out', deeper: true,
       body: [
         '<p>In December 1938 Otto Hahn and Fritz Strassmann found barium in uranium that had been hit by neutrons. They could not explain it. Lise Meitner, who had fled from Germany a few months earlier, and her nephew Otto Frisch worked it out over the holidays: the nucleus had split in two. Hahn alone received the Nobel Prize.</p>',
-        '<p>In 1942 Enrico Fermi’s group built the first reactor under a sports ground in Chicago. The first use was a weapon, and the bombs on Hiroshima and Nagasaki killed more than a hundred thousand people. Nuclear power plants followed in the 1950s.</p>',
+        '<p>In 1942 Enrico Fermi’s group built the first reactor in a hall under the stands of a sports ground in Chicago. The first use was a weapon, and the bombs on Hiroshima and Nagasaki killed more than a hundred thousand people. Nuclear power plants followed in the 1950s.</p>',
         '<p>In 1920 Arthur Eddington suggested that fusion powers the stars. Hans Bethe explained the steps in 1939. In December 2022 a laser experiment in California got more energy out of fusion than the laser light had put in, though the lasers themselves used a hundred times more.</p>',
       ].join(''),
     },
@@ -105,6 +105,8 @@ export default {
   sources: [
     { title: 'University Physics Volume 3, section 10.5: Fission', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-3/pages/10-5-fission' },
     { title: 'University Physics Volume 3, section 10.6: Nuclear Fusion', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-3/pages/10-6-nuclear-fusion' },
+    { title: 'Nuclear Power in the World Today', by: 'World Nuclear Association', url: 'https://world-nuclear.org/information-library/current-and-future-generation/nuclear-power-in-the-world-today' },
+    { title: 'Achievement of Target Gain Larger than Unity in an Inertial Fusion Experiment', by: 'H. Abu-Shawareb et al.', year: 2024, url: 'https://doi.org/10.1103/PhysRevLett.132.065102' },
     { title: 'Progress toward fusion energy breakeven and ignition as measured against the Lawson criterion', by: 'S. E. Wurzel, S. C. Hsu', year: 2022, url: 'https://arxiv.org/abs/2105.10954' },
   ],
 };

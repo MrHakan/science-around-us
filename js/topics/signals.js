@@ -11,7 +11,7 @@ export default {
     {
       title: 'Light you cannot see',
       body: [
-        '<p>Your phone, your Wi-Fi router and a car radio all send and receive invisible waves. These are not a strange new kind of thing. They are the same kind of wave as light: an <span class="term" data-def="A ripple of electric and magnetic fields that travels through space at the speed of light. Light and radio are both examples.">electromagnetic wave</span>.</p>',
+        '<p>Your phone and your Wi-Fi router send and receive invisible waves, and a car radio picks them up. These are not a strange new kind of thing. They are the same kind of wave as light: an <span class="term" data-def="A ripple of electric and magnetic fields that travels through space at the speed of light. Light and radio are both examples.">electromagnetic wave</span>.</p>',
         '<p>All electromagnetic waves travel at the speed of light, about 300 000 kilometres per second. That is fast enough to circle the Earth seven times in one second. They differ in one thing only: how long each wave is.</p>',
         '<p>The distance from one crest to the next is the <span class="term" data-def="The distance from one crest of a wave to the next, like the gap between two ocean swells.">wavelength</span>. The number of waves passing each second is the <span class="term" data-def="How many waves pass a point each second, measured in hertz (Hz). One megahertz (MHz) is a million waves a second.">frequency</span>. Short waves come with a high frequency, and long waves with a low one.</p>',
       ].join(''),
@@ -36,7 +36,7 @@ export default {
       title: 'Is this radiation dangerous?',
       body: [
         '<p>The word radiation sounds scary, but it covers all of these waves, including the light from a lamp. What matters is whether the radiation is <span class="term" data-def="Able to knock electrons off atoms, which can break molecules such as DNA.">ionising</span>.</p>',
-        '<p>Radio waves, microwaves, infrared and visible light are not ionising. They cannot break molecules apart. Strong ones can warm things, which is how a microwave oven heats food. Phone and Wi-Fi signals are far weaker than an oven.</p>',
+        '<p>Radio waves, microwaves, infrared and visible light are not ionising. Radio waves and microwaves cannot break molecules apart. Infrared and visible light can split only a few loosely bound ones, such as ozone. But all these waves can warm things if they are strong, which is how a microwave oven heats food. Phone and Wi-Fi signals are far weaker than an oven.</p>',
         '<p>Ultraviolet, X-rays and gamma rays have much shorter waves, and each bit of them carries more energy. X-rays and gamma rays are ionising, and so is the highest-frequency ultraviolet. Even the gentler ultraviolet in sunlight can damage skin cells. That damage is what sunburn is.</p>',
       ].join(''),
     },
@@ -50,7 +50,7 @@ export default {
     {
       title: 'How we found out', deeper: true,
       body: [
-        '<p>In the 1860s James Clerk Maxwell worked out that electric and magnetic fields can ripple through space together at the speed of light, and concluded that light itself is such a wave. In 1887 Heinrich Hertz made and detected radio waves in his laboratory and showed that they reflect and bend like light. In 1901 Guglielmo Marconi received a radio signal sent across the Atlantic.</p>',
+        '<p>In the 1860s James Clerk Maxwell worked out that electric and magnetic fields can ripple through space together at the speed of light, and concluded that light itself is such a wave. In 1887 Heinrich Hertz made and detected radio waves in his laboratory and showed that they reflect and bend like light. In 1901 Guglielmo Marconi reported a faint radio signal from across the Atlantic. Many doubted it, but two months later he received stronger ones in front of witnesses.</p>',
         '<p>Ships were among the first users, because radio let them call for help far from land. Salt water still limits radio at sea: it absorbs radio waves strongly, so signals to submerged submarines need very low frequencies, with waves many kilometres long.</p>',
       ].join(''),
     },

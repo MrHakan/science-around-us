@@ -81,7 +81,7 @@ export default {
     vessel: { title: 'Reactor', text: 'Walls of steel 20 centimetres thick. The water inside is under such pressure that it cannot boil.' },
     turbine: { title: 'Turbine', text: 'Steam pushes the blades round, 25 or 30 times a second. From here on it is like any other power plant.' },
     plasma: { title: 'Plasma', text: 'A gas so hot that its atoms have lost their electrons. That is why magnets can hold it.' },
-    magnet: { title: 'Magnets', text: 'Coils colder than outer space, one metre away from the hottest place in the solar system.' },
+    magnet: { title: 'Magnets', text: 'Coils almost as cold as outer space, one metre away from one of the hottest places in the solar system.' },
   },
   anchors: ['fast', 'slow', 'flash', 'pieces', 'hill', 'steam', 'cooling', 'dome', 'worker', 'waste', 'gen'],
   chart: { height: 150, label: 'Neutrons against time, binding energy, or power' },

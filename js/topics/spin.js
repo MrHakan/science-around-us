@@ -12,7 +12,7 @@ export default {
       title: 'Spin does not stop by itself',
       body: [
         '<p>Give a spinning top a good twist and it turns for a long time. Nobody keeps pushing it. It slows down only because its tip rubs on the table and the air drags on it. In empty space it would never stop.</p>',
-        '<p>The Earth is the best example. It has been turning for more than four billion years, and there is hardly anything out there to brake it.</p>',
+        '<p>The Earth is the best example. It has been turning for more than four billion years. The tides brake it, but very slowly. In a century the day grows longer by about two thousandths of a second.</p>',
         '<p>To start a spin, to stop it or to tilt it, you need a push that acts off-centre, a <span class="term" data-def="A push or pull that acts to one side of the middle and so makes a thing turn.">turning force</span>. A push that points straight at the middle moves a thing along, but does not turn it.</p>',
       ].join(''),
     },
@@ -35,7 +35,7 @@ export default {
     {
       title: 'Spinning wheels are stubborn',
       body: [
-        '<p>A spinning wheel resists being tilted. Push against its side, and it turns away in an unexpected direction, at a right angle to your push. A spinning top does not fall over for this reason. Its tip slowly draws a circle instead.</p>',
+        '<p>A spinning wheel resists being tilted. Push against its side, and it turns away in an unexpected direction, at a right angle to your push. A spinning top does not fall over for this reason. Its upper end slowly draws a circle instead.</p>',
         '<p>A bicycle uses a little of this. When it leans, the spinning front wheel tends to turn towards the falling side. But this is only one of several effects. What keeps a bicycle up is the steering itself: the wheels roll back under the weight.</p>',
       ].join(''),
     },
@@ -52,7 +52,7 @@ export default {
       body: [
         '<p>The skater turns without any friction, and the arms count as simple rods. Real skaters start a spin with one leg stretched out as well, and pull that in too. The best reach five or six turns per second.</p>',
         '<p>The cat is made of two equal cylinders that bend by the angle you choose and turn at a fixed rate. The total spin is kept at zero in every moment, as in the calculation of 1969. Real cats also use their legs and tail, and turn the front half before the back half. Air is left out.</p>',
-        '<p>The bicycle follows the equations of the “benchmark bicycle” of 2007, with a stiff rider of 85 kilograms. They are exact only for small angles. Once it leans too far, the lab draws a plain fall. Leaning and steering are drawn twice as strong as they are. “The rider” is a simple rule that steers towards the fall, not a model of a human.</p>',
+        '<p>The bicycle follows the equations of the “benchmark bicycle” of 2007, with a stiff rider. Rider and frame together weigh 85 kilograms. The equations are exact only for small angles. Once it leans too far, the lab draws a plain fall. Leaning and steering are drawn twice as strong as they are. “The rider” is a simple rule that steers towards the fall, not a model of a human.</p>',
       ].join(''),
     },
   ],
@@ -125,5 +125,6 @@ export default {
     { title: 'University Physics Volume 1, section 11.4: Precession of a Gyroscope', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-1/pages/11-4-precession-of-a-gyroscope' },
     { title: 'A dynamical explanation of the falling cat phenomenon', by: 'T. R. Kane, M. P. Scher', year: 1969, url: 'https://doi.org/10.1016/0020-7683(69)90086-9' },
     { title: 'Linearized dynamics equations for the balance and steer of a bicycle: a benchmark and review', by: 'J. P. Meijaard et al.', year: 2007, url: 'https://doi.org/10.1098/rspa.2007.1857' },
+    { title: 'Measurement of the Earth’s rotation: 720 BC to AD 2015', by: 'F. R. Stephenson, L. V. Morrison, C. Y. Hohenkerk', year: 2016, url: 'https://doi.org/10.1098/rspa.2016.0404' },
   ],
 };

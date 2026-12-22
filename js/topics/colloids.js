@@ -55,14 +55,14 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>“Light in milk” uses one droplet size for each kind of milk. In real milk the droplets range from a tenth to ten thousandths of a millimetre. The colours are calculated for one red, one green and one blue. The brightness of the beam is squeezed, much as your eye does it, so that faint beams can be seen.</p>',
+        '<p>“Light in milk” uses one droplet size for each kind of milk. In real milk they range from one ten-thousandth to one hundredth of a millimetre. The colours are calculated for one red, one green and one blue. The brightness of the beam is squeezed, much as your eye does it, so that faint beams can be seen.</p>',
         '<p>“Mayonnaise” shows one layer of droplets, and the pins of the coat are far too large. Real yolk forms a coat of proteins and small granules as well as lecithin. The stiffness rule holds for droplets of one size. In the kitchen salt, mustard and temperature matter too.</p>',
         '<p>“Fog” assumes that all droplets have the same size and that the fog is equally thick everywhere. The small floating dots near you are only a hint. Real fog has hundreds of droplets in every thimble of air.</p>',
       ].join(''),
     },
   ],
   everyday: [
-    'Sunscreen, body lotion and paint are emulsions. That is why most of them are white.',
+    'Body lotion, hand cream and most sunscreens are emulsions. That is why they look white.',
     'Butter is the reverse of milk: small droplets of water in fat.',
     'If mayonnaise curdles, start again with a fresh yolk and beat the broken mix into it drop by drop.',
     'High beams make fog worse, because the droplets throw the light back at you. Low beams shine below most of them.',

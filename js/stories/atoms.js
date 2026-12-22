@@ -25,10 +25,11 @@ export default [
       { title: 'Push the handle', text: 'The piston is now moving towards the molecules. Like a ball off a swinging bat, each one leaves faster than it arrived.', view: 'piston', set: { squeeze: 0.8 }, ease: 2.2, speed: 0.6, memos: [{ at: 'handle', title: 'Your arm does work', text: 'Pushing hard over a distance puts energy into the air.' }] },
       { title: 'Faster means hotter', text: 'All the molecules share the extra speed, so the whole gas is hotter. Squeeze it quickly to a third of its space and the air can pass 100 °C.', view: 'pump', memos: [{ at: 'gas', title: 'Hot air', text: 'Same molecules, less room, more speed.' }] },
       { title: 'Then the heat leaks away', text: 'The hot air warms the metal pump, and that is what your hand feels. Wait a little and it cools back down to room temperature.', hold: 11, memos: [{ at: 'box', text: 'Heat passes through the wall to your hand.' }] },
-      { title: 'Let go', text: 'It works backwards too. When a gas pushes the piston out, its molecules bounce off more slowly and the gas cools. Fridges and spray cans use this.', set: { squeeze: 0.05 }, ease: 2, memos: [{ at: 'handle', text: 'The gas now does the work, and pays for it with heat.' }] },
+      { title: 'Let go', text: 'It works backwards too. When a gas pushes the piston out, its molecules bounce off more slowly and the gas cools. Air that rises high into the sky cools in the same way, and that is how most clouds form.', set: { squeeze: 0.05 }, ease: 2, memos: [{ at: 'handle', text: 'The gas now does the work, and pays for it with heat.' }] },
     ],
     sources: [
       { title: 'University Physics Volume 2, section 3.6: Adiabatic Processes for an Ideal Gas', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-2/pages/3-6-adiabatic-processes-for-an-ideal-gas' },
+      { title: 'Cloud Development', by: 'US National Weather Service', url: 'https://www.weather.gov/source/zhu/ZHU_Training_Page/clouds/cloud_development/clouds.htm' },
       { title: 'The Feynman Lectures on Physics, Vol. I, ch. 1: Atoms in Motion', by: 'R. P. Feynman', url: 'https://www.feynmanlectures.caltech.edu/I_01.html' },
     ],
   },

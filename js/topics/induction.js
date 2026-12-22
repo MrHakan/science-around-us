@@ -5,7 +5,7 @@ export default {
   simple: [
     'Moving a magnet near a coil of wire pushes electric charge along the wire and creates a voltage.',
     'Only change makes electricity. A still magnet does nothing, while faster motion or more loops of wire make a bigger voltage.',
-    'Spinning magnets and coils generate almost all the electricity on the power grid. The same effect, driven by changing currents instead of spinning parts, also runs wireless chargers and induction hobs.',
+    'Spinning magnets and coils generate about nine tenths of the world’s electricity. The same effect, driven by changing currents instead of spinning parts, also runs wireless chargers and induction hobs.',
   ],
   sections: [
     {
@@ -27,7 +27,7 @@ export default {
     {
       title: 'Power stations, transformers and motors',
       body: [
-        '<p>Nearly all the electricity arriving at wall sockets comes from spinning generators. Whether a power station burns fuel, splits uranium, drops water or catches the wind, the turbine’s job is the same: keep magnets and coils spinning past each other.</p>',
+        '<p>About nine tenths of the world’s electricity comes from spinning generators. Almost all the rest comes from solar cells, which need no magnet. Whether a power station burns fuel, splits uranium, drops water or catches the wind, the turbine’s job is the same: keep magnets and coils spinning past each other.</p>',
         '<p>As the magnet spins, the magnetic field through the coils swings smoothly back and forth every turn. Generators therefore make <span class="term" data-def="Electric current that smoothly reverses direction back and forth many times each second.">alternating current</span> (AC), running through 50 or 60 full cycles a second and reversing direction 100 or 120 times.</p>',
         '<p>Alternating current makes the <span class="term" data-def="Two coils wound on the same iron core that step alternating voltage up or down without wires joining them.">transformer</span> possible. Two coils share an iron core with no wire connecting them; the changing magnetic field from the first coil induces a voltage in the second, scaled by their ratio of turns. Power grids step voltage up to hundreds of thousands of volts for low-loss cross-country lines, then step it safely down near your home.</p>',
         '<p>Run a generator in reverse — send current into a coil sitting inside a magnetic field — and magnetic force makes it spin. That is how every electric motor works.</p>',
@@ -116,5 +116,6 @@ export default {
   sources: [
     { title: 'OpenStax University Physics Vol. 2, ch. 13 — Electromagnetic Induction', url: 'https://openstax.org/books/university-physics-volume-2/pages/13-introduction' },
     { title: 'OpenStax University Physics Vol. 2, ch. 11 — Magnetic Forces and Fields', url: 'https://openstax.org/books/university-physics-volume-2/pages/11-introduction' },
+    { title: 'World (Ember electricity data)', by: 'Ember', year: 2026, url: 'https://ember-energy.org/countries-and-regions/world/' },
   ],
 };

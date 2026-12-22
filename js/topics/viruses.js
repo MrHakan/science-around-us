@@ -37,7 +37,7 @@ export default {
       title: 'Why the flu comes back',
       body: [
         `<p>After an illness or a vaccine your body keeps ${term('antibodies', 'Proteins made by your body that stick to one particular shape, for example on a virus, and mark or block it.')}. They fit the spikes of that virus and block them. If the same virus comes again, it hardly gets anywhere.</p>`,
-        '<p>But the flu virus makes a mistake in almost every copy. Most of these copies fail. Now and then a small change in the spikes makes the old antibodies fit less well. That virus spreads, and so the coat drifts a little further every year. Measles viruses make mistakes as well, but their spikes cannot change without failing. So one course of vaccine lasts for life.</p>',
+        '<p>But the flu virus makes a mistake in almost every copy. Most of these changes do harm or nothing. Now and then a small change in the spikes makes the old antibodies fit less well. That virus spreads, and so the coat drifts a little further every year. Measles viruses make mistakes as well, but their spikes cannot change without failing. So one course of vaccine lasts for life.</p>',
       ].join(''),
     },
     {
@@ -52,7 +52,7 @@ export default {
       body: [
         '<p>In “Inside a cell” the virus is drawn far too large: a real cell is a hundred times wider than a flu virus. The curve of new viruses is a typical shape, not a measurement. Numbers and times differ a lot between viruses and cells.</p>',
         '<p>“Alive or not?” compares a bacterium with a flu virus. There are much larger viruses with hundreds of genes, and there are bacteria that can only live inside other cells. The line is less sharp than in the table.</p>',
-        '<p>“The changing coat” changes 3.6 of 329 building blocks per year, the average for one type of flu virus. In reality the changes come in jumps with quiet years in between. The curve shows only how well antibodies stick. How well a vaccine protects also depends on age, on other parts of the immune system and on luck with the forecast.</p>',
+        '<p>“The changing coat” changes three or four of 329 building blocks per year. That is the average for one type of flu virus from 1968 to 2003. In reality the changes come in jumps with quiet years in between. The curve shows only how well antibodies stick. How well a vaccine protects also depends on age, on other parts of the immune system and on luck with the forecast.</p>',
       ].join(''),
     },
   ],

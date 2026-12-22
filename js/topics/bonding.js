@@ -119,8 +119,8 @@ export default {
     },
   ],
   sources: [
-    { title: 'OpenStax Chemistry 2e, ch. 7 — Chemical bonding and molecular geometry', url: 'https://openstax.org/books/chemistry-2e/pages/7-introduction' },
-    { title: 'OpenStax Chemistry 2e, ch. 6 — Electronic structure and periodic properties', url: 'https://openstax.org/books/chemistry-2e/pages/6-introduction' },
+    { title: 'Chemistry 2e, section 7.2: Covalent Bonding', by: 'OpenStax', url: 'https://openstax.org/books/chemistry-2e/pages/7-2-covalent-bonding' },
+    { title: 'Chemistry 2e, section 7.5: Strengths of Ionic and Covalent Bonds', by: 'OpenStax', url: 'https://openstax.org/books/chemistry-2e/pages/7-5-strengths-of-ionic-and-covalent-bonds' },
     { title: 'PubChem Periodic Table of Elements', url: 'https://pubchem.ncbi.nlm.nih.gov/periodic-table/' },
   ],
 };

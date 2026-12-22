@@ -113,6 +113,7 @@ export default {
   ],
   sources: [
     { title: 'Biology 2e, section 39.1: Systems of Gas Exchange', by: 'OpenStax', url: 'https://openstax.org/books/biology-2e/pages/39-1-systems-of-gas-exchange' },
+    { title: 'The Multifunctional Fish Gill: Dominant Site of Gas Exchange, Osmoregulation, Acid-Base Regulation, and Excretion of Nitrogenous Waste', by: 'D. H. Evans et al.', year: 2005, url: 'https://doi.org/10.1152/physrev.00050.2003' },
     { title: 'Gill function in an early arthropod and the widespread adoption of the countercurrent exchange mechanism', by: 'J. Hou et al.', year: 2023, url: 'https://doi.org/10.1098/rsos.230341' },
     { title: 'Metamorphosis revealed: time-lapse three-dimensional imaging inside a living chrysalis', by: 'T. Lowe et al.', year: 2013, url: 'https://doi.org/10.1098/rsif.2013.0304' },
     { title: 'The paradox of extreme high-altitude migration in bar-headed geese Anser indicus', by: 'L. A. Hawkes et al.', year: 2013, url: 'https://doi.org/10.1098/rspb.2012.2114' },

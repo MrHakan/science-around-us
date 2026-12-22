@@ -261,7 +261,7 @@ function scope(s) {
 // ---------- 4. a glass fibre ----------
 
 function fibre(s) {
-  const { p, THREE } = s, { root, tag, pin } = scene(s), R = 0.17, YA = 1.05, XA = -4.1; // a glass rod in place of a fibre thinner than a hair
+  const { p, THREE } = s, { root, tag, pin } = scene(s), R = 0.17, YA = 1.05, XA = -4.1; // a glass rod in place of a fibre about as thin as a hair
   root.add(table(s, { w: 11.4, d: 4, h: 0.18, name: 'darkwood' }));
   const lamp2 = s.group(s.cyl(0.2, 1.1, 'black', { rot: [0, 0, PI / 2], at: [-0.62, 0, 0] }), s.cyl(0.23, 0.16, 'steel', { rot: [0, 0, PI / 2], at: [-0.12, 0, 0] }), s.box(0.2, 0.06, 0.1, 'red', { r: 0.02, at: [-0.6, 0.2, 0] })); lamp2.scale.setScalar(0.85); lamp2.position.set(XA - 0.28, YA, 0); root.add(lamp2, s.cyl(0.05, YA, 'steel', { at: [XA - 0.95, YA / 2, 0] }), s.box(0.7, 0.08, 0.6, 'iron', { at: [XA - 0.95, 0.04, 0] }));
   const catcher = s.group(s.box(0.16, 1.1, 1.1, 'white', { r: 0.03 })), card = s.glow('hot', 1.6, { opacity: 0 }), sign = led(s, { size: 0.8, legs: 0.25 }); sign.position.set(0.1, 0.85, 0); catcher.add(sign); root.add(catcher, card); const post = s.cyl(0.05, 1, 'steel'); root.add(post, s.box(0.7, 0.08, 0.6, 'iron', { at: [4.55, 0.04, 0] }));

@@ -34,7 +34,7 @@ export default {
   notes: {
     heart: { title: 'Two pumps in one', text: 'The right half sends blood to the lungs, the left half sends it round the body. Both squeeze together.' },
     muscle: { title: 'A working muscle', text: 'Cells give up their oxygen here and turn darker. The harder it works, the more it takes.' },
-    air: { title: 'Fresh air', text: 'Each breath swaps some of the gas in here. About one molecule in five is oxygen (red).' },
+    air: { title: 'Fresh air', text: 'Each breath swaps some of the gas in here for fresh air, where one molecule in five is oxygen (red). In a real air sac it is about one in seven.' },
     vein: { title: 'A vein', text: 'About two millimetres wide, full of dark red blood. Blood is never blue.' },
     top: { title: 'The colour of the skin', text: 'Not painted: it is worked out from the red, green and blue light that comes back at each spot.' },
   },
@@ -178,7 +178,7 @@ function airSac(s) {
       }
       dots.done(); cells.done(); carried.done(); last = ox;
       if ((clock += dt) < 0.2) return; clock = 0;
-      s.read('a', 'Air sac: a quarter of a millimetre wide'); s.read('b', p.breathe ? 'Breathing' : 'Holding the breath'); s.read('c', `Blood leaves ${fmt(full)} % full`); s.read('d', `${last} oxygen, ${G.filter((g) => !g.off && g.kind === 2).length} carbon dioxide molecules in the air here`);
+      s.read('a', 'Air sac: a fifth of a millimetre wide'); s.read('b', p.breathe ? 'Breathing' : 'Holding the breath'); s.read('c', `Blood leaves ${fmt(full)} % full`); s.read('d', `${last} oxygen, ${G.filter((g) => !g.off && g.kind === 2).length} carbon dioxide molecules in the air here`);
     },
   };
 }

@@ -1,0 +1,283 @@
+# Life: where the numbers come from
+
+Notes for maintainers: the measured facts, chosen values and corrections in the 22 ideas about living things, and what each one rests on. Checked in December 2026. Trivial numbers and plain arithmetic that was right are not listed.
+
+Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `model value, said on the page`. "Textbook" means that it stands in every introductory textbook; no paper was opened for it.
+
+## populations
+
+| Claim (short) | Basis | Result |
+|---|---|---|
+| 2.5 billion in 1950, more than 8 billion today | [UN WPP 2024](https://population.un.org/wpp/), data file: 2.49 and 8.23 billion | ok |
+| Five children per woman in 1950, about 2.2 now | WPP 2024: 4.85 and 2.24 | ok |
+| Births per woman after 1950 hardly rose | WPP 2024, [data file at Our World in Data](https://ourworldindata.org/grapher/children-per-woman-un): 4.85 in 1950, at most 5.31 in 1963, 4.83 in 1970 | corrected: was "did not rise" (quiz), now "hardly rose, from 4.9 to 5.3 at most" |
+| Peak of about 10.3 billion in the 2080s | WPP 2024: 10.29 billion in 2084 | ok |
+| The number of people grows for some decades more | WPP 2024: until 2084 | corrected: was "another fifty years", now "almost sixty more years" |
+| About 130 million births a year, no longer rising | WPP 2024: 132 million; highest in 2012 (146 million) | ok |
+| Growth 2 % a year in the 1960s, now below 0.9 % | WPP 2024: 2.3 % at most (1963), 0.84 % in 2025 | ok |
+| Lab stays within about 2 % of the UN forecast | calculated: 9.96 against 10.18 billion in 2100 | ok |
+| 2.5 children: over 13 billion in 2100; 1.5 children: about 7 billion | calculated with the lab: 13.3 and 7.4; UN high and low paths 14.4 and 7.0 | model value, said on the page |
+| 144 doublings weigh over 3,000 Earths | calculated: 2^144 cells of 1 cubic micrometre, 3,700 Earths | ok |
+| Reindeer: 29, 1,350, 6,000, 42 | [Klein 1968](https://doi.org/10.2307/3798981), [Miller 2005](https://doi.org/10.7557/2.25.4.1783) | ok |
+| Some researchers give the weather the larger part | [Miller 2005](https://doi.org/10.7557/2.25.4.1783) | source added |
+| The crash came in the winter of 1963 to 1964 | Klein 1968, Miller 2005 | corrected: was "the crash of 1963" |
+| Verhulst: curve in 1838, name "logistic" later | [MacTutor biography](https://mathshistory.st-andrews.ac.uk/Biographies/Verhulst/) (named in the paper of 1845) | corrected: was "in 1838 … called it logistic" |
+| Money at 3 % doubles in about 23 years | calculated: ln 2 / ln 1.03 = 23.4 | corrected: was 24 |
+| Warm rice: from a few bacteria to millions | calculated: about 20 doublings, 7 hours or more | corrected: was "for an afternoon", now "all day" |
+
+## nutrient-cycles
+
+| Claim (short) | Basis | Result |
+|---|---|---|
+| About 900 billion tonnes of carbon in the air | [Global Carbon Budget 2024](https://doi.org/10.5194/essd-17-965-2025): 422 ppm, times 2.12 = 897 | corrected: was "nearly 900" |
+| Plants 450, sea surface 900, deep sea 37,000 | [IPCC AR6, chapter 5](https://doi.org/10.1017/9781009157896.007), figure 5.12 | source added |
+| An atom stays in the air four or five years | IPCC AR6, chapter 5, figure 5.12: 870 there, 142 + 79.5 = 222 leave per year in 2010 to 2019, so 3.9 years; the lab gives 5 with the flows from before 1750 (113 + 54 = 167) | corrected: was "about five" from 870 / 170; key relation now 870 / 220, about four; difference explained on the page |
+| Deep sea: some 900 years | the yearly flow of 40 is chosen; IPCC gives about 270, most of it shallow | model value, now said on the page; "true odds" is now "realistic odds" |
+| Fossil carbon: about ten billion tonnes a year | Global Carbon Budget 2024: about 10 | corrected: was "nearly ten", "nine to ten" and, in the lab, "5 of the 9" |
+| About half stays in the air | Global Carbon Budget 2024: 48 % | ok |
+| Fertiliser feeds nearly half of the world | [Our World in Data](https://ourworldindata.org/how-many-people-does-synthetic-fertilizer-feed) | source added |
+| Plants take up only about half of it | [Lassaletta 2014](https://doi.org/10.1088/1748-9326/9/10/105011): more than half is lost | source added |
+| Cost of the bacteria to the bean | [Herridge and Pate 1977](https://doi.org/10.1104/pp.60.5.759), cowpea: nodules use 9 % of the net photosynthate; [Kaschuk 2009](https://doi.org/10.18174/12461), review: 4 to 16 % | corrected: was "up to a quarter of what it makes", now "roughly a tenth of the sugar it makes"; source added |
+| Maize after beans: about a third more | [Zhao 2022](https://doi.org/10.1038/s41467-022-32464-0): 32 % on poor sites, 20 % on average | source added |
+| Beans fetch about 100 kg of nitrogen per hectare | usual textbook size; no open source with this number found | model value, "typical numbers" said on the page |
+| Two years ago in leaves and air, a third in soil after 30 years, 90 % in the deep sea after 1,000 | calculated: 20,000 runs of the lab gave 97 %, about 35 %, 91 % | model value, said on the page |
+
+## flowers
+
+| Claim (short) | Basis | Result |
+|---|---|---|
+| Berries visited by bees against wind only | [Klatt 2014](https://doi.org/10.1098/rspb.2013.2440): 11.0 % heavier, 38.6 % higher market value | corrected: was "39 % heavier"; now 11 % heavier and worth 39 % more |
+| Weights of the berries in the lab: 14, 16 and 18 g | ratios from Klatt 2014 (with bees 11.0 % more than with wind, 30.3 % more than without help); the grams are a usual size | corrected: was 9, 11 and 16 g from the volume of the model; now said on the page |
+| 53, 67 and 91 % of the pips fertilised | [Connor and Martin 1973](https://doi.org/10.21273/hortsci.8.4.304) | ok |
+| 150 pistils on a strawberry flower | the lab draws 150; [McGregor 1976, pollination handbook](https://www.ars.usda.gov/ARSUserFiles/20220500/OnlinePollinationHandbook.pdf), chapter on strawberry: 83 to 518 | corrected: was "about 150", now "here 150, in nature roughly 80 to 500" |
+| Three quarters of the main crops gain from animals | [Klein 2007](https://doi.org/10.1098/rspb.2006.3721): 87 of 115 | ok |
+| Without bees no fruit, nuts, coffee, chocolate | Klein 2007; cocoa is pollinated by midges, coffee partly by itself | corrected: was "without bees … miss most"; now "bees, flies and other visitors … far less" |
+| Wind carries the pollen of grasses, rye, oaks and pines | textbook; wheat mostly pollinates itself: [study of 2022](https://doi.org/10.1016/j.sajb.2022.04.031) | corrected: wheat was in the list |
+| Two sperm cells per grain | [OpenStax, section 32.2](https://openstax.org/books/biology-2e/pages/32-2-pollination-and-fertilization); in about 30 % of species they are ready in the grain, in the others they form in the tube ([study of 2025](https://doi.org/10.3390/biology14050562)) | corrected: was "each grain carries two sperm cells" |
+| From pollen to egg cell: usually a day or two, at the extremes 15 minutes and about a year | [Williams 2008](https://doi.org/10.1073/pnas.0800036105): 15 minutes to more than 12 months; [Shagawa 2025](https://doi.org/10.1038/s41598-025-00529-x): usually 24 to 48 hours, 8 to 14 months in some oaks and their relatives | corrected: was "between an hour and several weeks"; source added |
+| A date seed sprouted after about 2,000 years | [Sallon 2008](https://doi.org/10.1126/science.1153600), title and textbook | ok |
+| Camerarius 1694, Darwin's orchid, moth found in 1903 | textbook | ok |
+
+## dna-copying
+
+| Claim (short) | Basis | Result |
+|---|---|---|
+| Enzyme alone: one mistake in 100,000 letters | [Bebenek 2018](https://doi.org/10.1007/s00294-018-0820-1): one in 10,000 to 100,000 | round number, said on the page |
+| After all checks: about one in a billion | Bebenek 2018: one in 10^8 to 10^10 | ok |
+| 31 misprints per book, one in every third book | calculated: 3.1 million letters per book | ok |
+| 13 places: chance of a match | calculated from the lab's 13 values: 1.9 in 10^15 | corrected: was "fewer than one", now "about two of a million billion"; model value, said on the page |
+| One letter per second: almost a hundred years | calculated: 98 years | ok |
+| 100 to 200 letters per piece, 30 letters a second, eight hours | textbook | ok |
+| 1953, 1958, 1968, 1983, 1984, first murder case 1986 to 1987 | textbook | ok |
+
+## animal-bodies
+
+| Claim (short) | Basis | Result |
+|---|---|---|
+| Fish catch up to about four fifths of the oxygen | [Evans 2005](https://doi.org/10.1152/physrev.00050.2003): 50 to 90 % | source added |
+| Same direction: half at most | calculated; the lab gives 77 % against and 45 % with the water | ok |
+| Small gills (30 %): the catch drops from 77 to 58 % | calculated with the lab; with the water it would be 44 % | corrected: was "even the best direction of flow helps little" |
+| Water holds about thirty times less oxygen than air | calculated: 7 ml against 209 ml per litre | ok |
+| Geese: record 7,290 m, usually below 6,000 m | [Hawkes 2013](https://doi.org/10.1098/rspb.2012.2114): 95 % of places below 5,489 m | ok |
+| At 5,500 m half the oxygen, a third more flying power | calculated: pressure 0.50, density 0.57, power 1.33 | ok |
+| Blood at this height: two thirds and four fifths loaded | calculated with the lab: 67 % and 82 % | model value, said on the page |
+| Monarch: egg four days, 2,000 times heavier, shell 10 days | [Monarch Joint Venture](https://monarchjointventure.org/monarch-biology/life-cycle): 4 days, almost 2,000 times, 8 to 15 days | source added |
+| Wings dry and hard after a few hours | Monarch Joint Venture: "several hours"; other sources say from one or two hours on | corrected: was "an hour or two" |
+
+## meiosis
+
+| Claim (short) | Basis | Result |
+|---|---|---|
+| Brothers and sisters share 37 to 62 % | [Visscher 2006](https://doi.org/10.1371/journal.pgen.0020041): 0.374 to 0.617 | ok |
+| Spread of the histogram about 4 % | calculated: 4.1; Visscher 2006: 3.6 | ok |
+| A grandparent's share, often 20 to 30 % | calculated: true in 86 % of 4,000 runs | ok |
+| About 40 swaps in an egg, 26 in a sperm | textbook; the maps are in [Bhérer 2017](https://doi.org/10.1038/ncomms14994) | ok |
+| One boy in 20,000 has two X chromosomes and no Y | [review 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6681203/): 1 in 20,000, SRY found in 51 of 57; with two X and a Y it is about [1 in 650](https://medlineplus.gov/genetics/condition/klinefelter-syndrome/) | corrected: "and no Y" and "usually because" were missing |
+| A broken SRY on the Y: no testes, small glands without egg cells | [MedlinePlus, Swyer syndrome](https://medlineplus.gov/genetics/condition/swyer-syndrome/) | corrected: was "ovaries or none", and the lab drew an ovary; set by hand in the lab, said on the page; source added |
+| 51 of 100 babies are boys | textbook | ok |
+| 1883, 1905, 1910 to 1911, 1990, 1991 | textbook | ok |
+
+## photosynthesis
+
+| Claim (short) | Basis | Result |
+|---|---|---|
+| 1,000 molecules of carbon dioxide: almost half as much sugar again | calculated with the lab: 41 % at 25 °C; [Doddrell 2023](https://doi.org/10.1093/hr/uhad026): up to 80 % more tomatoes | source added; model value |
+| Curve nearly flat at half of full sunlight, falls above about 35 °C | calculated with the standard leaf model (Farquhar and others) | ok |
+| 18 ATP, 12 NADPH, at least 48 photons per glucose | calculated; textbook | ok |
+| Rubisco: about three catches a second; 400 molecules of water per molecule caught | textbook | ok |
+| 1600s, 1779, 1905, 1941, after 1945 | textbook | ok |
+| Willow: tens of kilograms gained, about 60 grams of soil lost | van Helmont, printed 1648: [Wikipedia](https://en.wikipedia.org/wiki/Jan_Baptist_van_Helmont) gives 74 kg and 57 g (two ounces) | corrected: was "only a few grams" |
+| Nothing else in living nature splits water with light | textbook; ultraviolet light also splits water vapour without life, as the exoplanets page says | corrected: was "nothing else in nature" and "the only place on Earth" |
+
+## cells
+
+| Claim (short) | Basis | Result |
+|---|---|---|
+| 30 trillion human cells, a similar number of bacteria | [Sender 2016](https://doi.org/10.1371/journal.pbio.1002533) | source added |
+| A cell 0.6 mm wide: nearly a quarter gets no oxygen | calculated: starved from a radius of 173 micrometres, core 23 % | model value, said on the page |
+| Mitochondria keep 37 genes, 1.5 to 2 billion years | textbook | ok |
+| 64 small cells have four times the skin | calculated | ok |
+| Most kinds of human cell are 10 to 30 micrometres wide | textbook; by number most human cells are red blood cells of 7 to 8 micrometres (Sender 2016) | corrected: was "most human cells" |
+| Hooke's cells reminded him of a honeycomb | [Peters 2024](https://doi.org/10.1093/plcell/koae244): no monks or monasteries in his writings on cells | corrected: was "after the rooms of a monastery" |
+| Both skins of a mitochondrion come from the bacterium | [Speijer 2021](https://doi.org/10.1002/bies.202100069), [Zachar and Szathmáry 2017](https://doi.org/10.1186/s13062-017-0190-5); OpenStax 23.1 still says the outer one is the host's | corrected: was "a second skin around the guest"; in the model the guest has two skins from the start and the pocket fades |
+| An hour of cycling: mitochondria release most of the energy | textbook; in a sprint of 5 to 6 seconds they give less than 10 % ([Glaister 2005](https://doi.org/10.2165/00007256-200535090-00003)) | corrected: was "you sprint for a bus" |
+
+## membranes
+
+| Claim (short) | Basis | Result |
+|---|---|---|
+| Kidneys: at most about 23 g of salt per litre | calculated from 400 mmol of chloride per litre ([University of Maryland](https://science.umd.edu/classroom/bsci338m/Lectures/Water.html)): 23.4 g | source added; model value, said on the page |
+| One litre of seawater needs about one and a half litres of urine | calculated: 35 / 23 = 1.5; University of Maryland: 1.35 (chloride alone); other textbooks: 2, because urine carries other waste | ok; "at least" was wrong and is "about" again; range now on the page |
+| The salty side would rise more than 200 m | calculated: about 27 bar | ok |
+| Wrinkled fingers: less force in a study of 2021, another found nothing | [Davis 2021](https://doi.org/10.1371/journal.pone.0253185), [Haseleu 2014](https://doi.org/10.1371/journal.pone.0084949) | ok, dispute is on the page |
+| Most bacteria stop at 10 % salt, some reach almost 20 % | textbook (water activity 0.94 and 0.86) | ok |
+| 1748, 1877, 1887, 1901 | textbook | ok |
+| Nollet: a glass of spirit closed with bladder, which bulged; liquid shot out when pricked | [scientus.org](https://www.scientus.org/Abbe-Nollet-Osmosis.html) and other later accounts; the text of 1748 was not seen | corrected: was "sealed a pig's bladder … swelled until it burst" |
+
+## enzymes
+
+| Claim (short) | Basis | Result |
+|---|---|---|
+| Pepsin pH 2, amylase pH 7, trypsin pH 8 | textbook | ok |
+| A fever rarely passes 41 °C | textbook; [Walter 2016](https://doi.org/10.1186/s13054-016-1375-5) on harm above 40 °C | ok |
+| Half the enzymes unfold at 47 °C, speed rises 1.85 times per 10 °C | chosen, usual size | model value, said on the page |
+| 1897, 1907, 1926, 1962, 1965 | textbook | ok |
+
+## cell-energy
+
+| Claim (short) | Basis | Result |
+|---|---|---|
+| Space trials: 20 to 25 square metres of crops per person | [NASA, R. M. Wheeler](https://ntrs.nasa.gov/api/citations/20200002230/downloads/20200002230.pdf) | ok |
+| Ten pot plants: less than a litre an hour; 300 are enough | calculated: 2 and 60 square metres of leaves at 5 micromoles per square metre and second | model value, said on the page |
+| 550 litres of oxygen a day | textbook | ok |
+| A year of green life beyond its own needs: one part in 4,000 of the oxygen | calculated from [Field 1998](https://doi.org/10.1126/science.281.5374.237), land and sea: 105 billion tonnes of carbon, 280 of oxygen, of 1.2 million billion | source added; corrected: the page counted the plants' own use as well, which would make it two to three times more ([Liang 2023](https://doi.org/10.1038/s41598-023-29389-z)) |
+| Autumn: the tree takes back the nitrogen of the proteins, not of the chlorophyll | [Hörtensteiner and Feller 2002](https://doi.org/10.1093/jexbot/53.370.927) | corrected: was "break down their chlorophyll and take back its useful parts" |
+| A leaf swallows about three quarters of green light | textbook; [Liu 2021](https://doi.org/10.3389/fpls.2021.619987) for the pattern | ok |
+| Two billion years ago a few hundredths of today's oxygen | estimates differ widely | "perhaps" and "rough sketch" on the page |
+
+## cell-division
+
+| Claim (short) | Basis | Result |
+|---|---|---|
+| 45 rounds exceed 30 trillion cells | calculated: 3.5 × 10^13 | ok |
+| Eyelid skin: a quarter of the cells carry such changes | [Martincorena 2015](https://doi.org/10.1126/science.aaa6806): 18 to 32 % | ok |
+| Strong sun: thousands of hits in every cell | textbook | ok |
+| 1855, 1882, Nobel Prize 2001 | textbook | ok |
+
+## dna-protein
+
+| Claim (short) | Basis | Result |
+|---|---|---|
+| 3.1 billion letters, about 20,000 genes | [Nurk 2022](https://doi.org/10.1126/science.abj6987): 3.055 billion, 19,969 genes | ok |
+| Recipes fill 15 of 1,000 books | textbook: 1 to 1.5 % of the DNA | ok |
+| A cell uses roughly half of its genes | textbook; the pattern of the lamps is made up | model value, said on the page |
+| Which cells hold the whole DNA | [Sender 2016](https://doi.org/10.1371/journal.pbio.1002533): about 26 of 30 trillion cells, mostly red blood cells and platelets, have no nucleus | corrected: was "almost every cell", now "almost every kind of cell"; same change in gene-editing and embryo |
+| Two metres of DNA in one cell | calculated: 3.055 billion pairs of 0.34 nm are 1.04 m, two sets 2.08 m | corrected: was "all your DNA together" for 3.1 billion letters, now "one full set", and a cell holds two |
+| Number of cells that read their genes | Sender 2016: about 3 trillion with a nucleus; [Hatton 2023](https://doi.org/10.1073/pnas.2303077120): about 7 trillion | corrected: was "billions of cells", now "trillions" |
+| How long vaccine message and spikes last | [Röltgen 2022](https://doi.org/10.1016/j.cell.2022.01.018): traces in lymph nodes up to day 60; [Krauson 2023](https://doi.org/10.1038/s41541-023-00742-7): up to 30 days | corrected: was "within days" and "gone after 2 weeks", now "most within days", traces for some weeks; source added |
+| 1953, 1962, code cracked in the 1960s | textbook | ok |
+
+## inheritance
+
+| Claim (short) | Basis | Result |
+|---|---|---|
+| About 12,000 places for body height | [Yengo 2022](https://doi.org/10.1038/s41586-022-05275-y): 12,111 | ok |
+| 70 trillion combinations | calculated: 2^46 | ok |
+| Mendel: 28,000 plants, 1856 to 1863, printed 1866 | textbook | ok |
+| Eye colour as one switch | the text says that dozens of other genes join in | simplified, said on the page |
+
+## gene-editing
+
+| Claim (short) | Basis | Result |
+|---|---|---|
+| Size of Cas9 | [Jinek 2014](https://doi.org/10.1126/science.1247997): 10 nm in the crystal, 12 to 14 nm in the microscope | corrected: was 16, now 10 to 14 millionths of a millimetre; source added |
+| Who showed it in 2007 | Danisco made starter cultures, not yoghurt | corrected: was "a yoghurt company" |
+| 29 of 30 people without a severe attack for a year | [Frangoul 2024](https://doi.org/10.1056/NEJMoa2309676) | ok |
+| 20 letters allow a trillion texts | calculated: 1.1 × 10^12 | ok |
+| Hundreds of millions of "GG" signs | calculated: about one place in 20 on two strands | ok |
+| 17 matching letters are the limit | chosen | model value, said on the page |
+| Place of the cut | calculated from the letters in the lab: four letters lie between the cut and the first G (three before the whole sign, whose first letter can be any) | corrected: was "three letters before the double G" |
+| The baby treated in 2025 | [Musunuru 2025](https://doi.org/10.1056/NEJMoa2504747): two different wrong letters, one from each parent; the editor corrects one | corrected: was "his own single wrong letter" |
+| 1987, 2005, 2007, 2012, 2013, 2018, 2020, 2023, 2025 | textbook and the papers cited | ok |
+
+## embryo
+
+| Claim (short) | Basis | Result |
+|---|---|---|
+| Hollow ball after five days, about 200 cells when it settles | textbook | ok |
+| Heart beats after three weeks, three centimetres after eight | textbook | ok |
+| 37 % of the signal left after the distance λ | calculated: 1/e | ok |
+| An egg is one of the largest cells | [Hatton 2023](https://doi.org/10.1073/pnas.2303077120): muscle fibres are the largest; [Stenkula 2018](https://doi.org/10.1152/ajpregu.00257.2017): fat cells reach 0.3 mm (read in a search excerpt), an egg about 0.1 mm | corrected: was "the largest cell" |
+| 1890s, 1924, 1952, 1969, late 1970s, 1995 | textbook | ok |
+
+## microbes
+
+| Claim (short) | Basis | Result |
+|---|---|---|
+| 38 and 30 trillion, 25 trillion red cells, 0.2 kg, 46 kg, 1972 | [Sender 2016](https://doi.org/10.1371/journal.pbio.1002533) | ok; source added to the page |
+| 30 to 36 trillion human cells in a man of 70 kg | Sender 2016: 30; [Hatton 2023](https://doi.org/10.1073/pnas.2303077120): 36 | corrected: was "the best estimate is 30"; the lab draws 30 |
+| Women and babies: about twice as many bacteria as human cells | Sender 2016, table 3: man 1.3, woman 2.2, baby of four weeks 2.3, child of one year 1.7 | corrected: was "the two sides stay of similar size" |
+| Number of protein balls in a drop of milk | calculated: 26 g of casein per litre, balls 150 nm wide: about 3 × 10^12 | corrected: was "billions", now "thousands of billions" |
+| Two million cells in seven hours | calculated: 21 doublings | ok |
+| 1670s, 1860s to 1880s, 1928, 2016 | textbook | ok |
+
+## plants
+
+| Claim (short) | Basis | Result |
+|---|---|---|
+| Strasburger's poisoned tree | his books are from 1891 and 1893: [Brown 2013](https://arxiv.org/abs/1404.3066) | corrected: was 1895, now "around 1890"; source replaced (Tyree 1997 stays in the story) |
+| Trees run out of water at 122 to 130 m | [Koch 2004](https://doi.org/10.1038/nature02417), abstract read in a search excerpt only | ok |
+| No living tree is taller than 115 m or so | textbook: the tallest living redwood has about 116 m; Koch 2004 (same excerpt): the tallest recorded trees of the past reached about 122 to 130 m | corrected: was "taller than any tree ever measured", now "alive today" |
+| Pull of nearly twenty atmospheres at 100 m | calculated: 1 MPa of weight, as much again for friction | ok, said on the page |
+| Five litres a day per metre of height | chosen | model value, said on the page |
+| Two thirds of the auxin on the shaded side | textbook | ok |
+| What the tree saves from the green | [Hörtensteiner and Feller 2002](https://doi.org/10.1093/jexbot/53.370.927): the nitrogen of chlorophyll stays in the leaf; its breakdown frees the proteins bound to it | corrected: was "nitrogen inside the chlorophyll … carried back"; source added to the story in place of one on bending |
+| Suction lifts water ten metres at most | calculated: 101 kPa / (1,000 kg/m³ × 9.81 m/s²) = 10.3 m; holds for a pump above the water, not for one that pushes from the foot | corrected: the pump of the question stood at the foot, now at the top |
+| Pull with closed pores at 60 m | calculated with the lab: from 1.15 to 0.59 MPa | corrected: was "falls away", now "falls by about half" |
+| Water pipes thinner than a hair | [Hietz 2022](https://doi.org/10.3389/fpls.2022.795941), young oaks: mean about 0.06 mm, the widest 0.14 mm | corrected: was "each pipe", now "most" |
+| Autumn weather and colour | [Penn State Extension](https://extension.psu.edu/the-science-behind-autumn-leaf-color): clouds hold back the red; [Wisconsin Extension](https://hort.extension.wisc.edu/articles/leaf-color-change-autumn/): drought can add to it | corrected: was "yellow in a dry, dull year", now "dull, cloudy" |
+
+## flocking
+
+| Claim (short) | Basis | Result |
+|---|---|---|
+| A turn runs through 400 birds in little more than half a second | [Attanasi 2014](https://doi.org/10.1038/nphys3035) | number ok; answer and quiz corrected: was "faster than your eye can tell" and no flock size, now "hundreds of birds in about half a second" |
+| Firefly light is cold light | [Ando 2008](https://doi.org/10.1038/nphoton.2007.251): only about 41 % of the reactions give light | corrected: was "almost no heat is lost"; now "without getting hot" |
+| Ring road: 22 cars asked to drive at about 30 km/h | [Sugiyama 2008](https://doi.org/10.1088/1367-2630/10/3/033001), opened; calculated: the lab starts at 17 km/h with 22 cars, 31 with 14 | model value, now said in the story and on the page |
+| Fireflies answer 82 % and 3 % | [Moiseff and Copeland 2010](https://doi.org/10.1126/science.1190421): "as few as 3 %" | ok |
+| Six or seven neighbours; 22 cars on 230 m | [Ballerini 2008](https://doi.org/10.1073/pnas.0711437105), known value, not opened again; Sugiyama 2008, opened | ok |
+| Birds of prey at about every third flock | [Goodenough 2017](https://doi.org/10.1371/journal.pone.0179277): 29.6 % | ok |
+
+## evolution
+
+| Claim (short) | Basis | Result |
+|---|---|---|
+| 4,864 moths in six years, dark ones about 9 % worse off per day | [Cook 2012](https://doi.org/10.1098/rsbl.2011.1136): selection about 0.1 | ok |
+| Curve of the dark moths | calculated: 96 % in 1895, 13 % in 2000, as counted near Manchester | model value, said on the page |
+| Plate: ten times more at each line, 3,000 times the dose, about eleven days | [Baym 2016](https://doi.org/10.1126/science.aag0822): steps 3, 30, 300, 3,000; 10 to 12 days | ok |
+| Bacteria double within half an hour in good conditions | textbook; calculated: in the lab 39 cells become 74 in five hours | model value, now said in the story and on the page |
+| 1848, 1858, 1859, 1956 | textbook | ok |
+
+## tree-of-life
+
+| Claim (short) | Basis | Result |
+|---|---|---|
+| Mushrooms and animals: 1.1 billion years | [Parfrey 2011](https://doi.org/10.1073/pnas.1110633108): before 1.0, probably before 1.2 billion; other studies 0.95 to 1.26 | now "give or take a few hundred million"; source added |
+| You and the banana: roughly 1.6 billion years | Parfrey 2011: last common ancestor 1.68 to 1.87 | ok, uncertainty is in the story |
+| 69 of 103 and 100 of 102 building blocks alike | calculated from the sequences in the lab | ok |
+| One in five of your genes has a partner in the banana | [Glover 2020](https://lab.dessimoz.org/blog/2020/12/08/human-banana-orthologs): 17 to 24 % | ok |
+| 2 million named species, chimpanzees 6 to 7 million years, 1977 | textbook | ok |
+
+## ecosystems
+
+| Claim (short) | Basis | Result |
+|---|---|---|
+| Sea otters left at the lowest point | [Davis 2019](https://doi.org/10.3389/fmars.2018.00510): less than about 2,000 | corrected: was "a few thousand" |
+| Ten per cent per step, real range 5 to 20 % | textbook | ok, range is on the page |
+| Ten square kilometres: 500 grazers, one lion | rounded for the Serengeti | model value, said on the page |
+| A lion needs about 20 large animals a year | calculated: 7 kg of meat a day, about 120 kg from each | ok |
+| Without otters a twelfth of the kelp | [Wilmers 2012](https://doi.org/10.1890/110176): 8 to 14 against 101 to 180 g of carbon per square metre | set in the model, said on the page |
+| Otters open urchins with paws and teeth | [Fujii 2015](https://doi.org/10.1093/beheco/aru220): tools mostly for snails and thick-shelled bivalves, on fewer than 1 % of successful dives at Amchitka, Alaska; no share for urchins alone found; a researcher in [KQED 2024](https://www.kqed.org/science/1992868/when-sea-otters-lose-their-favorite-foods-they-can-use-tools-to-go-after-new-ones): urchins are fairly easy to break apart | corrected: was "often cracks it open with a stone"; source added |
+| Beef: a few percent of the energy in the feed | [Shepon 2016](https://doi.org/10.1088/1748-9326/11/10/105002): 3 % | corrected: was "about 10 percent … the rest is burned"; dung is now named, also in the short points; source added |
+| An oak feeds thousands of caterpillars, one brood needs thousands | [Audubon](https://www.audubon.org/magazine/new-research-further-proves-native-plants-offer-more-bugs-birds): 6,000 to 9,000 for a brood of chickadees; the number per oak is an order of magnitude, no count found | corrected: was "dozens of songbirds" on one tree |
+| 1911, 1925 to 1926, 1942, 1995 | textbook | ok |

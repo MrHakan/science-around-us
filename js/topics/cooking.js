@@ -133,6 +133,7 @@ export default {
   sources: [
     { title: 'Food Processing and Maillard Reaction Products: Effect on Human Health and Nutrition (Tamanna and Mahmood, 2015)', url: 'https://doi.org/10.1155/2015/526762' },
     { title: 'Periodic cooking of eggs (Di Lorenzo et al., 2025)', url: 'https://doi.org/10.1038/s44172-024-00334-w' },
+    { title: 'Thermal Aggregation of Hen Egg White Proteins in the Presence of Salts (Iwashita et al., 2015)', url: 'https://doi.org/10.1007/s10930-015-9612-3' },
     { title: 'OpenStax Biology 2e, section 3.4 — Proteins', url: 'https://openstax.org/books/biology-2e/pages/3-4-proteins' },
     { title: 'OpenStax Microbiology, section 8.4 — Fermentation', url: 'https://openstax.org/books/microbiology/pages/8-4-fermentation' },
   ],

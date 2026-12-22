@@ -13,7 +13,7 @@ export default {
       body: [
         '<p>Sprinkle some salt on a dark plate and look closely. The grains are tiny cubes. Catch a snowflake on a cold glove and you may see a star with six arms. Nobody carved them. They grew that way.</p>',
         '<p>Both are <span class="term" data-def="A solid whose particles are lined up in the same pattern over and over again, in all directions.">crystals</span>. Their particles are not in a jumble. They are lined up in a pattern that repeats in every direction, called a <span class="term" data-def="The regular arrangement of particles in a crystal. A small block of it, repeated in all directions, makes up the whole crystal.">lattice</span>. Think of floor tiles, but in three dimensions.</p>',
-        '<p>Crystals are more common than you may think. Sugar, sand, ice, most stones and all everyday metals are made of them. In metal and stone the crystals are small and grown into one another, so you rarely notice them. Glass and most plastics are the exceptions: their particles stay in a jumble.</p>',
+        '<p>Crystals are more common than you may think. Sugar, sand, ice, most stones and all everyday metals are made of them. In metal and stone the crystals are small and grown into one another, so you rarely notice them. Glass is the exception: its particles stay in a jumble. Many plastics are a bit of both, with small crystals in a jumble.</p>',
       ].join(''),
     },
     {
@@ -66,7 +66,7 @@ export default {
   ],
   misconception: {
     wrong: 'Snowflakes are frozen raindrops.',
-    right: 'A frozen raindrop is a clear little ball, called sleet or an ice pellet. A snowflake grows straight from water vapour, molecule by molecule, around a speck of dust.',
+    right: 'A frozen raindrop is a clear little ball, called an ice pellet. A snowflake starts as a frozen cloud droplet with a speck of dust in it, far smaller than a raindrop. From then on it grows straight from water vapour, molecule by molecule.',
   },
   relation: {
     formula: '<i>S</i> = <i>c</i> / <i>c</i><sub>max</sub>',

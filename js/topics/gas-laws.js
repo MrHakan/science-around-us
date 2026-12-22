@@ -54,8 +54,8 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>In “Piston” a few hundred balls stand for about 5 × 10<sup>21</sup> molecules. They do not attract each other, which is nearly true for air at everyday pressures. The heat reaches all of them at once.</p>',
-        '<p>In “Spray can” the bursting pressure of 16 bar is a typical value; real cans differ, and in a real fire the tin also gets soft in places. “Balloon” assumes the same temperature everywhere in the envelope and runs twice as fast as real. “Diver” uses a single middle value for how quickly tissue takes up nitrogen. Real dive computers work with a dozen or more, so do not plan any dive with this lab.</p>',
+        '<p>In “Piston” about 150 balls stand for about 5 × 10<sup>21</sup> molecules. They do not attract each other, which is nearly true for air at everyday pressures. The heat reaches all of them at once.</p>',
+        '<p>In “Spray can” the bursting pressure of 16 bar is a rounded value close to the least that US rules allow for such cans. Real cans differ, and in a real fire the tin also gets soft in places. “Balloon” assumes the same temperature everywhere in the envelope and runs twice as fast as real. “Diver” uses a single middle value for how quickly tissue takes up nitrogen. Real dive computers work with a dozen or more, so do not plan any dive with this lab.</p>',
       ].join(''),
     },
   ],
@@ -113,5 +113,6 @@ export default {
     { title: 'Chemistry 2e, section 9.2: Relating Pressure, Volume, Amount, and Temperature: The Ideal Gas Law', by: 'OpenStax', url: 'https://openstax.org/books/chemistry-2e/pages/9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law' },
     { title: 'Chemistry 2e, section 9.5: The Kinetic-Molecular Theory', by: 'OpenStax', url: 'https://openstax.org/books/chemistry-2e/pages/9-5-the-kinetic-molecular-theory' },
     { title: 'The Prevention of Compressed-air Illness', by: 'A. E. Boycott et al.', year: 1908, url: 'https://doi.org/10.1017/s0022172400003399' },
+    { title: '49 CFR § 178.33-8 — Tests (US rules for aerosol cans)', by: 'Legal Information Institute', url: 'https://www.law.cornell.edu/cfr/text/49/178.33-8' },
   ],
 };

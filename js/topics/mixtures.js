@@ -120,7 +120,8 @@ export default {
     },
   ],
   sources: [
-    { title: 'OpenStax Chemistry 2e, ch. 11 — Solutions and Colloids', url: 'https://openstax.org/books/chemistry-2e/pages/11-introduction' },
-    { title: 'OpenStax Chemistry 2e, ch. 3 — Composition of Substances and Solutions', url: 'https://openstax.org/books/chemistry-2e/pages/3-introduction' },
+    { title: 'Chemistry 2e, section 11.3: Solubility', by: 'OpenStax', url: 'https://openstax.org/books/chemistry-2e/pages/11-3-solubility' },
+    { title: 'Chemistry 2e, section 11.5: Colloids', by: 'OpenStax', url: 'https://openstax.org/books/chemistry-2e/pages/11-5-colloids' },
+    { title: 'Chemistry 2e, section 1.2: Phases and Classification of Matter', by: 'OpenStax', url: 'https://openstax.org/books/chemistry-2e/pages/1-2-phases-and-classification-of-matter' },
   ],
 };

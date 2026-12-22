@@ -37,8 +37,8 @@ export default {
       title: 'X and Y',
       body: [
         '<p>One pair is special. Women usually have two X chromosomes. Men usually have one X and one much smaller Y. An egg always carries an X, while half of the sperm carry an X and half a Y. So the sperm usually decides.</p>',
-        `<p>On the Y sits a ${term('gene', 'A stretch of DNA with the instructions for one part or one task in the body.')} called SRY. In the sixth or seventh week after fertilisation it switches on for a few days. That is enough to turn two undecided glands into testes. Their hormones then shape the rest of the body. Without the push, the glands become ovaries.</p>`,
-        '<p>It does not always go this way. About one boy in 20,000 has two X chromosomes, because SRY slipped onto an X. Bodies vary more than the simple rule suggests.</p>',
+        `<p>On the Y sits a ${term('gene', 'A stretch of DNA with the instructions for one part or one task in the body.')} called SRY. In the sixth or seventh week after fertilisation it switches on for a few days. That is enough to turn two undecided glands into testes. Their hormones then shape the rest of the body. Without the push, the glands usually become ovaries.</p>`,
+        '<p>It does not always go this way. About one boy in 20,000 has two X chromosomes and no Y, usually because SRY slipped onto an X. Bodies vary more than the simple rule suggests.</p>',
       ].join(''),
     },
     {
@@ -54,7 +54,7 @@ export default {
       body: [
         '<p>“Swap and deal” shows three pairs instead of 23, and only the two inner threads of each pair trade pieces. In a real cell all four can take part. The swaps in the lab fall at random places. In reality they prefer certain spots, and two swaps rarely lie close together.</p>',
         '<p>“Two children” uses the true lengths of chromosomes 1 to 22 and the average number of swaps in egg and sperm. The X chromosome is left out. The spread of the histogram, about 4 per cent, is close to what is measured in real families.</p>',
-        '<p>“The switch” is a small model with two genes that hold each other down. The real network has dozens of genes. The model chooses testis or ovary every time, while real development sometimes ends in between.</p>',
+        '<p>“The switch” is a small model with two genes that hold each other down. The real network has dozens of genes. With a broken SRY on the Y, the gland in the lab stays small and loses its egg cells. That is set by hand, after what doctors usually see. Otherwise the model always ends in a testis or an ovary, while real development sometimes ends in between.</p>',
       ].join(''),
     },
   ],

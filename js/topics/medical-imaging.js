@@ -78,7 +78,7 @@ export default {
     options: ['The bones stand out more clearly', 'The bones stand out less', 'Nothing changes, bone stays bone'],
     answer: 1,
     check: 'Slide “Energy of the rays” from 60 to 150 and compare bone and flesh.',
-    explain: 'Fast rays pass through bone almost as easily as through flesh. The difference between the two is what makes the picture, so it gets flatter.',
+    explain: 'Rays of high energy pass through bone almost as easily as through flesh. The difference between the two is what makes the picture, so it gets flatter.',
   },
   quiz: [
     {
@@ -101,7 +101,8 @@ export default {
     },
   ],
   sources: [
-    { title: 'College Physics 2e, section 32.1: Medical Imaging and Diagnostics', by: 'OpenStax', url: 'https://openstax.org/books/college-physics-2e/pages/32-1-diagnostics-and-medical-imaging' },
+    { title: 'College Physics 2e, section 30.4: X Rays: Atomic Origins and Applications', by: 'OpenStax', url: 'https://openstax.org/books/college-physics-2e/pages/30-4-x-rays-atomic-origins-and-applications' },
+    { title: 'How CT happened: the early development of medical computed tomography', by: 'R. A. Schulz, J. A. Stein, N. J. Pelc', year: 2021, url: 'https://doi.org/10.1117/1.JMI.8.5.052110' },
     { title: 'Magnetic Resonance Imaging: Principles and Techniques: Lessons for Clinicians', by: 'V. P. B. Grover et al.', year: 2015, url: 'https://doi.org/10.1016/j.jceh.2015.08.001' },
     { title: 'Obstetric ultrasound: where are we and where are we going?', by: 'J. S. Abramowicz', year: 2020, url: 'https://doi.org/10.14366/usg.20088' },
   ],

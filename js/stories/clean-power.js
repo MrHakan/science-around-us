@@ -34,6 +34,7 @@ export default [
     sources: [
       { title: 'A Review of Pumped Hydro Storage Systems', by: 'N. C. Papadakis et al.', year: 2023, url: 'https://doi.org/10.3390/en16114516' },
       { title: '100% renewable energy with pumped-hydro-energy storage in Nepal', by: 'S. P. Lohani, A. Blakers', year: 2021, url: 'https://doi.org/10.1093/ce/zkab011' },
+      { title: 'Pumped Storage Hydropower', by: 'International Hydropower Association', url: 'https://www.hydropower.org/factsheets/pumped-storage' },
       { title: 'Renewable Energy and Energy Storage Systems', by: 'E. T. Sayed et al.', year: 2023, url: 'https://doi.org/10.3390/en16031415' },
     ],
   },

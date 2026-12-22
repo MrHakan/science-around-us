@@ -197,7 +197,7 @@ function sweat(s) {
   s.anchor('escape', () => root.visible && last); s.anchor('vapour', () => root.visible && lastV);
   const hot = s.tone('hot'), cold = s.tone('cold'), mid = s.tone('sky'), mix = new s.THREE.Color();
   let mean = 1, clock = 0, out = 0, back = 0, rate = 5, hist = [], time = 0;
-  const flux = () => 464 * (1 - p.humid / 100); // W per m² of wet skin at 35 °C in air of 35 °C
+  const flux = () => 464 * (1 - p.humid / 100); // W per m² of wet skin at 35 °C in air of 35 °C that drifts past at about 0.3 m/s (heat transfer 5 W/m²K; still air: 3.4)
   return {
     root,
     start() { P.forEach((o) => { o.e = -Math.log(1 - rand()); }); fly.forEach((f) => { f.on = false; }); hist = []; out = back = time = 0; clock = 1; },

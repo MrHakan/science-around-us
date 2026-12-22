@@ -5,14 +5,16 @@ import { fmt, clamp, plot, label } from '../kit.js';
 import { tree, house, cloud, thermometer, sun, car, flame, water } from '../sim/props.js';
 import { dress, dressLand } from '../sim/surfaces.js';
 
-const SUN = 340, SIGMA = 5.67e-8, T0 = 14, KEEP = 1.25; // W/m² of sunlight, °C in 1850, W/m² more heat to space per °C (3 °C for doubled CO₂)
-export const trapped = (ppm) => 5.35 * Math.log(ppm / 280); // W/m² held back compared with 1850
+const SUN = 340, SIGMA = 5.67e-8, T0 = 14, KEEP = 1.25; // W/m² of sunlight, °C in 1750 (280 ppm), W/m² more heat to space per °C (3 °C for doubled CO₂)
+export const trapped = (ppm) => 5.35 * Math.log(ppm / 280); // W/m² held back compared with 1750
 export const heatOut = (T, ppm, gases) => (gases ? SUN * 0.7 - trapped(ppm) + KEEP * (T - T0) : SIGMA * (T + 273.15) ** 4);
 export const settle = (ppm, bright, gases) => { const take = SUN * (1 - bright / 100); return gases ? T0 + (take - SUN * 0.7 + trapped(ppm)) / KEEP : (take / SIGMA) ** 0.25 - 273.15; };
 
-// Measured carbon dioxide in the air (parts per million) and its carbon-13 (‰), from ice cores and air samples.
-const CO2 = [[1850, 285], [1875, 290], [1900, 296], [1925, 305], [1950, 311], [1960, 317], [1970, 326], [1980, 339], [1990, 354], [2000, 370], [2010, 390], [2020, 414], [2025, 427]];
-const C13 = [[1850, -6.6], [1875, -6.65], [1900, -6.7], [1925, -6.85], [1950, -6.95], [1960, -7.05], [1970, -7.25], [1980, -7.55], [1990, -7.8], [2000, -8.05], [2010, -8.3], [2020, -8.5], [2025, -8.6]];
+// Measured carbon dioxide in the air (parts per million; ice cores, world mean of NOAA from 1980) and its carbon-13 (‰; Graven et al. 2017, from 2020 Scripps CO2 Program).
+const CO2 = [[1850, 285], [1875, 290], [1900, 296], [1925, 305], [1950, 311], [1960, 317], [1970, 326], [1980, 339], [1990, 354], [2000, 369], [2010, 388.8], [2020, 412.4], [2025, 425.6]];
+const C13 = [[1850, -6.61], [1875, -6.68], [1900, -6.73], [1925, -6.86], [1950, -6.98], [1960, -7.06], [1970, -7.32], [1980, -7.58], [1990, -7.86], [2000, -8.06], [2010, -8.31], [2020, -8.55], [2025, -8.7]];
+// Carbon-14 against 1850 (‰), from tree rings (Graven et al. 2017), up to the bomb tests; oxygen lost since 1991 (molecules per million of air), mean of three stations of the Scripps O2 Program.
+const C14 = [[1850, 0], [1875, -4], [1900, -2], [1925, -10], [1950, -21]], OXY = [[1991, 0], [1995, -12], [2000, -32], [2005, -53], [2010, -75], [2015, -99], [2020, -127], [2025, -154]];
 const look = (table, x) => { let i = 1; while (i < table.length - 1 && x > table[i][0]) i++; const [a, b] = [table[i - 1], table[i]]; return a[1] + ((b[1] - a[1]) * (x - a[0])) / (b[0] - a[0]); };
 // Where extra carbon might come from: its carbon-13 (‰), its carbon-14 (‰ against fresh air) and the oxygen used up per CO₂ left in the air.
 const SOURCES = { fossil: [-28, -1000, -2.1], volcano: [-5, -1000, 0], ocean: [-8, -100, 0.3], wood: [-26, 0, -1.8] };
@@ -21,6 +23,11 @@ const MIXED = 0.29; // the sea and the forests swap carbon with the air all the 
 export function fingerprint(source, year) {
   const [d13, d14, ox] = SOURCES[source], c = look(CO2, year), part = ((c - 285) / c) * MIXED;
   return { c13: -6.6 + (d13 + 6.6) * part, c14: d14 * part, o2: ox * (c - 285) };
+}
+/** The real air in a year. Where nothing clean was measured (carbon-14 after 1950, oxygen before 1991) the value is calculated from coal, oil and gas; `sure` says which are measured. */
+export function realAir(year) {
+  const f = fingerprint('fossil', year), sure = [true, year <= 1950, year >= 1991];
+  return { c13: look(C13, year), c14: sure[1] ? look(C14, year) : f.c14, o2: sure[2] ? fingerprint('fossil', 1991).o2 + look(OXY, year) : f.o2, sure };
 }
 
 /** Air inside a parked car (°C) after some minutes: heat in through the glass against heat out through body and windows. */
@@ -54,14 +61,14 @@ export default {
     origin: { label: 'Extra carbon comes from', value: 'fossil', options: [{ value: 'fossil', label: 'Coal, oil, gas' }, { value: 'volcano', label: 'Volcanoes' }, { value: 'ocean', label: 'The sea' }, { value: 'wood', label: 'Forests' }], when: (p) => p.mode === 'source' },
     year: { label: 'Year', min: 1850, max: 2025, step: 1, value: 2025, format: (v) => String(Math.round(v)), when: (p) => p.mode === 'source' },
   },
-  actions: { y1850: '1850 (280 ppm)', now: 'Today (420 ppm)', double: 'Doubled (560 ppm)', reset: 'Reset' },
+  actions: { y1750: '1750 (280 ppm)', now: '2023 (420 ppm)', double: 'Doubled (560 ppm)', reset: 'Reset' },
   readouts: { a: 'First', b: 'Second', c: 'Third' },
   notes: {
     molecule: { title: 'Carbon dioxide', text: 'Three atoms in a row, black and red. They bend and shake when infrared light hits them. Nitrogen and oxygen, which are not drawn, let it pass.' },
     balance: { title: 'The balance at the top', text: 'As long as less heat goes out than comes in, the Earth gets warmer. A warmer Earth sends out more, until both are equal again.' },
     dash: { title: 'The dashboard', text: 'Dark plastic takes up sunlight and can get hotter than 70 °C. It then heats the air and everything around it.' },
     glass: { title: 'The window', text: 'Glass lets sunlight in. It holds back infrared light and, above all, it keeps the hot air from blowing away.' },
-    ring: { title: 'Dark ring: measured', text: 'The rings show what has really been measured in the air. The coloured columns show what the chosen source would do.' },
+    ring: { title: 'Thick ring: measured', text: 'Thick rings show the real air, from ice, tree rings and air samples. A thin ring is calculated from the coal, oil and gas burned. Columns show the chosen source.' },
     box: { title: 'A sample of the air', text: 'Each molecule stands for 4 parts per million of carbon dioxide. The orange ones have been added since 1850.' },
   },
   anchors: ['sunlight', 'infra', 'ice', 'therm', 'in', 'out', 'air', 'gap', 'rays', 'c13', 'c14', 'o2', 'maker', 'seat'],
@@ -74,7 +81,7 @@ export default {
     return {
       on: { mode(v) { for (const [k, m] of Object.entries(scenes)) m.root.visible = k === v; scenes[v].start?.(); }, origin: () => scenes.source.pick(), bright: () => scenes.air.snow() },
       act: {
-        y1850: () => go(280, T0), now: () => go(420, 15), double: () => go(560, 15),
+        y1750: () => go(280, T0), now: () => go(420, 15), double: () => go(560, 15),
         reset() { for (const [k, v] of Object.entries({ co2: 420, bright: 30, gases: true, minutes: 45, outside: 28, open: 0, shade: false, origin: 'fossil', year: 2025 })) s.set(k, v); scenes[p.mode].start?.(); },
       },
       update(dt, t) { scenes[p.mode].update(dt, t); },
@@ -256,25 +263,24 @@ function origin(s) {
   const M = Array.from({ length: N }, () => ({ x: rand.range(-1.1, 1.1), y: rand.range(-1.3, 1.3), z: rand.range(-0.8, 0.8), v: [rand.gauss() * 0.16, rand.gauss() * 0.16, rand.gauss() * 0.16], a: rand() * 6.3, b: rand() * 3 }));
   for (let i = 72; i < N; i++) core.tint(i, 'orange');
   const F = 26, fumes = s.many('ball', F, 'orange', { r: 0.07, cast: false }), flow = Array.from({ length: F }, (_, i) => [i / F, rand.range(-0.25, 0.25), rand.range(-0.4, 0.4)]); root.add(fumes.mesh);
-  // Three gauges: what the chosen source does (column) and what has been measured (ring).
+  // Three gauges: what the chosen source does (column) and the real air (ring: thick where measured, thin where calculated).
   const L = 2.5, names = ['c13', 'c14', 'o2'], hues = ['physics', 'violet', 'teal'], col = names.map((k, i) => {
     const x = 2.35 + i * 0.95; root.add(s.cyl(0.24, L, 'glass', { opacity: 0.22, open: true, at: [x, 0.35 + L / 2, 0], cast: false }), s.cyl(0.33, 0.35, 'wood', { at: [x, 0.175, 0] }));
-    const fill = s.cyl(0.2, 1, hues[i]), ring = s.ring(0.285, 0.04, 'ink'); ring.rotation.x = Math.PI / 2; root.add(fill, ring, s.ring(0.245, 0.008, 'muted', { at: [x, 0.35 + L * 0.75, 0], rot: [Math.PI / 2, 0, 0], cast: false })); return { x, fill, ring, y: 0.75 };
+    const fill = s.cyl(0.2, 1, hues[i]), ring = s.group(s.ring(0.285, 0.04, 'ink', { rot: [Math.PI / 2, 0, 0] }), s.ring(0.275, 0.022, 'muted', { rot: [Math.PI / 2, 0, 0], cast: false })); root.add(fill, ring, s.ring(0.245, 0.008, 'muted', { at: [x, 0.35 + L * 0.75, 0], rot: [Math.PI / 2, 0, 0], cast: false })); return { x, fill, ring, y: 0.75 };
   });
   const on = (f) => () => root.visible && f(), CAP = ['carbon-13', 'carbon-14', 'oxygen'];
   col.forEach((g, i) => s.label(CAP[i], on(() => [g.x, 0.02, 0.35]), { side: 'bottom', tone: hues[i] === 'physics' ? 'physics' : undefined }));
   s.label('level in 1850', on(() => [4.78, 0.35 + L * 0.75, 0]), { side: 'right', plain: true }); const ppm = s.label('', on(() => [B[0], 3.45, 0]), { side: 'top', tone: 'warn', priority: 3 });
-  s.anchor('box', on(() => [B[0] + 0.3, 2.2, 0.95])); s.anchor('ring', on(() => [col[2].x, 0.35 + L * scale(2, measured().o2), 0.28])); names.forEach((k, i) => s.anchor(k, on(() => [col[i].x, 0.35 + L * col[i].y, 0.22]))); s.anchor('maker', on(() => { const m = G[p.origin].mouth; return [m[0] - 3.35, m[1] - 0.05, m[2] + 0.1]; }));
-  const measured = () => { const c = look(CO2, p.year), f = fingerprint('fossil', p.year); return { c13: look(C13, p.year), c14: f.c14, o2: -2.1 * (c - 285) }; };
-  // Level in the gauge: 0.75 is 1850; full scales are 5 ‰, 250 ‰ and 760 oxygen molecules per million.
-  const scale = (i, v) => clamp(0.75 + [(v + 6.6) / 5, v / 250, v / 760][i], 0.03, 1);
+  s.anchor('box', on(() => [B[0] + 0.3, 2.2, 0.95])); s.anchor('ring', on(() => [col[2].x, 0.35 + L * scale(2, realAir(p.year).o2), 0.28])); names.forEach((k, i) => s.anchor(k, on(() => [col[i].x, 0.35 + L * col[i].y, 0.22]))); s.anchor('maker', on(() => { const m = G[p.origin].mouth; return [m[0] - 3.35, m[1] - 0.05, m[2] + 0.1]; }));
+  // Level in the gauge: 0.75 is 1850; full scales are 5 ‰, 180 ‰ and 760 oxygen molecules per million.
+  const scale = (i, v) => clamp(0.75 + [(v + 6.6) / 5, v / 180, v / 760][i], 0.03, 1);
   let clock = 1;
   return {
     root,
     pick() { for (const [k, g] of Object.entries(G)) g.visible = k === p.origin; },
     update(dt, t) {
-      const c = look(CO2, p.year), n = Math.round(c / 4), f = fingerprint(p.origin, p.year), m = measured(), aim = [f.c13, f.c14, f.o2], real = [m.c13, m.c14, m.o2];
-      col.forEach((g, i) => { g.y += (scale(i, aim[i]) - g.y) * Math.min(1, dt * 3); g.fill.scale.y = L * g.y; g.fill.position.set(g.x, 0.35 + (L * g.y) / 2, 0); g.ring.position.set(g.x, 0.35 + L * scale(i, real[i]), 0); });
+      const c = look(CO2, p.year), n = Math.round(c / 4), f = fingerprint(p.origin, p.year), m = realAir(p.year), aim = [f.c13, f.c14, f.o2], real = [m.c13, m.c14, m.o2];
+      col.forEach((g, i) => { g.y += (scale(i, aim[i]) - g.y) * Math.min(1, dt * 3); g.fill.scale.y = L * g.y; g.fill.position.set(g.x, 0.35 + (L * g.y) / 2, 0); g.ring.position.set(g.x, 0.35 + L * scale(i, real[i]), 0); g.ring.children.forEach((r, k) => { r.visible = m.sure[i] === (k === 0); }); });
       M.forEach((q, i) => {
         if (i >= n) { core.hide(i); sides.hide(i * 2); sides.hide(i * 2 + 1); return; }
         q.x += q.v[0] * dt; q.y += q.v[1] * dt; q.z += q.v[2] * dt; if (Math.abs(q.x) > 1.1) q.v[0] = -Math.sign(q.x) * Math.abs(q.v[0]); if (Math.abs(q.y) > 1.3) q.v[1] = -Math.sign(q.y) * Math.abs(q.v[1]); if (Math.abs(q.z) > 0.8) q.v[2] = -Math.sign(q.z) * Math.abs(q.v[2]);
@@ -292,7 +298,7 @@ function origin(s) {
       const { mx, my } = plot(ctx, { x: 44, y: 12, w: w - 128, h: h - 36, xmin: 1850, xmax: 2025, ymin: 260, ymax: 440, c, xlabel: 'year', series: [{ data: CO2, color: c.warn }] }), y13 = (v) => my(260 + ((v + 9) / 2.8) * 180);
       ctx.strokeStyle = c.physics; ctx.lineWidth = 2; ctx.beginPath(); C13.forEach(([x, v], i) => ctx[i ? 'lineTo' : 'moveTo'](mx(x), y13(v))); ctx.stroke();
       ctx.strokeStyle = c.muted; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(mx(p.year), 12); ctx.lineTo(mx(p.year), h - 24); ctx.stroke();
-      label(ctx, 'CO₂', mx(2025) + 6, my(427) + 4, { color: c.warn }); label(ctx, 'carbon-13', mx(2025) + 6, y13(-8.6) + 4, { color: c.physics }); label(ctx, '420', 38, my(420) + 4, { color: c.muted, size: 11, align: 'right' }); label(ctx, '280', 38, my(280) + 4, { color: c.muted, size: 11, align: 'right' });
+      label(ctx, 'CO₂', mx(2025) + 6, my(425.6) + 4, { color: c.warn }); label(ctx, 'carbon-13', mx(2025) + 6, y13(-8.7) + 4, { color: c.physics }); label(ctx, '420', 38, my(420) + 4, { color: c.muted, size: 11, align: 'right' }); label(ctx, '280', 38, my(280) + 4, { color: c.muted, size: 11, align: 'right' });
       for (const x of [1900, 1950, 2000]) label(ctx, String(x), mx(x), h - 10, { color: c.muted, size: 11, align: 'center' });
     },
   };

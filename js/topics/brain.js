@@ -35,7 +35,7 @@ export default {
       title: 'The maths', deeper: true,
       body: [
         '<p>The brain has 2 percent of the body’s mass but takes about 20 percent of its energy at rest. For a person who uses 100 watts that is 20 watts, or 1.7 million joules a day, as much as in four bananas. Hard thinking adds about one watt.</p>',
-        '<p>One firing of a nerve cell costs the energy of roughly a billion ATP molecules. With its budget the cortex can afford that only a few percent of its cells are strongly active at the same time.</p>',
+        '<p>One firing of a nerve cell costs the energy of roughly a billion ATP molecules. With its budget the cortex can afford that only about one percent of its cells are strongly active at the same time.</p>',
         '<p>Of the 86 billion nerve cells about 69 billion sit in the small brain and only 16 billion in the cortex. Each cell in the cortex has several thousand connections.</p>',
       ].join(''),
     },
@@ -43,7 +43,7 @@ export default {
       title: 'How we found out', deeper: true,
       body: [
         '<p>In 1861 Paul Broca examined the brain of a man who could understand everything but say only “tan”. A place in the left forehead lobe was destroyed. In the 1930s the surgeon Wilder Penfield touched the brains of awake patients with a weak current during operations. A finger twitched or a cheek tingled, and he drew the map of the two strips.</p>',
-        '<p>In 1953 Henry Molaison lost both hippocampi in an operation against epilepsy. From then on he could not keep any new memory for more than a few minutes. In the same year Eugene Aserinsky and Nathaniel Kleitman described the rapid eye movements of dream sleep. Since the 1990s scanners show the blood flow in the working brain.</p>',
+        '<p>In 1953 Henry Molaison lost large parts of both hippocampi in an operation against epilepsy. From then on he could not keep new facts or events for more than a few minutes, although his hands could still learn new skills. In the same year Eugene Aserinsky and Nathaniel Kleitman described the rapid eye movements of dream sleep. Since the 1980s scanners show the blood flow in the working brain.</p>',
       ].join(''),
     },
     {
@@ -55,7 +55,7 @@ export default {
     },
   ],
   everyday: [
-    'You can walk and talk at once, because the small brain runs the walking for you.',
+    'You can walk and talk at once, because walking runs almost by itself: the spinal cord helps to keep the rhythm, and the small brain smooths the steps.',
     'A smell can bring back a memory in a flash: the smell nerves end close to the hippocampus.',
     'Helmets protect the brain because it is soft and bumps against the skull in a crash.',
     'Learning just before going to sleep often works better than learning late into the night.',
@@ -96,10 +96,10 @@ export default {
       why: 'The picture shows where blood flow rose a little compared with another task. All other regions are working as well, and feelings involve many of them.',
     },
     {
-      q: 'You sleep only five hours before a test. What do you lose most of?',
-      options: ['Dream sleep, which comes late in the night', 'Deep sleep, which comes late in the night', 'Equal parts of every stage'],
+      q: 'You sleep only five hours before a test. Which kind of sleep loses the largest share?',
+      options: ['Dream sleep, which comes late in the night', 'Deep sleep, which comes late in the night', 'All kinds, each by the same share'],
       answer: 0,
-      why: 'Deep sleep gathers in the first hours, dream sleep in the last ones. An early alarm therefore cuts off mostly dreams.',
+      why: 'Deep sleep gathers in the first hours, dream sleep in the last ones. An early alarm therefore takes a large part of your dream sleep but hardly any deep sleep.',
     },
   ],
   sources: [

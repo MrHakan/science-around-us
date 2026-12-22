@@ -11,7 +11,7 @@ export default {
     {
       title: 'Why we do not see them',
       body: [
-        '<p>A planet makes no light of its own. It only throws back a little of the light of its star. Seen from far away, the star outshines it millions or billions of times, and the two stand very close together. It is like looking for a firefly beside a floodlight in another city.</p>',
+        '<p>A planet makes almost no visible light of its own. It only throws back a little of the light of its star. Seen from far away, the star outshines it millions or billions of times, and the two stand very close together. It is like looking for a firefly beside a floodlight in another city.</p>',
         '<p>So nearly all <span class="term" data-def="A planet that circles a star other than the Sun.">exoplanets</span> were found without being seen. More than 6,000 are known, and there must be billions in our galaxy alone.</p>',
       ].join(''),
     },
@@ -61,7 +61,7 @@ export default {
   ],
   misconception: {
     wrong: 'Astronomers have photographs of most planets of other stars.',
-    right: 'Only a few dozen young, large and hot ones have been photographed, as points of light. The colourful pictures in the news are paintings. The rest is known from shadows and wobbles.',
+    right: 'Only about a hundred have been photographed, as points of light. Most of these are young, large and so hot that they glow in infrared light, which our eyes cannot see. The colourful pictures in the news are paintings. The rest is known from shadows and wobbles.',
   },
   relation: {
     formula: 'dip = (<i>R</i><sub>planet</sub> ⁄ <i>R</i><sub>star</sub>)<sup>2</sup>',
@@ -114,13 +114,14 @@ export default {
         'It is as warm as the Earth',
       ],
       answer: 1,
-      why: 'The zone only says that the distance is right. The Moon lies in the zone of the Sun and is bone dry, because it has no air.',
+      why: 'The zone only says that the distance is right. The Moon lies in the zone of the Sun, too, but it has no liquid water, because it has no air.',
     },
   ],
   sources: [
     { title: 'Astronomy 2e, section 21.4: Planets beyond the Solar System: Search and Discovery', by: 'OpenStax', url: 'https://openstax.org/books/astronomy-2e/pages/21-4-planets-beyond-the-solar-system-search-and-discovery' },
     { title: 'Astronomy 2e, section 30.3: Searching for Life beyond Earth', by: 'OpenStax', url: 'https://openstax.org/books/astronomy-2e/pages/30-3-searching-for-life-beyond-earth' },
     { title: 'Exoplanet Detection Techniques', by: 'D. A. Fischer et al.', year: 2014, url: 'https://arxiv.org/abs/1505.06869' },
+    { title: 'Exoplanet and Candidate Statistics', by: 'NASA Exoplanet Archive', url: 'https://exoplanetarchive.ipac.caltech.edu/docs/counts_detail.html' },
     { title: 'Exoplanet Biosignatures: A Review of Remotely Detectable Signs of Life', by: 'E. W. Schwieterman et al.', year: 2018, url: 'https://doi.org/10.1089/ast.2017.1729' },
   ],
 };

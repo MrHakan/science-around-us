@@ -50,7 +50,7 @@ export default {
     {
       title: 'How we found out', deeper: true,
       body: [
-        '<p>Osmosis was noticed long before membranes were understood. In 1748 the French physicist Jean-Antoine Nollet sealed a pig’s bladder filled with wine spirit and submerged it in water; the bladder swelled until it burst because water entered faster than alcohol could leave.</p>',
+        '<p>Osmosis was noticed long before membranes were understood. In 1748 the French physicist Jean-Antoine Nollet closed a small glass of wine spirit with a piece of pig’s bladder and put it under water. After some hours the bladder bulged outwards, and when he pricked it, liquid shot out. Water had entered faster than alcohol could leave.</p>',
         '<p>In 1877 the German botanist Wilhelm Pfeffer measured osmotic pressure quantitatively with artificial membranes, and in 1887 Jacobus van ’t Hoff showed that dilute solutions obey a pressure law matching the ideal gas law — work that contributed to the first Nobel Prize in Chemistry in 1901.</p>',
       ].join(''),
     },
@@ -58,7 +58,7 @@ export default {
       title: 'What the lab leaves out', deeper: true,
       body: [
         '<p>The lab shows a few hundred particles instead of billions of billions, and it speeds up the flow so that you can see it settle within seconds. In “Two tanks” gravity is much too strong: with real seawater and a perfect wall, the salty side would have to rise more than 200 metres before the flow stopped. Real cell skins are also packed with proteins and cholesterol instead of evenly spaced gaps.</p>',
-        '<p>“Drinking salt water” takes 23 grams of salt per litre as the most a kidney can manage. The real limit differs from person to person and also depends on the other waste that urine must carry, so the true loss can be larger.</p>',
+        '<p>“Drinking salt water” takes 23 grams of salt per litre as the most a kidney can manage. The real limit differs from person to person and also depends on the other waste that urine must carry. Textbooks give roughly 1.3 to 2 litres of urine for one litre of seawater.</p>',
         '<p>In “Wet fingertip” the folds follow a simple pattern, and only a few of the many vessels are drawn. “Salted food” has two made-up kinds of bacteria that stand for many. Real food safety also depends on temperature, acidity and time, so please do not use the sliders as a recipe.</p>',
       ].join(''),
     },

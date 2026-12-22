@@ -50,7 +50,7 @@ export default {
       title: 'What the lab leaves out', deeper: true,
       body: [
         '<p>The lab flock has a few hundred birds, while real ones often have tens of thousands. Its birds are too large for their distances, fly without wind and are gently steered back so that they stay in the picture. The turn is slowed down. In “Who turns first” one bird starts it by command, and each one follows when it sees a neighbour turn.</p>',
-        '<p>On the ring road all drivers react alike, and nobody overtakes. The time runs five times faster than in reality. The calm driver follows a simple recipe, a little like the computer-controlled car in the real experiment.</p>',
+        '<p>On the ring road all drivers react alike, and nobody overtakes. The time runs five times faster than in reality. With 22 cars our drivers start at about 17 kilometres an hour, not at 30 as in the real experiment, because they want larger gaps before they drive that fast. The calm driver follows a simple recipe, a little like the computer-controlled car in the real experiment.</p>',
         '<p>The fireflies in the lab all see each other and flash at an even beat. Many real species flash in bursts with dark pauses between them, see only some of the others through the leaves, and most kinds of firefly do not flash in time at all.</p>',
       ].join(''),
     },
@@ -96,7 +96,7 @@ export default {
         'The largest bird turns and the rest follow it',
       ],
       answer: 1,
-      why: 'A turn begins with a few birds that are close to each other. Their neighbours copy them, and the change runs through the flock in about half a second.',
+      why: 'A turn begins with a few birds that are close to each other. Their neighbours copy them, and the change runs through a flock of a few hundred in about half a second.',
     },
     {
       q: 'You leave a jam on the motorway and find no accident and no roadworks. What is the best explanation?',

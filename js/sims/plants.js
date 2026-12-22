@@ -39,7 +39,7 @@ export default {
     pore: { title: 'Pores', text: 'Mostly on the underside. Two guard cells open a slit to let carbon dioxide in, and water vapour leaves through it.' },
     column: { title: 'An unbroken thread', text: 'Water molecules hold on to each other. The whole column hangs together, so pulling at the top lifts the bottom.' },
     dark: { title: 'A growing substance', text: 'Auxin gathers on the shaded side. Cells there stretch more, so that side grows longer and the stem leans over.' },
-    leaf: { title: 'Green on top of yellow', text: 'The yellow was in the leaf all summer. You only see it once the green is taken apart and carried away.' },
+    leaf: { title: 'Green on top of yellow', text: 'The yellow was in the leaf all summer. You only see it once the green is taken apart.' },
   },
   anchors: ['pore', 'column', 'thread', 'foot', 'dark', 'tip', 'leaf', 'cell', 'break'],
 
@@ -107,7 +107,7 @@ function trunk(s) {
   s.label('one thread of water, magnified', () => root.visible && [-2.45, 1.43, 0.5], { side: 'bottom' });
   const mark = take(s.ring(0.5, 0.04, 'hot', { rot: [Math.PI / 2, 0, 0] }));
   const who = take(person(s, { h: 1.7, shirt: 'hot' })), home = take(house(s, { w: 1.6, h: 1, d: 1.2, wall: 'bone', roof: 'brick' }));
-  s.label('what a pump could lift', () => root.visible && mark.visible && [0.55, mark.position.y, 0.1], { side: 'right' });
+  s.label('what suction can lift', () => root.visible && mark.visible && [0.55, mark.position.y, 0.1], { side: 'right' });
   const V = Array.from({ length: NV }, () => ({ u: -1, i: 0 })), ID = new T.Quaternion(), dir = new T.Vector3(), wp = new T.Vector3();
   let u = 0, u2 = 0, gust = 0, clock = 0, open = 1; const rand = s.rng(5);
   const flow = () => (p.pores ? 1 : 0) * (p.damp ? 0.35 : 1) * (1 + gust);
@@ -145,7 +145,7 @@ function trunk(s) {
       s.read('a', `${p.height} m tall${gust > 0.05 ? ', dry wind' : p.damp ? ', damp still air' : ''}`);
       s.read('b', p.pores ? `About ${fmt(litres())} litres of water a day` : 'Pores shut: no water lost, and no food made either');
       s.read('c', `Pull at the top: ${fmt(pull(), 2)} MPa (${fmt(pull() / 0.1, 1)} atmospheres)`);
-      s.read('d', !p.pores ? 'The threads hang still: nothing is moving' : pull() > 2.2 ? 'Close to the pull at which threads snap' : p.height > 115 ? 'Taller than any tree ever measured' : `A pump could lift water 10 m. This tree lifts it ${fmt(p.height / 10, 1)} times as far.`);
+      s.read('d', !p.pores ? 'The threads hang still: nothing is moving' : pull() > 2.2 ? 'Close to the pull at which threads snap' : p.height > 115 ? 'Taller than any tree alive today' : `Suction lifts water 10 m at most. This tree lifts it ${fmt(p.height / 10, 1)} times as far.`);
     },
     chart(ctx, w, h, c) {
       const x = 60, W = w - 76, H = p.height, top = -pull(), lo = Math.min(-2.6, top - 0.2), data = [];

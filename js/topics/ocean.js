@@ -35,7 +35,7 @@ export default {
       title: 'Two seas in one strait: the Bosphorus',
       body: [
         '<p>Istanbul sits on a <span class="term" data-def="A narrow channel of sea that joins two larger seas.">strait</span> between two seas. To the north lies the Black Sea. Big rivers such as the Danube pour fresh water into it. So its surface water has only about half the salt of the Mediterranean. To the south lies the Sea of Marmara, whose deep water comes from the Mediterranean.</p>',
-        '<p>So the Bosphorus has two layers that move in opposite directions. The lighter Black Sea water runs south at the surface, toward the Sea of Marmara. The heavier, saltier Mediterranean water creeps north along the bottom, toward the Black Sea. The top layer carries about twice as much water as the bottom one. The Black Sea gets more fresh water from rivers and rain than it loses to the air, and the extra flows out on top.</p>',
+        '<p>So the Bosphorus has two layers that move in opposite directions. The lighter Black Sea water runs south at the surface, toward the Sea of Marmara. The heavier, saltier Mediterranean water creeps north along the bottom, toward the Black Sea. The top layer carries more water than the bottom one: about twice as much in older estimates, a third more in measurements of 2008 and 2009. The Black Sea gets more fresh water from rivers and rain than it loses to the air, and the extra flows out on top.</p>',
         '<p>Ships passing Istanbul feel the surface current, which can run at several knots. Fishermen know the deep current too. A net lowered deep enough drifts the other way.</p>',
       ].join(''),
     },
@@ -129,8 +129,9 @@ export default {
   ],
   sources: [
     { title: 'NOAA Ocean Service — Why is the ocean salty?', url: 'https://oceanservice.noaa.gov/facts/whysalty.html' },
-    { title: 'NOAA Ocean Service — Thermohaline circulation (the global conveyor belt)', url: 'https://oceanservice.noaa.gov/education/tutorial_currents/05conveyor1.html' },
+    { title: 'NOAA Ocean Service — The Global Conveyor Belt', url: 'https://oceanservice.noaa.gov/education/tutorial_currents/05conveyor2.html' },
     { title: 'US Geological Survey — Why is the ocean salty?', url: 'https://www.usgs.gov/faqs/why-ocean-salty' },
     { title: 'B. Soffientino & M. E. Q. Pilson — The Bosporus Strait: a special place in the history of oceanography (Oceanography, 2005)', url: 'https://tos.org/oceanography/article/the-bosporus-strait-a-special-place-in-the-history-ofoceanography' },
+    { title: 'Observed volume fluxes in the Bosphorus Strait', by: 'E. Jarosz et al.', year: 2011, url: 'https://doi.org/10.1029/2011GL049557' },
   ],
 };

@@ -49,7 +49,7 @@ export default {
     lampSpot: { title: 'The lamp', text: 'Light brings the energy. With no light the leaves make no sugar, however much carbon dioxide there is.' },
     green: { title: 'Chloroplasts', text: 'These green grains hold chlorophyll. Each one is a small sugar factory driven by light.' },
     who: { title: 'One person', text: 'An adult uses about 550 litres of oxygen a day, and breathes out nearly as much carbon dioxide.' },
-    stock: { title: 'All the oxygen in the air', text: 'Collected into one ball. The two specks at its side are what living things make and use in one year.' },
+    stock: { title: 'All the oxygen in the air', text: 'Collected into one ball. The green speck is what green life gives off in a year beyond its own needs. The grey one is what other life uses up.' },
   },
   anchors: ['bounced', 'yellow', 'through', 'air', 'shelf', 'ceiling', 'speck', 'globe', 'eye'],
 
@@ -269,12 +269,12 @@ const oxygenAt = (a) => { for (let i = 1; i < PAST.length; i++) if (a >= PAST[i]
 function planet(s) {
   const { p } = s, root = s.add(s.group());
   const earth = globe(s, { r: 1.15, real: true }); earth.position.set(-2.35, 1.6, 0); root.add(earth);
-  // The air holds 1.2 million billion tonnes of oxygen; living things make and use about 1/4000 of it each year.
+  // The air holds 1.2 million billion tonnes of oxygen; green life gives off about 1/4000 of it each year beyond its own needs (105 billion tonnes of carbon times 32/12), and other life uses it up.
   const BIG = 1.45, stock = s.group(s.ball(1, 'red', { seg: 64, rough: 0.35, opacity: 0.42, cast: false }), s.ball(0.72, 'red', { seg: 32, opacity: 0.45, cast: false })); root.add(stock);
   // Oxygen goes in pairs: a crowd of them under the skin of the ball shows that it is a gas, not a solid thing.
   const pairs = s.many(merged(s, [-1, 1].map((k) => new s.THREE.SphereGeometry(0.03, 14, 10).translate(k * 0.021, 0, 0))), 420, 'red', { rough: 0.45 }), q = new s.THREE.Quaternion(), e = new s.THREE.Euler(); for (let i = 0; i < 420; i++) { const y = 1 - (2 * (i + 0.5)) / 420, a = i * 2.39996, r = Math.sqrt(1 - y * y), k = 0.78 + 0.18 * ((i * 0.618) % 1); pairs.turn(i, k * r * Math.cos(a), k * y, k * r * Math.sin(a), 1, q.setFromEuler(e.set(i, i * 2.1, i * 0.7))); } pairs.done(); stock.add(pairs.mesh);
   const speck = BIG / Math.cbrt(4000), made = s.ball(speck, 'green', { at: [2.6, speck, 0.7] }), used = s.ball(speck, 'grey', { at: [2.95, speck, 0.7] }); root.add(made, used);
-  s.label('all the oxygen in the air', () => root.visible && p.age < 2.4 && [0.95, stock.scale.x * 2 + 0.05, 0], { side: 'top' }); s.label('made in a year', () => root.visible && p.age < 0.1 && [2.6, speck * 2, 0.7], { side: 'top', plain: true }); s.label('used in a year', () => root.visible && p.age < 0.1 && [2.95, 0, 0.7], { side: 'bottom', plain: true });
+  s.label('all the oxygen in the air', () => root.visible && p.age < 2.4 && [0.95, stock.scale.x * 2 + 0.05, 0], { side: 'top' }); s.label('left over in a year', () => root.visible && p.age < 0.1 && [2.6, speck * 2, 0.7], { side: 'top', plain: true }); s.label('used by other life', () => root.visible && p.age < 0.1 && [2.95, 0, 0.7], { side: 'bottom', plain: true });
   s.anchor('stock', () => root.visible && p.age < 2.4 && [0.95 + stock.scale.x * 0.55, stock.scale.x * 1.4, stock.scale.x * 0.6]); s.anchor('speck', () => root.visible && [2.6, speck, 0.78]); s.anchor('globe', () => root.visible && [-1.7, 2.1, 0.85]);
   let tick = 0;
   return {
@@ -283,7 +283,7 @@ function planet(s) {
       earth.rotation.y = t * 0.12; const o = oxygenAt(p.age), r = Math.max(0.0001, BIG * Math.cbrt(o / 21)); stock.scale.setScalar(r); stock.rotation.y = -t * 0.1; stock.position.set(0.95, r, 0); stock.visible = o > 0.001;
       made.visible = used.visible = p.age < 0.1;
       if ((tick += dt) < 0.12) return; tick = 0;
-      s.read('a', p.age < 0.1 ? 'About 300 billion tonnes of oxygen a year' : p.age > 3.2 ? 'None yet' : 'Oxygen from microbes, later also plants'); s.read('b', p.age < 0.1 ? 'Almost exactly the same amount' : p.age > 2.4 ? 'All of it: iron and volcanic gas grab it' : 'A little less than is made'); s.read('c', `${o < 0.01 ? 'Almost no' : `${fmt(o, o < 10 ? 1 : 0)} %`} oxygen in the air`);
+      s.read('a', p.age < 0.1 ? 'About 300 billion tonnes a year beyond their own needs' : p.age > 3.2 ? 'None yet' : 'Oxygen from microbes, later also plants'); s.read('b', p.age < 0.1 ? 'Almost exactly the same amount' : p.age > 2.4 ? 'All of it: iron and volcanic gas grab it' : 'A little less than is made'); s.read('c', `${o < 0.01 ? 'Almost no' : `${fmt(o, o < 10 ? 1 : 0)} %`} oxygen in the air`);
     },
     chart(ctx, box, c) {
       const m = plot(ctx, { ...box, xmin: -4, xmax: 0, ymin: 0, ymax: 32, xlabel: 'today', ylabel: '% oxygen in the air over the last 4 billion years (rough)', c, grid: 2, series: [{ data: Array.from({ length: 161 }, (_, i) => [-4 + i / 40, oxygenAt(4 - i / 40)]), color: c.bad }] });

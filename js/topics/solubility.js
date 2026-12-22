@@ -42,7 +42,7 @@ export default {
       title: 'How we found out', deeper: true,
       body: [
         '<p>Joseph Louis Gay-Lussac published the first solubility curves in 1819. He drew the amount that dissolves against the temperature, just as the lab does. Until then, tables had listed single numbers without saying how warm the water was.</p>',
-        '<p>Around 1900 Walther Nernst found the rule behind salts that hardly dissolve: at the limit, the product of the amounts of both kinds of charged particles is a constant. It is called the solubility product. Add more of one kind and the other falls out. Hospitals use this when patients drink barium sulfate before an X-ray: so little of it dissolves that the poisonous barium does no harm.</p>',
+        '<p>In 1889 Walther Nernst found the rule behind salts that hardly dissolve: at the limit, the product of the amounts of both kinds of charged particles is a constant. It is called the solubility product. Add more of one kind and the other falls out. Hospitals use this when patients drink barium sulfate before an X-ray: so little of it dissolves that the poisonous barium does no harm.</p>',
       ].join(''),
     },
     {

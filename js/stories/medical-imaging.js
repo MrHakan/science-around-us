@@ -14,7 +14,7 @@ export default [
       { title: 'A slice appears', text: 'A computer spreads each shadow back across the body and adds them all up. Out of the stripes come ribs, spine and heart, and a small bright spot in one lung.', view: 'slice', act: 'scan', hold: 13, memos: [{ at: 'ghost', title: 'Computed, not photographed', text: 'Nobody has cut the body or looked at it from this side.' }] },
     ],
     sources: [
-      { title: 'College Physics 2e, section 32.1: Medical Imaging and Diagnostics', by: 'OpenStax', url: 'https://openstax.org/books/college-physics-2e/pages/32-1-diagnostics-and-medical-imaging' },
+      { title: 'College Physics 2e, section 30.4: X Rays: Atomic Origins and Applications', by: 'OpenStax', url: 'https://openstax.org/books/college-physics-2e/pages/30-4-x-rays-atomic-origins-and-applications' },
       { title: 'Tables of X-Ray Mass Attenuation Coefficients and Mass Energy-Absorption Coefficients', by: 'J. H. Hubbell, S. M. Seltzer', year: 1995, url: 'https://doi.org/10.18434/T4D01F' },
       { title: 'Recent Development in X-Ray Imaging Technology: Future and Challenges', by: 'X. Ou et al.', year: 2021, url: 'https://doi.org/10.34133/2021/9892152' },
     ],
@@ -47,12 +47,13 @@ export default [
       { title: 'Time tells the depth', text: 'Sound travels 1540 metres a second in the body. An echo from six centimetres deep is back after 78 millionths of a second. The computer draws a bright dot at that depth, line after line.', view: 'echo', hold: 12, memos: [{ at: 'image', title: 'The picture', text: 'Each line comes from one direction of the probe.' }] },
       { title: 'What you see on the screen', text: 'The skull is a bright ring, because bone throws back a lot. The water around the child is black: nothing in it changes, so nothing returns. Doctors measure the head to know the age.', view: 'screen', memos: [{ at: 'skullEcho', title: 'Skull', text: 'Bright where the sound hits it straight on.' }] },
       { title: 'Why the cold gel?', text: 'Without gel, a thin layer of air stays under the probe. Sound cannot get from air into the body: 99.9 percent of it bounces off. The screen stays dark.', view: 'echo', set: { gel: false }, hold: 11, memos: [{ at: 'gelSpot', title: 'Air here', text: 'Gel lets the sound pass, because it is like water.' }] },
-      { title: 'High or low?', text: 'High sound shows finer detail, but the body swallows it faster. At 12 million hertz the lower half of the picture sinks into darkness. For a child deep inside, doctors take 3 to 5 million.', view: 'screen', set: { gel: true, mhz: 11 }, ease: 4, hold: 12, memos: [{ at: 'image', title: 'Too deep', text: 'Little of the sound comes back from here.' }] },
+      { title: 'High or low?', text: 'High sound shows finer detail, but the body swallows it faster. At 11 million hertz the lower half of the picture sinks into darkness. For a child deep inside, doctors take 3 to 5 million.', view: 'screen', set: { gel: true, mhz: 11 }, ease: 4, hold: 12, memos: [{ at: 'image', title: 'Too deep', text: 'Little of the sound comes back from here.' }] },
       { title: 'Only sound', text: 'Ultrasound does not break molecules as X-rays can. In fifty years of use no harm to children has been proven. Still, doctors keep the scans short and use them for a reason, since strong sound can warm tissue.', view: 'womb', set: { mhz: 4 }, memos: [{ at: 'baby', title: 'It hears nothing', text: 'The pitch is about 200 times too high.' }] },
     ],
     sources: [
       { title: 'College Physics 2e, section 17.7: Ultrasound', by: 'OpenStax', url: 'https://openstax.org/books/college-physics-2e/pages/17-7-ultrasound' },
       { title: 'Obstetric ultrasound: where are we and where are we going?', by: 'J. S. Abramowicz', year: 2020, url: 'https://doi.org/10.14366/usg.20088' },
+      { title: 'Safety of ultrasonography in pregnancy: WHO systematic review of the literature and meta-analysis', by: 'M. R. Torloni et al.', year: 2009, url: 'https://doi.org/10.1002/uog.6328' },
     ],
   },
 ];

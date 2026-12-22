@@ -87,7 +87,7 @@ export default {
       q: 'A sugar cube and the same amount of powdered sugar go into two cups of tea. Which dissolves first, and why?',
       options: ['The cube, because it is heavier', 'The powder, because it has more surface', 'Both together, because the amount is equal'],
       answer: 1,
-      why: 'Water can only reach the outside of each grain. The powder has thousands of times more outside for the same amount of sugar.',
+      why: 'Water can only reach the outside of each grain. The powder has hundreds of times more outside for the same amount of sugar.',
     },
     {
       q: 'You rub a lotus leaf between your fingers. Afterwards water sticks to it. What have you done?',

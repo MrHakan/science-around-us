@@ -128,7 +128,7 @@ export default {
   ],
   sources: [
     { title: 'NOAA Ocean Service — What is the difference between a nautical mile and a knot?', url: 'https://oceanservice.noaa.gov/facts/nautical-mile-knot.html' },
-    { title: 'NOAA Ocean Service — What is longitude?', url: 'https://oceanservice.noaa.gov/facts/longitude.html' },
+    { title: 'S. Malys et al. (2015), Why the Greenwich meridian moved', url: 'https://doi.org/10.1007/s00190-015-0844-y' },
     { title: 'Royal Museums Greenwich — Longitude found: the story of Harrison’s timekeepers', url: 'https://www.rmg.co.uk/stories/time/harrisons-clocks-longitude-problem' },
     { title: 'NOAA NCEI — Magnetic declination', url: 'https://www.ncei.noaa.gov/products/magnetic-declination' },
     { title: 'GPS.gov — GPS space segment', url: 'https://www.gps.gov/space-segment' },

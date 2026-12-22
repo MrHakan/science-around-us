@@ -34,20 +34,20 @@ export default {
       title: 'Earth is a giant magnet',
       body: [
         '<p>A compass needle swings to point north because Earth itself generates a vast magnetic field. Deep underground, swirling currents of molten iron in Earth’s outer core act like a giant natural electromagnet, a process called the <span class="term" data-def="The motion of molten iron in Earth\'s outer core that generates our planet\'s magnetic field.">geodynamo</span>.</p>',
-        '<p>Opposite poles attract, so the north end of your compass needle points toward the Arctic because the magnetic pole up there is actually a magnetic south pole. Earth’s magnetic poles wander by tens of kilometres each year, and over millions of years the whole field has flipped completely many times, leaving magnetic stripes frozen into seafloor rock. High above us, this field deflects much of the stream of charged particles from the Sun and funnels some toward the poles, where they light up the sky as auroras.</p>',
+        '<p>Opposite poles attract, so the north end of your compass needle points toward the Arctic because the magnetic pole up there is actually a magnetic south pole. The magnetic pole in the north wanders by tens of kilometres each year, and over millions of years the whole field has flipped completely many times, leaving magnetic stripes frozen into seafloor rock. High above us, this field deflects much of the stream of charged particles from the Sun and funnels some toward the poles, where they light up the sky as auroras.</p>',
       ].join(''),
     },
     {
       title: 'How we found out', deeper: true,
       body: [
-        '<p>People used lodestones — naturally magnetised iron ore — for navigation more than a thousand years ago. In 1600, William Gilbert argued that Earth itself is a giant magnet, explaining why compass needles dip downward near the poles.</p>',
+        '<p>People used lodestones — naturally magnetised iron ore — for navigation about a thousand years ago. In 1600, William Gilbert argued that Earth itself is a giant magnet, explaining why compass needles dip downward near the poles.</p>',
         '<p>The link to electricity arrived in 1820, when Hans Christian Ørsted noticed an electric current in a wire deflecting a nearby compass needle during a lecture. Soon after, André-Marie Ampère showed that coils carrying current attract and repel like bar magnets, and Michael Faraday introduced the picture of magnetic field lines filling space.</p>',
       ].join(''),
     },
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>On the table, each magnet or coil is modelled as a pair of poles. The lines inside the metal are not drawn, and the Earth’s own weak field is made even weaker, so that you can see the pattern of the magnet far out. The coil stands for about 160 turns of wire without iron. An iron core would make its field hundreds of times stronger.</p>',
+        '<p>On the table, each magnet or coil is modelled as a pair of poles. The lines inside the metal are not drawn, and the Earth’s own weak field is made even weaker, so that you can see the pattern of the magnet far out. The coil stands for about 160 turns of wire without iron. In a coil as short as this one, an iron core would make the field several times stronger.</p>',
         '<p>“Compass on the Earth” uses a perfect magnet, tilted by nine degrees, as measured for the year 2025. The real field is lumpier, so a real compass can differ from the lab by ten degrees or more in some places. The compass and the swirls in the iron are drawn far too large.</p>',
         '<p>In “Fridge and can”, the magnetic patches in the steel are drawn many thousands of times too large. Their pull is estimated for a common dark fridge magnet; a neodymium magnet pulls much harder.</p>',
       ].join(''),
@@ -114,7 +114,7 @@ export default {
         'Swirling molten iron deep in Earth’s outer core',
       ],
       answer: 2,
-      why: 'Swirling molten iron in the outer core acts like a giant natural electromagnet, called the geodynamo. Because that molten iron keeps moving, the magnetic poles wander by tens of kilometres each year.',
+      why: 'Swirling molten iron in the outer core acts like a giant natural electromagnet, called the geodynamo. Because that molten iron keeps moving, the magnetic poles wander, the northern one by tens of kilometres each year.',
     },
   ],
   sources: [

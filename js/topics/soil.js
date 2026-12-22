@@ -18,14 +18,14 @@ export default {
     {
       title: 'A crowd under your feet',
       body: [
-        '<p>A handful of meadow soil holds about a hundred billion <span class="term" data-def="Living things made of a single tiny cell without a nucleus.">bacteria</span>. That is ten times as many as there are people. There are also kilometres of fungal threads, thousands of roundworms, and hundreds of mites and springtails. Scientists think that more than half of all species on Earth live in soil, and most of them have no name yet.</p>',
+        '<p>A handful of meadow soil holds about a hundred billion <span class="term" data-def="Living things made of a single tiny cell without a nucleus.">bacteria</span>. That is ten times as many as there are people. There are also kilometres of fungal threads, thousands of roundworms, and about a hundred mites and springtails. Scientists think that more than half of all species on Earth live in soil, and most of them have no name yet.</p>',
         '<p>This crowd is a recycling plant. Worms and insects chew dead leaves, and fungi and bacteria break them down. The food in the leaves becomes free for new plants. Without this work, forests would drown in their own leaves.</p>',
       ].join(''),
     },
     {
       title: 'Why gardeners love loam',
       body: [
-        '<p>Pour water on sand and it runs straight through. The gaps between the grains are wide. Pour it on clay and it stays on top. Clay grains are flat and a thousand times smaller, and the gaps between them are so narrow that water creeps through.</p>',
+        '<p>Pour water on sand and it runs straight through. The gaps between the grains are wide. Pour it on clay and it stays on top. Clay grains are flat and hundreds of times smaller, and the gaps between them are so narrow that water creeps through.</p>',
         '<p>Clay also holds on to its water so tightly that roots cannot pull all of it out. Loam, a mixture of sand, silt and clay, is in between. It lets rain in, and it keeps the most water that plants can really use.</p>',
       ].join(''),
     },
@@ -40,14 +40,14 @@ export default {
       title: 'How we found out', deeper: true,
       body: [
         '<p>In the 1880s the Russian geologist Vasily Dokuchaev studied the black earth of the steppe. He showed that soil is more than ground-up rock: climate, plants, animals, the shape of the land and time all build it. His way of describing the layers is still in use.</p>',
-        '<p>Charles Darwin spent forty years with earthworms and wrote his last book about them, in 1881. He worked out that they bring many tonnes of earth to the surface of a field every ten years. Most soil bacteria do not grow in a laboratory dish. Only since the 1990s, when researchers began to read DNA straight from the ground, do we know how many kinds there are.</p>',
+        '<p>Charles Darwin spent forty years with earthworms and wrote his last book about them, in 1881. He worked out that they bring more than ten tonnes of earth a year to the surface of one acre, about half a football pitch. Most soil bacteria do not grow in a laboratory dish. Only since the 1990s, when researchers began to read DNA straight from the ground, do we know how many kinds there are.</p>',
       ].join(''),
     },
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
         '<p>“Cut through the ground” uses one smooth curve for a mild, damp climate. In deserts and cold countries soil grows far more slowly, in the wet tropics faster. The layers of real soils differ from place to place. The fungal threads and roots are drawn thicker than they are, and the numbers in “A handful” are rounded averages: a real handful can hold ten times more or less.</p>',
-        '<p>“Sand, loam, clay” has pure, even fillings. Real clay soil has cracks and worm holes, and lets water in much faster. “Hillside in the rain” treats the slope as very long and the same everywhere, and it takes middle values for the strength of the soil and the roots. A real slope needs drilling and measuring. When you make the hill safe again after a slide, the lab puts the soil back. Nature does not.</p>',
+        '<p>“Sand, loam, clay” has pure, even fillings. Real clay soil has cracks and worm holes, and lets water in much faster. “Hillside in the rain” treats the slope as very long and the same everywhere, and it takes middle values for the strength of the soil and the roots: a friction angle of 33 degrees, 2 kilopascals from clay and up to 5 from roots. A real slope needs drilling and measuring. When you make the hill safe again after a slide, the lab puts the soil back. Nature does not.</p>',
       ].join(''),
     },
   ],
@@ -101,7 +101,7 @@ export default {
   ],
   sources: [
     { title: 'Enumerating soil biodiversity', by: 'M. A. Anthony et al.', year: 2023, url: 'https://doi.org/10.1073/pnas.2304663120' },
-    { title: 'Spatial Ecology of Bacteria at the Microscale in Soil', by: 'X. Raynaud, N. Nunan', year: 2014, url: 'https://doi.org/10.1371/journal.pone.0087217' },
+    { title: 'State of knowledge of soil biodiversity - Status, challenges and potentialities', by: 'FAO', year: 2020, url: 'https://doi.org/10.4060/cb1928en' },
     { title: 'Biology 2e, section 31.2: The Soil', by: 'OpenStax', url: 'https://openstax.org/books/biology-2e/pages/31-2-the-soil' },
     { title: 'Estimation of Soil Water Properties', by: 'W. J. Rawls et al.', year: 1982, url: 'https://doi.org/10.13031/2013.33720' },
     { title: 'Landslide triggering by rain infiltration', by: 'R. M. Iverson', year: 2000, url: 'https://doi.org/10.1029/2000WR900090' },

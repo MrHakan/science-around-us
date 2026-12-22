@@ -32,7 +32,7 @@ export default {
     {
       title: 'Reading the colours',
       body: [
-        '<p>Green is the most common colour. It comes from oxygen, mostly 100 to 150 kilometres up. Oxygen can also glow red. But for that, the atom has to hold on to its energy for almost two minutes. In thicker air another particle bumps into it first, and the energy is lost. So red appears only high up, above about 200 kilometres.</p>',
+        '<p>Green is the most common colour. It comes from oxygen, mostly 100 to 150 kilometres up. Oxygen can also glow red. But for that, the atom has to hold on to its energy for about two minutes. In thicker air another particle bumps into it first, and the energy is lost. So red appears only high up, above about 200 kilometres.</p>',
         '<p>Very fast electrons get down to 100 kilometres and less. There they make nitrogen glow violet and blue. That is the coloured hem which you can see on bright nights.</p>',
       ].join(''),
     },
@@ -104,7 +104,7 @@ export default {
         'Only there does sunlight reach the air at night',
       ],
       answer: 0,
-      why: 'Oxygen needs almost two minutes before it glows red. In thicker air another particle bumps into it long before that and takes the energy away.',
+      why: 'Oxygen needs about two minutes before it glows red. In thicker air another particle bumps into it long before that and takes the energy away.',
     },
     {
       q: 'What happens to the magnetic shield when the solar wind blows harder?',
@@ -120,6 +120,7 @@ export default {
   sources: [
     { title: 'NOAA Space Weather Prediction Center — Aurora Tutorial', url: 'https://www.spaceweather.gov/content/aurora-tutorial' },
     { title: 'NASA Science — Auroras', url: 'https://science.nasa.gov/sun/auroras/' },
+    { title: 'NOAA Space Weather Prediction Center — Earth’s Magnetosphere', url: 'https://www.swpc.noaa.gov/phenomena/earths-magnetosphere' },
     { title: 'OpenStax Astronomy 2e, section 15.4 — Space Weather', url: 'https://openstax.org/books/astronomy-2e/pages/15-4-space-weather' },
     { title: 'Gunell et al. 2018 — Why an intrinsic magnetic field does not protect a planet against atmospheric escape', url: 'https://doi.org/10.1051/0004-6361/201832934' },
   ],

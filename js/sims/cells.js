@@ -329,10 +329,10 @@ function guestScene(s) {
   const hull = s.loft(Array.from({ length: 17 }, (_, i) => { const x = -0.61 + (i / 16) * 1.22, e = Math.max(0, Math.abs(x) - 0.31) / 0.3; return { at: [x, 0.02 * Math.cos(x * 4), 0], r: Math.max(0.012, 0.3 * Math.sqrt(Math.max(0, 1 - e * e)) * (1 + 0.03 * Math.sin(x * 9))) }; }), 'orange', { seg: 36, steps: 3 }).geometry;
   const wound = s.tube(Array.from({ length: 480 }, (_, i) => { const a = (i / 480) * TAU, r = 0.19 + 0.035 * Math.sin(a * 5), b = a * 48; return [r * Math.cos(a) * 1.25 + 0.016 * Math.cos(b), r * Math.sin(a) * 0.8 + 0.016 * Math.sin(b), 0.03 * Math.sin(a * 4) + 0.016 * Math.cos(b + 1)]; }), 0.011, 'blue', { closed: true, seg: 960 }).geometry;
   const sheets = merged(s, [-0.42, -0.27, -0.12, 0.03, 0.18].map((x, i) => { const k = i % 2 ? 1 : -1; return s.sculpt([{ ball: [0, 0, 0], r: [0.028, 0.21, 0.23] }, { limb: [[0, k * 0.12, -0.12], [0, k * 0.12, 0.12]], r: 0.035 }], 'orange', { cell: 0.022, melt: 0.03 }).geometry.translate(x, k * 0.045, 0); }));
-  const makeGuest = () => { // the folds grow later; the coat is a piece of the host's skin
-    const g = s.group(), body = s.mesh(hull, 'orange', { opacity: 0.5, cast: false, rough: 0.3 }), coat = s.capsule(0.38, 0.62, 'water', { rot: [0, 0, Math.PI / 2], opacity: 0.25, cast: false, seg: 36 }), ring = s.mesh(wound, 'blue', { rough: 0.5 }), folds = s.group(s.mesh(sheets, 'orange', { rough: 0.45 }));
-    body.renderOrder = 4; coat.renderOrder = 5; coat.material = coat.material.clone();
-    g.add(body, coat, ring, folds); Object.assign(g, { ring, coat, folds }); root.add(g); return g;
+  const makeGuest = () => { // two skins of its own from the start; the folds grow later; the coat is the host's pocket, which is lost again
+    const g = s.group(), body = s.mesh(hull, 'orange', { opacity: 0.5, cast: false, rough: 0.3 }), outer = s.mesh(hull, 'orange', { opacity: 0.22, cast: false, rough: 0.3 }), coat = s.capsule(0.44, 0.62, 'water', { rot: [0, 0, Math.PI / 2], opacity: 0.25, cast: false, seg: 36 }), ring = s.mesh(wound, 'blue', { rough: 0.5 }), folds = s.group(s.mesh(sheets, 'orange', { rough: 0.45 }));
+    outer.scale.set(1.08, 1.17, 1.17); body.renderOrder = 4; outer.renderOrder = 5; coat.renderOrder = 6; coat.material = coat.material.clone();
+    g.add(body, outer, coat, ring, folds); Object.assign(g, { ring, coat, folds }); root.add(g); return g;
   };
   // Where the seven guests end up inside the cell, and which one each split off from.
   const HOME = [[1.05, 0.45, 0.55, 0.3], [0.7, -1.05, 0.75, -0.6], [-0.95, 0.95, 0.85, 0.7], [-1.25, -0.6, 0.6, 1.3], [0.55, 1.25, -0.55, -0.4], [-0.45, -1.3, -0.4, 0.2], [1.3, -0.3, -0.75, 1.2]], FROM = [0, 0, 0, 1, 0, 1, 2];
@@ -353,7 +353,7 @@ function guestScene(s) {
     middle: () => root.visible && [plans.position.x - 0.3, plans.position.y + 0.3, 0.5],
     skin: () => root.visible && [C[0] + size * 0.3, C[1] - size * 0.9, size * 0.3],
     update(dt, t) {
-      const q = p.time, come = ramp(q, 0.02, 0.3), shut = ramp(q, 0.3, 0.42), grow = ramp(q, 0.45, 0.8), move = ramp(q, 0.72, 0.96);
+      const q = p.time, come = ramp(q, 0.02, 0.3), shut = ramp(q, 0.3, 0.42), grow = ramp(q, 0.45, 0.8), move = ramp(q, 0.72, 0.96), gone = 1 - ramp(q, 0.46, 0.7);
       size = 1.55 + 0.45 * grow;
       const x0 = 3 - come * 2.75, deep = clamp((C[0] + size) - (x0 - 0.72), 0, 2.3) * (1 - shut), a = skin.attributes.position.array;
       for (let i = 0; i < a.length; i += 3) {
@@ -368,7 +368,7 @@ function guestScene(s) {
         if (!i) { at[0].set(x0, C[1], 0); at[0].lerp(inside(0), grow); } else at[i].copy(at[FROM[i]]).lerp(inside(i), k);
         g.position.copy(at[i]); g.position.y += 0.03 * Math.sin(t * 1.3 + i); g.rotation.set(0, i ? HOME[i][3] * k : HOME[0][3] * grow, i ? HOME[i][3] * 0.6 * k : 0);
         g.scale.setScalar((i ? 0.75 : 1 - 0.25 * grow) * (0.4 + 0.6 * k));
-        g.coat.visible = shut > 0.02 || i > 0; g.coat.material.opacity = 0.3 * (i ? 1 : shut); g.ring.scale.setScalar(1.25 - 0.7 * move); g.ring.position.set(0.44 * move, 0, 0.12 * move); g.folds.visible = move > 0.05; g.folds.scale.set(1, Math.max(0.05, move), Math.max(0.05, move));
+        g.coat.visible = shut * gone > 0.02; g.coat.material.opacity = 0.3 * shut * gone; g.ring.scale.setScalar(1.25 - 0.7 * move); g.ring.position.set(0.44 * move, 0, 0.12 * move); g.folds.visible = move > 0.05; g.folds.scale.set(1, Math.max(0.05, move), Math.max(0.05, move));
       });
       cousin.visible = q > 0.93; cousin.position.set(3.1, 0.1 + 0.05 * Math.sin(t), 0); cousin.coat.visible = cousin.folds.visible = false; cousin.ring.scale.setScalar(1.25);
       tails.forEach((r, k) => { const len = k ? 1 : 1 - shut; r.show(len > 0.05); r.set(Array.from({ length: 24 }, (_, i) => [0.6 + i * 0.05 * len, Math.sin(i * 0.5 - t * 9) * 0.006 * i, Math.cos(i * 0.5 - t * 9) * 0.006 * i])); });

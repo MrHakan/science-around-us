@@ -36,13 +36,13 @@ export default {
       title: 'Big and slow, small and fast',
       body: [
         '<p>The turning of the Earth is gentle: one turn a day. It only matters for things that are large and take long, such as storms, ocean currents and the winds of the whole planet.</p>',
-        '<p>Water in a washbasin is gone in half a minute. The Earth has no time to act on it, so the water goes round the way it was already swirling. Tornadoes are in between. They are only a few hundred metres wide and get their spin from the thundercloud above them.</p>',
+        '<p>Water in a washbasin is gone in half a minute. The Earth has no time to act on it, so the water goes round the way it was already swirling. Tornadoes are in between. Most are only some tens to hundreds of metres wide, and they get their spin from the thundercloud above them.</p>',
       ].join(''),
     },
     {
       title: 'What does the damage',
       body: [
-        '<p>Wind is not the greatest killer. Water is. The storm pushes the sea on to the coast in a flood called a <span class="term" data-def="Sea water that a storm pushes on to the coast, sometimes several metres higher than the normal tide.">storm surge</span>, and it drops as much rain in two days as many places get in half a year.</p>',
+        '<p>Wind is not the greatest killer. Water is. The storm pushes the sea on to the coast in a flood called a <span class="term" data-def="Sea water that a storm pushes on to the coast, sometimes several metres higher than the normal tide.">storm surge</span>, and it can drop as much rain in two days as many places get in half a year.</p>',
         '<p>In a warmer climate the air holds more vapour and the sea more heat. Scientists expect more rain from each storm, and a larger share of very strong ones. Whether the total number changes is still uncertain.</p>',
       ].join(''),
     },
@@ -129,7 +129,8 @@ export default {
   sources: [
     { title: '100 Years of Progress in Tropical Cyclone Research', by: 'K. Emanuel', year: 2018, url: 'https://doi.org/10.1175/AMSMONOGRAPHS-D-18-0016.1' },
     { title: 'How Do We Understand the Coriolis Force?', by: 'A. Persson', year: 1998, url: 'https://doi.org/10.1175/1520-0477(1998)079%3C1373:HDWUTC%3E2.0.CO;2' },
-    { title: 'Hurricanes and Climate: The U.S. CLIVAR Working Group on Hurricanes', by: 'K. J. E. Walsh et al.', year: 2015, url: 'https://doi.org/10.1175/BAMS-D-13-00242.1' },
+    { title: 'Tropical Cyclone Structure', by: 'NOAA JetStream', url: 'https://www.noaa.gov/jetstream/tropical/tropical-cyclone-introduction/tropical-cyclone-structure' },
+    { title: 'National Hurricane Center Forecast Verification', by: 'NOAA National Hurricane Center', url: 'https://www.nhc.noaa.gov/verification/verify5.shtml' },
     { title: 'Tropical Cyclones and Climate Change Assessment: Part II: Projected Response to Anthropogenic Warming', by: 'T. Knutson et al.', year: 2020, url: 'https://doi.org/10.1175/BAMS-D-18-0194.1' },
   ],
 };

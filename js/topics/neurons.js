@@ -13,7 +13,7 @@ export default {
       body: [
         '<p>Touch a hot pan and your hand snaps back before you even think. That warning raced along specialised nerve cells called <span class="term" data-def="A nerve cell that carries electrical signals through your brain and body.">neurons</span>.</p>',
         '<p>Each neuron has three main parts. Branching <span class="term" data-def="Short, tree-like branches on a neuron that collect incoming signals from other cells.">dendrites</span> receive incoming signals, and the cell body adds them up. A long cable called an <span class="term" data-def="The long cable-like fibre of a neuron that carries outgoing electrical spikes.">axon</span> carries the outgoing pulse to a junction called a <span class="term" data-def="The tiny junction where one neuron passes a signal to the next cell.">synapse</span>.</p>',
-        '<p>Even at rest, a neuron is charged like a tiny battery. Protein pumps in its membrane push sodium <span class="term" data-def="An atom or molecule that carries an electric charge, such as positively charged sodium or potassium.">ions</span> out and pull potassium ions in. That leaves the inside of the cell about 70 millivolts more negative than the fluid outside — about a twentieth of an AA battery. This baseline voltage of about −70 mV is the <span class="term" data-def="The steady electrical voltage across a neuron’s membrane when it is not firing, about −70 millivolts.">resting potential</span>.</p>',
+        '<p>Even at rest, a neuron is charged like a tiny battery. Protein pumps in its membrane push sodium <span class="term" data-def="An atom or molecule that carries an electric charge, such as positively charged sodium or potassium.">ions</span> out and pull potassium ions in. Some potassium then leaks back out through channels that stay open, and it carries positive charge with it. That leaves the inside of the cell about 70 millivolts more negative than the fluid outside — about a twentieth of an AA battery. This baseline voltage of about −70 mV is the <span class="term" data-def="The steady electrical voltage across a neuron’s membrane when it is not firing, about −70 millivolts.">resting potential</span>.</p>',
       ].join(''),
     },
     {
@@ -44,13 +44,13 @@ export default {
     {
       title: 'How we found out', deeper: true,
       body: [
-        '<p>Most nerve fibres are far too thin to probe easily, so in the late 1940s and 1950s Alan Hodgkin and Andrew Huxley worked on the giant axon of the Atlantic squid — about half a millimetre wide, broad enough to thread a fine silver wire right down its core. By holding the membrane at fixed voltages and measuring the separate sodium and potassium currents, they wrote a set of four differential equations in 1952 that reproduced the action potential from first principles. Together with John Eccles, who worked out how synapses pass signals, they received the 1963 Nobel Prize in Physiology or Medicine.</p>',
+        '<p>Most nerve fibres are far too thin to probe easily, so in the late 1940s and 1950s Alan Hodgkin and Andrew Huxley worked on the giant axon of the Atlantic squid — about half a millimetre wide, broad enough to thread a fine silver wire right down its core. By holding the membrane at fixed voltages and measuring the separate sodium and potassium currents, they wrote a set of four differential equations in 1952. Fitted to those measured currents, the equations reproduced the shape and the speed of the action potential. Together with John Eccles, who worked out how synapses pass signals, they received the 1963 Nobel Prize in Physiology or Medicine.</p>',
       ].join(''),
     },
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>“One nerve cell” solves the classic 1952 equations of Hodgkin and Huxley for a squid’s nerve fibre, cut into 90 short pieces. The spike runs about 450 times slower than in life. Only a few ions are drawn, and far too many of them seem to cross: in a real spike only a tiny share moves. Real myelinated fibres are much faster than this short model shows, up to about 100 metres a second.</p>',
+        '<p>“One nerve cell” solves the classic 1952 equations of Hodgkin and Huxley for a squid’s nerve fibre, cut into 90 short pieces. The spike runs about 450 times slower than in life. Only a few ions are drawn, and far too many of them seem to cross: in a real spike only a tiny share moves. The squid fibre in the lab rests at about −65 millivolts instead of −70. Real myelinated fibres are much faster than this short model shows, up to about 100 metres a second.</p>',
         '<p>In “Reflex” the times are typical values for a grown-up; people differ, and the muscles of shoulder and body take part too. In “Sleeping foot” the numbness and the tingling follow a simple rule of thumb about supply and recovery, not a full model. Numbness that does not go away, or that comes without a cause, belongs in front of a doctor.</p>',
       ].join(''),
     },
@@ -58,7 +58,7 @@ export default {
   everyday: [
     'Local anaesthetics at the dentist block sodium channels so pain neurons cannot cross threshold.',
     'When your foot “falls asleep”, pressure on a nerve and its tiny blood vessels blocks its signals for a while.',
-    'Touching a hot stove triggers a spinal reflex in milliseconds because myelinated nerves carry signals at tens of metres per second.',
+    'Touching a hot stove triggers a spinal reflex in about a tenth of a second because myelinated nerves carry signals at tens of metres per second.',
     'Multiple sclerosis damages the myelin sleeve, slowing or interrupting nerve signals between brain and body.',
   ],
   misconception: {
@@ -116,7 +116,7 @@ export default {
         'Its inside is held about 70 millivolts negative',
       ],
       answer: 2,
-      why: 'Even at rest, protein pumps push sodium out and pull potassium in. That keeps the inside about 70 millivolts more negative than the outside, like a tiny charged battery ready to fire.',
+      why: 'Pumps gather potassium inside the resting cell, and some of it leaks out again. That keeps the inside about 70 millivolts more negative than the outside, like a tiny charged battery.',
     },
   ],
   sources: [

@@ -59,7 +59,7 @@ export default {
   notes: {
     path: { title: 'The Moon’s path', text: 'Half of it lies above the plane of Earth’s orbit (yellow), half below (blue). The tilt is drawn 4 times too steep.' },
     shade: { title: 'The Moon’s shadow', text: 'It always points away from the Sun. Only if it hits the Earth does somebody see an eclipse of the Sun.' },
-    spot: { title: 'The dark spot', text: 'Only inside it is the Sun covered completely. It is at most about 270 km wide and is drawn too large here.' },
+    spot: { title: 'The dark spot', text: 'Only inside it is the Sun covered completely. It is usually less than 270 km wide and is drawn too large here.' },
     sky: { title: 'What you see', text: 'The Sun in the sky, as it looks from the red pin on the Earth.' },
     dark: { title: 'Earth’s shadow', text: 'It always stretches out behind the Earth, much longer than the way to the Moon.' },
     red: { title: 'The Moon from Earth', text: 'Everybody on the night side of the Earth sees the same picture at the same time.' },

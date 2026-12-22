@@ -26,7 +26,7 @@ export default {
       title: 'The direction of the swing',
       body: [
         '<p>Shake a rope up and down, and an upright wave runs along it. Shake it from side to side, and the wave lies level. Light has the same freedom. In sunlight and lamplight all directions are mixed. Light with only one direction is called <span class="term" data-def="Light in which all waves swing in one direction across their path.">polarised</span>.</p>',
-        '<p>Water, glass and wet roads throw back mostly the level part. That is the glare that blinds you. A polarising filter lets only upright swings pass, so it takes the glare away and leaves the rest. Bees and ants can see the direction of the swing with the naked eye. The blue sky is partly polarised, and they use it as a compass.</p>',
+        '<p>Water, wet roads and other level surfaces throw back mostly the level part. That is the glare that blinds you. A polarising filter lets only upright swings pass, so it takes the glare away and leaves the rest. Bees and ants can see the direction of the swing with the naked eye. The blue sky is partly polarised, and they use it as a compass.</p>',
       ].join(''),
     },
     {
@@ -47,14 +47,14 @@ export default {
     {
       title: 'How we found out', deeper: true,
       body: [
-        '<p>Isaac Newton thought that light was a stream of particles, Christiaan Huygens held it for a wave. Around 1801 Thomas Young split a thin sunbeam with a card and saw coloured stripes. In 1818 Augustin Fresnel worked out the wave theory. The judge Siméon Poisson objected: then there would have to be a bright spot in the middle of the shadow of a round disc. François Arago looked, and the spot was there.</p>',
+        '<p>Isaac Newton thought that light was a stream of particles, Christiaan Huygens held it for a wave. In 1803 Thomas Young split a thin sunbeam with a card and saw coloured stripes. In 1818 Augustin Fresnel worked out the wave theory. The judge Siméon Poisson objected: then there would have to be a bright spot in the middle of the shadow of a round disc. François Arago looked, and the spot was there.</p>',
         '<p>In 1808 Étienne-Louis Malus looked through a crystal at the evening sun in a window of the Luxembourg Palace in Paris and discovered that reflected light is polarised. In 1909 Geoffrey Taylor photographed stripes with light so weak that hardly two photons were on their way at once. The exposure took three months.</p>',
       ].join(''),
     },
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>The tank is only ten thousandths of a millimetre long, and real screens stand much further away. The wave is slowed down by a factor of about a million billion. The rings that run from the slits while a photon is under way are a picture of the probability wave. Nobody has ever seen a photon travel.</p>',
+        '<p>The tank is only a hundredth of a millimetre long, and real screens stand much further away. The wave is slowed down by a factor of about a million billion. The rings that run from the slits while a photon is under way are a picture of the probability wave. Nobody has ever seen a photon travel.</p>',
         '<p>The slits are treated as open lines in a perfectly thin plate. The colours of the disc come from the rows only; the pits within a row scatter some light as well. The pond is smooth in the calculation, while real ripples send glare from many angles at once.</p>',
       ].join(''),
     },
@@ -63,7 +63,7 @@ export default {
     'Look at a street lamp through a fine curtain or an umbrella at night: you see a cross of coloured spots.',
     'The security pictures on banknotes and bank cards are fine rows of grooves.',
     'Tilt your head in front of a car display with polarising sunglasses on, and it may go black.',
-    'In many 3D cinemas each eye gets light with its own direction of swing.',
+    'In many 3D cinemas each eye gets its own kind of polarised light.',
   ],
   misconception: {
     wrong: 'Light always travels in straight lines.',

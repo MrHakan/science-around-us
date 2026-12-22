@@ -125,5 +125,6 @@ export default {
     { title: 'University Physics Volume 1, section 9.3: Conservation of Linear Momentum', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-1/pages/9-3-conservation-of-linear-momentum' },
     { title: 'University Physics Volume 1, section 9.2: Impulse and Collisions', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-1/pages/9-2-impulse-and-collisions' },
     { title: 'Rocking Newton’s cradle', by: 'S. Hutzler et al.', year: 2004, url: 'https://doi.org/10.1119/1.1783898' },
+    { title: 'Béla Barényi', by: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/B%C3%A9la_Bar%C3%A9nyi' },
   ],
 };

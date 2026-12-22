@@ -47,7 +47,7 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>In “Two places, one star” the star is drawn thousands of times too near, and the shift in the scene is exaggerated. The angle in the readout and the oval in the telescope are to scale with each other. Real stars also move through space on their own, so in photographs the oval becomes a wavy line.</p>',
+        '<p>In “Two places, one star” the star is drawn a hundred thousand times too near, or even more, and the shift in the scene is exaggerated. The angle in the readout and the oval in the telescope are to scale with each other. Real stars also move through space on their own, so in photographs the oval becomes a wavy line.</p>',
         '<p>In “Light thins out” no light is lost on the way. In space, dust swallows part of it, and astronomers must correct for that.</p>',
         '<p>In “Colour and heat” and “The shelf of stars” each star glows like an ideal hot body, and the colours are a little stronger than our eyes would see. Sizes on the shelf are worked out from colour and light. Betelgeuse and other giants change their brightness, and their values are uncertain by a third or more. The rule for new stars holds for stars in their prime only.</p>',
       ].join(''),
@@ -122,5 +122,6 @@ export default {
     { title: 'Astronomy 2e, section 17.1: The Brightness of Stars', by: 'OpenStax', url: 'https://openstax.org/books/astronomy-2e/pages/17-1-the-brightness-of-stars' },
     { title: 'Astronomy 2e, section 18.4: The H–R Diagram', by: 'OpenStax', url: 'https://openstax.org/books/astronomy-2e/pages/18-4-the-h-r-diagram' },
     { title: 'The Gaia mission', by: 'Gaia Collaboration (T. Prusti et al.)', year: 2016, url: 'https://doi.org/10.1051/0004-6361/201629272' },
+    { title: 'Last starlight for ground-breaking Gaia', by: 'ESA', year: 2025, url: 'https://www.esa.int/Science_Exploration/Space_Science/Gaia/Last_starlight_for_ground-breaking_Gaia' },
   ],
 };

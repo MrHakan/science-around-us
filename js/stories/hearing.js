@@ -54,6 +54,7 @@ export default [
       { title: 'Adding Insult to Injury: Cochlear Nerve Degeneration after “Temporary” Noise-Induced Hearing Loss', by: 'S. G. Kujawa, M. C. Liberman', year: 2009, url: 'https://doi.org/10.1523/JNEUROSCI.2845-09.2009' },
       { title: 'Noise-Induced Hearing Loss', by: 'N. Natarajan et al.', year: 2023, url: 'https://doi.org/10.3390/jcm12062347' },
       { title: 'Deafness and hearing loss: Safe listening', by: 'World Health Organization', url: 'https://www.who.int/news-room/questions-and-answers/item/deafness-and-hearing-loss-safe-listening' },
+      { title: 'Preventing Occupational Hearing Loss: 50 Years of Research and Recommendations from the National Institute for Occupational Safety and Health', by: 'C. L. Themann et al.', year: 2023, url: 'https://doi.org/10.1055/s-0043-1769499' },
     ],
   },
 ];

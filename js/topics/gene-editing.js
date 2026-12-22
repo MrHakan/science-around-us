@@ -11,7 +11,7 @@ export default {
     {
       title: 'A text you can read',
       body: [
-        '<p>Almost every cell in your body holds the same long text. It is written in <span class="term" data-def="The long molecule in your cells that stores the instructions for building and running your body.">DNA</span>, with four chemical letters: A, T, G and C. Printed as a book, it would fill about a million pages.</p>',
+        '<p>Almost every kind of cell in your body holds the same long text. It is written in <span class="term" data-def="The long molecule in your cells that stores the instructions for building and running your body.">DNA</span>, with four chemical letters: A, T, G and C. Printed as a book, it would fill about a million pages.</p>',
         '<p>Parts of this text are <span class="term" data-def="A stretch of DNA that holds the instructions for one part of the body, usually one protein.">genes</span>. Each gene tells the cell how to build something, usually a protein. The complete text is called the <span class="term" data-def="All of the DNA of a living thing, taken together.">genome</span>.</p>',
         '<p>Reading a genome for the first time took more than ten years. Today a machine cuts the DNA into millions of short pieces and reads them all at once. A computer then puts the pieces in order. That takes about a day.</p>',
       ].join(''),
@@ -43,7 +43,7 @@ export default {
     {
       title: 'How we found out', deeper: true,
       body: [
-        '<p>In 1987 Japanese researchers noticed strange repeats in the DNA of a gut bacterium and could not explain them. Francisco Mojica later found the same pattern in many microbes, and in 2005 he and others saw that the pieces between the repeats came from viruses. In 2007 a team at a yoghurt company, led by Rodolphe Barrangou and Philippe Horvath, showed that bacteria become resistant when they gain such a piece.</p>',
+        '<p>In 1987 Japanese researchers noticed strange repeats in the DNA of a gut bacterium and could not explain them. Francisco Mojica later found the same pattern in many microbes, and in 2005 he and others saw that the pieces between the repeats came from viruses. In 2007 a team at a maker of yoghurt cultures, led by Rodolphe Barrangou and Philippe Horvath, showed that bacteria become resistant when they gain such a piece.</p>',
         '<p>In 2012 Emmanuelle Charpentier and Jennifer Doudna, with their teams, turned the system into a tool: Cas9 plus one guide cut any DNA they chose in a test tube. They shared the 2020 Nobel Prize in Chemistry. Within months, in early 2013, the groups of Feng Zhang and George Church edited human cells with it. In 2018 a researcher in China announced the birth of edited babies. Scientists around the world condemned it, and he went to prison.</p>',
       ].join(''),
     },
@@ -124,6 +124,7 @@ export default {
     { title: 'Nobel Prize in Chemistry 2020 — Popular information: Genetic scissors', url: 'https://www.nobelprize.org/prizes/chemistry/2020/popular-information/' },
     { title: 'What are genome editing and CRISPR-Cas9?', by: 'MedlinePlus Genetics', url: 'https://medlineplus.gov/genetics/understanding/genomicresearch/genomeediting/' },
     { title: 'CRISPR/Cas9 in Genome Editing and Beyond', by: 'H. Wang, M. La Russa, L. S. Qi', year: 2016, url: 'https://doi.org/10.1146/annurev-biochem-060815-014607' },
+    { title: 'Structures of Cas9 Endonucleases Reveal RNA-Mediated Conformational Activation', by: 'M. Jinek et al.', year: 2014, url: 'https://doi.org/10.1126/science.1247997' },
     { title: 'OpenStax Biology 2e, ch. 17 — Biotechnology and Genomics', url: 'https://openstax.org/books/biology-2e/pages/17-introduction' },
   ],
 };

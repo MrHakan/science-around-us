@@ -3,7 +3,7 @@ export default [
     slug: 'how-do-muscles-pull',
     q: 'How do muscles pull?',
     path: ['muscles', 'neurons', 'cell-energy'],
-    answer: 'With millions of tiny heads. Inside each muscle fibre, thick strands carry small heads that grip thin strands beside them, swing, let go and grip again. The strands slide past each other and the muscle gets shorter. A nerve gives the start signal, and every swing costs a little fuel.',
+    answer: 'With countless tiny heads. Inside each muscle fibre, thick strands carry small heads that grip thin strands beside them, swing, let go and grip again. The strands slide past each other and the muscle gets shorter. A nerve gives the start signal, and every swing costs a little fuel.',
     steps: [
       { title: 'It only works one way', text: 'When you bend your arm, the biceps gets shorter and thicker and pulls the forearm up. It cannot push it down again. To straighten the arm, the triceps on the other side has to pull.', view: 'home', set: { mode: 'arm', load: 5, back: true, bend: 100 }, ease: 4, hold: 11, memos: [{ at: 'biceps', title: 'Shorter and thicker', text: 'This muscle pulls the forearm up.' }, { at: 'triceps', title: 'Its partner', text: 'Now stretched. It pulls when the arm goes straight.' }] },
       { title: 'A muscle pulls hard', text: 'The biceps grabs the forearm close to the elbow, while the weight sits far out in your hand. So it must pull many times harder than the weight. In return, a small tug moves your hand a long way.', view: 'elbow', set: { bend: 15 }, ease: 3, hold: 11, memos: [{ at: 'elbow', title: 'Close to the joint', text: 'Four centimetres from the elbow, against thirty for the weight.' }] },

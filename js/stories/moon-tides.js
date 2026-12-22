@@ -34,6 +34,7 @@ export default [
     ],
     sources: [
       { title: 'Tidal Locking', by: 'NASA Science', url: 'https://science.nasa.gov/moon/tidal-locking/' },
+      { title: 'Astronomy 2e, section 9.1: General Properties of the Moon', by: 'OpenStax', url: 'https://openstax.org/books/astronomy-2e/pages/9-1-general-properties-of-the-moon' },
       { title: 'Tidal Locking of Habitable Exoplanets', by: 'R. Barnes', year: 2017, url: 'https://arxiv.org/abs/1708.02981' },
       { title: 'Synchronous Locking of Tidally Evolving Satellites', by: 'B. Gladman et al.', year: 1996, url: 'https://doi.org/10.1006/icar.1996.0117' },
       { title: 'Measurement of the Earth’s rotation: 720 BC to AD 2015', by: 'F. R. Stephenson et al.', year: 2016, url: 'https://doi.org/10.1098/rspa.2016.0404' },

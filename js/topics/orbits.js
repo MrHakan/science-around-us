@@ -54,7 +54,7 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>In “A satellite” the pull is that of a perfect ball, and there is no air. In reality the very thin air at 400 kilometres slows the space station, and it has to be pushed up again from time to time. The satellite is drawn about 100,000 times too big. The model runs hundreds of times faster than reality.</p>',
+        '<p>In “A satellite” the pull is that of a perfect ball, and there is no air. In reality the very thin air at 400 kilometres slows the space station, and it has to be pushed up again from time to time. The satellite is drawn about 100,000 times too big. The model runs hundreds of times faster than reality, for the two higher orbits even thousands of times.</p>',
         '<p>In “The Earth’s year” the shape of the path is true, but Sun and Earth are drawn far too big, and the Earth turns too slowly. The dates of the seasons move with the calendar by a day or so.</p>',
         '<p>In “Flight to Mars” both planets move on circles in one plane. The real path of Mars is stretched and slightly tilted, so real flights take between six and ten months. The pull of the planets on the spacecraft is left out, and so are the small corrections on the way: the model counts a pass within four and a half million kilometres as an arrival.</p>',
       ].join(''),
@@ -125,8 +125,8 @@ export default {
     },
   ],
   sources: [
-    { title: 'Astronomy 2e, chapter 3: Thinking Ahead (Orbits and Gravity)', by: 'OpenStax', url: 'https://openstax.org/books/astronomy-2e/pages/3-thinking-ahead' },
-    { title: 'University Physics Volume 1, chapter 13: Gravitation', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-1/pages/13-introduction' },
+    { title: 'Astronomy 2e, section 3.5: Motions of Satellites and Spacecraft', by: 'OpenStax', url: 'https://openstax.org/books/astronomy-2e/pages/3-5-motions-of-satellites-and-spacecraft' },
+    { title: 'University Physics Volume 1, section 13.5: Kepler’s Laws of Planetary Motion', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-1/pages/13-5-keplers-laws-of-planetary-motion' },
     { title: 'Chapter 4: Trajectories (Basics of Space Flight)', by: 'NASA', url: 'https://science.nasa.gov/learn/basics-of-space-flight/chapter4-1/' },
   ],
 };

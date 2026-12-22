@@ -22,7 +22,7 @@ export default {
         '<p>A whistle sounds sharp while a drum sounds deep. That difference is <span class="term" data-def="How high or low a sound seems, set by how many vibrations happen each second.">pitch</span>. It depends on <span class="term" data-def="The number of complete vibrations passing a point every second, measured in hertz.">frequency</span>, the number of vibrations per second, measured in hertz.</p>',
         '<p>Young human ears hear from about 20 hertz up to about 20 000 hertz. The upper limit slowly drops with age. Higher notes pack more squeezed bands into each metre, so their <span class="term" data-def="The distance from one squeezed peak of a wave to the next.">wavelength</span> is shorter.</p>',
         '<p>Loudness depends on how hard the air is pushed and pulled. We measure it on the <span class="term" data-def="A unit for sound level where every ten-unit step means ten times more sound intensity.">decibel</span> scale. Every jump of 10 decibels carries ten times the sound intensity and sounds roughly twice as loud.</p>',
-        '<p>A quiet whisper is about 30 decibels and normal talk is about 60 decibels. Heavy traffic sits near 85 decibels, where long exposure can harm your hearing. A rock concert can reach about 110 decibels.</p>',
+        '<p>A quiet whisper is about 20 to 30 decibels and normal talk is about 60 decibels. A motorbike can reach 85 decibels and more, where long exposure can harm your hearing. A rock concert can reach about 110 decibels.</p>',
       ].join(''),
     },
     {
@@ -122,5 +122,6 @@ export default {
   sources: [
     { title: 'OpenStax University Physics Vol. 1, ch. 17 — Sound', url: 'https://openstax.org/books/university-physics-volume-1/pages/17-introduction' },
     { title: 'NIDCD — How Do We Hear?', url: 'https://www.nidcd.nih.gov/health/how-do-we-hear' },
+    { title: 'NIDCD — Noise-Induced Hearing Loss', url: 'https://www.nidcd.nih.gov/health/noise-induced-hearing-loss' },
   ],
 };

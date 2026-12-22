@@ -29,7 +29,7 @@ export default {
       body: [
         '<p>A small campfire burns gently for hours, while a huge bonfire blazes brightly and races through its wood. Stars behave in a similar way. A star’s mass decides almost everything about its life.</p>',
         '<p>A heavier star has stronger gravity, which squeezes its core much harder and makes fusion run far faster. A star with ten times the Sun’s mass shines thousands of times brighter than the Sun. Because it burns through its fuel so rapidly, it lasts only tens of millions of years, while the Sun will shine for about 10 billion years.</p>',
-        '<p>Tiny red dwarfs do the opposite. They fuse hydrogen so slowly that they can keep glowing for hundreds of billions of years.</p>',
+        '<p>Tiny red dwarfs do the opposite. They fuse hydrogen so slowly that they can keep glowing for hundreds of billions of years, the smallest for thousands of billions.</p>',
       ].join(''),
     },
     {

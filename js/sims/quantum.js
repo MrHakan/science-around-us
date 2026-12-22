@@ -1,6 +1,7 @@
 // Light from single atoms: a glowing gas and its colour lines, the energy stairs of an electron, a torch
 // beside a laser, the inside of a laser, and the electron traps of a glow-in-the-dark star.
-// Line wavelengths: NIST. Hydrogen steps: −13.6 eV / n². Traps: rate = 10¹¹/s · exp(−E / kT).
+// Line wavelengths: NIST. A 1 after a line: it starts from the lowest step, so a cool gas takes it out of white light too. In the
+// other gases such lines are all ultraviolet (H 122, He 58, Ne 74, Hg 254 nm). Hydrogen steps: −13.6 eV / n². Traps: rate = 10¹¹/s · exp(−E / kT).
 import { fmt, clamp, wavelengthToRGB } from '../kit.js';
 import { table } from '../sim/props.js';
 
@@ -8,7 +9,7 @@ const HC = 1239.84, LINES = {
   H: { name: 'Hydrogen', glow: '#e58ab4', lines: [[656.3, 1], [486.1, 0.78], [434, 0.55], [410.2, 0.4]] },
   He: { name: 'Helium', glow: '#f2cd95', lines: [[706.5, 0.45], [667.8, 0.75], [587.6, 1], [501.6, 0.65], [492.2, 0.35], [471.3, 0.4], [447.1, 0.85], [402.6, 0.4]] },
   Ne: { name: 'Neon', glow: '#f0602f', lines: [[703.2, 0.6], [692.9, 0.55], [659.9, 0.5], [650.7, 0.75], [640.2, 1], [633.4, 0.65], [626.6, 0.6], [614.3, 0.75], [609.6, 0.6], [585.2, 0.85], [540.1, 0.35]] },
-  Na: { name: 'Sodium', glow: '#f3a92c', lines: [[616.1, 0.12], [589.6, 0.9], [589, 1], [568.8, 0.15]] },
+  Na: { name: 'Sodium', glow: '#f3a92c', lines: [[616.1, 0.12], [589.6, 0.9, 1], [589, 1, 1], [568.8, 0.15]] },
   Hg: { name: 'Mercury', glow: '#a5cfe0', lines: [[579.1, 0.7], [577, 0.75], [546.1, 1], [435.8, 0.95], [404.7, 0.75]] },
 };
 const STEPS = { H: [1, 2, 3, 4, 5, 6].map((n) => ({ e: 13.6057 * (1 - 1 / n ** 2), y: 4 * (1 - 1 / n ** 2) })), Ne: [{ e: 0, y: 0 }, { e: 16.67, y: 1.9 }, { e: 18.61, y: 3.75 }], Na: [{ e: 0, y: 0 }, { e: 2.104, y: 2 }, { e: 3.617, y: 3.45 }] };
@@ -108,18 +109,18 @@ function tube(s) {
   const beamIn = s.rope(1, '#fffffe', { r: 0.035, cast: false }), beamLamp = s.rope(1, 'sun', { r: 0.05, cast: false }); root.add(beamIn.bodies.mesh, beamIn.joints.mesh, beamLamp.bodies.mesh, beamLamp.joints.mesh); beamIn.bodies.mesh.material = beamIn.joints.mesh.material = new THREE.MeshBasicNodeMaterial(); for (let i = 0; i < 2; i++) { beamIn.bodies.tint(Math.min(i, 0), '#ffffff'); beamIn.joints.tint(i, '#ffffff'); }
   const inTube = () => { const a = rand.range(0, 6.28), r = R * 0.78 * Math.sqrt(rand()); return [rand.range(X0 + 0.4, X1 - 0.4), Y + r * Math.sin(a), r * Math.cos(a)]; };
   const NA = 34, atoms = s.many('ball', NA, 'stone', { r: 0.085 }), A = Array.from({ length: NA }, () => ({ q: new THREE.Vector3(...inTube()), v: new THREE.Vector3(rand.gauss(), rand.gauss(), rand.gauss()).multiplyScalar(0.12), up: 0, f: rand() * 6 })), NE = 16, elec = s.many('ball', NE, 'accent', { r: 0.04, cast: false }), E = Array.from({ length: NE }, () => { const [x, y, z] = inTube(); return { q: new THREE.Vector3(x, y, z), vx: 1 }; });
-  const NP = 60, pho = s.many('ball', NP, 'white', { r: 0.045, cast: false, plain: true }), F = Array.from({ length: NP }, () => ({ q: new THREE.Vector3(0, -99, 0), v: new THREE.Vector3(), life: 0 })); root.add(atoms.mesh, elec.mesh, pho.mesh); let nextP = 0, hue = [], sum = 1, last = new THREE.Vector3(-1.6, Y, 0.3); const rest = s.tone('stone');
+  const NP = 60, pho = s.many('ball', NP, 'white', { r: 0.045, cast: false, plain: true }), F = Array.from({ length: NP }, () => ({ q: new THREE.Vector3(0, -99, 0), v: new THREE.Vector3(), life: 0 })); root.add(atoms.mesh, elec.mesh, pho.mesh); let nextP = 0, live = [], hue = [], sum = 1, last = new THREE.Vector3(-1.6, Y, 0.3); const rest = s.tone('stone');
   const emit = (q, k, dir) => { const f = F[nextP]; f.q.copy(q); f.v.copy(dir ?? new THREE.Vector3(rand.gauss(), rand.gauss(), rand.gauss()).normalize().multiplyScalar(2.4)); f.life = 1.5; pho.tint(nextP, hue[k]); nextP = (nextP + 1) % NP; };
-  const pick = () => { const L = LINES[p.gas].lines; let u = rand() * sum; for (let i = 0; i < L.length; i++) if ((u -= L[i][1]) <= 0) return i; return 0; };
+  const pick = () => { const L = live; let u = rand() * sum; for (let i = 0; i < L.length; i++) if ((u -= L[i][1]) <= 0) return i; return 0; };
   s.anchor('tube', () => root.visible && [-1.7, Y + R * 0.9, 0.2]); s.anchor('hit', () => root.visible && last); s.anchor('prism', () => root.visible && [1.9, Y + 0.6, 0]); s.anchor('lines', () => root.visible && at(LINES[p.gas].lines.reduce((a, b) => (b[1] > a[1] ? b : a))[0]));
   s.label('−', () => root.visible && !p.white && [X0 + 0.42, Y + 0.98, 0], { side: 'top' }); s.label('+', () => root.visible && !p.white && [X1 - 0.42, Y + 0.98, 0], { side: 'top' });
   return {
     root,
     refresh() {
-      board.updateWorldMatrix(true, false); const g = LINES[p.gas]; hue = g.lines.map(([l]) => toneOf(THREE, l)); sum = g.lines.reduce((a, b) => a + b[1], 0); glow.material.color.set(p.white ? '#cfd6d8' : g.glow); glow.material.opacity = p.white ? 0.12 : 0.48; lampBox.visible = p.white; beamLamp.show(p.white); beamLamp.set([[X0 - 0.58, Y, 0], [1.6, Y, 0]]); beamIn.show(!p.white); beamIn.set([[X1 + 0.1, Y, 0], [1.6, Y, 0]]); beamIn.bodies.mesh.material.color.set(g.glow);
-      for (let i = 0; i < N; i++) { const nm = 750 - ((i + 0.5) / N) * 370, k = peak(g.lines, nm, 2.6); bars.tint(i, toneOf(THREE, nm, p.white ? Math.max(0.015, 1 - 1.15 * Math.min(1, k * 1.6)) : Math.max(0.012, Math.min(1, k * 1.15)))); }
+      board.updateWorldMatrix(true, false); const g = LINES[p.gas]; live = p.white ? g.lines.filter((l) => l[2]) : g.lines; hue = live.map(([l]) => toneOf(THREE, l)); sum = live.reduce((a, b) => a + b[1], 0); glow.material.color.set(p.white ? '#cfd6d8' : g.glow); glow.material.opacity = p.white ? 0.12 : 0.48; lampBox.visible = p.white; beamLamp.show(p.white); beamLamp.set([[X0 - 0.58, Y, 0], [1.6, Y, 0]]); beamIn.show(!p.white); beamIn.set([[X1 + 0.1, Y, 0], [1.6, Y, 0]]); beamIn.bodies.mesh.material.color.set(g.glow);
+      for (let i = 0; i < N; i++) { const nm = 750 - ((i + 0.5) / N) * 370, k = peak(live, nm, 2.6); bars.tint(i, toneOf(THREE, nm, p.white ? Math.max(0.015, 1 - 1.15 * Math.min(1, k * 1.6)) : Math.max(0.012, Math.min(1, k * 1.15)))); }
       const list = p.white ? [390, 420, 450, 480, 510, 540, 570, 600, 630, 670, 720] : g.lines.map(([l]) => l); fan.forEach((r, i) => { r.show(i < list.length); if (i < list.length) { r.set([[2.05, Y, -0.1], at(list[i])], p.white ? 0.012 : 0.008 + 0.014 * g.lines[i][1]); r.bodies.mesh.material.color.copy(toneOf(THREE, list[i])); } });
-      A.forEach((a) => { a.up = 0; }); const best = g.lines.reduce((a, b) => (b[1] > a[1] ? b : a))[0]; s.read('a', p.white ? `White light through cool ${g.name.toLowerCase()}` : `${g.name} gas, electricity on`); s.read('b', `Strongest line: ${fmt(best, 0)} nm`); s.read('c', p.white ? 'Dark lines where the gas takes light away' : `${g.lines.length} main lines, dark in between`);
+      A.forEach((a) => { a.up = 0; }); const best = g.lines.reduce((a, b) => (b[1] > a[1] ? b : a))[0]; s.read('a', p.white ? `White light through cool ${g.name.toLowerCase()}` : `${g.name} gas, electricity on`); s.read('b', !p.white ? `Strongest line: ${fmt(best, 0)} nm` : live.length ? `Missing: ${fmt(best, 0)} nm` : 'No visible colour is missing'); s.read('c', !p.white ? `${g.lines.length} main lines, dark in between` : live.length ? 'Dark where the gas takes light away' : 'This cool gas takes only ultraviolet light');
     },
     update(dt, t) {
       A.forEach((a, i) => {
@@ -128,10 +129,10 @@ function tube(s) {
       }); atoms.done();
       E.forEach((e, i) => { if (p.white) { elec.hide(i); return; } e.vx += 3.4 * dt; e.q.x += e.vx * dt; if (e.q.x > X1 - 0.2) { const [, y, z] = inTube(); e.q.set(X0 + 0.2, y, z); e.vx = 0.5; } if (e.vx > 1.7) for (const a of A) if (a.up <= 0 && a.q.distanceToSquared(e.q) < 0.045) { a.up = 0.45; a.k = pick(); e.vx = 0.2; last.copy(a.q); break; } elec.at(i, e.q.x, e.q.y, e.q.z); }); elec.done();
       // Cool gas in white light: atoms catch their own colours and throw them out sideways.
-      if (p.white && rand() < dt * 7) { const a = A[rand.int(0, NA - 1)]; if (a.up <= 0) { a.up = 0.5; a.k = pick(); last.copy(a.q); } }
+      if (p.white && live.length && rand() < dt * 7) { const a = A[rand.int(0, NA - 1)]; if (a.up <= 0) { a.up = 0.5; a.k = pick(); last.copy(a.q); } }
       F.forEach((f, i) => { if (f.life > 0) { f.life -= dt; f.q.addScaledVector(f.v, dt); pho.at(i, f.q.x, f.q.y, f.q.z); } else pho.hide(i); }); pho.done();
     },
-    chart(ctx, w, h, c) { const g = LINES[p.gas].lines; strip(ctx, w, h, c, (nm) => { const k = peak(g, nm, 0.9); return p.white ? 0.95 - Math.min(0.95, k * 2) : k * 1.2; }, p.white ? `White light after passing through ${LINES[p.gas].name.toLowerCase()}` : `Light of ${LINES[p.gas].name.toLowerCase()}, sorted by wavelength`); },
+    chart(ctx, w, h, c) { strip(ctx, w, h, c, (nm) => { const k = peak(live, nm, 0.9); return p.white ? 0.95 - Math.min(0.95, k * 2) : k * 1.2; }, p.white ? `White light after passing through ${LINES[p.gas].name.toLowerCase()}` : `Light of ${LINES[p.gas].name.toLowerCase()}, sorted by wavelength`); },
   };
 }
 

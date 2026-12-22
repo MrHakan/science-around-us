@@ -241,7 +241,7 @@ function bothScene(s) {
       ['guitar', 'flute'].forEach((who, k) => { const mix = mixOf(who);  mix.forEach((v, i) => { const q = k ? v * Math.min(1, first * 1.6) : v * Math.exp(-age * (0.1 + 0.05 * i)), m = bars[k][i], h = Math.max(0.02, q * 1.9); m.scale.y += (h - m.scale.y) * Math.min(1, dt * 14); m.position.y = 0.06 + m.scale.y / 2; mix[i] = q; });
         const pts = []; for (let i = 0; i <= 110; i++) { const u = i / 110; pts.push([(k ? 0.4 : -4.05) + u * 3.7, 0.55 + sum(mix, u * TAU * 3 - ph) * 0.24, WZ]); } lines[k].set(pts); });
       if ((clock += dt) < 0.12) return; clock = 0;
-      s.read('a', '440 Hz on both'); s.read('b', 'A, the note for tuning'); s.read('c', 'string 32 cm, pipe 39 cm'); s.read('d', p.over ? 'different mixtures' : 'switched off'); s.read('e', p.over < 5 ? 'Without overtones the waves look alike' : age < 1 ? 'Guitar: sudden start · flute: soft start' : 'The guitar fades, the flute goes on');
+      s.read('a', '440 Hz on both'); s.read('b', 'A, the note for tuning'); s.read('c', 'string 49 cm, pipe 39 cm'); s.read('d', p.over ? 'different mixtures' : 'switched off'); s.read('e', p.over < 5 ? 'Without overtones the waves look alike' : age < 1 ? 'Guitar: sudden start · flute: soft start' : 'The guitar fades, the flute goes on');
     },
     chart(ctx, w, h, c) {
       ctx.font = `12px ${c.sans}`; const g = mixOf('guitar'), f = mixOf('flute'), draw = (mix, y, col, name) => { const pts = [], top = Math.max(...Array.from({ length: 60 }, (_, i) => Math.abs(sum(mix, (i / 60) * TAU)))); for (let i = 0; i <= 300; i++) pts.push([70 + (i / 300) * (w - 84), y - (sum(mix, (i / 300) * TAU * 4) / top) * h * 0.17]); trace(ctx, pts, col); ctx.fillStyle = col; ctx.fillText(name, 8, y + 4); };

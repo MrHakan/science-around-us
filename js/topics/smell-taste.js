@@ -35,7 +35,7 @@ export default {
       title: 'The maths', deeper: true,
       body: [
         '<p>How often a gate is open follows from the energy it costs to open it: <i>P</i> = 1 / (1 + e<sup><i>G</i>/<i>RT</i></sup>) with <i>G</i> = <i>H</i> − <i>TS</i> − <i>zFV</i>. For the heat gate <i>H</i> is about 150 kilojoules per mole and <i>S</i> about 470 joules per mole and kelvin. Both are huge for a protein. That is why a few degrees make such a difference.</p>',
-        '<p>In the lab the heat gate is open 2 percent of the time at 33 °C, 11 percent at 43 °C and 30 percent at 50 °C. A strong dose of capsaicin makes opening cheaper by 11 kilojoules per mole, and the gate reaches 60 percent at the temperature of the mouth.</p>',
+        '<p>In the lab the heat gate is open 2 percent of the time at 33 °C, 11 percent at 43 °C and 30 percent at 50 °C. A strong dose of capsaicin makes opening cheaper by 11 kilojoules per mole, and the gate is open about two thirds of the time at 35 °C, the temperature of the mouth.</p>',
         '<p>If each of 400 receptor types could only be on or off, there would be 2<sup>400</sup> patterns, a number with 121 digits. Nobody knows how many smells people can really tell apart.</p>',
       ].join(''),
     },
@@ -66,7 +66,7 @@ export default {
   },
   relation: {
     formula: 'flavour = 5 tastes + a pattern over about 400 smell sensors + touch, heat and cold',
-    meaning: 'The brain adds several senses together. Take the smell away and hardly anything is left that tells an apple from an onion.',
+    meaning: 'The brain adds several senses together. Take the smell away and an apple and an onion seem much more alike.',
   },
   tryThis: [
     'In “A bite to eat”, switch on “Blocked nose”. The bars of the tongue stay as they are, but the pattern of the nose collapses.',

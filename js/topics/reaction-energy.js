@@ -116,7 +116,9 @@ export default {
     },
   ],
   sources: [
-    { title: 'OpenStax Chemistry 2e, ch. 5 — Thermochemistry', url: 'https://openstax.org/books/chemistry-2e/pages/5-introduction' },
-    { title: 'OpenStax Chemistry 2e, ch. 7 — Chemical Bonding and Molecular Geometry', url: 'https://openstax.org/books/chemistry-2e/pages/7-introduction' },
+    { title: 'Chemistry 2e, section 5.1: Energy Basics', by: 'OpenStax', url: 'https://openstax.org/books/chemistry-2e/pages/5-1-energy-basics' },
+    { title: 'Chemistry 2e, section 5.2: Calorimetry', by: 'OpenStax', url: 'https://openstax.org/books/chemistry-2e/pages/5-2-calorimetry' },
+    { title: 'Chemistry 2e, section 5.3: Enthalpy', by: 'OpenStax', url: 'https://openstax.org/books/chemistry-2e/pages/5-3-enthalpy' },
+    { title: 'Chemistry 2e, section 7.5: Strengths of Ionic and Covalent Bonds', by: 'OpenStax', url: 'https://openstax.org/books/chemistry-2e/pages/7-5-strengths-of-ionic-and-covalent-bonds' },
   ],
 };

@@ -61,7 +61,7 @@ export default {
     parcel: { title: 'One balloonful of air', text: 'Follow it: it swells and cools on the way up, and is squeezed and warmed on the way down.' },
     all: { title: 'All the water of the cloud', text: 'The box on the left is one kilometre wide. All its water would fit into this one drop, ten metres across.' },
     lift: { title: 'Rising air', text: 'Droplets sink through the air, but the air itself is going up. What counts is which of the two is faster.' },
-    dry: { title: 'Under the table', text: 'The table top is as warm as the air and shines its own infrared light down. The grass below stays warmer and collects much less dew.' },
+    dry: { title: 'Under the table', text: 'The table is much warmer than the clear sky. Its underside shines infrared light down, so the grass below stays warmer and collects much less dew.' },
     grass: { title: 'Grass under the open sky', text: 'It gives its heat away as infrared light and becomes colder than the air. Then water from the air settles on it.' },
   },
   anchors: ['sea', 'rain', 'river', 'far', 'cloud', 'drop', 'big', 'fall', 'dew', 'sky', 'heat'],

@@ -48,7 +48,7 @@ export default {
     {
       title: 'How we found out', deeper: true,
       body: [
-        '<p>In 1678, Christiaan Huygens explained reflection and refraction by picturing every wave front as a row of overlapping circular ripples. A century later, in 1787, Ernst Chladni dusted metal plates with sand and bowed their edges; the sand collected along quiet nodal lines, making wave interference visible. In 1801, Thomas Young shone light through two narrow slits and observed alternating bright and dark interference bands on a screen — the same arrangement as the two dippers in the ripple tank of the lab. Light, too, behaves as a wave.</p><p>In 1842 Christian Doppler claimed that a moving source changes the pitch of its waves. Three years later Buys Ballot tested it in the Netherlands. He let horn players ride past on a train, and trained musicians beside the track heard the note drop.</p>',
+        '<p>In 1678, Christiaan Huygens explained reflection and refraction by picturing every wave front as a row of overlapping circular ripples. A century later, in 1787, Ernst Chladni dusted metal plates with sand and bowed their edges; the sand collected along quiet nodal lines, making wave interference visible. In 1803, Thomas Young held a thin strip of card in a narrow sunbeam. Stripes appeared inside its shadow, where the light from both sides overlapped. When he blocked one side, they vanished. In his lectures, printed in 1807, he described the same test with two small openings: the same arrangement as the two dippers in the ripple tank of the lab. Light, too, behaves as a wave.</p><p>In 1842 Christian Doppler claimed that a moving source changes the pitch of its waves. Three years later Buys Ballot tested it in the Netherlands. He let horn players ride past on a train, and trained musicians beside the track heard the note drop.</p>',
       ].join(''),
     },
     {
@@ -128,5 +128,6 @@ export default {
     { title: 'OpenStax University Physics Vol. 1, ch. 16 — Waves', url: 'https://openstax.org/books/university-physics-volume-1/pages/16-introduction' },
     { title: 'OpenStax University Physics Vol. 1, ch. 17 — Sound', url: 'https://openstax.org/books/university-physics-volume-1/pages/17-introduction' },
     { title: 'OpenStax University Physics Vol. 2, ch. 16 — Electromagnetic Waves', url: 'https://openstax.org/books/university-physics-volume-2/pages/16-introduction' },
+    { title: 'Experiments and calculations relative to physical optics (Bakerian Lecture)', by: 'T. Young', year: 1804, url: 'https://doi.org/10.1098/rstl.1804.0001' },
   ],
 };

@@ -18,7 +18,7 @@ export default {
     {
       title: 'Energy in portions',
       body: [
-        '<p>Around 1900 nobody could explain this simple fact. By the known laws, every hot oven should pour out endless amounts of violet and ultraviolet light. It does not. The riddle was solved by an odd assumption: light energy can only be given and taken in portions.</p>',
+        '<p>Around 1900 nobody could explain exactly how much light of each colour a hot oven gives off. The best formula of the time failed for long infrared waves. The older laws of heat and light do even worse. Taken strictly, they make every hot oven pour out endless amounts of ultraviolet light. It does not. The way out was an odd assumption: light energy can only be given and taken in portions.</p>',
         '<p>Such a portion is now called a <span class="term" data-def="The smallest portion of light of one colour; it is given off and taken in as a whole.">photon</span>. Its size depends on the length of the wave. A photon of violet light carries nearly twice as much energy as one of red light. To give off violet light, matter must gather a large portion in one place. In a lukewarm thing that hardly ever happens.</p>',
         '<p>In daily life we do not notice the portions, because there are so many. A candle sends out more than a billion billion photons every second.</p>',
       ].join(''),
@@ -33,7 +33,7 @@ export default {
     {
       title: 'Portions in skin and cameras',
       body: [
-        '<p>Your skin follows the same rule. Red light warms it, but its photons are too weak to change a molecule. The photons of short-wave <span class="term" data-def="Light with waves shorter than those of violet light; invisible and rich in energy.">ultraviolet</span> light are strong enough. They weld neighbouring building blocks of the DNA together. Cells can mend many of these spots, but too many make the skin red and sore, and over the years some faults remain. They can lead to skin cancer.</p>',
+        '<p>Your skin follows the same rule. Red light warms it, but its photons are too weak to damage the DNA. The photons of short-wave <span class="term" data-def="Light with waves shorter than those of violet light; invisible and rich in energy.">ultraviolet</span> light are strong enough. They weld neighbouring building blocks of the DNA together. Cells can mend many of these spots, but too many make the skin red and sore, and over the years some faults remain. They can lead to skin cancer.</p>',
         '<p>In a camera chip the same effect is useful. Each photon frees one electron in a well of silicon, and the chip counts them. In the dark so few photons arrive that chance becomes visible. This is the grain in night pictures.</p>',
       ].join(''),
     },
@@ -49,7 +49,7 @@ export default {
     {
       title: 'How we found out', deeper: true,
       body: [
-        '<p>In October 1900 Max Planck in Berlin guessed a formula that fitted the measured light of hot ovens perfectly. In December he could derive it, but only by cutting energy into portions. He took this for a calculating trick. In 1905 Albert Einstein took it seriously and used it to explain the photoelectric effect.</p>',
+        '<p>In October 1900 Max Planck in Berlin guessed a formula that fitted the measured light of hot ovens perfectly. New measurements in the infrared had set him to work. Many books say that he wanted to get rid of the endless ultraviolet light, but hardly anybody saw that problem yet. In December he could derive his formula, but only by cutting energy into portions. He took this for a calculating trick. In 1905 Albert Einstein took it seriously and used it to explain the photoelectric effect.</p>',
         '<p>Many doubted him. Robert Millikan spent ten years on experiments to prove Einstein wrong, and in 1916 had to report that the formula was right. Einstein received the Nobel Prize for 1921 for this work and not for relativity. The word photon was made popular in 1926 by the chemist Gilbert Lewis.</p>',
       ].join(''),
     },
@@ -77,7 +77,7 @@ export default {
   },
   tryThis: [
     'Slide the “Temperature” of the iron bar from 300 to 1,700 kelvin. Note where the first red appears and how the curve moves.',
-    'Choose to heat the star and go to 12,000 kelvin. Switch on “What physics expected before 1900” and compare the two curves.',
+    'Choose to heat the star and go to 12,000 kelvin. Switch on “What the older laws predict” and compare the two curves.',
     'Choose “Light knocks out electrons”. Turn the “Brightness” of red light up to 10: nothing. Now shorten the “Wavelength of the light” below 288 nanometres.',
     'Raise the “Braking voltage” until no electron reaches the other plate. It tells you how much energy they had.',
     'Choose “Camera” and lower the “Photons for each pixel”. The picture drowns in grain.',
@@ -112,7 +112,7 @@ export default {
         'Each ultraviolet photon carries more energy than a red one',
       ],
       answer: 2,
-      why: 'A molecule is changed by one photon at a time. A red photon is too weak, no matter how many arrive. An ultraviolet photon is strong enough on its own.',
+      why: 'The DNA in a cell is damaged by one photon at a time. A red photon is too weak for that, no matter how many arrive. An ultraviolet photon is strong enough on its own.',
     },
     {
       q: 'Why is a photo taken in a dark room full of coloured specks?',

@@ -55,7 +55,7 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>The brown gas follows its real balance between pairs and singles, but we show only about a hundred molecules, so the numbers keep wobbling. In a real flask with 10<sup>23</sup> of them you would see no wobble at all. Real gas also splits and pairs up thousands of times faster.</p><p>In the bottle, one second stands for six minutes, and the molecules are drawn far too large. Real drinks lose their gas faster or slower depending on the shape of the glass, on dust and on shaking. A part of the dissolved gas turns into carbonic acid, which we leave out.</p><p>The ammonia plant uses a formula for ideal gases and one typical speed for the catalyst. Real plants pass the gas over several beds of iron with cooling in between, and they make the hydrogen on the spot, mostly from natural gas.</p>',
+        '<p>The brown gas follows its real balance between pairs and singles, but we show only about a hundred molecules, so the numbers keep wobbling. In a real flask with 10<sup>23</sup> of them you would see no wobble at all. Real gas also splits and pairs up hundreds of thousands of times faster.</p><p>In the bottle, one second stands for six minutes, and the molecules are drawn far too large. Real drinks lose their gas faster or slower depending on the shape of the glass, on dust and on shaking. A part of the dissolved gas turns into carbonic acid, which we leave out.</p><p>The ammonia plant uses a formula for ideal gases and one typical speed for the catalyst. Real plants pass the gas over several beds of iron with cooling in between, and they make the hydrogen on the spot, mostly from natural gas.</p>',
       ].join(''),
     },
   ],
@@ -124,7 +124,8 @@ export default {
     },
   ],
   sources: [
-    { title: 'OpenStax Chemistry 2e, ch. 13 — Fundamental Equilibrium Concepts', url: 'https://openstax.org/books/chemistry-2e/pages/13-introduction' },
+    { title: 'Chemistry 2e, section 13.1: Chemical Equilibria', by: 'OpenStax', url: 'https://openstax.org/books/chemistry-2e/pages/13-1-chemical-equilibria' },
+    { title: 'Chemistry 2e, section 13.3: Shifting Equilibria: Le Châtelier’s Principle', by: 'OpenStax', url: 'https://openstax.org/books/chemistry-2e/pages/13-3-shifting-equilibria-le-chateliers-principle' },
     { title: 'Nobel Prize in Chemistry 1918 — Fritz Haber', url: 'https://www.nobelprize.org/prizes/chemistry/1918/haber/facts/' },
     { title: 'NOAA — What is Ocean Acidification?', url: 'https://oceanservice.noaa.gov/facts/acidification.html' },
   ],

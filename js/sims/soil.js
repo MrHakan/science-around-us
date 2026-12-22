@@ -44,7 +44,7 @@ export default {
     springtail: { title: 'A springtail', text: 'One or two millimetres long. It nibbles fungi, and with a fork under its tail it can jump away from danger.' },
     threads: { title: 'Fungal threads', text: 'Ten times thinner than a hair. A teaspoon of good soil can hold a hundred metres of them.' },
     microbe: { title: 'Bacteria', text: 'Each is about a thousandth of a millimetre long. They cover less than a hundredth of the surface of the grains.' },
-    clay: { title: 'Clay', text: 'Its flat grains are a thousand times smaller than sand. Water clings between them so tightly that plants cannot suck all of it out.' },
+    clay: { title: 'Clay', text: 'Its flat grains are hundreds of times smaller than sand. Water clings between them so tightly that plants cannot suck all of it out.' },
     slice: { title: 'One slice of the hillside', text: 'Red: its weight pulls it down the slope. Green: friction and roots can hold it back up to this strength.' },
     grains: { title: 'Between the grains', text: 'Friction works where grain presses on grain. Water in the pores carries part of the load, and the grains lose their grip.' },
   },
@@ -202,7 +202,7 @@ function profile(s) {
 // ---------- a handful, a crumb, a grain ----------
 
 // How many of them live in a handful (about 200 g) of good grassland soil; rounded from the counts in the page's sources.
-const LIVES = [['earthworms', 1], ['mites and springtails', 300], ['roundworms', 6000], ['people on Earth', 8.2e9], ['bacteria', 1e11]];
+const LIVES = [['earthworms', 1], ['mites and springtails', 100], ['roundworms', 6000], ['people on Earth', 8.2e9], ['bacteria', 1e11]];
 
 function life(s) {
   const { p, THREE } = s, root = s.add(s.group()), rand = s.rng(21), hill = noise(s.rng(8)), on = (k, f) => () => root.visible && p.look === k && f(), scenes = { hand: s.group(), crumb: s.group(), grain: s.group() }; root.add(...Object.values(scenes));
@@ -237,7 +237,7 @@ function life(s) {
       if (p.look === 'hand') { const pts = Array.from({ length: 25 }, (_, i) => { const u = i / 24 - 0.5 + 0.06 * Math.sin(t * 0.8), x = -0.12 + u * 1.25, z = 0.6 + 0.2 * Math.sin(u * 7 + t * 0.7), r2 = ((x + 0.03) / 0.88) ** 2 + ((z - 0.42) / 0.92) ** 2; return [x, 1.03 + 0.47 * Math.sqrt(Math.max(0.03, 1 - r2)) + 0.03 * Math.sin(i * 0.9 - t * 2), z]; }); crawler.set(pts); wormAt = pts[15]; }
       if (p.look === 'crumb') { const hop = (t * 0.13) % 1, j = hop > 0.93 ? Math.sin(((hop - 0.93) / 0.07) * Math.PI) : 0; tail.position.set(0.05 + 0.12 * Math.sin(t * 0.4), 2.42 + j * 0.55, 0.25); tail.rotation.set(0, 0.35 + 0.1 * Math.sin(t * 0.5), 0.05 + 0.3 * j); mite.position.x = 2.05 + 0.1 * Math.sin(t * 0.6); const pts = Array.from({ length: 27 }, (_, i) => { const u = i / 26; return [0.2 + u * 1.7, 0.78 + 0.05 * Math.sin(u * 9 - t * 3), 1.36 - 0.25 * u + 0.17 * Math.sin(u * 8.5 - t * 3.2)]; }); eel.set(pts); eelAt = pts[12]; }
       if (p.look === 'grain') { RO.forEach((q, i) => { const a = q.a + 0.25 * Math.sin(t * 1.3 + q.w), x = q.x + 0.03 * Math.sin(t * 2 + q.w), z = q.z + 0.03 * Math.cos(t * 1.7 + q.w); rods.turn(i, x, top(x, z) + q.y + 0.02, z, 1, upright.setFromAxisAngle(Yv, a).multiply(flat)); }); rods.done(); swimmers.forEach((b, i) => { const a = t * (i ? -0.35 : 0.3) + i * 2.4, r = i ? 1.9 : 1.4; b.position.set((i ? 1.6 : -0.6) + Math.cos(a) * r, 1.55 + 0.2 * Math.sin(t + i), 0.9 + Math.sin(a) * r * 0.6); b.rotation.y = -a - (i ? -Math.PI / 2 : Math.PI / 2) + Math.PI * 0; b.swim?.(t * 6); }); const x = -2.0 + 0.25 * Math.sin(t * 0.15), z = 1.45; am.position.set(x, top(x, z), z); am.scale.set(1 + 0.08 * Math.sin(t * 0.9), 1 + 0.06 * Math.sin(t * 1.3 + 1), 1 + 0.08 * Math.cos(t * 0.8)); }
-      if ((clock += dt) < 0.15) return; clock = 0; s.read('a', p.look === 'hand' ? 'A handful: about 200 grams' : p.look === 'crumb' ? 'The whole view: 5 mm wide' : 'The whole view: 0.04 mm wide'); s.read('b', p.look === 'grain' ? 'About 100 billion bacteria in a handful' : p.look === 'crumb' ? 'About 300 mites and springtails in a handful' : 'Thousands of different kinds of bacteria'); s.read('c', 'About 4 km of fungal threads in a handful');
+      if ((clock += dt) < 0.15) return; clock = 0; s.read('a', p.look === 'hand' ? 'A handful: about 200 grams' : p.look === 'crumb' ? 'The whole view: 5 mm wide' : 'The whole view: 0.04 mm wide'); s.read('b', p.look === 'grain' ? 'About 100 billion bacteria in a handful' : p.look === 'crumb' ? 'About 100 mites and springtails in a handful' : 'Thousands of different kinds of bacteria'); s.read('c', 'About 4 km of fungal threads in a handful');
     },
     chart(ctx, w, h, c) { const x0 = 160, k = (w - x0 - 110) / 12, lit = { hand: [0], crumb: [1, 2], grain: [4] }[p.look]; LIVES.forEach(([name, n], i) => { const y = 12 + i * 22, v = Math.max(0.12, Math.log10(n)); label(ctx, name, x0 - 10, y + 12, { color: c.muted, size: 11, align: 'right' }); ctx.fillStyle = i === 3 ? c.muted : lit.includes(i) ? c.accent : c.cold; ctx.globalAlpha = i === 3 ? 0.6 : 1; ctx.fillRect(x0, y, v * k, 15); ctx.globalAlpha = 1; label(ctx, n < 1e4 ? fmt(n) : n < 1e10 ? '8 billion' : '100 billion', x0 + v * k + 8, y + 12, { color: c.muted, size: 11 }); }); label(ctx, 'each step to the right: ten times as many', x0, h - 3, { color: c.muted, size: 10 }); },
   };

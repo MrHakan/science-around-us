@@ -35,7 +35,7 @@ export default {
       title: 'Seasons of wind and rain',
       body: [
         '<p>The belts move with the Sun. In July the rain belt lies north of the equator, in January south of it. Places near its edge have one wet and one dry season.</p>',
-        '<p>In South Asia the shift is extreme. In summer the land becomes much hotter than the ocean, and a damp wind blows inland for months. This is the <span class="term" data-def="A wind that changes its direction with the seasons and brings heavy rain for part of the year.">monsoon</span>. It is a sea breeze the size of a continent.</p>',
+        '<p>In South Asia the shift is extreme. In summer the rain belt moves far north over the land, and a damp wind blows in from the ocean for months. This is the <span class="term" data-def="A wind that changes its direction with the seasons and brings heavy rain for part of the year.">monsoon</span>. It was long seen as a giant sea breeze. But India is hotter in May, before the rain comes, than in July, when it rains most. So hot land alone does not explain it.</p>',
       ].join(''),
     },
     {

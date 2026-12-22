@@ -3,7 +3,7 @@
 import { fmt, clamp, plot, label } from '../kit.js';
 import { globe, latLon, person, table, cup as mug, plane, sun as sunBall, starfield, organ, bed as bedMade, lamp as lampMade, MOLECULES } from '../sim/props.js';
 
-const CITY = { home: { name: 'London', lat: 51.5, lon: -0.1 }, east: { name: 'Tokyo', lat: 35.7, lon: 139.7 }, west: { name: 'New York', lat: 40.7, lon: -74 } };
+const CITY = { home: { name: 'London', lat: 51.5, lon: -0.1 }, east: { name: 'Tokyo', lat: 35.7, lon: 139.7 }, west: { name: 'Los Angeles', lat: 34.1, lon: -118.2 } };
 const hhmm = (h) => { const x = ((h % 24) + 24) % 24, m = Math.round((x % 1) * 60); return `${String(Math.floor(x) + (m === 60 ? 1 : 0)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; };
 // Sleep pressure after Borbély's two-process model: it rises while you are awake and falls while you sleep.
 const WAKE = 7, S0 = 0.25, UP = 18.2, DOWN = 4.2, CUPS = { breakfast: 7.5, lunch: 13, six: 17, three: 20 };

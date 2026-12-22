@@ -45,7 +45,7 @@ export default {
   readouts: { a: 'State', b: 'Measured', c: 'Inside', d: 'Compare' },
   notes: {
     band: { title: 'A rubber band', text: 'It pulls on the big wheel. The weight hangs from the small one, so it moves only a third as far.' },
-    strand: { title: 'One strand', text: 'A chain of thousands of atoms between two bridges. It never lies still.' },
+    strand: { title: 'One strand', text: 'A chain of a few hundred carbon atoms between two bridges. It never lies still.' },
     bottle: { title: 'Polyethylene bottle', text: 'Its wall is half a millimetre thick. Milk and shampoo come in bottles like this.' },
     smoothchain: { title: 'Polyethylene', text: 'Carbon atoms in a row, dressed in hydrogen. The same all the way along.' },
     layers: { title: 'A nappy, cut open', text: 'A sheet that lets liquid through, a soft core with grains of gel, and a waterproof back.' },

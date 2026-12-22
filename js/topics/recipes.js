@@ -48,7 +48,7 @@ export default {
       title: 'What the lab leaves out', deeper: true,
       body: [
         '<p>“Five balloons” assumes vinegar with 5 percent acid at 20 °C and catches all the gas. In a real bottle a little carbon dioxide stays dissolved, so the balloons turn out slightly smaller.</p>',
-        '<p>“Candle under a glass” divides the air into twelve layers. The flame draws air from its own height and sends it to the top. Real currents are wilder, and the exact moment when a flame goes out depends on the wick and on draughts. The limit of 16.5 percent oxygen is a typical measured value.</p>',
+        '<p>“Candle under a glass” divides the air into twelve layers. The flame draws air from its own height and sends it to the top. The steam it makes counts as water from the start. Real currents are wilder, and the exact moment when a flame goes out depends on the wick and on draughts. The limit of 16.5 percent oxygen is our choice: it depends on the candle, and in tests with bad mine air candles went out at about 17 percent.</p>',
         '<p>“Airbag” uses the classic powder, sodium azide, and gas at 25 °C. The real gas is hot at first. The inflator also holds other substances that turn the dangerous sodium metal into harmless glass. The dummy’s head moves by itself, and only the belt and the bag stop the body.</p>',
       ].join(''),
     },
@@ -105,5 +105,6 @@ export default {
     { title: 'Chemistry 2e, section 4.4: Reaction Yields', by: 'OpenStax', url: 'https://openstax.org/books/chemistry-2e/pages/4-4-reaction-yields' },
     { title: 'Chemistry 2e, section 4.3: Reaction Stoichiometry', by: 'OpenStax', url: 'https://openstax.org/books/chemistry-2e/pages/4-3-reaction-stoichiometry' },
     { title: 'A sensor-based study of the candle-under-glass experiment', by: 'P. Frallicciardi et al.', year: 2026, url: 'https://doi.org/10.1088/1361-6404/ae7519' },
+    { title: 'Notes of an Enquiry into the Nature and Physiological Action of Black-Damp', by: 'J. S. Haldane', year: 1895, url: 'https://doi.org/10.1098/rspl.1894.0146' },
   ],
 };

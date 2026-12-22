@@ -13,7 +13,7 @@ export default {
       body: [
         '<p>Every living cell, every drop of petrol and nearly every plastic object around you rests on a skeleton of carbon. Each carbon atom forms four strong chemical bonds. Even better, carbon bonds as easily to other carbon atoms as it does to hydrogen, oxygen or nitrogen.</p>',
         '<p>That single trait creates huge variety. Carbon atoms link into straight chains, branched trees and closed rings. Neighbouring carbons can also join with single, double or triple bonds. Because carbon–carbon bonds hold firm at ordinary temperatures, these skeletons stay together instead of falling apart.</p>',
-        '<p>Chemists call carbon-based substances <span class="term" data-def="A chemical compound built on a skeleton of carbon atoms.">organic</span> compounds. They have catalogued tens of millions of them — far more than for all other elements combined.</p>',
+        '<p>Chemists call carbon-based substances <span class="term" data-def="A chemical compound built on a skeleton of carbon atoms.">organic</span> compounds. They have catalogued well over a hundred million of them — far more than for all other elements combined.</p>',
       ].join(''),
     },
     {
@@ -21,7 +21,7 @@ export default {
       body: [
         '<p>The simplest carbon molecules are <span class="term" data-def="A molecule made of carbon and hydrogen atoms alone, such as natural gas, petrol or candle wax.">hydrocarbons</span>, made of carbon and hydrogen alone. In the <span class="term" data-def="A hydrocarbon where every carbon atom makes four single bonds, forming a simple chain or branch.">alkane</span> family, every carbon makes four single bonds. Even without permanent electric poles, neighbouring chains tug weakly on each other through <span class="term" data-def="Weak temporary attractions between neighbouring molecules when their electron clouds shift together.">dispersion forces</span>.</p>',
         '<p>A tiny one-carbon molecule like methane has almost no surface to grip its neighbours. It boils at −161.5 °C and floats away as natural gas. Lengthen the chain, and neighbouring molecules touch at more spots and cling together harder.</p>',
-        '<p>Propane (three carbons) and butane (four carbons) are gases that turn liquid under modest pressure in camping canisters. Octane (eight carbons, boiling at 125.6 °C) is a liquid in petrol. Chains of twelve to sixteen carbons make kerosene and diesel, and chains of about eighteen or more pack into soft solids like candle wax. Oil refineries split crude oil into these fuels by boiling it in a tall column and collecting each chain length where it cools back to liquid.</p>',
+        '<p>Propane (three carbons) and butane (four carbons) are gases that turn liquid under modest pressure in camping canisters. Octane (eight carbons, boiling at 125.6 °C) is a liquid in petrol. Kerosene and diesel hold chains of about ten to twenty carbons. On their own, chains of about eighteen or more pack into soft solids like candle wax. Oil refineries split crude oil into these fuels by boiling it in a tall column and collecting each chain length where it cools back to liquid.</p>',
       ].join(''),
     },
     {
@@ -43,8 +43,8 @@ export default {
     {
       title: 'How we found out', deeper: true,
       body: [
-        '<p>Into the early nineteenth century, many chemists believed organic compounds could only be made inside living things by a mysterious “vital force”. In 1828 Friedrich Wöhler ended that idea by heating ammonium cyanate — an ordinary inorganic salt — and producing urea, a molecule previously known only from urine.</p>',
-        '<p>Thirty years later, in 1858, August Kekulé and Archibald Scott Couper independently proposed that carbon always forms four bonds and links to itself in chains. In 1865 Kekulé added closed rings to explain the stable six-carbon structure of benzene (C<sub>6</sub>H<sub>6</sub>), laying the foundation for modern structural chemistry.</p>',
+        '<p>Into the early nineteenth century, many chemists believed organic compounds could only be made inside living things by a mysterious “vital force”. In 1828 Friedrich Wöhler shook that idea by heating ammonium cyanate — an ordinary inorganic salt — and producing urea, a molecule previously known only from urine. The idea did not die at once. It faded slowly, as chemists made more and more natural substances in the laboratory.</p>',
+        '<p>In 1858 August Kekulé and Archibald Scott Couper independently proposed that carbon always forms four bonds and links to itself in chains. In 1865 Kekulé added closed rings to explain the stable six-carbon structure of benzene (C<sub>6</sub>H<sub>6</sub>), laying the foundation for modern structural chemistry.</p>',
       ].join(''),
     },
     {
@@ -58,7 +58,7 @@ export default {
   ],
   everyday: [
     'Methane (1 carbon) pipes into kitchen stoves as natural gas; propane (3) and butane (4) fuel camping burners.',
-    'Octane (8 carbons) and similar liquid chains power petrol engines, while longer chains of 12 to 16 carbons make diesel and jet fuel.',
+    'Octane (8 carbons) and similar liquid chains power petrol engines, while longer chains of about 10 to 20 carbons make jet fuel and diesel.',
     'Candle wax is made mainly of long solid alkane chains of 20 or more carbons.',
     'Polyethylene shopping bags are alkane chains stretched to tens of thousands of carbons long.',
   ],
@@ -121,8 +121,9 @@ export default {
     },
   ],
   sources: [
-    { title: 'OpenStax Chemistry 2e, ch. 20 — Organic Chemistry', url: 'https://openstax.org/books/chemistry-2e/pages/20-introduction' },
-    { title: 'OpenStax Chemistry 2e, ch. 7 — Chemical Bonding and Molecular Geometry', url: 'https://openstax.org/books/chemistry-2e/pages/7-introduction' },
-    { title: 'OpenStax Biology 2e, ch. 2 — The Chemical Foundation of Life', url: 'https://openstax.org/books/biology-2e/pages/2-introduction' },
+    { title: 'Chemistry 2e, section 20.1: Hydrocarbons', by: 'OpenStax', url: 'https://openstax.org/books/chemistry-2e/pages/20-1-hydrocarbons' },
+    { title: 'Chemistry 2e, section 7.6: Molecular Structure and Polarity', by: 'OpenStax', url: 'https://openstax.org/books/chemistry-2e/pages/7-6-molecular-structure-and-polarity' },
+    { title: 'Biology 2e, section 2.3: Carbon', by: 'OpenStax', url: 'https://openstax.org/books/biology-2e/pages/2-3-carbon' },
+    { title: 'Wöhler’s ‘Synthetic’ Urea and the Rejection of Vitalism: A Chemical Legend', by: 'D. McKie', year: 1944, url: 'https://doi.org/10.1038/153608a0' },
   ],
 };

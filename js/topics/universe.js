@@ -51,7 +51,8 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>“Growing space” follows the measured history of the expansion: gravity slowed it early on, and dark energy has been speeding it up over the last few billion years. But the galaxies are drawn far too large and spread out evenly. Real galaxies form a web of clusters and threads with great empty regions in between. They also needed time to form. In the first hundreds of millions of years there was only gas.</p>',
+        '<p>“Growing space” follows the measured history of the expansion: gravity slowed it early on, and dark energy has been speeding it up over the last few billion years. But the galaxies are drawn far too large and spread out evenly. Real galaxies form a web of clusters and threads with great empty regions in between. They also needed time to form. For the first hundred million years or so there was only gas. The James Webb telescope has found bright galaxies from only about 300 million years after the start.</p>',
+        '<p>The orange glow at the start is drawn much too late. In reality the gas turned clear after about 400,000 years, and its glow soon became invisible. That is far too early to show on this slider. The dim spots that follow stand for clumps of dark gas.</p>',
         '<p>“The dark sky” draws each star as a patch that you can see. In reality a distant star is an unimaginably small point. The scene also leaves out that stars burn out, and that expansion weakens their light. The map under the picture is not to scale.</p>',
         '<p>Gravity also binds nearby galaxies into groups and clusters. Our Milky Way and Andromeda are actually pulling toward each other right now; cosmic expansion wins out only over much larger distances between galaxy clusters.</p>',
       ].join(''),
@@ -124,8 +125,8 @@ export default {
   sources: [
     { title: 'OpenStax Astronomy 2e, section 26.5 — The Expanding Universe', url: 'https://openstax.org/books/astronomy-2e/pages/26-5-the-expanding-universe' },
     { title: 'OpenStax Astronomy 2e, section 29.1 — The Age of the Universe', url: 'https://openstax.org/books/astronomy-2e/pages/29-1-the-age-of-the-universe' },
-    { title: 'NASA WMAP — How Old is the Universe?', url: 'https://map.gsfc.nasa.gov/universe/uni_age.html' },
-    { title: 'Nobel Prize in Physics 1978 — Cosmic Microwave Background', url: 'https://www.nobelprize.org/prizes/physics/1978/summary/' },
+    { title: 'OpenStax Astronomy 2e, section 29.4 — The Cosmic Microwave Background', url: 'https://openstax.org/books/astronomy-2e/pages/29-4-the-cosmic-microwave-background' },
+    { title: 'E. Di Valentino et al. (2021), In the Realm of the Hubble tension − a Review of Solutions', url: 'https://arxiv.org/abs/2103.01183' },
     { title: 'Nobel Prize in Physics 2011 — The Accelerating Universe', url: 'https://www.nobelprize.org/prizes/physics/2011/summary/' },
   ],
 };

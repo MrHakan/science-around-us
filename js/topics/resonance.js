@@ -33,7 +33,7 @@ export default {
     {
       title: 'When it gets dangerous',
       body: [
-        '<p>In 1831, 74 soldiers marched in step across a hanging bridge at Broughton in England. It began to bounce, a bolt gave way, and the bridge collapsed. British soldiers have broken step on bridges ever since.</p>',
+        '<p>In 1831 a troop of 60 to 74 soldiers (reports differ) marched in step across a hanging bridge at Broughton in England. It began to bounce, a bolt gave way, and the bridge collapsed. British soldiers have broken step on bridges ever since.</p>',
         '<p>Engineers have two ways out. They can choose a natural frequency that nobody will hit. Or they can add <span class="term" data-def="Anything that takes energy out of a swing, for example friction or thick oil.">damping</span>: something that swallows the energy, such as rubber, oil or a heavy ball on ropes. Cars have shock absorbers for this reason.</p>',
       ].join(''),
     },
@@ -127,6 +127,7 @@ export default {
   sources: [
     { title: 'College Physics 2e, section 16.8 — Forced Oscillations and Resonance', url: 'https://openstax.org/books/college-physics-2e/pages/16-8-forced-oscillations-and-resonance' },
     { title: 'University Physics Volume 1, section 15.6 — Forced Oscillations', url: 'https://openstax.org/books/university-physics-volume-1/pages/15-6-forced-oscillations' },
+    { title: 'Vibration serviceability of footbridges under human-induced excitation: a literature review', by: 'S. Živanović, A. Pavic, P. Reynolds', year: 2005, url: 'https://doi.org/10.1016/j.jsv.2004.01.019' },
     { title: 'Adaptive resonance and pumping a swing (Glendinning, 2020)', url: 'https://doi.org/10.1088/1361-6404/ab6a63' },
   ],
 };

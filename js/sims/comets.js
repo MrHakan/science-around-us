@@ -27,8 +27,8 @@ const since = (u) => { // slider → words
   const t = 10 ** u; for (const [name, k] of [['year', SEC.year], ['day', SEC.day], ['hour', SEC.hour], ['minute', 60]]) if (t >= k * 0.95) { const n = t / k; return `${fmt(n, n < 3 ? 1 : 0)} ${name}s later`.replace(/^1\.0 (\w+)s/, '1 $1'); }
   return `${fmt(t, 0)} s later`;
 };
-// Light that reaches the ground and change of temperature on land, after published climate models of the impact winter.
-const lightAt = (u) => (u < 3.2 ? 1 : 1 - 0.99 * smooth(3.4, 4.9, u) + 0.9 * smooth(7.55, 8.6, u));
+// Light that reaches the ground (almost none within a week: Senel et al. 2023) and change of temperature on land (published climate models: 10 to more than 30 °C colder; 15 is shown).
+const lightAt = (u) => (u < 3.2 ? 1 : 1 - 0.99 * smooth(3.4, 5.8, u) + 0.9 * smooth(7.55, 8.6, u));
 const coldAt = (u) => -15 * smooth(4.7, 7.4, u) + 11 * smooth(8, 9, u);
 
 export default {

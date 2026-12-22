@@ -34,7 +34,7 @@ export default {
     {
       title: 'How we saved it',
       body: [
-        '<p>In 1985 British researchers reported the hole. In 1987 countries signed the Montreal Protocol, a treaty to give up the gases that destroy ozone. By now every country has joined. Factories found other gases for fridges and spray cans, and nobody had to do without them.</p>',
+        '<p>In 1985 British researchers reported the hole. In 1987 countries signed the Montreal Protocol, a treaty about the gases that destroy ozone. At first it only asked them to make half as many CFCs. In 1990 they agreed to give them up completely. By now every country has joined. Factories found other gases for fridges and spray cans, and nobody had to do without them.</p>',
         '<p>Healing takes time, because the old gases stay in the air for 50 to 100 years. Since about 2000 the first signs can be measured. If everyone keeps to the treaty, the ozone over Antarctica should be back at the level of 1980 by about 2066. Elsewhere it should happen sooner.</p>',
       ].join(''),
     },
@@ -49,7 +49,7 @@ export default {
       title: 'The numbers', deeper: true,
       body: [
         '<p>If you pressed all the ozone above you into one layer of pure gas at the ground, it would be about 3 millimetres thick. Scientists call this 300 Dobson units. In the hole it can be less than 1 millimetre. Everything below 2.2 millimetres counts as part of the hole.</p>',
-        '<p>From September to October 2006 the hole covered 26.6 million square kilometres on average. That is a record. In 2025 it was 18.7 million. The size changes from year to year with the weather: in 2002 and 2019 the air over Antarctica was unusually warm, and the hole stayed small.</p>',
+        '<p>From September to October 2006 the hole covered 26.6 million square kilometres on average. That is a record. In 2025 it was only 18.7 million, but in 2026 about 25 million again. The size changes from year to year with the weather. In 2002 and 2019 the air high over Antarctica was unusually warm, and the hole stayed small. In 2026 an unusually strong ring of winds kept the cold air together, and the hole grew large.</p>',
         '<p>The two steps of the chlorine reaction are Cl + O<sub>3</sub> → ClO + O<sub>2</sub> and ClO + O → Cl + O<sub>2</sub>. Add them up, and the chlorine drops out: O<sub>3</sub> + O → 2 O<sub>2</sub>.</p>',
       ].join(''),
     },
@@ -66,7 +66,7 @@ export default {
       body: [
         '<p>“The shield” shows the Sun high in the sky and no clouds. When the Sun is low, much less ultraviolet arrives. The minutes to a sunburn are for pale skin and come from a simple calculation. Darker skin takes longer. The molecules are drawn hugely enlarged, and so are the waves of light.</p>',
         '<p>“Chlorine” shows the simplest way in which chlorine destroys ozone. Over Antarctica another one is more important, in which two molecules of chlorine monoxide meet. Bromine takes part as well. In reality a chlorine atom also rests in other molecules for much of the time.</p>',
-        '<p>In “The hole” the sizes up to 2025 are measured by NASA; the value for 1995 is missing, and we filled it in. Shape and colours are a simple model. The future is a smooth line towards the forecast. The world without the treaty follows a computer study from 2009 in its average only. The map of it is our estimate.</p>',
+        '<p>In “The hole” the sizes up to 2026 are measured by NASA; the value for 1995 is missing, and we filled it in. Shape and colours are a simple model. The future is a smooth line from the average of the last ten years to the forecast. Real years will jump up and down around it. The world without the treaty follows a computer study from 2009 in its average only. The map of it is our estimate.</p>',
       ].join(''),
     },
   ],
@@ -136,7 +136,8 @@ export default {
   ],
   sources: [
     { title: 'Twenty Questions and Answers About the Ozone Layer: 2022 Update (NOAA, WMO, UNEP, NASA)', url: 'https://csl.noaa.gov/assessments/ozone/2022/twentyquestions/' },
-    { title: 'NASA Ozone Watch — Ozone hole facts', url: 'https://ozonewatch.gsfc.nasa.gov/facts/hole_SH.html' },
+    { title: 'NOAA, NASA release measurements of 2026 ozone hole (NOAA, 2026)', url: 'https://www.noaa.gov/news-release/noaa-nasa-release-measurements-of-2026-ozone-hole' },
+    { title: 'NASA Ozone Watch — Annual Records', url: 'https://ozonewatch.gsfc.nasa.gov/statistics/annual_data.html' },
     { title: 'Stratospheric ozone: down and up through the anthropocene (Langematz, 2019)', url: 'https://doi.org/10.1007/s40828-019-0082-7' },
     { title: 'Stratospheric ozone, UV radiation, and climate interactions (Bernhard et al., 2023)', url: 'https://doi.org/10.1007/s43630-023-00371-y' },
   ],

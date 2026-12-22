@@ -13,7 +13,7 @@ export default {
       body: [
         '<p>Walk over a carpet, touch a door handle, and a tiny spark jumps. Two things touched, a little charge changed sides, and it wanted to go back. A thundercloud does the same with ice.</p>',
         '<p>A thundercloud is ten kilometres high, and most of it is colder than freezing. Fast rising air holds up lumps of <span class="term" data-def="Soft hail: ice crystals that have gathered frozen droplets until they are crumbly white lumps a few millimetres wide.">soft hail</span>. Tiny ice crystals fly past and bounce off them. The crystals leave with a positive charge, the hail keeps the negative one.</p>',
-        '<p>Then the wind sorts them. Light crystals go to the top, heavy hail stays below. After half an hour there are millions of volts between the parts of the cloud.</p>',
+        '<p>Then the wind sorts them. Light crystals go to the top, heavy hail stays below. After half an hour there can be a hundred million volts between the parts of the cloud.</p>',
       ].join(''),
     },
     {
@@ -119,6 +119,7 @@ export default {
   sources: [
     { title: 'The physics of lightning', by: 'J. R. Dwyer, M. A. Uman', year: 2014, url: 'https://doi.org/10.1016/j.physrep.2013.09.004' },
     { title: 'Severe Weather 101: Lightning Basics', by: 'NOAA National Severe Storms Laboratory', year: 2025, url: 'https://www.nssl.noaa.gov/education/svrwx101/lightning/' },
+    { title: 'What is Lightning?', by: 'US National Weather Service, Melbourne', url: 'https://www.weather.gov/mlb/what_is_lightning' },
     { title: 'On the initiation of lightning in thunderclouds', by: 'A. Chilingarian et al.', year: 2017, url: 'https://doi.org/10.1038/s41598-017-01288-0' },
     { title: 'Lightning Safety Tips and Resources', by: 'US National Weather Service', year: 2024, url: 'https://www.weather.gov/safety/lightning' },
   ],

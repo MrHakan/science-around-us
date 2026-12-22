@@ -61,7 +61,7 @@ export default {
       body: [
         '<p>“Inside” shows thirty lithium ions. A phone battery holds about 10<sup>23</sup>. The real sides are made of countless small grains. Each side is about as thin as a hair, and the whole stack is rolled up or folded many times. The liquid is only hinted at.</p>',
         '<p>“Growing old” mixes different scales. Next to sheets of single atoms, the real crust would be about a hundred sheets thick, and the grain of metal oxide more than ten thousand. The curve is a typical one. Real batteries differ a lot, and near the end of their life some fail quite suddenly. “Often hot and full” stands for many kinds of bad treatment, and here it doubles the losses.</p>',
-        '<p>“In the cold” uses one rule for how the resistance of a small phone battery rises when it cools. Real phones also warm themselves, slow down to save power, and work out the charge partly from the voltage. In the cold they are often wrong.</p>',
+        '<p>“In the cold” uses one rule for how the resistance of a small phone battery rises when it cools, and the phone has to film a video. Many phones hold out to lower temperatures. Real phones also warm themselves, slow down to save power, and work out the charge partly from the voltage. In the cold they are often wrong.</p>',
       ].join(''),
     },
   ],

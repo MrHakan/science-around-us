@@ -39,7 +39,7 @@ export default {
   notes: {
     waist: { title: 'The narrow part', text: 'The same water has to get through here in the same time. So it must hurry.' },
     nozzle: { title: 'Thumb on the hose', text: 'It leaves only a small gap. Less water comes out, but it comes out much faster.' },
-    caliper: { title: 'Brake caliper', text: 'Two pistons squeeze the turning disc between two pads. The oil behind them has the same pressure everywhere.' },
+    caliper: { title: 'Brake caliper', text: 'Two pistons squeeze the turning disc between two pads. The brake fluid behind them has the same pressure everywhere.' },
     stem: { title: 'In the neck of the funnel', text: 'The outermost layer sticks to the glass. Every layer farther in slides a little faster.' },
   },
   anchors: ['tubelow', 'tubehigh', 'slug', 'after', 'jet', 'tap', 'inside', 'pedal', 'master', 'oil', 'disc', 'air', 'honeyfall', 'waterfall', 'molecule', 'wall'],

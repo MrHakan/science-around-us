@@ -50,7 +50,7 @@ export default {
       title: 'What the lab leaves out', deeper: true,
       body: [
         '<p>“Moths on bark” shows 46 moths as a sample of a large population. The strength of selection is set so that the curve roughly follows the counts from the Manchester area; the year-by-year soot is a simple guess. Real peppered moths rest more often on branches than on trunks, never sit this close together, and there are also shades in between.</p>',
-        '<p>“Bacteria” shows a couple of hundred cells instead of billions, and starts with one resistant cell so that you can see it. In a real infection your immune system fights too. “The giant plate” follows the size and the doses of the real experiment, but where and when a mutant appears is drawn by lot, and the colours are only there to tell the families apart.</p>',
+        '<p>“Bacteria” shows a couple of hundred cells instead of billions, and starts with one resistant cell so that you can see it. Its bacteria double in about five hours. Well-fed ones in a dish can do it in half an hour. In a real infection your immune system fights too. “The giant plate” follows the size and the doses of the real experiment, but where and when a mutant appears is drawn by lot, and the colours are only there to tell the families apart.</p>',
         '<p>The lab also follows one trait at a time. Real species face many trade-offs at once, and new species arise only over far longer times.</p>',
       ].join(''),
     },

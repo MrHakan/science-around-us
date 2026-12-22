@@ -20,7 +20,7 @@ export default {
       title: 'Why rising air makes clouds',
       body: [
         '<p>Take a cold drink outside on a humid day and tiny water beads appear on the glass. Warm air can hold more water vapour than cold air — about 7 percent more for every degree Celsius warmer. When damp air touches the cold glass, it cools until it can no longer hold all its vapour.</p>',
-        '<p>Clouds form in much the same way. As air rises into thinner air higher up, it expands and cools by about 10 degrees Celsius for each kilometre it climbs. Once it reaches its <span class="term" data-def="The temperature at which air becomes full of water vapour, so any further cooling turns vapour into liquid droplets.">dew point</span>, the vapour <span class="term" data-def="Changes from invisible water vapour gas into tiny liquid water droplets.">condenses</span> onto microscopic specks of dust and sea salt, forming millions of tiny droplets that we see as a cloud.</p>',
+        '<p>Clouds form in much the same way. As air rises into thinner air higher up, it expands and cools by about 10 degrees Celsius for each kilometre it climbs. Once it reaches its <span class="term" data-def="The temperature at which air becomes full of water vapour, so any further cooling turns vapour into liquid droplets.">dew point</span>, the vapour <span class="term" data-def="Changes from invisible water vapour gas into tiny liquid water droplets.">condenses</span> onto microscopic specks of dust and sea salt, forming countless tiny droplets, about a hundred million in each cubic metre, that we see as a cloud.</p>',
         '<p>Condensing releases heat back into the air. Because of that extra warmth, cloudy rising air cools more slowly — only about 5 to 6 degrees per kilometre instead of 10. That flat level where cooling meets the dew point is why cumulus clouds often have crisp, flat bottoms.</p>',
       ].join(''),
     },
@@ -44,7 +44,7 @@ export default {
       body: [
         '<p><strong>Sea to mountain:</strong> the moving air does not mix with its surroundings, and everything that condenses falls as rain before the far side. In real clouds some droplets survive the peak and evaporate on the way down, and mixing and sunshine also warm the lee side. The cooling rate inside a cloud changes with temperature; the lab uses a fixed 5.5 °C per kilometre. The mountain is steeper than most.</p>',
         '<p><strong>Inside a cloud:</strong> drops are drawn thousands of times too large and far too few. Their falling speeds are calculated from weight and air drag, but anything faster than half a metre per second is shown slowed down. Joining drops grow much faster than in nature, where rain takes about twenty minutes or more to form. Ice is left out.</p>',
-        '<p><strong>Lawn at night:</strong> the grass temperature comes from a balance of infrared light, heat from the air and heat set free by the dew. Wind, warmth from the soil and the water that plants press out of their own leaf tips are left out.</p>',
+        '<p><strong>Lawn at night:</strong> the grass temperature comes from a balance of infrared light, heat from the air and heat set free by the dew. The underside of the table is taken to be as warm as the air. Wind, warmth from the soil and the water that plants press out of their own leaf tips are left out.</p>',
       ].join(''),
     },
   ],
@@ -56,7 +56,7 @@ export default {
   ],
   misconception: {
     wrong: 'Clouds are made of water vapour.',
-    right: 'Water vapour is an invisible gas. Clouds are made of billions of tiny liquid water droplets or ice crystals that formed when vapour cooled and condensed.',
+    right: 'Water vapour is an invisible gas. Clouds are made of countless tiny liquid water droplets or ice crystals that formed when vapour cooled and condensed.',
   },
   relation: {
     formula: 'cloud base ≈ 125 m × (<i>T</i> − <i>T</i><sub>dew</sub>)',
@@ -114,6 +114,7 @@ export default {
   ],
   sources: [
     { title: 'USGS Water Science School — The Water Cycle', url: 'https://www.usgs.gov/special-topics/water-science-school/science/water-cycle' },
+    { title: 'The residence time of water in the atmosphere revisited', by: 'R. van der Ent, O. Tuinenburg', year: 2017, url: 'https://doi.org/10.5194/hess-21-779-2017' },
     { title: 'NOAA JetStream — An Online School for Weather', url: 'https://www.noaa.gov/jetstream' },
     { title: 'Met Office — How Weather Works', url: 'https://www.metoffice.gov.uk/weather/learn-about/weather/how-weather-works' },
     { title: 'NASA Earth Observatory — The Water Cycle', url: 'https://science.nasa.gov/earth/earth-observatory/the-water-cycle/' },

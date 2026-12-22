@@ -13,9 +13,9 @@ export default {
     {
       title: 'What a flower is for',
       body: [
-        `<p>Look into a tulip. In the middle stands the ${term('pistil', 'The part in the middle of a flower: a sticky tip on a neck, with the egg cells in a chamber below.')}, with a sticky tip on top and egg cells in the chamber below. Around it stand the ${term('stamens', 'The parts of a flower that make pollen: thin threads with sacks at the end.')}, thin threads with sacks full of yellow dust. The dust is pollen, and it carries the plant’s sperm cells.</p>`,
+        `<p>Look into a tulip. In the middle stands the ${term('pistil', 'The part in the middle of a flower: a sticky tip on a neck, with the egg cells in a chamber below.')}, with a sticky tip on top and egg cells in the chamber below. Around it stand the ${term('stamens', 'The parts of a flower that make pollen: thin threads with sacks at the end.')}, thin threads with sacks full of yellow dust. The dust is pollen, and it brings the plant’s sperm cells.</p>`,
         '<p>The way from sack to tip is only a few centimetres. Even so, many plants refuse their own pollen. Seeds made with a partner carry a fresh mix of genes, and that pays off when diseases or dry years come. So the pollen has to travel.</p>',
-        '<p>Grasses, wheat, oaks and pines leave it to the wind. They make enormous amounts, and people with hay fever notice. Most other flowering plants hire a carrier.</p>',
+        '<p>Grasses, rye, oaks and pines leave it to the wind. They make enormous amounts, and people with hay fever notice. Most other flowering plants hire a carrier.</p>',
       ].join(''),
     },
     {
@@ -23,7 +23,7 @@ export default {
       body: [
         `<p>Colour and scent are signs that say “food here”. A bee drinks ${term('nectar', 'Sugar water that flowers make to attract insects, birds or bats.')} and collects pollen to feed its young. Some of the dust stays in its hair. At the next flower a few grains rub off on the sticky tip. This is called pollination.</p>`,
         '<p>Each grain then grows a thin tube, right down to an egg cell. Where one arrives, a seed forms. The chamber around the seeds swells and becomes a fruit. An apple with a flat side usually had too few visitors: on that side there are no pips.</p>',
-        '<p>About three quarters of our most important crops give more or better fruit thanks to animals. Wheat, rice and maize do not need them. Without bees we would not starve, but we would miss most fruit, nuts, coffee and chocolate.</p>',
+        '<p>About three quarters of our most important crops give more or better fruit thanks to animals. Wheat, rice and maize do not need them. Without bees, flies and other visitors we would not starve, but we would have far less fruit, nuts, coffee and chocolate.</p>',
       ].join(''),
     },
     {
@@ -51,8 +51,8 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>“Inside a flower” shows a made-up flower with eight egg cells and time running fast. Real tubes need between an hour and several weeks. In true flowers each tube brings two sperm cells: one makes the young plant, the other its food store.</p>',
-        '<p>“Bees and strawberries” uses measured shares: about 53 per cent of the pips are fertilised without help, 67 with wind and 91 with insects. Which pips are missed is invented. The weight comes from the volume of the model, not from a scale.</p>',
+        '<p>“Inside a flower” shows a made-up flower with eight egg cells and time running fast. Real plants usually need a day or two from pollen to egg cell. The fastest take a quarter of an hour, some oaks about a year. In true flowers each tube brings two sperm cells: one makes the young plant, the other its food store.</p>',
+        '<p>“Bees and strawberries” uses measured shares: about 53 per cent of the pips are fertilised without help, 67 with wind and 91 with insects. Which pips are missed is invented. The weights follow another trial: with bees 11 per cent more than with wind alone, and 30 per cent more than without help. The grams are a usual size, not measured.</p>',
         '<p>“A seed wakes up” uses the sum rule with numbers for an invented wild plant. Beans and peas from the shop have no winter lock, because farmers have chosen seeds without one for thousands of years. Some small seeds also need light.</p>',
       ].join(''),
     },

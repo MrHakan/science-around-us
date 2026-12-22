@@ -35,14 +35,14 @@ export default {
       title: 'Why braking takes so much road',
       body: [
         '<p>Brakes take away the same amount of speed every second. A car at 60 needs twice as many seconds to stop as a car at 30. During those seconds it also moves twice as fast on average. Twice the time at twice the speed gives four times the distance.</p>',
-        '<p>Before the brakes even grip, the driver has to react. That takes about a second, and more for someone who looks at a phone. During this second the car rolls on at full speed.</p>',
+        '<p>Before the brakes even grip, the driver has to react. That takes about a second, one and a half if something surprises you, and more for someone who looks at a phone. All this time the car rolls on at full speed.</p>',
       ].join(''),
     },
     {
       title: 'The maths', deeper: true,
       body: [
         '<p>For a steady acceleration <i>a</i>, the speed is <i>v</i> = <i>v</i><sub>0</sub> + <i>at</i>. The distance is the area under that sloping line: <i>x</i> = <i>v</i><sub>0</sub><i>t</i> + ½<i>at</i><sup>2</sup>. Remove the time from both and you get <i>v</i><sup>2</sup> = <i>v</i><sub>0</sub><sup>2</sup> + 2<i>ax</i>.</p>',
-        '<p>A braking car ends with <i>v</i> = 0, so its braking distance is <i>v</i><sub>0</sub><sup>2</sup>/(2<i>a</i>). At 30 km/h (8.3 m/s) and 7 m/s² this is 5.0 m, at 60 km/h it is 19.8 m. Add <i>v</i><sub>0</sub> times the reaction time for the whole stopping distance: 13 m and 37 m.</p>',
+        '<p>A braking car ends with <i>v</i> = 0, so its braking distance is <i>v</i><sub>0</sub><sup>2</sup>/(2<i>a</i>). At 30 km/h (8.3 m/s) and 7 m/s² this is 5.0 m, at 60 km/h it is 19.8 m. Add <i>v</i><sub>0</sub> times a reaction time of one second for the whole stopping distance: 13 m and 37 m.</p>',
         '<p>In the language of calculus, speed is the derivative of the position, acceleration is the derivative of the speed, and the areas are integrals.</p>',
       ].join(''),
     },
@@ -114,6 +114,7 @@ export default {
     { title: 'Physics, section 2.3: Position vs. Time Graphs', by: 'OpenStax', url: 'https://openstax.org/books/physics/pages/2-3-position-vs-time-graphs' },
     { title: 'Physics, section 2.4: Velocity vs. Time Graphs', by: 'OpenStax', url: 'https://openstax.org/books/physics/pages/2-4-velocity-vs-time-graphs' },
     { title: 'College Physics 2e, section 2.5: Motion Equations for Constant Acceleration in One Dimension', by: 'OpenStax', url: 'https://openstax.org/books/college-physics-2e/pages/2-5-motion-equations-for-constant-acceleration-in-one-dimension' },
+    { title: '“How Long Does It Take to Stop?” Methodological Analysis of Driver Perception-Brake Times', by: 'M. Green', year: 2000, url: 'https://doi.org/10.1207/sthf0203_1' },
     { title: 'Effects of average speed enforcement on speed compliance and crashes: A review of the literature', by: 'D. W. Soole et al.', year: 2013, url: 'https://doi.org/10.1016/j.aap.2013.01.018' },
   ],
 };

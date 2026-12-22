@@ -11,7 +11,7 @@ export default {
     {
       title: 'A brain is a web that rewires itself',
       body: [
-        '<p>Your brain holds about 86 billion nerve cells. Each one is linked to thousands of others through tiny contact points called <span class="term" data-def="The contact point where one nerve cell passes its signal to the next, across a very narrow gap.">synapses</span>. A signal that arrives there releases a messenger substance, and the next cell picks it up.</p>',
+        '<p>Your brain holds about 86 billion nerve cells. Many of them are linked to thousands of others through tiny contact points called <span class="term" data-def="The contact point where one nerve cell passes its signal to the next, across a very narrow gap.">synapses</span>. A signal that arrives there releases a messenger substance, and the next cell picks it up.</p>',
         '<p>These contact points are not fixed. When two cells are often active at the same moment, the link between them gets stronger. The receiving side builds in more landing sites for the messenger, and the contact point grows. Links that are hardly used get weaker or disappear.</p>',
         '<p>No single cell holds the word “apple” or the way to ride a bicycle. A memory is a pattern of links, spread over many cells. To remember is to make the same pattern light up again.</p>',
       ].join(''),
@@ -58,7 +58,7 @@ export default {
       body: [
         '<p>In “Practice” 22 cells learn a task with four answers, by a simple rule of trial and error. The learning is real: nothing about the right keys is written in beforehand. But a real skill involves millions of cells in several parts of the brain, and also muscles and senses.</p>',
         '<p>“One connection” shows a growing contact point with one kind of landing site, and lets it fade far faster than in life.</p>',
-        '<p>“Forgetting” uses a typical curve for loosely connected facts. How much you keep depends on the material, on how well you learned it and on what you already know. Meaningful things last far longer than lists. How large the gain from spreading and testing is also varies between studies.</p>',
+        '<p>“Forgetting” uses a typical curve for loosely connected facts. How much you keep depends on the material, on how well you learned it and on what you already know. Meaningful things last far longer than lists. How large the gain from spreading and testing is also varies between studies; the lab shows a large one.</p>',
       ].join(''),
     },
   ],

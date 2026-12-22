@@ -41,7 +41,7 @@ export default {
   notes: {
     marked: { title: 'No leader', text: 'Every bird follows the same simple rules and only looks at a few birds next to it.' },
     slow: { title: 'The slowest car', text: 'Red cars stand still or crawl. In a jam the red patch moves against the traffic.' },
-    glow: { title: 'A cold light', text: 'A chemical reaction in the abdomen makes this light, with almost no heat.' },
+    glow: { title: 'A cold light', text: 'This light comes from a chemical reaction in the abdomen, not from something hot.' },
   },
   anchors: ['flock', 'first', 'falcon', 'helper', 'front', 'crowd', 'female', 'edge'],
 

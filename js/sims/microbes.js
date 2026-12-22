@@ -32,7 +32,7 @@ export default {
   notes: {
     one: { title: 'A bacterium', text: 'A complete living thing in a single cell. When it has grown to twice its length, it splits in two.' },
     place: { title: 'Food all around', text: 'Bacteria soak up food through their skin. They grow fast until food, room or warmth runs out.' },
-    casein: { title: 'A ball of milk protein', text: 'Billions of these float in every drop. They scatter light, and that is why milk is white.' },
+    casein: { title: 'A ball of milk protein', text: 'Thousands of billions of these float in every drop. They scatter light, and that is why milk is white.' },
     gut: { title: 'The large intestine', text: 'Nearly all of your bacteria live here. Skin and mouth hold far fewer.' },
   },
   anchors: ['starter', 'acid', 'jar', 'net', 'human', 'bugs', 'red'],

@@ -1,5 +1,5 @@
 // Wind. Three scenes: a coast whose air is set in motion by warm land and cool sea (the flow is computed on a grid), the
-// globe with its great wind cells for a turning and a still Earth, and the journey of one cubic metre of air from the
+// globe with its great wind cells for a turning and a still Earth, and the journey of one kilogram of air from the
 // rainforest to the desert, with the water it holds and the water it could hold.
 import { fmt, clamp, plot, label } from '../kit.js';
 import { globe, tree, house, sailboat, person, cloud, latLon } from '../sim/props.js';
@@ -40,7 +40,7 @@ export default {
     cells: { title: 'A wind cell', text: 'Air rises where the red arrows are, flows away high up, sinks at the blue arrows and returns along the ground. The height is drawn far too large.' },
     trades: { title: 'Trade winds', text: 'Steady winds towards the equator. The turning of the Earth bends them, so they come from the east.' },
     sahara: { title: 'The Sahara', text: 'It lies under the sinking air at about 25 degrees north. Arabia, Australia and the Kalahari lie in the same two belts.' },
-    parcel: { title: 'One cubic metre of air', text: 'Follow the bright ball. The glass in front shows its water.' },
+    parcel: { title: 'One kilogram of air', text: 'Follow the bright ball. The glass in front shows its water.' },
     jar: { title: 'Water in the air', text: 'The height of the glass shows how much water vapour the air could hold; the blue part is what it has. Warm air can hold far more.' },
     dunes: { title: 'Desert', text: 'Sinking air gets warmer, so clouds dissolve. The Sun shines on nearly every day of the year.' },
   },
@@ -223,7 +223,7 @@ const ES = (T) => 6.112 * Math.exp((17.67 * T) / (T + 243.5)), PRES = (z) => 101
 function journey(damp) {
   const out = []; let T = 28, q = (HOLD(28, 0) * damp) / 100; const add = (x, z) => out.push([x, z, T, q, HOLD(T, z)]);
   for (let i = 0; i < 24; i++) add(-3.6 + 0.2 * Math.sin(i), 0.05 + i * 0.002);
-  for (let i = 1; i <= 60; i++) { const z = i * 0.25, dz = 0.25, qs = HOLD(T, z); if (q < qs) T -= 9.8 * dz; else { const Tk = T + 273.15, r = qs / 1000; T -= ((9.81 * (1 + (2.501e6 * r) / (287 * Tk))) / (1004 + (2.501e6 ** 2 * r * 0.622) / (287 * Tk * Tk))) * 1000 * dz; q = Math.min(q, HOLD(T, z)); } add(-3.6 + 0.35 * smooth(8, 15, z), z); }
+  for (let i = 1; i <= 60; i++) { const z = i * 0.25; for (let k = 4; k >= 0; k--) { const h = z - k * 0.05; if (q < HOLD(T - 0.49, h)) T -= 0.49; else { const Tk = T + 273.15, r = HOLD(T, h) / 1000; T -= ((9.81 * (1 + (2.501e6 * r) / (287 * Tk))) / (1004 + (2.501e6 ** 2 * r * 0.622) / (287 * Tk * Tk))) * 50; q = Math.min(q, HOLD(T, h)); } } T = Math.max(T, -76); add(-3.6 + 0.35 * smooth(8, 15, z), z); } // never colder than the air round it up there
   for (let i = 1; i <= 36; i++) { const u = i / 36; T -= 0.12; q = Math.min(q, HOLD(T, 15)); add(-3.25 + 5.9 * u, 15 + 0.4 * Math.sin(u * Math.PI)); }
   // Sinking: squeezed air warms by 9.8 °C per km, but it sinks for weeks and gives part of this heat off to space. A little damp air mixes in.
   const T1 = T; for (let i = 1; i <= 50; i++) { const u = i / 50, z = 15 * (1 - u) + 0.05 * u; T = T1 + (36 - T1) * u ** 0.92; q = Math.max(q, 4.2 * smooth(6.5, 0, z) ** 2.2); add(2.65 + 0.55 * u, z); }

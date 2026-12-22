@@ -20,7 +20,7 @@ export default {
       title: 'Forces have messengers',
       body: [
         '<p>Two magnets push each other without touching. How does one know about the other? In the picture of modern physics, they exchange particles. For electricity and magnetism the messenger is the particle of light, the photon.</p>',
-        '<p>The messengers inside a proton are called <span class="term" data-def="Particles that carry the strong force and hold quarks together.">gluons</span>, and their name fits. They hold the quarks so firmly that nobody has ever pulled one out. Two further messengers, W and Z, let particles change into each other. The Sun could not shine without them.</p>',
+        '<p>The messengers inside a proton are called <span class="term" data-def="Particles that carry the strong force and hold quarks together.">gluons</span>, and their name fits. They hold the quarks so firmly that nobody has ever pulled one out. Two further messengers, W and Z, carry the weak force. The W can turn one kind of particle into another, and without it the Sun could not shine.</p>',
         '<p>Then there is the Higgs boson. It belongs to a field that fills all of space. Particles that feel this field have mass, and those that do not, such as light, have none.</p>',
       ].join(''),
     },
@@ -42,7 +42,7 @@ export default {
       title: 'How we found out', deeper: true,
       body: [
         '<p>In 1897 J. J. Thomson found the electron. In 1912 Victor Hess went up in a balloon and measured that radiation grows with height, so it had to come from space. In such cosmic rays, Carl Anderson discovered antimatter in 1932 and the muon in 1936. “Who ordered that?” asked the physicist Isidor Rabi.</p>',
-        '<p>By 1960 there were more than a hundred kinds of particles, a zoo without order. Murray Gell-Mann and George Zweig brought order in 1964 with the idea of quarks. Four years later, electrons were shot at protons in California and bounced off something small and hard inside.</p>',
+        '<p>By the early 1960s there were dozens of kinds of particles, a zoo without order. Murray Gell-Mann and George Zweig brought order in 1964 with the idea of quarks. Four years later, electrons were shot at protons in California and bounced off something small and hard inside.</p>',
         '<p>The Higgs boson was predicted in 1964 and found in 2012. Even so the list cannot be complete. It says nothing about gravity or about the dark matter that holds galaxies together.</p>',
       ].join(''),
     },

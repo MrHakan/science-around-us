@@ -42,7 +42,7 @@ export default {
       body: [
         '<p>People have used wind and water for more than a thousand years to grind grain. In 1888 Charles Brush built a windmill in Ohio that charged the batteries of his house. In the 1890s Poul la Cour in Denmark tested blades in a wind tunnel and found that a few fast ones beat many slow ones.</p>',
         '<p>Three people worked out the limit for wind turbines at almost the same time: Frederick Lanchester in England, Nikolai Joukowsky in Russia and Albert Betz in Germany. Betz published it in 1920, and the name stuck.</p>',
-        '<p>The first pumped lakes were built in the Alps around 1900. Today most of the electricity that is stored in the world is still stored as lifted water, though batteries are catching up quickly.</p>',
+        '<p>The first pumped lakes were built in the Alps around 1900. Such lakes still hold far more energy than all the large batteries of the world together. In power, however, the batteries overtook them in 2025.</p>',
       ].join(''),
     },
     {
@@ -105,6 +105,7 @@ export default {
     { title: 'Wind Turbine Power: The Betz Limit and Beyond', by: 'M. Huleihil, G. Mazor', year: 2012, url: 'https://doi.org/10.5772/52580' },
     { title: 'How Do Wind Turbines Work?', by: 'US Department of Energy', url: 'https://www.energy.gov/eere/wind/how-do-wind-turbines-work' },
     { title: 'A Review of Pumped Hydro Storage Systems', by: 'N. C. Papadakis et al.', year: 2023, url: 'https://doi.org/10.3390/en16114516' },
-    { title: '100% renewable energy with pumped-hydro-energy storage in Nepal', by: 'S. P. Lohani, A. Blakers', year: 2021, url: 'https://doi.org/10.1093/ce/zkab011' },
+    { title: 'Global BESS capacity tops 250 GW, overtaking pumped hydro for first time', by: 'M. Maisch, pv magazine', year: 2026, url: 'https://www.pv-magazine.com/2026/02/05/global-bess-capacity-tops-250-gw-overtaking-pumped-hydro-for-first-time/' },
+    { title: 'Life cycle assessment of onshore and offshore wind energy-from theory to application', by: 'A. Bonou et al.', year: 2016, url: 'https://doi.org/10.1016/j.apenergy.2016.07.058' },
   ],
 };

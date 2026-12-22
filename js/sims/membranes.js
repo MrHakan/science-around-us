@@ -161,7 +161,7 @@ function blood(s) {
 
 // ---------- 3. a litre of seawater ----------
 
-const MAXURINE = 23; // grams of salt that human kidneys can pack into one litre, at the very most
+const MAXURINE = 23; // grams of salt that human kidneys can pack into one litre: the usual limit of 400 mmol
 
 function drink(s) {
   const { p } = s, root = s.add(s.group()), rand = s.rng(8), K = 1.45, R = 0.72;
@@ -181,7 +181,7 @@ function drink(s) {
       C.forEach((c, i) => { const y = (c.f + 0.02 * Math.sin(t + c.w)) * 0.86 + 0.07, x = c.r * Math.cos(c.a + t * 0.15), z = c.r * Math.sin(c.a + t * 0.15); q.setFromEuler(new s.THREE.Euler(c.w + t * 0.3, c.w * 2, t * 0.2)); if (i < n) { cubes.turn(i, -2.35 + x, 0.06 + y * K, z, 1, q); if (need > 0.05) cubes.turn(35 + i, 2.35 + x, 0.06 + y * need * K, z, 1, q); else cubes.hide(35 + i); } else { cubes.hide(i); cubes.hide(35 + i); } }); cubes.done();
       who.joints.body.scale.z = 1 + 0.015 * Math.sin(t * 1.6);
     },
-    read() { const g = goal(), net = 1 - g; s.read('a', `${fmt(p.drink * 10, 0)} grams in the litre you drink`); s.read('b', `At least ${fmt(g, 1)} litres of urine to carry it out`); s.read('c', Math.abs(net) < 0.04 ? 'You gain nothing' : net > 0 ? `You keep up to ${fmt(net, 1)} litres` : `Your body loses ${fmt(-net, 1)} litres`); },
+    read() { const g = goal(), net = 1 - g; s.read('a', `${fmt(p.drink * 10, 0)} grams in the litre you drink`); s.read('b', `${g < 0.05 ? 'Hardly any' : `About ${fmt(g, 1)} litres of`} urine to carry it out`); s.read('c', Math.abs(net) < 0.04 ? 'You gain nothing' : net > 0 ? `You keep up to ${fmt(net, 1)} litres` : `Your body loses ${fmt(-net, 1)} litres`); },
   };
 }
 

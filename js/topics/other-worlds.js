@@ -26,7 +26,7 @@ export default {
       title: 'Mars: a river without water',
       body: [
         '<p>Mars has dry valleys with side valleys, like rivers seen from a plane. In Jezero crater one of them ends in a <span class="term" data-def="Land that a river builds from sand and mud where it flows into a lake or a sea.">delta</span>. A rover drives there today and finds layers of mud and round pebbles. So water ran here for a long time, more than three and a half billion years ago.</p>',
-        '<p>Then the air grew thin. Mars is only half as wide as the Earth and has lost its magnetic shield. Today there is ice at the poles and in the ground, but no lake could last.</p>',
+        '<p>Then the air grew thin. Mars is only half as wide as the Earth and pulls weakly, so most of its air escaped into space. How much its lost magnetic shield mattered is still debated. Today there is ice at the poles and in the ground, but no lake could last.</p>',
       ].join(''),
     },
     {
@@ -39,7 +39,7 @@ export default {
     {
       title: 'How we found out', deeper: true,
       body: [
-        '<p>Until 1960 many people imagined swamps under the clouds of Venus. Then radio telescopes picked up far more heat than expected, and the Soviet Venera landers measured it on the spot. Venera 13 worked for 127 minutes in 1982.</p>',
+        '<p>Until the late 1950s many people imagined swamps under the clouds of Venus. Then radio telescopes picked up far more heat than expected, and later the Soviet Venera landers measured it on the spot. Venera 13 worked for 127 minutes in 1982.</p>',
         '<p>In 1859 James Clerk Maxwell proved with mathematics that the rings of Saturn can be neither solid nor liquid. In 1895 James Keeler measured their speeds from the colours of their light: the inner parts move faster, as single pieces must. From 2004 to 2017 the probe Cassini circled Saturn. At the end it flew between the rings and the planet, which made it possible to weigh the rings: about two fifths of the mass of the small moon Mimas. In 2005 its lander Huygens stood on Titan, among round pebbles of ice.</p>',
       ].join(''),
     },
@@ -60,7 +60,7 @@ export default {
   ],
   misconception: {
     wrong: 'The nearer a planet is to the Sun, the hotter it is.',
-    right: 'Distance is only one part. Venus is hotter than Mercury although it gets a quarter of the sunlight, because its thick air holds the heat back.',
+    right: 'Distance is only one part. Venus is hotter than Mercury although it gets little more than a quarter of the sunlight, because its thick air holds the heat back.',
   },
   relation: {
     formula: '<i>T</i><sup>4</sup> = <i>T</i><sub>0</sub><sup>4</sup> (1 + ¾ <i>D</i>)',
@@ -117,9 +117,10 @@ export default {
     },
   ],
   sources: [
-    { title: 'Astronomy 2e, chapter 10: Thinking Ahead (Earthlike Planets: Venus and Mars)', by: 'OpenStax', url: 'https://openstax.org/books/astronomy-2e/pages/10-thinking-ahead' },
+    { title: 'Astronomy 2e, section 10.3: The Massive Atmosphere of Venus', by: 'OpenStax', url: 'https://openstax.org/books/astronomy-2e/pages/10-3-the-massive-atmosphere-of-venus' },
     { title: 'Astronomy 2e, section 12.5: Planetary Rings (and Enceladus)', by: 'OpenStax', url: 'https://openstax.org/books/astronomy-2e/pages/12-5-planetary-rings-and-enceladus' },
     { title: 'Perseverance rover reveals an ancient delta-lake system and flood deposits at Jezero crater, Mars', by: 'N. Mangold et al.', year: 2021, url: 'https://doi.org/10.1126/science.abl4051' },
     { title: 'Planetary Fact Sheet – Metric', by: 'NASA', url: 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/' },
+    { title: 'Measurement and implications of Saturn’s gravity field and ring mass', by: 'L. Iess et al.', year: 2019, url: 'https://doi.org/10.1126/science.aat2965' },
   ],
 };

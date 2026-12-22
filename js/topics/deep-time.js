@@ -33,7 +33,7 @@ export default {
     {
       title: 'How old is the Earth itself?',
       body: [
-        '<p>The Earth keeps melting and remaking its own rock. So its first crust is gone. The oldest rocks that we know are 4.03 billion years old, single zircons from Australia 4.4 billion. The Earth must be older than that.</p>',
+        '<p>The Earth keeps melting and remaking its own rock. So its first crust is gone. The oldest rocks with a widely accepted date are 4.03 billion years old. Some in Quebec may be 4.16 billion years old, but that is still debated. Single zircons from Australia are 4.4 billion years old. The Earth must be older than that.</p>',
         '<p>Help comes from space. Meteorites are left over from the time when the planets formed, and most were never melted again. Their oldest grains formed 4.567 billion years ago, wherever they are found. The Earth came together in the tens of millions of years after that.</p>',
       ].join(''),
     },
@@ -47,7 +47,7 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>In “One year” each event has its day, but many of these dates are uncertain. Some researchers see traces of life in even older rocks, which would move it to February. The cell nucleus may be some hundred million years older or younger. Only a few of countless events are shown, and the models are not to scale with each other.</p>',
+        '<p>In “One year” each event has its day, but many of these dates are uncertain. Some researchers see traces of life in even older rocks, which would move it to February. The cell nucleus may be some hundred million years older or younger. The Moon may have formed up to two weeks later on this calendar. Whether our forefathers walked upright seven million years ago is disputed, and some researchers doubt the date of the oldest stone tools. Only a few of countless events are shown, and the models are not to scale with each other.</p>',
         '<p>In “A clock in a crystal” 340 atoms stand for billions. In reality only about one atom in ten thousand is uranium, and it passes through a chain of other atoms before it becomes lead. The crystal is shown many hundred times larger than it is, its atoms many million times. In meteorites other grains than zircon are measured, with the same clock. When lead leaks out, real crystals lose it at some moment in their history, not evenly.</p>',
         '<p>In “Layers of rock” a cliff with all these layers is made up. Such complete piles are very rare, and in most places large parts are missing.</p>',
       ].join(''),
@@ -121,6 +121,7 @@ export default {
     { title: 'Radiometric dating, geologic time, and the age of the Earth; a reply to “scientific” creationism', by: 'G. B. Dalrymple', year: 1986, url: 'https://doi.org/10.3133/ofr86110' },
     { title: 'Astronomy 2e, section 7.3: Dating Planetary Surfaces', by: 'OpenStax', url: 'https://openstax.org/books/astronomy-2e/pages/7-3-dating-planetary-surfaces' },
     { title: 'International Chronostratigraphic Chart', by: 'International Commission on Stratigraphy', url: 'https://stratigraphy.org/chart' },
+    { title: 'Evidence for Hadean mafic intrusions in the Nuvvuagittuq Greenstone Belt, Canada', by: 'C. Sole et al.', year: 2025, url: 'https://doi.org/10.1126/science.ads8461' },
     { title: 'Geologic Time: Age of the Earth', by: 'U.S. Geological Survey', url: 'https://pubs.usgs.gov/gip/geotime/age.html' },
   ],
 };

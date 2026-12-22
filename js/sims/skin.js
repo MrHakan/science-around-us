@@ -40,7 +40,7 @@ export default {
   actions: { days: 'Start the holiday again', scare: 'Get a fright', reset: 'Reset' },
   readouts: { a: 'Now', b: 'Measured', c: 'Signal', d: 'What it means' },
   notes: {
-    plexus: { title: 'Nerve around the hair root', text: 'It winds round the hair like a hand round a stick. A tilt of less than a degree is enough.' },
+    plexus: { title: 'Nerve around the hair root', text: 'It winds round the hair like a hand round a stick. A very small tilt is enough.' },
     onion: { title: 'Vibration sensor', text: 'A nerve ending wrapped in up to sixty thin layers, like an onion. It feels trembling best.' },
     pigment: { title: 'Pigment cell', text: 'It makes brown grains and hands them on through its arms. Everybody has about the same number of these cells.' },
     nucleus: { title: 'Cell nucleus', text: 'It holds the genetic material. The brown grains gather above it like a parasol.' },
@@ -269,7 +269,7 @@ function cold(s, B) {
   let erect = 0, scare = 0, clock = 0, depth = 0.2, loss = 0, odd = false; const q0 = new THREE.Quaternion(), e0 = new THREE.Euler();
   s.anchor('air', () => root.visible && [-0.75, TOP + depth * 0.55 + 0.1, ZF]); s.anchor('heat', () => root.visible && heat[2].visible && heat[2].tip);
   const muscleTag = s.label('hair muscle', () => root.visible && [B.hairs[1].muscle.position.x - 0.15, B.hairs[1].muscle.position.y + 0.05, ZF + 0.1], { side: 'left', plain: true }); void muscleTag;
-  /** Watts through a square metre: skin at 33 °C, still air of the hairs, then the moving air outside. */
+  /** Watts through a square metre: skin at 33 °C, hairs with the air trapped in them (0.042 W/(m·K), like wool; still air alone has about 0.025), then the moving air outside. */
   const lossOf = (T, e, cat) => { const mm = cat ? lerp(9, 20, e) : lerp(0.3, 0.5, e), skinT = 33 - (cat ? 0 : 0); return (skinT - T) / (mm / 1000 / 0.042 + 0.11); };
   return {
     root, dress() { const cat = p.coat === 'cat'; B.hairs.forEach((h) => { h.g.visible = h.muscle.visible = true; h.segs[0].visible = true; }); fur.mesh.visible = cat; few.mesh.visible = !cat; B.skinMat.color.copy(s.tone(cat ? '#d8b9a6' : 'skin')); }, start() { this.dress(); }, scare() { scare = 5; },
@@ -280,7 +280,7 @@ function cold(s, B) {
       // Dots of air: calm between dense hairs, blown along above them.
       Q.forEach((q, i) => { const Y = TOP + 0.08 + q.y * 2.9, still = Y < TOP + depth; q.x += dt * (still ? 0.05 : q.v * 1.4); if (q.x > W + 0.8) q.x -= 2 * W + 1.6; air.at(i, q.x + (still ? 0.04 * Math.sin(t + q.f) : 0), Y + 0.05 * Math.sin(t * 1.5 + q.f), q.z); }); air.done();
       loss = lossOf(p.temp, erect, cat); heat.forEach((a, i) => { const x = [-2.9, -1.15, 1.35, 3.1][i], y = TOP + 0.05 + (cat ? depth : 0); a.set([x, y, ZF + 0.16], [x, y + Math.max(0.03, loss / 190) + 0.03 * Math.sin(t * 3 + i), ZF + 0.16]); }); therm.set(clamp((p.temp + 5) / 45, 0, 1));
-      if ((clock += dt) < 0.1) return; clock = 0; const flat = lossOf(p.temp, 0, cat), save = 1 - loss / Math.max(1e-6, flat); s.read('a', scare > 0 ? 'A fright: every hair muscle gets a signal' : erect > 0.5 ? 'Hair muscles pulled tight' : erect > 0.06 ? 'The muscles begin to pull' : 'Hair muscles relaxed'); s.read('b', `Hairs stand at ${fmt(90 - tilt * 57.3)}°, ${cat ? `${fmt(lerp(9, 20, erect))} mm of still air` : 'too few to hold the air'}`); s.read('c', `Heat lost: ${fmt(loss)} watts per square metre`); s.read('d', erect < 0.1 ? 'Skin at rest' : `Raising the hairs saves ${fmt(save * 100)} % of the heat`);
+      if ((clock += dt) < 0.1) return; clock = 0; const flat = lossOf(p.temp, 0, cat), save = 1 - loss / Math.max(1e-6, flat); s.read('a', scare > 0 ? 'A fright: every hair muscle gets a signal' : erect > 0.5 ? 'Hair muscles pulled tight' : erect > 0.06 ? 'The muscles begin to pull' : 'Hair muscles relaxed'); s.read('b', `Hairs stand at ${fmt(90 - tilt * 57.3)}°, ${cat ? `${fmt(lerp(9, 20, erect))} mm of fur and still air` : 'too few to hold the air'}`); s.read('c', `Heat lost: ${fmt(loss)} watts per square metre`); s.read('d', erect < 0.1 ? 'Skin at rest' : `Raising the hairs saves ${fmt(save * 100)} % of the heat`);
     },
     chart(ctx, w, h, c) {
       const cat = p.coat === 'cat', line = (k, C) => Array.from({ length: 31 }, (_, T) => [T, lossOf(T, k, C)]), m = plot(ctx, { x: 58, y: 10, w: w - 168, h: h - 34, series: [{ data: line(0, false), color: cat ? c.rule : c.muted, dash: [5, 4] }, { data: line(1, false), color: cat ? c.rule : c.hot, width: 2 }, { data: line(0, true), color: cat ? c.muted : c.rule, dash: [5, 4] }, { data: line(1, true), color: cat ? c.hot : c.rule, width: 2 }], xmin: 0, xmax: 30, ymin: 0, ymax: 300, c, grid: 2 });

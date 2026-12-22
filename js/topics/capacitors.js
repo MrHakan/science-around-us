@@ -58,7 +58,7 @@ export default {
       title: 'What the lab leaves out', deeper: true,
       body: [
         '<p>The gap between the two plates is drawn about thirty times too wide, or you would not see into it. One dot stands for about three billion missing or extra electrons. Near the rim of real plates the field bulges outwards.</p>',
-        '<p>The layers of the touchscreen are pulled far apart. In a phone they are thinner than a sheet of paper together, and the finger model uses a smooth curve that imitates measured signals. The heart is a simple model: a closed sheet of cells that can be active, tired or ready. A real heart has thick walls, fibres and an electrical wiring of its own, and modern devices send a pulse that changes its direction halfway.</p>',
+        '<p>The layers of the touchscreen are pulled far apart. In a phone the see-through strips are far thinner than a sheet of paper, and the cover glass is only a little over half a millimetre thick. The finger model uses a smooth curve that imitates measured signals. The heart is a simple model: a closed sheet of cells that can be active, tired or ready. A real heart has thick walls, fibres and an electrical wiring of its own, and modern devices send a pulse that changes its direction halfway.</p>',
       ].join(''),
     },
   ],

@@ -107,7 +107,7 @@ export default {
         'Sand grains were pressed and cemented',
       ],
       answer: 0,
-      why: 'Big crystals need time to grow, so the melted rock cooled slowly underground, like granite. Fast-cooled lava has tiny crystals, and sandstone is made of rounded grains, not crystals.',
+      why: 'Big crystals need time to grow, so the melted rock cooled slowly underground, like granite. Fast-cooled lava has tiny crystals, and sandstone is made of worn grains glued together, not of crystals that grew into each other.',
     },
     {
       q: 'A muddy river flows into a calm lake. Where does most of the fine mud settle?',
@@ -134,7 +134,7 @@ export default {
     { title: 'USGS — What are igneous rocks?', url: 'https://www.usgs.gov/faqs/what-are-igneous-rocks' },
     { title: 'USGS — What are sedimentary rocks?', url: 'https://www.usgs.gov/faqs/what-are-sedimentary-rocks' },
     { title: 'USGS — What are metamorphic rocks?', url: 'https://www.usgs.gov/faqs/what-are-metamorphic-rocks' },
-    { title: 'British Geological Survey — Rocks and minerals', url: 'https://www.bgs.ac.uk/discovering-geology/rocks-and-minerals/' },
+    { title: 'A Simple Universal Equation for Grain Settling Velocity', by: 'R. I. Ferguson, M. Church', year: 2004, url: 'https://doi.org/10.1306/051204740933' },
     { title: 'Earle, Physical Geology 2e (BCcampus) — 3.1 The rock cycle', url: 'https://opentextbc.ca/physicalgeology2ed/chapter/3-1-the-rock-cycle/' },
   ],
 };

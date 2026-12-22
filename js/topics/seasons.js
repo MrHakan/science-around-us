@@ -130,5 +130,6 @@ export default {
   sources: [
     { title: 'OpenStax Astronomy 2e, section 4.2 — The Seasons', url: 'https://openstax.org/books/astronomy-2e/pages/4-2-the-seasons' },
     { title: 'NASA Space Place — What Causes the Seasons?', url: 'https://spaceplace.nasa.gov/seasons/en/' },
+    { title: 'NASA — Earth Fact Sheet', url: 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html' },
   ],
 };

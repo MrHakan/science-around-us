@@ -12,7 +12,7 @@ export default {
       title: 'When New York lay under ice',
       body: [
         '<p>In Central Park in New York you can sit on dark rocks with long, straight scratches. No human made them. A sheet of ice slid over them, with stones frozen into its base. It was hundreds of metres thick, and that was only its edge.</p>',
-        '<p>At its peak 21,000 years ago, ice covered Canada and northern Europe. So much water was stored on land that the sea stood about 120 metres lower. The whole Earth was about 5 or 6 °C colder than before the age of factories. That sounds like little, but it changed everything.</p>',
+        '<p>At its peak 21,000 years ago, ice covered Canada and northern Europe. So much water was stored on land that the sea stood about 130 metres lower. The whole Earth was about 6 °C colder than before the age of factories. That sounds like little, but it changed everything.</p>',
         '<p>The large lakes of North America, the fjords of Norway and many soft hills are traces of this time. In the last million years such <span class="term" data-def="A long cold time in which thick ice sheets cover large parts of the northern continents. The warm times between are much shorter.">ice ages</span> came about every 100,000 years.</p>',
       ].join(''),
     },
@@ -35,7 +35,7 @@ export default {
     {
       title: 'A diary made of ice',
       body: [
-        '<p>In Antarctica snow falls on snow and never melts. The weight presses the lower layers into ice, and air stays trapped in small bubbles. A drill brings up an <span class="term" data-def="A long rod of ice, about as thick as an arm, cut out of an ice sheet with a hollow drill.">ice core</span>, piece by piece. The longest record so far goes back without a gap for 800,000 years.</p>',
+        '<p>In the middle of Antarctica snow falls on snow and never melts. The weight presses the lower layers into ice, and air stays trapped in small bubbles. A drill brings up an <span class="term" data-def="A long rod of ice, about as thick as an arm, cut out of an ice sheet with a hollow drill.">ice core</span>, piece by piece. The longest finished record goes back without a gap for 800,000 years. A core brought up in 2025 reaches back about 1.2 million years and is still being studied.</p>',
         '<p>The bubbles are real samples of ancient air. You can measure how much carbon dioxide was in it. The ice around them shows how cold it was, because in cold times fewer heavy water molecules reach the pole. Both curves go up and down together.</p>',
       ].join(''),
     },
@@ -129,7 +129,7 @@ export default {
   ],
   sources: [
     { title: 'Variations in the Earth’s Orbit: Pacemaker of the Ice Ages', by: 'J. D. Hays, J. Imbrie, N. J. Shackleton', year: 1976, url: 'https://doi.org/10.1126/science.194.4270.1121' },
-    { title: 'Insolation values for the climate of the last 10 million years', by: 'A. Berger, M. F. Loutre', year: 1991, url: 'https://doi.org/10.1016/0277-3791(91)90033-Q' },
+    { title: 'Historic Drilling Campaign Reaches more than 1.2-Million-Year-Old Ice', by: 'University of Copenhagen, Beyond EPICA', year: 2025, url: 'https://www.ku.dk/nbi/en/about-the-department/news/historic-drilling-campaign-reaches-more-than-12-million-year-old-ice-1' },
     { title: 'A Pliocene-Pleistocene stack of 57 globally distributed benthic δ18O records', by: 'L. E. Lisiecki, M. E. Raymo', year: 2005, url: 'https://doi.org/10.1029/2004PA001071' },
     { title: 'Revision of the EPICA Dome C CO2 record from 800 to 600 kyr before present', by: 'B. Bereiter et al.', year: 2015, url: 'https://doi.org/10.1002/2014GL061957' },
     { title: 'Glacial cooling and climate sensitivity revisited', by: 'J. E. Tierney et al.', year: 2020, url: 'https://doi.org/10.1038/s41586-020-2617-x' },

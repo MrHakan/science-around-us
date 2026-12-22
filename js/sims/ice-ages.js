@@ -15,7 +15,7 @@ const TEMP = [-1,-1,-8,-20,-60,-94,-95,-90,-88,-78,-77,-74,-69,-64,-67,-65,-87,-
 // Depth in metres and age in thousand years at Dome C (time scale EDC3).
 const DEPTH = [[0, 0], [50, 1], [100, 2.46], [200, 5.97], [300, 9.61], [400, 13.4], [500, 19.8], [750, 42.2], [1000, 64], [1250, 87.8], [1500, 113.5], [1750, 133.3], [2000, 182], [2250, 234], [2500, 311.5], [2700, 395], [2800, 446], [2900, 527], [3000, 585], [3050, 654], [3100, 699], [3150, 753], [3190, 800]];
 const at = (L, step, k) => { const x = clamp(k / step, 0, L.length - 1.001), i = Math.floor(x); return L[i] + (L[i + 1] - L[i]) * (x - i); };
-const measured = (k) => Math.max(0, (at(SHELLS, 2, k) - 323) / 172), SEA = 125; // 1 = the last great ice age, 125 m of sea level
+const measured = (k) => Math.max(0, (at(SHELLS, 2, k) - 323) / 172), SEA = 130; // 1 = the last great ice age, 130 m of sea level (IPCC 2021: 125 to 134 m)
 
 /** Ice volume (0–1) for every 1,000 years back to 420,000. With less summer sun it grows, helped by the bright ice and by CO₂. */
 function history(help) {
@@ -113,7 +113,7 @@ function sheets(s) {
   // Rays: sunlight that falls on ice goes back into space, on dark land and sea most of it stays.
   const rays = lines(s, 8, 'yellow', 0.012), dots = s.many('ball', 40, 'yellow', { r: 0.035, cast: false, plain: true }), HITS = [[54, -84], [60, 16], [36, -46], [18, -58]].map(([a, o]) => latLon(a, o, R * 1.03).applyAxisAngle(UP, turn.rotation.y)), S0 = new THREE.Vector3(0.5, 0.72, 0.48).normalize(); root.add(rays, dots.mesh);
   const NG = 60, cloud = s.many('ball', NG, 'orange', { r: 0.034, cast: false }), rand = s.rng(8), GAS = Array.from({ length: NG }, () => [Math.asin(rand.range(-0.5, 0.98)) / rad, rand.range(-160, 60), rand.range(0.16, 0.42)]); turn.add(cloud.mesh);
-  let V = history(1), going = 0, T1 = 0; const now = () => clamp(at(V, 1, p.time), 0, 1.1), help = () => (Number(p.mirror) + Number(p.gas)) / 2, ppm = () => (p.gas ? 280 - 92 * now() : 280), warm = () => -5.5 * now() * (0.55 * Number(p.mirror) + 0.45 * Number(p.gas)), on = (f) => () => root.visible && f(), w = new THREE.Vector3(), spot = (la, lo, h = 0.08) => on(() => { w.copy(latLon(la, lo, R + h)); return turn.localToWorld(w); });
+  let V = history(1), going = 0, T1 = 0; const now = () => clamp(at(V, 1, p.time), 0, 1.1), help = () => (Number(p.mirror) + Number(p.gas)) / 2, ppm = () => (p.gas ? 280 - 92 * now() : 280), warm = () => /* 6 °C at 21,000 years; IPCC 2021: 5 to 7 */ -6.3 * now() * (0.55 * Number(p.mirror) + 0.45 * Number(p.gas)), on = (f) => () => root.visible && f(), w = new THREE.Vector3(), spot = (la, lo, h = 0.08) => on(() => { w.copy(latLon(la, lo, R + h)); return turn.localToWorld(w); });
   s.anchor('sheet', spot(57, -84, 0.14)); s.anchor('ring', spot(65, -32, 0.02)); s.anchor('west', spot(54, -92, 0.14)); s.anchor('east', spot(62, 18, 0.14)); s.anchor('sunray', on(() => HITS[0].clone().addScaledVector(HITS[0].clone().normalize(), 0.5))); s.anchor('air', spot(20, -75, 0.3)); s.label('65° north', spot(65, -46, 0.03), { side: 'bottom', tone: 'warn' });
   return {
     root, model() { V = history(help()); shown = -1; }, stop() { going = 0; }, play() { going = 1; T1 = 400; s.set('time', 400); },

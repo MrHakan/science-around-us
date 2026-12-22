@@ -8,12 +8,13 @@ export default [
       { title: 'A candle in open air', text: 'The candle stands in a plate of water. As long as fresh air can flow in from the room, it burns for hours.', view: 'candle', set: { mode: 'candle', glass: 1, tall: false, air: true }, act: 'again', memos: [{ at: 'flameSpot', title: 'What burns', text: 'Not the solid wax: the heat first turns it into vapour.' }] },
       { title: 'Put a glass over it', text: 'Now no fresh air gets in. The balls stand for 100 bits of the air inside: 21 are oxygen, the red ones. The rest is nitrogen, which takes no part in the fire. Each red ball the flame uses turns dark.', act: 'cover', hold: 12, memos: [{ at: 'oxygen', title: 'Oxygen', text: 'About one part in five of all air.' }] },
       { title: 'The flame shrinks and dies', text: 'After less than half a minute it is over. Count the red balls: roughly 17 of the 21 are still there. The oxygen has become too thin, so the flame made less heat than it lost.', view: 'wick', hold: 14, memos: [{ at: 'oxygen', title: 'Still plenty left', text: 'As much oxygen as on a mountain 2000 metres high.' }] },
-      { title: 'Why does the water rise?', text: 'Many books say the water takes the place of the used oxygen. That is mostly wrong. The flame warmed the air, and some of it bubbled out under the rim. When it goes out, the rest cools and shrinks, and water moves in.', view: 'waterline', hold: 13, memos: [{ at: 'waterIn', title: 'Mostly cooling', text: 'The used oxygen explains only about a tenth of this rise.' }] },
+      { title: 'Why does the water rise?', text: 'Many books say the water takes the place of the used oxygen. That is mostly wrong. The flame warmed the air, and some of it bubbled out under the rim. When it goes out, the rest cools and shrinks. Steam from the flame turns into droplets on the glass. So water moves in.', view: 'waterline', hold: 13, memos: [{ at: 'waterIn', title: 'Cooling and condensing', text: 'The used oxygen explains only a small part of this rise.' }] },
       { title: 'A recipe with fixed numbers', text: 'One molecule of candle wax needs 38 molecules of oxygen, no more and no less. So a glass twice as large lets the candle burn about twice as long. The oxygen is the ingredient that runs short, never the wax.', view: 'candle', set: { glass: 2.2 }, act: 'cover', hold: 14, memos: [{ at: 'dome', title: 'Twice the air', text: 'Follow the curve below: it falls half as fast.' }] },
       { title: 'Which candle goes out first?', text: 'Two candles, one taller. Hot used air rises and gathers under the roof of the glass. The taller flame stands in it first and dies first. In a room full of smoke the better air is near the floor, too.', set: { glass: 1.4, tall: true }, act: 'cover', hold: 16, memos: [{ at: 'tallwick', title: 'The taller one loses', text: 'Up here the oxygen runs low first.' }] },
     ],
     sources: [
       { title: 'A sensor-based study of the candle-under-glass experiment', by: 'P. Frallicciardi et al.', year: 2026, url: 'https://doi.org/10.1088/1361-6404/ae7519' },
+      { title: 'Notes of an Enquiry into the Nature and Physiological Action of Black-Damp', by: 'J. S. Haldane', year: 1895, url: 'https://doi.org/10.1098/rspl.1894.0146' },
       { title: 'Chemistry 2e, section 4.4: Reaction Yields', by: 'OpenStax', url: 'https://openstax.org/books/chemistry-2e/pages/4-4-reaction-yields' },
     ],
   },
@@ -31,6 +32,7 @@ export default [
       { title: 'New powder, same counting', text: 'Sodium azide is poisonous, so newer cars use other solids, for example guanidine nitrate. They give nitrogen, steam and carbon dioxide. The counting of atoms and moles works the same way.', set: { grams: 130 }, act: 'crash', speed: 0.6, memos: [{ at: 'inflator', text: 'A different recipe with the same rule: weigh first, then trust the numbers.' }] },
     ],
     sources: [
+      { title: 'Chemistry 2e, section 4.3: Reaction Stoichiometry', by: 'OpenStax', url: 'https://openstax.org/books/chemistry-2e/pages/4-3-reaction-stoichiometry' },
       { title: 'Airbags as Real-Life Applications for Science', by: 'C. A. Rock, B. A. Whitworth', year: 2021, url: 'https://doi.org/10.1080/00368555.2021.12293599' },
       { title: 'Chemistry 2e, section 9.3: Stoichiometry of Gaseous Substances, Mixtures, and Reactions', by: 'OpenStax', url: 'https://openstax.org/books/chemistry-2e/pages/9-3-stoichiometry-of-gaseous-substances-mixtures-and-reactions' },
     ],

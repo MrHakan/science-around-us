@@ -48,7 +48,8 @@ export default {
     {
       title: 'How we found out', deeper: true,
       body: [
-        '<p>For a long time people drew the path of a cannonball as a straight line that ends in a steep fall. In 1608 Galileo Galilei rolled inked balls down a ramp and off a table, and measured where they landed. The marks fitted a parabola. He published the idea of two independent motions in 1638.</p>',
+        '<p>For a long time people drew the path of a cannonball as a straight line that ends in a steep fall. Probably in 1592, Guidobaldo del Monte and Galileo Galilei threw an inked ball across a steep board. Its marks showed an even curve, with both sides alike.</p>',
+        '<p>In 1608 Galileo rolled balls down a ramp and off a table, and measured where they landed. The distances came close to what two independent motions should give. He published this idea in 1638.</p>',
         '<p>Evangelista Torricelli then worked out tables for gunners. In practice they were often wrong, because fast cannonballs are slowed strongly by the air. The first good measurements of that came from Benjamin Robins in the 1740s.</p>',
       ].join(''),
     },
@@ -78,7 +79,7 @@ export default {
     'Press “Throw” and watch the arrows. The blue one keeps its length during the whole flight. The red one shrinks, turns over and grows.',
     'Set “Angle” to 30, then to 60. Two very different curves, nearly the same landing spot.',
     'Pull “Height of the hand” up to 2.4. The top of the graph moves to a flatter angle.',
-    'Change “What flies” to “Table tennis ball” and raise the speed. The ball hardly gets any farther, because the air pushes back harder.',
+    'Change “What flies” to “Table tennis ball” and raise “Speed” from 12 to 14. The ball gains only about one metre, because the air pushes back harder. The steel ball gains five.',
     'Choose “Dropped and fired” and switch on “On the Moon”. Everything takes longer, but the white bars stay level.',
     'Choose “Free throw” and press “Take 40 free throws” at 42, then at 57 degrees. Then make the hand steadier.',
   ],
@@ -114,5 +115,6 @@ export default {
     { title: 'Optimum release angle in the shot put', by: 'N. P. Linthorne', year: 2001, url: 'https://doi.org/10.1080/02640410152006135' },
     { title: 'Optimum take-off angle in the long jump', by: 'N. P. Linthorne et al.', year: 2005, url: 'https://doi.org/10.1080/02640410400022011' },
     { title: 'The physics of an optimal basketball free throw', by: 'I. Barzykina', year: 2017, url: 'https://arxiv.org/abs/1702.07234' },
+    { title: 'Hunting the White Elephant: When and How did Galileo Discover the Law of Fall?', by: 'J. Renn, P. Damerow, S. Rieger', year: 2000, url: 'https://doi.org/10.1017/s0269889700003859' },
   ],
 };

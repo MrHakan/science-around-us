@@ -7,7 +7,7 @@ import { bloodCell, dna, meter, phone, starfield, table } from '../sim/props.js'
 const PI = Math.PI, HC = 1239.84;
 const THING = { bar: { label: 'Iron bar', low: 300, top: 1750 }, wire: { label: 'Lamp wire', low: 300, top: 3300 }, star: { label: 'Star', low: 2300, top: 12000 } };
 const METAL = { cs: { label: 'Caesium', W: 2.14, tone: 'gold' }, na: { label: 'Sodium', W: 2.36, tone: 'white' }, zn: { label: 'Zinc', W: 4.3, tone: 'zinc' }, cu: { label: 'Copper', W: 4.65, tone: 'copper' } };
-/** Planck's law per wavelength, in relative units; old: what physics before 1900 expected. */
+/** Planck's law per wavelength, in relative units; old: what the laws before Planck say when taken strictly. */
 const planck = (nm, T) => (1000 / nm) ** 5 / (Math.exp(14387769 / (nm * T)) - 1), oldLaw = (nm, T) => ((1000 / nm) ** 4 * T) / 14387.8;
 /** How strongly light of a wavelength burns skin (1 = as strong as 298 nm), and how much of it window glass lets through. */
 const burn = (nm) => (nm <= 298 ? 1 : nm <= 328 ? 10 ** (0.094 * (298 - nm)) : nm <= 400 ? 10 ** (0.015 * (140 - nm)) : 0), through = (nm) => 0.9 / (1 + Math.exp(-(nm - 337) / 6));
@@ -45,7 +45,7 @@ export default {
     mode: { label: 'Show', value: 'glow', options: [{ value: 'glow', label: 'Glowing with heat', view: 'home' }, { value: 'photo', label: 'Light knocks out electrons' }, { value: 'skin', label: 'Light in the skin' }, { value: 'camera', label: 'Camera' }] },
     thing: { label: 'Heat the', value: 'bar', options: Object.entries(THING).map(([value, q]) => ({ value, label: q.label.toLowerCase() })), when: (p) => p.mode === 'glow' },
     kelvin: { label: 'Temperature', min: 300, max: 12000, step: 50, value: 1100, format: (v) => `${v} K (${v - 273} °C)`, when: (p) => p.mode === 'glow' },
-    old: { label: 'What physics expected before 1900', value: false, when: (p) => p.mode === 'glow' },
+    old: { label: 'What the older laws predict', value: false, when: (p) => p.mode === 'glow' },
     metal: { label: 'Metal plate', value: 'zn', options: Object.entries(METAL).map(([value, q]) => ({ value, label: q.label })), when: (p) => p.mode === 'photo' },
     wave: { label: 'Wavelength of the light', min: 200, max: 700, step: 5, value: 650, unit: 'nm', when: (p) => p.mode === 'photo' },
     many: { label: 'Brightness', min: 1, max: 10, step: 1, value: 4, when: (p) => p.mode === 'photo' || p.mode === 'skin' },
@@ -159,7 +159,7 @@ function glow(s) {
       const K = temp(), to = K > 4000 ? 1500 : 3000, from = 100, X = (l) => 22 + ((l - from) / (to - from)) * (w - 40), top = planck(Math.min(to, 2897772 / K), K), high = p.old ? 3 : 1.22, Y = (v) => h - 26 - clamp(v / top / high, 0, 1) * (h - 52); const n = Math.round(w - 40);
       for (let i = 0; i < n; i++) { const l = from + ((i + 0.5) / n) * (to - from); ctx.fillStyle = l > 390 && l < 750 ? wavelengthToRGB(l) : c.rule; ctx.globalAlpha = l > 390 && l < 750 ? 1 : 0.55; ctx.fillRect(22 + i, Y(planck(l, K)), 1.4, Y(0) - Y(planck(l, K))); } ctx.globalAlpha = 1;
       axes(ctx, c, X(from), 20, X(to), Y(0), `radiation at ${fmt(K, 0)} K`, 'wavelength (nm)', [500, 1000, 1500, 2000].filter((v) => v < to).map((v) => [X(v), v])); const pts = []; for (let l = from; l <= to; l += (to - from) / 160) pts.push([X(l), Y(planck(l, K))]); trace(ctx, pts, c.accent);
-      if (p.old) { const q = []; for (let l = to; l > from; l -= (to - from) / 200) { const y = Y(oldLaw(l, K)); q.push([X(l), y]); if (oldLaw(l, K) / top > high) break; } ctx.setLineDash([5, 4]); trace(ctx, q, c.bad, 2); ctx.setLineDash([]); ctx.fillStyle = c.bad; const [ex] = q.at(-1), left = ex > w * 0.55; ctx.textAlign = left ? 'right' : 'left'; ctx.fillText('expected before 1900', ex + (left ? -10 : 14), 34); ctx.textAlign = 'left'; }
+      if (p.old) { const q = []; for (let l = to; l > from; l -= (to - from) / 200) { const y = Y(oldLaw(l, K)); q.push([X(l), y]); if (oldLaw(l, K) / top > high) break; } ctx.setLineDash([5, 4]); trace(ctx, q, c.bad, 2); ctx.setLineDash([]); ctx.fillStyle = c.bad; const [ex] = q.at(-1), left = ex > w * 0.55; ctx.textAlign = left ? 'right' : 'left'; ctx.fillText('the older laws', ex + (left ? -10 : 14), 34); ctx.textAlign = 'left'; }
     },
   };
 }

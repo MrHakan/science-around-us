@@ -44,8 +44,8 @@ export default {
     {
       title: 'How we found out', deeper: true,
       body: [
-        '<p>In the 1770s and 1780s, Antoine Lavoisier heated tin, mercury and phosphorus inside tightly sealed glass flasks and weighed the entire apparatus on precision balances before and after. Even when a shiny metal turned into a dull powder, the total weight stayed unchanged to the limits of his scales, overturning the older idea that burning released a weightless substance called phlogiston.</p>',
-        '<p>Lavoisier published the principle in his 1789 <em>Traité Élémentaire de Chimie</em>. Fifteen years later, John Dalton showed that elements combine in simple whole-number mass ratios, turning atom bookkeeping into the modern chemical equation.</p>',
+        '<p>In the 1770s, Antoine Lavoisier sealed tin in a glass vessel, heated it and weighed everything before and after. Some of the shiny metal had turned into a dull powder, yet the total weight was the same. When he broke the seal, air rushed in with a hiss. The metal had taken up part of the air inside, and that is why it had become heavier. This spoke against the older idea that a heated metal gives off a substance called phlogiston.</p>',
+        '<p>Lavoisier published the principle in his 1789 <em>Traité Élémentaire de Chimie</em>. About fifteen years later, John Dalton explained it: matter is made of atoms, which no reaction makes or destroys, and they join in small whole numbers. That is why carbon dioxide holds exactly twice as much oxygen as carbon monoxide for each gram of carbon. A chemical equation counts atoms in the same way.</p>',
       ].join(''),
     },
     {
@@ -120,8 +120,10 @@ export default {
     },
   ],
   sources: [
-    { title: 'OpenStax Chemistry 2e, ch. 4 — Stoichiometry of Chemical Reactions', url: 'https://openstax.org/books/chemistry-2e/pages/4-introduction' },
-    { title: 'OpenStax Chemistry 2e, ch. 2 — Atoms, Molecules, and Ions', url: 'https://openstax.org/books/chemistry-2e/pages/2-introduction' },
+    { title: 'Chemistry 2e, section 4.1: Writing and Balancing Chemical Equations', by: 'OpenStax', url: 'https://openstax.org/books/chemistry-2e/pages/4-1-writing-and-balancing-chemical-equations' },
+    { title: 'Chemistry 2e, section 4.2: Classifying Chemical Reactions', by: 'OpenStax', url: 'https://openstax.org/books/chemistry-2e/pages/4-2-classifying-chemical-reactions' },
+    { title: 'Chemistry 2e, section 2.1: Early Ideas in Atomic Theory', by: 'OpenStax', url: 'https://openstax.org/books/chemistry-2e/pages/2-1-early-ideas-in-atomic-theory' },
+    { title: 'Elements of Chemistry', by: 'A. Lavoisier, translated by R. Kerr', year: 1790, url: 'https://www.gutenberg.org/ebooks/30775' },
     { title: 'Nobel Prize in Chemistry 1918 — Fritz Haber', url: 'https://www.nobelprize.org/prizes/chemistry/1918/haber/facts/' },
   ],
 };

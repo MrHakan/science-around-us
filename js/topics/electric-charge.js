@@ -13,7 +13,7 @@ export default {
       body: [
         '<p>Stand up and feel the solid floor under your shoes. What keeps you from sinking straight through it is an electric push, not solid walls touching.</p>',
         '<p>Every atom is built from particles carrying <span class="term" data-def="A basic property of protons (positive) and electrons (negative) that makes them attract or repel each other.">electric charge</span>. Protons in the centre are positive, and electrons moving around them are negative. Opposite charges attract, while matching charges push apart.</p>',
-        '<p>Between two protons, electric repulsion is roughly 10<sup>36</sup> times stronger than their gravitational pull. Ordinary objects feel neutral from afar because they hold almost equal numbers of protons and electrons, so the forces cancel out. Up close, electric forces hold every atom together, bind atoms into molecules, and push the outer electrons of your shoes away from the outer electrons of the ground.</p>',
+        '<p>Between two protons, electric repulsion is roughly 10<sup>36</sup> times stronger than their gravitational pull. Ordinary objects feel neutral from afar because they hold almost equal numbers of protons and electrons, so the forces cancel out. Up close, electric forces hold every atom together, bind atoms into molecules, and push the outer electrons of your shoes away from the outer electrons of the ground. A rule of the quantum world helps: two electrons cannot be in the same state. So the electron clouds of shoe and floor cannot slide into each other.</p>',
       ].join(''),
     },
     {
@@ -36,7 +36,7 @@ export default {
     {
       title: 'Units and laws', deeper: true,
       body: [
-        '<p>The inverse-square rule between two small charges is called <span class="term" data-def="The rule that electric force grows with the product of two charges and falls with the square of the distance between them.">Coulomb’s law</span>: multiply the two charges and divide by the square of their separation. The standard unit of charge is the coulomb (C), and a single proton or electron carries about 1.6 × 10<sup>−19</sup> C. Electric field strength is measured in newtons per coulomb, and static shocks often come from a few microcoulombs (millionths of a coulomb).</p>',
+        '<p>The inverse-square rule between two small charges is called <span class="term" data-def="The rule that electric force grows with the product of two charges and falls with the square of the distance between them.">Coulomb’s law</span>: multiply the two charges and divide by the square of their separation. The standard unit of charge is the coulomb (C), and a single proton or electron carries about 1.6 × 10<sup>−19</sup> C. Electric field strength is measured in newtons per coulomb, and a static shock often comes from only about one microcoulomb (a millionth of a coulomb).</p>',
         '<p>In circuits, 1 ampere (<em>I</em>) is 1 coulomb per second, voltage (<em>V</em>) is energy per coulomb in volts, and resistance (<em>R</em>) is measured in ohms (Ω). In many materials they follow <span class="term" data-def="The rule V = IR: in many materials, current rises in direct proportion to voltage.">Ohm’s law</span>, written <em>V</em> = <em>IR</em>.</p>',
       ].join(''),
     },
@@ -97,7 +97,7 @@ export default {
         'A thin layer of air cushions you from the seat',
       ],
       answer: 1,
-      why: 'The outer electrons of your clothes and of the chair are all negative, so they repel strongly when pushed close together. This electric push holds you up, not solid walls touching.',
+      why: 'The outer electrons of your clothes and of the chair are all negative, so they repel strongly when pushed close together. This electric push holds you up, not solid walls touching. A quantum rule helps: two electrons cannot be in the same state.',
     },
     {
       q: 'Two tiny charged beads sit 1 cm apart. You pull them to 2 cm apart. How does the push between them change?',
@@ -123,6 +123,7 @@ export default {
   sources: [
     { title: 'OpenStax University Physics Vol. 2, ch. 5 — Electric Charges and Fields', url: 'https://openstax.org/books/university-physics-volume-2/pages/5-introduction' },
     { title: 'OpenStax University Physics Vol. 2, ch. 9 — Current and Resistance', url: 'https://openstax.org/books/university-physics-volume-2/pages/9-introduction' },
+    { title: 'University Physics Volume 3, section 9.1: Types of Molecular Bonds', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-3/pages/9-1-types-of-molecular-bonds' },
     { title: 'Feynman Lectures on Physics, Vol. I, ch. 1 — Atoms in Motion', url: 'https://www.feynmanlectures.caltech.edu/I_01.html' },
   ],
 };

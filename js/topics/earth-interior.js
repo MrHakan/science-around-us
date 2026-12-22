@@ -40,7 +40,7 @@ export default {
     {
       title: 'How we found out', deeper: true,
       body: [
-        '<p>In 1889 an instrument in Potsdam, near Berlin, wrote down an earthquake that had happened in Japan. So waves could cross the whole Earth. In 1906 Richard Oldham saw that they are held up in the middle: the Earth has a core. Harold Jeffreys showed in 1926 that the core must be liquid. Ten years later Inge Lehmann explained some faint waves with a solid ball inside it.</p>',
+        '<p>In 1889 an instrument in Potsdam, near Berlin, wrote down an earthquake that had happened in Japan. So waves could cross the whole Earth. In 1906 Richard Oldham saw that they are held up in the middle: the Earth has a core. Harold Jeffreys showed in 1926 that the core must be liquid. Ten years later Inge Lehmann explained some faint waves with an inner core, in which waves run faster. That it is solid was shown only in 1971, from the way the whole Earth rings after great quakes.</p>',
         '<p>Charles Richter made the first magnitude scale in 1935 for quakes in California. For large quakes it no longer works well. Since 1979 seismologists use the moment magnitude, which comes from the size of the broken patch, the slip and the stiffness of the rock. Newspapers still like to say “Richter scale”.</p>',
         '<p>In 2021 the same method showed that Mars has a liquid core as well. A single seismograph, carried there by the InSight lander, was enough.</p>',
       ].join(''),

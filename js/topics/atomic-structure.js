@@ -43,7 +43,7 @@ export default {
       title: 'How we found out', deeper: true,
       body: [
         '<p>For a century after John Dalton’s atomic theory, atoms were thought to be indivisible. In 1897 J. J. Thomson studied glowing beams inside glass vacuum tubes and showed they were streams of negatively charged particles — electrons — chipped off atoms.</p>',
-        '<p>In 1909 Hans Geiger and Ernest Marsden, working with Ernest Rutherford, fired fast positively charged alpha particles at a sheet of gold foil only a few hundred atoms thick. Almost all passed straight through, yet about one in 8 000 bounced back. In 1911 Rutherford concluded that the positive charge and mass must be concentrated in a tiny, dense core. Niels Bohr then proposed electron shells in 1913 to explain atomic light, and James Chadwick identified the uncharged neutron in 1932.</p>',
+        '<p>In 1909 Hans Geiger and Ernest Marsden, working with Ernest Rutherford, fired fast positively charged alpha particles at very thin metal foils, gold among them. Almost all passed straight through, yet about one in 8 000 bounced back. In 1911 Rutherford concluded that the positive charge and mass must be concentrated in a tiny, dense core. Niels Bohr then proposed electron shells in 1913 to explain atomic light, and James Chadwick identified the uncharged neutron in 1932.</p>',
       ].join(''),
     },
     {
@@ -120,8 +120,9 @@ export default {
     },
   ],
   sources: [
-    { title: 'OpenStax Chemistry 2e, ch. 2 — Atoms, molecules and ions', url: 'https://openstax.org/books/chemistry-2e/pages/2-introduction' },
-    { title: 'OpenStax University Physics Vol. 3, ch. 8 — Atomic structure', url: 'https://openstax.org/books/university-physics-volume-3/pages/8-introduction' },
+    { title: 'Chemistry 2e, section 2.2: Evolution of Atomic Theory', by: 'OpenStax', url: 'https://openstax.org/books/chemistry-2e/pages/2-2-evolution-of-atomic-theory' },
+    { title: 'Chemistry 2e, section 2.3: Atomic Structure and Symbolism', by: 'OpenStax', url: 'https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism' },
+    { title: 'University Physics Volume 3, section 8.4: The Exclusion Principle and the Periodic Table', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-3/pages/8-4-the-exclusion-principle-and-the-periodic-table' },
     { title: 'Nobel Prize in Physics 1922 — Niels Bohr', url: 'https://www.nobelprize.org/prizes/physics/1922/bohr/facts/' },
     { title: 'PubChem Periodic Table of Elements', url: 'https://pubchem.ncbi.nlm.nih.gov/periodic-table/' },
   ],

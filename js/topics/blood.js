@@ -48,8 +48,8 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>The wound is drawn as a flat slice, and there are far fewer cells than in reality: a drop of blood holds some 250 million. The vessel does not tighten in the model, although this is the first thing that happens. The dozen clotting proteins are gathered into one step.</p>',
-        '<p>The times fit a small cut. A deep wound that spurts or does not stop needs firm pressure and help at once. Blood groups have many more marks than A and B; more than 40 systems are known. The curve of thickness holds for large vessels.</p>',
+        '<p>The wound is drawn as a flat slice, and there are far fewer cells than in reality: a drop of blood holds some 250 million. The vessel does not tighten in the model, although this is the first thing that happens. The dozen clotting proteins are gathered into one step. Each antibody is drawn as a single Y, while most of those against A and B are five Ys joined in a star.</p>',
+        '<p>The times and the amount of blood fit a small cut; they are chosen, not measured. A deep wound that spurts or does not stop needs firm pressure and help at once. Blood groups have many more marks than A and B; more than 40 systems are known. The curve of thickness holds for large vessels.</p>',
       ].join(''),
     },
   ],
@@ -106,5 +106,6 @@ export default {
     { title: 'Mechanisms of Thrombus Formation', by: 'B. Furie, B. C. Furie', year: 2008, url: 'https://doi.org/10.1056/NEJMra0801082' },
     { title: 'Biological and clinical aspects of ABO blood group system', by: 'E. Hosoi', year: 2008, url: 'https://doi.org/10.2152/jmi.55.174' },
     { title: 'Determinant of the optimal hematocrit', by: 'J. W. Crowell, E. E. Smith', year: 1967, url: 'https://doi.org/10.1152/jappl.1967.22.3.501' },
+    { title: 'International Society of Blood Transfusion Working Party on Red Cell Immunogenetics and Blood Group Terminology Report of Gothenburg, Barcelona and four virtual business meetings: Update on blood group systems', by: 'C. A. Hyland et al.', year: 2026, url: 'https://doi.org/10.1111/vox.70148' },
   ],
 };

@@ -121,6 +121,7 @@ export default {
     { title: 'OpenStax Astronomy 2e, section 24.5 — Black Holes', url: 'https://openstax.org/books/astronomy-2e/pages/24-5-black-holes' },
     { title: 'OpenStax Astronomy 2e, section 27.2 — Supermassive Black Holes: What Quasars Really Are', url: 'https://openstax.org/books/astronomy-2e/pages/27-2-supermassive-black-holes-what-quasars-really-are' },
     { title: 'Event Horizon Telescope 2019 — The Shadow of the Supermassive Black Hole', url: 'https://doi.org/10.3847/2041-8213/ab0ec7' },
-    { title: 'The Nobel Prize in Physics 2020', url: 'https://www.nobelprize.org/prizes/physics/2020/summary/' },
+    { title: 'Press release: The Nobel Prize in Physics 2020', url: 'https://www.nobelprize.org/prizes/physics/2020/press-release/' },
+    { title: 'LIGO, Virgo and KAGRA 2026 — GWTC-4.0: Updating the Gravitational-wave Transient Catalog', url: 'https://doi.org/10.3847/2041-8213/ae2c74' },
   ],
 };

@@ -29,7 +29,7 @@ export default {
   readouts: { a: 'Now', b: 'Result', c: 'Connections', d: 'What it means' },
   chart: { height: 135, label: 'Progress over tries or days' },
   notes: {
-    cell: { title: 'Nerve cell', text: 'It adds up what arrives. If it is enough, it sends a pulse on. Each has thousands of partners in a real brain.' },
+    cell: { title: 'Nerve cell', text: 'It adds up what arrives. If it is enough, it sends a pulse on. In a real brain many have thousands of partners.' },
     link: { title: 'Connection', text: 'A thick one passes signals on strongly, a thin one weakly. Practice changes how thick they are.' },
     dock: { title: 'Landing sites', text: 'They catch the messenger from the other cell. Use a connection often, and more of them are built in.' },
     word: { title: 'One new word', text: 'It stands while you can recall it and falls when it slips away. Different words last for different times.' },

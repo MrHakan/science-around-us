@@ -41,7 +41,7 @@ export default {
       body: [
         '<p>In calm water a small ball sinks at the speed <i>v</i> = Δρ <i>g</i> <i>d</i>² / (18 η). For a clay grain two thousandths of a millimetre wide this gives 0.0000035 metres per second, or 30 centimetres a day. A flake of a quarter of a millimetre is hardly denser than water. Still, it sinks a metre in about twelve minutes, because its width counts twice.</p>',
         '<p>Chlorine follows a simple rule as well. In every minute it kills the same share of the germs that are still alive. The number left falls as e<sup>−<i>k</i> <i>c</i> <i>t</i></sup>, with the amount of chlorine <i>c</i> and the time <i>t</i>. Half the chlorine for twice the time does the same job.</p>',
-        '<p>Dirt in sewage is measured by the oxygen that bacteria use up while they eat it in five days. Raw sewage needs around 300 milligrams for each litre. A litre of river water holds only about 9 milligrams of oxygen. So one litre of sewage can use up the oxygen of more than thirty litres of river.</p>',
+        '<p>Dirt in sewage is measured by the oxygen that bacteria use up while they eat it in five days. Raw sewage needs between 100 and 400 milligrams for each litre, and the lab uses 300. A litre of river water holds only about 9 milligrams of oxygen. So one litre of this sewage can use up the oxygen of more than thirty litres of river.</p>',
       ].join(''),
     },
     {

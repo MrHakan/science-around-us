@@ -6,7 +6,7 @@ import { starfield } from '../sim/props.js';
 
 const R = 4.2; // visible disc radius: 15 kpc, about 50,000 light years
 
-// Circular speed (in units of 220 km/s) at radius r (scene units), without and with the dark halo.
+// Circular speed (in units of 210 km/s: 230 km/s at the Sun) at radius r (scene units), without and with the dark halo.
 const seen = (r) => 1.25 * r * r / (r * r + 1.1) ** 1.5 * 1.35 + 0.32 * r * r / (r * r + 0.02) ** 1.5;
 const halo = (r) => (r * r) / (r * r + 3.2);
 const speed = (r, dark) => Math.sqrt(Math.max(0, seen(r) + (dark ? 0.82 * halo(r) : 0)));
@@ -45,7 +45,7 @@ export default {
     const { vec3, float, sin, cos, sqrt, mix, uniform, select, length, dot, color } = TSL;
     s.scene.add(starfield(s, { n: s.low ? 400 : 1100, r: 70, size: 0.14 }));
     const N = s.low ? 9000 : 42000;
-    // One time unit of the model is about 230 million years / 2π (an orbit of the Sun near r = 2.3).
+    // One time unit of the model is about 16.6 million years: 1 scene unit (3.57 kpc) at 210 km/s. One lap of the Sun (r = 2.3) takes 13.2 units.
     const two = uniform(0), dark = uniform(1), shift = uniform(0);
     const A = uniform(new THREE.Vector3()), B = uniform(new THREE.Vector3(40, 0, 0));
     const a = new THREE.Vector3(), b = new THREE.Vector3(), va = new THREE.Vector3(), vb = new THREE.Vector3();
@@ -149,7 +149,7 @@ export default {
         sunA += (h * speed(2.3, true)) / 2.3; sun.position.set(Math.cos(sunA) * 2.3, 0, Math.sin(sunA) * 2.3);
         vMeasured += (speed(3.9, p.dark) - vMeasured) * Math.min(1, dt * 2);
         if ((clock += dt) < 0.2) return; clock = 0;
-        s.read('a', `${fmt(t * 90, 0)} million years`); s.read('b', p.mode === 'one' ? `${fmt(speed(2.3, p.dark) * 220, 0)} km/s` : '—'); s.read('c', p.mode === 'one' ? `${fmt(speed(3.9, p.dark) * 220, 0)} km/s` : `${fmt(a.distanceTo(b) * 11.7, 0)} thousand light years apart`);
+        s.read('a', `${fmt(t * 16.6, 0)} million years`); s.read('b', p.mode === 'one' ? `${fmt(speed(2.3, p.dark) * 210, 0)} km/s` : '—'); s.read('c', p.mode === 'one' ? `${fmt(speed(3.9, p.dark) * 210, 0)} km/s` : `${fmt(a.distanceTo(b) * 11.7, 0)} thousand light years apart`);
       },
       chart(ctx, w, h, c) {
         const X = (r) => 46 + (r / 5) * (w - 66), Y = (v) => h - 26 - (v / 1.35) * (h - 44);

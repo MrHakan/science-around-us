@@ -57,7 +57,7 @@ export default {
     foot: { title: 'The wave feels the bottom', text: 'Near the sand the circles are squashed flat and the wave slows down. The waves behind catch up, so they stand closer and higher.' },
     lip: { title: 'Here it breaks', text: 'The wave has grown to about four fifths of the depth of the water. The crest outruns the rest and falls over.' },
     fault: { title: 'A crack in the seabed', text: 'Two plates meet here. When they slip, the seabed jumps and lifts all the water above it.' },
-    town: { title: 'The coast', text: 'Heights of the water are drawn thousands of times larger than the depth of the ocean, or you would not see the wave at all.' },
+    town: { title: 'The coast', text: 'Heights of the water are drawn about 250 times larger than the depth of the ocean, or you would not see the wave at all.' },
   },
   anchors: ['white', 'tower', 'wind', 'rogue', 'orbit', 'foam', 'far', 'wave', 'bottom'],
 
@@ -301,7 +301,7 @@ function tsunami(s) {
       top = { x: FX, y: 0.02 }; for (let i = 100; i <= N; i++) if (eta[i] > top.y) top = { x: X0 + i / KM, y: eta[i] };
       const level = (x) => eta[clamp(Math.round((x - X0) * KM), 1, N)] / UP;
       sea.set((x) => { const y = level(x), b = bed(x); return y < b ? b - 0.03 : y + (x < COAST ? 0.006 * Math.sin(x * 9 + t * 2) : 0); });
-      // The water moves to and fro at every depth. Its real shift is a few metres, drawn thousands of times larger.
+      // The water moves to and fro at every depth. Its real shift is some 15 metres in the open sea, drawn about 500 times larger.
       for (let i = 0; i < 90; i++) { const x = -4.6 + (i % 15) * 0.5, b = bed(x), y = b + 0.12 + ((Math.floor(i / 15) + 0.2) / 6) * (-b - 0.1), k = clamp(Math.round((x - X0) * KM), 1, N); if (x > 2.7) dots.hide(i); else dots.at(i, x + clamp(shift[k] * 0.012, -0.45, 0.45), y + (level(x) * (y - b)) / -b, D / 2 + 0.03); } dots.done();
       vessel.position.set(-0.4, level(-0.4) + 0.01, -0.3);
       up.set([FX + 0.55, -3.1, D / 2 + 0.1], [FX + 0.55, -3.1 + (since > -0.5 && since < 3.2 ? 0.55 : 0), D / 2 + 0.1]);

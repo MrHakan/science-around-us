@@ -44,7 +44,7 @@ export default {
       title: 'How we found out', deeper: true,
       body: [
         '<p>In 1842 the English doctor William Bowman described the cup around each knot of vessels under the microscope. The German Carl Ludwig proposed at the same time that blood pressure presses liquid through it. Others thought that the tubes give off the urine as glands give off sweat.</p>',
-        '<p>In the 1920s Alfred Newton Richards settled it. With a glass needle thinner than a hair he drew liquid from a single filter of a frog’s kidney. It contained sugar, while the urine did not. So the sugar had been taken back on the way. In 1943 Willem Kolff built the first machine that could do a kidney’s work for a while, using sausage skin as the sieve. In 1992 Peter Agre found the protein that forms the water gates.</p>',
+        '<p>In the 1920s Alfred Newton Richards settled it. With a glass needle thinner than a hair he drew liquid from a single filter of a frog’s kidney. It contained sugar, while the urine did not. So the sugar had been taken back on the way. In 1943 Willem Kolff built the first machine that could do a kidney’s work for a while, using sausage skin as the sieve. In 1992 Peter Agre showed that a protein from red blood cells forms gates for water. It was the first one known. The gates that ADH opens are made of a close relative.</p>',
       ].join(''),
     },
     {
@@ -108,5 +108,6 @@ export default {
     { title: 'Biology 2e, ch. 41.2: The Kidneys and Osmoregulatory Organs', by: 'OpenStax', year: 2018, url: 'https://openstax.org/books/biology-2e/pages/41-2-the-kidneys-and-osmoregulatory-organs' },
     { title: 'Aquaporins in the Kidney: From Molecules to Medicine', by: 'S. Nielsen et al.', year: 2002, url: 'https://doi.org/10.1152/physrev.00024.2001' },
     { title: 'Single-Nephron Glomerular Filtration Rate in Healthy Adults', by: 'A. Denic et al.', year: 2017, url: 'https://doi.org/10.1056/NEJMoa1614329' },
+    { title: 'The Nobel Prize in Chemistry 2003: Popular information', by: 'The Royal Swedish Academy of Sciences', year: 2003, url: 'https://www.nobelprize.org/prizes/chemistry/2003/popular-information/' },
   ],
 };
