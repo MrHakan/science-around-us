@@ -4,7 +4,7 @@
 //   npm run look -- atoms views                views only
 //   npm run look -- atoms story                all story steps       (story:2 = only the second story)
 //   npm run look -- atoms set:mode=pump,squeeze=0.8 view:pump wait:3      one hand-made shot
-// Options: dark · phone · webgpu (checks the WebGPU backend; slower) · wait:<seconds the model runs first>
+// Options: dark · phone · low (as slow devices draw it) · webgpu (checks the WebGPU backend; slower) · wait:<seconds the model runs first>
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
@@ -44,7 +44,7 @@ const problems = [];
 const shots = [];
 const newPage = async () => {
   const context = await browser.newContext({ viewport: { width: W, height: 900 }, deviceScaleFactor: 1, colorScheme: has('dark') ? 'dark' : 'light' });
-  await context.addInitScript((g) => { localStorage.setItem('around-us:quality', 'low'); localStorage.setItem('around-us:renderer', g ? 'offscreen' : 'webgl'); }, gpu);
+  await context.addInitScript(([g, q]) => { localStorage.setItem('around-us:quality', q); localStorage.setItem('around-us:renderer', g ? 'offscreen' : 'webgl'); }, [gpu, has('low') ? 'low' : 'high']);
   const page = await context.newPage();
   page.on('pageerror', (e) => problems.push(e.message));
   page.on('console', (m) => { if ((m.type() === 'error' && !/404/.test(m.text())) || (m.type() === 'warning' && /THREE|WebGPU|TSL/.test(m.text()) && !/GPU stall/.test(m.text()))) problems.push(`${m.type()}: ${m.text().slice(0, 300)}`); });

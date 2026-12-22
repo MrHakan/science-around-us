@@ -19,7 +19,7 @@ const BASE = new URL(SITE_URL).pathname; // '/science-around-us/'
 const repo = new URL('../', import.meta.url);
 const OG_IMAGE = `${SITE_URL}og.png`;
 /** Files and folders that make up the deployed site. */
-export const SITE_FILES = ['index.html', 'favicon.svg', 'og.png', 'css', 'js'];
+export const SITE_FILES = ['index.html', 'favicon.svg', 'og.png', 'css', 'js', 'assets'];
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const strip = (html) => String(html).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();

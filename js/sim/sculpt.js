@@ -1,0 +1,113 @@
+// Clay for smooth, living shapes: simple solids that melt into each other, turned into one skin.
+//
+//   s.sculpt([
+//     { ball: [0, 1, 0], r: 0.3 },                               a ball; r may be [rx, ry, rz], with turn: [x, y, z]
+//     { limb: [[0, 0, 0], [0, 1, 0]], r: [0.1, 0.06] },          a limb that gets thinner
+//     { ball: [0.1, 1.1, 0.2], r: 0.05, melt: 0.02, name: 'red' },   melt: how softly it joins · name: its own colour
+//     { ball: [0, 0.9, 0.3], r: 0.08, cut: true },               takes clay away
+//   ], 'skin', { cell: 0.03, melt: 0.06 })
+//
+// cell is the size of the net: about a thirtieth of the whole shape is fine. Shapes are kept, so asking again is free.
+import * as THREE from '../vendor/three.js';
+
+const kept = new Map();
+
+const smin = (a, b, k) => { if (k <= 0) return Math.min(a, b); const h = Math.max(k - Math.abs(a - b), 0) / k; return Math.min(a, b) - h * h * k * 0.25; };
+
+function solid(part) {
+  if (part.limb) {
+    const [a, b] = part.limb, [ra, rb] = Array.isArray(part.r) ? part.r : [part.r, part.r];
+    const dx = b[0] - a[0], dy = b[1] - a[1], dz = b[2] - a[2], len2 = dx * dx + dy * dy + dz * dz || 1e-9, flat = part.flat || [1, 1, 1];
+    const big = Math.max(ra, rb);
+    return {
+      lo: a.map((v, i) => Math.min(v, b[i]) - big), hi: a.map((v, i) => Math.max(v, b[i]) + big),
+      at(x, y, z) { const px = x - a[0], py = y - a[1], pz = z - a[2], t = Math.max(0, Math.min(1, (px * dx + py * dy + pz * dz) / len2)); return Math.hypot((px - dx * t) / flat[0], (py - dy * t) / flat[1], (pz - dz * t) / flat[2]) - (ra + (rb - ra) * t); },
+    };
+  }
+  const c = part.ball, r = Array.isArray(part.r) ? part.r : [part.r, part.r, part.r], big = Math.max(...r), small = Math.min(...r);
+  const m = part.turn ? new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(...part.turn)).invert().elements : null;
+  return {
+    lo: c.map((v) => v - big), hi: c.map((v) => v + big),
+    at(x, y, z) {
+      let px = x - c[0], py = y - c[1], pz = z - c[2];
+      if (m) { const qx = m[0] * px + m[4] * py + m[8] * pz, qy = m[1] * px + m[5] * py + m[9] * pz, qz = m[2] * px + m[6] * py + m[10] * pz; px = qx; py = qy; pz = qz; }
+      if (big === small) return Math.hypot(px, py, pz) - big;
+      const k0 = Math.hypot(px / r[0], py / r[1], pz / r[2]), k1 = Math.hypot(px / (r[0] * r[0]), py / (r[1] * r[1]), pz / (r[2] * r[2]));
+      return k1 < 1e-9 ? -small : (k0 * (k0 - 1)) / k1;
+    },
+  };
+}
+
+/** Geometry with normals and a colour per corner (0 … n: which part's colour, blended). */
+export function sculptGeometry(parts, { cell = 0.05, melt = 0.08 } = {}, toneOf) {
+  const solids = parts.map((p) => ({ ...solid(p), p, k: p.melt ?? melt }));
+  const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+  for (const s of solids) if (!s.p.cut) for (let i = 0; i < 3; i++) { lo[i] = Math.min(lo[i], s.lo[i]); hi[i] = Math.max(hi[i], s.hi[i]); }
+  const pad = cell * 2 + melt * 0.3, n = [0, 1, 2].map((i) => Math.max(4, Math.ceil((hi[i] - lo[i] + pad * 2) / cell) + 1)), o = lo.map((v) => v - pad);
+  const field = (x, y, z) => { let d = 1e3; for (const s of solids) { const e = s.at(x, y, z); d = s.p.cut ? -smin(-d, e, s.k) : smin(d, e, s.k); } return d; };
+  const [nx, ny, nz] = n, V = new Float32Array(nx * ny * nz), id = (i, j, k) => i + nx * (j + ny * k);
+  for (let k = 0; k < nz; k++) for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) V[id(i, j, k)] = field(o[0] + i * cell, o[1] + j * cell, o[2] + k * cell);
+  // Surface nets: one corner in every cell that the skin passes through, joined across the edges it crosses.
+  const at = new Int32Array(nx * ny * nz).fill(-1), P = [], index = [];
+  const EDGE = [[0, 1], [0, 2], [0, 4], [1, 3], [1, 5], [2, 3], [2, 6], [3, 7], [4, 5], [4, 6], [5, 7], [6, 7]];
+  for (let k = 0; k < nz - 1; k++) for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) {
+    const v = [0, 1, 2, 3, 4, 5, 6, 7].map((q) => V[id(i + (q & 1), j + ((q >> 1) & 1), k + (q >> 2))]);
+    let c = 0, x = 0, y = 0, z = 0;
+    for (const [a, b] of EDGE) if (v[a] < 0 !== v[b] < 0) { const t = v[a] / (v[a] - v[b]); x += (a & 1) + ((b & 1) - (a & 1)) * t; y += ((a >> 1) & 1) + (((b >> 1) & 1) - ((a >> 1) & 1)) * t; z += (a >> 2) + ((b >> 2) - (a >> 2)) * t; c++; }
+    if (c) { at[id(i, j, k)] = P.length / 3; P.push(o[0] + (i + x / c) * cell, o[1] + (j + y / c) * cell, o[2] + (k + z / c) * cell); }
+  }
+  const quad = (a, b, c, d, turn) => { if (a < 0 || b < 0 || c < 0 || d < 0) return; if (turn) index.push(a, c, b, a, d, c); else index.push(a, b, c, a, c, d); };
+  for (let k = 1; k < nz - 1; k++) for (let j = 1; j < ny - 1; j++) for (let i = 1; i < nx - 1; i++) {
+    const v = V[id(i, j, k)] < 0;
+    if (v !== V[id(i + 1, j, k)] < 0) quad(at[id(i, j - 1, k - 1)], at[id(i, j, k - 1)], at[id(i, j, k)], at[id(i, j - 1, k)], !v);
+    if (v !== V[id(i, j + 1, k)] < 0) quad(at[id(i - 1, j, k - 1)], at[id(i - 1, j, k)], at[id(i, j, k)], at[id(i, j, k - 1)], !v);
+    if (v !== V[id(i, j, k + 1)] < 0) quad(at[id(i - 1, j - 1, k)], at[id(i, j - 1, k)], at[id(i, j, k)], at[id(i - 1, j, k)], !v);
+  }
+  // Two gentle steps back onto the true surface, then normals straight from the solids: smooth even with a coarse net.
+  const N = new Float32Array(P.length), C = toneOf ? new Float32Array(P.length) : null, e = cell * 0.4, col = new THREE.Color();
+  for (let q = 0; q < P.length; q += 3) {
+    let [x, y, z] = [P[q], P[q + 1], P[q + 2]], gx, gy, gz;
+    for (let r = 0; r < 3; r++) {
+      gx = field(x + e, y, z) - field(x - e, y, z); gy = field(x, y + e, z) - field(x, y - e, z); gz = field(x, y, z + e) - field(x, y, z - e);
+      const l = Math.hypot(gx, gy, gz) || 1; gx /= l; gy /= l; gz /= l;
+      if (r < 2) { const d = Math.max(-cell, Math.min(cell, field(x, y, z))) * 0.8; x -= gx * d; y -= gy * d; z -= gz * d; }
+    }
+    P[q] = x; P[q + 1] = y; P[q + 2] = z; N[q] = gx; N[q + 1] = gy; N[q + 2] = gz;
+    if (C) { let best = Infinity, who = null; for (const s of solids) if (!s.p.cut) { const d = s.at(x, y, z) - (s.p.over || 0); if (d < best) { best = d; who = s.p; } } col.copy(toneOf(who.name)); col.toArray(C, q); }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(N, 3));
+  if (C) g.setAttribute('color', new THREE.BufferAttribute(C, 3));
+  g.setIndex(index);
+  return g;
+}
+
+/** The same shape for the same clay: scenes with many trees or people build it once. */
+export function sculpted(parts, opts, toneOf, theme) {
+  const key = `${theme}|${JSON.stringify([parts, opts])}`;
+  if (!kept.has(key)) { if (kept.size > 160) kept.delete(kept.keys().next().value); kept.set(key, sculptGeometry(parts, opts, toneOf)); }
+  return kept.get(key).clone();
+}
+
+/**
+ * Skin over rings: rings = [{ at: [x, y, z], r: 0.2 | [rx, ry], turn }], from one end to the other.
+ * For horns, trunks, vessels, hulls: round or oval, thick or thin, along any curve.
+ */
+export function loftGeometry(rings, { seg = 28, steps = 6, closed = [true, true], power = 2 } = {}) {
+  const line = new THREE.CatmullRomCurve3(rings.map((r) => new THREE.Vector3(...r.at)), false, 'centripetal');
+  const n = (rings.length - 1) * steps, frames = line.computeFrenetFrames(n), P = [], I = [], v = new THREE.Vector3();
+  const pick = (i, f) => { const t = (i / n) * (rings.length - 1), a = Math.min(rings.length - 2, Math.floor(t)), u = t - a, s = u * u * (3 - 2 * u); return f(rings[a]) * (1 - s) + f(rings[a + 1]) * s; };
+  const X = new THREE.Vector3(), Y = new THREE.Vector3(), up = new THREE.Vector3(0, 0, 1);
+  for (let i = 0; i <= n; i++) {
+    const c = line.getPoint(i / n), t = frames.tangents[i];
+    // Keep one side facing the front (+z) so that ovals do not twist along the way.
+    X.crossVectors(Math.abs(t.z) > 0.95 ? new THREE.Vector3(0, 1, 0) : up, t).normalize(); Y.crossVectors(t, X).normalize();
+    const rx = pick(i, (r) => (Array.isArray(r.r) ? r.r[0] : r.r)), ry = pick(i, (r) => (Array.isArray(r.r) ? r.r[1] : r.r)), turn = pick(i, (r) => r.turn || 0);
+    for (let j = 0; j < seg; j++) { const a = (j / seg) * Math.PI * 2 + turn, ca = Math.cos(a), sa = Math.sin(a), k = power === 2 ? 1 : (Math.abs(ca) ** power + Math.abs(sa) ** power) ** (-1 / power); v.copy(c).addScaledVector(X, ca * rx * k).addScaledVector(Y, sa * ry * k); P.push(v.x, v.y, v.z); }
+  }
+  for (let i = 0; i < n; i++) for (let j = 0; j < seg; j++) { const a = i * seg + j, b = i * seg + ((j + 1) % seg); I.push(a, b, a + seg, b, b + seg, a + seg); }
+  closed.forEach((on, end) => { if (!on) return; const c = line.getPoint(end), k = P.length / 3, base = end * n * seg; P.push(c.x, c.y, c.z); for (let j = 0; j < seg; j++) { const a = base + j, b = base + ((j + 1) % seg); if (end) I.push(k, a, b); else I.push(k, b, a); } });
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setIndex(I); g.computeVertexNormals();
+  return g;
+}

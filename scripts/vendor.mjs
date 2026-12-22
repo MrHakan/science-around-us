@@ -10,12 +10,19 @@ import { feature } from 'topojson-client';
 const repo = new URL('../', import.meta.url);
 const out = new URL('js/vendor/', repo);
 
+// The add-ons import 'three'; they must share the one copy that is bundled here.
+const oneThree = { name: 'one-three', setup(b) { b.onResolve({ filter: /^three$/ }, (a) => b.resolve('three/webgpu', { kind: a.kind, resolveDir: a.resolveDir })); } };
+
 await build({
   stdin: {
-    contents: "export * from 'three/webgpu';\nexport * as TSL from 'three/tsl';\n",
+    contents: `export * from 'three/webgpu';
+export * as TSL from 'three/tsl';
+export { ao } from 'three/addons/tsl/display/GTAONode.js';
+export { mergeGeometries, mergeVertices, toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
+`,
     resolveDir: new URL('.', repo).pathname,
   },
-  bundle: true, format: 'esm', minify: true, legalComments: 'none',
+  plugins: [oneThree], bundle: true, format: 'esm', minify: true, legalComments: 'none',
   banner: { js: '/* three.js (three/webgpu + three/tsl) — MIT License, © 2010-2026 three.js authors. See three.LICENSE.txt */' },
   outfile: new URL('three.js', out).pathname,
 });
