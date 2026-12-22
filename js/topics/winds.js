@@ -49,7 +49,7 @@ export default {
       title: 'What the lab leaves out', deeper: true,
       body: [
         '<p>“A day at the coast” computes the flow of the air, but in two dimensions and in a layer drawn many times too thick. It has no other wind that blows over the land, and it leaves out the turning of the Earth, which makes a real sea breeze swing to the side in the course of a day.</p>',
-        '<p>“Winds of the world” shows averages. The real air is full of whirls, and the middle loop is hardly visible in a single day. The width of the loops follows a simple rule from theory, and the rain curve is measured and does not change with the sliders. In “From rainforest to desert” one bit of air makes the whole journey alone. In nature it mixes with its neighbours and needs some weeks. While it sinks, it gives off heat to space, or it would arrive far too hot.</p>',
+        '<p>“Winds of the world” shows averages. The real air is full of whirls, and the middle loop is hardly visible in a single day. The width of the loops follows a simple rule from theory, and the rain curve does not change with the sliders: it is the measured average of the years 1991 to 2020. In “From rainforest to desert” one bit of air makes the whole journey alone. In nature it mixes with its neighbours and needs some weeks. While it sinks, it gives off heat to space, or it would arrive far too hot.</p>',
       ].join(''),
     },
   ],
@@ -105,6 +105,7 @@ export default {
     { title: 'Sea and Lake Breezes: A Review of Numerical Studies', by: 'E. T. Crosman, J. D. Horel', year: 2010, url: 'https://doi.org/10.1007/s10546-010-9517-9' },
     { title: 'Nonlinear Axially Symmetric Circulations in a Nearly Inviscid Atmosphere', by: 'I. M. Held, A. Y. Hou', year: 1980, url: 'https://doi.org/10.1175/1520-0469(1980)037<0515:NASCIA>2.0.CO;2' },
     { title: 'Is Hadley Cell Expanding?', by: 'T. Xian et al.', year: 2021, url: 'https://doi.org/10.3390/atmos12121699' },
+    { title: 'GPCP Version 2.3 Combined Precipitation Data Set (the rain curve)', by: 'R. F. Adler et al., NOAA PSL', year: 2003, url: 'https://psl.noaa.gov/data/gridded/data.gpcp.html' },
     { title: 'Global Atmospheric Circulations', by: 'US National Weather Service', url: 'https://www.noaa.gov/jetstream/global/global-atmospheric-circulations' },
   ],
 };

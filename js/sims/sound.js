@@ -155,10 +155,11 @@ const SCAN = [
 
 function voice(s) {
   const { p, THREE } = s, root = s.add(s.group()), rand = s.rng(8), T = THREE.TSL, EY = at(0, 109, 0)[1]; root.add(s.ground(-1.12), s.cyl(0.98, 0.2, 'darkwood', { at: [0, -1.02, -0.05] }), s.cyl(0.9, 0.03, 'gold', { at: [0, -0.905, -0.05] }));
-  // ---- skin, hair and eyes of the shared figure, cut open ----
-  const who = person(s, { h: 1.7 }), flesh = s.mat('#ffffff', { vertexColors: true, rough: 0.55, key: 'cut' }).clone(), grain = T.positionGeometry; if (!s.low) flesh.colorNode = T.materialColor.mul(T.mx_noise_float(grain.mul(7)).mul(0.1).add(T.mx_noise_float(grain.mul(38)).mul(0.07)).add(1));
+  // Skin, hair and eyes of the shared figure, cut open. That is some work, so it waits until this scene is shown.
+  const flesh = s.mat('#ffffff', { vertexColors: true, rough: 0.55, key: 'cut' }).clone(), grain = T.positionGeometry; if (!s.low) flesh.colorNode = T.materialColor.mul(T.mx_noise_float(grain.mul(7)).mul(0.1).add(T.mx_noise_float(grain.mul(38)).mul(0.07)).add(1));
   const faces = { x: [], z: [] }, face = (q, C, up) => { for (const k of ['x', 'z']) if (q[k].I.length) faces[k].push({ ...q[k], C, up }); };
-  who.joints.head.children.forEach((m, k) => {
+  const cutFace = (list, k) => { const m = s.mesh(joined(THREE, list, k === 'x' ? [0.0026, 0, 0] : [0, 0, 0.0026]), flesh, { cast: false }); m.material.side = THREE.DoubleSide; root.add(m); return m; };
+  const openHead = () => { person(s, { h: 1.7 }).joints.head.children.forEach((m, k) => {
     if (!m.isMesh) return; const g = m.geometry, n = g.attributes.position.count, P = Float32Array.from(g.attributes.position.array, (v, i) => (v - (i % 3 === 1 ? 1.5 : 0)) * 1000), N = g.attributes.normal.array, C = g.attributes.color.array; let I = [...g.index.array]; const rest = [];
     if (!k) { // the left ear stays whole: its corners come just before those of the right one
       let b = n, a; while (P[b * 3 - 3] < 0) b--; a = b; while (P[a * 3 - 3] > 50) a--; const own = (i) => i >= a && i < b; rest.push({ P, N, C, I: I.filter((_, i) => own(I[i - (i % 3)])) }); I = I.filter((_, i, all) => !own(all[i - (i % 3)]));
@@ -166,7 +167,7 @@ function voice(s) {
     const skin = quarter(P, N, I), dye = quarter(P, C, I); skin.rest.forEach((q, i) => rest.push({ ...q, C: dye.rest[i].N })); root.add(s.mesh(joined(THREE, rest), m.material));
     if (k < 2) { const full = plugged(P, I), q = quarter(full.P, null, full.I); face(q, k ? s.tone('brown').multiplyScalar(0.8) : new THREE.Color('#cf8877'), k ? -3 : 0); }
   });
-  const cutFace = (list, k) => { const m = s.mesh(joined(THREE, list, k === 'x' ? [0.0026, 0, 0] : [0, 0, 0.0026]), flesh, { cast: false }); m.material.side = THREE.DoubleSide; root.add(m); return m; }; cutFace(faces.x, 'x'); cutFace(faces.z, 'z');
+  cutFace(faces.x, 'x'); cutFace(faces.z, 'z'); };
   // Hollows and soft parts, drawn on the cut in front of the skull. On the middle of the face [z, y]: nose, mouth and throat, soft palate, tongue; on the side of the ear [x, y].
   const outline = (pts) => new THREE.ShapeGeometry(new THREE.Shape(new THREE.SplineCurve([...pts, pts[0]].map((q) => new THREE.Vector2(q[0] * BIG, q[1] * BIG))).getPoints(90)), 4), HOLLOW = '#5e2f2c', PALATE = '#cf8076';
   const middle = (pts, colour, up) => { const m = s.mesh(outline(pts), colour, { side: 'double', cast: false, rough: 0.5, tex: false }); m.rotation.y = -Math.PI / 2; m.position.set(up, HEAD, -EAR * BIG); root.add(m); }, side = (pts, colour, up) => root.add(s.mesh(outline(pts), colour, { side: 'double', cast: false, rough: 0.5, tex: false, at: [0, HEAD, up] }));
@@ -180,7 +181,7 @@ function voice(s) {
   const folds = [0.17, 0.295].map((z) => { const m = s.capsule(0.04, 0.05, 'yellow', { rot: [Math.PI / 2, 0, 0], at: [0.06, at(0, -34, 0)[1], z], glow: 0.25 }); root.add(m); return m; });
   // Real skull, brain and larynx, cut along the same planes. They come from files when this scene is first shown.
   let asked = false; const fill = async () => {
-    asked = true; const found = { x: [], z: [] }; let up = 1;
+    const found = { x: [], z: [] }; let up = 1;
     for (const [name, place, tones] of SCAN) { const net = await organNet(name), [k, ...t] = net.info.body; for (const [part, tone] of Object.entries(tones)) { const { P, I } = net.parts[part], Q = new Float32Array(P.length); for (let i = 0; i < P.length; i += 3) Q.set(place(P[i] * k + t[0], P[i + 1] * k + t[1], P[i + 2] * k + t[2]), i); const q = quarter(Q, null, I), C = new THREE.Color(tone); for (const j of ['x', 'z']) if (q[j].I.length) found[j].push({ ...q[j], C, up }); up++; } }
     for (const j of ['x', 'z']) cutFace(found[j], j); s.lab.redraw();
   };
@@ -194,7 +195,7 @@ function voice(s) {
   s.anchor('snail', () => root.visible && [0.38, EY, 0.18]); s.anchor('bone', () => root.visible && [0.5, 0.88, 0.14]); s.anchor('air', () => root.visible && [1.66, 1.45, 0.75]); s.anchor('mouth', () => root.visible && [0.05, 0.91, 1.25]); s.anchor('folds', () => root.visible && [0.1, -0.1, 0.24]); s.anchor('phone', () => root.visible && [-0.6, 1.25, 3.1]);
   const level = (i) => { const live = p.listen === 'live'; return { air: AIR[i] * (p.plug ? 0.1 : 1), bone: live ? BONE[i] * (p.plug ? 1.15 : 1) : 0 }; };
   return {
-    root, start() { clock = 1; if (!asked) fill().catch(() => {}); },
+    root, start() { clock = 1; if (!asked) { asked = true; openHead(); fill().catch(() => {}); } }, // without the files the cut stays plain
     update(dt, t) {
       const live = p.listen === 'live', talk = 0.75 + 0.25 * Math.sin(t * 2.3), want = { throat: live ? 1 : 0, out: live ? 1 : 0, mic: live ? 1 : 0, play: live ? 0 : 1, bone: live ? 1 : 0 }; fingers.visible = p.plug; folds.forEach((m, i) => { m.position.z = (i ? 0.29 : 0.175) + (live ? 0.018 * Math.sin(t * 26) * (i ? 1 : -1) : 0); }); snail.position.x = 0.006 * Math.sin(t * 24) * (live || !p.plug ? 1 : 0.1);
       bars.forEach((b, i) => { b.scale.y = 0.08 + 0.5 * AIR[i] * talk * (0.7 + 0.3 * Math.sin(t * 5 + i * 1.7)); });

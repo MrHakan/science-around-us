@@ -81,11 +81,11 @@ export default {
       },
     };
     // Gas between the stars: faint blue light of the arms, warm light near the centre, and pink knots where stars are born.
-    const gas = s.particles(s.low ? 500 : 2600, {
+    const gas = s.particles(s.low ? 500 : 3200, {
       ...motion,
       colour: ({ rand, vel }) => { const old = rand(3).lessThan(0.16), d = vel.z.mul(0.85).clamp(-1, 1), own = select(old, color('#ffc58a'), select(rand(12).lessThan(0.045), color('#ff5f8a'), color('#7f9cff'))); return mix(own, select(d.greaterThan(0), mix(color('#c9c9d6'), color('#4f8dff'), d), mix(color('#c9c9d6'), color('#ff5a3c'), d.negate())), shift); },
-      sizeNode: ({ rand }) => select(rand(12).lessThan(0.045).and(rand(3).greaterThan(0.16)), float(0.2), rand(13).mul(0.45).add(0.45)),
-      opacity: s.low ? 0.06 : 0.035, add: true,
+      sizeNode: ({ rand }) => select(rand(12).lessThan(0.045).and(rand(3).greaterThan(0.16)), float(0.2), rand(13).mul(0.6).add(0.6)),
+      opacity: s.low ? 0.05 : 0.016, add: true,
     });
     const stars = s.particles(N, {
       ...motion,
@@ -130,11 +130,11 @@ export default {
     s.anchor('other', () => p.mode === 'two' && B.value); s.anchor('tail', () => p.mode === 'two' && d.copy(a).add(b).multiplyScalar(0.5).add(new THREE.Vector3(-2.6, 0.2, 1.4)));
     return {
       on: {
-        mode(v) { glowB.visible = v === 'two'; start(); s.announce(v === 'two' ? 'Two galaxies approach each other.' : 'One galaxy.'); },
+        mode(v) { glowB.visible = v === 'two'; shift.value = v === 'one' && p.colour === 'shift' ? 1 : 0; start(); s.announce(v === 'two' ? 'Two galaxies approach each other.' : 'One galaxy.'); },
         // The visible matter alone cannot hold fast stars: they keep their speed and drift outwards.
         dark(v) { dark.value = v ? 1 : 0; },
         halo(v) { cloud.visible = v; },
-        colour(v) { shift.value = v === 'shift' ? 1 : 0; },
+        colour(v) { shift.value = v === 'shift' && p.mode === 'one' ? 1 : 0; },
       },
       act: { restart: start, sun() { marked = !marked; } },
       update(dt) {

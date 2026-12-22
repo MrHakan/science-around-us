@@ -179,8 +179,8 @@ function coast(s) {
 
 // ---------- the winds of the world ----------
 
-// Rain from the south pole to the north pole, in mm a day: means along the parallels, rounded (Global Precipitation Climatology Project).
-const RAIN = [[-90, 0.2], [-80, 0.4], [-70, 1], [-60, 2.3], [-50, 2.9], [-40, 2.8], [-30, 2.1], [-22, 1.9], [-15, 2.4], [-10, 3.5], [-5, 4.2], [0, 4], [5, 5.6], [7.5, 5.9], [10, 4.9], [15, 2.8], [20, 1.9], [25, 1.7], [30, 1.9], [35, 2.4], [40, 2.6], [50, 2.4], [60, 1.9], [70, 1], [80, 0.6], [90, 0.4]];
+// Rain from the south pole to the north pole, in mm a day: means along the parallels, 1991 to 2020 (GPCP 2.3, NOAA PSL).
+const RAIN = [[-90, 0.4], [-80, 0.4], [-70, 1], [-60, 2.9], [-50, 2.9], [-40, 2.9], [-30, 2.3], [-22, 1.9], [-15, 2.5], [-10, 3.3], [-5, 4], [0, 4], [5, 5.6], [7.5, 5.7], [10, 4.7], [15, 2.5], [20, 1.9], [25, 1.8], [30, 2.1], [35, 2.5], [40, 2.8], [50, 2.5], [60, 2.2], [70, 1.3], [80, 0.6], [90, 0.5]];
 /** Edges of the cells of one half of the globe (degrees from the rain belt). Held & Hou 1980: the first cell is the narrower, the faster the planet turns. */
 const edges = (spin) => { const a = Math.min(90, 30 / Math.max(0.05, spin)); return a > 80 ? [90] : a > 42 ? [a, 90] : [a, Math.min(a * 2, 78), 90]; }, sunBelt = (m) => 2.5 + 8.5 * Math.cos(((m - 8) / 6) * Math.PI);
 

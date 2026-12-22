@@ -48,7 +48,7 @@ export default {
   views: {
     home: { from: [0, 5, 10.6], at: [0, -0.15, 0] },
     june: { from: [-2.2, 1.3, 6], at: [-2.75, 0, 0] },
-    globe: { from: [1.4, 1.7, 9.6], at: [0.5, 0, 0] },
+    globe: { from: [1.4, 2.1, 9.6], at: [0.5, 0.42, 0] },
     north: { from: [1.6, 6.2, 6.6], at: [0.2, 0.3, 0] },
     sky: { from: [5, 3.9, 9.2], at: [0, 0.8, 0] },
     patch: { from: [3, 2.9, 6.4], at: [-0.3, 0.55, 0] },
@@ -156,7 +156,7 @@ export default {
     const show = () => {
       const m = p.mode; year.visible = lamp.visible = m === 'orbit'; beams.visible = m === 'globe'; sky.visible = m === 'sky'; stars.visible = true; frame.visible = m !== 'sky'; shiner.position.set(m === 'orbit' ? 0 : 100, 0, 0);
       frame.scale.setScalar(m === 'globe' ? 2.2 : 0.62); band.visible = you.visible = equator.visible = m === 'globe';
-      s.key.castShadow = m === 'sky'; s.hemi.intensity = m === 'sky' ? 0.9 : 0.1; s.scene.environmentIntensity = m === 'sky' ? 0.3 : 0.04; // in space nothing lights the night side if (m !== 'sky') day.value = 0;
+      s.key.castShadow = m === 'sky'; s.hemi.intensity = m === 'sky' ? 0.9 : 0.1; s.scene.environmentIntensity = m === 'sky' ? 0.3 : 0.04; if (m !== 'sky') day.value = 0; // in space nothing lights the night side
       s.key.visible = m !== 'orbit'; s.key.intensity = 4.2; s.key.position.set(10, 0, 0);
       calendar();
     };

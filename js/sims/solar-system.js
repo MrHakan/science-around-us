@@ -71,7 +71,7 @@ export default {
 
   build(s) {
     const { p, THREE } = s, V = (...a) => new THREE.Vector3(...a);
-    s.scene.add(starfield(s, { n: s.low ? 300 : 700, r: 60, size: 0.12, band: true }));
+    s.scene.add(starfield(s, { n: s.low ? 300 : 700, r: 60, size: 0.12 }));
     const lamp = new THREE.PointLight('#fff4e0', 3.6, 0, 0); s.scene.add(lamp);
 
     // ----- 1. the planets today -----
@@ -123,7 +123,7 @@ export default {
       if (!born && p.bump && thick < 0.07 && alive > 60 && age > 5) { born = true; const r = P.filter((g) => g.on).map((g) => Math.hypot(g.x, g.z)).sort((a, b) => a - b); kids.forEach((c, i) => { c.r = Math.max(r[Math.floor(r.length * [0.08, 0.28, 0.5, 0.72, 0.93][i])], 0.5 + i * 0.16); c.a = i * 2.4; c.b.visible = true; }); }
       if (born) for (const c of kids) { c.a += (Math.sqrt(GM / c.r) / c.r) * dt; c.b.position.set(c.r * Math.cos(c.a), 0, -c.r * Math.sin(c.a)); c.b.scale.setScalar(0.035 + 0.024 * Math.cbrt(c.m)); }
     };
-    const paintCloud = () => { const wide = 0.4 + 0.85 * Math.min(1, thick * 1.4); P.forEach((g, i) => { if (!g.on) { grains.hide(i); gas.hide(i); return; } const against = g.vx * g.z - g.vz * g.x > 0 ? 0 : 1; grains.at(i, g.x, g.y, g.z, 1).tint(i, against ? '#6aa5e2' : '#f0a24a'); const h = HUE[against]; gas.put(i, g.x, g.y, g.z, wide, h[0], h[1], h[2], 0.05); }); grains.done(); gas.done(); heart.scale.setScalar(0.4 + 0.6 * Math.cbrt(total / N)); };
+    const paintCloud = () => { const spread = Math.min(1, thick * 1.4), wide = 0.4 + 0.85 * spread, faint = 0.022 + 0.028 * spread; P.forEach((g, i) => { if (!g.on) { grains.hide(i); gas.hide(i); return; } const against = g.vx * g.z - g.vz * g.x > 0 ? 0 : 1; grains.at(i, g.x, g.y, g.z, 1).tint(i, against ? '#6aa5e2' : '#f0a24a'); const h = HUE[against]; gas.put(i, g.x, g.y, g.z, wide, h[0], h[1], h[2], faint); }); grains.done(); gas.done(); heart.scale.setScalar(0.4 + 0.6 * Math.cbrt(total / N)); };
 
     // ----- 3. the same jump on four worlds -----
     const field = s.add(s.group()); const men = WORLDS.map(([name, g, lon, back], i) => {

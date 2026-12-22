@@ -80,7 +80,7 @@ export default {
     const post = s.group(...Array.from({ length: 7 }, (_, i) => s.cyl(0.04, 0.1, i % 2 ? 'white' : 'red', { at: [0, i * 0.1 - 0.34, 0], r: 0, seg: 20, glow: 0.25 })), s.cyl(0.075, 0.025, 'steel', { at: [0, 0.32, 0], seg: 24 }), s.cyl(0.045, 0.07, 'sun', { at: [0, 0.365, 0], glow: 0.9, seg: 20 }), s.cone(0.068, 0.06, 'red', { at: [0, 0.43, 0], glow: 0.25 }));
     const boat = sailboat(s, { l: 0.5 }); boat.trim(0.35); harbour.add(post, boat); post.rotation.z = -Math.PI / 2; boat.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(V(0, 0, 1), V(1, 0, 0), V(0, 1, 0))); // its mast points away from the Earth
     const pulls = [1, 0, -1].map((k) => { const a = s.arrow('orange', { r: 0.045, plain: true }); return { a, k }; });
-    const pullTag = s.label('the Moon’s pull', () => { const e = ang(p.age), k = -RE * 1.05 - 0.45; return pulls[1].a.visible && [Math.cos(e) * k, 1.95, -Math.sin(e) * k]; }, { side: 'center', plain: true }); // behind the smallest arrow
+    const pullTag = s.label('the Moon’s pull', () => { const e = ang(p.age), k = -RE * 1.05 - 0.8; return pulls[1].a.visible && [Math.cos(e) * k, 1.95, -Math.sin(e) * k]; }, { side: 'center', plain: true }); // behind the smallest arrow
 
     let phi = 0.9, theta = 0.9, om = 1, clock = 0, log = [], since = 0, ownStep = false;
     const N = 0.72; // orbit, radians per second of model time

@@ -273,6 +273,8 @@ export const QUESTIONS = [
   {"slug":"why-do-colds-keep-coming-back","q":"Why can you catch a cold again and again?","sim":"immunity","field":"biology","path":["immunity","evolution","microbes"]},
   {"slug":"why-do-you-pull-back-before-it-hurts","q":"Why do you pull your hand back before it hurts?","sim":"neurons","field":"biology","path":["neurons","muscles"]},
   {"slug":"why-does-your-foot-fall-asleep","q":"Why does your foot “fall asleep”?","sim":"neurons","field":"biology","path":["neurons","circulation"]},
+  {"slug":"do-you-use-only-ten-percent-of-your-brain","q":"Do you really use only ten percent of your brain?","sim":"brain","field":"biology","path":["brain","neurons","evidence"]},
+  {"slug":"what-does-your-brain-do-while-you-sleep","q":"What does your brain do while you sleep?","sim":"brain","field":"biology","path":["brain","body-clock","learning"]},
   {"slug":"why-does-practice-make-you-better","q":"Why does practice make you better?","sim":"learning","field":"biology","path":["learning","neurons","body-clock"]},
   {"slug":"why-do-you-forget-what-you-learned","q":"Why do you forget, and how can you remember more?","sim":"learning","field":"biology","path":["learning","neurons","evidence"]},
   {"slug":"why-cant-you-see-colours-in-the-dark","q":"Why can’t you see colours in the dark?","sim":"vision","field":"biology","path":["vision","light-color","neurons"]},
