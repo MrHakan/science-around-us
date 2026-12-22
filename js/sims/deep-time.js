@@ -35,9 +35,10 @@ export default {
     last: { from: [0.3, 2.9, 10.4], at: [0.05, 1.72, 0] },
     row: { from: [1.7, 1.8, 7.2], at: [1.35, 0.82, 1.1] },
     zircon: { from: [0.7, 2.6, 8.4], at: [0, 1.5, 0] },
-    inside: { from: [0.4, 2.2, 5.1], at: [-0.2, 1.85, 0] },
+    inside: { from: [0.4, 2.4, 6.3], at: [-0.1, 2.0, 0] },
     layers: { from: [2.2, 3.6, 13], at: [0.05, 2.98, 0] },
-    middle: { from: [0.9, 3.2, 6.2], at: [-0.2, 3.1, 1.2] },
+    middle: { from: [0.9, 3.6, 7], at: [-0.2, 3.38, 1.2] },
+    ashes: { from: [-0.2, 5, 4.7], at: [-0.75, 4.5, 1.2] },
   },
   params: {
     mode: { label: 'Show', value: 'year', options: [{ value: 'year', label: 'One year', view: 'home' }, { value: 'last', label: 'The last day' }, { value: 'zircon', label: 'A clock in a crystal' }, { value: 'layers', label: 'Layers of rock' }] },
@@ -112,7 +113,7 @@ function year(s) {
   const squares = s.many(new THREE.BoxGeometry(SQ * 0.88, 0.05, SQ * 0.88), 365, 'white', { cast: false, rough: 0.9 }); root.add(squares.mesh); const tint = new THREE.Color(), blank = s.tone('#d9d3c4'), pin = s.group(s.cone(0.07, 0.24, 'hot', { rot: [Math.PI, 0, 0], at: [0, 0.12, 0] }), s.ball(0.085, 'hot', { at: [0, 0.27, 0] })); root.add(pin);
   const things = [], add = (ma, make, k = 1, dx = 0, dz = 0) => { const g = s.group(make), [x, z] = spot(dayOf(ma) + 0.001); g.position.set(x + dx, 0.115, z + dz); g.userData = { day: dayOf(ma), k }; root.add(g); things.push(g); return g; };
   // Every model stands on its own day.
-  const young = s.blob(0.36, '#4a2a22', { bump: 0.06, seg: 6, seed: 4 }); if (!s.low) { const T = s.TSL, q = T.positionGeometry, n = T.mx_worley_noise_float(q.mul(7)), m = young.material = young.material.clone(); m.emissiveNode = T.mix(T.vec3(1.6, 0.45, 0.06), T.vec3(0, 0, 0), T.smoothstep(0.02, 0.3, n)); } else young.material = s.mat('lava', { glow: 0.5 }); young.position.y = 0.4; const g0 = add(EARTH, s.group(young, s.cyl(0.13, 0.05, 'darkwood', { at: [0, 0.025, 0] }), s.cyl(0.025, 0.12, 'gold', { at: [0, 0.08, 0] })), 1, 0.12, 0.05);
+  const young = s.blob(0.36, '#4a2a22', { bump: 0.06, seg: 6, seed: 4 }); if (!s.low) { const T = s.TSL, q = T.positionGeometry, n = T.mx_worley_noise_float(q.mul(7)), m = young.material = young.material.clone(); m.emissiveNode = T.vec3(1.7, 0.42, 0.05).mul(T.smoothstep(0.42, 0.72, n)); } else young.material = s.mat('lava', { glow: 0.5 }); young.position.y = 0.4; const g0 = add(EARTH, s.group(young, s.cyl(0.13, 0.05, 'darkwood', { at: [0, 0.025, 0] }), s.cyl(0.025, 0.12, 'gold', { at: [0, 0.08, 0] })), 1, 0.12, 0.05);
   const luna = moon(s, { r: 0.13 }); luna.position.y = 0.4; const g1 = add(4510, s.group(luna, s.cyl(0.07, 0.035, 'darkwood', { at: [0, 0.018, 0] }), s.cyl(0.012, 0.28, 'gold', { at: [0, 0.16, 0] })), 1, 0.14, 0);
   add(4030, s.group(s.blob(0.24, '#8f8378', { flat: true, seg: 2, bump: 0.3, seed: 6, tex: 'rock', squash: [1.2, 0.7, 1], at: [0, 0.12, 0] }), s.blob(0.13, '#a89a8c', { flat: true, seg: 2, bump: 0.3, seed: 2, at: [0.27, 0.06, 0.1] })));
   const pool = s.group(s.cyl(0.56, 0.05, '#6fb0bf', { at: [0, 0.03, 0], rough: 0.15, opacity: 0.8 }), s.cyl(0.6, 0.03, 'sand', { at: [0, 0.01, 0] })); [[-0.22, 0.05, 0.17], [0.12, -0.18, 0.15], [0.24, 0.14, 0.19], [-0.05, 0.28, 0.12], [-0.33, -0.2, 0.11], [0.0, 0.03, 0.1]].forEach(([x, z, r], i) => { for (let j = 0; j < 5; j++) pool.add(s.cyl(r * (1 - (j / 5.4) ** 2 * 0.75), 0.05, ['#a08a63', '#7f8a55', '#b39a72'][(i + j) % 3], { at: [x, 0.05 + j * 0.046, z], r: 0.02 })); }); const g3 = add(3480, pool, 1, 0, -0.12);
@@ -184,7 +185,7 @@ function zircon(s) {
   return {
     root, set() {}, pick() { for (const [k, g] of Object.entries(show)) g.visible = k === p.sample; tag.set(SAMPLES[p.sample][0]); }, wait() { hold = 2.6; }, ready: () => hold <= 0,
     update(dt, t) {
-      hold = Math.max(0, hold - dt); cool += ((p.age > 2 || hold < 0.8 && hold > 0 ? 1 : 0) - cool) * Math.min(1, dt * 2.2); melt.visible = swim.mesh.visible = cool < 0.97; melt.material = melt.material.userData.own ? melt.material : Object.assign(melt.material.clone(), { userData: { own: true } }); melt.material.opacity = 0.2 * (1 - cool);
+      hold = Math.max(0, hold - dt); cool += ((p.age > 2 || hold < 0.8 && hold > 0 ? 1 : 0) - cool) * Math.min(1, dt * 2.2); melt.visible = swim.mesh.visible = cool < 0.97; melt.material = melt.material.userData.own ? melt.material : Object.assign(melt.material.clone(), { userData: { own: true } }); melt.material.opacity = 0.3 * (1 - cool);
       if (swim.mesh.visible) { F.forEach((f, i) => { const k = (1 - cool) ** 0.5; swim.at(i, f.u + 0.06 * Math.sin(t * 1.7 + f.ph), CY + f.v + 0.06 * Math.cos(t * 1.4 + f.ph), f.w + 0.05 * Math.sin(t + f.ph), k).tint(i, f.lead ? orange : blue); }); swim.done(); }
       A.forEach((a, i) => { const lead = p.age >= a.t; if (a.was >= 0 && lead && !a.was) { a.flash = 1; const r = R0[nr = (nr + 1) % 40]; Object.assign(r, { on: 1, v: [...a.v], d: [Math.cos(a.ph) * 0.8, Math.sin(a.ph * 3) * 0.8, 0.7] }); } a.was = lead ? 1 : 0; a.flash = Math.max(0, a.flash - dt * 2); const gone = lead && p.leak && a.out < 0.3, j = 0.008; if (gone) return atoms.hide(i); atoms.at(i, a.v[0] + Math.sin(t * 5 + a.ph) * j, a.v[1] + Math.cos(t * 4 + a.ph) * j, a.v[2], 1 + a.flash * 0.7).tint(i, c1.copy(lead ? orange : blue).lerp(white, a.flash * 0.7)); }); atoms.done();
       R0.forEach((r, i) => { if (r.on <= 0) return ray.hide(i); r.on -= dt * 1.6; for (let k = 0; k < 3; k++) r.v[k] += r.d[k] * dt * 1.6; ray.at(i, ...r.v, r.on); }); ray.done(); crystal.rotation.y = 0.5 + 0.12 * Math.sin(t * 0.25);

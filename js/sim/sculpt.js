@@ -17,6 +17,13 @@ const smin = (a, b, k) => { if (k <= 0) return Math.min(a, b); const h = Math.ma
 
 /** One piece of clay: its box and the distance from a point to its surface. */
 export function solid(part) {
+  if (part.limb?.length > 2) {
+    // Bent limb: one piece from point to point; r is a radius per point, or one for each end.
+    const pts = part.limb, n = pts.length - 1, r = Array.isArray(part.r) ? part.r : [part.r, part.r];
+    const thick = (i) => (r.length === n + 1 ? r[i] : r[0] + (r.at(-1) - r[0]) * (i / n));
+    const all = pts.slice(1).map((q, i) => solid({ ...part, limb: [pts[i], q], r: [thick(i), thick(i + 1)] }));
+    return { lo: [0, 1, 2].map((i) => Math.min(...all.map((s) => s.lo[i]))), hi: [0, 1, 2].map((i) => Math.max(...all.map((s) => s.hi[i]))), at: (x, y, z) => { let d = 1e3; for (const s of all) d = Math.min(d, s.at(x, y, z)); return d; } };
+  }
   if (part.limb) {
     const [a, b] = part.limb, [ra, rb] = Array.isArray(part.r) ? part.r : [part.r, part.r];
     const dx = b[0] - a[0], dy = b[1] - a[1], dz = b[2] - a[2], len2 = dx * dx + dy * dy + dz * dz || 1e-9, flat = part.flat || [1, 1, 1];

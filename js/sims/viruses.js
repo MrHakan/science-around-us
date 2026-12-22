@@ -54,7 +54,7 @@ export default {
   build(s) {
     const { p } = s; s.ground(-0.02);
     const scenes = { life: life(s), test: test(s), coat: coat(s) }, KEY = { life: ['hours', 12, 0.95], coat: ['year', 10, 0.9] };
-    let auto = false, mine = false; const put = (v) => { mine = true; s.set(KEY[p.mode][0], v); mine = false; }, stop = () => { if (!mine) auto = false; };
+    let auto = false, mine = false, first = true; const put = (v) => { mine = true; s.set(KEY[p.mode][0], v); mine = false; }, stop = () => { if (!mine) auto = false; };
     return {
       on: { mode(v) { for (const [k, m] of Object.entries(scenes)) m.root.visible = k === v; auto = false; }, hours: stop, year() { stop(); scenes.coat.renew(); }, shot() { scenes.coat.renew(); }, swap() { scenes.coat.renew(); }, test() { scenes.test.renew(); }, host() { scenes.test.renew(); } },
       act: {
@@ -62,7 +62,7 @@ export default {
         update() { s.set('mode', 'coat'); s.set('swap', false); s.set('shot', Math.round(p.year)); },
         start() { auto = false; if (KEY[p.mode]) put(0); if (p.mode === 'coat') { s.set('shot', 0); s.set('swap', false); } scenes[p.mode].renew?.(); },
       },
-      update(dt, t) { if (auto) { const [k, max, v] = KEY[p.mode]; put(Math.min(max, p[k] + dt * v)); if (p[k] >= max) auto = false; } scenes[p.mode].update(dt, t); },
+      update(dt, t) { if (first) { first = false; auto = p.mode === 'life' && p.hours === 0; } if (auto) { const [k, max, v] = KEY[p.mode]; put(Math.min(max, p[k] + dt * v)); if (p[k] >= max) auto = false; } scenes[p.mode].update(dt, t); },
       chart(ctx, w, h, c) { scenes[p.mode].chart(ctx, w, h, c); },
     };
   },
@@ -149,7 +149,7 @@ function test(s) {
       if ((clock += dt) < 0.15) return; clock = 0; s.read('a', q.label); s.read('b', `Bacterium: ${q.cell}. Virus: ${q.virus}`); s.read('c', q.value === 'multiply' ? (p.host ? 'With living cells: thousands of viruses' : 'On food alone: nothing happens') : q.value === 'build' ? 'A virus has no protein factories' : q.value === 'energy' ? 'A virus does not eat or breathe' : 'Both pass on genes, with small mistakes');
     },
     chart(ctx, w, h, c) {
-      const x0 = 150, W = (w - x0 - 20) / 5; TESTS.forEach((q, i) => { const on = q.value === p.test, x = x0 + W * (i + 0.5); if (on) { ctx.fillStyle = c.accent; ctx.globalAlpha = 0.13; ctx.fillRect(x - W / 2 + 3, 8, W - 6, h - 18); ctx.globalAlpha = 1; } const words = q.label.split(' '), cut = q.label.length > 14 ? Math.ceil(words.length / 2) : words.length; label(ctx, words.slice(0, cut).join(' '), x, 26, { color: on ? c.ink : c.muted, size: 11, align: 'center' }); if (cut < words.length) label(ctx, words.slice(cut).join(' '), x, 39, { color: on ? c.ink : c.muted, size: 11, align: 'center' }); [q.cell, q.virus].forEach((v, r) => label(ctx, v, x, 66 + r * 34, { color: v === 'yes' ? c.good : v === 'no' ? c.bad : c.warn, size: v.length > 4 ? 11 : 13, align: 'center', weight: 700 })); }); ['bacterium', 'virus'].forEach((t, r) => label(ctx, t, x0 - 26, 66 + r * 34, { color: c.ink, size: 12, align: 'right' }));
+      const thin = w < 520, x0 = thin ? 78 : 150, W = (w - x0 - (thin ? 6 : 20)) / 5, SHORT = ['genes', 'builds', 'feeds', 'multiplies', 'evolves']; TESTS.forEach((q, i) => { const on = q.value === p.test, x = x0 + W * (i + 0.5); if (on) { ctx.fillStyle = c.accent; ctx.globalAlpha = 0.13; ctx.fillRect(x - W / 2 + 3, 8, W - 6, h - 18); ctx.globalAlpha = 1; } const words = (thin ? SHORT[i] : q.label).split(' '), cut = thin ? 9 : q.label.length > 14 ? Math.ceil(words.length / 2) : words.length; label(ctx, words.slice(0, cut).join(' '), x, 26, { color: on ? c.ink : c.muted, size: 11, align: 'center' }); if (cut < words.length) label(ctx, words.slice(cut).join(' '), x, 39, { color: on ? c.ink : c.muted, size: 11, align: 'center' }); [q.cell, q.virus].forEach((v, r) => label(ctx, thin && v.length > 4 ? 'in a cell' : v, x, 66 + r * 34, { color: v === 'yes' ? c.good : v === 'no' ? c.bad : c.warn, size: v.length > 4 ? 11 : 13, align: 'center', weight: 700 })); }); ['bacterium', 'virus'].forEach((t, r) => label(ctx, t, x0 - (thin ? 8 : 26), 66 + r * 34, { color: c.ink, size: 12, align: 'right' }));
     },
   };
 }

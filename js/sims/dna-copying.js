@@ -16,7 +16,7 @@ export default {
   shadow: 7,
   views: {
     home: { from: [0.6, 3.6, 10.9], at: [-0.3, 2.35, 0] },
-    fork: { from: [1.1, 2.9, 5.6], at: [-0.35, 2.4, 0] },
+    fork: { from: [0.8, 3.4, 6.9], at: [-0.75, 2.85, 0] },
     pieces: { from: [-2.4, 1.9, 7.6], at: [-2.95, 1.45, 0] },
     library: { from: [1.6, 3.2, 11.6], at: [0, 1.75, 0] },
     shelf: { from: [-0.9, 2.3, 4.6], at: [-1.3, 1.95, -0.6] },
@@ -106,7 +106,7 @@ function fork(s) {
     update(dt, t) {
       const v = 1.5 * p.speed; if (back > 0) back -= dt; else o += dt * v; // it stops for a moment while a wrong letter is taken out
       if (o > 1e5) o -= 512 * NF;
-      if (o > nextSlip && v > 0) { const n = Math.floor(o - LEAD); made++; if (p.checks === 'none') wrong.set(n, { t: 0 }); else if (made % 3 === 0) wrong.set(n, { t: 0, missed: true }); else { thrown.push({ n, u: 0, ch: 'T', at: [0, 0, 0] }); back = 2.2; } nextSlip = o + (p.checks === 'none' ? 6 : 11); }
+      if (o > nextSlip && v > 0) { const n = Math.floor(o - LEAD); made++; if (p.checks === 'none') wrong.set(n, { t: 0 }); else if (made % (p.checks === 'both' ? 2 : 6) === 0) wrong.set(n, { t: 0, missed: true }); else { thrown.push({ n, u: 0, ch: 'T', at: [0, 0, 0] }); back = 2.2; } nextSlip = o + (p.checks === 'none' ? 6 : 11); }
       nS = nL = 0; const n0 = Math.ceil(o - FAR), n1 = Math.floor(o + PAR), A = [], B = [], C = []; let nb = 0; const bead = (tone) => { if (nb < 170) beads.at(nb, out[0], out[1], out[2]).tint(nb++, tone); }, F = {};
       const tA = s.tone('accent'), tB = s.tone('steel'), tN = s.tone('orange');
       for (let n = n0; n <= n1; n++) {
@@ -125,7 +125,7 @@ function fork(s) {
       bad = null; for (const [n, w] of wrong) { w.t += dt; if (o - n > FAR) { wrong.delete(n); continue; } if (!w.fixed) bad ??= n; }
       halo.visible = bad !== null; if (bad !== null) { place(bad, 1, true); halo.position.set(lerp(mid[0], out[0], 0.5), lerp(mid[1], out[1], 0.5), lerp(mid[2], out[2], 0.5) + 0.12); halo.scale.setScalar(1 + 0.12 * Math.sin(t * 5)); }
       halo2.visible = false; mender.visible = p.checks === 'both'; if (mender.visible) { const goal = bad !== null && o - bad > 6 ? bad : o - 15; crew = crew === null ? goal : crew + clamp(goal - crew, -dt * 9, dt * 9 + dt * v); if (bad !== null && Math.abs(crew - bad) < 0.3) { const w = wrong.get(bad); w.hold = (w.hold || 0) + dt; crew = bad; if (w.hold > 1.2) { w.fixed = true; fixed++; } } seat(mender, crew, 1); } else crew = null;
-      for (let i = thrown.length - 1; i >= 0; i--) { const q = thrown[i]; q.u += dt * 0.3; if (q.u > 1) { thrown.splice(i, 1); fixed++; continue; } place(q.n, 1, true); const f = ramp(q.u, 0.35, 1), g = nS < MAX ? nS++ : 0; q.at = [mid[0] + 0.7 * f, mid[1] - 0.25 + 1.75 * f, 0.55]; E.set(0.4, 0, f * 4); q2.setFromEuler(E); small.show(Math.min(MAX, nS)); small.turn(g, q.at[0], q.at[1], q.at[2], R, q2).tint(g, s.tone('red')); small.done(); halo2.visible = true; halo2.position.set(q.at[0], q.at[1] + 0.22, q.at[2] + 0.1); }
+      for (let i = thrown.length - 1; i >= 0; i--) { const q = thrown[i]; q.u += dt * 0.3; if (q.u > 1) { thrown.splice(i, 1); fixed++; continue; } place(q.n, 1, true); const f = ramp(q.u, 0.35, 1), g = nS < MAX ? nS++ : 0; q.at = [mid[0] + 0.7 * f, mid[1] - 0.25 + 0.62 * f, 0.55 + 0.35 * f]; E.set(0.4, 0, f * 4); q2.setFromEuler(E); small.show(Math.min(MAX, nS)); small.turn(g, q.at[0], q.at[1], q.at[2], R, q2).tint(g, s.tone('red')); small.done(); halo2.visible = true; halo2.position.set(q.at[0] - 0.2 * Math.sin(f * 4), q.at[1] + 0.2 * Math.cos(f * 4), q.at[2] + 0.12); }
       LO.forEach((q, i) => { E.set(t * 0.3 + q.w, t * 0.4 + i, q.w); q2.setFromEuler(E); loose.turn(i, q.x + 0.3 * Math.sin(t * 0.4 + q.w), q.y + 0.12 * Math.sin(t * 0.7 + i), q.z, 0.4, q2); }); loose.done();
       if ((clock += dt) < 0.15) return; clock = 0; s.read('a', v === 0 ? 'Standing still' : back > 0 ? 'Wrong letter: one step back, out with it' : 'Unzip, match, go on'); s.read('b', `${made} slips drawn, ${fixed} mended`); s.read('c', `In a real copy: ${tell(p.checks)}`);
     },
@@ -137,9 +137,9 @@ const wrongs = (k) => RATE[k] * LETTERS, tell = (k) => ({ none: 'about 31,000 mi
 
 /** Mistakes in one copy of 3.1 billion letters, each step of the scale ten times the one before. */
 function bars(ctx, w, h, c, p) {
-  const x = 178, W = w - x - 120, top = 5; label(ctx, 'mistakes in one copy of 3.1 billion letters', x, 18, { color: c.muted, size: 11 });
-  for (let i = 0; i <= top; i++) { const X = x + (i / top) * W; ctx.strokeStyle = c.rule; ctx.beginPath(); ctx.moveTo(X, 26); ctx.lineTo(X, h - 20); ctx.stroke(); label(ctx, (10 ** i).toLocaleString('en'), X, h - 6, { color: c.muted, size: 10, align: 'center' }); }
-  [['none', 'copying enzyme alone'], ['proof', 'with proofreading'], ['both', 'and with the repair crew']].forEach(([k, t], i) => { const on = p.checks === k, y = 32 + i * 28, v = Math.max(0.06, Math.log10(wrongs(k))) / top; label(ctx, t, x - 10, y + 13, { color: on ? c.ink : c.muted, size: 11.5, align: 'right', weight: on ? 700 : 500 }); ctx.globalAlpha = on ? 1 : 0.35; ctx.fillStyle = c.accent; ctx.fillRect(x, y, v * W, 18); ctx.globalAlpha = 1; label(ctx, ({ none: '31,000', proof: '310', both: '1' })[k], x + v * W + 7, y + 13, { color: on ? c.ink : c.muted, size: 11.5 }); });
+  const thin = w < 520, x = thin ? 132 : 178, W = w - x - (thin ? 62 : 120), top = 5; label(ctx, thin ? 'mistakes in one copy' : 'mistakes in one copy of 3.1 billion letters', x, 18, { color: c.muted, size: 11 });
+  for (let i = 0; i <= top; i++) { const X = x + (i / top) * W; ctx.strokeStyle = c.rule; ctx.beginPath(); ctx.moveTo(X, 26); ctx.lineTo(X, h - 20); ctx.stroke(); if (!thin || i % 2 === 0) label(ctx, (10 ** i).toLocaleString('en'), X, h - 6, { color: c.muted, size: 10, align: 'center' }); }
+  [['none', thin ? 'enzyme alone' : 'copying enzyme alone'], ['proof', 'with proofreading'], ['both', thin ? 'and with repair' : 'and with the repair crew']].forEach(([k, t], i) => { const on = p.checks === k, y = 32 + i * 28, v = Math.max(0.06, Math.log10(wrongs(k))) / top; label(ctx, t, x - 10, y + 13, { color: on ? c.ink : c.muted, size: 11.5, align: 'right', weight: on ? 700 : 500 }); ctx.globalAlpha = on ? 1 : 0.35; ctx.fillStyle = c.accent; ctx.fillRect(x, y, v * W, 18); ctx.globalAlpha = 1; label(ctx, ({ none: '31,000', proof: '310', both: '1' })[k], x + v * W + 7, y + 13, { color: on ? c.ink : c.muted, size: 11.5 }); });
 }
 
 // ---------- 2. a library of letters ----------
@@ -229,7 +229,7 @@ function gel(s) {
   LANE.forEach((k, i) => s.label(k, () => root.visible && [lx(i), TOP + 0.62, 0.1], { side: 'top', plain: true })); const mark = s.ring(0.42, 0.035, 'good', { rot: [Math.PI / 2, 0, 0], plain: true, cast: false }); root.add(mark);
   let clock = 1, shownAt = [], odds = 1; const renew = () => { odds = PLACES.slice(0, p.places).reduce((a, [q]) => a * q, 1); };
   renew(); const count = (who) => Array.from({ length: p.places }, (_, i) => equal(i, who)).filter(Boolean).length;
-  s.anchor('lanes', () => root.visible && [lx(0), TOP + 0.12, 0.12]); s.anchor('match', () => root.visible && [lx(3), yOf(len(0, G[0].C[1]), p.minutes), 0.12]); s.anchor('other', () => root.visible && [lx(1), yOf(len(1, G[1].A[0]), p.minutes), 0.12]); s.anchor('suspect', () => root.visible && [folk[2].position.x, 1.75, 0]);
+  s.anchor('lanes', () => root.visible && [lx(0), Math.max(0.95, yOf(330, p.minutes) - 0.45), 0.12]); s.anchor('match', () => root.visible && [lx(3), yOf(len(0, G[0].C[1]), p.minutes), 0.12]); s.anchor('other', () => { for (let i = 0; i < p.places; i++) for (const a of G[i].A) if (!G[i].hair.includes(a) && i) return root.visible && [lx(1), yOf(len(i, a), p.minutes), 0.12]; return root.visible && [lx(1), 2, 0.12]; }); s.anchor('suspect', () => root.visible && [folk[2].position.x, 1.75, 0]);
   return {
     root, renew,
     update(dt, t) {

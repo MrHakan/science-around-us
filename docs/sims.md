@@ -112,8 +112,8 @@ always `{ at: [x,y,z], rot: [x,y,z], opacity, rough, metal, glow: 0–1, flat, s
 **Sculpting.** Do not stack cylinders where the real thing is one smooth body.
 
 - `s.sculpt(parts, colour, { cell: 0.03, melt: 0.08 })` melts balls and limbs into one skin, like clay. Parts:
-  `{ ball: [x, y, z], r: 0.3 }` (`r` may be `[rx, ry, rz]`, with `turn: [x, y, z]`), `{ limb: [[x, y, z], [x, y, z], …], r: [0.12, 0.08] }` (`flat` presses
-  it), each with its own `melt`, its own colour `name`, or `cut: true` to scoop material out. `cell` is the grain: small
+  `{ ball: [x, y, z], r: 0.3 }` (`r` may be `[rx, ry, rz]`, with `turn: [x, y, z]`), `{ limb: [[x, y, z], [x, y, z], …], r: [0.12, 0.08] }` (`r` for each
+  end, or for every point; `flat` presses it), each with its own `melt`, its own colour `name`, or `cut: true` to scoop material out. `cell` is the grain: small
   models 1/40 of their size, never finer than 1/90. The shape is cached by its recipe, so a recipe holds no random numbers.
 - `s.loft(rings, colour, { seg, steps, closed, power })` pulls a skin over rings `{ at: [x, y, z], r: [width, height] }`: hulls, fuselages, horns, trunks, pipes
   that change width.

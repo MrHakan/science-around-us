@@ -277,7 +277,7 @@ function balance(s) {
   let w = 0, bend = 0, sense = 0, time = 0, ang = 0, feltAng = 0, clock = 0, hist = [], ringAng = 0;
   s.anchor('fluidRing', () => root.visible && ring.localToWorld(new THREE.Vector3(-RR, 0, 0.1))); s.anchor('flap', () => root.visible && ring.localToWorld(new THREE.Vector3(RR + 0.02, -clamp(bend / 130, -1, 1) * 0.33 + 0.02, 0.12))); s.anchor('felt', () => root.visible && felt.visible && [FX + 0.72, 2.25, 0.1]); s.anchor('chairMan', () => root.visible && [FX, 1.1, 0.3]);
   return {
-    root, start() { w = 0; bend = 0; sense = 0; time = 0; hist = []; }, halt() { if (w < 20) { w = 120; bend = sense = 0; } }, // pressed again: as if the chair had turned for long
+    root, start() { w = 0; bend = 0; sense = 0; time = 0; hist = []; }, halt() { if (w < 20) { w = 120; bend = sense = 0; hist = []; time = 0; } }, // pressed again: as if the chair had turned for long
     update(dt, t) {
       // Model time runs three times as fast. The flap springs back within about 5 seconds; the brain stretches the
       // signal to about 15 seconds. Both follow the change of speed, never the speed itself.

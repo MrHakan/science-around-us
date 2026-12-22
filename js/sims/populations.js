@@ -88,11 +88,11 @@ export default {
   build(s) {
     const { p } = s; s.ground(-0.02);
     const scenes = { double: heap(s), island: island(s), people: people(s) }, KEY = { double: ['hours', 48, 0, 2.6], island: ['year', 1970, 1944, 2.2], people: ['time', 2100, 1950, 9] };
-    let auto = false, mine = false, real = 0; const put = (v) => { mine = true; s.set(KEY[p.mode][0], v); mine = false; }, stop = () => { if (!mine) auto = false; };
+    let auto = false, mine = false, real = 0, first = true; const put = (v) => { mine = true; s.set(KEY[p.mode][0], v); mine = false; }, stop = () => { if (!mine) auto = false; };
     return {
       on: { mode(v) { for (const [k, m] of Object.entries(scenes)) m.root.visible = k === v; auto = false; }, hours: stop, year: stop, time: stop, food() { scenes.island.renew(); }, hard() { scenes.island.renew(); }, kids() { scenes.people.renew(); } },
       act: { play() { const [k, max, min] = KEY[p.mode]; if (p[k] >= max) put(min); real = p[k]; auto = true; }, middle() { s.set('mode', 'people'); s.set('kids', 2.05); }, start() { auto = false; put(KEY[p.mode][2]); } },
-      update(dt, t) { if (auto) { const [, max, , v] = KEY[p.mode]; real = Math.min(max, real + dt * v * (p.mode === 'double' && real < 4 ? 0.3 : 1)); put(real); if (real >= max) auto = false; } scenes[p.mode].update(dt, t); },
+      update(dt, t) { if (first) { first = false; auto = p.mode === 'double' && p.hours === 0; } if (auto) { const [, max, , v] = KEY[p.mode]; real = Math.min(max, real + dt * v * (p.mode === 'double' && real < 4 ? 0.3 : 1)); put(real); if (real >= max) auto = false; } scenes[p.mode].update(dt, t); },
       chart(ctx, w, h, c) { scenes[p.mode].chart(ctx, w, h, c); },
     };
   },
@@ -128,7 +128,7 @@ function heap(s) {
       s.read('a', `Doubled ${fmt(Math.floor(doubled + 0.01), 0)} times`); s.read('b', big(lg)); s.read('c', p.flask && lg > 12 ? 'Food used up: no more doubling' : `Together ${weight(lg - 15)}`);
     },
     chart(ctx, w, h, c) {
-      const D = Array.from({ length: 97 }, (_, i) => i / 2), { mx, my } = plot(ctx, { x: 112, y: 12, w: w - 262, h: h - 38, xmin: 0, xmax: 48, ymin: 0, ymax: 45, grid: 3, c, xlabel: 'hours, 0 to 48. Each line stands for a million billion times more', series: [{ data: D.map((x) => [x, Math.min(45, tens(x, p.tau, false))]), color: p.flask ? c.muted : c.accent, width: p.flask ? 1.5 : 2.6, dash: p.flask ? [4, 4] : [] }, { data: D.map((x) => [x, tens(x, p.tau, true)]), color: p.flask ? c.accent : c.muted, width: p.flask ? 2.6 : 1.5, dash: p.flask ? [] : [4, 4] }] }); [[0, '1'], [15, '1 and 15 noughts'], [30, '1 and 30 noughts'], [45, '1 and 45 noughts']].forEach(([v, t]) => label(ctx, t, 106, my(v) + 4, { color: c.muted, size: 10, align: 'right' }));
+      const D = Array.from({ length: 97 }, (_, i) => i / 2), { mx, my } = plot(ctx, { x: 112, y: 12, w: w - 262, h: h - 38, xmin: 0, xmax: 48, ymin: 0, ymax: 45, grid: 3, c, xlabel: w < 520 ? 'hours, 0 to 48' : 'hours, 0 to 48. Each line stands for a million billion times more', series: [{ data: D.map((x) => [x, Math.min(45, tens(x, p.tau, false))]), color: p.flask ? c.muted : c.accent, width: p.flask ? 1.5 : 2.6, dash: p.flask ? [4, 4] : [] }, { data: D.map((x) => [x, tens(x, p.tau, true)]), color: p.flask ? c.accent : c.muted, width: p.flask ? 2.6 : 1.5, dash: p.flask ? [] : [4, 4] }] }); [[0, '1'], [15, '1 and 15 noughts'], [30, '1 and 30 noughts'], [45, '1 and 45 noughts']].forEach(([v, t]) => label(ctx, t, 106, my(v) + 4, { color: c.muted, size: 10, align: 'right' }));
       const top = Math.min(45, tens(48, p.tau, false)); label(ctx, 'endless food', mx(48) + 6, my(top) + 4, { color: p.flask ? c.muted : c.accent, size: 11 }); label(ctx, 'one litre of food', mx(48) + 6, my(12.3) + 4, { color: p.flask ? c.accent : c.muted, size: 11 }); const v = tens(p.hours, p.tau, p.flask); ctx.fillStyle = c.accent; ctx.beginPath(); ctx.arc(mx(p.hours), my(Math.min(45, v)), 5, 0, TAU); ctx.fill(); if (v > 5) label(ctx, big(v), mx(p.hours) - 9, my(Math.min(45, v)) - 5, { color: c.ink, size: 11, align: 'right' });
     },
   };
@@ -171,7 +171,7 @@ function island(s) {
     },
     chart(ctx, w, h, c) {
       const { mx, my } = plot(ctx, { x: 56, y: 12, w: w - 200, h: h - 38, xmin: 1944, xmax: 1970, ymin: 0, ymax: 7000, grid: 2, c, xlabel: '1944 to 1970', series: [{ data: Array.from({ length: 27 }, (_, i) => [1944 + i, Math.min(7000, 29 * 1.345 ** i)]).filter((q) => q[1] < 7000), color: c.muted, dash: [4, 4], width: 1.4 }, { data: data.filter((d) => d[0] <= 1970).map((d) => [d[0], d[1]]), color: c.accent, width: 2.5 }] }); for (const v of [0, 3500, 7000]) label(ctx, v.toLocaleString('en'), 50, my(v) + 4, { color: c.muted, size: 10, align: 'right' });
-      ctx.fillStyle = c.hot; for (const [y, v] of COUNTS) { ctx.beginPath(); ctx.arc(mx(y), my(v), 3.6, 0, TAU); ctx.fill(); } label(ctx, 'counted on the island', mx(1945), my(6100), { color: c.hot, size: 11 }); label(ctx, 'if food never ran out', mx(1963.4) - 8, my(6500), { color: c.muted, size: 11, align: 'right' }); label(ctx, 'model', mx(1970) + 6, my(data[26][1]) + 4, { color: c.accent, size: 11 }); const n = now()[0]; ctx.strokeStyle = c.accent; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(mx(p.year), my(n), 5.5, 0, TAU); ctx.stroke();
+      ctx.fillStyle = c.hot; for (const [y, v] of COUNTS) { ctx.beginPath(); ctx.arc(mx(y), my(v), 3.6, 0, TAU); ctx.fill(); } label(ctx, w < 520 ? 'counted' : 'counted on the island', mx(1945), my(w < 520 ? 5000 : 6100), { color: c.hot, size: 11 }); label(ctx, 'if food never ran out', mx(1963.4) - 8, my(6500), { color: c.muted, size: 11, align: 'right' }); label(ctx, 'model', mx(1970) + 6, my(data[26][1]) + 4, { color: c.accent, size: 11 }); const n = now()[0]; ctx.strokeStyle = c.accent; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(mx(p.year), my(n), 5.5, 0, TAU); ctx.stroke();
     },
   };
 }

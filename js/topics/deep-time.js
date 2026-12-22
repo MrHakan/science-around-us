@@ -48,7 +48,7 @@ export default {
       title: 'What the lab leaves out', deeper: true,
       body: [
         '<p>In “One year” each event has its day, but many of these dates are uncertain. Some researchers see traces of life in even older rocks, which would move it to February. The cell nucleus may be some hundred million years older or younger. Only a few of countless events are shown, and the models are not to scale with each other.</p>',
-        '<p>In “A clock in a crystal” 340 atoms stand for billions. In reality only about one atom in ten thousand is uranium, and it passes through a chain of other atoms before it becomes lead. The crystal is shown many hundred times larger than it is, its atoms many million times. When lead leaks out, real crystals lose it at some moment in their history, not evenly.</p>',
+        '<p>In “A clock in a crystal” 340 atoms stand for billions. In reality only about one atom in ten thousand is uranium, and it passes through a chain of other atoms before it becomes lead. The crystal is shown many hundred times larger than it is, its atoms many million times. In meteorites other grains than zircon are measured, with the same clock. When lead leaks out, real crystals lose it at some moment in their history, not evenly.</p>',
         '<p>In “Layers of rock” a cliff with all these layers is made up. Such complete piles are very rare, and in most places large parts are missing.</p>',
       ].join(''),
     },

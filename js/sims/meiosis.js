@@ -49,12 +49,13 @@ export default {
     const { p } = s; s.ground(-0.02);
     const scenes = { swap: dealing(s), kids: children(s), race: race(s), switch: gland(s) };
     const again = (k) => () => scenes[k].renew?.();
-    let auto = p.stage === 1.2, mine = false; // the cell divides by itself until the reader takes the slider
+    let auto = false, mine = false, first = true; // the cell divides by itself until the reader takes the slider
     const stop = () => { if (!mine) auto = false; };
     return {
       on: { stage: stop, mode(v) { for (const [k, m] of Object.entries(scenes)) m.root.visible = k === v; }, who: again('kids'), trade: again('kids'), only: again('kids'), sperm: again('switch'), sry: again('switch') },
       act: { deal() { if (p.mode === 'switch') s.set('mode', 'race'); if (p.mode === 'swap') { mine = true; s.set('stage', 1.2); mine = false; auto = true; } scenes[p.mode].deal(); }, births() { s.set('mode', 'race'); scenes.race.births(); } },
       update(dt, t) {
+        if (first) { first = false; auto = p.mode === 'swap' && p.stage === 1.2; }
         if (auto && p.mode === 'swap') { mine = true; s.set('stage', Math.min(4, p.stage + dt * (p.stage > 1.45 && p.stage < 2.1 ? 0.2 : 0.42))); mine = false; if (p.stage >= 4) auto = false; }
         scenes[p.mode].update(dt, t);
       },
