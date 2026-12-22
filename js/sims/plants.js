@@ -160,6 +160,7 @@ function bending(s) {
   };
   const seg = (n, A, B, tone) => { v.set(B[0] - A[0], B[1] - A[1], 0); const len = v.length(); q.setFromUnitVectors(up, v.clone().normalize()); cells.turn(n, (A[0] + B[0]) / 2, (A[1] + B[1]) / 2, 0, [1, Math.max(0.02, len - 0.055), 1], q); cells.tint(n, tone); };
   const pale = s.tone('grass'), deep = s.tone('leaf');
+  shape(); // the anchors below need the stem before the first update
   const darkFlank = () => (side < 0 ? L : Rr);
   s.anchor('dark', () => root.visible && [darkFlank()[9][0] + (side < 0 ? 0.12 : -0.12), darkFlank()[9][1], 0.14]);
   s.anchor('tip', () => root.visible && [tipG.position.x, tipG.position.y + 0.1, 0.1]);
