@@ -61,7 +61,7 @@ export default {
 // thin foot up with at most 2 × surface tension × length of the foot. Weight grows with size³, the feet only with size.
 function strider(s) {
   const { p } = s, root = s.add(s.group()), rand = s.rng(12), W = 8, D = 5.6, pool = water(s, { w: W, d: D, h: 1.9, nx: 100, nz: 70, opacity: 0.5 }); root.add(pool, s.ground(-2.08));
-  root.add(s.box(W, 0.16, D, '#dccaa0', { tex: 'sand', r: 0, at: [0, -1.98, 0] })); for (let i = 0; i < 9; i++) root.add(s.blob(rand.range(0.1, 0.26), rand.pick(['stone', 'rock', '#b7a58c']), { bump: 0.16, seed: i + 3, seg: 3, squash: [1.25, 0.62, 1], tex: 'stone', texSize: 0.8, at: [rand.range(-3.6, 3.6), -1.86, rand.range(-2.3, 2.3)] }));
+  root.add(s.box(W, 0.16, D, '#dccaa0', { tex: 'sand', r: 0, at: [0, -2.0, 0] })); for (let i = 0; i < 9; i++) root.add(s.blob(rand.range(0.1, 0.26), rand.pick(['stone', 'rock', '#b7a58c']), { bump: 0.16, seed: i + 3, seg: 3, squash: [1.25, 0.62, 1], tex: 'stone', texSize: 0.8, at: [rand.range(-3.6, 3.6), -1.86, rand.range(-2.3, 2.3)] }));
   const net = s.many('ball', 33 * 23, 'white', { r: 0.019, plain: true, cast: false }); root.add(net.mesh); let drawn = -1;
   // The insect: a slim body with folded wings and a silvery belly, big eyes, a beak to stab with and long feelers.
   const bug = s.group(); root.add(bug); const coat = '#5b4532', limb = '#4a3626';

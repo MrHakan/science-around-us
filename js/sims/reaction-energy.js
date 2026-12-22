@@ -74,7 +74,7 @@ function woodFire(s) {
   const { p } = s, root = s.add(s.group()), rand = s.rng(8), X = 1.3;
   floor(s, root); fireplace(s, root, X);
   const wood = timber(s), { heat, bark, ends } = wood;
-  for (const [y, z, r, n] of [[0.28, 0.5, 0, 0], [0.28, -0.5, 0, 1], [0.72, 0, 1, 2], [1.11, 0.36, 0, 3], [1.11, -0.36, 0, 4]]) { const L = wood.log(n * 1.7); L.position.set(X, y, z); L.rotation.y = r ? 1.2 : 0.12 * (n - 2); root.add(L); }
+  for (const [y, z, r, n] of [[0.28, 0.5, 0, 0], [0.28, -0.5, 0, 1], [0.72, 0, 1, 2], [0.72, 0, 2, 5], [1.11, 0.36, 0, 3], [1.11, -0.36, 0, 4]]) { const L = wood.log(n * 1.7); L.position.set(X + (r === 1 ? 0.55 : r ? -0.6 : 0), y, z); L.rotation.y = r ? 1.7 - r * 0.2 : 0.12 * (n - 2); root.add(L); }
   // Embers under the logs: they glow by the heat of the wood.
   const coals = s.many(new s.THREE.DodecahedronGeometry(1, 0), 150, 'white', { flat: true, rough: 0.95 }), CL = Array.from({ length: 150 }, (_, i) => { const a = rand() * 6.283, q = Math.sqrt(rand()), k = rand.range(0.05, 0.12); coals.at(i, X + Math.cos(a) * q * 1.2, 0.04 + (1 - q) * 0.12, Math.sin(a) * q * 0.85, k); return [rand(), rand() * 6]; }), tint = new s.THREE.Color(); coals.done(); root.add(coals.mesh);
   const flames = Array.from({ length: 9 }, (_, i) => { const f = flame(s, { size: 1.3 + (i % 3) * 0.35 }); f.position.set(X - 0.8 + (i % 5) * 0.4, 0.8 + (i % 2) * 0.35, ((i % 3) - 1) * 0.42); root.add(f); return f; });

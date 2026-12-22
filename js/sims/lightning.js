@@ -184,7 +184,7 @@ function caged(s) {
   // A country road in the rain, with its lines and grass on both sides.
   root.add(s.box(9.6, 0.1, 5.2, '#4d535e', { at: [0, 0.03, 0], rough: 0.42, tex: 'concrete', texSize: 1.4 }), s.box(9.6, 0.1, 1.1, 'grass', { at: [0, 0.05, -3.1] })); for (const x of [-4, -2.4, -0.8, 0.8, 2.4, 4]) root.add(s.box(0.9, 0.012, 0.11, '#e9e5da', { at: [x, 0.084, 2.2], rough: 0.8, cast: false })); root.add(s.box(9.6, 0.012, 0.1, '#e9e5da', { at: [0, 0.084, -2.35], rough: 0.8, cast: false }));
   // The same car twice, cut open on the near side: once in steel, once in plastic.
-  const shells = { metal: openCar(s, 'teal'), plastic: openCar(s, 'yellow', 0.6) }; root.add(shells.metal, shells.plastic);
+  const shells = { metal: openCar(s, 'teal'), plastic: openCar(s, 'yellow', 0.6) }; root.add(shells.metal, shells.plastic); for (const c of Object.values(shells)) for (const w of c.windows) w.mesh.visible = w.side < 0;
   root.add(s.box(4, 0.08, 1.9, '#3a3d42', { at: [-0.25, 0.66, 0], tex: 'fabric', texSize: 0.6 })); for (const x of [-0.05, -1.42]) { const o = seat(s, 1.7, '#5d6470'); o.position.set(x, 0.7, 0); root.add(o); }
   root.add(s.extrude([[1.05, 1.28], [1.0, 1.55], [1.1, 1.7], [1.5, 1.74], [1.75, 1.5], [1.6, 0.8], [1.35, 0.75]], 1.9, '#33363b', { bevel: 0.04, rough: 0.75 }), s.ring(0.25, 0.032, 'black', { at: [0.84, 1.52, 0.45], rot: [0, Math.PI / 2, 0.38] }), s.cyl(0.075, 0.05, 'black', { at: [0.86, 1.52, 0.45], rot: [0, 0, Math.PI / 2 + 0.38] }), s.cyl(0.03, 0.4, 'iron', { at: [1.03, 1.45, 0.45], rot: [0, 0, Math.PI / 2 + 0.38] })); for (const a of [0.5, 2.64, 4.71]) root.add(s.box(0.022, 0.23, 0.045, 'black', { at: [0.84 - Math.sin(a) * 0.045, 1.52 + Math.sin(a) * 0.125, 0.45 + Math.cos(a) * 0.125], rot: [Math.PI / 2 - a, 0, 0.38] }));
   const guest = person(s, { h: 1.6, shirt: 'orange' }); guest.rotation.y = Math.PI / 2; guest.position.set(0.02, 0.24, 0.45); guest.pose({ lLeg: [-1.4, 0, 0], rLeg: [-1.4, 0, 0], lShin: [1.1, 0, 0], rShin: [1.1, 0, 0], lArm: [-0.5, 0, 0.08], rArm: [-0.5, 0, -0.08], lFore: [-0.5, 0, 0], rFore: [-0.5, 0, 0] }); root.add(guest);
@@ -229,28 +229,34 @@ function caged(s) {
 
 // ---------- helpers ----------
 
-/** A seat for w wide that faces +x, on the ground: cushion, leaning back and headrests. */
-function seat(s, w, name) {
-  const cloth = { bevel: 0.05, tex: 'fabric', texSize: 0.4, rough: 0.95 };
-  return s.group(s.extrude([[-0.42, 0.08], [0.34, 0.1], [0.4, 0.2], [0.34, 0.28], [0, 0.24], [-0.36, 0.2]], w - 0.1, name, cloth), s.extrude([[-0.5, 0.16], [-0.34, 0.16], [-0.38, 0.5], [-0.46, 0.96], [-0.58, 0.94], [-0.6, 0.6]], w - 0.1, name, cloth), ...[-1, 1].flatMap((k) => [s.box(0.12, 0.2, w * 0.24, name, { r: 0.05, tex: 'fabric', texSize: 0.4, at: [-0.54, 1.16, (k * w) / 4], rot: [0, 0, 0.12] }), s.cyl(0.012, 0.14, 'steel', { at: [-0.53, 1.03, (k * w) / 4 - 0.07] }), s.cyl(0.012, 0.14, 'steel', { at: [-0.53, 1.03, (k * w) / 4 + 0.07] })]), s.box(0.5, 0.1, w * 0.8, 'iron', { at: [-0.05, 0.02, 0] }));
-}
-
-/** The shared car, 6.2 long, without the doors on the near side and with clear windows, so that one can look inside. */
+/**
+ * The shared car, 6.2 long, without the doors on the near side (+z) and with clear glass, so that one can look inside.
+ * .windows: panes of the doors [{ mesh, side }], .open(0–1) lets them down.
+ */
 function openCar(s, paint, opacity = 1) {
-  const { THREE } = s, g = car(s, { l: 6.2, name: paint }), body = [...g.body.children], dark = s.tone('glass').lerp(s.tone('night'), 0.85), coat = s.tone(paint), panes = new Set(), clear = [];
-  const parts = body.map((m) => { const q = m.geometry.toNonIndexed(), P = q.attributes.position.array, C = q.attributes.color?.array, own = m.material.color; return { m, q, n: P.length / 9, hue: (i, c) => { const [r, a, b] = C ? [C[i * 9], C[i * 9 + 1], C[i * 9 + 2]] : [own.r, own.g, own.b]; return Math.abs(r - c.r) + Math.abs(a - c.g) + Math.abs(b - c.b) < 0.02; }, mid: (i) => [0, 1, 2].map((k) => (P[i * 9 + k] + P[i * 9 + 3 + k] + P[i * 9 + 6 + k]) / 3) }; });
-  const key = (c, d = [0, 0, 0]) => c.map((v, i) => Math.round((v + d[i]) * 150)).join(), nearby = [-0.0033, 0.0033].flatMap((a) => [-0.0033, 0.0033].flatMap((b) => [-0.0033, 0.0033].map((d) => [a, b, d])));
-  for (const k of parts) for (let i = 0; i < k.n; i++) if (k.hue(i, dark)) { const c = k.mid(i); for (const d of nearby) panes.add(key(c, d)); }
+  const { THREE } = s, g = car(s, { l: 6.2, name: paint }), body = [...g.body.children], dark = s.tone('glass').lerp(s.tone('night'), 0.85), coat = s.tone(paint), panes = new Set(), key = (x, y, z) => `${Math.round(x * 150)},${Math.round(y * 150)},${Math.round(z * 150)}`;
+  const parts = body.map((m) => { const q = m.geometry.toNonIndexed(), P = q.attributes.position.array, C = q.attributes.color?.array, own = m.material.color; return { m, q, P, n: P.length / 9, is: (i, c) => { const j = i * 9; return C ? Math.abs(C[j] - c.r) + Math.abs(C[j + 1] - c.g) + Math.abs(C[j + 2] - c.b) < 0.02 : own.equals(c); }, mid: (i) => [0, 1, 2].map((k) => (P[i * 9 + k] + P[i * 9 + 3 + k] + P[i * 9 + 6 + k]) / 3) }; });
+  const upright = (P, i) => { const j = i * 9, a = [0, 1, 2].map((k) => P[j + 3 + k] - P[j + k]), b = [0, 1, 2].map((k) => P[j + 6 + k] - P[j + k]), n = [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; return Math.abs(n[2]) > 0.6 * Math.hypot(...n); };
+  const pick = (q, list) => { const out = new THREE.BufferGeometry(); for (const [name, a] of Object.entries(q.attributes)) { const n = a.itemSize * 3, b = new Float32Array(list.length * n); list.forEach((v, j) => { for (let k = 0; k < n; k++) b[j * n + k] = a.array[v * n + k]; }); out.setAttribute(name, new THREE.BufferAttribute(b, a.itemSize)); } return out; };
+  for (const k of parts) for (let i = 0; i < k.n; i++) if (k.is(i, dark)) { const c = k.mid(i); for (const a of [-0.0033, 0.0033]) for (const b of [-0.0033, 0.0033]) for (const d of [-0.0033, 0.0033]) panes.add(key(c[0] + a, c[1] + b, c[2] + d)); }
   // Paint lies under every pane: take it away there, as well as the doors between the sill, the wheels and the middle post.
-  const door = (c) => c[2] > 0.26 && c[2] < 0.43 && c[1] > 0.185 && c[1] < 0.74 && ((c[0] > -0.6 && c[0] < -0.13) || (c[0] > -0.05 && c[0] < 0.362)), pick = (q, list) => { const out = new THREE.BufferGeometry(); for (const [name, a] of Object.entries(q.attributes)) { const n = a.itemSize * 3, b = new Float32Array(list.length * n); list.forEach((v, j) => { for (let k = 0; k < n; k++) b[j * n + k] = a.array[v * n + k]; }); out.setAttribute(name, new THREE.BufferAttribute(b, a.itemSize)); } return out; };
-  for (const { m, q, n, hue, mid } of parts) {
-    const keep = [], glass = []; let painted = false;
-    for (let i = 0; i < n; i++) { const c = mid(i), pane = hue(i, dark), hole = door(c); painted ||= hue(i, coat); if (pane) { if (!hole) glass.push(i); } else if (!panes.has(key(c)) && !(hole && c[1] < 0.57)) keep.push(i); }
-    if (glass.length) clear.push(s.mesh(pick(q, glass), 'glass', { opacity: 0.2, side: 'double', cast: false }));
+  const door = (c) => c[2] > 0.26 && c[2] < 0.43 && c[1] > 0.185 && c[1] < 0.73 && ((c[0] > -0.6 && c[0] < -0.13) || (c[0] > -0.05 && c[0] < 0.362));
+  g.windows = [];
+  for (const { m, q, P, n, is, mid } of parts) {
+    const keep = [], glass = { 1: [], '-1': [], 0: [] }; let painted = false;
+    for (let i = 0; i < n; i++) { const c = mid(i); painted ||= is(i, coat); if (is(i, dark)) glass[upright(P, i) ? Math.sign(c[2]) : 0].push(i); else if (!panes.has(key(...c)) && !(door(c) && upright(P, i))) keep.push(i); }
+    for (const side of [1, -1, 0]) if (glass[side].length) { const mesh = s.mesh(pick(q, glass[side]), 'glass', { opacity: 0.2, side: 'double', cast: false }); g.body.add(mesh); if (side) g.windows.push({ mesh, side, all: mesh.geometry.attributes.position.array.slice() }); }
     m.geometry = pick(q, keep); m.material = m.material.clone(); m.material.side = THREE.DoubleSide; if (painted && opacity < 1) { m.material.transparent = true; m.material.opacity = opacity; m.castShadow = false; }
   }
-  g.body.add(...clear);
+  g.open = (u) => g.windows.forEach(({ mesh, all }) => { const a = mesh.geometry.attributes.position, foot = 0.545; for (let i = 0; i < a.count; i++) { const y = all[i * 3 + 1]; a.setY(i, y > foot ? foot + (y - foot) * (1 - 0.92 * u) : y); } a.needsUpdate = true; });
   return g;
+}
+
+/** A seat for w wide that faces +x: cushion, leaning back and headrests; .cloth are its cushions. */
+function seat(s, w, name) {
+  const cloth = { bevel: 0.05, tex: 'fabric', texSize: 0.4, rough: 0.95 }, heads = w > 1.2 ? [-w / 4, w / 4] : [0];
+  const soft = [s.extrude([[-0.42, 0.08], [0.34, 0.1], [0.4, 0.2], [0.34, 0.28], [0, 0.24], [-0.36, 0.2]], w - 0.1, name, cloth), s.extrude([[-0.5, 0.16], [-0.34, 0.16], [-0.38, 0.5], [-0.46, 0.96], [-0.58, 0.94], [-0.6, 0.6]], w - 0.1, name, cloth), ...heads.map((z) => s.box(0.12, 0.2, 0.36, name, { r: 0.05, tex: 'fabric', texSize: 0.4, at: [-0.54, 1.16, z], rot: [0, 0, 0.12] }))];
+  const g = s.group(...soft, ...heads.flatMap((z) => [-0.07, 0.07].map((d) => s.cyl(0.012, 0.14, 'steel', { at: [-0.53, 1.03, z + d] }))), s.box(0.5, 0.1, w * 0.8, 'iron', { at: [-0.05, 0.02, 0] })); g.cloth = soft; return g;
 }
 
 /** Fields and meadows as a block of land, w × d, its top at about y; .at(x, z) is the height of the ground. */

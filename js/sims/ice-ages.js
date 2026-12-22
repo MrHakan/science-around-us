@@ -2,6 +2,7 @@
 // real changes of the orbit), the Earth on its orbit with the three slow changes, and an ice core with its old air.
 import { fmt, clamp, plot, label } from '../kit.js';
 import { globe, latLon, landRings, sun, starfield, person, thermometer } from '../sim/props.js';
+import { dress, dressLand } from '../sim/surfaces.js';
 
 // Measured series, newest first. Every 2,000 years back to 420,000: sunlight on 21 June at 65° north (W/m², worked out
 // from the orbit of Berger & Loutre 1991) and oxygen in sea-floor shells (Lisiecki & Raymo 2005, δ18O × 100).
@@ -93,13 +94,18 @@ export default {
 const DOMES = [[60, -88, 21, 25], [55, -120, 12, 10], [63, 22, 13, 15], [73, 48, 9, 13], [57, -5, 6, 6], [73, -42, 13, 9, 'now'], [79, -88, 7, 9]];
 
 function sheets(s) {
-  const { p, THREE } = s, root = s.add(s.group()), R = 2.5, earth = globe(s, { r: R, ice: true }), turn = s.group(earth); turn.rotation.y = -58 * rad; root.add(turn);
+  const { p, THREE } = s, root = s.add(s.group()), R = 2.5, earth = globe(s, { r: R, real: true, clouds: false }), turn = s.group(earth); turn.rotation.y = -58 * rad; root.add(turn);
   const ring = s.tube(Array.from({ length: 72 }, (_, i) => latLon(65, i * 5, R * 1.004)), 0.011, 'yellow', { closed: true, plain: true, cast: false }); turn.add(ring);
-  const N = 1250, geo = new THREE.SphereGeometry(0.135, 12, 8); geo.scale(1, 0.34, 1); const ice = s.many(geo, N, 'white', { rough: 0.7, cast: false }), UP = new THREE.Vector3(0, 1, 0), q = new THREE.Quaternion(), v = new THREE.Vector3(); turn.add(ice.mesh);
-  let P = [], shown = -1; const share = (la, lo) => { let best = 9; for (const [a, b, ns, ew, now] of DOMES) { const x = ((((lo - b + 540) % 360) - 180) * Math.cos(la * rad)) / ew, y = (la - a) / ns, d = Math.hypot(x, y); if (d < 1) best = Math.min(best, now ? d * 0.0001 : 0.06 + 0.9 * d ** 1.5); } return best; };
+  // The ice sheets: one skin over the north of the globe. Where there is no ice it lies hidden under the ground.
+  const LA0 = 34, NA = s.low ? 62 : 118, NO = s.low ? 150 : 300, UP = new THREE.Vector3(0, 1, 0), v = new THREE.Vector3(), rough = hills(s.rng(3)), count = (NA + 1) * (NO + 1), DIR = new Float32Array(count * 3), KEEP = new Float32Array(count).fill(9), BUMP = new Float32Array(count), sheet = new THREE.BufferGeometry(), mesh = s.mesh(sheet, 'white', { tex: 'snow', texSize: 0.7, rough: 0.75, cast: false });
+  { const idx = []; for (let i = 0; i <= NA; i++) for (let j = 0; j <= NO; j++) { const k = i * (NO + 1) + j, la = LA0 + ((89.5 - LA0) * i) / NA, lo = -180 + (360 * j) / NO; v.copy(latLon(la, lo, 1)).toArray(DIR, k * 3); BUMP[k] = rough(v.x * 9 + 20, v.z * 9 + 20, 4) - 0.5; if (i < NA && j < NO) idx.push(k, k + 1, k + NO + 1, k + 1, k + NO + 2, k + NO + 1); } sheet.setAttribute('position', new THREE.BufferAttribute(DIR.slice().map((q) => q * R * 0.97), 3)); sheet.setAttribute('normal', new THREE.BufferAttribute(DIR.slice(), 3)); sheet.setIndex(idx); } mesh.frustumCulled = false; turn.add(mesh);
+  let shown = -1; const share = (la, lo) => { let best = 9; for (const [a, b, ns, ew, now] of DOMES) { const x = ((((lo - b + 540) % 360) - 180) * Math.cos(la * rad)) / ew, y = (la - a) / ns, d = Math.hypot(x, y); if (d < 1) best = Math.min(best, now ? d * 0.0001 : 0.06 + 0.9 * d ** 1.5); } return best; };
   landRings().then((rings) => {
-    const inside = (la, lo) => { let c = false; const x = lo * 10, y = la * 10; for (const r of rings) for (let i = 0, j = r.length - 2; i < r.length; j = i, i += 2) if (r[i + 1] > y !== r[j + 1] > y && x < ((r[j] - r[i]) * (y - r[i + 1])) / (r[j + 1] - r[i + 1]) + r[i]) c = !c; return c; };
-    const M = 9000; for (let i = 0; i < M && P.length < N; i++) { const z = 1 - (2 * i + 1) / M, la = Math.asin(z) / rad; if (la < 38) break; const lo = (((i * 137.50776) % 360) + 540) % 360 - 180, k = share(la, lo), shallow = (la > 52 && la < 66 && lo > -96 && lo < -76) || (la > 53 && la < 66 && lo > -6 && lo < 30) || (la > 68 && la < 81 && lo > 18 && lo < 70); if (k < 5 && (inside(la, lo) || (shallow && k > 0.05))) P.push([la, lo, k]); }
+    // Land or water, one circle of latitude at a time.
+    for (let i = 0; i <= NA; i++) {
+      const la = LA0 + ((89.5 - LA0) * i) / NA, y = la * 10 + 0.013, cut = []; for (const r of rings) for (let a = 0, b = r.length - 2; a < r.length; b = a, a += 2) if (r[a + 1] > y !== r[b + 1] > y) cut.push((((r[b] - r[a]) * (y - r[a + 1])) / (r[b + 1] - r[a + 1]) + r[a]) / 10); cut.sort((a, b) => a - b);
+      for (let j = 0, n = 0; j <= NO; j++) { const lo = -180 + (360 * j) / NO, q = i * (NO + 1) + j; while (n < cut.length && cut[n] < lo) n++; const k = share(la, lo), shallow = (la > 52 && la < 66 && lo > -96 && lo < -76) || (la > 53 && la < 66 && lo > -6 && lo < 30) || (la > 68 && la < 81 && lo > 18 && lo < 70); if (k < 5 && (n % 2 || (shallow && k > 0.05))) KEEP[q] = k; }
+    }
     shown = -1; s.lab.redraw();
   });
   // Rays: sunlight that falls on ice goes back into space, on dark land and sea most of it stays.
@@ -111,7 +117,7 @@ function sheets(s) {
     root, model() { V = history(help()); shown = -1; }, stop() { going = 0; }, play() { going = 1; T1 = 400; s.set('time', 400); },
     update(dt, t) {
       if (going) { T1 = Math.max(0, T1 - dt * 13); if (Math.abs(p.time - T1) > 25) going = 0; else { s.set('time', Math.round(T1)); if (T1 <= 0) going = 0; } }
-      const x = now(); if (Math.abs(x - shown) > 0.004) { shown = x; P.forEach(([la, lo, k], i) => { const g = k < 0.01 ? 1 : clamp((x - k) / 0.12, 0, 1); if (!g) { ice.hide(i); return; } v.copy(latLon(la, lo, 1)); const thick = k < 0.01 ? 0.03 : 0.1 * Math.sqrt(clamp(x - k, 0, 1)); ice.turn(i, v.x * (R + thick - 0.02), v.y * (R + thick - 0.02), v.z * (R + thick - 0.02), 0.5 + 0.55 * g, q.setFromUnitVectors(UP, v)); }); for (let i = P.length; i < N; i++) ice.hide(i); ice.done(); }
+      const x = now(); if (Math.abs(x - shown) > 0.004) { shown = x; const a = sheet.attributes.position.array; for (let i = 0; i < count; i++) { const k = KEEP[i], h = k > 5 ? -0.05 : k < 0.01 ? 0.022 + 0.02 * BUMP[i] : x > k ? 0.016 + 0.15 * Math.sqrt(x - k) + 0.035 * BUMP[i] : -0.05, r = R + h; a[i * 3] = DIR[i * 3] * r; a[i * 3 + 1] = DIR[i * 3 + 1] * r; a[i * 3 + 2] = DIR[i * 3 + 2] * r; } sheet.attributes.position.needsUpdate = true; sheet.computeVertexNormals(); }
       let j = 0; HITS.forEach((h, i) => { const n = h.clone().normalize(), a = h.clone().addScaledVector(S0, 1.7), out = S0.clone().negate().reflect(n), white = i < 2 ? clamp(x * 2.2 - [0.3, 0.45][i], 0, 1) : 0, back = p.mirror ? 0.1 + 0.6 * white : 0.1, e = h.clone().addScaledVector(out, 1.3); rays.line(i * 2, [a.x, a.y, a.z], [h.x, h.y, h.z], 0.7); rays.line(i * 2 + 1, [h.x, h.y, h.z], [e.x, e.y, e.z], back * 1.6); for (let k = 0; k < 10; k++) { const u = ((k + t * 0.9) % 10) / 10; if (u < 0.6) { v.lerpVectors(a, h, u / 0.6); dots.at(j, v.x, v.y, v.z, 1); } else if (k < back * 10) { v.lerpVectors(h, e, (u - 0.6) / 0.4); dots.at(j, v.x, v.y, v.z, 1); } else dots.hide(j); j++; } }); rays.done(); dots.done();
       const n = Math.round(ppm() / 5); GAS.forEach(([a, b, h], i) => { if (i >= n) { cloud.hide(i); return; } v.copy(latLon(a + 2 * Math.sin(t * 0.3 + i), b + 3 * Math.sin(t * 0.2 + i * 2), R + h)); cloud.at(i, v.x, v.y, v.z, 1); }); cloud.done();
       s.read('a', `${ago(p.time)}: sea level ${x * SEA < 6 ? 'as today' : `${fmt(x * SEA)} m lower`}`); s.read('b', `Whole Earth: ${warm() > -0.25 ? 'as warm as before 1850' : `${fmt(-warm(), 1)} °C colder than before 1850`}`); s.read('c', `Carbon dioxide: ${fmt(ppm())} ppm`);
@@ -130,7 +136,7 @@ function sheets(s) {
 
 function orbit(s) {
   const { p, THREE } = s, root = s.add(s.group()), A = 4.1, star = sun(s, { r: 0.5 }), lamp = new THREE.PointLight('#fff2d8', 60, 0, 1.6); root.add(star, lamp);
-  const path = lines(s, 160, 'sky', 0.012), earth = globe(s, { r: 0.72, ice: true }), axis = s.cyl(0.022, 2.35, 'bone', { plain: true, cast: false }), lean = s.group(earth, axis), ring = s.tube(Array.from({ length: 48 }, (_, i) => latLon(65, i * 7.5, 0.728)), 0.014, 'yellow', { closed: true, plain: true, cast: false }), spin = s.group(earth, ring), cone = s.ring(0.4, 0.009, 'violet', { plain: true, cast: false }), ship = s.group(lean, cone); lean.add(spin); root.add(path, ship);
+  const path = lines(s, 160, 'sky', 0.012), earth = globe(s, { r: 0.72, real: true, light: star }), axis = s.cyl(0.022, 2.35, 'bone', { plain: true, cast: false }), lean = s.group(earth, axis), ring = s.tube(Array.from({ length: 48 }, (_, i) => latLon(65, i * 7.5, 0.728)), 0.014, 'yellow', { closed: true, plain: true, cast: false }), spin = s.group(earth, ring), cone = s.ring(0.4, 0.009, 'violet', { plain: true, cast: false }), ship = s.group(lean, cone); lean.add(spin); root.add(path, ship);
   const near = s.ball(0.075, 'orange', { plain: true, cast: false }), jun = s.ball(0.075, 'yellow', { plain: true, cast: false }), dec = s.ball(0.075, 'sky', { plain: true, cast: false }); root.add(near, jun, dec);
   const e = () => p.stretch / 100, big = () => e() * 4, pos = (nu) => { const E = big(), r = (A * (1 - E * E)) / (1 + E * Math.cos(nu)); return [r * Math.cos(nu), 0, -r * Math.sin(nu)]; };
   // The nearest point lies on the right (+x). Northern summer is at the angle p.near from it.
@@ -166,8 +172,12 @@ function core(s) {
   const { p, THREE } = s, root = s.add(s.group()), TOP = 4.45, H = 4.2, rand = s.rng(41), y = (d) => TOP - 0.03 - (d / 3200) * H, tones = { cold: new THREE.Color('#2f74bd'), mid: new THREE.Color('#dcecf2'), warm: new THREE.Color('#ef8b3a') }, mix = new THREE.Color();
   const tint = (T) => (T < 0 ? mix.lerpColors(tones.mid, tones.cold, clamp(-T / 9.5, 0, 1)) : mix.lerpColors(tones.mid, tones.warm, clamp(T / 3, 0, 1)));
   const skin = s.paint(256, 1024, (ctx, w, h) => { for (let i = 0; i < h; i++) { ctx.fillStyle = `#${tint(at(TEMP, 4, age((i / h) * 3200)) / 10).getHexString()}`; ctx.fillRect(0, i, w, 1); } ctx.strokeStyle = 'rgba(255,255,255,.28)'; for (let i = 6; i < h; i += 7 + (i % 5)) { ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(w, i + 2 * Math.sin(i)); ctx.stroke(); } });
-  root.add(s.textured(new THREE.BoxGeometry(3.4, H, 1.7), skin, { rough: 0.5 })); root.children[0].position.set(-0.9, TOP - H / 2 - 0.03, 0); root.add(s.box(3.46, 0.07, 1.76, 'white', { at: [-0.9, TOP, 0], r: 0.02 }), s.box(3.46, 0.26, 1.76, 'rock', { at: [-0.9, TOP - H - 0.15, 0] }));
-  const X = -0.35, Z = 0.87, hole = s.box(0.09, 1, 0.03, 'black', { at: [X, 3, Z - 0.005], cast: false }), cable = s.cyl(0.008, 1, 'bone', { at: [X, 3, Z + 0.03], plain: true, cast: false }), drill = s.group(s.cyl(0.042, 0.4, 'steel', { at: [0, 0.2, 0] }), s.cone(0.05, 0.09, 'orange', { rot: [Math.PI, 0, 0], at: [0, -0.02, 0] })), mast = s.group(...[[-0.2, 0.1], [0.2, 0.1], [0, -0.25]].map(([a, b]) => s.tube([[a, 0, b], [a * 0.5, 0.4, b * 0.5], [0, 0.8, 0]], 0.014, 'steel')), s.ring(0.06, 0.014, 'orange', { at: [0, 0.78, 0.02] })); mast.position.set(X, TOP + 0.03, 0.72); const you = person(s, { h: 0.5, shirt: 'orange' }); you.position.set(-1.05, TOP + 0.03, 0.4); you.rotation.y = 0.9; const hut = s.group(s.box(0.7, 0.3, 0.42, 'red', { at: [0, 0.17, 0], r: 0.03 }), s.box(0.12, 0.2, 0.02, 'bone', { at: [0.12, 0.12, 0.22] })); hut.position.set(-1.9, TOP + 0.02, -0.25); root.add(hole, cable, drill, mast, you, hut);
+  root.add(s.textured(new THREE.BoxGeometry(3.4, H, 1.7), skin, { rough: 0.5 })); root.children[0].position.set(-0.9, TOP - H / 2 - 0.03, 0); const drifts = hills(s.rng(2)), snowAt = (x, z) => TOP + 0.03 + 0.09 * (drifts(x * 1.1, z * 2.6, 3) - 0.5) * clamp((0.75 - z) * 3, 0.15, 1), field = land(s, { w: 3.5, d: 1.8, nx: s.low ? 50 : 110, nz: s.low ? 26 : 56, base: TOP - 0.05, grounds: [['snow', 0.6, 0.9, 'white']], layers: [[9, 'white']], tex: 'snow', size: 0.6 }).set((x, z) => snowAt(x - 0.9, z), () => [1]); field.position.x = -0.9; root.add(field);
+  const bed = land(s, { w: 3.5, d: 1.8, nx: 60, nz: 30, base: TOP - H - 0.32, grounds: [['rock', 1, 1.2, 'rock']], layers: [[(x, z) => 0.1 + 0.05 * drifts(x * 2, z * 2), '#8a8176'], [9, '#6e675f']] }).set((x, z) => TOP - H - 0.03 + 0.12 * (drifts(x * 1.6, z * 1.6, 3) - 0.35), () => [1]); bed.position.x = -0.9; root.add(bed);
+  const X = -0.35, Z = 0.87, hole = s.box(0.09, 1, 0.03, 'black', { at: [X, 3, Z - 0.005], cast: false }), cable = s.cyl(0.008, 1, 'bone', { at: [X, 3, Z + 0.03], plain: true, cast: false }), drill = s.group(s.cyl(0.042, 0.4, 'steel', { at: [0, 0.2, 0] }), s.cone(0.05, 0.09, 'orange', { rot: [Math.PI, 0, 0], at: [0, -0.02, 0] })), mast = s.group(...[[-0.2, 0.1], [0.2, 0.1], [0, -0.25]].map(([a, b]) => s.tube([[a, 0, b], [a * 0.5, 0.4, b * 0.5], [0, 0.8, 0]], 0.014, 'steel')), ...[0.25, 0.5].flatMap((u) => [[-0.2, 0.1, 0.2, 0.1], [0.2, 0.1, 0, -0.25], [0, -0.25, -0.2, 0.1]].map(([a, b, c, d]) => s.tube([[a * (1 - u), 0.8 * u, b * (1 - u)], [c * (1 - u), 0.8 * u, d * (1 - u)]], 0.007, 'steel', { seg: 2 }))), s.ring(0.06, 0.014, 'orange', { at: [0, 0.78, 0.02] }), s.cyl(0.075, 0.13, 'orange', { at: [0.34, 0.12, -0.08], rot: [Math.PI / 2, 0, 0] }), s.cyl(0.1, 0.015, 'steel', { at: [0.34, 0.12, -0.01], rot: [Math.PI / 2, 0, 0] }), s.cyl(0.1, 0.015, 'steel', { at: [0.34, 0.12, -0.15], rot: [Math.PI / 2, 0, 0] }), s.box(0.26, 0.03, 0.24, 'iron', { at: [0.34, 0.02, -0.08] }), s.box(0.12, 0.14, 0.1, '#3b3f47', { at: [0.5, 0.09, 0.02], r: 0.01 }), s.tube([[0.34, 0.19, -0.02], [0.16, 0.5, 0], [0.02, 0.8, 0.02]], 0.006, 'bone', { seg: 4 })); mast.position.set(X, TOP + 0.03, 0.72); const you = person(s, { h: 0.5, shirt: 'orange' }); you.position.set(-1.05, TOP + 0.03, 0.4); you.rotation.y = 0.9; const hut = s.group(s.box(0.74, 0.3, 0.42, 'red', { at: [0, 0.25, 0], r: 0.05, rough: 0.5 }), s.box(0.76, 0.025, 0.44, 'white', { at: [0, 0.4, 0], r: 0.01 }), s.box(0.13, 0.22, 0.02, '#e9e4d6', { at: [0.2, 0.23, 0.212], r: 0.008 }), s.box(0.014, 0.03, 0.02, 'iron', { at: [0.245, 0.23, 0.226] }), ...[-0.22, -0.02].map((x) => s.box(0.12, 0.09, 0.016, '#ffdf9a', { at: [x, 0.29, 0.212], r: 0.004, glow: 0.5 })), ...[-0.31, 0.31].flatMap((x) => [-0.16, 0.16].map((z) => s.cyl(0.012, 0.13, 'steel', { at: [x, 0.05, z] }))), s.box(0.16, 0.02, 0.1, 'steel', { at: [0.2, 0.06, 0.27] }), s.cyl(0.02, 0.12, 'iron', { at: [-0.26, 0.46, -0.08] }), s.cyl(0.004, 0.36, 'steel', { at: [0.3, 0.58, -0.12] })); hut.position.set(-1.9, TOP + 0.02, -0.25);
+  // Flags mark the way in a snowstorm; ice cores wait in a tray.
+  for (const [x, z] of [[-2.45, 0.55], [-1.6, 0.7], [0.3, 0.5], [0.55, -0.4]]) root.add(s.cyl(0.006, 0.34, 'bone', { at: [x, TOP + 0.18, z] }), s.box(0.1, 0.06, 0.004, 'orange', { at: [x + 0.05, TOP + 0.31, z], cast: false })); root.add(s.box(0.52, 0.03, 0.16, 'wood', { at: [0.32, TOP + 0.07, -0.05], rot: [0, 0.3, 0] })); for (const i of [0, 1, 2]) root.add(s.cyl(0.022, 0.48, 'ice', { at: [0.32 + (i - 1) * 0.015, TOP + 0.105, -0.05 + (i - 1) * 0.048], rot: [0, 0.3, Math.PI / 2] }));
+   root.add(hole, cable, drill, mast, you, hut);
   const flakes = s.many('ball', 70, 'white', { r: 0.018, cast: false, plain: true }), FL = Array.from({ length: 70 }, () => [rand.range(-2.6, 0.8), rand.range(0, 1.3), rand.range(-0.8, 0.8)]); root.add(flakes.mesh);
   // The piece of core: grains of snow with open pores near the surface, clear ice with closed bubbles below 100 m.
   const C = [2.75, 2.3, 0], RC = 0.62, HC = 2.5, tube = s.cyl(RC, HC, 'ice', { at: C, seg: 40, opacity: 0.24, cast: false }), NS = 520, snow = s.many('ball', NS, 'white', { r: 0.1, cast: false }), NB = 30, small = s.many('ball', NB, 'white', { r: 0.055, cast: false, opacity: 0.55 }), BB = [0, 0.1, 0.24], RB = 0.32, bubble = s.ball(RB, 'white', { at: [C[0] + BB[0], C[1] + BB[1], C[2] + BB[2]], opacity: 0.26, cast: false }), NC = 46, gas = s.many('ball', NC, 'orange', { r: 0.03, cast: false }), ends = [1, -1].map((k) => s.ring(RC, 0.016, 'ice', { at: [C[0], C[1] + (k * HC) / 2, 0], rot: [Math.PI / 2, 0, 0] })); tube.material = tube.material.clone(); tube.material.depthWrite = false; root.add(tube, snow.mesh, small.mesh, bubble, gas.mesh, ...ends);
@@ -200,6 +210,39 @@ function core(s) {
 }
 
 // ---------- helpers ----------
+
+/** Smooth hills from a table of random numbers, 0…1; rough adds smaller and smaller ones, sharp turns the hollows into crests. */
+function hills(rand) {
+  const G = Array.from({ length: 1024 }, () => rand()), q = (a, b) => G[((a & 31) << 5) + (b & 31)];
+  const one = (x, y) => { const i = Math.floor(x), j = Math.floor(y), u = x - i, v = y - j, a = u * u * (3 - 2 * u), b = v * v * (3 - 2 * v); return (q(i, j) * (1 - a) + q(i + 1, j) * a) * (1 - b) + (q(i, j + 1) * (1 - a) + q(i + 1, j + 1) * a) * b; };
+  return (x, y, rough = 1, sharp = false) => { let h = 0, k = 0.5, all = 0; for (let i = 0; i < rough; i++) { const v = one(x + i * 7.3, y - i * 3.1); h += k * (sharp ? 1 - Math.abs(2 * v - 1) : v); all += k; k *= 0.5; [x, y] = [x * 1.62 + y * 1.18, y * 1.62 - x * 1.18]; } return h / all; };
+}
+
+/**
+ * Land cut out as a block of w × d: a skin with several grounds over cut faces that show the layers below.
+ * grounds: up to four [scan, size of a tile, relief, colour]; layers: [[lower edge below the skin, colour], …] from the top down.
+ * .set((x, z) => height, (x, z, height, level) => [weight of each ground])
+ */
+function land(s, { w, d, nx, nz, base = 0, grounds, layers, tex = 'rock', size = 1.6 }) {
+  const { THREE } = s, g = s.group(), top = s.surface(nx, nz, w, d, 'white', { paint: true, rough: 0.96 }), { position: P, normal: N, color: C } = top.geometry.attributes, K = new THREE.BufferAttribute(new Float32Array(P.count * 4), 4), hue = grounds.map((q) => s.tone(q[3])), L = layers.length;
+  top.geometry.setAttribute('kinds', K); top.material = top.material.clone(); top.material.side = THREE.FrontSide; g.add(top);
+  const rock = new THREE.MeshStandardNodeMaterial({ color: '#ffffff', vertexColors: true, roughness: 0.96 });
+  if (!s.low) { dressLand(top.material, grounds.map(([scan, tile, bump], i) => ({ tex: scan, size: tile, bump, where: (y, up, T) => T.attribute('kinds', 'vec4')['xyzw'[i]] }))); dress(rock, { tex, size, bump: 0.9, shade: 0.8 }); }
+  const walls = [[nx, 0, 1], [nz, 1, 0], [nx, 0, -1], [nz, -1, 0]].map(([n, ax, az]) => {
+    const m = n + 1, p = new Float32Array(m * L * 6), q = new Float32Array(m * L * 6), c = new Float32Array(m * L * 6), idx = [];
+    layers.forEach(([, colour], k) => { const t = s.tone(colour); for (let i = 0; i < m; i++) for (const e of [0, 1]) { const o = ((k * m + i) * 2 + e) * 3, u = i / n - 0.5; p[o] = ax ? (ax * w) / 2 : az * u * w; p[o + 2] = az ? (az * d) / 2 : -ax * u * d; q[o] = ax; q[o + 2] = az; t.toArray(c, o); if (!e && i < n) { const a = (k * m + i) * 2; idx.push(a, a + 2, a + 3, a, a + 3, a + 1); } } });
+    const b = new THREE.BufferGeometry(); b.setAttribute('position', new THREE.BufferAttribute(p, 3)); b.setAttribute('normal', new THREE.BufferAttribute(q, 3)); b.setAttribute('color', new THREE.BufferAttribute(c, 3)); b.setIndex(idx);
+    const o = new THREE.Mesh(b, rock); o.castShadow = o.receiveShadow = true; o.frustumCulled = false; g.add(o); return { m, p, b };
+  });
+  g.set = (height, kinds) => {
+    top.set(height);
+    for (let i = 0; i < P.count; i++) { const k = kinds(P.getX(i), P.getZ(i), P.getY(i), N.getY(i)); let r = 0, a = 0, b = 0, all = 1e-4; for (let j = 0; j < hue.length; j++) { const v = Math.max(0, k[j] || 0); K.array[i * 4 + j] = v; r += v * hue[j].r; a += v * hue[j].g; b += v * hue[j].b; all += v; } C.setXYZ(i, r / all, a / all, b / all); }
+    K.needsUpdate = C.needsUpdate = true;
+    for (const { m, p, b } of walls) { for (let i = 0; i < m; i++) { const x = p[i * 6], z = p[i * 6 + 2], h = height(x, z); let hi = h; layers.forEach(([deep], k) => { const lo = k === L - 1 ? base : Math.min(hi, Math.max(base, h - (typeof deep === 'function' ? deep(x, z) : deep))), o = (k * m + i) * 6; p[o + 1] = lo; p[o + 4] = hi; hi = lo; }); } b.attributes.position.needsUpdate = true; }
+    return g;
+  };
+  return g;
+}
 
 /** Many thin straight rods, set one by one with .line(i, from, to, thickness). */
 function lines(s, n, name, r) {

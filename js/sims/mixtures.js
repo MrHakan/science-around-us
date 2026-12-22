@@ -2,7 +2,7 @@
 // again, salt water pressed through a membrane (osmotic pressure decides the flow), and oil shaken
 // into vinegar (drops rise by Stokes' law and merge). An enlarged view shows the molecules.
 import { fmt, clamp } from '../kit.js';
-import { vessel, burner, balance, table, ATOM } from '../sim/props.js';
+import { vessel, burner, flame, balance, table, ATOM } from '../sim/props.js';
 
 // Grams that dissolve in 100 g of water at 0, 20, 40, 60, 80, 100 °C.
 const LIMIT = { sugar: [179, 204, 238, 287, 362, 487], salt: [35.7, 35.9, 36.4, 37.1, 38, 39.2] };
@@ -185,7 +185,7 @@ function boil(s) {
   for (const a of [0, 2.09, 4.19]) root.add(s.cyl(0.035, 1, 'iron', { at: [FX + Math.cos(a) * 0.85, 0.36, Math.sin(a) * 0.85] })); root.add(s.ring(0.88, 0.04, 'iron', { at: [FX, 0.88, 0], rot: [Math.PI / 2, 0, 0] }));
   const pot = vessel(s, { kind: 'flask', r: 1.15, h: 2.1, level: 0.42 }); pot.position.set(FX, 0.92, 0); root.add(pot);
   const cup = vessel(s, { kind: 'beaker', r: 0.72, h: 1.5, level: 0.04 }); cup.position.set(CX, -0.12, 0); root.add(cup);
-  const fire = burner(s, { h: 0.52, light: 1, air: 0.25 }); fire.position.set(FX, -0.14, 0); fire.fire.scale.set(1.7, 1.2, 1.7); fire.fire.position.y = -0.1; root.add(fire);
+  const lit = burner(s, { h: 0.5 }), fire = flame(s, { size: 0.62 }); lit.scale.set(1.5, 1, 1.5); lit.position.set(FX, -0.14, 0); fire.position.set(FX, 0.34, 0); root.add(lit, fire);
   // Steam rises, bends over and turns back into drops inside a cold water jacket.
   const path = new THREE.CatmullRomCurve3([[FX, 2.6, 0], [FX, 3.45, 0], [FX + 0.7, 3.85, 0], [FX + 1.7, 3.6, 0], [CX - 1.5, 2.4, 0], [CX - 0.35, 1.7, 0], [CX, 1.3, 0]].map((q) => new THREE.Vector3(...q)));
   root.add(s.mesh(new THREE.TubeGeometry(path, 60, 0.3, 14), 'glass', { opacity: 0.25, cast: false, rough: 0.2 }));
@@ -205,7 +205,7 @@ function boil(s) {
     root,
     start() { M.forEach((m, i) => { m.where = i < START ? 0 : 3; m.u = 0; }); out = 0; hot = p.heat ? 1 : 0; },
     update(dt, t) {
-      hot += ((p.heat ? 1 : 0) - hot) * Math.min(1, dt * 1.2); fire.light(hot).flicker(t);
+      hot += ((p.heat ? 1 : 0) - hot) * Math.min(1, dt * 1.2); fire.flicker(t, hot * 1.15);
       const n = inPot(), H = 0.42 * (0.3 + 0.7 * n / START) * 2.1;
       if (hot > 0.7 && n > 34 && (wait += dt) > 0.2) { wait = 0; const m = M.filter((x) => x.where === 0).sort((x, y) => y.y - x.y)[0]; m.where = 1; m.u = 0; }
       const cupH = Math.max(0.04, (out / 110) * 0.8); low = cupH; if (Math.abs(was[0] - H) > 0.01) { was[0] = H; pot.level(H / 2.1); } if (Math.abs(was[1] - cupH) > 0.01) { was[1] = cupH; cup.level(cupH); }

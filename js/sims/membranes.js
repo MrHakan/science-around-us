@@ -2,7 +2,12 @@
 // a litre of seawater and what the kidneys need to get rid of it, a fingertip in warm water, and salted food.
 import { fmt, clamp, lerp } from '../kit.js';
 import { person, vessel } from '../sim/props.js';
+import { wobble } from '../sim/shapes.js';
+import { dress, SURFACES } from '../sim/surfaces.js';
 
+/** A net of triangles (P corners, I triangles, C a colour per corner); several nets as one. */
+const net = (s, P, I, C) => { const g = new s.THREE.BufferGeometry(); g.setAttribute('position', new s.THREE.Float32BufferAttribute(P, 3)); if (C) g.setAttribute('color', new s.THREE.Float32BufferAttribute(C, 3)); g.setIndex(I); g.computeVertexNormals(); return g; };
+const merged = (s, list) => s.THREE.mergeGeometries(list.map((g) => { const h = new s.THREE.BufferGeometry(); h.setAttribute('position', g.attributes.position); h.setAttribute('normal', g.attributes.normal); h.setIndex(g.index || Array.from({ length: g.attributes.position.count }, (_, i) => i)); return h; }));
 const ease = (x) => x * x * (3 - 2 * x), ramp = (t, a, b) => ease(clamp((t - a) / (b - a), 0, 1));
 
 export default {
@@ -64,10 +69,13 @@ function tank(s) {
   const { p } = s, root = s.add(s.group()), rand = s.rng(5), W = 2.15, D = 1.2, H0 = 1.65, TOP = 3.1, N = 240, M = 40;
   const pane = (w, h, d, at) => root.add(s.box(w, h, d, 'glass', { opacity: 0.18, at, cast: false }));
   pane(2 * W + 0.1, TOP, 0.05, [0, TOP / 2, -D / 2 - 0.03]); pane(2 * W + 0.1, TOP, 0.05, [0, TOP / 2, D / 2 + 0.03]); for (const x of [-1, 1]) pane(0.05, TOP, D + 0.1, [x * (W + 0.05), TOP / 2, 0]);
-  root.add(s.box(2 * W + 0.3, 0.1, D + 0.25, 'stone', { at: [0, -0.02, 0], r: 0.03 }));
-  // The wall: a double sheet of balls with gaps for the water.
-  const NY = 22, NZ = 9, gapAt = (j, k) => j % 4 === 2 && k % 3 === 1, beads = s.many('ball', NY * NZ * 2, 'gold', { r: 0.075, seg: 2 }); root.add(beads.mesh);
-  let n = 0; for (let j = 0; j < NY; j++) for (let k = 0; k < NZ; k++) for (const x of [-0.06, 0.06]) { if (gapAt(j, k)) beads.hide(n++); else beads.at(n++, x, 0.1 + j * 0.14, -D / 2 + 0.05 + k * 0.137); } beads.done();
+  for (const y of [0.05, TOP]) for (const z of [-1, 1]) { root.add(s.box(2 * W + 0.24, 0.07, 0.07, 'black', { at: [0, y, z * (D / 2 + 0.03)] })); } // frame of the tank
+  for (const y of [0.05, TOP]) for (const x of [-1, 1]) root.add(s.box(0.07, 0.07, D + 0.1, 'black', { at: [x * (W + 0.07), y, 0] }));
+  root.add(s.box(2 * W + 1.3, 0.12, D + 1.1, 'wood', { at: [0, -0.07, 0] }));
+  // The wall: two sheets of round heads with fatty tails in between, as in the skin of a cell. A collar holds every gap open.
+  const NY = 22, NZ = 9, gapAt = (j, k) => j % 4 === 2 && k % 3 === 1, holes = [], beads = s.many('ball', NY * NZ * 2, 'gold', { r: 0.07, seg: 2, metal: 0, rough: 0.45 }), tails = s.many(merged(s, [-1, 1].map((q) => s.tube([[0.1, 0, q * 0.028], [0.05, 0.012, q * 0.034], [0.004, -0.008, q * 0.03]], 0.013, 'white', { seg: 6 }).geometry)), NY * NZ * 2, s.tone('fat').lerp(s.tone('orange'), 0.2), { cast: false }), flip = [new s.THREE.Quaternion(), new s.THREE.Quaternion().setFromAxisAngle(new s.THREE.Vector3(0, 1, 0), Math.PI)]; root.add(beads.mesh, tails.mesh);
+  let n = 0; for (let j = 0; j < NY; j++) for (let k = 0; k < NZ; k++) { const y = 0.1 + j * 0.14, z = -D / 2 + 0.05 + k * 0.137; if (gapAt(j, k)) holes.push([y, z]); [1, -1].forEach((q, i) => { if (gapAt(j, k)) { beads.hide(n); tails.hide(n); } else { beads.at(n, q * 0.105, y, z); tails.turn(n, 0, y, z, 1, flip[i]); } n++; }); } beads.done(); tails.done();
+  const collar = s.many(new s.THREE.TorusGeometry(0.08, 0.034, 12, 24).scale(1, 1, 3.4).rotateY(Math.PI / 2), holes.length, 'teal', { rough: 0.45 }); holes.forEach(([y, z], i) => collar.at(i, 0, y, z)); collar.done(); root.add(collar.mesh);
   const gaps = []; for (let j = 2; j < NY; j += 4) for (let k = 1; k < NZ; k += 3) gaps.push([0.1 + j * 0.14, -D / 2 + 0.05 + k * 0.137]);
   const body = [-1, 1].map((x) => { const b = s.box(W - 0.12, 1, D - 0.02, 'water', { opacity: 0.22, cast: false, at: [x * (W / 2 + 0.05), 0.5, 0] }); b.renderOrder = 6; root.add(b); return b; });
   const water = s.many('ball', N, 'blue', { r: 0.05, seg: 1, cast: false }), salt = s.many('ball', 2 * M, 'orange', { r: 0.085, seg: 2, cast: false }); root.add(water.mesh, salt.mesh);
@@ -112,7 +120,7 @@ function blood(s) {
   const { p } = s, root = s.add(s.group()), rand = s.rng(12), T = s.THREE, Y = 1.75, NT = 60, NA = 44, X = 3.1, HY = 1.6;
   const g = new T.BufferGeometry(), half = new Float32Array((NT + 1) * (NA + 1) * 3), idx = []; for (let j = 0; j < NA; j++) for (let i = 0; i < NT; i++) { const q = j * (NT + 1) + i; idx.push(q, q + 1, q + NT + 1, q + 1, q + NT + 2, q + NT + 1); } g.setAttribute('position', new T.BufferAttribute(half, 3)); g.setIndex(idx);
   const fg = new T.BufferGeometry(), flat = new Float32Array((NT + 1) * 6), fidx = []; for (let i = 0; i < NT; i++) fidx.push(2 * i, 2 * i + 1, 2 * i + 2, 2 * i + 1, 2 * i + 3, 2 * i + 2); fg.setAttribute('position', new T.BufferAttribute(flat, 3)); fg.setIndex(fidx);
-  const shell = s.mesh(g, 'red', { side: 'double', rough: 0.55 }), cut = s.mesh(fg, 'pink', { side: 'double', rough: 0.9 }), rim = s.rope(2 * NT + 2, 'red', { r: 0.055 }); root.add(shell, cut, rim.bodies.mesh, rim.joints.mesh); shell.position.y = cut.position.y = Y; cut.material = cut.material.clone(); shell.material = shell.material.clone();
+  const shell = s.mesh(g, 'red', { side: 'double', rough: 0.4 }), cut = s.mesh(fg, 'pink', { side: 'double', rough: 0.9, tex: 'bone', texSize: 0.8 }), rim = s.rope(2 * NT + 2, 'red', { r: 0.055, rough: 0.4 }); root.add(shell, cut, rim.bodies.mesh, rim.joints.mesh); shell.position.y = cut.position.y = Y; cut.material = cut.material.clone(); shell.material = shell.material.clone();
   // Outline at angle t from the top centre: a dented disc, blended into a ball when swollen and spiky when dried out.
   let vol = SIZE(p.around), popped = 0; const R0 = 1.75;
   const edge = (t) => { const x = Math.sin(t), sw = clamp((vol - 1) / 0.6, 0, 1), dry = clamp((1 - vol) / 0.42, 0, 1) , f = lerp(0.5 * (0.207 + 2.003 * x * x - 1.123 * x ** 4), 1, sw) * (1 - 0.28 * dry), k = R0 * lerp(1, 0.84, sw) * (1 - 0.09 * dry) * (1 + 0.075 * dry * Math.sin(t * 15) * (0.3 + 0.7 * x)); return [k * x, k * f * Math.cos(t)]; };
@@ -129,6 +137,7 @@ function blood(s) {
   const go = () => [rand.gauss() * 0.8, rand.gauss() * 0.8], W = Array.from({ length: NW }, () => ({ x: rand.range(-X, X), y: rand.range(-HY, HY), v: go(), z: rand.range(0.06, 0.16) }));
   const S = Array.from({ length: NS + NI }, (_, i) => { const q = { v: go(), z: 0.14, inn: i >= NS }; do { q.x = rand.range(-X, X) * (q.inn ? 0.5 : 1); q.y = rand.range(-HY, HY); } while (inside(q.x, q.y) !== q.inn); return q; }), H = Array.from({ length: 40 }, () => ({ x: 0, y: 0, v: go(), z: 0.1, out: false }));
   const box = s.box(2 * X + 0.3, 2 * HY + 0.25, 0.9, 'water', { opacity: 0.1, cast: false, at: [0, Y, -0.6] }); root.add(box);
+  root.add(s.box(2 * X + 0.7, 0.1, 1.9, 'wood', { at: [0, -0.03, -0.5] })); for (const x of [-1, 1]) root.add(s.box(0.06, 2 * HY + 0.3, 0.06, 'steel', { at: [x * (X + 0.15), Y, -1.05] })); // the slice of blood stands in a holder
   const arrows = [-1, 1].map(() => { const a = s.arrow('blue', { r: 0.07 }); root.add(a); return a; }), tag = s.label('', () => root.visible && arrows[1].visible && [0, Y + 1.62, 0.2], { side: 'top', tone: 'cold' });
   s.label('salt', () => root.visible && p.around > 0 && [S[0].x, S[0].y + Y, 0.2], { side: 'top', plain: true }); s.anchor('skin', () => root.visible && [edge(1.35)[0], edge(1.35)[1] + Y, 0.05]); s.anchor('outflow', () => root.visible && [-edge(Math.PI / 2)[0] - 0.35, Y, 0.1]);
   const step = (q, dt) => { if (rand() < dt * 2) q.v = go(); q.x += q.v[0] * dt; q.y += q.v[1] * dt; if (Math.abs(q.x) > X) { q.x = clamp(q.x, -X, X); q.v[0] *= -1; } if (Math.abs(q.y) > HY) { q.y = clamp(q.y, -HY, HY); q.v[1] *= -1; } };
@@ -158,7 +167,7 @@ function drink(s) {
   const { p } = s, root = s.add(s.group()), rand = s.rng(8), K = 1.45, R = 0.72;
   const glass = [vessel(s, { kind: 'beaker', r: R, h: 2.7, level: 0 }), vessel(s, { kind: 'beaker', r: R, h: 2.7, level: 0 })]; glass.forEach((g, i) => { g.position.x = i ? 2.35 : -2.35; if (g.liquid) g.liquid.visible = false; root.add(g); });
   const fill = (x, name, op) => { const c = s.cyl(R - 0.06, 1, name, { opacity: op, at: [x, 0.5, 0], cast: false, seg: 48 }); c.renderOrder = 6; root.add(c); return c; }, sea = fill(-2.35, 'water', 0.45), wee = fill(2.35, 'yellow', 0.5), debt = fill(2.35, 'red', 0.45); sea.scale.y = K; sea.position.y = 0.06 + K / 2;
-  const who = person(s, { h: 2.7, shirt: 'teal' }); who.position.set(0, 0, 0); root.add(who);
+  root.add(s.box(6.9, 0.12, 2.5, 'planks', { at: [0, -0.07, 0] })); const who = person(s, { h: 2.7, shirt: 'teal' }); who.position.set(0, 0, 0); root.add(who);
   const cubes = s.many(new s.THREE.BoxGeometry(0.13, 0.13, 0.13), 70, 'orange', { rough: 0.4 }), q = new s.THREE.Quaternion(), C = Array.from({ length: 35 }, (_, i) => ({ a: i * 2.4, r: (R - 0.2) * Math.sqrt((i + 0.5) / 35), f: rand(), w: rand() * 6 })); root.add(cubes.mesh);
   const a1 = s.arrow('blue', { r: 0.06 }), a2 = s.arrow('yellow', { r: 0.06 }); root.add(a1, a2); a1.set([-1.45, 1.9, 0], [-0.6, 1.9, 0]); a2.set([0.6, 1.2, 0], [1.45, 1.2, 0]);
   let need = 0; const goal = () => (p.drink * 10) / MAXURINE;
@@ -178,18 +187,32 @@ function drink(s) {
 
 // ---------- 4. a fingertip in warm water ----------
 
+/** The lines of a fingerprint: loops round the middle of the pad, a little darker and a little lower than the ridges between them. */
+function print(s, m) {
+  const T = s.THREE.TSL; dress(m, { ...SURFACES.skin, size: 0.42, bump: 0.35 });
+  const q = T.positionGeometry.toVarying(), x = q.x.add(1.15), z = q.z.mul(1.25), way = T.length(T.vec2(T.max(x, x.mul(0.42)), z)).mul(62).add(T.sin(q.x.mul(5.1)).mul(1.6)).add(T.sin(q.z.mul(7.3).add(q.x.mul(3))).mul(1.4));
+  const groove = T.smoothstep(0.25, 0.95, T.sin(way)).mul(T.smoothstep(0.1, 0.5, T.normalize(T.normalGeometry.toVarying()).y)).mul(T.smoothstep(1.2, 0.5, q.x));
+  m.colorNode = m.colorNode.mul(T.float(1).sub(groove.mul(0.17)));
+}
+/** Nail with its pale free edge, seen from below the pad. */
+const nail = (s, x, y) => s.group(s.sculpt([{ ball: [x + 0.05, y, 0], r: [0.72, 0.33, 0.62] }, { ball: [x + 0.1, y + 0.3, 0], r: [1.2, 0.42, 1.1], cut: true, melt: 0.03 }], s.tone('skin').lerp(s.tone('white'), 0.35), { cell: 0.035, melt: 0.02, rough: 0.22, tex: false }), s.sculpt([{ ball: [x - 0.44, y - 0.06, 0], r: [0.34, 0.2, 0.46] }, { ball: [x + 0.12, y, 0], r: [0.72, 0.6, 0.9], cut: true, melt: 0.02 }, { ball: [x - 0.3, y + 0.24, 0], r: [0.9, 0.3, 0.9], cut: true, melt: 0.02 }], 'white', { cell: 0.03, melt: 0.02, rough: 0.3 }));
+
 function finger(s) {
   const { p } = s, root = s.add(s.group()), T = s.THREE, NU = 96, NA = 132, X0 = 1.35, LEN = 3.5, CY = 0.98;
   const g = new T.BufferGeometry(), pos = new Float32Array((NU + 1) * (NA + 1) * 3), col = new Float32Array(pos.length), idx = []; for (let j = 0; j < NU; j++) for (let i = 0; i < NA; i++) { const q = j * (NA + 1) + i; idx.push(q, q + NA + 1, q + 1, q + 1, q + NA + 1, q + NA + 2); } g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setAttribute('color', new T.BufferAttribute(col, 3)); g.setIndex(idx);
   // Cut face: rings from the middle to the skin, coloured as bone, soft pulp and skin.
-  const FR = [0, 0.5, 0.86, 0.861, 0.955, 0.956, 1], fg = new T.BufferGeometry(), fp = new Float32Array(FR.length * (NA + 1) * 3), fc = new Float32Array(fp.length), fi = []; for (let j = 0; j < FR.length - 1; j++) for (let i = 0; i < NA; i++) { const q = j * (NA + 1) + i; fi.push(q, q + 1, q + NA + 1, q + 1, q + NA + 2, q + NA + 1); } fg.setAttribute('position', new T.BufferAttribute(fp, 3)); fg.setAttribute('color', new T.BufferAttribute(fc, 3)); fg.setIndex(fi);
-  const tone = (n, w = 0) => s.tone(n).lerp(s.tone('white'), w), skin = tone('skin', 0.15), deep = skin.clone().multiplyScalar(0.55), wet = tone('blue', 0.25), pulp = tone('pink', 0.45), derm = tone('pink', 0.1), outer = tone('skin', 0.45), pale = tone('skin', 0.6), C = new T.Color();
-  FR.forEach((f, j) => { const c = j <= 2 ? pulp : j <= 4 ? derm : outer; for (let i = 0; i <= NA; i++) c.toArray(fc, (j * (NA + 1) + i) * 3); });
-  root.add(s.mesh(g, '#ffffff', { vertexColors: true, side: 'double', rough: 0.7 }), s.mesh(fg, '#ffffff', { vertexColors: true, side: 'double', rough: 0.9 }));
-  root.add(s.cyl(0.3, 0.06, 'bone', { rot: [0, 0, Math.PI / 2], at: [X0 + 0.02, CY - 0.18, 0] }), s.ball(0.62, 'bone', { at: [-1.35, CY - 0.36, 0], rough: 0.25 })); root.children[3].scale.set(1.05, 0.52, 1.02);
+  const FR = [0, 0.08, 0.16, 0.24, 0.32, 0.4, 0.47, 0.54, 0.61, 0.68, 0.75, 0.81, 0.86, 0.861, 0.91, 0.955, 0.956, 1], fg = new T.BufferGeometry(), fp = new Float32Array(FR.length * (NA + 1) * 3), fc = new Float32Array(fp.length), fi = []; for (let j = 0; j < FR.length - 1; j++) for (let i = 0; i < NA; i++) { const q = j * (NA + 1) + i; fi.push(q, q + 1, q + NA + 1, q + 1, q + NA + 2, q + NA + 1); } fg.setAttribute('position', new T.BufferAttribute(fp, 3)); fg.setAttribute('color', new T.BufferAttribute(fc, 3)); fg.setIndex(fi);
+  const tone = (n, w = 0) => s.tone(n).lerp(s.tone('white'), w), skin = tone('skin', 0.15), deep = skin.clone().multiplyScalar(0.55), wet = tone('blue', 0.25), pulp = tone('pink', 0.45), derm = tone('pink', 0.12), outer = tone('skin', 0.45), pale = tone('skin', 0.36), C = new T.Color();
+  // Soft lobes of fat between strands of pink tissue, then the two layers of the skin.
+  const lobe = tone('fat', 0.25); FR.forEach((f, j) => { for (let i = 0; i <= NA; i++) { const a = (i / NA) * 2 * Math.PI, x = Math.sin(a) * f, y = Math.cos(a) * f, v = Math.abs(wobble(x * 7, y * 7, 1)) + 0.4 * Math.abs(wobble(x * 13, y * 13, 4)); C.copy(f <= 0.86 ? derm : f <= 0.955 ? derm : outer); if (f <= 0.86) C.lerp(lobe, clamp((v - 0.12) * 4, 0, 1)); C.toArray(fc, (j * (NA + 1) + i) * 3); } });
+  const hide = s.mesh(g, '#ffffff', { vertexColors: true, side: 'double', rough: 0.55 }); hide.material = hide.material.clone(); if (!s.low) print(s, hide.material);
+  root.add(hide, s.mesh(fg, '#ffffff', { vertexColors: true, side: 'double', rough: 0.9 }));
+  // Bone with a spongy core; the nail lies underneath.
+  root.add(s.lathe([[0, 0.02], [0.1, 0.05], [0.2, 0.03], [0.235, 0.05], [0.25, 0.1], [0.29, 0.11], [0.31, 0.07], [0.31, -0.1]], 'bone', { rot: [0, 0, -Math.PI / 2], at: [X0 + 0.04, CY - 0.18, 0], tex: 'bone', texSize: 0.4 }), s.disc(0.235, s.tone('blood').lerp(s.tone('bone'), 0.35), { rot: [0, Math.PI / 2, 0], at: [X0 + 0.105, CY - 0.18, 0], tex: 'sand', texSize: 0.35 }), nail(s, -1.35, CY - 0.36));
   // Three blood vessels and a nerve stick out of the cut like cables.
-  const pipes = [[0.33, -0.36], [0.47, 0.02], [0.33, 0.4]].map(([y, z]) => { const v = s.cyl(1, 0.75, 'red', { rot: [0, 0, Math.PI / 2], at: [X0 + 0.33, CY + y, z], seg: 28 }); root.add(v); return v; });
-  const nerve = s.cyl(0.075, 0.95, 'yellow', { rot: [0, 0, Math.PI / 2], at: [X0 + 0.42, CY + 0.13, 0.62] }), stump = s.cyl(0.075, 0.3, 'grey', { rot: [0, 0, Math.PI / 2], at: [X0 + 0.12, CY + 0.13, 0.62] }), loose = s.cyl(0.075, 0.42, 'yellow', { rot: [0, 0, Math.PI / 2 - 0.35], at: [X0 + 0.72, CY + 0.02, 0.7] }), spark = s.glow('yellow', 0.55, { opacity: 0.9 }); root.add(nerve, stump, loose, spark);
+  const pipes = [[0.33, -0.36], [0.47, 0.02], [0.33, 0.4]].map(([y, z]) => { const v = s.group(s.lathe([[1, -0.4], [1, 0.36], [0.94, 0.4], [0.82, 0.4], [0.76, 0.36], [0.74, 0.1]], 'red', { seg: 32, rough: 0.4 }), s.lathe([[0, 0.24], [0.6, 0.25], [0.76, 0.28]], 'blood', { seg: 24, rough: 0.2 })); v.rotation.z = -Math.PI / 2; v.position.set(X0 + 0.33, CY + y, z); root.add(v); return v; });
+  const cable = (l, name, at, tilt = 0) => { const g = s.group(s.cyl(0.078, l, name), ...[0, 1, 2, 3, 4, 5, 6].map((i) => s.cyl(0.02, l + 0.05, i ? 'nerve' : name, { at: [i ? 0.046 * Math.cos(i * 1.047) : 0, 0, i ? 0.046 * Math.sin(i * 1.047) : 0], seg: 10, r: 0 }))); g.rotation.z = Math.PI / 2 - tilt; g.position.set(...at); return g; }; // a nerve is a bundle of threads
+  const nerve = cable(0.95, 'yellow', [X0 + 0.42, CY + 0.13, 0.62]), stump = cable(0.3, 'grey', [X0 + 0.12, CY + 0.13, 0.62]), loose = cable(0.42, 'yellow', [X0 + 0.72, CY + 0.02, 0.7], 0.35), spark = s.glow('yellow', 0.55, { opacity: 0.9 }); root.add(nerve, stump, loose, spark);
   const bath = s.box(LEN + 0.7, 1.5, 2.7, 'water', { opacity: 0.16, cast: false, r: 0.05, at: [-0.7, 0.75, 0] }); bath.renderOrder = 6; root.add(bath);
   const plate = s.box(3.6, 0.09, 2.3, 'glass', { opacity: 0.25, cast: false }); plate.renderOrder = 8; root.add(plate);
   const beads = s.many('ball', 40, 'blue', { r: 0.045, seg: 1, cast: false }); root.add(beads.mesh);
@@ -223,9 +246,25 @@ function finger(s) {
 
 // ---------- 5. salted food ----------
 
+/** A piece of salmon, 3.5 wide, with its top at 0.62: flakes of muscle between white lines of fat, silver skin below. */
+function fillet(s) {
+  const nx = s.low ? 60 : 190, nz = s.low ? 40 : 110, P = [], C = [], I = [], red = s.tone('orange').lerp(s.tone('pink'), 0.55), dark = red.clone().lerp(s.tone('red'), 0.45), fat = s.tone('white').lerp(red, 0.12), skin = s.tone('steel').lerp(s.tone('night'), 0.35), c = red.clone(), m = 7;
+  // Rows run over the top from one long edge to the other and down both sides.
+  for (let i = 0; i <= nx; i++) for (let j = -m; j <= nz + m; j++) {
+    const u = i / nx, v = clamp(j / nz, 0, 1), drop = j < 0 ? -j / m : j > nz ? (j - nz) / m : 0, ex = Math.max(0, Math.abs(u - 0.5) * 2 - 0.93) / 0.07, ez = Math.max(0, Math.abs(v - 0.5) * 2 - 0.93) / 0.07;
+    const x = -3.5 + 3.5 * u, z = (v - 0.5) * 2.3 * (1 + 0.02 * wobble(u * 9, 1, 2)), way = x * 1.6 + 0.55 * Math.abs(z + 0.25) + 0.12 * wobble(x * 2, z * 2, 1), f = way * 2.2 - Math.floor(way * 2.2), seam = Math.exp(-(((Math.min(f, 1 - f)) / 0.075) ** 2)), mid = Math.exp(-(((z + 0.25) / 0.05) ** 2)), white = Math.max(seam * (0.75 + 0.25 * wobble(x * 6, z * 6, 3)), mid * 0.7);
+    const y = drop ? 0.62 - 0.09 - 0.49 * drop : 0.62 - 0.1 * Math.min(1, Math.max(ex, ez)) ** 2 - 0.012 * white + 0.006 * wobble(x * 5, z * 5, 7);
+    P.push(x, y, z + (drop ? Math.sign(z) * 0.02 * Math.sin(drop * Math.PI) : 0)); c.copy(red).lerp(dark, 0.35 + 0.35 * wobble(x * 1.7, z * 2.6, 5)).lerp(fat, clamp(white, 0, 1) * 0.8); if (drop > 0.86) c.copy(skin); c.toArray(C, C.length);
+  }
+  const w = nz + 2 * m + 1; for (let i = 0; i < nx; i++) for (let j = 0; j < w - 1; j++) { const a = i * w + j; I.push(a, a + 1, a + w, a + 1, a + w + 1, a + w); }
+  // The two cut ends.
+  for (const i of [0, nx]) { const o = P.length / 3, from = i * w; for (let j = 0; j < w; j++) for (const k of [0, 1]) { const q = (from + j) * 3, y = P[q + 1]; P.push(P[q], k ? y : 0.04, P[q + 2]); c.fromArray(C, q); if (!k) c.copy(skin); c.toArray(C, C.length); } for (let j = 0; j < w - 1; j++) { const a = o + j * 2; if (i) I.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); else I.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); } }
+  return s.mesh(net(s, P, I, C), '#ffffff', { vertexColors: true, side: 'double', rough: 0.34 });
+}
+
 function food(s) {
   const { p } = s, root = s.add(s.group()), rand = s.rng(21), T = s.THREE, q = new T.Quaternion(), e = new T.Euler();
-  const slab = s.box(3.5, 0.62, 2.3, 'lava', { r: 0.14, at: [-1.75, 0.31, 0] }); slab.material = slab.material.clone(); slab.material.color.copy(s.tone('orange').lerp(s.tone('pink'), 0.6)); root.add(slab); for (let i = 0; i < 6; i++) root.add(s.tube([[-3.2 + i * 0.55, 0.627, -1], [-3.0 + i * 0.55, 0.632, 0], [-3.2 + i * 0.55, 0.627, 1]], 0.022, 'white'));
+  root.add(s.box(4.3, 0.12, 3, 'wood', { r: 0.05, at: [-1.75, -0.03, 0] }), fillet(s));
   // Bacteria fill the surface outwards from a few starting points.
   const seeds = [[-2.7, 0.3], [-1.2, -0.4], [-0.9, 0.7], [-2.2, -0.7]], spots = []; for (let i = 0; i < 17; i++) for (let j = 0; j < 11; j++) spots.push([-3.3 + i * 0.194 + rand.range(-0.03, 0.03), -0.98 + j * 0.196 + rand.range(-0.03, 0.03)]);
   const near = (c) => spots.map((x) => [x, Math.min(...c.map(([a, b]) => Math.hypot(a - x[0], b - x[1]))) + rand() * 0.12]).sort((a, b) => a[1] - b[1]).map((x) => x[0]);
@@ -237,8 +276,13 @@ function food(s) {
   const big = s.group(), A = 0.95, R = 0.62; big.position.set(1.95, 1.75, 0); big.rotation.set(0.75, 0, 0.0); root.add(big);
   const bowl = (r, a, name, wave) => { const nu = 80, nv = 12, P = [], I = []; for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) { const u = (i / nu) * 2 * Math.PI, f = (j / nv) * (Math.PI / 2), k = r * wave(u); P.push(Math.sign(Math.cos(u)) * a + k * Math.cos(f) * Math.cos(u), -r * 0.85 * Math.sin(f), k * Math.cos(f) * Math.sin(u)); if (i < nu && j < nv) { const o = j * (nu + 1) + i; I.push(o, o + 1, o + nu + 1, o + 1, o + nu + 2, o + nu + 1); } } const m = new T.BufferGeometry(); m.setAttribute('position', new T.Float32BufferAttribute(P, 3)); m.setIndex(I); m.computeVertexNormals(); return s.mesh(m, name, { side: 'double' }); };
   const line = (r, a, wave) => Array.from({ length: 90 }, (_, i) => { const u = (i / 90) * 2 * Math.PI; return [Math.sign(Math.cos(u)) * a + r * wave(u) * Math.cos(u), r * wave(u) * Math.sin(u)]; });
-  big.add(bowl(R, A, 'leaf', () => 1), s.tube(line(R, A, () => 1).map(([x, z]) => [x, 0, z]), 0.05, 'green', { closed: true, seg: 200 }));
-  const wave = (u) => 1 - 0.13 * Math.max(0, Math.sin(u * 5 + 1)) , inner = s.group(), full = s.group(), dried = s.group(), fillIn = (g, w) => { const pts = line(R - 0.08, A, w); g.add(s.extrude(pts, 0.04, s.tone('leaf').lerp(s.tone('white'), 0.6), { rot: [Math.PI / 2, 0, 0], at: [0, -0.01, 0] }), s.tube(pts.map(([x, z]) => [x, 0, z]), 0.032, 'orange', { closed: true, seg: 200 })); }; fillIn(full, () => 1); fillIn(dried, wave); inner.add(full, dried); inner.add(s.tube(Array.from({ length: 40 }, (_, i) => [-0.55 + (i / 39) * 1.1, 0.05, 0.2 * Math.sin(i * 1.1) * Math.sin((i / 39) * Math.PI)]), 0.026, 'blue', { seg: 220 })); big.add(inner);
+  // Outside a stiff wall in two layers; inside the soft skin, its filling with ribosomes, and the DNA wound up like a cord.
+  const loop = (r, w, y, thick, name) => s.tube(line(r, A, w).map(([x, z]) => [x, y, z]), thick, name, { closed: true, seg: 200, rough: 0.45 }); big.add(bowl(R + 0.02, A, 'green', (u) => 1 + 0.008 * Math.sin(u * 23)), loop(R + 0.015, () => 1, 0, 0.05, 'green'), loop(R - 0.045, () => 1, 0.005, 0.03, s.tone('green').lerp(s.tone('white'), 0.45)));
+  const wave = (u) => 1 - 0.13 * Math.max(0, Math.sin(u * 5 + 1)), inner = s.group(), full = s.group(), dried = s.group(), soup = s.tone('leaf').lerp(s.tone('yellow'), 0.25).lerp(s.tone('white'), 0.5);
+  const fillIn = (g, w) => { const pts = line(R - 0.1, A, w), P = [0, 0, 0], I = [], J = s.low ? 5 : 12; for (let j = 1; j <= J; j++) for (let i = 0; i < 90; i++) { const q = j / J, x = pts[i][0] * q, z = pts[i][1] * q, o = 1 + (j - 1) * 90, n = (i + 1) % 90; P.push(x, 0.018 * wobble(x * 5, z * 5, 2), z); if (j === 1) I.push(0, o + n, o + i); else I.push(o - 90 + i, o + n, o + i, o - 90 + i, o - 90 + n, o + n); } g.add(s.mesh(net(s, P, I), soup, { rough: 0.6, tex: 'bone', texSize: 0.7 }), loop(R - 0.1, w, 0, 0.032, 'orange'), loop(R - 0.155, w, 0.004, 0.02, s.tone('orange').lerp(s.tone('white'), 0.45))); };
+  fillIn(full, () => 1); fillIn(dried, wave); inner.add(full, dried); const nc = s.low ? 260 : 620, cord = Array.from({ length: nc }, (_, i) => { const u = i / nc, b = u * 330, t = u * 2 * Math.PI; return [0.62 * Math.cos(t) * (1 + 0.25 * Math.sin(t * 6)) + 0.02 * Math.cos(b), 0.05 + 0.03 * Math.sin(t * 9) + 0.02 * Math.sin(b), 0.2 * Math.sin(t) + 0.09 * Math.sin(t * 7) + 0.02 * Math.cos(b)]; });
+  inner.add(s.tube(cord, 0.011, 'blue', { closed: true, seg: cord.length * 2 })); const tiny = s.many('ball', 90, 'violet', { r: 0.02, seg: 1, cast: false }); for (let i = 0; i < 90; i++) { const a = i * 2.4, r = Math.sqrt((i + 0.5) / 90) * (R - 0.18); tiny.at(i, Math.sign(Math.cos(a)) * A * ((i * 0.37) % 1) + r * Math.cos(a), 0.02, r * Math.sin(a)); } tiny.done(); inner.add(tiny.mesh); big.add(inner);
+  root.add(s.cyl(0.035, 1.3, 'steel', { at: [1.95, 0.62, -0.36] }), s.cyl(0.42, 0.07, 'darkwood', { at: [1.95, 0.01, -0.36] }));
   const NW = 150, NS = 60, water = s.many('ball', NW, 'blue', { r: 0.036, seg: 1, cast: false }), salt = s.many('ball', NS, 'orange', { r: 0.055, seg: 1, cast: false }); big.add(water.mesh, salt.mesh); const go = () => [rand.gauss() * 0.5, rand.gauss() * 0.5], BX = 1.95, BZ = 1.05;
   let k = 1; const squeeze = () => 1 - 0.4 * ramp(p.salt, 2, 20), inn = (x, z) => { const X = Math.max(0, Math.abs(x) / k - A), r = (R - 0.05) * (k < 0.97 ? 0.95 : 1); return Math.hypot(X, z / k) < r; };
   const W = Array.from({ length: NW }, () => ({ x: rand.range(-BX, BX), z: rand.range(-BZ, BZ), v: go() })), S = Array.from({ length: NS }, (_, i) => ({ x: rand.range(-BX, BX), z: (i % 2 ? 1 : -1) * rand.range(0.72, BZ), v: go() }));

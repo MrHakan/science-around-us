@@ -2,8 +2,9 @@
 // (and 28,800 bath toys adrift on them), a river and a sea that keeps the salt, and a tank with two waters.
 import { fmt, clamp } from '../kit.js';
 import LAND from '../vendor/land.js';
-import { globe, cloud, tree, table } from '../sim/props.js';
+import { globe, cloud, tree, table, sun } from '../sim/props.js';
 import { wobble } from '../sim/shapes.js';
+import { dress, dressLand } from '../sim/surfaces.js';
 
 const DEG = Math.PI / 180, EARTH = 6.371e6;
 
@@ -169,7 +170,7 @@ export default {
 function world(s) {
   const { p, THREE } = s, root = s.add(s.group()), rand = s.rng(11), R = 2.6, { land, flow } = ocean(), V3 = THREE.Vector3;
   root.position.set(0, 3, 0);
-  const earth = globe(s, { r: R, paint(ctx, w, h) { ctx.fillStyle = 'rgba(255,255,255,.45)'; ctx.fillRect(0, 0, w, h * 0.055); } }); /* sea ice */ earth.rotation.y = Math.PI / 2; root.add(earth); // 180° faces the reader
+  const earth = globe(s, { r: R, real: true, clouds: false, paint(ctx, w, h) { ctx.fillStyle = 'rgba(255,255,255,.45)'; ctx.fillRect(0, 0, w, h * 0.055); } }); /* sea ice */ earth.rotation.y = Math.PI / 2; root.add(earth); // 180° faces the reader
   root.add(s.cyl(0.95, 0.24, 'wood', { top: 0.7, at: [0, -2.86, 0] }), s.ring(0.72, 0.07, 'darkwood', { at: [0, -2.52, 0], rot: [Math.PI / 2, 0, 0] }));
   const pos = (lat, lon, h, v) => { const a = lat * DEG, l = lon * DEG, r = R + h, c = Math.cos(a) * r; return v.set(-c * Math.sin(l), Math.sin(a) * r, -c * Math.cos(l)); };
   const spot = (lat, lon, h = 0.05) => pos(lat, lon, h, new V3()).add(root.position).toArray();
@@ -185,7 +186,8 @@ function world(s) {
   // The toys: one dot for every hundred.
   const kinds = ['yellow', 'red', 'green', 'blue'], toys = s.many('ball', 288, 'yellow', { r: 0.042, cast: false, seg: 2 }); root.add(toys.mesh);
   for (let i = 0; i < 288; i++) toys.tint(i, kinds[i % 4]);
-  const duck = s.group(s.blob(0.17, 'yellow', { bump: 0, squash: [0.8, 1.15, 0.62] }), s.ball(0.095, 'yellow', { at: [0, 0.13, 0.16] }), s.cone(0.05, 0.1, 'orange', { at: [0, 0.25, 0.15] }), s.cone(0.07, 0.12, 'yellow', { at: [0, -0.2, 0.06], rot: [2.4, 0, 0] }), s.ball(0.016, 'black', { at: [0.05, 0.19, 0.21] }), s.ball(0.016, 'black', { at: [-0.05, 0.19, 0.21] })); duck.scale.setScalar(1.25); root.add(duck);
+  // A rubber duck, afloat: +y is forward, +z away from the Earth.
+  const duck = s.group(s.sculpt([{ ball: [0, 0, 0], r: [0.135, 0.18, 0.095] }, { ball: [0, 0.07, 0.03], r: [0.105, 0.1, 0.09] }, { ball: [0, 0.105, 0.175], r: [0.09, 0.095, 0.088], melt: 0.05 }, { limb: [[0, -0.13, 0.02], [0, -0.23, 0.1]], r: [0.075, 0.018], melt: 0.06 }, { ball: [0.125, -0.02, 0.035], r: [0.035, 0.1, 0.055], turn: [0.25, 0, 0], melt: 0.02 }, { ball: [-0.125, -0.02, 0.035], r: [0.035, 0.1, 0.055], turn: [0.25, 0, 0], melt: 0.02 }, { ball: [0, 0.205, 0.168], r: [0.045, 0.055, 0.016], melt: 0.012, name: 'orange' }, { ball: [0, 0.2, 0.15], r: [0.036, 0.042, 0.012], melt: 0.01, name: 'orange' }], 'yellow', { cell: 0.011, melt: 0.05, rough: 0.3 }), ...[1, -1].flatMap((k) => [s.ball(0.019, 'white', { at: [k * 0.05, 0.172, 0.208], rough: 0.2 }), s.ball(0.013, 'black', { at: [k * 0.054, 0.184, 0.213], rough: 0.15 })])); duck.scale.setScalar(1.25); root.add(duck);
   const track = s.rope(MONTHS * 2, 'yellow', { r: 0.016, cast: false, plain: true }); root.add(track.bodies.mesh, track.joints.mesh);
   const blow = new THREE.ConeGeometry(0.5, 1, 10), gusts = s.many(blow, 300, 'white', { cast: false }); root.add(gusts.mesh);
   { let i = 0; for (let lat = -60; lat <= 72; lat += 9) for (let lon = -180; lon < 180; lon += 9 / Math.max(0.35, Math.cos(lat * DEG)) * 1.35) { if (i >= 300) break; wind(lat, lon, o); const v = Math.hypot(o[0], o[1]); if (v < 1.2) continue; pos(lat, lon, 0.2, D.clone()); const q = aim(lat, lon, o[0], o[1]), w = pos(lat, lon, 0.2, new V3()); gusts.turn(i++, w.x, w.y, w.z, [0.075, 0.05 * v, 0.03], q); } gusts.done(); }
@@ -253,16 +255,18 @@ function basin(s) {
     if (x > -3.3 && x < 1.2) y -= 0.13 * Math.exp(-(((z - mid(x)) / 0.17) ** 2)); // the river bed
     return y;
   };
-  const ground = block(s, { w: W, d: Dz, nx: s.low ? 80 : 130, nz: s.low ? 26 : 40, base: () => -1.9 }); root.add(ground);
-  const grass = s.tone('grass'), rock = s.tone('rock'), sand = s.tone('sand'), white = s.tone('white'), c = new THREE.Color();
-  ground.set(land, (x, z, y) => (y < 0.1 ? sand : c.copy(grass).lerp(rock, clamp((y - 1.35) * 1.5, 0, 1)).lerp(white, clamp((y - 2.9) * 3, 0, 0.9))));
+  // The real ground: crests on the mountain, soil on folded rock in the cut face.
+  const crag = hills(s.rng(12)), relief = (x, z) => { const f = Math.min(1, hill(x, z) / 2.5), free = clamp((-2.1 - x) * 1.6, 0, 1) * (1 - Math.exp(-(((z - mid(x)) / 0.4) ** 2))); return land(x, z) + free * (2.2 * f * (1 - f) + 0.25 * f) * (crag(x * 1.5, z * 1.5 + 2, 5, true) - 0.6) + 0.06 * (crag(x * 2.5, z * 2.5, 3) - 0.5) * clamp((0.6 - x) * 2, 0, 1); };
+  const fold = (k) => (x, z) => Math.max(0.15, relief(x, z) - (-1.9 + k * 0.5 + 1.5 * bell(x, -4.4, 2.2) + 0.12 * Math.sin(x * 1.2 + k)));
+  const ground = landscape(s, { w: W, d: Dz, nx: s.low ? 90 : 190, nz: s.low ? 34 : 68, base: -1.9, tex: 'rock', size: 1.6, grounds: [['grass', 0.8, 0.9, 'grass'], ['rock', 1.4, 1.3, 'rock'], ['snow', 1, 0.5, 'white'], ['sand', 1, 0.6, 'sand']], layers: [[0.05, '#5a4330'], [0.15, '#8a6b4c'], ...[6, 5, 4, 3, 2, 1].map((k) => [fold(k), ['#a08a70', '#857a6c', '#b19c7e'][k % 3]]), [9, '#6f6962']] }); root.add(ground);
+  ground.set(relief, (x, z, y, up) => { const n = crag(x * 3, z * 3, 3) - 0.5, b = clamp((0.13 - y + 0.06 * n) * 20, 0, 1), w = clamp((y - 2.75 - 1.2 * n) * 2.5, 0, 1) * clamp((up - 0.25) * 5, 0.15, 1), r = (1 - b) * (1 - w) * clamp((y - 1.5 - 0.8 * n) * 1.6 + (0.66 - up) * 1.6 * clamp((-2 - x) * 2, 0, 1), 0, 1); return [(1 - b) * (1 - w) - r, r, w * (1 - b), b]; });
   const lake = s.disc(0.98, 'water', { opacity: 0.8, at: [-1.45, 0.93, 0] }); lake.scale.set(0.82, 1.32, 1); root.add(lake);
   const pool = waterBox(s, 1, 4.79, Dz - 0.02, -1.88); root.add(pool);
   const stream = s.rope(60, 'water', { r: 0.075, cast: false }); root.add(stream.bodies.mesh, stream.joints.mesh);
   const way = Array.from({ length: 60 }, (_, i) => { const x = -3.45 + (i / 59) * 4.65; return [x, Math.max(x > 1 ? 0 : -9, x > -2.2 && x < -0.7 ? 0.94 : land(x, mid(x)) + 0.05), mid(x)]; }); stream.set(way);
-  for (const [x, z, h, kind] of [[-2.7, 1.2, 0.7, 'pine'], [-2.4, -1.1, 0.75, 'pine'], [-3, -1.3, 0.6, 'pine'], [-0.4, 1.25, 0.6, 'round'], [0.1, -1.1, 0.7, 'round'], [-0.3, -0.75, 0.5, 'round'], [0.35, 1.3, 0.5, 'round']]) { const o = tree(s, { h, kind, seed: x * 5 }); o.position.set(x, land(x, z) - 0.03, z); root.add(o); }
+  for (const [x, z, h, kind] of [[-2.7, 1.2, 0.7, 'pine'], [-2.4, -1.1, 0.75, 'pine'], [-3, -1.3, 0.6, 'pine'], [-0.4, 1.25, 0.6, 'round'], [0.1, -1.1, 0.7, 'round'], [-0.3, -0.75, 0.5, 'round'], [0.35, 1.3, 0.5, 'round'], [-3.4, -1.1, 0.5, 'pine'], [-2.2, -1.45, 0.65, 'pine'], [-3.1, 1.45, 0.55, 'pine'], [-2.3, 1.5, 0.5, 'pine'], [0.5, -1.4, 0.55, 'round'], [-0.6, -1.4, 0.65, 'round']]) { const o = tree(s, { h, kind, seed: x * 5 }); o.position.set(x, relief(x, z) - 0.03, z); root.add(o); }
   const sky = s.group(cloud(s, { size: 1.9, seed: 2 }), cloud(s, { size: 1.5, seed: 7 })); sky.children[0].position.set(-3.9, 3.7, 0.2); sky.children[1].position.set(-2.7, 3.85, -0.6); root.add(sky);
-  const star = s.group(s.ball(0.4, 'sun', { plain: true })); star.add(s.glow('sun', 2, { opacity: 0.5 })); star.position.set(3.4, 3.6, -1); root.add(star);
+  const star = sun(s, { r: 0.4 }); star.position.set(3.4, 3.6, -1); root.add(star);
   // Salt as orange cubes: in the river, in the lake (passing through) and in the sea.
   const cube = new THREE.BoxGeometry(0.075, 0.075, 0.075), S = 900, salt = s.many(cube, S, 'orange', { cast: false }), carried = s.many(cube, 46, 'orange', { cast: false }); root.add(salt.mesh, carried.mesh);
   const spots = Array.from({ length: S }, () => { let x, z, lo; do { x = rand.range(1.3, 4.7); z = rand.range(-1.6, 1.6); lo = land(x, z) + 0.14; } while (lo > -0.2 || rand() > (0.1 - lo) / 1.6); return { x, z, y: rand.range(lo, -0.08), a: rand() * 6.3 }; });
@@ -311,6 +315,7 @@ function tank(s) {
   root.position.y = 1.25;
   const bench = table(s, { w: 8.4, d: 2.4, h: 0.14, y: 0, legs: 1.1 }); root.add(bench);
   const top = 0.06; root.add(s.box(L + 0.12, 0.06, D + 0.12, 'glass', { at: [0, top - 0.02, 0] }));
+  for (const x of [-1, 1]) root.add(s.box(0.03, H + 0.4, D + 0.1, 'glass', { opacity: 0.22, at: [x * (L / 2 + 0.03), top + (H + 0.4) / 2, 0], cast: false }), s.box(0.045, 0.04, D + 0.16, '#3c434b', { at: [x * (L / 2 + 0.05), top + H + 0.41, 0] })); for (const z of [-1, 1]) root.add(s.box(L + 0.16, 0.04, 0.045, '#3c434b', { at: [0, top + H + 0.41, z * (D / 2 + 0.05)] }), s.box(L + 0.16, 0.05, 0.045, '#3c434b', { at: [0, top - 0.02, z * (D / 2 + 0.06)] }));
   for (const x of [-1, 1]) for (const z of [-1, 1]) root.add(s.cyl(0.03, H + 0.4, 'glass', { at: [(x * (L + 0.06)) / 2, top + (H + 0.4) / 2, (z * (D + 0.06)) / 2] }));
   root.add(s.box(L + 0.08, H + 0.4, 0.03, 'glass', { opacity: 0.22, at: [0, top + (H + 0.4) / 2, -D / 2 - 0.03], cast: false }));
   const low = layer(s, L, D, 'deep'), high = layer(s, L, D, 'sky'); root.add(low, high);
@@ -365,12 +370,45 @@ function tank(s) {
 
 // ---------- helpers ----------
 
-/** Block of land seen as a cut-away: painted top, plain sides down to base(x, z). */
-function block(s, { w, d, nx, nz, base, side = 'soil' }) {
-  const { THREE } = s, g = s.group(), top = s.surface(nx, nz, w, d, side, { paint: side === 'soil', rough: 0.95 }); g.add(top);
+/** Smooth hills from a table of random numbers, 0…1; rough adds smaller and smaller ones, sharp turns the hollows into crests. */
+function hills(rand) {
+  const G = Array.from({ length: 1024 }, () => rand()), q = (a, b) => G[((a & 31) << 5) + (b & 31)];
+  const one = (x, y) => { const i = Math.floor(x), j = Math.floor(y), u = x - i, v = y - j, a = u * u * (3 - 2 * u), b = v * v * (3 - 2 * v); return (q(i, j) * (1 - a) + q(i + 1, j) * a) * (1 - b) + (q(i, j + 1) * (1 - a) + q(i + 1, j + 1) * a) * b; };
+  return (x, y, rough = 1, sharp = false) => { let h = 0, k = 0.5, all = 0; for (let i = 0; i < rough; i++) { const v = one(x + i * 7.3, y - i * 3.1); h += k * (sharp ? 1 - Math.abs(2 * v - 1) : v); all += k; k *= 0.5; [x, y] = [x * 1.62 + y * 1.18, y * 1.62 - x * 1.18]; } return h / all; };
+}
+
+/**
+ * Land cut out as a block of w × d: a skin with several grounds over cut faces that show the layers below.
+ * grounds: up to four [scan, size of a tile, relief, colour]; layers: [[lower edge below the skin, colour], …] from the top down.
+ * .set((x, z) => height, (x, z, height, level) => [weight of each ground])
+ */
+function landscape(s, { w, d, nx, nz, base = 0, grounds, layers, tex = 'rock', size = 1.6 }) {
+  const { THREE } = s, g = s.group(), top = s.surface(nx, nz, w, d, 'white', { paint: true, rough: 0.96 }), { position: P, normal: N, color: C } = top.geometry.attributes, K = new THREE.BufferAttribute(new Float32Array(P.count * 4), 4), hue = grounds.map((q) => s.tone(q[3])), L = layers.length;
+  top.geometry.setAttribute('kinds', K); top.material = top.material.clone(); top.material.side = THREE.FrontSide; g.add(top);
+  const rock = new THREE.MeshStandardNodeMaterial({ color: '#ffffff', vertexColors: true, roughness: 0.96 });
+  if (!s.low) { dressLand(top.material, grounds.map(([scan, tile, bump], i) => ({ tex: scan, size: tile, bump, where: (y, up, T) => T.attribute('kinds', 'vec4')['xyzw'[i]] }))); dress(rock, { tex, size, bump: 0.9, shade: 0.8 }); }
+  const walls = [[nx, 0, 1], [nz, 1, 0], [nx, 0, -1], [nz, -1, 0]].map(([n, ax, az]) => {
+    const m = n + 1, p = new Float32Array(m * L * 6), q = new Float32Array(m * L * 6), c = new Float32Array(m * L * 6), idx = [];
+    layers.forEach(([, colour], k) => { const t = s.tone(colour); for (let i = 0; i < m; i++) for (const e of [0, 1]) { const o = ((k * m + i) * 2 + e) * 3, u = i / n - 0.5; p[o] = ax ? (ax * w) / 2 : az * u * w; p[o + 2] = az ? (az * d) / 2 : -ax * u * d; q[o] = ax; q[o + 2] = az; t.toArray(c, o); if (!e && i < n) { const a = (k * m + i) * 2; idx.push(a, a + 2, a + 3, a, a + 3, a + 1); } } });
+    const b = new THREE.BufferGeometry(); b.setAttribute('position', new THREE.BufferAttribute(p, 3)); b.setAttribute('normal', new THREE.BufferAttribute(q, 3)); b.setAttribute('color', new THREE.BufferAttribute(c, 3)); b.setIndex(idx);
+    const o = new THREE.Mesh(b, rock); o.castShadow = o.receiveShadow = true; o.frustumCulled = false; g.add(o); return { m, p, b };
+  });
+  g.set = (height, kinds) => {
+    top.set(height);
+    for (let i = 0; i < P.count; i++) { const k = kinds(P.getX(i), P.getZ(i), P.getY(i), N.getY(i)); let r = 0, a = 0, b = 0, all = 1e-4; for (let j = 0; j < hue.length; j++) { const v = Math.max(0, k[j] || 0); K.array[i * 4 + j] = v; r += v * hue[j].r; a += v * hue[j].g; b += v * hue[j].b; all += v; } C.setXYZ(i, r / all, a / all, b / all); }
+    K.needsUpdate = C.needsUpdate = true;
+    for (const { m, p, b } of walls) { for (let i = 0; i < m; i++) { const x = p[i * 6], z = p[i * 6 + 2], h = height(x, z); let hi = h; layers.forEach(([deep], k) => { const lo = k === L - 1 ? base : Math.min(hi, Math.max(base, h - (typeof deep === 'function' ? deep(x, z) : deep))), o = (k * m + i) * 6; p[o + 1] = lo; p[o + 4] = hi; hi = lo; }); } b.attributes.position.needsUpdate = true; }
+    return g;
+  };
+  return g;
+}
+
+/** A bed of salt or sand: a top with plain sides down to base(x, z). */
+function block(s, { w, d, nx, nz, base, side }) {
+  const { THREE } = s, g = s.group(), top = s.surface(nx, nz, w, d, side, { rough: 0.95, tex: 'snow', texSize: 0.9 }); g.add(top);
   const walls = [[0, 1], [1, 0], [0, -1], [-1, 0]].map(([ax, az]) => ({ m: g.add(sheet(s, THREE, ax ? nz : nx, [ax, 0, az], side)).children.at(-1), ax, az, n: ax ? nz : nx }));
-  g.set = (fn, color) => {
-    top.set(fn, color);
+  g.set = (fn) => {
+    top.set(fn);
     for (const { m, ax, az, n } of walls) { const q = m.geometry.attributes.position; for (let i = 0; i <= n; i++) { const u = i / n - 0.5, x = ax ? (ax * w) / 2 : u * w, z = az ? (az * d) / 2 : u * d; q.setXYZ(i * 2, x, fn(x, z), z); q.setXYZ(i * 2 + 1, x, base(x, z), z); } q.needsUpdate = true; }
     return g;
   };
