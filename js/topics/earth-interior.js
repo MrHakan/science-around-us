@@ -103,7 +103,7 @@ export default {
   ],
   sources: [
     { title: 'Preliminary reference Earth model', by: 'A. M. Dziewonski, D. L. Anderson', year: 1981, url: 'https://doi.org/10.1016/0031-9201(81)90046-7' },
-    { title: 'Inge Lehmann’s paper: “P’” (1936)', by: 'M. Kölbl-Ebert', year: 2001, url: 'https://doi.org/10.18814/epiiugs/2001/v24i4/007' },
+    { title: 'Revisiting Seismological Discoveries of the Inner Core', by: 'A. T. Ringler et al.', year: 2025, url: 'https://doi.org/10.1785/0220250069' },
     { title: 'Seismic detection of the martian core', by: 'S. C. Stähler et al.', year: 2021, url: 'https://doi.org/10.1126/science.abi7730' },
     { title: 'A moment magnitude scale', by: 'T. C. Hanks, H. Kanamori', year: 1979, url: 'https://doi.org/10.1029/JB084iB05p02348' },
     { title: 'Earthquake Magnitude, Energy Release, and Shaking Intensity', by: 'US Geological Survey', url: 'https://www.usgs.gov/programs/earthquake-hazards/earthquake-magnitude-energy-release-and-shaking-intensity' },

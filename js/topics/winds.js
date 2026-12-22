@@ -35,7 +35,8 @@ export default {
       title: 'Seasons of wind and rain',
       body: [
         '<p>The belts move with the Sun. In July the rain belt lies north of the equator, in January south of it. Places near its edge have one wet and one dry season.</p>',
-        '<p>In South Asia the shift is extreme. In summer the rain belt moves far north over the land, and a damp wind blows in from the ocean for months. This is the <span class="term" data-def="A wind that changes its direction with the seasons and brings heavy rain for part of the year.">monsoon</span>. It was long seen as a giant sea breeze. But India is hotter in May, before the rain comes, than in July, when it rains most. So hot land alone does not explain it.</p>',
+        '<p>In South Asia the shift is extreme. In summer the rain belt moves far north over the land, and a damp wind blows in from the ocean for months. This is the <span class="term" data-def="A wind that changes its direction with the seasons and brings heavy rain for part of the year.">monsoon</span>.</p>',
+        '<p>People long took it for a giant sea breeze. But India is hotter in May, before the rain comes, than in July, when it rains most. So hot land alone does not explain it.</p>',
       ].join(''),
     },
     {
@@ -102,7 +103,7 @@ export default {
     },
   ],
   sources: [
-    { title: 'Sea and Lake Breezes: A Review of Numerical Studies', by: 'E. T. Crosman, J. D. Horel', year: 2010, url: 'https://doi.org/10.1007/s10546-010-9517-9' },
+    { title: 'The monsoon system: Land–sea breeze or the ITCZ?', by: 'S. Gadgil', year: 2018, url: 'https://doi.org/10.1007/s12040-017-0916-x' },
     { title: 'Nonlinear Axially Symmetric Circulations in a Nearly Inviscid Atmosphere', by: 'I. M. Held, A. Y. Hou', year: 1980, url: 'https://doi.org/10.1175/1520-0469(1980)037<0515:NASCIA>2.0.CO;2' },
     { title: 'Is Hadley Cell Expanding?', by: 'T. Xian et al.', year: 2021, url: 'https://doi.org/10.3390/atmos12121699' },
     { title: 'GPCP Version 2.3 Combined Precipitation Data Set (the rain curve)', by: 'R. F. Adler et al., NOAA PSL', year: 2003, url: 'https://psl.noaa.gov/data/gridded/data.gpcp.html' },

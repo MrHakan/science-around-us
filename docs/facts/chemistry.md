@@ -37,6 +37,7 @@ Which numbers and claims of the 31 chemistry ideas were checked, on what basis, 
 | Browning is fast only above about 140 °C, acrylamide in dark toast | textbook; [EFSA](https://doi.org/10.2903/j.efsa.2015.4104): forms above 120 °C at low moisture | ok |
 | Bread is up to three quarters gas | calculated: a loaf of 0.25–0.3 g/cm³ | ok |
 | Yeast dies at about 55 °C | baking references give 55–60 °C | ok |
+| "Millions" of yeast cells blow up the bread | [Modernist Cuisine](https://modernistcuisine.com/mb/is-fresh-yeast-best/): about six billion active cells in a gram of fresh yeast | corrected: "billions" |
 | Water boils at 120 °C in a pressure cooker, at 90 °C on 3,000 m | textbook | ok |
 | Time curves of toast and dough | — | model value, said on the page |
 
@@ -105,10 +106,11 @@ Which numbers and claims of the 31 chemistry ideas were checked, on what basis, 
 | 1 cm³ of gold in cubes of 10 nm: 600 m², over two tennis courts | calculated | ok |
 | 20 nm ball holds 250,000 atoms; 4,000 balls span a hair | calculated | ok |
 | Electrons swing "billions of millions of times a second" | calculated: 5.8 × 10¹⁴ for green light | corrected: "nearly 600 million million times" |
-| Red, purple, blue with growing size | [review](https://doi.org/10.3390/ma13010001) | ok |
+| Red, purple, blue with growing size: "60 nm look purple" | calculated with the exact theory of the lab: strongest at 536 nm for 60 nm (still red), 558 nm for 90 nm (purple), 580 nm for 110 nm (blue); [measured](https://doi.org/10.1039/d1na00148e): 32 nm pink, 81 nm purple, 127 nm blue | corrected: 60 nm red, 80 to 90 nm purple; readout of the lab: red below 75 nm, purple to 104 nm; source added |
+| Why the swing is slower in larger balls: "the electrons need more time to cross" | the light wave no longer pushes the whole ball at the same moment (retardation): [size dependence of gold spheres](https://doi.org/10.1007/s11468-015-0128-7); calculated: in one swing an electron covers about 2 nm | corrected; source added |
 | Lotus: edge angle 164°, 6 % contact | [Ensikat 2011](https://doi.org/10.3762/bjnano.2.19): 160–163° measured; calculated with Cassie's law | model value, law named on the page |
 | Hundreds of thousands of fibres in one wash | [Napper & Thompson 2016](https://doi.org/10.1016/j.marpolbul.2016.09.025): over 700,000 from 6 kg of acrylic | source added |
-| A thread needs months to sink 4 km | calculated for a thin polyester fibre | ok |
+| A thread "as thin as a hair" needs months to sink 4 km | [measured](https://doi.org/10.1021/acs.est.3c09602) on polyester fibres of 23 µm: 0.17–0.58 mm/s, so 80 to 270 days; calculated: a thread of 80 µm (the hair of this page) needs about two weeks | corrected: "several times thinner than a hair"; source added |
 | Shares of plastic on land, in water and on the sea floor | — | model value, said on the page |
 | Powdered sugar has "thousands of times" the surface of a cube | calculated: 16 mm against 20–100 µm | corrected: "hundreds of times" |
 
@@ -121,7 +123,9 @@ Which numbers and claims of the 31 chemistry ideas were checked, on what basis, 
 | 2.76 and 4.34 eV; 64 % and 6 % of the light come back | calculated | ok |
 | 80 mg of carotene in a kilogram of carrots | food tables: 83 mg/kg | ok |
 | Indigo about 6,000 years old | [Peru](https://pmc.ncbi.nlm.nih.gov/articles/PMC5023320/) | ok |
-| Blue ring "a tenth of the way in" | [ring dyeing](https://doi.org/10.13189/cme.2014.020701) supports the ring, no depth found | now "drawn here" |
+| Blue ring "a tenth of the way in" | [ring dyeing](https://doi.org/10.13189/cme.2014.020701), sections 2.1 and 2.2: a thin ring has 16–20 % penetration and leaves about 80 % of the cross-section undyed, a deep one 30–40 %. Calculated: a ring that goes a tenth of the way from the skin to the middle takes a fifth of the area | "drawn here", and four fifths of the cut stay white |
+| Indigo fields of India "almost empty within a few years" after 1897 | [Nature 1918](https://doi.org/10.1038/101388a0): nearly 1.7 million acres in 1895, under 150,000 by 1914; [University of Florida](https://ask.ifas.ufl.edu/publication/EP642): below 400,000 by the mid-1910s, more again in the war | corrected: "within twenty years most of the indigo fields were gone" |
+| Perkin "got a purple sludge" | [Mauveine](https://en.wikipedia.org/wiki/Mauveine), [JSTOR Daily](https://daily.jstor.org/the-accidental-invention-of-the-color-mauve): a black solid; alcohol gave the purple solution | corrected |
 | Half-lives of the bleach | — | model value, said on the page |
 
 ## atomic-structure
@@ -129,7 +133,9 @@ Which numbers and claims of the 31 chemistry ideas were checked, on what basis, 
 | Claim (short) | Basis | Result |
 |---|---|---|
 | Electron 1,836 times lighter, nucleus 100,000 times narrower, over 99.9 % of the mass | textbook; [Chemistry 2e, 2.3](https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism) | sources replaced (were chapter opening pages) |
-| Alpha particles on gold foil "a few hundred atoms thick", one in 8,000 bounced back | the 1909 figure was measured on platinum; foils were thicker than that | corrected: "very thin metal foils, gold among them" |
+| Alpha particles on gold foil "a few hundred atoms thick", one in 8,000 bounced back | [Geiger and Marsden 1909](https://www.chemteam.info/Chem-History/GM-1909.html): 1 in 8,000 from a platinum reflector; [Rutherford 1911](https://www.chemteam.info/Chem-History/Rutherford-1911/Rutherford-1911.html): "a thick plate of platinum", and 1 in 20,000 for gold foil 0.00004 cm thick (over a thousand atoms) | corrected: the thin gold foil and the platinum plate are told apart |
+| Nucleus in a football stadium: "a marble" | calculated: 250 m / 100,000 = 2.5 mm; a marble would need a stadium of 1.5 km | corrected: "a peppercorn" |
+| "Stable" means a half-life of at least 10¹⁵ years: list in the lab | [IAEA table of ground states](https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=all), compared nuclide by nuclide up to lead; xenon-124: 1.8 × 10²² years [measured in 2019](https://arxiv.org/abs/1904.11002) | corrected: added V-50, Cr-50, Zn-70, Zr-96, Te-123, Xe-124, Sm-148, Eu-151, Hf-174; removed Os-184 (only known to be above 5.6 × 10¹³ years) |
 | Gold's inner electrons over half the speed of light | calculated: 79/137 | ok |
 | Lead to gold: 29 trillionths of a gram in four years | [CERN](https://home.cern/news/news/physics/alice-detects-conversion-lead-gold-lhc) | ok |
 | Million times the load brings the atoms a fifth closer | — | model value, said on the page |
@@ -191,6 +197,8 @@ Which numbers and claims of the 31 chemistry ideas were checked, on what basis, 
 | Honey sets fastest at 14 °C | [review](https://doi.org/10.22271/tpi.2021.v10.i5sd.6213): best between 10 and 15 °C | ok |
 | Honey holds more than twice the glucose its water can keep | calculated | ok |
 | Dripstone 0.1 mm a year | textbook | ok |
+| Hot water without its carbon dioxide keeps "a few dozen milligrams" of limestone | calculated (constants of Plummer and Busenberg, open air): 16 mg/L at 98 °C in the lab, 19.5 with the full charge balance; 53 at 25 °C | corrected: "about 20 milligrams" |
+| Cold makes the crystals in honey "come sooner" (quiz) | sources disagree about the fridge; the review names 10 to 15 °C as best, and the curve of the lab is lower at 4 °C than at 20 °C | corrected: "In the fridge they would stay" |
 | Half of the limestone sticks to the plate | — | model value, said on the page |
 
 ## soap
@@ -285,7 +293,7 @@ Which numbers and claims of the 31 chemistry ideas were checked, on what basis, 
 
 | Claim (short) | Basis | Result |
 |---|---|---|
-| Real NO₂ pairs split "thousands of times faster" than in the lab | calculated from the published constant 6.1 × 10⁻¹⁵ cm³/s at 298 K: about 10⁵ per second at normal pressure, against 0.1 | corrected: "hundreds of thousands of times" |
+| Real NO₂ pairs split "thousands of times faster" than in the lab | calculated from the [published constants](https://doi.org/10.5194/acp-4-1461-2004) at 298 K (6.1 × 10⁻¹⁵ cm³/s and 4.4 × 10⁶ per second): about 10⁵ per second at normal pressure, against 0.11 in the lab | corrected: "about a million times" at room temperature |
 | Ammonia: only a few percent at 600 °C and 50 bar | calculated: 4.5 % of the nitrogen | ok |
 | About a quarter per trip at 450 °C and 200 bar | calculated: limit 40 %, the catalyst does not reach it | ok |
 | Feeds about half of all people | [Erisman 2008](https://doi.org/10.1038/ngeo325) (48 %; the text itself is not open) | ok |

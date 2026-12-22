@@ -6,15 +6,17 @@ Which facts and numbers of the 20 ideas about the body were checked, against wha
 |---|---|---|
 | Skeleton mostly renewed in ten years | [OpenStax: 5–10 % a year](https://openstax.org/books/anatomy-and-physiology-2e/pages/6-4-bone-formation-and-development) | ok |
 | Tube against rod: 23 mm, 1.7 × as stiff, 332 against 230 kg | calculated: I = π/4·(R⁴ − r⁴), 180 MPa, span 40 cm | corrected: was 1.45 × the load, now 1.44 |
+| Material twice as far out counts how much | calculated: I = ∫y² dA, so 4 × for the same bit; 16 × for a rod twice as wide with 4 × the bone | corrected: was “sixteen times” |
 | Babies 270 bones, adults 206 | [StatPearls: Physiology, Bone](https://www.ncbi.nlm.nih.gov/books/NBK441968/) | source added |
 | A centimetre taller in the morning | [Leatt 1986: daily change 14 mm](https://doi.org/10.1136/bjsm.20.3.119) | ok |
 | Broken shin strong again after four months | [AAOS: most take 4 to 6 months](https://orthoinfo.aaos.org/en/diseases--conditions/tibia-shinbone-shaft-fractures/) | corrected: was “after four months nearly as much as before”; source added |
 | Curve of strength over the weeks | right shape and order; no measured human curve found | model value, now said on the page |
 | Hip carries two to three times body weight | [Bergmann 2001: 238 %](https://doi.org/10.1016/S0021-9290(01)00040-9) | ok |
-| Marrow share in spongy bone | textbook: struts fill about a tenth to a quarter | corrected: wording; was “three quarters of the space between the struts” |
+| Marrow share in spongy bone | [Oftadeh 2015, table 2: bone fills 15 to 40 % in the upper thigh bone, 6 to 33 % in another study](https://doi.org/10.1115/1.4029176) | corrected: was “three quarters of the space between the struts”; now the struts fill “only about a quarter” |
 | Hip bone loss over 1 % a month in space | [OpenStax: 1–2 %](https://openstax.org/books/anatomy-and-physiology-2e/pages/6-6-exercise-nutrition-hormones-and-bone-tissue) | ok |
 | Knuckle: gap when it cracks | [Unsworth 1971: 1.0 → 2.5 mm](https://doi.org/10.1136/ard.30.4.348), [Kawchuk 2015: 0.9 → 1.9 mm](https://doi.org/10.1371/journal.pone.0119470) | corrected: was “nearly three millimetres”; source added |
-| Knuckle: ten kilograms of pull, about −2.5 bar | [Unsworth 1971: 10–16 kg](https://doi.org/10.1136/ard.30.4.348) | ok |
+| Knuckle: ten kilograms of pull | [Unsworth 1971: cracks between 10 and 16 kg](https://doi.org/10.1136/ard.30.4.348) | ok |
+| Knuckle: pressure of −2.5 bar in the fluid | [Unsworth 1971](https://doi.org/10.1136/ard.30.4.348) rejects this older estimate (pull divided by area): other tissue carries part of the pull, and the pressure differs from place to place | removed; lab and story now say only that the pressure falls very low |
 | Knuckle: 20 minutes, a third of a second | [Kawchuk 2015](https://doi.org/10.1371/journal.pone.0119470) | ok |
 | Cracking does not wear the joint | [deWeber 2011](https://doi.org/10.3122/jabfm.2011.02.100156) | ok |
 
@@ -33,6 +35,7 @@ Which facts and numbers of the 20 ideas about the body were checked, against wha
 | More than 40 blood group systems | [ISBT report: 47 in 2024](https://doi.org/10.1111/vox.70148) | source added |
 | Half a litre given in ten minutes | [NHS Blood and Transplant: 470 ml, 5–10 minutes](https://www.blood.co.uk/the-donation-process/what-happens-on-the-day/) | source added |
 | Landsteiner 1900, Nobel Prize 1930 | [Schwarz & Dorner 2003](https://doi.org/10.1046/j.1365-2141.2003.04295.x) | ok |
+| Where the red dye harms the kidneys | [Sakthirajan 2018: dye clogs and injures the tubes](https://doi.org/10.1093/ckj/sfx121) | corrected: was “the fine sieves”; source added |
 
 ## Skin and touch (`skin`)
 
@@ -48,6 +51,7 @@ Which facts and numbers of the 20 ideas about the body were checked, against wha
 | Forearm nerve watches almost two centimetres | chosen: half the two-point distance | model value, now said on the page |
 | A hair tilt under one degree is felt; root 2–3 mm deep | no source found | removed (story and lab note) |
 | Fur: 60 against 300 W/m²; a cat saves almost half | calculated: 35 / (0.02/0.042 + 0.11) = 60; fur depth 9 and 20 mm chosen | model value, now said on the page |
+| 0.042 W/(m·K) in the formula for heat loss | [OpenStax: wool 0.04, air 0.023](https://openstax.org/books/college-physics-2e/pages/14-5-conduction); no open measurement of cat fur found | corrected: was called “still air”; now hair with air trapped in it |
 | Soles several times thicker when barefoot | [Holowka 2019: thicker and harder](https://doi.org/10.1038/s41586-019-1345-6) | corrected: was “several times thicker” |
 
 ## Hormones (`hormones`)
@@ -58,9 +62,11 @@ Which facts and numbers of the 20 ideas about the body were checked, against wha
 | Rise of adrenaline in a fright | [Dimsdale & Moss 1980: twice in a speech](https://doi.org/10.1001/jama.1980.03300300018017); tenfold and more in extreme stress | corrected: lab was 11 ×, now 6 ×; said on the page; source added |
 | Cortisol rises later, highest after 20 to 30 minutes | textbook; the curve in the lab has this shape | ok |
 | 0.05 millionths of a gram a litre; pinch in a pool | calculated: 0.05 µg/l × 2.5 million l = 0.1 g | ok |
-| Growth curves | [Preece & Baines 1978: form](https://doi.org/10.1080/03014467800002601); peaks 7.5 cm at 11.5 and 8.4 cm at 13.8 years. Averages by age are flatter than single children | ok; the five numbers were not compared with the paper |
-| Peak growth | [Soliman 2014: from 5 to 8.3 (girls), 9.5 cm a year (boys)](https://doi.org/10.4103/2230-8210.145073) | corrected: was “up to nine”, now “eight or more”; “doubles” → “nearly doubles”; source added |
+| Growth curves | [Preece & Baines 1978, table 7: means of 35 boys and 23 girls](https://doi.org/10.1080/03014467800002601); peaks 7.5 cm at 11.9 and 8.2 cm at 14.2 years | corrected: boys were 1.9 cm taller and both ages 0.4 years earlier than in the paper; the page called the third number the age of the peak |
+| Peak growth | [Preece & Baines 1978, tables 11 and 12: 7.5 (girls) and 8.2 (boys)](https://doi.org/10.1080/03014467800002601); [Soliman 2014: 8.3 and 9.5 cm a year, before that 5](https://doi.org/10.4103/2230-8210.145073) | corrected: now “seven to nine”; “doubles” → “nearly doubles”; source added |
 | Children grow mostly at night because of growth hormone | cause not shown | corrected: now only that most growth hormone is released in deep sleep |
+| Which way up the growth plate lies | [OpenStax: new cells on the side of the bone end, new bone towards the shaft](https://openstax.org/books/anatomy-and-physiology-2e/pages/6-4-bone-formation-and-development) | corrected: the window now belongs to the top of the shin bone; was the lower end of the thigh bone, where it is the other way round |
+| Gut and bone “cannot read” insulin | [Fulzele 2010, bone](https://doi.org/10.1016/j.cell.2010.06.002) and [Ussar 2017, gut](https://doi.org/10.2337/db15-1349): both have insulin receptors (mice) | corrected: now “hardly react” |
 | Man of 28 still growing without oestrogen receptor | [Smith 1994](https://doi.org/10.1056/NEJM199410203311604) | ok |
 | Berthold 1849, adrenaline 1901, secretin 1902 | textbook | ok |
 
@@ -70,12 +76,13 @@ Which facts and numbers of the 20 ideas about the body were checked, against wha
 |---|---|---|
 | 100 nm wide; 500 to 1,000 across a hair | textbook; calculated | ok |
 | Antibodies stick half as well per step | [Bedford 2014: one unit = twofold drop](https://doi.org/10.7554/eLife.01914) | source added |
-| A little more than one step a year | [Bedford 2014: 1.0 a year](https://doi.org/10.7554/eLife.01914); the lab uses 1.2 | ok |
-| Three or four of 329 blocks change a year (the model uses 3.6) | Smith 2004 has no open text, so the exact number was not confirmed | now "three or four" and named as rounded |
+| A little more than one step a year | [Smith 2004: 1.2 a year](https://doi.org/10.1126/science.1097211), used in the lab; [Bedford 2014: 1.0](https://doi.org/10.7554/eLife.01914) | ok |
+| Three or four of 329 blocks change a year (the model uses 3.6) | [Smith 2004: 3.6 a year, 1968 to 2003](https://doi.org/10.1126/science.1097211) | ok; corrected: the blocks change steadily, only the effect on antibodies comes in jumps |
 | A mistake in almost every copy | [Pauly 2017: about 2 per genome](https://doi.org/10.7554/eLife.26437) | ok |
-| Most copies with a mistake fail | [Visher 2016: about a third are lethal](https://doi.org/10.1371/journal.ppat.1005856) | corrected: now “do harm or nothing” |
+| Most copies with a mistake fail | [Visher 2016: about a third are lethal](https://doi.org/10.1371/journal.ppat.1005856) | corrected: now “do harm or nothing”, in page and story |
 | Hundreds or thousands of new viruses; none for some hours | textbook; curve ends near 1,000 | model value, said on the page |
-| Mixed coats in 1918, 1957, 1968, 2009 | [Morens 2010](https://doi.org/10.1128/mBio.00211-10), [Taubenberger 2006: origin of 1918 open](https://doi.org/10.3201/eid1201.050979) | corrected: only 1957 and 1968 were human and bird mixtures; 2009 came from pigs; source added |
+| Mixed coats in 1918, 1957, 1968, 2009 | [Taubenberger 2006: 1957 and 1968 mixed, origin of 1918 open](https://doi.org/10.3201/eid1201.050979), [Smith 2009: 2009 from several viruses of pigs](https://doi.org/10.1038/nature08182) | corrected: only 1957 and 1968 were human and bird mixtures; 2009 came from pigs; source added |
+| Nobody has antibodies against a new coat | [Morens 2010: in 2009 many people, mostly over 55, were already protected](https://doi.org/10.1128/mBio.00211-10) | corrected: now “few people”; the lab no longer says “nobody” or “all blocks differ” |
 | Laboratories in over 100 countries | [WHO: 136 member states](https://www.who.int/initiatives/global-influenza-surveillance-and-response-system) | source added |
 | 8 % of our DNA from viruses | textbook | ok |
 
@@ -87,7 +94,7 @@ Which facts and numbers of the 20 ideas about the body were checked, against wha
 | Measles 12 to 18, threshold 92 to 95 % | calculated: 1 − 1/R₀; [WHO: about 95 %](https://www.who.int/news-room/questions-and-answers/item/herd-immunity-lockdowns-and-covid-19) | ok |
 | 181, 34 and 53 of 55 people infected | recomputed with the outbreak function of the lab | ok, model value |
 | One degree of fever costs a tenth more energy | [Casadevall 2016: 20 % for 2 °C](https://doi.org/10.1371/journal.ppat.1005577) | ok |
-| Number of rhinovirus types | [Makris 2018: about 160](https://doi.org/10.12688/f1000research.15337.1) | corrected: was “more than 160” |
+| More than 160 types of rhinovirus | [ICTV report: 80 + 32 + 57 = 169](https://ictv.global/report/chapter/picornaviridae/picornaviridae/enterovirus), [Stobart 2017: about 170](https://doi.org/10.3389/fmicb.2017.02412); [Makris 2018](https://doi.org/10.12688/f1000research.15337.1) has an older count of about 160 | ok; a change to “about 160” was taken back |
 | More than 200 cold viruses | [OpenStax Microbiology](https://openstax.org/books/microbiology/pages/22-3-viral-infections-of-the-respiratory-tract) | source added |
 | Six to eight colds a year in small children, two or three in adults | textbook; reviews give 5 to 10 for children | ok |
 | Jenner 1796, Kermack 1927, smallpox 1980 | textbook | ok |
@@ -101,9 +108,10 @@ Which facts and numbers of the 20 ideas about the body were checked, against wha
 | Oxygen pressure 199, 133 and 45 hPa | calculated; [Grocott 2009](https://doi.org/10.1056/NEJMoa0801581) | ok |
 | 28 ml of air against stars | calculated: 7 × 10²⁰ molecules; estimates of stars start near 10²² | corrected: comparison was false, now the number |
 | Blood little more than half full at the top | [Grocott 2009, at 8,400 m](https://doi.org/10.1056/NEJMoa0801581) | ok |
-| Bottled oxygen: how much lower | calculated: 2 to 4 litres a minute at 100 litres of breath a minute = 2,000 to 3,000 m | corrected: was “three thousand” |
+| Bottled oxygen: how much lower | calculated: 2 to 4 litres a minute at 100 to 160 litres of breath a minute = 1,100 to 3,100 m; no source for the metres found | corrected: was “three thousand”, now “one to three thousand”; the lab adds 20 mmHg (2,400 m, was 28 mmHg), said on the page |
+| Airway closed: the pressure falls seven times as far | recomputed with the equations of the lab: −165 against −1,148 Pa | corrected: was “ten times”; holds for 12 breaths a minute |
 | Urge to breathe after about a minute | textbook: carbon dioxide rises 3 to 6 mmHg a minute | model value, said on the page |
-| Half a tennis court; wall hundreds of times thinner than paper | calculated: 130 m²; 0.5 against 100 µm | ok |
+| Half a tennis court; wall hundreds of times thinner than paper | [Weibel 2009: 130 m²](https://doi.org/10.4414/smw.2009.12270), a court has 261 m²; about 0.6 against 100 µm | source added |
 
 ## Heart, lungs and blood (`circulation`)
 
@@ -114,6 +122,11 @@ Which facts and numbers of the 20 ideas about the body were checked, against wha
 | A cell gives up a quarter at rest, three quarters when running | calculated: 2.6 / (18 × 0.2) = 0.72 | ok |
 | Held at resting pace: less than a third of the need | calculated: 0.84 of 3.05 litres | ok |
 | Air out: 16 % oxygen, 4 % carbon dioxide | textbook | ok |
+| Area of the air sacs | [Weibel 2009: 130 m²](https://doi.org/10.4414/smw.2009.12270); the older textbook value is [75 m²](https://openstax.org/books/biology-2e/pages/39-1-systems-of-gas-exchange) | corrected: was “tens of square metres”, now as on the breathing page; source added |
+| An air sac is a fifth of a millimetre wide | [OpenStax: about 200 µm](https://openstax.org/books/anatomy-and-physiology-2e/pages/22-1-organs-and-structures-of-the-respiratory-system) | corrected: was “a quarter” |
+| Molecules in one air sac | calculated: 2.4 × 10²⁵ per m³ × 4.2 × 10⁻¹² m³ = 10¹⁴ | corrected: was “billions of billions” |
+| Oxygen in an air sac: one molecule in seven | [OpenStax: 13.7 %](https://openstax.org/books/anatomy-and-physiology-2e/pages/22-4-gas-exchange) | corrected: was one in five, the share in fresh air |
+| What makes you breathe harder when you run | [OpenStax: not carbon dioxide; not fully understood](https://openstax.org/books/anatomy-and-physiology-2e/pages/22-6-modifications-in-respiratory-functions), [Haouzi 2013](https://doi.org/10.1113/jphysiol.2013.261396) | corrected: was “rising carbon dioxide”; source added |
 | Blue light stays in the top half millimetre; a third of the red is missing | counted by the light model; coefficients of the right order ([Lister 2012](https://doi.org/10.1117/1.JBO.17.9.090901)) | model value, said on the page |
 | Harvey 1628, Malpighi thirty years later | textbook: 1661 | ok |
 
@@ -128,6 +141,8 @@ Which facts and numbers of the 20 ideas about the body were checked, against wha
 | Blood liquid gone in 24 minutes without taking back | calculated: 3,000 / 125 | ok |
 | Ten thousand water molecules for each sugar | calculated: 55.5 mol / 5 mmol | ok |
 | More than three litres of sweat at 33 °C | simple rule | model value, said on the page |
+| Urine “dark amber” at 33 °C and 1.8 litres of drink | recomputed: dye 1.6 times as strong as on a normal day | the lab said “golden”; its limit is now 1.4 (was 1.7), and stronger urine looks denser |
+| Agre 1992 and the water gates | [Nobel Prize 2003](https://www.nobelprize.org/prizes/chemistry/2003/popular-information/), [Nielsen 2002: ADH works on aquaporin-2](https://doi.org/10.1152/physrev.00024.2001) | corrected: Agre found the first one, not the one ADH opens; source added |
 
 ## Digestion (`digestion`)
 
@@ -136,6 +151,7 @@ Which facts and numbers of the 20 ideas about the body were checked, against wha
 | 4, 4 and 9 kcal a gram | textbook | ok |
 | A slice holds nearly 20 g of starch | calculated: 40 g slice, 49 % carbohydrate | ok |
 | Two to four hours in the stomach; about thirty hours in all | textbook; times squeezed in the lab | model value, said on the page |
+| How much of a meal is in the blood after hours | [Elleri 2013: half of the sugar after 100 or 175 minutes](https://doi.org/10.1007/s00125-013-2852-x), young people with type 1 diabetes, only the abstract was open | corrected: was “very little”; text, quiz and memo now speak of the stomach wall only; said that the lab moves the meal as one lump; source added |
 | Villi under a millimetre, millions of them | textbook | ok |
 | Stomach surface renewed every few days | textbook: 3 to 7 days | ok |
 | Beaumont 1820s and 1830s, Atwater about 1900 | textbook | ok |
@@ -150,13 +166,16 @@ Which facts and numbers of the 20 ideas about the body were checked, against wha
 | 380 of 510 men died of scurvy | [Tröhler 2005](https://doi.org/10.1177/014107680509801120) | ok |
 | Vitamin C: 1.5 g, 3 % a day, signs after one to three months | calculated: 16 % left after 60 days | model value, said on the page |
 | Lind 1747, navy 1795 | [Tröhler 2005](https://doi.org/10.1177/014107680509801120) | ok |
+| Extra energy counts the same from fat, sugar or protein | [Horton 1995: 90–95 % of a fat surplus is stored against 75–85 % of a carbohydrate one](https://doi.org/10.1093/ajcn/62.1.19) (abstract only, the paper is not open) | corrected: was “makes no difference”, now “makes little difference” |
 
 ## Muscles (`muscles`)
 
 | Claim | Basis | Result |
 |---|---|---|
 | 5 kg pulls seven times as hard on the biceps | calculated: 30 / 4 | ok |
-| Number of heads in a large muscle | calculated: 0.2 mmol a litre × half a litre = 6 × 10¹⁹ ([Pertici 2023: 0.21 mM in frog](https://doi.org/10.3390/ijms241512324)) | corrected: was “millions of millions”, now “billions of billions” |
+| 10 kg at 40°: “as if it held about 60 kg” | recomputed with the lab's own formula: 9.81 × (10 × 0.31 + 1.5 × 0.14) × cos 40° ÷ 0.0389 m = 639 N | corrected: the lab reads 65 kg, and “Try this” now says 65 |
+| Thick strand carries thousands of heads | [Pertici 2023: 49 crowns × 6 motors = 294 for half a thick filament](https://doi.org/10.3390/ijms241512324), so about 590 for the whole one | corrected: now “Each thick strand carries hundreds of small heads” |
+| Number of heads in a large muscle | calculated: 0.2 mmol a litre × half a litre = 6 × 10¹⁹ ([Pertici 2023: 0.21 mM in frog](https://doi.org/10.3390/ijms241512324)) | corrected: was “millions of millions”, now “billions of billions”; the leftover “millions of tiny heads” in the plain words, the section title and the story answer is now “countless” |
 | Ten centimetres hold 40,000 units | calculated: 100 mm / 2.5 µm | ok |
 | Step 5 to 10 nm, a few piconewtons | [Finer 1994](https://doi.org/10.1038/368113a0) | ok |
 | Soreness peaks after one to three days; lactate gone in an hour or two | textbook; [Mizumura 2016](https://doi.org/10.1007/s12576-015-0397-0) | ok |
@@ -170,7 +189,9 @@ Which facts and numbers of the 20 ideas about the body were checked, against wha
 | 100 watts at rest | textbook | ok |
 | Shivering makes five times the heat of rest | [Eyolfson 2001](https://doi.org/10.1007/s004210000329) | ok |
 | Type 1 four times, type 2 twice the peak | right order for untreated diabetes | model value, said on the page |
-| Bernard 1865, Cannon 1926, insulin 1921 | textbook | ok |
+| Bernard 1865 on free, independent life | the sentence is in [Leçons sur les phénomènes de la vie, 1878](https://archive.org/details/leconssurlesphen01bern): “La fixité du milieu intérieur est la condition de la vie libre, indépendante”; the 1865 Introduction ([Gutenberg 16234](https://www.gutenberg.org/files/16234/16234-8.txt)) uses “milieu intérieur” 39 times but has neither “fixité” nor “vie libre” | corrected: now 1878, and that he had used the term for years |
+| Cannon 1926, insulin 1921 | textbook | ok |
+| Feeling shaky after skipping lunch | [OpenStax A&P 17.9](https://openstax.org/books/anatomy-and-physiology-2e/pages/17-9-the-endocrine-pancreas): glucagon answers a dip and the liver releases glucose; recomputed with the lab's own balance, which sits at 5.0 mmol/l for twelve hours without a meal | corrected: the plain words now say thirst after salty food, and “everyday” says blood sugar hardly falls |
 
 ## Body clock (`body-clock`)
 
@@ -184,18 +205,24 @@ Which facts and numbers of the 20 ideas about the body were checked, against wha
 | Nothing is repaired in muscles overnight | not true as said | removed |
 | A short night cannot be stored up in advance | disputed: some studies find a small effect | removed |
 | Half the caffeine left after five hours | textbook | ok |
-| Sleep about forty minutes later | two-process model | model value, said on the page |
+| Sleep about forty minutes later | two-process model (recomputed: 39 min for 200 mg three hours before bed); [Drake 2013: 400 mg three hours before bed, +17 min to persistent sleep, +22 and +24 min at 0 and 6 hours](https://doi.org/10.5664/jcsm.3170) | corrected: the story now says “in this model”, and “What the lab leaves out” gives the measured twenty minutes |
+| Morning light after flying east | [Eastman 2009](https://doi.org/10.1016/j.jsmc.2009.02.006): light before the temperature minimum delays the clock, light after it advances it, and the minimum lies about 3 h before waking; “antidromic re-entrainment is common following eastward travel, especially when 8 or more time zones are crossed”; calculated: waking at 07:00 in London puts the minimum at noon in Tokyo | corrected: page and story now say light from about midday for the first days, a little earlier each day |
+| Eight hours apart on the first morning | the story played “One more day” before this step, so the lab had already closed an hour (02:00 against 09:00) | corrected: the action removed; the dials show 01:00 and 09:00, and the picture was checked |
+| “A week there” until the dials agree | sim: 8 h − 7 days × 1 h a day leaves 1 h | corrected: “Try this” and the predict check now add “One more day” |
 
 ## Nerve cells (`neurons`)
 
 | Claim | Basis | Result |
 |---|---|---|
 | −70, −55, +35 mV; a twentieth of a battery | textbook; calculated: 0.07 / 1.5 | ok |
+| Text says −70 mV, the lab rests at −65 | sim: V0 = −65, the usual value of the Hodgkin–Huxley squid equations | corrected: the difference is now named in “What the lab leaves out” |
+| Pumps leave the inside 70 mV negative | [OpenStax Biology 2e 35.2](https://openstax.org/books/biology-2e/pages/35-2-how-neurons-communicate): “neurons have far more potassium leakage channels than sodium leakage channels”, and the pump helps “to maintain the resting potential, once established” | corrected: text and quiz 3 now name the potassium that leaks back out |
 | 1 and 100 metres a second | textbook | ok |
 | Reflex in a tenth of a second | calculated: 1 m at 15 m/s = 67 ms, plus way back and muscle | corrected in “everyday”: was “in milliseconds” |
 | Sting after a third of a second, ache after more than one | textbook; [Ploner 2002: two fibre kinds](https://doi.org/10.1073/pnas.182272899) | ok |
 | Hand stays three times as long without the reflex | typical delays | model value, said on the page |
 | Hodgkin and Huxley 1952, Nobel Prize 1963 | textbook | ok |
+| Equations reproduced the spike “from first principles” | [Hodgkin & Huxley 1952](https://doi.org/10.1113/jphysiol.1952.sp004764) call them “an empirical description of the time-course of the changes in permeability”, p. 541 (read in papers quoting it: the paper itself would not open from here) | corrected: now “fitted to those measured currents” |
 
 ## Brain (`brain`)
 

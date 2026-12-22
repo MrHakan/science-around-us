@@ -37,6 +37,10 @@ What the numbers on these pages rest on, checked in December 2026. Trivial numbe
 |---|---|---|
 | Air at 15 km over the rainforest: about −70 °C, a thousandth of its water left | calculated: moist ascent from 28 °C and 80 % gives −68 to −72 °C | corrected: the model cooled every second step as if the air were dry and showed −105 °C; story was “colder than −70” and “less than a thousandth” |
 | Starting water 19 g per kg; desert air holds a tenth of what it could | calculated: 19.3 g; 4.2 of 39 g | ok |
+| Desert air at 36 °C | calculated with the model: 32 °C at step 84, 36 °C at step 85 | corrected: the story now stops at 85 |
+| “One cubic metre of air” on its way up | calculated: 1 m³ would swell to about 6 at 15 km; the model counts grams per kilogram | corrected: “one kilogram of air” |
+| Sand at 30 °C on a hot beach | 30 °C is the land of the model (30.4 at 14:00). Dry sand in the sun is much hotter: 54–58 °C on a beach in Miami, [measured by a newspaper](https://news.yahoo.com/hot-south-florida-beach-sand-093000844.html) | corrected: the land has 30 °C, the dry sand is “hotter still” (no number) |
+| The monsoon as a giant sea breeze | [Gadgil 2018](https://doi.org/10.1007/s12040-017-0916-x): India is much hotter in May than in July; the rain belt moves north | corrected; source added (replaces the review of sea breezes, which the story still cites) |
 | Loops stop near 30°, wider when the Earth turns slower | Held & Hou 1980, Frierson 2007 (cited) | ok, simple rule said on the page |
 | Hadley cells wider since about 1980 | [Xian 2021](https://doi.org/10.3390/atmos12121699) | ok |
 | Rain curve 1991–2020 | GPCP 2.3 (cited) | ok |
@@ -118,7 +122,7 @@ What the numbers on these pages rest on, checked in December 2026. Trivial numbe
 | Four times as thick is more than a hundred times as fast | calculated: 140 | ok |
 | Softness 20 times larger at 0 than at −20 °C | Cuffey & Paterson 2010 | ok |
 | Hugi's hut moved about 100 m in three years | [Tyndall 1872, § 148](https://www.gutenberg.org/ebooks/63803): 330 feet | ok |
-| Up to 1 mm of rock a year | usual range 0.1–1 mm and more | ok |
+| Up to 1 mm of rock a year | the model: at most 1.0–1.2 mm. [Cook 2020](https://doi.org/10.1038/s41467-020-14583-8), 38 glaciers: over five orders of magnitude, more than 10 mm nearly only in Alaska | corrected: the memo now says that 1 mm is the limit here, not in nature; source added |
 
 ## greenhouse
 
@@ -142,7 +146,8 @@ What the numbers on these pages rest on, checked in December 2026. Trivial numbe
 | Claim | Basis | Result |
 |---|---|---|
 | Sea 120 m lower 21,000 years ago | [IPCC ch. 2](https://doi.org/10.1017/9781009157896.004): 125 to 134 m | corrected: 130 m in page, story and model |
-| Earth 5 or 6 °C colder | [Tierney 2020](https://doi.org/10.1038/s41586-020-2617-x): 6.1 °C | now “about 6” |
+| Earth 5 or 6 °C colder | [Tierney 2020](https://doi.org/10.1038/s41586-020-2617-x): 6.1 °C; [IPCC ch. 2](https://doi.org/10.1017/9781009157896.004): 5 to 7 °C | now “about 6”; the model showed 5.2 and now shows 6.0. “5 or 6” stays in the key relation: it is what its rounded numbers give |
+| In Antarctica snow never melts | [Johnson 2022](https://doi.org/10.1017/jog.2021.112): melting on about 11 % of the ice sheet each year, near the coast | corrected: “in the middle of Antarctica” |
 | Longest ice record 800,000 years | still the longest finished one; [Beyond EPICA 2025](https://www.ku.dk/nbi/en/about-the-department/news/historic-drilling-campaign-reaches-more-than-12-million-year-old-ice-1): 1.2 million years, being studied | corrected; source added |
 | Carbon dioxide today 425 | NOAA GML, 2025 | year added |
 | June sunlight at 65° north a tenth weaker | calculated: 441 against 478 W/m² | ok |
@@ -177,7 +182,7 @@ What the numbers on these pages rest on, checked in December 2026. Trivial numbe
 |---|---|---|
 | A hundred billion bacteria in a handful | [Raynaud & Nunan 2014](https://doi.org/10.1371/journal.pone.0087217): 10⁹ per gram near the surface; [FAO 2020](https://doi.org/10.4060/cb1928en): up to 10⁹ | ok, source added |
 | Kilometres of threads, 100 m in a teaspoon | FAO 2020: up to 200 m per gram | ok, careful |
-| Hundreds of mites and springtails | [Rosenberg 2023](https://doi.org/10.1126/sciadv.abq4049): 80,000 per m² on average, 200,000 at most: about 100 in a handful | corrected: “about a hundred”; source added |
+| Hundreds of mites and springtails | [Rosenberg 2023](https://doi.org/10.1126/sciadv.abq4049): 80,000 per m² on average, 200,000 at most: about 100 in a handful | corrected: “about a hundred”, in the lab too (it still said 300); source added |
 | Thousands of roundworms | van den Hoogen 2019 (cited) | ok |
 | More than half of all species | [Anthony 2023](https://doi.org/10.1073/pnas.2304663120): 59 ± 15 % | ok |
 | A thumb of soil in a century or more | [Montgomery 2007](https://doi.org/10.1130/GSAT01710A.1): 0.06–0.08 mm a year | corrected: “several centuries”; source added |
@@ -210,6 +215,8 @@ What the numbers on these pages rest on, checked in December 2026. Trivial numbe
 |---|---|---|
 | Arrival times of P and S | calculated: P 10.1, S 18.4 min at 60°; P 13.0 min at 90°; as in the usual travel-time tables | ok |
 | P wave at 179–180° | goes straight through the centre, 20.2 min | corrected: the model said that no P wave arrives there |
+| Station at 5° from the quake | calculated: P after 1.2, S after 2.2 min | corrected: the model said that neither wave arrives there |
+| Lehmann 1936 found a solid core | she found an inner core with faster waves (quoted by [Kölbl-Ebert 2001](https://doi.org/10.18814/epiiugs/2001/v24i4/007)). Solid: [Dziewonski & Gilbert 1971](https://doi.org/10.1038/234465a0), title only; [Ringler 2025](https://doi.org/10.1785/0220250069) | corrected; source added |
 | Shadow from 100 to 143°; two fifths of the globe without S | PREM; calculated 38 % | ok |
 | Core 55 % of the width of the Earth; inner core 70 % of the Moon | calculated | ok |
 | Deepest hole 12 km; 1889, 1906, 1926, 1936, 1935, 1979, 2021 | textbook; the papers cited | ok |

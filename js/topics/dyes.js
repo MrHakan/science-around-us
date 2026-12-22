@@ -45,7 +45,7 @@ export default {
       title: 'How we found out', deeper: true,
       body: [
         '<p>People have dyed cloth with indigo for about 6000 years. The oldest known pieces were found in Peru. For most of this time blue came from plants, and the dyers knew the vat by its smell, not by its chemistry.</p>',
-        '<p>In 1856 William Henry Perkin, 18 years old, tried to make a medicine against malaria and got a purple sludge. It became mauve, the first dye from a factory. Chemists now wanted to know how dyes are built. Adolf von Baeyer worked on indigo for almost twenty years and wrote down its structure in 1883. In 1897 the first factory indigo came on the market, and within a few years the indigo fields of India were almost empty.</p>',
+        '<p>In 1856 William Henry Perkin, 18 years old, tried to make a medicine against malaria and got a black sludge. Alcohol drew a purple dye out of it. It became mauve, the first dye from a factory. Chemists now wanted to know how dyes are built. Adolf von Baeyer worked on indigo for almost twenty years and wrote down its structure in 1883. In 1897 the first factory indigo came on the market, and within twenty years most of the indigo fields of India were gone.</p>',
         '<p>Why long rows of bonds have colour was explained only with quantum physics. In the 1940s Hans Kuhn treated the shared electrons like waves in a box. The longer the box, the closer together its energy steps lie.</p>',
       ].join(''),
     },

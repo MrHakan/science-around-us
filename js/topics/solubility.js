@@ -93,7 +93,7 @@ export default {
       q: 'Your grandmother’s honey has turned white and grainy. What should she do if she wants it runny again?',
       options: ['Throw it away, it has gone off', 'Put it into the fridge for a while', 'Warm the jar gently in a water bath'],
       answer: 2,
-      why: 'The grains are glucose, one of honey’s own sugars. Warm water can hold more of it, so the crystals dissolve. Cold makes them come sooner.',
+      why: 'The grains are glucose, one of honey’s own sugars. Warm water can hold more of it, so the crystals dissolve. In the fridge they would stay.',
     },
     {
       q: 'A sealed pack of salt and water gets ice cold when squeezed. Where did its heat go?',

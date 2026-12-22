@@ -143,7 +143,7 @@ function gold(s) {
       const len = 0.5 + (p.nm / 700) * 0.75, k = (Math.PI * 2) / len, through = Math.sqrt(Math.max(0, 1 - 0.92 * strength(p.nm))), y = (x, a) => C[1] + a * Math.sin(k * (x - C[0]) - t * w); const inW = [], outW = []; for (let i = 0; i <= 90; i++) { const x = C[0] - R - 0.1 - 1.9 * (1 - i / 90); inW.push([x, y(x, 0.34), 0]); } for (let i = 0; i <= 60; i++) { const x = C[0] + R + 0.1 + 1.35 * (i / 60); outW.push([x, y(x, 0.34 * through), 0]); }
       wave.set(inW).tint(col); after.set(outW).tint(col); after.show(through > 0.05);
       if ((clock += dt) < 0.15) return; clock = 0; const [q, sc] = mie(p.nm, p.dia), top = this.peak();
-      s.read('a', `Gold balls of ${fmt(p.dia)} nm, light of ${fmt(p.nm)} nm`); s.read('b', `Takes out ${fmt(q, 2)} times its own shadow`); s.read('c', `Strongest at ${top} nm${top < 545 ? ', green' : top < 585 ? ', yellow-green' : ', orange and red'}`); s.read('d', p.dia < 45 ? 'Green is missing: the water looks red' : p.dia < 85 ? 'Yellow is missing too: purple' : `Red is missing: blue. ${fmt((sc / q) * 100)} % bounces off, so it looks cloudy`);
+      s.read('a', `Gold balls of ${fmt(p.dia)} nm, light of ${fmt(p.nm)} nm`); s.read('b', `Takes out ${fmt(q, 2)} times its own shadow`); s.read('c', `Strongest at ${top} nm${top < 545 ? ', green' : top < 585 ? ', yellow-green' : ', orange and red'}`); s.read('d', p.dia < 75 ? 'Green is missing: the water looks red' : p.dia < 105 ? 'Yellow is missing too: purple' : `Red is missing: blue. ${fmt((sc / q) * 100)} % bounces off, so it looks cloudy`);
     },
   };
 }
