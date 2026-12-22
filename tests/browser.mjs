@@ -289,8 +289,9 @@ async function lab(page, t) {
   await page.mouse.down();
   await page.mouse.move(box.x + box.width * 0.6, box.y + box.height * 0.4, { steps: 4 });
   await page.mouse.up();
-  // Back to the scene's own camera, where its notes can be seen. They move with their parts and change with the
-  // scene, so look for a visible one until its card is open.
+  // The notes: back to the starting state and camera, where at least one can be seen (others may be behind the model).
+  // They move with their parts, so look for a visible one until its card is open.
+  await page.evaluate(() => window.__SIM__.reset());
   await page.locator('.sim-tools button').last().click();
   await page.waitForFunction(() => {
     if (document.querySelector('.sim-memo')) return true;
