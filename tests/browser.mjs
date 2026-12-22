@@ -155,6 +155,7 @@ async function pages() {
 
   page.where = 'textbooks';
   await visit(page, 'textbooks');
+  await page.waitForSelector('.units li'); // the map of the books is loaded on its own
   const chapters = await page.locator('.units li').count();
   await page.locator('#b-filter').fill('hucre');
   const found = await page.locator('.units li').count();
