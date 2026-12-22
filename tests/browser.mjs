@@ -289,11 +289,15 @@ async function lab(page, t) {
   await page.mouse.down();
   await page.mouse.move(box.x + box.width * 0.6, box.y + box.height * 0.4, { steps: 4 });
   await page.mouse.up();
-  const note = page.locator('.sim-spot:visible').first();
-  if (await note.count()) {
-    await note.click({ force: true });
-    await page.waitForFunction(() => document.querySelector('.sim-memo'), null, { timeout: T(3000) });
-  }
+  // Back to the scene's own camera, where its notes can be seen. They move with their parts and change with the
+  // scene, so look for a visible one until its card is open.
+  await page.locator('.sim-tools button').last().click();
+  await page.waitForFunction(() => {
+    if (document.querySelector('.sim-memo')) return true;
+    const spots = [...document.querySelectorAll('.sim-spot')].filter((el) => !el.hidden && el.offsetParent);
+    spots[0]?.click();
+    return window.__SIM__.frames > 2 && !document.querySelector('.sim-spot');
+  }, null, { timeout: T(8000), polling: 300 });
   await healthy(page, 'after pointer and keyboard');
   if (shots) await page.locator('.lab-stage').screenshot({ path: `test-results/lab-${t.id}.png`, animations: 'disabled' });
   await fitsPhone(page);

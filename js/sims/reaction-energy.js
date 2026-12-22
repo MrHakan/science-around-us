@@ -95,6 +95,7 @@ function woodFire(s) {
   s.anchor('flame', () => root.visible && [X + 0.3, 1.7, 0.4]); s.anchor('triangle', () => root.visible && [-2.45, 0.42, 0.1]); s.anchor('wood', () => root.visible && [X + 0.75, 1.1, 0.55]);
   s.anchor('loopUp', () => root.visible && [X + 0.55, 1.75, 0.75]); s.anchor('loopDown', () => root.visible && [X - 0.5, 1.6, 0.75]);
   s.label('burnable gas', () => root.visible && up.visible && up.tip, { side: 'right', tone: 'warn' }); s.label('heat', () => root.visible && down.visible && [X - 0.45, 1.95, 0.8], { side: 'left', tone: 'hot' });
+  s.anchor('steam', () => root.visible && [X + 0.3, 2.3, 0.4]);
   const start = () => { T = 640; F = 1; W = 0; pour = -1; made = 0; steam.clear(); };
   return {
     root, start, light() { if (F < 0.1) F = 1; T = Math.max(T, 480); }, water() { pour = 0; made = 0; }, reset() { s.set('oxygen', 21); s.set('flow', false); start(); },
@@ -117,7 +118,6 @@ function woodFire(s) {
       steam.update(dt);
       const show = p.flow && lit, beat = 0.12 * Math.sin(t * 3); up.visible = down.visible = false;
       if (show) { up.set([X + 0.5, 1.15, 0.72], [X + 0.6, 2.05 + beat, 0.75]); down.set([X - 0.5, 2.25 - beat, 0.75], [X - 0.45, 1.35, 0.72]); }
-      s.anchor('steam', () => root.visible && [X + 0.3, 2.3, 0.4]);
       if ((clock += dt) < 0.15) return; clock = 0;
       s.read('a', lit ? 'Burning' : !have.oxygen ? 'Out: too little oxygen' : !have.fuel ? 'Out: no fuel' : 'Out: too cool to give off gas'); s.read('b', `${fmt(T, 0)} °C at the surface of the wood`); s.read('c', lit ? `about ${fmt(45 * burning, 0)} kW` : 'none'); s.read('d', made > 0.05 ? `${fmt(made, 1)} litres of water became ${fmt(made * 1700, 0)} litres of steam` : W > 0.05 ? 'The wood is wet' : 'The wood is dry');
     },

@@ -11,7 +11,7 @@ const PINS = {
   volcano: ['why-do-volcanoes-erupt', 'Why do volcanoes erupt?', 'top'],
   storm: ['what-makes-lightning', 'What makes lightning?', 'top'],
   tree: ['how-does-water-climb-a-tall-tree', 'How does water climb a tree?', 'left'],
-  sky: ['why-is-the-sky-blue', 'Why is the sky blue?', 'top'],
+  sky: ['why-is-the-sky-blue', 'Why is the sky blue?', 'left'],
   plane: ['how-does-a-plane-stay-up', 'How does a plane stay up?', 'top'],
   birds: ['why-dont-birds-on-a-wire-get-shocked', 'Why don’t these birds get a shock?', 'right'],
   beach: ['why-do-waves-break-on-a-beach', 'Why do waves break?', 'bottom'],
@@ -82,7 +82,7 @@ export default {
 
     // ----- sea and sky -----
     const boat = s.add(ship(s, { l: 2.9, hull: 'red' }), 0, 0, 0, root);
-    const yacht = s.add(sailboat(s, { l: 1 }), -5.6, 0, 1.6, root); yacht.boom.rotation.y = 0.5;
+    const yacht = s.add(sailboat(s, { l: 1 }), -6.6, 0, -2.2, root); yacht.boom.rotation.y = 0.5;
     const sky = s.add(cloud(s, { size: 1.5, seed: 4 }), 3.4, 3.7, -2.4, root), sky2 = s.add(cloud(s, { size: 1, seed: 9 }), -0.4, 4.3, 0.2, root);
     const thunder = s.add(cloud(s, { size: 1.9, name: 'grey', seed: 2 }), 5, 2.9, 0, root); thunder.position.set(5.2, 2.7, -2);
     const bolt = s.extrude([[0, 0], [0.16, -0.5], [0.04, -0.5], [0.2, -1.15], [-0.14, -0.38], [0, -0.38], [-0.08, 0]], 0.03, 'yellow', { plain: true }); bolt.position.set(5.2, 2.35, -1.9); root.add(bolt);
@@ -95,7 +95,7 @@ export default {
     const puffs = Array.from({ length: 26 }, (_, i) => i / 26);
 
     // ----- signs -----
-    const at = { ship: () => [boat.position.x, 0.1, boat.position.z + 0.3], volcano: [peak.x, 3, peak.z], storm: () => [5.2, 3.3, -2], tree: [-0.75, 1.15, 1.6], sky: () => [star.position.x, star.position.y + 0.5, star.position.z], plane: () => [jet.position.x, jet.position.y + 0.25, jet.position.z], birds: () => [wire(0.56)[0] + 0.1, wire(0.5)[1] + 0.1, wire(0.5)[2]], beach: [0.9, 0.05, 3.9] };
+    const at = { ship: () => [boat.position.x, 0.1, boat.position.z + 0.3], volcano: [peak.x, 3, peak.z], storm: () => [5.2, 3.3, -2], tree: [-0.75, 1.15, 1.6], sky: () => [star.position.x - 0.5, star.position.y, star.position.z], plane: () => [jet.position.x, jet.position.y + 0.25, jet.position.z], birds: () => [wire(0.56)[0] + 0.1, wire(0.5)[1] + 0.1, wire(0.5)[2]], beach: [3.1, 0.15, 3.05] };
     const narrow = s.frame.clientWidth < 640;
     for (const [k, [slug, text, side]] of Object.entries(PINS)) {
       const q = QUESTIONS.find((x) => x.slug === slug);

@@ -455,7 +455,7 @@ async function renderTopic(topic) {
     const box = document.createElement('div');
     box.className = 'lab-try';
     box.innerHTML = `<h3>Try this</h3><ol>${mod.tryThis.map((t) => `<li>${t}</li>`).join('')}</ol>`;
-    main.querySelector('.lab-side').append(box);
+    main.querySelector('.lab-side').after(box);
   }
   const r = await startSim({ stage, controls, field: topic.field, sim: topic.id, still: () => currentRoute() === topic.id && stage.isConnected });
   if (r?.lab.hasMotion) pauseButton(r.lab, main.querySelector('.lab-title'));
