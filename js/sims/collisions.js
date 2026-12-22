@@ -111,7 +111,7 @@ function crash(s) {
   const parts = whole.body.children.map((m) => { const P = m.geometry.attributes.position, I = m.geometry.index; return { m, P, I, tri(i) { const q = [I.getX(i), I.getX(i + 1), I.getX(i + 2)]; return { q, c: ['getX', 'getY', 'getZ'].map((f) => (P[f](q[0]) + P[f](q[1]) + P[f](q[2])) / 3) }; } }; });
   const near = ([x, y, z]) => `${Math.round(x * 80)},${Math.round(y * 80)},${Math.round(z * 80)}`, panes = new Map(), isPane = (c) => { for (const dx of [-0.006, 0.006]) for (const dy of [-0.006, 0.006]) for (const dz of [-0.006, 0.006]) for (const o of panes.get(near([c[0] + dx, c[1] + dy, c[2] + dz])) || []) if (Math.hypot(o[0] - c[0], o[1] - c[1], o[2] - c[2]) < 0.0045) return true; return false; };
   const shiny = parts.filter(({ m }) => m.material.roughness < 0.15); for (const g of shiny) for (let i = 0; i < g.I.count; i += 3) { const { c } = g.tri(i); if (c[1] > 0.535 && c[0] > -0.7) { const k = near(c); if (!panes.has(k)) panes.set(k, []); panes.get(k).push(c); } }
-  const open = ([x, y, z]) => z > 0.28 && x > -0.36 && x < 0.28 && y > 0.2 && y < 0.77;
+  const door = s.low ? 0.2 : 0.28, open = ([x, y, z]) => z > 0.28 && x > -0.36 && x < door && y > 0.2 && y < 0.77;
   for (const g of parts) {
     const keep = [], clear = [], glass = shiny.includes(g);
     for (let i = 0; i < g.I.count; i += 3) { const { q, c } = g.tri(i); if (open(c)) continue; if (glass && c[1] > 0.535 && c[0] > -0.7) clear.push(...q); else if (glass || !isPane(c)) keep.push(...q); }

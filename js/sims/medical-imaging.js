@@ -275,12 +275,16 @@ function echo(s) {
     // Long waves blur: along the beam by the length of the click, across it by wavelength × depth ÷ width of the probe.
     return out;
   }
-  function paint() {
-    const img = scr.ctx.createImageData(W, H), lam = SOUND / (p.mhz * 1e6) * 100 / 3; // wavelength in units
-    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-      const ux = ((x + 0.5) / W - 0.5) * 3.9, uy = ((y + 0.5) / H) * (DEEP + 0.12) - 0.06, r = Math.hypot(ux, uy), a = Math.atan2(ux, uy); let v = 0; if (Math.abs(a) < FAN && r < DEEP && r > 0.02) {
-        const f = (a / (2 * FAN) + 0.5) * BEAMS - 0.5, i = Math.floor((r / DEEP) * DEPTHS), wide = Math.min(5, ((lam * r) / 0.75 / (r * 2 * FAN + 0.02)) * BEAMS * 0.9 + 0.35), long = Math.min(4, Math.round((lam * 1.5) / (DEEP / DEPTHS))); let w = 0; const n = Math.ceil(wide); for (let j = -n; j <= n; j++) { const b = Math.round(f + j); if (b < 0 || b >= BEAMS) continue; const g = Math.exp(-((b - f) ** 2) / (2 * wide * wide * 0.3)); let e = 0; for (let k = -(long >> 1); k <= long >> 1; k++) e += field[b][clamp(i + k, 0, DEPTHS - 1)]; v += (g * e) / Math.sqrt(long + 1); w += g; } v = w ? v / w : 0; v = clamp((20 * Math.log10(v + 1e-6) + 62 + r * 3.6) / 54, 0, 1) * 0.94 + 0.05; } // later echoes are amplified, as in every real machine
-      const c = 255 * v; img.data.set([c * 0.96 + 8, c * 0.94 + 9, c * 0.88 + 11, 255], (y * W + x) * 4);
+  // Where every dot of the screen lies in the fan: line of sight, depth and distance (worked out once).
+  const map = []; for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const ux = ((x + 0.5) / W - 0.5) * 3.9, uy = ((y + 0.5) / H) * (DEEP + 0.12) - 0.06, r = Math.hypot(ux, uy), a = Math.atan2(ux, uy); if (Math.abs(a) < FAN && r < DEEP && r > 0.02) map.push([(y * W + x) * 4, (a / (2 * FAN) + 0.5) * BEAMS - 0.5, Math.floor((r / DEEP) * DEPTHS), r]); }
+  const img = scr.ctx.createImageData(W, H); for (let i = 0; i < W * H; i++) img.data.set([8, 9, 11, 255], i * 4); let half = 0;
+  function paint(all = false) { // every second dot at a time, so that no single frame has much to do
+    const lam = SOUND / (p.mhz * 1e6) * 100 / 3, long = Math.min(4, Math.round((lam * 1.5) / (DEEP / DEPTHS))), top = Math.sqrt(long + 1); half = 1 - half; // lam: wavelength in units
+    for (let q = all ? 0 : half; q < map.length; q += all ? 1 : 2) {
+      const [at, f, i, r] = map[q], wide = Math.min(5, ((lam * r) / 0.75 / (r * 2 * FAN + 0.02)) * BEAMS * 0.9 + 0.35), n = Math.ceil(wide); let v = 0, w = 0;
+      for (let j = -n; j <= n; j++) { const b = Math.round(f + j); if (b < 0 || b >= BEAMS) continue; const g = Math.exp(-((b - f) ** 2) / (0.6 * wide * wide)), F = field[b]; let e = 0; for (let k = -(long >> 1); k <= long >> 1; k++) e += F[clamp(i + k, 0, DEPTHS - 1)]; v += (g * e) / top; w += g; }
+      v = clamp((20 * Math.log10((w ? v / w : 0) + 1e-6) + 62 + r * 3.6) / 54, 0, 1) * 0.94 + 0.05; // later echoes are amplified, as in every real machine
+      img.data[at] = v * 245 + 8; img.data[at + 1] = v * 240 + 9; img.data[at + 2] = v * 224 + 11;
     }
     scr.ctx.putImageData(img, 0, 0); scr.fresh();
   }
@@ -288,7 +292,7 @@ function echo(s) {
   s.anchor('probe', () => root.visible && [PROBE[0] + 0.12, PROBE[1] + 0.55, -0.2]); s.anchor('baby', () => root.visible && [POS[0] - 0.55, POS[1] + 0.3, 0.32]); s.anchor('gelSpot', () => root.visible && [PROBE[0] - 0.4, PROBE[1] - 0.05, -0.1]); s.anchor('skullEcho', () => root.visible && px(POS[0] - 0.62 - PROBE[0], PROBE[1] - 0.09 - (POS[1] + 0.52 + kick))); s.anchor('image', () => root.visible && px(0.25, 2)); s.label('echoes on the screen', () => root.visible && [2.5, 3.6, 0], { side: 'top', plain: true });
   return {
     root,
-    start() { for (let b = 0; b < BEAMS; b++) listen(b); paint(); },
+    start() { for (let b = 0; b < BEAMS; b++) listen(b); paint(true); },
     chart(ctx, w, h, c) {
       const row = Array.from(last).map((v, i) => [(i / DEPTHS) * DEEP * 3, clamp((20 * Math.log10(v + 1e-6) + 70) / 70, 0, 1)]), { mx } = plot(ctx, { x: 46, y: 12, w: w - 64, h: h - 38, c, grid: 2, xmin: 0, xmax: DEEP * 3, ymax: 1.05, series: [{ data: row, color: c.accent, width: 1.8 }] }); label(ctx, 'echo along the middle line', 54, 22, { color: c.accent, size: 12 }); label(ctx, 'depth, 0 to 10 cm →', w - 18, h - 8, { color: c.muted, size: 11, align: 'right' }); for (const cm of [2, 4, 6]) label(ctx, `${cm} cm: ${fmt((2 * cm * 1e4) / SOUND)} µs`, mx(cm), h - 8, { color: c.muted, size: 11, align: 'center' });
     },

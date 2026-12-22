@@ -2,7 +2,7 @@
 // satellites at their true height (each delay is a ring on the Earth), and the globe unrolled into a
 // Mercator map with the shortest route and the straight line flown side by side. Earth is a perfect ball here.
 import { fmt, clamp } from '../kit.js';
-import { globe, latLon, ship, plane, sun } from '../sim/props.js';
+import { globe, latLon, ship, plane, satellite, sun } from '../sim/props.js';
 
 const RAD = Math.PI / 180, KM = 6371, C = 299.792; // light: km per millisecond
 const ROUTES = {
@@ -50,17 +50,17 @@ export default {
   build(s) {
     const { p, THREE } = s, V = (...a) => new THREE.Vector3(...a), UP = V(0, 1, 0), R = 2.2;
     // ----- shared Earth: grid lines, coasts and a group that turns the ship to the front -----
-    const world = s.add(s.group()), earth = globe(s, { r: 1, grid: true }); world.add(earth);
+    const shiner = s.add(s.group()), world = s.add(s.group()), earth = globe(s, { r: 1, grid: true, real: true, clouds: false, light: shiner }); world.add(earth); // shiner: where the light comes from
     const boat = ship(s, { l: 1, hull: 'red' }); world.add(boat);
     const stand = (o, lat, lon, r, scale, turn = 0) => { const n = latLon(lat, lon, 1); o.position.copy(n).multiplyScalar(r); o.quaternion.setFromUnitVectors(UP, n); o.rotateY(turn); o.scale.setScalar(scale); };
 
     // ----- 1. latitude, longitude, Pole Star and noon -----
     const grid = s.group(); world.add(grid);
     const rope = (name, n, r) => { const x = s.rope(n, name, { r, plain: true }); grid.add(x.bodies.mesh, x.joints.mesh); return x; };
-    const latArc = rope('blue', 30, 0.032), lonArc = rope('orange', 60, 0.032), eq = rope('white', 96, 0.011), prime = rope('white', 48, 0.02), mine = rope('sun', 48, 0.014), bow = rope('violet', 16, 0.018);
+    const latArc = rope('#58a9f2', 30, 0.032), lonArc = rope('orange', 60, 0.032), eq = rope('white', 96, 0.011), prime = rope('white', 48, 0.02), mine = rope('sun', 48, 0.014), bow = rope('#a888d6', 16, 0.018);
     eq.set(Array.from({ length: 97 }, (_, i) => latLon(0, i * 3.75, R * 1.003))); prime.set(Array.from({ length: 49 }, (_, i) => latLon(-90 + i * 3.75, 0, R * 1.003)));
     const plate = s.group(s.cyl(0.62, 0.012, 'glass', { opacity: 0.55, cast: false }), s.ring(0.62, 0.012, 'physics', { rot: [Math.PI / 2, 0, 0] })); grid.add(plate);
-    const ray = s.arrow('violet', { r: 0.028, plain: true }); grid.add(ray);
+    const ray = s.arrow('#9a72d4', { r: 0.028, plain: true }); grid.add(ray);
     const lamp = s.add(sun(s, { r: 0.3 })), beam = s.arrow('sun', { r: 0.035, plain: true });
     const on = (m, f) => () => p.mode === m && f(), W = (v) => world.localToWorld(v);
     const starAt = () => W(latLon(p.lat, p.lon, R).add(V(0, 1.15, 0)));
@@ -71,12 +71,14 @@ export default {
 
     // ----- 2. GPS: 24 satellites in 6 tilted orbits, 4.17 Earth radii from the centre -----
     const sky = s.group(), RE = 0.95, RS = RE * 4.17, RN = 190, tracks = s.group(); world.add(sky);
-    const bodies = s.many(new THREE.BoxGeometry(0.1, 0.1, 0.14), 24, 'gold'), wings = s.many(new THREE.BoxGeometry(0.46, 0.012, 0.11), 24, 'blue'); sky.add(bodies.mesh, wings.mesh);
+    // 24 copies of one satellite: each part of the model becomes a crowd. A ring in the colour of its signal marks those that you hear.
+    const fleet = [], one = satellite(s, { w: 0.62 }).panels(0); one.updateMatrixWorld(true); one.traverse((m) => { if (!m.isMesh) return; const crowd = s.many(m.geometry.clone().applyMatrix4(m.matrixWorld), 24, 'white', { cast: false }); crowd.mesh.material = m.material; sky.add(crowd.mesh); fleet.push(crowd); });
+    const marks = s.many(new THREE.TorusGeometry(0.2, 0.016, 10, 40).rotateX(Math.PI / 2), 4, 'white', { plain: true }); sky.add(marks.mesh);
     for (let i = 0; i < 6; i++) { const o = s.ring(RS, 0.006, 'faint', { seg: 96, plain: true }); o.rotation.set(Math.PI / 2, 0, 0); const g = s.group(o); g.quaternion.setFromAxisAngle(UP, (i * Math.PI) / 3).multiply(new THREE.Quaternion().setFromAxisAngle(V(1, 0, 0), 55 * RAD)); tracks.add(g); }
     sky.add(tracks); const here = s.ball(0.035, 'red', { plain: true }); sky.add(here);
-    const satPos = Array.from({ length: 24 }, () => V()), heard = [0, 1, 2, 3], HUES = ['orange', 'physics', 'violet', 'green'];
-    const ring = s.many('ball', 4 * RN, 'white', { r: 0.013, seg: 1, plain: true }), pulses = s.many('ball', 4 * 9, 'white', { r: 0.035, plain: true }); sky.add(ring.mesh, pulses.mesh);
-    for (let k = 0; k < 4; k++) { for (let i = 0; i < RN; i++) ring.tint(k * RN + i, HUES[k]); for (let i = 0; i < 9; i++) pulses.tint(k * 9 + i, HUES[k]); }
+    const satPos = Array.from({ length: 24 }, () => V()), heard = [0, 1, 2, 3], HUES = ['orange', '#4d8fe0', '#9a72d4', 'green'];
+    const ring = s.many('ball', 4 * RN, 'white', { r: 0.015, seg: 1, plain: true }), pulses = s.many('ball', 4 * 9, 'white', { r: 0.035, plain: true }); sky.add(ring.mesh, pulses.mesh);
+    for (let k = 0; k < 4; k++) { marks.tint(k, HUES[k]); for (let i = 0; i < RN; i++) ring.tint(k * RN + i, HUES[k]); for (let i = 0; i < 9; i++) pulses.tint(k * 9 + i, HUES[k]); }
     const spin = new THREE.Quaternion(), tilt = new THREE.Quaternion().setFromAxisAngle(V(1, 0, 0), 55 * RAD);
     let orbit = 0.35, picked = false;
     const fly = () => { for (let i = 0; i < 24; i++) { const a = orbit + ((i % 4) * Math.PI) / 2 + Math.floor(i / 4) * 0.26; spin.setFromAxisAngle(UP, (Math.floor(i / 4) * Math.PI) / 3).multiply(tilt); satPos[i].set(Math.cos(a) * RS, 0, -Math.sin(a) * RS).applyQuaternion(spin); } };
@@ -88,7 +90,7 @@ export default {
     const map = s.add(s.group()), NX = 120, NY = 72, RG = 2.15, sheetGeo = new THREE.PlaneGeometry(1, 1, NX, NY);
     const at = (lat, lon, h = 0) => { const a = lat * RAD, o = lon * RAD, r = RG + h, f = p.flat; const y = K * (merc(clamp(lat, BOTTOM, TOP)) - SHIFT); return V(r * Math.cos(a) * Math.sin(o) * (1 - f) + K * o * f, r * Math.sin(a) * (1 - f) + y * f, r * Math.cos(a) * Math.cos(o) * (1 - f) + h * f); };
     { const uv = sheetGeo.attributes.uv; for (let j = 0; j <= NY; j++) for (let i = 0; i <= NX; i++) uv.setXY(j * (NX + 1) + i, i / NX, 1 - j / NY); }
-    const sheet = new THREE.Mesh(sheetGeo, earth.ball.material.clone()); sheet.material.side = THREE.DoubleSide; map.add(sheet);
+    const sheet = s.textured(sheetGeo, earth.texture, { side: 'double', rough: 0.92 }); map.add(sheet);
     const best = s.rope(64, 'orange', { r: 0.03, plain: true }), line = s.rope(64, 'white', { r: 0.026, plain: true }); map.add(best.bodies.mesh, best.joints.mesh, line.bodies.mesh, line.joints.mesh);
     const jets = ['orange', 'physics'].map((trim) => { const j = plane(s, { l: 0.55, trim }); map.add(j); return j; });
     const pins = [0, 1].map(() => { const b = s.ball(0.06, 'red', { plain: true }); map.add(b); return b; });
@@ -121,14 +123,14 @@ export default {
       const foot = n.clone().multiplyScalar(R + 0.03); ray.set(foot, foot.clone().add(V(0, 1.15, 0))); ray.visible = p.lat > 2;
       const north = V(0, 1, 0).addScaledVector(n, -n.y).normalize(); bow.set(steps(16, (t) => foot.clone().addScaledVector(north, 0.5 * Math.cos(t * p.lat * RAD)).addScaledVector(n, 0.5 * Math.sin(t * p.lat * RAD)))); bow.show(p.lat > 5);
       const noon = (12 - p.clock) * 15; mine.set(steps(48, (t) => latLon(-90 + 180 * t, noon, R * 1.006)));
-      world.updateMatrixWorld(); const dir = W(latLon(0, noon, 1)); lamp.position.copy(dir).multiplyScalar(4.3); beam.set(dir.clone().multiplyScalar(3.85), dir.clone().multiplyScalar(2.4)); s.key.position.copy(dir).multiplyScalar(10);
+      world.updateMatrixWorld(); const dir = W(latLon(0, noon, 1)); lamp.position.copy(dir).multiplyScalar(4.3); beam.set(dir.clone().multiplyScalar(3.85), dir.clone().multiplyScalar(2.4)); s.key.position.copy(dir).multiplyScalar(10); shiner.position.copy(s.key.position);
       latTag.set(deg(p.lat, 'N', 'S')); lonTag.set(deg(p.lon, 'E', 'W'));
       const local = (p.clock + p.lon / 15 + 24) % 24;
       s.read('a', `${deg(p.lat, 'north', 'south')}, ${deg(p.lon, 'east', 'west')}`); s.read('b', p.lat > 0 ? `Pole Star ${fmt(p.lat, 0)}° high` : 'Pole Star below the horizon'); s.read('c', `${hhmm(local)} by the Sun at the ship`); s.read('d', `${fmt(latLon(p.lat, p.lon).angleTo(latLon(41, 29)) * KM, 0)} km to Istanbul`);
     };
     const show = () => {
       const m = p.mode; world.visible = m !== 'route'; map.visible = m === 'route'; grid.visible = lamp.visible = beam.visible = m === 'grid'; sky.visible = m === 'gps';
-      s.key.position.set(...(m === 'gps' ? [4, 6, 9] : [3, 5, 9])); s.hemi.intensity = m === 'grid' ? 0.75 : 1.5; s.key.intensity = m === 'grid' ? 2.8 : 1.9;
+      s.key.position.set(...(m === 'gps' ? [4, 6, 9] : [3, 5, 9])); shiner.position.copy(s.key.position); s.hemi.intensity = m === 'grid' ? 0.75 : 1.5; s.key.intensity = m === 'grid' ? 2.8 : 1.9;
       if (m === 'route') { plan(); roll(); } place();
     };
     s.anchor('ship', () => world.visible && boat.getWorldPosition(V())); s.anchor('pole', on('grid', () => p.lat > 2 && W(latLon(p.lat, p.lon, R).add(V(0, 0.8, 0))))); s.anchor('zero', on('grid', () => W(latLon(51.5, 0, R * 1.02))));
@@ -151,8 +153,8 @@ export default {
         orbit += dt * 0.035; fly(); const n = latLon(p.lat, p.lon); foot.copy(n).multiplyScalar(RE);
         if (!picked || heard.some((h) => height(h, n) < 15)) pick(n);
         const near = s.camera.position.length() < 8; tracks.visible = !near; here.position.copy(foot).multiplyScalar(1.01); // keep the close-up free of clutter
-        for (let i = 0; i < 24; i++) { const k = heard.indexOf(i), use = k >= 0 && k < p.sats, big = near ? 0 : use ? 1.7 : 0.8; spin.setFromUnitVectors(V(0, 0, 1), q.copy(satPos[i]).normalize()); bodies.turn(i, satPos[i].x, satPos[i].y, satPos[i].z, big, spin); wings.turn(i, satPos[i].x, satPos[i].y, satPos[i].z, big, spin); bodies.tint(i, use ? HUES[k] : 'steel'); }
-        bodies.done(); wings.done();
+        for (let i = 0; i < 24; i++) { const k = heard.indexOf(i), use = k >= 0 && k < p.sats, big = near ? 0 : use ? 1.7 : 0.8; spin.setFromUnitVectors(UP, q.copy(satPos[i]).normalize()); for (const part of fleet) part.turn(i, satPos[i].x, satPos[i].y, satPos[i].z, big, spin); if (k >= 0) marks.turn(k, satPos[i].x, satPos[i].y, satPos[i].z, use ? big : 0, spin); }
+        for (const part of [...fleet, marks]) part.done();
         for (let k = 0; k < 4; k++) {
           const S = satPos[heard[k]], use = k < p.sats;
           for (let i = 0; i < 9; i++) { const u = (i / 9 + t * 0.22) % 1; q.lerpVectors(S, foot, u); if (use) pulses.at(k * 9 + i, q.x, q.y, q.z, 0.8); else pulses.hide(k * 9 + i); }

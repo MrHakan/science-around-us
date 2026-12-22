@@ -1,7 +1,8 @@
 // The Solar System, three scenes: the planets with their real periods and tilts (distances squeezed by a
 // square root), a spinning cloud of grains that collides itself flat and grows planets, and one jump on four worlds.
 import { fmt, clamp } from '../kit.js';
-import { sun, starfield, person } from '../sim/props.js';
+import { person, planet, starfield, sun } from '../sim/props.js';
+import { PLANETS as REAL } from '../sim/props.js';
 
 const RAD = Math.PI / 180, TAU = Math.PI * 2;
 // name, distance (Earth = 1), period (years), longitude in 2000, tilt of the path, node, drawn radius, colour
@@ -10,8 +11,26 @@ const PLANETS = [
   ['Jupiter', 5.203, 11.86, 34.4, 1.3, 100.5, 0.2, '#d9b38c'], ['Saturn', 9.537, 29.45, 49.9, 2.5, 113.7, 0.16, '#e2cf9a'], ['Uranus', 19.19, 84.0, 313.2, 0.8, 74.0, 0.12, '#9fd8dc'], ['Neptune', 30.07, 164.8, 304.9, 1.8, 131.8, 0.12, '#5f86e0'],
 ];
 const far = (r) => 0.8 * Math.sqrt(r); // squeezed distance
-const WORLDS = [['Moon', 1.62, '#a9a69e'], ['Mars', 3.71, '#b5603c'], ['Earth', 9.81, 'grass'], ['Jupiter', 24.8, '#cda878']];
+// name, pull in m/s², then the side that faces us: longitude in the middle, and how far the globe is tipped back (degrees)
+const WORLDS = [['Moon', 1.62, 0, 0], ['Mars', 3.71, -72, 40], ['Earth', 9.81, 15, 38], ['Jupiter', 24.8, -60, 8]], BALL = 0.94;
 const M = 0.75, BODY = 70, START = 26.97; // scene units per metre; a person of 70 kg; years since 2000
+
+/** Soft round puffs of light: .put(i, x, y, z, size, r, g, b, alpha), then .done(). */
+function puffs(s, root, n) {
+  const { THREE, TSL: T } = s, at = new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4), col = new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4); at.setUsage(THREE.DynamicDrawUsage); col.setUsage(THREE.DynamicDrawUsage);
+  const m = new THREE.SpriteNodeMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }), a = T.instancedDynamicBufferAttribute(at), c = T.instancedDynamicBufferAttribute(col), d = T.smoothstep(0.5, 0, T.length(T.uv().sub(0.5)));
+  m.positionNode = a.xyz; m.scaleNode = a.w; m.colorNode = c.rgb; m.opacityNode = d.mul(d).mul(c.a);
+  const mesh = new THREE.Sprite(m), A = at.array, C = col.array; mesh.count = n; mesh.frustumCulled = false; mesh.renderOrder = 3; root.add(mesh);
+  return { mesh, put(i, x, y, z, k, r, g, b, o) { const j = i * 4; A[j] = x; A[j + 1] = y; A[j + 2] = z; A[j + 3] = k; C[j] = r; C[j + 1] = g; C[j + 2] = b; C[j + 3] = o; }, hide(i) { A[i * 4 + 3] = 0; C[i * 4 + 3] = 0; }, done() { at.needsUpdate = true; col.needsUpdate = true; } };
+}
+
+/** Backpack and helmet of a space suit, hung on the body joint of a person (in metres, like the joints). */
+function backpack(s) {
+  const g = s.group(s.box(0.38, 0.54, 0.18, 'white', { r: 0.05, at: [0, 0.32, -0.235] }), s.box(0.3, 0.16, 0.14, '#c9ced8', { r: 0.04, at: [0, 0.64, -0.215] }), s.box(0.13, 0.09, 0.03, 'steel', { r: 0.01, at: [0, 0.46, -0.33] }));
+  for (const k of [-1, 1]) g.add(s.cyl(0.045, 0.32, '#c9ced8', { at: [k * 0.095, 0.21, -0.335], seg: 20 }), s.tube([[k * 0.15, 0.54, -0.16], [k * 0.19, 0.615, -0.02], [k * 0.13, 0.54, 0.13], [k * 0.09, 0.36, 0.15]], 0.017, '#5f6672', { seg: 24 }), s.tube([[k * 0.15, 0.1, -0.16], [k * 0.2, 0.13, 0], [k * 0.13, 0.22, 0.135]], 0.013, '#5f6672', { seg: 18 }));
+  g.add(s.box(0.21, 0.13, 0.07, 'white', { r: 0.025, at: [0, 0.33, 0.15] }), s.box(0.055, 0.035, 0.02, 'red', { r: 0.006, at: [-0.05, 0.34, 0.19] }), s.box(0.055, 0.035, 0.02, 'physics', { r: 0.006, at: [0.05, 0.34, 0.19] }));
+  g.add(s.ring(0.145, 0.026, 'steel', { rot: [Math.PI / 2, 0, 0], at: [0, 0.6, 0], seg: 40 }), s.ball(0.205, 'glass', { opacity: 0.28, at: [0, 0.745, 0.015] })); return g;
+}
 
 export default {
   id: 'solar-system',
@@ -53,40 +72,40 @@ export default {
 
   build(s) {
     const { p, THREE } = s, V = (...a) => new THREE.Vector3(...a);
-    s.scene.add(starfield(s, { n: s.low ? 300 : 700, r: 60, size: 0.12 }));
+    s.scene.add(starfield(s, { n: s.low ? 300 : 700, r: 60, size: 0.12, band: true }));
     const lamp = new THREE.PointLight('#fff4e0', 3.6, 0, 0); s.scene.add(lamp);
 
     // ----- 1. the planets today -----
-    const now = s.add(s.group()); now.add(sun(s, { r: 0.26 }));
-    const stripes = s.paint(256, 128, (c, w, h) => { [['#c9a27c', 0, 1], ['#ead9bf', 0.12, 0.1], ['#b98a63', 0.3, 0.08], ['#efe2cb', 0.42, 0.12], ['#a9744f', 0.56, 0.07], ['#e6d2b3', 0.68, 0.1], ['#b98a63', 0.84, 0.06]].forEach(([k, y, d]) => { c.fillStyle = k; c.fillRect(0, y * h, w, d * h); }); c.fillStyle = '#b5563a'; c.beginPath(); c.ellipse(w * 0.6, h * 0.66, 15, 7, 0, 0, 7); c.fill(); });
-    const TRAIL = 16, tails = s.many('ball', PLANETS.length * TRAIL, 'white', { r: 0.02, plain: true, seg: 8 }); now.add(tails.mesh);
+    const now = s.add(s.group()), T = s.TSL, star = sun(s, { r: 0.26 }); now.add(star);
     /** Place on a path: angle in the plane, tilt and node in degrees. */
     const where = (r, a, tilt, nd, out = V()) => { const u = a - nd * RAD, i = tilt * RAD, x = Math.cos(u), y = Math.sin(u) * Math.cos(i), z = Math.sin(u) * Math.sin(i), c = Math.cos(nd * RAD), q = Math.sin(nd * RAD); return out.set(r * (x * c - y * q), r * z, -r * (x * q + y * c)); };
-    const orbs = PLANETS.map(([name, a, T, L, tilt, nd, size, colour], i) => {
-      const ball = name === 'Jupiter' ? s.textured(new THREE.SphereGeometry(size, 32, 20), stripes) : s.ball(size, colour, { seg: 28 }), g = s.group(ball); now.add(g);
-      if (name === 'Saturn') { const r = s.mesh(new THREE.RingGeometry(0.21, 0.34, 48), '#d8c79a', { side: 'double', plain: true, opacity: 0.75 }); r.rotation.x = -Math.PI / 2 + 0.45; g.add(r); }
-      now.add(s.tube(Array.from({ length: 90 }, (_, k) => where(far(a), (k / 90) * TAU, tilt, nd)), 0.006, 'faint', { closed: true, plain: true, seg: 140 }));
-      for (let k = 0; k < TRAIL; k++) tails.tint(i * TRAIL + k, colour);
-      s.label(name, () => now.visible && (i > 3 || s.camera.position.length() < 6.5) && g, { side: 'top', plain: true }); return { g, a, T, L, tilt, nd, i, size };
+    const orbs = PLANETS.map(([name, a, years1, L, tilt, nd, size, colour], i) => {
+      const ball = planet(s, name.toLowerCase(), { r: size, light: star }), g = s.group(ball); now.add(g); ball.rotation.z = -REAL[name.toLowerCase()].tilt * RAD;
+      // The path glows behind the planet and fades: a trail that shows the direction.
+      const track = s.tube(Array.from({ length: 90 }, (_, k) => where(far(a), (k / 90) * TAU, tilt, nd)), 0.0075, 'white', { closed: true, plain: true, opacity: 0.9, seg: 180 }), head = T.uniform(0), behind = T.fract(head.sub(T.uv().x)), trail = T.exp(behind.mul(-9)); now.add(track);
+      track.material = track.material.clone(); track.material.colorNode = T.mix(T.color('#8f8a80'), T.color(colour), T.smoothstep(0.05, 0.5, trail)); track.material.opacityNode = T.mix(0.3, 1, trail);
+      s.label(name, () => now.visible && (i > 3 || s.camera.position.length() < 6.5) && g, { side: 'top', plain: true }); return { g, ball, head, a, T: years1, L, tilt, nd, i, size };
     });
     // Halley’s Comet: real path elements, going round the other way.
     const E = 0.967, kepler = (m) => { let e = m + E * Math.sin(m) * 0.8; for (let i = 0; i < 12; i++) e -= (e - E * Math.sin(e) - m) / (1 - E * Math.cos(e)); return e; };
     const halley = (m, out) => { const e = kepler(((m + Math.PI) % TAU + TAU) % TAU - Math.PI), r = 17.83 * (1 - E * Math.cos(e)), f = 2 * Math.atan2(Math.sqrt(1 + E) * Math.sin(e / 2), Math.sqrt(1 - E) * Math.cos(e / 2)); return where(far(r), f + (111.3 + 58.4) * RAD, 162.3, 58.4, out); };
-    const comet = s.group(s.ball(0.045, 'white', { plain: true })), coma = s.glow('#bfe4ff', 0.5, { opacity: 0.7 }); comet.add(coma); now.add(comet);
-    const tail = s.many('ball', 14, '#bfe4ff', { r: 0.03, plain: true }); now.add(tail.mesh);
+    const comet = s.group(s.ball(0.022, 'white', { plain: true })), coma = s.glow('#cfeaff', 0.36, { opacity: 0.85 }); comet.add(coma); now.add(comet);
+    const PUFFS = 80, tail = puffs(s, now, PUFFS); // the gas tail points straight away from the Sun, the dust tail lags behind
     const ring = s.tube(Array.from({ length: 160 }, (_, k) => { const e = (k / 160) * TAU; return halley(e - E * Math.sin(e), V()); }), 0.006, '#8fc4ea', { closed: true, plain: true, seg: 320 }); now.add(ring);
     s.label('Halley’s Comet', () => now.visible && p.comet && comet, { side: 'bottom', plain: true });
     let years = START, q = V();
     const drawNow = () => {
-      for (const o of orbs) { const a = o.L * RAD + (years / o.T) * TAU; where(far(o.a), a, o.tilt, o.nd, o.g.position); for (let k = 0; k < TRAIL; k++) { where(far(o.a), a - ((k + 1) * 0.055) / Math.sqrt(far(o.a)), o.tilt, o.nd, q); tails.at(o.i * TRAIL + k, q.x, q.y, q.z, (1 - k / TRAIL) * (0.6 + o.size * 4)); } } tails.done();
-      halley(((years + 13.89) / 75.3) * TAU, comet.position); const d = comet.position.length(), n = comet.position.clone().normalize(); for (let k = 0; k < 14; k++) { q.copy(comet.position).addScaledVector(n, (k * 0.09) / (0.4 + d * 0.5)); tail.at(k, q.x, q.y, q.z, 1 - k / 15); } tail.done();
+      for (const o of orbs) { const a = o.L * RAD + (years / o.T) * TAU; where(far(o.a), a, o.tilt, o.nd, o.g.position); o.head.value = (a / TAU) % 1; }
+      halley(((years + 13.89) / 75.3) * TAU, comet.position); const d = comet.position.length(), n = comet.position.clone().normalize(), long = 1.3 / (0.4 + d * 0.5); halley(((years + 13.6) / 75.3) * TAU, q).sub(comet.position).normalize();
+      for (let k = 0; k < PUFFS; k++) { const f = ((k >> 1) + 0.5) / (PUFFS / 2), dust = k % 2, w = 0.07 + f * (dust ? 0.17 : 0.07); tail.put(k, ...comet.position.clone().addScaledVector(n, f * long * (dust ? 0.75 : 1.15)).addScaledVector(q, dust * f * f * long * 0.32).toArray(), w, ...(dust ? [1, 0.86, 0.62] : [0.5, 0.75, 1]), 0.5 * (1 - f) ** 1.4); } tail.done();
     };
 
     // ----- 2. the cloud: grains pulled to the middle; collisions average out their movements -----
     const past = s.add(s.group()), GM = 3, SOFT = 0.25, BINS = 14, N = s.low ? 420 : 760, rand = s.rng(5);
-    const grains = s.many('ball', N, 'orange', { r: 0.026, plain: true, seg: 8 }); past.add(grains.mesh);
+    const grains = s.many('ball', N, 'orange', { r: 0.02, plain: true, seg: 8 }); past.add(grains.mesh);
+    const gas = puffs(s, past, N), HUE = [[1, 0.56, 0.2], [0.3, 0.55, 1]]; // every grain carries some glowing gas along: together a cloud
     const heart = sun(s, { r: 0.3 }); past.add(heart);
-    const kids = [0, 1, 2, 3, 4].map((i) => { const b = s.ball(1, ['#b3a79a', '#e8cf9a', '#4f93d8', '#d9b38c', '#9fd8dc'][i]); past.add(b); return { b, r: 1, a: 0, m: 0 }; });
+    const kids = ['mercury', 'venus', 'mars', 'jupiter', 'uranus'].map((name) => { const b = planet(s, name, { r: 1, light: heart }); past.add(b); return { b, r: 1, a: 0, m: 0 }; });
     let P = [], born = false, age = 0, share = 0.5, thick = 1, alive = N, log = [], total = 0; const sums = new Float32Array(BINS * 4);
     const measure = () => { let a = 0, h = 0, r = 0, n = 0; for (const g of P) if (g.on) { n++; if (g.vx * g.z - g.vz * g.x > 0) a++; h += Math.abs(g.y); r += Math.hypot(g.x, g.z); } alive = n; share = n > 8 ? a / n : 1; thick = n > 8 ? h / r : 0; };
     const gather = () => {
@@ -105,15 +124,15 @@ export default {
       if (!born && p.bump && thick < 0.07 && alive > 60 && age > 5) { born = true; const r = P.filter((g) => g.on).map((g) => Math.hypot(g.x, g.z)).sort((a, b) => a - b); kids.forEach((c, i) => { c.r = Math.max(r[Math.floor(r.length * [0.08, 0.28, 0.5, 0.72, 0.93][i])], 0.5 + i * 0.16); c.a = i * 2.4; c.b.visible = true; }); }
       if (born) for (const c of kids) { c.a += (Math.sqrt(GM / c.r) / c.r) * dt; c.b.position.set(c.r * Math.cos(c.a), 0, -c.r * Math.sin(c.a)); c.b.scale.setScalar(0.035 + 0.024 * Math.cbrt(c.m)); }
     };
-    const paintCloud = () => { P.forEach((g, i) => { if (!g.on) { grains.hide(i); return; } grains.at(i, g.x, g.y, g.z, 1); grains.tint(i, g.vx * g.z - g.vz * g.x > 0 ? 'orange' : 'blue'); }); grains.done(); heart.scale.setScalar(0.4 + 0.6 * Math.cbrt(total / N)); };
+    const paintCloud = () => { P.forEach((g, i) => { if (!g.on) { grains.hide(i); gas.hide(i); return; } const against = g.vx * g.z - g.vz * g.x > 0 ? 0 : 1; grains.at(i, g.x, g.y, g.z, 1).tint(i, against ? '#6aa5e2' : '#f0a24a'); gas.put(i, g.x, g.y, g.z, 0.62, ...HUE[against], 0.085); }); grains.done(); gas.done(); heart.scale.setScalar(0.4 + 0.6 * Math.cbrt(total / N)); };
 
     // ----- 3. the same jump on four worlds -----
-    const field = s.add(s.group()); const men = WORLDS.map(([name, g, colour], i) => {
-      const x = -3.3 + i * 2.2, root = s.group(); root.position.x = x; field.add(root); const hill = s.ball(1, colour, { seg: 48 }); hill.scale.set(0.98, 0.3, 0.98); hill.position.y = -0.3; root.add(hill);
-      const rule = s.group(s.box(0.03, 3.5 * M, 0.03, 'white', { at: [0, 1.75 * M, 0], plain: true })); for (let k = 1; k <= 7; k++) rule.add(s.box(k % 2 ? 0.09 : 0.17, 0.018, 0.03, 'white', { at: [0.06, k * 0.5 * M, 0], plain: true })); rule.position.set(-0.62, 0, -0.1); root.add(rule);
-      const man = person(s, { h: 1.75 * M, shirt: ['violet', 'orange', 'physics', 'teal'][i] }); root.add(man); const pack = s.group(s.box(0.34, 0.5, 0.2, 'white', { r: 0.05, at: [0, 0.3, -0.24] }), s.ball(0.2, 'glass', { opacity: 0.35, at: [0, 0.73, 0] })); man.joints.body.add(pack);
+    const field = s.add(s.group()); const men = WORLDS.map(([name, g, lon, back], i) => {
+      const x = -3.3 + i * 2.2, root = s.group(); root.position.x = x; field.add(root); const globe = planet(s, name.toLowerCase(), { r: BALL }), tip = s.group(globe); if (name !== 'Moon') globe.rotation.y = -Math.PI / 2 - lon * RAD; tip.rotation.x = -back * RAD; tip.position.y = -BALL * (REAL[name.toLowerCase()].flat || 1); root.add(tip); // each stands on a small globe of the world
+      const rule = s.group(s.cyl(0.02, 0.4, 'steel', { at: [0, -0.2, 0], seg: 16 })); for (let k = 0; k < 7; k++) rule.add(s.cyl(0.028, 0.5 * M, k % 2 ? 'white' : 'red', { at: [0, (k + 0.5) * 0.5 * M, 0], r: 0, seg: 20, glow: 0.12 })); rule.position.set(-0.6, 0, -0.1); root.add(rule); // a surveyor’s rod: each band is half a metre
+      const man = person(s, { h: 1.75 * M, shirt: ['violet', 'orange', 'physics', 'teal'][i] }); root.add(man); const pack = backpack(s); man.joints.body.add(pack);
       const mark = s.box(0.95, 0.025, 0.03, 'sun', { plain: true }); mark.position.set(0, 0, -0.12); root.add(mark);
-      const tag = s.label('', () => field.visible && [x, -0.3, 0.85], { side: 'bottom', plain: true }), top = s.label('', () => field.visible && [x + 0.42, mark.position.y, 0], { side: 'right', tone: 'warn' });
+      const tag = s.label('', () => field.visible && [x, -1.42, BALL * 0.6], { side: 'bottom', plain: true }), top = s.label('', () => field.visible && [x + 0.42, mark.position.y, 0], { side: 'right', tone: 'warn' });
       return { name, g, man, pack, mark, tag, top, best: 0 };
     });
     let tick = 9, again = false; // seconds since the crouch began; keep jumping?
@@ -149,7 +168,7 @@ export default {
         reset() { years = START; s.set('pace', 0.4); s.set('spin', 0.55); s.set('bump', true); s.set('lift', 45); s.set('suit', 0); s.set('comet', true); tick = 9; again = false; gather(); show(); },
       },
       update(dt) {
-        if (now.visible) { years += dt * p.pace; drawNow(); }
+        if (now.visible) { years += dt * p.pace; drawNow(); for (const o of orbs) o.ball.rotateY(dt * (o.i > 3 ? 0.5 : 0.25)); }
         if (past.visible) { drift(dt); paintCloud(); }
         if (field.visible) { tick += dt; if (again && tick > air(men[0]) + PUSH + 1.6) tick = 0; jumpAt(); }
         if ((clock += dt) < 0.12) return; clock = 0; if (past.visible) { measure(); if (log.length < 400) log.push([share, thick]); } tell(); s.lab.redraw();

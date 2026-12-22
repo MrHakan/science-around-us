@@ -78,7 +78,7 @@ export default {
     veil: { title: 'Dust, soot and sulphur', text: 'Fine material goes round the whole Earth and keeps the sunlight out for many months.' },
     trike: { title: 'Triceratops', text: 'A plant eater of several tonnes. It needs masses of fresh leaves every day.' },
   },
-  anchors: ['dust', 'sunside', 'earthHere', 'inside', 'watcher', 'jet10', 'atoms', 'bowl', 'peak', 'ring', 'site', 'far', 'rex', 'plants', 'small', 'ferns', 'curtain'],
+  anchors: ['dust', 'sunside', 'earthHere', 'inside', 'watcher', 'jet10', 'atoms', 'bowl', 'peak', 'site', 'far', 'rex', 'plants', 'small', 'ferns', 'curtain'],
   chart: { height: 120, label: 'Gas from the comet, brightness of the shooting star, or sunlight and cold after the impact' },
 
   build(s) {
@@ -165,7 +165,7 @@ function comet(s) {
   };
   const on = (f) => () => root.visible && f(), busy = () => ice(now.r).gas / GAS1 > 0.06;
   s.anchor('head', on(() => c)); s.anchor('ions', on(() => busy() && V().lerpVectors(c, tip, 0.5))); s.anchor('dust', on(() => busy() && mid)); s.anchor('sunside', on(() => [SX, 0.1, 0]));
-  s.anchor('earthHere', on(() => p.stream && earth.position)); s.anchor('ring', () => false);
+  s.anchor('earthHere', on(() => p.stream && earth.position));
   s.label('gas tail', on(() => busy() && p.wind && !p.stream && tip), { side: 'top', tone: 'cold' }); s.label('dust tail', on(() => busy() && !p.stream && mid.distanceTo(c) > 0.25 && mid), { side: 'bottom', tone: 'warn' }); s.label('Earth', on(() => p.stream && earth.position), { side: 'top', plain: true });
   return {
     root, seed, start() { s.set('day', -124); day = -124; seed(); draw(); }, jump(v) { if (Math.abs(v - day) < 1.6) return; day = v; seed(); if (root.visible) draw(); },
@@ -206,8 +206,8 @@ function nucleus(s) {
       if (!p.cut) turn += dt * 0.16; body.rotation.y = p.cut ? 0 : turn; body.updateMatrixWorld(); s.key.intensity = 3.4 / Math.sqrt(p.dist); m.copy(body.matrixWorld); const q = ice(p.dist).gas / GAS1;
       owed += dt * (s.low ? 160 : 560) * Math.min(1.7, q); let i = 0, top = 0;
       for (let tries = 0; owed > 1 && tries < 120; tries++) {
-        const [v0, n0] = vents[Math.floor(Math.random() * vents.length)]; n.copy(n0).transformDirection(m); const sunny = n.dot(sunDir); if (sunny < 0.12 || (p.cut && v0.z > 0)) continue; owed -= 1; if (Math.random() > sunny + 0.2) continue;
-        while (i < J.length && J[i].on) i++; if (i === J.length) { owed = 0; break; } const g = J[i]; g.on = true; g.age = 0; g.life = 1.5 + Math.random() * 1.6; g.q.copy(v0).applyMatrix4(m); if (sunny > top) { top = sunny; best.lerp(w.copy(g.q).addScaledVector(n, 0.25), 0.03); } g.v.copy(n).multiplyScalar(0.75 + Math.random() * 0.5).add(w.set(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).multiplyScalar(0.3));
+        const [v0, n0] = vents[Math.floor(rand() * vents.length)]; n.copy(n0).transformDirection(m); const sunny = n.dot(sunDir); if (sunny < 0.12 || (p.cut && v0.z > 0)) continue; owed -= 1; if (rand() > sunny + 0.2) continue;
+        while (i < J.length && J[i].on) i++; if (i === J.length) { owed = 0; break; } const g = J[i]; g.on = true; g.age = 0; g.life = 1.5 + rand() * 1.6; g.q.copy(v0).applyMatrix4(m); if (sunny > top) { top = sunny; best.lerp(w.copy(g.q).addScaledVector(n, 0.25), 0.03); } g.v.copy(n).multiplyScalar(0.75 + rand() * 0.5).add(w.set(rand() - 0.5, rand() - 0.5, rand() - 0.5).multiplyScalar(0.3));
       }
       J.forEach((g, k) => { if (!g.on) return gas.hide(k); g.age += dt; if (g.age > g.life) { g.on = false; return gas.hide(k); } g.v.addScaledVector(away, dt * 0.42); g.q.addScaledVector(g.v, dt); const f = g.age / g.life; gas.put(k, g.q.x, g.q.y, g.q.z, 0.06 + 0.42 * f, 0.8, 0.9, 1, 0.2 * (1 - f) * Math.min(1, g.age * 6)); }); gas.done();
     },
@@ -258,7 +258,7 @@ function meteor(s) {
   const grain = s.blob(0.95, '#6b5844', { bump: 0.32, seg: 6, seed: 5, squash: [1, 0.86, 0.9], tex: 'rock', texSize: 0.8 }), warm = s.blob(0.955, '#ff8a3c', { bump: 0.32, seg: 6, seed: 5, squash: [1, 0.86, 0.9], plain: true }); near.add(grain, warm);
   { const T = s.TSL, m = warm.material = warm.material.clone(); m.transparent = true; m.depthWrite = false; m.blending = THREE.AdditiveBlending; m.opacityNode = T.smoothstep(0.1, 0.95, T.normalize(T.positionGeometry).x).pow(1.5).mul(0.62); }
   const rand = s.rng(6), AIRN = s.low ? 90 : 170, HOT = s.low ? 200 : 700, gasM = s.many(pair(s), AIRN, '#7fb4f0'), hot = puffs(s, near, HOT), chips = s.many('ball', 90, '#ffcf7a', { r: 0.045, plain: true }); near.add(gasM.mesh, chips.mesh);
-  const M = Array.from({ length: AIRN }, () => ({ x: rand.range(-4, 5), y: rand.range(-1.9, 1.9), z: rand.range(-1.5, 1.5), u: -9, v: 0, w: 0, q: new THREE.Quaternion().random?.() || new THREE.Quaternion() })), H = Array.from({ length: HOT }, () => ({ on: false })); let nextH = 0, sizeNow = 1;
+  const M = Array.from({ length: AIRN }, () => ({ x: rand.range(-4, 5), y: rand.range(-1.9, 1.9), z: rand.range(-1.5, 1.5), u: -9, v: 0, w: 0, q: new THREE.Quaternion().setFromEuler(new THREE.Euler(rand() * TAU, rand() * TAU, 0)) })), H = Array.from({ length: HOT }, () => ({ on: false })); let nextH = 0, sizeNow = 1;
   const spray = (dt) => {
     sizeNow -= dt * 0.03; if (sizeNow < 0.55) sizeNow = 1; const R = 0.93 * sizeNow; grain.scale.setScalar(sizeNow); warm.scale.setScalar(sizeNow); grain.rotation.z = warm.rotation.z = 0;
     M.forEach((g, i) => {
@@ -334,10 +334,10 @@ function ground(s, parent) {
   const rand = s.rng(11), bits = puffs(s, root, s.low ? 500 : 1300, { add: false }), B = Array.from({ length: bits.n }, () => { const f = 0.24 + 0.76 * Math.sqrt(rand()), a = rand() * TAU, v = 0.72 * f ** -1.8 * rand.range(0.85, 1.2), up = rand.range(40, 58) * RAD; return { r: 50 * f, a, t0: 30 * f ** 2.5, u: v * Math.cos(up), w: v * Math.sin(up), h: f < 0.5, k: rand() }; });
   let last = null; const seen = () => root.visible && parent.visible;
   const draw = (u) => {
-    const t = u < 0 ? 0 : 10 ** u, R = wide(t), inner = smooth(50, 20, 0);
+    const t = u < 0 ? 0 : 10 ** u, R = wide(t);
     if (last !== u) {
       last = u; const cool = 1 - smooth(1.2, 5.2, u), wave = t > 60 ? 55 + 0.16 * (t - 60) : -99;
-      top.set((x, z) => relief(Math.hypot(x, z - 2.2 + 0) / K, t) * K, (x, z, y) => {
+      top.set((x, z) => relief(Math.hypot(x, z - 2.2) / K, t) * K, (x, z, y) => {
         const X = x, Z = z - 2.2, r = Math.hypot(X, Z) / K, n = wobble(X * 1.7, Z * 1.7, 4) * 0.5 + wobble(X * 5, Z * 5, 1) * 0.2, coast = Z * 0.9 + X * 0.35 + 1.35 + n * 0.5; // sea in the north, a low coast in the south
         c1.copy(coast < 0 ? sea : coast < 0.14 ? shore : green); if (coast < 0 && t > 0 && Math.abs(r - wave) < 7) c1.lerp(foam, 0.75 * (1 - Math.abs(r - wave) / 7));
         if (t > 0) { c1.lerp(ash, smooth(R * 2.6, R * 1.05, r + n * 14) * smooth(0, 1.5, u)); const m = smooth(R * 0.98, R * 0.55, r + n * 10); c1.lerp(melt, m * (0.25 + 0.75 * cool) * (0.75 + 0.35 * n)); if (cool < 0.4) c1.lerp(ash, (0.4 - cool) * m * 1.6); } return c1;

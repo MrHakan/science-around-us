@@ -15,7 +15,7 @@ export default {
     lampB: { from: [1.6, 2.6, 3.4], at: [0.95, 0.7, -1.4] },
     house: { from: [1.2, 3.8, 11.8], at: [0, 2.6, 0] },
     bird: { from: [-0.6, 3.3, 9], at: [0.3, 2.5, 0] },
-    feet: { from: [-0.3, 2.8, 3.7], at: [0, 2.3, 0] },
+    feet: { from: [-0.3, 2.95, 4.4], at: [0, 2.5, 0] },
   },
   params: {
     mode: { label: 'Show', value: 'loop', options: [{ value: 'loop', label: 'Battery and bulbs', view: 'home' }, { value: 'house', label: 'A house' }, { value: 'bird', label: 'Bird on a power line' }] },

@@ -94,7 +94,7 @@ function ray(s, root, name, max = 6, r = 0.028, beads = 3) {
   };
 }
 /** An eye (from a scan) looking along +z of its own frame. */
-const eyeball = (s, r) => s.group(organ(s, 'eye', { size: r * 2.4, parts: { ciliaryBody: false, zonules: false, choroid: false, retina: false, macula: false, opticDisc: false, vitreous: false } }));
+const eyeball = (s, r) => { const e = organ(s, 'eye', { size: r * 2.4, parts: { ciliaryBody: false, zonules: false, choroid: false, retina: false, macula: false, opticDisc: false, vitreous: false } }); e.position.z = -0.32 * r; return s.group(e); }; // the ball itself in the middle, its nerve behind
 
 // ---------- 1. the straw ----------
 

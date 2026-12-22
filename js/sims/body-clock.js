@@ -175,7 +175,7 @@ function desk(s) {
   const stand = { body: [0.08, 0, 0], lArm: [-0.5, 0, 0.25], rArm: [-0.5, 0, -0.25], lFore: [-0.9, 0, 0], rFore: [-0.9, 0, 0], lLeg: [0, 0, 0], rLeg: [0, 0, 0], lShin: [0, 0, 0], rShin: [0, 0, 0], head: [0, 0, 0] };
   const lying = { ...stand, body: [0, 0, 0], lArm: [0.15, 0, -0.05], rArm: [0.2, 0, -0.12], lFore: [-0.45, 0, 0], rFore: [-0.25, 0, 0], head: [0, 0, 0] };
   let res = night(p), shown = 7, clock = 0, down = 0, lit = 0;
-  s.anchor('tube', () => root.visible && [-2.3, 2.6, 0.5]); s.anchor('cup', () => root.visible && [0.62, 0.95, 0.26]);
+  s.anchor('tube', () => root.visible && [-2.05, mark.position.y, 0.43]); s.anchor('cup', () => root.visible && [0.62, 0.95, 0.26]);
   return {
     root, redo() { res = night(p); }, jump(v) { shown = v; },
     update(dt) {

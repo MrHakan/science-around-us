@@ -149,7 +149,7 @@ function proton(s) {
     update(dt, t) {
       const want = p.pull / 100; if (!broken) { stretchTo += (want * 0.95 - stretchTo) * Math.min(1, dt * 1.6); if (HOME + stretchTo > BREAK) { broken = 0.001; gone = 0; s.announce('The string breaks. A new quark and an antiquark appear.'); } } else { broken += dt; stretchTo *= Math.exp(-dt * 5); gone += dt; if (want < 0.05 && broken > 1) { broken = 0; } }
       swap += dt * 1.1; const turn = Math.floor(swap), mixf = clamp((swap - turn) * 4, 0, 1), order = [[0, 1, 2], [1, 0, 2], [1, 2, 0], [2, 1, 0], [2, 0, 1], [0, 2, 1]], col = (i, k) => new THREE.Color(RGB[order[k % 6][i]]), K = kinds(), calm = 1 - Math.min(1, stretchTo * 2);
-      const free = new V3(3.7, 0.25, 0).normalize(), flight = broken ? 0.9 + 1.5 * (1 - Math.exp(-gone * 0.7)) : 0; Q.forEach((q, i) => {
+      const free = new V3(3.7, 0.85, 0).normalize(), flight = broken ? 0.9 + 1.5 * (1 - Math.exp(-gone * 0.7)) : 0; Q.forEach((q, i) => {
         const w = 0.9 + i * 0.17; q.at.set(Math.cos(t * w + q.a) * 0.62, Math.sin(t * w * 1.13 + q.a * 1.7) * 0.6, Math.sin(t * w * 0.77 + q.a) * 0.5);
         if (i === 2 && !broken) q.at.multiplyScalar(calm).addScaledVector(free, stretchTo * F * 1.9 + (1 - calm) * 0.45); if (i === 2 && broken) q.at.copy(free).multiplyScalar(1.3 + flight); q.at.add(C); q.m.position.copy(q.at); q.m.material.color.copy(col(i, turn)).lerp(col(i, turn + 1), broken && i === 2 ? 0 : mixf); q.tag.set(K[i]);
       });

@@ -54,7 +54,7 @@ export default {
   ],
   everyday: [
     'At the airport, X-rays look into your suitcase. Metal and dense things show in other colours than clothes.',
-    'Dentists put a lead apron on you, because lead stops X-rays better than bone does.',
+    'The walls of an X-ray room hold a thin layer of lead, because lead stops the rays even better than bone does.',
     'Fishing boats find fish with the same trick as ultrasound: clicks and echoes.',
     'The loud knocking in an MRI comes from extra coils that are switched on and off and shake in the strong field.',
   ],

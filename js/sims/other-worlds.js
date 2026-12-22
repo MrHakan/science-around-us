@@ -32,7 +32,7 @@ export default {
     trapped: { from: [2.6, 1.9, 7.2], at: [2.1, 1.3, 0] },
     river: { from: [1.2, 5.4, 8.6], at: [-0.3, 0.1, 0] },
     delta: { from: [0.9, 1.75, 5.9], at: [-0.75, 0, 0] },
-    rover: { from: [3.5, 0.75, 3.5], at: [1.95, 0.22, 1.35] },
+    rover: { from: [3.5, 0.75, 3.5], at: [1.95, 0.22, 1.35], tall: true },
     rings: { from: [0, 2.6, 8.4], at: [0, 0, 0] },
     edge: { from: [0, -0.985, 8.3], at: [0, 0, 0] },
     band: { from: [2.6, 2.2, 3.6], at: [1.5, -0.1, 0.4] },
@@ -60,7 +60,7 @@ export default {
     ring: { title: 'Rings', text: '280,000 kilometres from edge to edge, but in most places only about ten metres thick.' },
     ice: { title: 'Nearly pure water ice', text: 'Pieces from the size of a sugar cube to that of a house. Neighbours pass each other at millimetres per second.' },
   },
-  anchors: ['special', 'horizon', 'mercuryT', 'venusT', 'heat', 'lake', 'channel', 'layers', 'pebbles', 'glass', 'innerEdge', 'outerEdge', 'line', 'crumbs', 'suitNear', 'thin'],
+  anchors: ['special', 'horizon', 'mercuryT', 'venusT', 'heat', 'lake', 'channel', 'layers', 'pebbles', 'innerEdge', 'outerEdge', 'line', 'crumbs', 'suitNear', 'thin'],
   chart: { height: 116, label: 'Temperatures of worlds, the greenhouse of Venus, the lake on Mars, or speeds in the rings of Saturn' },
 
   build(s) {
@@ -159,7 +159,7 @@ function stand(s, stars) {
   for (let i = 1; i <= 20; i++) rule.add(s.box(i % 5 ? 0.02 : 0.035, 0.008, 0.004, 'black', { r: 0, at: [i % 5 ? 0.015 : 0.0075, i * 0.1, 0.0175] })); man.position.set(0.1, 0, 0.1); man.rotation.y = 0.35; rule.position.set(X + 0.42, 0, 0.1); man.pose({ lArm: [-1.25, 0, 0.35], lFore: [-0.3, 0, 0] });
   let t = 0, now = null; const G = () => WORLDS[p.world].g, tFall = (g) => Math.sqrt((2 * H) / g), on = (f) => () => root.visible && f();
   s.anchor('visitor', on(() => [0.1, 1.3, 0.3])); s.anchor('stone', on(() => rock.position)); s.anchor('special', on(() => now?.spot)); s.anchor('horizon', on(() => [2.6, 1.7, -12]));
-  const tag = s.label('', on(() => now?.spot && [now.spot[0], now.spot[1] + (p.world === 'mercury' ? -1.4 : p.world === 'europa' ? -5.2 : 0.15), now.spot[2]]), { side: 'top', plain: true }), fall = s.label('', on(() => t > 0 && [rock.position.x, 0.02, 0.25]), { side: 'bottom', tone: 'warn' }); s.label('as on the Earth', on(() => t > 0 && pale.position.y > 0.2 && t < 3 && pale.position), { side: 'right', tone: 'cold' });
+  const tag = s.label('', on(() => now?.spot && [now.spot[0], now.spot[1] + (p.world === 'mercury' ? -2.6 : p.world === 'europa' ? -5.2 : 0.15), now.spot[2]]), { side: 'top', plain: true }), fall = s.label('', on(() => t > 0 && [rock.position.x, 0.02, 0.25]), { side: 'bottom', tone: 'warn' }); s.label('as on the Earth', on(() => t > 0 && pale.position.y > 0.2 && t < 3 && pale.position), { side: 'right', tone: 'cold' });
   return {
     root, drop() { t = 0.001; },
     show() {
@@ -171,7 +171,7 @@ function stand(s, stars) {
     },
     tell() { const w = WORLDS[p.world]; s.read('a', w.name); s.read('b', `${w.T > 0 ? w.T : `−${-w.T}`} °C. ${w.tell}`); s.read('c', w.air === 0 ? 'Practically no air' : w.air < 0.1 ? 'Air: less than 1 % of ours' : `Air: ${fmt(w.air, w.air < 10 ? 1 : 0)} times our pressure`); s.read('d', `Gravity ${fmt(w.g, 1)} m/s²: 70 kg feel like ${fmt((70 * w.g) / 9.81, 0)} kg`); },
     chart(ctx, w, h, k) {
-      const L = 48, R = w - 12, list = [['Mercury', 430, 'mercury'], ['Venus', 464, 'venus'], ['Earth', 15, ''], ['Mars', -63, 'mars'], ['Europa', -160, 'europa'], ['Titan', -179, 'titan']], Y = (v) => 16 + ((500 - v) / 720) * (h - 34), W = (R - L) / list.length; ctx.fillStyle = k.muted; ctx.fillText('temperature on the ground (°C), in order of the distance from the Sun', L, 11);
+      const L = 48, R = w - 12, list = [['Mercury', 430, 'mercury'], ['Venus', 464, 'venus'], ['Earth', 15, ''], ['Mars', -63, 'mars'], ['Europa', -160, 'europa'], ['Titan', -179, 'titan']], Y = (v) => 16 + ((500 - v) / 720) * (h - 34), W = (R - L) / list.length; ctx.fillStyle = k.muted; ctx.fillText(w < 480 ? 'temperature on the ground (°C)' : 'temperature on the ground (°C), in order of the distance from the Sun', L, 11);
       ctx.strokeStyle = k.rule; ctx.beginPath(); ctx.moveTo(L, Y(0)); ctx.lineTo(R, Y(0)); ctx.stroke(); ctx.textAlign = 'right'; ctx.fillText('0', L - 6, Y(0) + 4); list.forEach(([n, v, id], i) => { const x = L + W * (i + 0.2); ctx.globalAlpha = id === p.world ? 1 : 0.4; ctx.fillStyle = v > 0 ? k.hot : k.cold; ctx.fillRect(x, Math.min(Y(0), Y(v)), W * 0.6, Math.abs(Y(v) - Y(0))); ctx.globalAlpha = 1; ctx.fillStyle = id === p.world ? k.ink : k.muted; ctx.textAlign = 'center'; ctx.fillText(n, x + W * 0.3, h - 4); ctx.fillText(v > 0 ? v : `−${-v}`, x + W * 0.3, v > 0 ? (v > 100 ? Y(v) + 12 : Y(v) - 3) : Y(v) - 4 > Y(0) + 9 ? Y(v) - 4 : Y(v) + 11); });
     },
   };
@@ -207,7 +207,7 @@ function oven(s) {
       Q.forEach((g, i) => { if (!g.on) { if (spawn < 1) return heat.hide(i); spawn--; Object.assign(g, { on: true, x: 1.95 + rand.range(-2.2, 2.2), y: 0.1, z: rand.range(-0.9, 1.15), u: rand.gauss() * 0.25, v: 1, w: 0, age: 0 }); } const v = 1.7 * dt; g.x += g.u * v; g.y += g.v * v; g.z += g.w * v; g.age += dt; if (rand() < v / (free * (0.5 + g.y * 0.5))) { const a = rand() * TAU, c = rand.range(-1, 1), b = Math.sqrt(1 - c * c); g.u = Math.cos(a) * b * 0.8; g.v = c; g.w = Math.sin(a) * b * 0.4; } if (g.y < 0.05 || g.y > TOP + 0.5 || Math.abs(g.x - 1.95) > 2.45 || Math.abs(g.z) > 1.28 || g.age > 9) g.on = false; heat.at(i, g.x, g.y, g.z, 1); }); heat.done();
     },
     tell() { s.read('a', p.night ? 'Night on both planets' : 'Noon on both planets'); s.read('b', `Mercury ${deg(Tm)}, Venus ${deg(Tv)}`); s.read('c', p.air > 98 ? 'Venus: 91 times our air pressure, almost all of it carbon dioxide' : `Venus with ${p.air} % of its greenhouse gas`); s.read('d', 'Sunlight taken in: Venus 156 W/m², Earth 240 W/m², Mercury 2,070 W/m²'); },
-    chart(ctx, w, h, k) { const { L, R, T, B } = frame(ctx, w, h, k), X = (a) => L + a * (R - L), Y = (v) => B - ((v + 80) / 580) * (B - T); ctx.fillStyle = k.muted; ctx.fillText('ground of Venus (°C) against the thickness of its greenhouse blanket', L, 12); ctx.textAlign = 'right'; for (const v of [0, 200, 400]) ctx.fillText(v, L - 5, Y(v) + 4); ctx.fillText('as today', R, h - 4); ctx.textAlign = 'left'; ctx.fillText('none', L, h - 4); curve(ctx, 120, (f) => X(f * f), (f) => Y(venusT(f * f)), k.accent); dot(ctx, X(p.air / 100), Y(Tv), k.hot); },
+    chart(ctx, w, h, k) { const { L, R, T, B } = frame(ctx, w, h, k), X = (a) => L + a * (R - L), Y = (v) => B - ((v + 80) / 580) * (B - T); ctx.fillStyle = k.muted; ctx.fillText(w < 480 ? 'ground of Venus (°C)' : 'ground of Venus (°C) against the thickness of its greenhouse blanket', L, 12); ctx.textAlign = 'right'; for (const v of [0, 200, 400]) ctx.fillText(v, L - 5, Y(v) + 4); ctx.fillText('as today', R, h - 4); ctx.textAlign = 'left'; ctx.fillText('none', L, h - 4); curve(ctx, 120, (f) => X(f * f), (f) => Y(venusT(f * f)), k.accent); dot(ctx, X(p.air / 100), Y(Tv), k.hot); },
   };
 }
 /** Carbon dioxide: three balls in a row. */
