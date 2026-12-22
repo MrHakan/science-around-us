@@ -90,7 +90,7 @@ function wingShape(s, outer) {
   return merged(list);
 }
 /** Bird with wings, facing +x, about 0.65 long: .flap(angle in radians), .fold(true) lays the wings on the body and lowers the feet. */
-export function bird(s, { size = 1, name = 'ink' } = {}) {
+export function bird(s, { size = 1, name = 'black' } = {}) {
   const g = new THREE.Group(), coat = soft(s, name, '', { rough: 0.8 }), feathers = soft(s, name, '', { rough: 0.75, side: 'double' });
   const body = () => tint(evenNet(BIRD, { cell: s.low ? 0.021 : 0.0125, melt: 0.04 }), (x, y, z) => { const pale = smooth(-y + x * 0.15, -0.01, 0.05), v = 0.95 + 0.07 * Math.sin(x * 150 + Math.sin(z * 90) * 2) * Math.sin(y * 120); return [v * (1 + 0.55 * pale), v * (1 + 0.5 * pale), v * (1 + 0.42 * pale)]; });
   const tail = () => merged(Array.from({ length: s.low ? 4 : 7 }, (_, i, a) => { const u = i / (s.low ? 3 : 6) - 0.5; return feather(s, -0.15, 0.022 + Math.abs(u) * -0.006, u * 0.03, PI - u * 0.62, 0.225 - 0.03 * Math.abs(u), 0.021, 0.78, 0.1); }));

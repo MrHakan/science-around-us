@@ -24,7 +24,7 @@ export function lens(s, { kind = 'convex', r = 1, bulge = r * 0.2, edge = kind =
   // The rim of a lens is ground, not clear.
   if (!high) glass.add(turn([[r * 0.996, -edge * 0.5], [r * 1.002, -edge * 0.5], [r * 1.002, edge * 0.5], [r * 0.996, edge * 0.5]], s.c.dark ? '#b9cdd2' : '#7f9aa1', { opacity: 0.62, rough: 0.8, cast: false, seg: 72, side: 'double' }));
   g.R = (r * r + b * b) / (2 * Math.abs(b)); g.r = r;
-  if (high) { const t = edge / 2 + r * 0.02; g.add(...pack(turn([[r * 0.985, -t], [r * 1.06, -t, r * 0.015], [r * 1.06, t, r * 0.015], [r * 0.985, t], [r * 0.985, -t]], 'ink', { seg: 72, rough: 0.4, rot: [0, 0, PI / 2] }), holder(s, r * 1.05, high))); }
+  if (high) { const t = edge / 2 + r * 0.02; g.add(...pack(turn([[r * 0.985, -t], [r * 1.06, -t, r * 0.015], [r * 1.06, t, r * 0.015], [r * 0.985, t], [r * 0.985, -t]], 'black', { seg: 72, rough: 0.4, rot: [0, 0, PI / 2] }), holder(s, r * 1.05, high))); }
   return g;
 }
 
@@ -45,7 +45,7 @@ export function mirror(s, { kind = 'flat', r = 0.8, w = 0, h = 0, bulge = r * 0.
     const f = Math.min(w, h) * 0.06, face = new THREE.PlaneGeometry(w - f, h - f); parts.push(s.mesh(face, shiny, { cast: false, rot: [0, -PI / 2, 0], at: [-t * 0.42, 0, 0] }), slab(w + f, h + f, t * 1.7, f * 0.4, frame, { holes: [[0, 0, w - f, h - f]], rot: [0, -PI / 2, 0] }), s.box(t * 0.5, h, w, frame, { at: [t * 0.35, 0, 0] }));
   } else {
     const d = dome(r, b, t * 0.5, s.low ? 8 : 22), back = d.map(([x, y]) => [x, y - t]).reverse(), lie = { rot: [0, 0, PI / 2], seg: 80 };
-    parts.push(turn(d, shiny, { ...lie, cast: false }), turn([...back.slice(1), [r, t * 0.45]], 'ink', { ...lie, rough: 0.5 }), turn([[r * 0.975, -t * 0.7], [r * 1.06, -t * 0.7, r * 0.015], [r * 1.06, t * 0.8, r * 0.02], [r * 0.975, t * 0.8, r * 0.01], [r * 0.975, -t * 0.7]], frame, { ...lie, rough: 0.4 }));
+    parts.push(turn(d, shiny, { ...lie, cast: false }), turn([...back.slice(1), [r, t * 0.45]], 'black', { ...lie, rough: 0.5 }), turn([[r * 0.975, -t * 0.7], [r * 1.06, -t * 0.7, r * 0.015], [r * 1.06, t * 0.8, r * 0.02], [r * 0.975, t * 0.8, r * 0.01], [r * 0.975, -t * 0.7]], frame, { ...lie, rough: 0.4 }));
   }
   g.add(...pack(parts, holder(s, h ? h / 2 : r * 1.05, high))); g.R = b ? (r * r + b * b) / (2 * Math.abs(b)) : Infinity; g.r = r;
   return g;
