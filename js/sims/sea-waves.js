@@ -98,7 +98,7 @@ function open(s) {
   const flecks = s.many('ball', 190, 'foam', { r: 0.055, cast: false, seg: 1 }), spots = Array.from({ length: 190 }, () => [rand.range(-W / 2, W / 2), rand.range(-D / 2, D / 2), rand.range(0.6, 1.3)]); root.add(flecks.mesh);
   const comp = Array.from({ length: N }, () => ({ f0: rand() * TAU, to: null }));
   const on = (f) => () => root.visible && f();
-  const flat = new s.THREE.Quaternion(); let horse = [0, 0, 1];
+  const flat = new s.THREE.Quaternion(); let horse = [0, 0, 1], high = 0.5, chief = 0;
   let st = seaState(20, 1000, 24), M = 24, time = 0, clock = 1, boost = 1, target = { x: 0.6, t: -99 }, pull = 0;
   const width = s.label('', on(() => [0.4, -DEEP - 0.02, D / 2]), { side: 'bottom', plain: true });
   s.label('28 m', on(() => block.visible && [-4.8, 0.03 + 28 / M, 0.9]), { side: 'top' }); s.label('wind', on(() => gusts[1].visible && [gusts[1].position.x, 1.55, -0.4]), { side: 'top', tone: 'cold' });
@@ -144,18 +144,21 @@ function open(s) {
     update(dt, t) {
       time += dt * (M > 16 ? 1.6 : 1); // large waves are shown a little faster than life
       if (pull > 0) { pull -= dt / 1.6; for (const c of comp) if (c.to) { const k = Math.min(1, dt * 2.2); c.A += (c.to[0] - c.A) * k; c.B += (c.to[1] - c.B) * k; } }
+      else if (target.t > 0 && time > target.t + 14) for (const c of comp) { const k = Math.min(1, dt * 0.35); c.A += (c.a - c.A) * k; c.B += (c.b - c.B) * k; } // some time after the rogue wave the sea is as rough as before
       sweep(); sea.set((x, z) => field[Math.round((z / D + 0.5) * NZ) * (NX + 1) + Math.round((x / W + 0.5) * NX)]);
       const float = (o, x, z, half) => { const a = eta(x - half, z), b = eta(x + half, z), [dx] = move(x, 0, z); o.position.set(x + 0.4 + dx, (a + b + eta(x, z)) / 3, z); o.rotation.z = Math.atan2(b - a, 2 * half) * 0.9; o.rotation.x = Math.atan2(eta(x, z - 0.2) - eta(x, z + 0.2), 0.4) * 0.5; };
       float(boat, 2, 0.2, (SHIP / 2 / M) * 0.7); float(yacht, 0.7, 0.4, (5 / M) * 0.8);
       // White horses: crests that spill once the wind is a fresh breeze or more.
       const white = clamp((p.wind - 6) / 14, 0, 1) * (p.clean ? 0 : 1);
-      let peak = 0;
+      let tall = 0.05, best = -1, top0 = -9, now = -9; const lim = Math.min(0.18, 0.55 * high), span = Math.min(0.167, 0.35 * high); // in a lull the highest crests there are still spill
       spots.forEach(([x, z, k], i) => {
-        const y = eta(x, z), top = (y * M) / st.H, q = k * clamp((top - 0.18) * 6, 0, 1);
-        if (white > 0 && i / 190 < white && q > 0) flecks.turn(i, x + 0.4, y + 0.01, z, [q * 0.8, 0.35, q * 1.8], flat); else flecks.hide(i);
-        if (q * white > peak && z > 0.3 && Math.abs(x) < 3.2) { peak = q * white; horse = [x + 0.4, y + 0.02, z]; }
+        const y = eta(x, z), top = (y * M) / st.H, lead = i === chief || Math.hypot(x - spots[chief][0], (z - spots[chief][1]) * 0.6) < 0.3, q = k * Math.max(lead && top > 0 ? 0.6 : 0, clamp((top - lim) / span, 0, 1)); tall = Math.max(tall, top);
+        if (white > 0 && (lead || i / 190 < white) && q > 0) flecks.turn(i, x + 0.4, y + 0.01, z, [q * 0.8, 0.35, q * 1.8], flat); else flecks.hide(i);
+        if (i === chief) { now = top; horse = [x + 0.4, y + 0.02, z]; }
+        if (z > 0.3 && Math.abs(x) < 3.2 && top > top0) { top0 = top; best = i; }
       });
-      flecks.done();
+      if (now < 0.05 || top0 > now + 0.15) chief = best; // the crest that the note points at
+      flecks.done(); high = tall;
       const spot = (i) => [[-2.4, -0.2, 2][i % 3], -0.12 - Math.floor(i / 3) * 0.26];
       for (let i = 0; i < 36; i++) { const [x, y] = spot(i), [dx, dy] = move(x, y, D / 2); dots.at(i, x + 0.4 + dx, y + dy, D / 2 + 0.03); } dots.done();
       rings.forEach((r, i) => { const [x, y] = spot(i), R = (st.H / 2 / M) * boost * Math.exp(comp[0].k * y); r.visible = p.clean && R > 0.012; r.position.set(x + 0.4, y, D / 2 + 0.02); r.scale.set(R, R, 1); });
