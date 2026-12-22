@@ -182,6 +182,20 @@ export default [
   textbooks (OpenStax), then agencies (NASA, NOAA, WHO, IPCC). Link the landing page (`https://arxiv.org/abs/…`,
   `https://doi.org/…`, `https://pmc.ncbi.nlm.nih.gov/articles/PMC…/`), not the PDF. `by`: up to two names, otherwise "First et al.".
 
+## Traps others fell into
+
+- `many.turn(i, x, y, z, scale, q)` needs its quaternion. Without a rotation use `many.at`.
+- `s.anchor(name)` may be defined once only, outside `update()`. Give each scene its own names; the browser console
+  reports doubles.
+- `s.glow(colour, size)`: the colour comes first.
+- `s.tone()` returns a colour, not a vector. Mix colours with `lerpColors` or `setRGB`.
+- A mesh made with `at: [0, h / 2, 0]` and stretched with `scale.y` grows around its middle: set `position.y` as well.
+- `s.cyl(r, h, name, { arc: Math.PI, rot: [0, Math.PI / 2, 0], open: true, side: 'double' })` is a half shell that is
+  open towards the camera: handy for cut-away trunks, pipes and vessels.
+- At 60–100 % of a step the scene must still show what the memo says. Slow the model down (`speed`), or stop it at the
+  right moment.
+- Dots that are placed on a few fixed spots hide each other. If the reader should compare numbers, spread them out.
+
 ## Checking your work
 
 ```sh
