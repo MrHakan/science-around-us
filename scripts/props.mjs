@@ -28,6 +28,7 @@ try {
       const make = new Function('s', 'THREE', ...Object.keys(props), `return ${/^[a-zA-Z]+$/.test(item) ? `${item}(s)` : item}`);
       const spec = { id: '_props', label: 'A model from the shared collection, shown for checking', views: { home: { from: [3, 2, 5], at: [0, 0, 0] } }, shadow: 3, params: {}, build(s) { scene = s; object = make(s, THREE, ...Object.values(props)); s.root.add(object); s.box0 = new THREE.Box3().setFromObject(object); s.ground(s.box0.min.y); return {}; } };
       const sim = await mountSim(lab, spec, { aspect: 1, minHeight: size, maxHeight: size, spots: false });
+      if (object.ready) { await Promise.race([object.ready, new Promise((done) => setTimeout(done, 15000))]); scene.box0.setFromObject(object, true); } // models from files
       const b = scene.box0, c = b.getCenter(new THREE.Vector3()), r = b.getSize(new THREE.Vector3()).length() / 2, d = new THREE.Vector3(...from).normalize().multiplyScalar((r / Math.sin((16 * Math.PI) / 180)) / zoom);
       scene.key.shadow.camera.left = scene.key.shadow.camera.bottom = -r * 1.6; scene.key.shadow.camera.right = scene.key.shadow.camera.top = r * 1.6; scene.key.shadow.camera.far = r * 20; scene.key.position.set(0.55, 1, 0.65).normalize().multiplyScalar(r * 6).add(c); scene.key.target.position.copy(c); scene.key.shadow.camera.updateProjectionMatrix();
       sim.view({ from: c.clone().add(d).toArray(), at: c.toArray() }, 0);

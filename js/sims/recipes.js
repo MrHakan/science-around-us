@@ -221,7 +221,7 @@ function candle(s) {
   const short = make(0, 0, 1.0), long = make(0.45, -0.12, 1.55), both = [short, long];
   const smoke = s.many('ball', 28, 'grey', { r: 0.07, opacity: 0.3, cast: false }); root.add(smoke.mesh);
   // Legend: one ball of each kind in a little dish.
-  const COL = { O: 'red', N: 'sky', C: 'black' }; const legend = [['O', 'oxygen'], ['N', 'nitrogen'], ['C', 'carbon dioxide']]; const card = s.group(s.box(0.42, 1.6, 0.06, 'darkwood', { at: [0, 0.8, 0], r: 0.03 }), s.box(0.6, 0.06, 0.4, 'darkwood', { at: [0, 0.03, 0] })); card.position.set(2.85, 0, -0.7); root.add(card);
+  const COL = { O: 'red', N: 'sky', C: 'black' }; const legend = [['O', 'oxygen'], ['N', 'nitrogen'], ['C', 'carbon dioxide']]; const card = s.group(s.box(0.42, 1.6, 0.06, 'wood', { at: [0, 0.8, 0], r: 0.03 }), s.box(0.6, 0.06, 0.4, 'darkwood', { at: [0, 0.03, 0] })); card.position.set(2.85, 0, -0.7); root.add(card);
   legend.forEach(([k, name], i) => { card.add(s.ball(0.12, COL[k], { at: [0, 1.32 - i * 0.44, 0.09], rough: 0.5 })); s.label(name, () => root.visible && p.air && [2.98, 1.32 - i * 0.44, -0.6], { side: 'right', plain: true }); });
   const bits = s.many('ball', 100, 'sky', { r: 0.062, cast: false, rough: 0.5 }), P = Array.from({ length: 100 }, (_, i) => ({ v: new THREE.Vector3(rand.gauss(), rand.gauss(), rand.gauss()).multiplyScalar(0.7), at: new THREE.Vector3(), kind: i < 21 ? 'O' : 'N' })); root.add(bits.mesh);
   let T = -1, x = [], warm = 0, n = 1, used = 0, rise = 0, clock = 1, k = 1, drop = 0, data = [], ended = 0, y0 = 0;

@@ -113,7 +113,7 @@ const AXES = { x: 0, y: 1, z: 2 };
  * Cuts a net at a plane across an axis and keeps what lies below it (keep = −1) or above it (+1).
  * Returns the rest { P, N, I } and the cut face as a flat net of its own, `cap`, wherever the skin is closed.
  */
-export function slice(P, N, I, axis, at, keep = -1) {
+export function sliceNet(P, N, I, axis, at, keep = -1) {
   const k = AXES[axis] ?? axis, u = (k + 1) % 3, v = (k + 2) % 3, inside = (i) => (P[i * 3 + k] - at) * keep >= 0, P2 = [], N2 = [], I2 = [], id = new Map(), rim = new Map(), links = new Map();
   const old = (i) => { if (!id.has(i)) { id.set(i, P2.length / 3); for (let q = 0; q < 3; q++) { P2.push(P[i * 3 + q]); if (N) N2.push(N[i * 3 + q]); } } return id.get(i); };
   const edge = (a, b) => {
@@ -211,7 +211,7 @@ export function organ(s, name = 'heart', { size = 2, parts = {}, cut = null, at 
     let half = 0; if (c) for (const r of rows) half = slant ? size / 2 : Math.max(half, Math.abs(r.lo[k]), Math.abs(r.hi[k]));
     for (const r of rows) {
       const { P, N, I } = r.net; let out = r.net, cap = null;
-      if (c && !r.whole) { out = slice(slant ? spun(P, turn) : P, slant ? spun(N, turn) : N, I, axis, ((slant ? c[3] : 0) || now.at) * half, keep); cap = out.cap; if (slant) { out.P = spun(out.P, back); out.N = spun(out.N, back); cap.P = spun(cap.P, back); } }
+      if (c && !r.whole) { out = sliceNet(slant ? spun(P, turn) : P, slant ? spun(N, turn) : N, I, axis, ((slant ? c[3] : 0) || now.at) * half, keep); cap = out.cap; if (slant) { out.P = spun(out.P, back); out.N = spun(out.N, back); cap.P = spun(cap.P, back); } }
       r.m.geometry.dispose(); r.m.geometry = out.I.length ? solid(out.P, out.N, out.I) : none();
       const face = Boolean(cap?.I.length) && !(r.m.material.opacity < 0.4);
       if (face && !r.m.cap) r.cutFace();

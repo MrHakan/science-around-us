@@ -1,7 +1,7 @@
 // Things that swim and fly: fish, bird, butterfly and bee, all facing +x and centred on the origin.
 import * as THREE from '../../vendor/three.js';
 import { loftGeometry } from '../sculpt.js';
-import { evenNet, hang, merged, shared, skeleton, skin, soft, solidGeometry, tint } from './life-rig.js';
+import { evenNet, merged, shared, skeleton, skin, soft, solidGeometry, tint } from './life-rig.js';
 
 const PI = Math.PI, smooth = THREE.MathUtils.smoothstep, lerp = THREE.MathUtils.lerp;
 const ball = (r, at, n = 14) => { const [x, y, z] = Array.isArray(r) ? r : [r, r, r], g = new THREE.SphereGeometry(1, n, Math.round(n * 0.65)); g.deleteAttribute('uv'); return g.scale(x, y, z).translate(...at); };

@@ -79,7 +79,7 @@ function bubble(s) {
   const table = new Float32Array(480 * 3); for (let i = 0; i < 480; i++) table.set(rgb((l) => film(l, i * WAY) / 0.079), i * 3);
   root.add(s.box(8.6, 5, 0.12, '#1c222b', { r: 0.05, at: [0.2, 2.5, -2.1], cast: false }));
   const kid = person(s, { h: 2.1, shirt: 'yellow' }); kid.position.set(-2.6, 0, 0); kid.rotation.y = Math.PI / 2; kid.pose({ rArm: [-1.25, 0, 0.1], rFore: [-0.75, 0, 0] }); root.add(kid);
-  const wand = s.group(s.ring(0.17, 0.02, 'red', { rot: [0, Math.PI / 2, 0], at: [0, 0.2, 0] }), s.cyl(0.02, 0.42, 'red', { at: [0, -0.2, 0] })); wand.position.set(-1.66, 1.5, 0.22); wand.rotation.z = -0.15; root.add(wand);
+  const wand = s.group(s.ring(0.17, 0.02, 'red', { rot: [0, Math.PI / 2, 0], at: [0, 0.2, 0] }), s.cyl(0.02, 0.42, 'red', { at: [0, -0.2, 0] })); wand.position.set(-1.9, 1.98, 0.24); wand.rotation.z = -0.15; root.add(wand);
   const skin = (r, nx, ny) => { const g = new THREE.SphereGeometry(r, nx, ny); g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count * 3), 3)); const m = s.mesh(g, '#ffffff', { plain: true, opacity: 0.94, vertexColors: true }); root.add(m); return m; };
   const big = skin(R, 72, 54), kids = [[-0.9, 3.7, 0.4, 0.3], [2.9, 3.9, -0.6, 0.36], [3.2, 1.3, 0.5, 0.24], [-0.7, 2.6, 0.7, 0.17], [2.7, 2.7, 0.9, 0.15]].map(([x, y, z, r]) => { const m = skin(r, 20, 14); m.home = new THREE.Vector3(x, y, z); m.t = rand.range(260, 700); return m; });
   const drops = s.many('ball', 60, 'water', { r: 0.035 }), D = Array.from({ length: 60 }, () => ({ q: new THREE.Vector3(), v: new THREE.Vector3() })); root.add(drops.mesh);

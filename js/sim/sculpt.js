@@ -115,11 +115,13 @@ export function loftGeometry(rings, { seg = 28, steps = 6, closed = [true, true]
   const line = new THREE.CatmullRomCurve3(rings.map((r) => new THREE.Vector3(...r.at)), false, 'centripetal');
   const n = (rings.length - 1) * steps, frames = line.computeFrenetFrames(n), P = [], I = [], v = new THREE.Vector3();
   const pick = (i, f) => { const t = (i / n) * (rings.length - 1), a = Math.min(rings.length - 2, Math.floor(t)), u = t - a, s = u * u * (3 - 2 * u); return f(rings[a]) * (1 - s) + f(rings[a + 1]) * s; };
-  const X = new THREE.Vector3(), Y = new THREE.Vector3(), up = new THREE.Vector3(0, 0, 1);
+  const X = new THREE.Vector3(), Y = new THREE.Vector3(), up = new THREE.Vector3(0, 0, 1), side = new THREE.Vector3(0, 1, 0), alongZ = frames.tangents.some((t) => Math.abs(t.z) > 0.9);
   for (let i = 0; i <= n; i++) {
     const c = line.getPoint(i / n), t = frames.tangents[i];
-    // Keep one side facing the front (+z) so that ovals do not twist along the way.
-    X.crossVectors(Math.abs(t.z) > 0.95 ? new THREE.Vector3(0, 1, 0) : up, t).normalize(); Y.crossVectors(t, X).normalize();
+    // Keep one side facing the front (+z) so that ovals do not twist along the way. A path that runs along z has no
+    // such side: it carries the side of the ring before along instead.
+    if (i && alongZ) X.addScaledVector(t, -X.dot(t)).normalize(); else X.crossVectors(Math.abs(t.z) > 0.95 ? side : up, t).normalize();
+    Y.crossVectors(t, X).normalize();
     const rx = pick(i, (r) => (Array.isArray(r.r) ? r.r[0] : r.r)), ry = pick(i, (r) => (Array.isArray(r.r) ? r.r[1] : r.r)), turn = pick(i, (r) => r.turn || 0);
     for (let j = 0; j < seg; j++) { const a = (j / seg) * Math.PI * 2 + turn, ca = Math.cos(a), sa = Math.sin(a), k = power === 2 ? 1 : (Math.abs(ca) ** power + Math.abs(sa) ** power) ** (-1 / power); v.copy(c).addScaledVector(X, ca * rx * k).addScaledVector(Y, sa * ry * k); P.push(v.x, v.y, v.z); }
   }

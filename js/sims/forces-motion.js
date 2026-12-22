@@ -96,8 +96,9 @@ function crate(s, rec) {
       // The runner keeps up while pushing and stops when told to stop.
       const pushing = p.push > 0; behind = pushing ? Math.max(0, behind - 5 * dt) : Math.min(6, behind + v * dt);
       step += (pushing ? v : 0) * dt * 3.4; who.walk(step, pushing && v > 0.05 ? 0.4 + v * 0.06 : 0);
-      const lean = pushing ? 0.12 + Math.min(0.42, p.push / 900) : 0; who.position.set(-0.98 - lean * 0.75 - behind, 0, 0); who.joints.body.rotation.x = lean;
-      if (pushing) { const a = -1.45 - lean * 0.55; who.pose({ lArm: [a, 0, 0.06], rArm: [a, 0, -0.06], lFore: [-0.15, 0, 0], rFore: [-0.15, 0, 0] }); if (v <= 0.05) who.pose({ lLeg: [-0.25, 0, 0], rLeg: [0.45 + lean * 0.4, 0, 0], lShin: [0.3, 0, 0], rShin: [0.1, 0, 0] }); }
+      const lean = pushing ? 0.4 + Math.min(0.25, p.push / 1200) : 0, high = 0.91 + 0.466 * Math.cos(lean), up = Math.acos(clamp((high - 1.01) / 0.283, 0, 0.99)); // palms against the upper band of the crate, feet on the floor
+      who.position.set(pushing ? -0.785 - 0.283 * Math.sin(up) - 0.466 * Math.sin(lean) - behind : -0.98 - behind, -0.91 * (1 - Math.cos(lean)), 0); who.joints.body.rotation.x = lean;
+      if (pushing) { const a = -up - lean, b = up - 1.25; who.pose({ lArm: [a, 0, 0.06], rArm: [a, 0, -0.06], lFore: [b, 0, 0], rFore: [b, 0, 0], head: [-lean * 0.8, 0, 0] }); if (v <= 0.05) who.pose({ lLeg: [-0.25, 0, 0], rLeg: [0.45 + lean * 0.4, 0, 0], lShin: [0.3, 0, 0], rShin: [0.1, 0, 0] }); }
       const arrow = (q, from, to) => { q.visible = Math.abs(to[0] - from[0]) > 0.03; if (q.visible) q.set(from, to); };
       arrow(push, [-0.52 - F * 0.004, 0.72, 0.62], [-0.52, 0.72, 0.62]); arrow(drag, [0.55 + fr * 0.004, 0.14, 0.62], [0.55, 0.14, 0.62]); arrow(net, [0, 1.22, 0], [left * 0.004, 1.22, 0]);
       if ((clock += dt) < 0.1) return; clock = 0;

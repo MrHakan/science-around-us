@@ -36,7 +36,6 @@ export const MOLECULES = {
   NaCl: { atoms: [['Na', -1.2, 0, 0], ['Cl', 1.2, 0, 0]], bonds: [] },
   ...LARGER,
 };
-MOLECULES.hexadecanoicAcid = MOLECULES.palmiticAcid;
 
 /** Real size of atoms that touch without a bond (van der Waals radii, Å), for space-filling models. */
 const ROOM = { H: 1.1, C: 1.7, N: 1.55, O: 1.52, F: 1.47, P: 1.8, S: 1.8, Cl: 1.75, Na: 2.27, K: 2.75, Mg: 1.73, Ca: 2.31, Li: 1.82, Si: 2.1, He: 1.4, Ne: 1.54 };

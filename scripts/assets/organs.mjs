@@ -11,7 +11,7 @@ import { mkdir, readFile, writeFile, access } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { deflateRawSync, inflateRawSync } from 'node:zlib';
 import { pathToFileURL } from 'node:url';
-import { slice } from '../../js/sim/props/organs.js';
+import { sliceNet } from '../../js/sim/props/organs.js';
 import { HRA, RECIPES } from './organ-recipes.mjs';
 
 const from = process.env.MESHOPT ? pathToFileURL(`${process.env.MESHOPT}/index.js`).href : 'meshoptimizer';
@@ -155,7 +155,7 @@ async function group({ parts, tris, normal = 0.4, error = 0.05, probe, flags = [
       let { P, I } = piece;
       if (w[0] === 'bp' && shift) P = P.map((x, i) => x * shift.k + shift.t[i % 3]);
       if (move) P = P.map((x, i) => x * (move.k || 1) + (move.t?.[i % 3] || 0) + (move.about ? move.about[i % 3] * (1 - move.k) : 0));
-      for (const [axis, at, keep] of clip) { const net = weld([{ P, I, part: 0 }]), cut = slice(net.P, null, net.I, axis, at, keep); P = cut.P; I = cut.I; if (cut.cap.I.length) mine.push({ P: cut.cap.P, I: cut.cap.I, part: names.length - 1, flat: mine.length + 1 }); }
+      for (const [axis, at, keep] of clip) { const net = weld([{ P, I, part: 0 }]), cut = sliceNet(net.P, null, net.I, axis, at, keep); P = cut.P; I = cut.I; if (cut.cap.I.length) mine.push({ P: cut.cap.P, I: cut.cap.I, part: names.length - 1, flat: mine.length + 1 }); }
       if (I.length) mine.push({ P, I, part: names.length - 1 });
     }
     if (grow) { // a little thicker or thinner, so that nested skins do not cut through each other when they get coarser

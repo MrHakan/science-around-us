@@ -78,7 +78,7 @@ export default {
     const poles = [[0.3, 0.3], [2.6, 0.35]].map(([x, z]) => { const y = land(x, z); root.add(s.cyl(0.03, 1.3, 'darkwood', { at: [x, y + 0.65, z], seg: 8 }), s.box(0.05, 0.05, 0.4, 'darkwood', { at: [x, y + 1.2, z] })); return [x, y + 1.24, z]; });
     const wire = (t) => [poles[0][0] + (poles[1][0] - poles[0][0]) * t, poles[0][1] - Math.sin(t * Math.PI) * 0.16, poles[0][2] + 0.17 + 0.05 * t];
     root.add(s.tube(Array.from({ length: 9 }, (_, i) => wire(i / 8)), 0.011, 'ink', { cast: false }));
-    const perched = [0.45, 0.56].map((t, i) => { const b = bird(s, { size: 0.34, name: i ? 'blue' : 'ink' }); const [x, y, z] = wire(t); b.position.set(x, y + 0.05, z); b.rotation.y = i ? 2.7 : 0.5; b.rotation.z = 0.6; b.flap(1.35); root.add(b); return b; });
+    const perched = [0.45, 0.56].map((t, i) => { const b = bird(s, { size: 0.34, name: i ? 'blue' : 'ink' }); const [x, y, z] = wire(t); b.position.set(x, y + 0.05, z); b.rotation.y = i ? 2.7 : 0.5; b.rotation.z = 0.35; b.fold(); root.add(b); return b; });
 
     // ----- sea and sky -----
     const boat = s.add(ship(s, { l: 2.9, hull: 'red' }), 0, 0, 0, root);

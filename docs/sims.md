@@ -154,14 +154,24 @@ users), `s.onClick(object, fn)`.
 
 **Textures** painted in code: `s.paint(w, h, (ctx, w, h) => …)` with `s.textured(geometry, texture)`.
 
-**Ready-made models** in `js/sim/props.js`, called as `person(s, { h })`: person hand bird fish tree leaf house tower cloud ship sailboat car plane rocket
-table vessel cup pot flame thermometer battery bulb barMagnet compass coil sun globe moon starfield molecule dna virus bacterium
-bloodCell chromosome water.
-Vehicles, buildings, machines: truck train bicycle road tanker submarine satellite crane bridge dam windTurbine lamp chair bed fridge washingMachine.
-From the lab: stand burner gasBottle balloon balance beamBalance weight dynamometer syringe gasSyringe pipette burette funnel petriDish
-testTubeRack meter multimeter switchKey resistor led motor transformer speaker phone lens prism mirror magnifier microscope telescope
-springCoil pulley gear pendulumBob. Look at any of them with `npm run props`. Read the comment above each one for its methods (`flame.flicker(t)`, `vessel.level(v)`,
-`globe.at(lat, lon)`, `person.walk(t)`, …). Build missing models inside the simulation file; do not change shared files.
+**Ready-made models** in `js/sim/props.js`, called as `person(s, { h })`. Look at any of them with `npm run props -- "organ(s, 'heart', { cut: 'chambers' })" out:mine`, and
+read the comment above each one for its options and methods (`flame.flicker(t)`, `vessel.level(v)`, `globe.at(lat, lon)`, `person.walk(t)`, …).
+
+| Kind | Models |
+|---|---|
+| People | person (`hairstyle`, `skirt`, `child`, `sleeves`, `.joints`, `.looks`) hand (`.curl`) skeleton skull boneLong |
+| Organs, real scans | `organ(s, name or [names], { cut, at, parts, size })` with heart lungs brain kidney eye liver pancreas spleen esophagus stomach smallIntestine largeIntestine urinary bladder larynx knee spinalCord vertebrae uterus lymphNode mouth skull skeleton; `.parts`, `.spot(part)` for anchors, `.open(cut, at)`, `.ready` |
+| Animals and plants | dog cat horse cow rabbit frog bird fish butterfly bee tree leaf flower seedling |
+| Small life | dna virus bacterium bloodCell chromosome |
+| Vehicles | car truck train bicycle ship tanker sailboat submarine plane rocket satellite |
+| Buildings, machines, rooms | house tower bridge dam windTurbine crane road lamp table chair bed fridge washingMachine |
+| Lab and kitchen | vessel cup pot flame thermometer stand burner gasBottle balloon balance beamBalance weight dynamometer syringe gasSyringe pipette burette funnel petriDish testTubeRack |
+| Electricity | battery bulb barMagnet compass coil meter multimeter switchKey resistor led motor transformer speaker phone |
+| Optics, motion | lens prism mirror magnifier microscope telescope springCoil pulley gear pendulumBob |
+| Sky, matter | sun moon globe (`real`, `clouds`, `air`, `relief`) planet(s, 'mars') starfield (`band`) cloud water molecule(s, 'caffeine') with 46 shapes in `MOLECULES` |
+
+Organs and planets load a file: they fill in a moment after the scene appears, so place anchors with `.spot()` and do not measure them in `build`. Build
+missing models inside the simulation file; do not change shared files. Credits for the scans and maps: [credits.md](credits.md).
 
 `s.THREE` is the full three.js namespace (r188, WebGPU build) and `s.TSL` its shading language. Do not use
 `ShaderMaterial` or GLSL: they do not work with the WebGPU renderer. Use `*NodeMaterial`s.
