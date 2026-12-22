@@ -1,0 +1,60 @@
+export default [
+  {
+    slug: 'why-does-toast-turn-brown',
+    q: 'Why does toast turn brown and taste so good?',
+    path: ['cooking', 'reaction-rates', 'carbon'],
+    answer: 'On the hot, dry surface, sugars react with the building blocks of protein. This makes brown molecules and hundreds of new smells and flavours. It only goes fast above about 140 °C, and bread gets that hot only once its surface has dried. That is why toast browns and boiled food does not.',
+    steps: [
+      { title: 'A pale slice', text: 'Bread goes into the toaster. It is soft, moist and pale, and it smells of very little. The wires behind it and in front of it begin to glow and shine heat onto its surface.', view: 'home', set: { mode: 'toast', time: 0 }, memos: [{ at: 'slice', title: 'What is in it', text: 'Mostly starch, with a little sugar, some protein and a lot of water.' }] },
+      { title: 'First it must dry', text: 'At 100 °C the water in the surface begins to boil off. While it does, the heat is used up for making steam, and the bread gets no hotter. It stays pale.', view: 'slice', set: { time: 1.6 }, ease: 6, hold: 12, memos: [{ at: 'steam', title: 'Steam', text: 'Boiled potatoes never go brown: water keeps them at 100 °C.' }] },
+      { title: 'Then it turns gold', text: 'Once the surface is dry, its temperature climbs. Above about 140 °C the colour changes quickly. The hotter it gets, the faster it goes. Ten degrees more make it roughly twice as fast.', set: { time: 3.2 }, ease: 7, hold: 13, memos: [{ at: 'face', title: 'Golden brown', text: 'The brown is something new. It was not in the bread before.' }] },
+      { title: 'Sugar meets protein', text: 'This happens on the surface. A sugar and an amino acid, a building block of protein, join together, and a water molecule splits off. It is the first step of a long chain of reactions.', view: 'meet', act: 'again', hold: 13, memos: [{ at: 'water', title: 'Water leaves', text: 'One oxygen and two hydrogen atoms. No atom gets lost.' }] },
+      { title: 'Hundreds of new smells', text: 'What follows branches out like a tree. Molecules break, join and rearrange, and hundreds of new ones appear. Some are brown. Some are light enough to fly to your nose, and one of them smells of popcorn.', view: 'home', hold: 13, memos: [{ at: 'aroma', title: 'The smell of toast', text: 'Coffee, roast meat and chocolate get their smell in a similar way.' }] },
+      { title: 'A minute too long', text: 'If it goes on, the surface turns to carbon and tastes bitter. In very dark toast, more acrylamide forms too, a substance that can cause cancer in animals. So aim for gold, not for black.', view: 'slice', set: { time: 4 }, ease: 5, hold: 12, memos: [{ at: 'face', title: 'Burnt', text: 'Only a little later, and a lot hotter.' }] },
+    ],
+    sources: [
+      { title: 'Food Processing and Maillard Reaction Products: Effect on Human Health and Nutrition', by: 'N. Tamanna, N. Mahmood', year: 2015, url: 'https://doi.org/10.1155/2015/526762' },
+      { title: 'Modelling the browning of bread during baking', by: 'E. Purlis, V. O. Salvadori', year: 2009, url: 'https://doi.org/10.1016/j.foodres.2009.03.007' },
+      { title: 'Scientific Opinion on acrylamide in food', by: 'EFSA Panel on Contaminants in the Food Chain', year: 2015, url: 'https://doi.org/10.2903/j.efsa.2015.4104' },
+    ],
+  },
+  {
+    slug: 'why-does-an-egg-go-hard',
+    q: 'Why does an egg go hard when you cook it?',
+    path: ['cooking', 'dna-protein', 'enzymes'],
+    answer: 'Heat unfolds its proteins, and they tangle into a net. In a raw egg, the proteins float in water like small balls of string. When they get hot, they come undone and hook onto each other. The net holds the water in place, and it scatters light, so the egg gets firm and white.',
+    steps: [
+      { title: 'A raw egg', text: 'We cut an egg in half to look inside. The white is not white at all. It is clear and runs away when you break the shell. Nine tenths of it is water.', view: 'inside', set: { mode: 'egg', temp: 20 }, act: 'again', memos: [{ at: 'white', title: 'Clear and runny', text: 'Light passes straight through.' }, { at: 'yolk', title: 'The yolk', text: 'Water, fat and protein. Runny as well.' }] },
+      { title: 'Little balls of string', text: 'In the water float proteins. Each is a long chain, folded up into a tight ball. The balls slip past each other, so the white can flow.', view: 'protein', memos: [{ at: 'chain', title: 'One folded protein', text: 'Weak pulls between its parts hold it in shape.' }] },
+      { title: 'Heat shakes them loose', text: 'Hotter means more shaking. At a little over 60 °C the first kind of protein cannot hold its shape any more and comes undone. The white turns milky, but it is still very soft.', set: { temp: 70 }, ease: 5, hold: 13, memos: [{ at: 'early', title: 'Come undone', text: 'Only some of the proteins in the white are this sensitive.' }] },
+      { title: 'They tangle into a net', text: 'At about 80 °C the most common protein gives way too. The open chains touch and hook onto each other. A net grows through the whole white and traps the water in its gaps.', set: { temp: 92 }, ease: 5, hold: 14, memos: [{ at: 'net', title: 'Hooked together', text: 'The yellow knots hold two chains together.' }] },
+      { title: 'Firm and white', text: 'Now nothing flows any more, although all the water is still there. The clumps in the net scatter light in all directions, and that looks white. The yolk set earlier, at about 65 to 70 °C.', view: 'inside', hold: 13, memos: [{ at: 'yolk', title: 'Set sooner', text: 'It only stays runny because the heat reaches it last.' }, { at: 'white', title: 'White at last', text: 'Snow looks white for the same reason.' }] },
+      { title: 'There is no way back', text: 'Let the egg cool down. It stays hard. The chains are so tangled that they do not find their old shapes again. Cooking an egg is a change you cannot undo in the kitchen.', view: 'egg', set: { temp: 20 }, ease: 5, hold: 12, memos: [{ at: 'net', title: 'Cold, but still a net', text: 'Compare it with butter, which melts and sets again and again.' }] },
+    ],
+    sources: [
+      { title: 'Kinetics of Network Formation and Heterogeneous Dynamics of an Egg White Gel Revealed by Coherent X-Ray Scattering', by: 'N. Begam et al.', year: 2021, url: 'https://doi.org/10.1103/PhysRevLett.126.098001' },
+      { title: 'Periodic cooking of eggs', by: 'E. Di Lorenzo et al.', year: 2025, url: 'https://doi.org/10.1038/s44172-024-00334-w' },
+      { title: 'Exploring non-equilibrium processes and spatio-temporal scaling laws in heated egg yolk using coherent X-rays', by: 'N. D. Anthuparambil et al.', year: 2023, url: 'https://doi.org/10.1038/s41467-023-41202-z' },
+      { title: 'Biology 2e, section 3.4: Proteins', by: 'OpenStax', url: 'https://openstax.org/books/biology-2e/pages/3-4-proteins' },
+    ],
+  },
+  {
+    slug: 'why-does-bread-rise',
+    q: 'Why does bread rise?',
+    path: ['cooking', 'microbes', 'atoms'],
+    answer: 'Because millions of living yeast cells blow it up. They eat sugar from the flour and give off carbon dioxide. The gas cannot escape, because a stretchy net of protein holds it in countless small bubbles. In the oven the bubbles swell once more. Then the dough sets around them, and the holes stay.',
+    steps: [
+      { title: 'A flat lump', text: 'Flour, water, salt and a spoonful of yeast, kneaded together. The dough lies in the tin, heavy and flat. It has only tiny bubbles in it, from the kneading.', view: 'loaf', set: { mode: 'bread', hours: 0, warm: 25, yeast: true }, act: 'again', memos: [{ at: 'dough', title: 'Cut open', text: 'So that we can watch what happens inside.' }] },
+      { title: 'Yeast is alive', text: 'Yeast is a fungus made of single cells. In the dough it finds sugar, which comes from the starch of the flour. From each sugar molecule it makes two of alcohol and two of carbon dioxide.', view: 'yeast', set: { hours: 0.6 }, ease: 5, hold: 13, memos: [{ at: 'cell', title: 'A yeast cell', text: 'The small bump is a new cell growing.' }, { at: 'gas', title: 'Carbon dioxide', text: 'A gas. The same one makes lemonade fizz.' }] },
+      { title: 'A net that stretches', text: 'The gas gathers in the bubbles. Around them lies a net of gluten, a protein of wheat that kneading has pulled into long threads. It stretches like a balloon and keeps the gas in.', set: { hours: 1.6 }, ease: 7, hold: 13, memos: [{ at: 'gluten', title: 'Gluten', text: 'Rice and maize have none. That is why bread made from them stays flatter.' }] },
+      { title: 'Twice as big', text: 'After about two hours at room temperature the dough has doubled. Nothing was added. It is the same flour and water, only with gas in thousands of holes.', view: 'loaf', set: { hours: 2.2 }, ease: 4, hold: 12, memos: [{ at: 'hole', title: 'A bubble', text: 'In the fridge the yeast works so slowly that this takes a night or longer.' }] },
+      { title: 'Into the oven', text: 'In the heat the gas expands, water and alcohol turn to vapour, and the loaf jumps up once more. At about 55 °C the yeast dies. Then starch and gluten set, and the holes can no longer collapse.', act: 'bake', hold: 14, memos: [{ at: 'crust', title: 'The crust', text: 'It is dry and hot enough to brown, just like toast.' }] },
+      { title: 'And without yeast?', text: 'The same dough, the same oven, but no yeast. No gas, no big bubbles: a flat, dense loaf. People have baked such flat breads for even longer than risen ones.', set: { yeast: false }, act: 'bake', hold: 12, memos: [{ at: 'crust', title: 'It stays low', text: 'Baking powder can stand in for yeast. It also makes carbon dioxide.' }] },
+    ],
+    sources: [
+      { title: 'The entrainment and evolution of gas bubbles in bread dough—A review', by: 'X. Sun et al.', year: 2023, url: 'https://doi.org/10.1002/cche.10699' },
+      { title: 'Microbiology, section 8.4: Fermentation', by: 'OpenStax', url: 'https://openstax.org/books/microbiology/pages/8-4-fermentation' },
+      { title: 'A Systematic Review of Gluten-Free Dough and Bread: Dough Rheology, Bread Characteristics, and Improvement Strategies', by: 'A. Cappelli et al.', year: 2020, url: 'https://doi.org/10.3390/app10186559' },
+    ],
+  },
+];

@@ -1,6 +1,6 @@
 {
   "name": "science-around-us",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "license": "MIT",
   "type": "module",
@@ -13,9 +13,19 @@
     "test:partial": "ALLOW_MISSING=1 node --test tests/*.test.mjs",
     "test:browser": "node tests/browser.mjs",
     "serve": "node tests/serve.mjs",
-    "build": "node scripts/site.mjs"
+    "build": "node scripts/site.mjs",
+    "index": "node scripts/index.mjs",
+    "look": "node scripts/look.mjs",
+    "og": "node scripts/og.mjs",
+    "refs": "node --use-env-proxy scripts/refs.mjs",
+    "vendor": "node scripts/vendor.mjs",
+    "check": "node scripts/check.mjs"
   },
   "devDependencies": {
-    "playwright": "1.62.1"
+    "esbuild": "0.28.2",
+    "playwright": "1.62.1",
+    "three": "0.188.0",
+    "topojson-client": "3.1.0",
+    "world-atlas": "2.0.2"
   }
 }

@@ -1,0 +1,60 @@
+export default [
+  {
+    slug: 'why-is-it-cold-on-a-mountain',
+    q: 'It is nearer the Sun, so why is a mountain top cold?',
+    path: ['atmosphere', 'heat', 'greenhouse'],
+    answer: 'The Sun warms the ground, and the ground warms the air. When that air rises up a mountain, it swells because less air presses on it, and swelling cools it. The few kilometres nearer to the Sun make no difference: the Sun is 150 million kilometres away.',
+    steps: [
+      { title: 'Nearer by almost nothing', text: 'This climber stands 4.8 km up, as high as Mont Blanc. The Sun is 150 million kilometres away. If that whole way were one kilometre long, the climb would bring you nearer by less than the width of a hair.', view: 'mountain', set: { mode: 'mountain', climb: 4.8, valley: 25 }, memos: [{ at: 'climber', title: 'Below freezing', text: 'It is 25 °C in the valley and about −6 °C here.' }] },
+      { title: 'The Sun heats the ground first', text: 'Clear air lets most sunlight pass. The light ends on grass, rock and water and warms them. They pass the warmth on to the air that touches them. So the air is heated from below, like soup in a pot.', set: { climb: 0 }, hold: 14, memos: [{ at: 'sunny', title: 'Warm ground', text: 'The red darts show heat going from the ground into the air.' }] },
+      { title: 'Warm air rises and swells', text: 'Follow one bubble of this air. It is light, so it rises, and wind can also push it up the slope. Higher up, less air presses on it from all sides. So it grows.', view: 'bubble', set: { climb: 4.8 }, ease: 9, hold: 15, memos: [{ at: 'parcel', title: 'It gets bigger', text: 'The thin ring is its size in the valley.' }] },
+      { title: 'Swelling costs heat', text: 'To make room, the bubble must push the air around it aside. That takes energy, and it can only take it from its own warmth. Dry air cools by about 10 °C for each kilometre. Moist air cools more slowly, because new cloud drops give some heat back.', hold: 16, memos: [{ at: 'parcel', title: 'You can feel it', text: 'Let air out of a bicycle tyre: the jet feels cold for the same reason.' }] },
+      { title: 'Thin air is a thin blanket', text: 'The two boxes are the same size. The upper one holds only about 60 percent as much air. There is also less water vapour overhead to hold back heat. So the warmth of the ground escapes to space more easily up here, above all at night.', view: 'mountain', hold: 15, memos: [{ at: 'boxes', title: 'Same box, less air', text: 'Each breath holds less oxygen too.' }] },
+      { title: 'Even higher, it warms up again', text: 'Up to 11 km it gets colder and colder. But near 50 km it is almost as warm as melting ice. Ozone gas up there takes up ultraviolet light directly from the Sun. Air is warm where something heats it: the ground below, or the ozone above.', view: 'home', set: { mode: 'up', height: 48 }, ease: 6, hold: 17, memos: [{ at: 'hot', title: 'Warmer again', text: 'The strip shows the temperature: the darker the blue, the colder.' }] },
+    ],
+    sources: [
+      { title: 'Manabe’s Radiative–Convective Equilibrium', by: 'N. Jeevanjee et al.', year: 2022, url: 'https://doi.org/10.1175/BAMS-D-21-0351.1' },
+      { title: 'Spatial and Seasonal Variations of Air Temperature Lapse Rates in Alpine Regions', by: 'C. Rolland', year: 2003, url: 'https://doi.org/10.1175/1520-0442(2003)016%3C1032:SASVOA%3E2.0.CO;2' },
+      { title: 'University Physics Volume 2, 3.6 Adiabatic Processes for an Ideal Gas', by: 'OpenStax', year: 2016, url: 'https://openstax.org/books/university-physics-volume-2/pages/3-6-adiabatic-processes-for-an-ideal-gas' },
+    ],
+  },
+  {
+    slug: 'why-do-stars-twinkle',
+    q: 'Why do stars twinkle?',
+    path: ['atmosphere', 'optics', 'stars'],
+    answer: 'Stars shine steadily. Their light twinkles because it has to cross our air, where slightly warmer and colder patches drift by. Each patch bends the light a little, like a weak lens. So a moment of more light follows a moment of less. Planets hardly twinkle.',
+    steps: [
+      { title: 'A star in perfectly calm air', text: 'The light of a star comes down to us in straight, parallel lines. Here the air is perfectly calm. The round window shows what the eye sees: a dot that stands still and never changes.', view: 'star', set: { mode: 'star', light: 'star', tool: 'eye', restless: 0 }, memos: [{ at: 'screen', title: 'No twinkle', text: 'Astronauts see the stars like this.' }] },
+      { title: 'Real air is patchy', text: 'Real air is a mix of slightly warmer and slightly colder patches, and the wind carries them along. Cold air is denser and bends light a little more. So each patch works like a weak, wobbly lens.', set: { restless: 50 }, hold: 14, memos: [{ at: 'patches', title: 'Warm and cold', text: 'The difference is often less than one degree.' }] },
+      { title: 'Ripples of light on the ground', text: 'These lenses gather the light in some places and thin it out in others. Bright and dark patches sweep across the ground with the wind. You can see the same thing on the floor of a sunny swimming pool, where waves are the lenses.', view: 'ground', hold: 15, memos: [{ at: 'patch', title: 'A bright patch', text: 'Starlight is so faint that we never notice this on the ground.' }] },
+      { title: 'Your eye catches one thin beam', text: 'Your pupil is only a few millimetres wide. All the light it gets from the star has come through one small bit of air. When a bright patch passes over you, the star flares up. Then it fades. Stars near the horizon twinkle most, because their light crosses much more air.', view: 'star', hold: 17, memos: [{ at: 'beam', title: 'One narrow path', text: 'Watch the curve below: it jumps up and down.' }] },
+      { title: 'Planets stay calm', text: 'A star is so far away that it is only a point. A planet is near enough to be a tiny disc. Light from its left and right side crosses different patches of air. While one path gets brighter another gets dimmer, and the changes cancel out.', set: { light: 'planet' }, hold: 16, memos: [{ at: 'beam', title: 'Many paths', text: 'A quick test at night: if it does not twinkle, it may be a planet.' }] },
+      { title: 'A big mirror sees a blur', text: 'A telescope mirror one metre wide gathers many patches at once. The star no longer flickers, but the light is smeared into a blur. Astronomers build on high mountains, bend small mirrors hundreds of times a second to undo the wobble, or send telescopes into space.', view: 'ground', set: { light: 'star', tool: 'scope' }, hold: 17, memos: [{ at: 'screen', title: 'Steady but smeared', text: 'Air, not glass, limits most telescopes on the ground.' }] },
+    ],
+    sources: [
+      { title: 'Atmospheric Intensity Scintillation of Stars, I. Statistical Distributions and Temporal Properties', by: 'D. Dravins et al.', year: 1997, url: 'https://doi.org/10.1086/133872' },
+      { title: 'Using stellar scintillation for studies of turbulence in the Earth’s atmosphere', by: 'V. F. Sofieva et al.', year: 2012, url: 'https://doi.org/10.1098/rsta.2012.0174' },
+      { title: 'Indigenous use of stellar scintillation to predict weather and seasonal change', by: 'D. W. Hamacher et al.', year: 2019, url: 'https://doi.org/10.1071/RS19003' },
+      { title: 'Adaptive Optics', by: 'European Southern Observatory', year: 2024, url: 'https://www.eso.org/public/teles-instr/technology/adaptive_optics/' },
+    ],
+  },
+  {
+    slug: 'why-does-a-crisp-packet-swell-in-a-plane',
+    q: 'Why does a crisp packet puff up on a plane?',
+    path: ['atmosphere', 'pressure-buoyancy', 'atoms'],
+    answer: 'The packet was sealed on the ground. In a flying plane the cabin air is kept thinner, about as on a mountain 2,400 metres high. It presses less on the packet, so the gas inside spreads out until both sides push equally again. It takes up about a third more space.',
+    steps: [
+      { title: 'Sealed on the ground', text: 'Down here the packet is soft. The gas inside pushes outwards, and the air outside pushes back equally hard. That push is strong: about the weight of one kilogram on every square centimetre.', view: 'plane', set: { mode: 'plane', fly: 0, pumped: true }, memos: [{ at: 'push', title: 'A fair match', text: 'Blue arrows: the air outside. Black arrows: the gas inside.' }] },
+      { title: 'The plane climbs', text: 'Air pressure comes from the weight of all the air above. The higher you go, the less is left above you. At 11 km the pressure is less than a quarter of what we are used to. Nobody could stay awake in that.', set: { fly: 11 }, ease: 9, hold: 15, memos: [{ at: 'window', title: 'Outside', text: 'Thin air, at 56 °C below zero.' }] },
+      { title: 'A mountain in the cabin', text: 'So the plane pumps air in. But it does not go all the way back to ground pressure, because that would strain the metal shell on each flight. It is about as on a mountain 2,400 metres high: three quarters of normal pressure.', view: 'packet', hold: 15, memos: [{ at: 'cabinAir', title: 'Cabin air', text: 'Fewer molecules in the same space. You can count them.' }] },
+      { title: 'Both sides push equally again', text: 'No gas has entered the packet. It holds as many molecules as before. But the air outside now pushes less, so the packet grows. Its gas thins out and pushes less too. At about a third more space the two sides match, and it stops.', hold: 16, memos: [{ at: 'gas', title: 'Same number, more room', text: 'That is all it takes to look puffed up.' }] },
+      { title: 'Test it: no pump', text: 'Now the cabin air is as thin as outside. The packet would like to grow to more than four times its size. Long before that it is full and tight, and the seam gives way. People would faint within about a minute. That is why masks drop from the ceiling if the pressure is lost.', set: { pumped: false }, hold: 17, memos: [{ at: 'push', title: 'Hardly any push', text: 'Outside air has lost most of its strength.' }] },
+      { title: 'On the way down it is reversed', text: 'Close an empty bottle high up. As the plane sinks, the cabin pressure rises, and the air outside dents the bottle until the air inside has shrunk to three quarters. Your ears feel the same change. Swallowing opens a small tube that lets air in.', view: 'bottle', set: { pumped: true }, act: 'land', hold: 17, memos: [{ at: 'bottle', title: 'Squeezed', text: 'Nobody touched it. The air did that.' }] },
+    ],
+    sources: [
+      { title: 'Commercial aircraft cabin altitude', by: 'M. Bagshaw', year: 2007, url: 'https://doi.org/10.1177/014107680710000207' },
+      { title: 'Directly measured cabin pressure conditions during Boeing 747–400 commercial aircraft flights', by: 'P. T. Kelly et al.', year: 2007, url: 'https://doi.org/10.1111/j.1440-1843.2007.01104.x' },
+      { title: 'Chemistry 2e, 9.2 Relating Pressure, Volume, Amount, and Temperature: The Ideal Gas Law', by: 'OpenStax', year: 2019, url: 'https://openstax.org/books/chemistry-2e/pages/9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law' },
+    ],
+  },
+];

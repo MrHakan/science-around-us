@@ -1,7 +1,8 @@
 # Curriculum and research notes
 
 This file records why each idea is on the site, what its page must say, and what its lab models.
-It is the brief every topic module is written against.
+It is the brief the topic texts were written against. The lab lines below describe the first, two-dimensional labs; the 3D models that
+replaced them keep the same ideas and are described in their own files (`js/sims/<id>.js`, [sims.md](sims.md)).
 
 ## How the list was chosen
 
@@ -562,3 +563,56 @@ checked against the listed sources; re-check any number you add.
 - Misconception: "rocks never change" / "all rocks were once lava".
 - Relation: settling speed of a small grain ∝ (grain size)² (Stokes' law).
 - Sources: USGS "Rocks and minerals" / "What are igneous, sedimentary and metamorphic rocks?" (`https://www.usgs.gov/faqs/what-are-igneous-rocks`); British Geological Survey "The rock cycle" (`https://www.bgs.ac.uk/discovering-geology/rocks-and-minerals/rock-cycle/`); OpenStax/Open textbook "Physical Geology" (Earle, BCcampus, `https://opentextbc.ca/physicalgeology2ed/`).
+
+---
+
+## Added in the third round: 33 ideas behind the everyday questions
+
+The question list came first this time: 235 things people ask about an ordinary day, grouped by the idea that answers them.
+Where no existing page gave the answer, an idea was added. Each needed at least two everyday questions, a cause that
+can be shown on a model, and open-access sources.
+
+### Physics
+
+- **friction** — Friction and grip. Rough or smooth, surfaces cling to each other — friction lets you walk, brake and hold a cup. Builds on: forces-motion, energy, materials.
+- **collisions** — Collisions and momentum. In every crash momentum is passed on, never lost — and stretching the time softens the blow. Builds on: forces-motion, energy, friction.
+- **spin** — Spinning things. A spinning thing keeps spinning, and pulling its weight inwards makes it spin faster. Builds on: levers, forces-motion, solar-system.
+- **phase-changes** — Melting, boiling and evaporating. Changing state takes a hidden dose of energy — which is why sweat cools you and steam burns. Builds on: atoms, heat, water-cycle, engines.
+- **surface-tension** — Drops, bubbles and surface tension. Water molecules pull together so tightly that water grows a stretchy skin. Builds on: water, soap, pressure-buoyancy, plants.
+- **flight** — How wings and sails work. A wing pushes air down, so the air pushes the wing up — sails use the same trick sideways. Builds on: forces-motion, pressure-buoyancy, atmosphere.
+- **resonance** — Swings, strings and resonance. Push at the right rhythm and small pushes build up to a big swing. Builds on: waves, sound, forces-motion.
+- **thin-films** — Bubbles, butterflies and shimmering colours. Colour without any dye: light waves bouncing off two close surfaces add up or cancel. Builds on: waves, light-color, surface-tension.
+- **semiconductors** — Chips, LEDs and solar cells. Silicon sits between metal and glass; a pinch of other atoms turns it into a one-way street for charge. Builds on: circuits, quantum, materials.
+- **chaos** — Chaos: why some things can’t be predicted. Exact rules can still give surprises when tiny differences grow and grow. Builds on: forces-motion, evidence, storms.
+- **engines** — Engines, fridges and heat pumps. Heat flowing from hot to cold can do work; do work, and you can push heat the other way. Builds on: entropy, phase-changes, reaction-energy, energy.
+
+### Chemistry
+
+- **soap** — Soap and other go-betweens. One end of a soap molecule loves water, the other loves grease — so it carries grease away. Builds on: water, mixtures, surface-tension, membranes.
+- **crystals** — Crystals and snowflakes. When particles settle one by one, their neat stacking shows up as flat faces and sharp corners. Builds on: bonding, water, rocks.
+- **ozone** — The air’s chemistry and the ozone layer. A thin gas high above us stops harmful sunlight — and we nearly broke it, then fixed it. Builds on: atmosphere, reaction-rates, light-color, cell-division.
+- **batteries** — Batteries: storing electricity in chemicals. A battery keeps two hungry chemicals apart and makes their electrons take the long way round. Builds on: redox, circuits, materials.
+- **cooking** — The chemistry of cooking. Heat unfolds proteins, browns sugars and swells starch: a kitchen is a small chemistry lab. Builds on: reaction-rates, dna-protein, enzymes, heat.
+
+### Biology
+
+- **plants** — How plants drink, grow and turn. A tree lifts water to its crown with no pump at all — the Sun pulls it up. Builds on: cell-energy, surface-tension, membranes, water-cycle.
+- **muscles** — Muscles and movement. Muscles can only pull: millions of tiny molecular ratchets shorten together. Builds on: levers, neurons, cell-energy.
+- **gene-editing** — Reading and editing genes. Tools borrowed from bacteria can find one spot in three billion letters and cut it. Builds on: dna-protein, inheritance, microbes.
+- **embryo** — From one cell to a body. Cells with the same genes become skin, nerve or bone by reading the signals around them. Builds on: cell-division, dna-protein, inheritance.
+- **body-clock** — Sleep and the body clock. A clock in your brain, reset by morning light, decides when you feel awake. Builds on: homeostasis, neurons, seasons.
+- **learning** — Learning and memory. Every time you practise, the connections that did the work get stronger. Builds on: neurons, vision, evidence.
+- **vision** — How you see. Your eye catches light; your brain builds the picture — and fills in what is missing. Builds on: optics, light-color, neurons.
+- **flocking** — Flocks, swarms and traffic. No bird leads the flock: simple rules between neighbours make the whole pattern. Builds on: ecosystems, chaos, evolution.
+
+### Earth & space
+
+- **solar-system** — The Solar System. Eight planets, all circling the same way, left over from one spinning cloud of dust. Builds on: gravity, stars, spin.
+- **eclipses** — Eclipses. Now and then the Sun, Earth and Moon line up exactly, and one hides in another’s shadow. Builds on: moon-tides, light-color, solar-system.
+- **atmosphere** — The air above us. We live at the bottom of an ocean of air that gets thinner and colder as you climb. Builds on: pressure-buoyancy, heat, ozone, water-cycle.
+- **storms** — Hurricanes and spinning storms. Warm sea water feeds the storm; the spin of the Earth gives it its twist. Builds on: ocean, water-cycle, atmosphere, spin.
+- **lightning** — Thunder and lightning. Colliding ice in a cloud builds up charge until the air itself breaks down. Builds on: electric-charge, sound, water-cycle.
+- **ice-ages** — Ice ages and Earth’s slow wobble. Tiny, slow changes in Earth’s orbit are enough to grow and melt whole ice sheets. Builds on: seasons, greenhouse, rocks.
+- **aurora** — Northern lights and Earth’s magnetic shield. Particles from the Sun follow Earth’s magnetic field down and make the air glow. Builds on: magnetism, quantum, atmosphere, stars.
+- **black-holes** — Black holes. Squeeze enough matter into a small enough space and nothing gets out, not even light. Builds on: gravity, relativity, stars.
+- **galaxies** — Galaxies and dark matter. Billions of stars turn together — held by far more matter than we can see. Builds on: gravity, stars, universe.

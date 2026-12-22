@@ -1,38 +1,41 @@
 # Around Us — the science of everything around you
 
 An interactive field guide to the ideas from physics, chemistry, biology and Earth science that explain
-most of what you see in a day: why things fall, float, cool, burn, rust, glow, grow, get sick and get
-better — and why there are seasons, tides, rain and earthquakes. Every idea has its own page with a
-hands-on lab, written for readers with no science background.
+most of what you see in a day. Ask an everyday question and a 3D model shows you the cause, step by step, with
+notes that pop up beside the thing they explain. Then take the model over and try it yourself.
 
 **Live site:** https://mrhakan.github.io/science-around-us/
 
 ## What is inside
 
-- **67 ideas** in four fields — physics (24), chemistry (15), biology (17), Earth & space (11) — chosen by comparing the main
+- **235 everyday questions**, each with its own address and a short animated explanation on a 3D model: the camera moves,
+  the model changes, memos appear on the spot, and every answer lists its sources. Play, pause, step back or have it read aloud.
+- **100 ideas** in four fields — physics (35), chemistry (20), biology (25), Earth & space (20) — chosen by comparing the main
   "big ideas of science" frameworks (Harlen's *Big Ideas of Science Education*, the NGSS core ideas,
   Atkins' *Galileo's Finger*, the AP course frameworks, Project 2061 and Feynman). The research and the brief
-  for every page are in [`docs/curriculum.md`](docs/curriculum.md).
+  for the pages are in [`docs/curriculum.md`](docs/curriculum.md).
+- **A 3D lab on every page**: 100 models built with three.js on WebGPU (WebGL 2 where WebGPU is missing), with controls, live
+  readouts and "i" notes. They compute what they show: particles, orbits, circuits, cells, waves, populations.
+- **More than 900 references**, most of them open access, collected on one Sources page.
+- **A small island on the home page** whose signs lead to questions.
 - **Start with the basics**: 18 foundation ideas in an order where each needs only the ones before it.
 - **Science at sea**: a 9-step path from buoyancy and ship stability to tides, waves, currents and navigation.
 - **Plain words first**: every page opens with three plain sentences, then the lab, then a short
   explanation. Technical words explain themselves on hover or tap; history, formulas and the fine print sit
   in a folded "Go deeper" box.
-- **A lab on every page**: a small, honest simulation (particles, orbits, circuits, cells, populations…)
-  with controls and live readouts, plus "Try this" prompts.
 - **Guess first, then check yourself**: a prediction before each lab and three short questions after each
   page, with wrong answers built from real misconceptions. Finished quizzes come back for review after a day,
   a week and a month. Answers stay in the browser; there are no accounts and no tracking.
-- **Usable without a mouse**: every draggable lab has arrow-key controls, readouts are announced to screen
-  readers, moving labs have a Pause button and start paused for reduced-motion users.
-- **Everyday questions** that lead into the ideas ("Why does a steel ship float?", "Why is the sky blue?").
+- **Usable without a mouse**: the camera turns with the arrow keys, everything you can drag also has a slider or button,
+  steps and readouts are announced to screen readers, and moving models start paused for reduced-motion users. Without
+  JavaScript or 3D, every page still has its full text.
 - **A concept map** showing how the ideas connect, search (`/`), dark mode and per-device progress.
 - **A real address for every page** (`/science-around-us/atoms/`), each pre-built with its title, description,
   link-preview image and full text, plus a sitemap — so search engines and link previews see the content.
 
 ## Run locally
 
-Plain HTML, CSS and JavaScript modules; the local server builds each page on the fly.
+Plain HTML, CSS and JavaScript modules, no framework and no CDN; the local server builds each page on the fly.
 
 ```sh
 npm run serve          # http://127.0.0.1:8080/science-around-us/
@@ -40,14 +43,26 @@ npm run build          # the deployable site in _site/ (one HTML page per addres
 SITE_DIR=_site npm run serve   # preview the built site exactly as GitHub Pages serves it
 ```
 
+## Working on it
+
+```sh
+npm run look -- atoms          # contact sheet of a model's views and story steps → test-results/look-atoms.png
+npm run check -- atoms         # rules for one idea's text, model and stories
+npm run index                  # after adding or renaming a question or a source
+npm run vendor                 # rebuild js/vendor/ (only when three.js is updated; needs npm ci)
+```
+
+The guides: [`docs/sims.md`](docs/sims.md) for 3D models and question stories, [`docs/topic-modules.md`](docs/topic-modules.md)
+for the texts, [`docs/overhaul.md`](docs/overhaul.md) for the design decisions, libraries and sources.
+
 ## Tests
 
 ```sh
-npm test                                     # catalogue, topic-module and pre-built page checks (Node ≥ 22)
+npm test                                     # content rules for every idea, indexes and pre-built pages (Node ≥ 22)
 npm ci --ignore-scripts && npx playwright install chromium
-npm run test:browser                         # opens every page and drives every lab
+npm run test:browser                         # opens every page, drives every lab, plays every story
 npm run test:browser -- atoms energy         # a subset
-SHARD=1/2 npm run test:browser              # every second lab (CI runs 1/2 and 2/2 side by side)
+PART=labs SHARD=1/4 npm run test:browser     # one part, one quarter
 ```
 
 CI builds the site and runs both (the browser test against the built site) on every push and pull request;
@@ -58,21 +73,29 @@ pushes to `main` deploy to GitHub Pages.
 | Path | What |
 |---|---|
 | `index.html`, `css/style.css` | page shell and design |
-| `js/app.js` | router, home/field/topic pages, search, theme |
+| `js/app.js` | router, pages, search, theme |
 | `js/nav.js` | page addresses (History API; old `#/` links are redirected) |
+| `js/topics.js` | the catalogue: ideas, keywords, links between them, suggested paths |
+| `js/topics/<id>.js` | the text of one idea |
+| `js/sims/<id>.js` | its 3D model |
+| `js/stories/<id>.js` | the questions that model answers |
+| `js/questions.js`, `js/sources.js` | indexes written by `npm run index` |
+| `js/sim/` | the 3D engine: stage and camera, shapes, ready-made models, labels and memos, story player |
+| `js/kit.js` | controls, readouts, animation clock, 2D chart helpers |
 | `js/learn.js` | "Guess first", "Check yourself" and spaced review (localStorage) |
-| `js/topics.js` | the catalogue: topics, everyday questions, suggested path |
-| `js/kit.js` | lab toolkit shared by every topic (canvas, loop, controls, drawing helpers) |
 | `js/graph.js` | home-page concept map |
-| `js/topics/<id>.js` | one module per idea: text + lab ([how to write one](docs/topic-modules.md)) |
+| `js/vendor/` | three.js bundle and coastlines (made by `scripts/vendor.mjs`) |
 | `js/data/elements.js` | 118 elements from PubChem |
 | `scripts/site.mjs` | builds the pre-rendered pages, `sitemap.xml`, `robots.txt` and `404.html` |
-| `og.png` | link-preview image |
-| `tests/` | Node checks, Playwright browser test, local server |
+| `tests/` | content rules, Node checks, Playwright browser test, local server |
 
 ## Credits
 
+3D engine: [three.js](https://threejs.org/) (MIT, [licence](js/vendor/three.LICENSE.txt)). Coastlines:
+[Natural Earth](https://www.naturalearthdata.com/) through [world-atlas](https://github.com/topojson/world-atlas). The data sets inside single models (plate edges, earthquakes, protein
+sequences, ozone, ice cores) keep their own terms; they are listed in [docs/overhaul.md](docs/overhaul.md) and credited on the
+About page.
 Element data: [PubChem periodic table](https://pubchem.ncbi.nlm.nih.gov/periodic-table/) (NCBI, public domain).
-Further reading links point to the free [OpenStax](https://openstax.org/) textbooks.
+References are listed on the site's [Sources](https://mrhakan.github.io/science-around-us/sources/) page.
 
 Code and text: MIT licence. Maintainer: [@MrHakan](https://github.com/MrHakan).

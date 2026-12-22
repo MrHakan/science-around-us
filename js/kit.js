@@ -1,7 +1,6 @@
-// Lab toolkit shared by every topic's interactive.
-// A topic module receives one `lab` object per visit. Everything it creates through `lab`
-// (canvases, animation loops, listeners, controls) is torn down automatically when the
-// reader leaves the page, so modules never need their own cleanup code.
+// Page toolkit around every 3D scene: controls, readouts, captions, the animation clock with its pause,
+// and drawing helpers for the small 2D charts. One `lab` object exists per visit; everything created
+// through it is torn down when the reader leaves the page. The 3D side is js/sim/engine.js.
 
 const reduceMotionQuery = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : null;
 export const prefersReducedMotion = () => Boolean(reduceMotionQuery?.matches);
@@ -33,15 +32,15 @@ export function rng(seed = 1) {
 }
 
 /** Current theme colours, read from CSS custom properties. */
-export function colors(field) {
-  const style = getComputedStyle(document.documentElement);
+export function colors(field, el = document.documentElement) {
+  const style = getComputedStyle(el);
   const v = (name) => style.getPropertyValue(name).trim();
   const accent = field ? v(`--${field}`) : v('--ink');
   return {
     paper: v('--paper'), panel: v('--panel'), ink: v('--ink'), muted: v('--muted'), faint: v('--faint'), rule: v('--rule'),
     accent, physics: v('--physics'), chemistry: v('--chemistry'), biology: v('--biology'), earth: v('--earth'),
     hot: v('--hot'), cold: v('--cold'), good: v('--good'), bad: v('--bad'), warn: v('--warn'),
-    dark: document.documentElement.dataset.theme === 'dark',
+    dark: document.documentElement.dataset.theme === 'dark' || Boolean(el.classList?.contains('on-dark')),
   };
 }
 
@@ -158,9 +157,20 @@ export function createLab({ stage, controls, field }) {
   let visible = true;
   let disposed = false;
   // Readers who ask their device for reduced motion get every lab paused at first; one frame is
-  // still drawn, and every control change or keyboard move draws another.
+  // still drawn, and every control change draws another.
   let paused = prefersReducedMotion();
-  const redraw = () => { if (paused && !disposed) loops.forEach((l) => l.step(1 / 60)); };
+  // Many requests make one picture. A model that asks for a redraw while it is being drawn is not drawn again:
+  // that would run it on, frame inside frame, although it is paused.
+  let queued = 0, drawing = false;
+  const redraw = () => {
+    if (!paused || disposed || queued || drawing) return;
+    queued = requestAnimationFrame(() => {
+      queued = 0;
+      if (!paused || disposed) return;
+      drawing = true;
+      try { loops.forEach((l) => l.step(1 / 60)); } finally { drawing = false; }
+    });
+  };
 
   const onDispose = (fn) => { disposers.push(fn); };
   const on = (target, type, fn, opts) => {
@@ -416,46 +426,6 @@ export function createLab({ stage, controls, field }) {
       return el;
     },
 
-    /**
-     * Pointer dragging on a canvas view. hit(x, y) returns the grabbed item or null;
-     * move(item, x, y) updates it; end(item) is optional. Works with mouse, pen and touch.
-     * keys() makes the same drags work from the keyboard: it returns the draggable items as
-     * [{ item, x, y, label }] with their current canvas position (CSS px). The canvas becomes
-     * focusable; arrow keys call move(item, x ± 4, y ± 4) (Shift: 20 px) without a hit() first,
-     * and N picks the next item. A ring marks the selected item.
-     */
-    drag(view, { hit, move, end, cursor = 'grab', keys }) {
-      let item = null, pointerId = null;
-      const el = view.el;
-      el.style.touchAction = 'none';
-      on(el, 'pointerdown', (e) => {
-        const p = view.point(e);
-        item = hit(p.x, p.y);
-        if (item == null) return;
-        pointerId = e.pointerId;
-        el.setPointerCapture(e.pointerId);
-        el.style.cursor = 'grabbing';
-        move(item, p.x, p.y, e);
-        redraw();
-        e.preventDefault();
-      });
-      on(el, 'pointermove', (e) => {
-        const p = view.point(e);
-        if (item != null && e.pointerId === pointerId) { move(item, p.x, p.y, e); redraw(); return; }
-        el.style.cursor = hit(p.x, p.y) != null ? cursor : '';
-      });
-      const release = (e) => {
-        if (item == null || e.pointerId !== pointerId) return;
-        end?.(item);
-        item = null; pointerId = null;
-        el.style.cursor = '';
-      };
-      on(el, 'pointerup', release);
-      on(el, 'pointercancel', release);
-      el.dataset.drag = keys ? 'keys' : 'pointer';
-      if (keys) keyboardDrag(view, { move, end, keys });
-    },
-
     dispose() {
       if (disposed) return;
       live.remove();
@@ -470,49 +440,6 @@ export function createLab({ stage, controls, field }) {
   live.className = 'visually-hidden';
   live.setAttribute('aria-live', 'polite');
   stage.after(live);
-
-  function keyboardDrag(view, { move, end, keys }) {
-    const el = view.el;
-    const host = el.parentElement;
-    el.tabIndex = 0;
-    el.setAttribute('aria-label', `${el.getAttribute('aria-label') || 'Interactive simulation'}. Keyboard: arrow keys move the selected item (hold Shift for bigger steps); N selects the next item.`);
-    if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
-    const ring = document.createElement('div');
-    ring.className = 'drag-ring';
-    ring.hidden = true;
-    host.append(ring);
-    onDispose(() => ring.remove());
-    let sel = 0;
-    const current = () => { const list = keys() || []; if (!list.length) return null; sel %= list.length; return list[sel]; };
-    const place = (say) => {
-      const k = current();
-      ring.hidden = !k || document.activeElement !== el;
-      if (!k) return;
-      ring.style.left = `${el.offsetLeft + k.x}px`;
-      ring.style.top = `${el.offsetTop + k.y}px`;
-      if (say) lab.announce(`Selected: ${k.label}`);
-    };
-    on(el, 'focus', () => place(true));
-    on(el, 'blur', () => { ring.hidden = true; });
-    on(el, 'keydown', (e) => {
-      const step = e.shiftKey ? 20 : 4;
-      const d = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[e.key];
-      if (d) {
-        const k = current();
-        if (!k) return;
-        e.preventDefault();
-        move(k.item, clamp(k.x + d[0], 0, view.w), clamp(k.y + d[1], 0, view.h), e);
-        end?.(k.item);
-        redraw();
-        sayReadouts();
-        requestAnimationFrame(() => place(false));
-      } else if (e.key === 'n' || e.key === 'N') {
-        e.preventDefault();
-        sel += 1;
-        place(true);
-      }
-    });
-  }
 
   return lab;
 }

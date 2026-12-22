@@ -1,6 +1,6 @@
 // Pre-built pages for search engines, link previews and readers without JavaScript.
 // The site itself needs no build: index.html + js/ run as they are. This script only adds a real
-// HTML file for every address (./atoms/, ./physics/, …) holding the page's title, description,
+// HTML file for every address (./atoms/, ./questions/why-is-the-sky-blue/, …) holding the page's title, description,
 // link-preview tags and the full article text, plus sitemap.xml and 404.html.
 //
 //   node scripts/site.mjs [outDir]     build the deployable site (default _site/)
@@ -10,7 +10,9 @@
 // tests/serve.mjs renders the same pages on the fly, so local previews match what is deployed.
 import { readFile, writeFile, mkdir, rm, cp } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { FIELDS, TOPICS, QUESTIONS, topicById, topicsIn } from '../js/topics.js';
+import { FIELDS, TOPICS, topicById, topicsIn } from '../js/topics.js';
+import { QUESTIONS } from '../js/questions.js';
+import { SOURCES } from '../js/sources.js';
 
 export const SITE_URL = 'https://mrhakan.github.io/science-around-us/';
 const BASE = new URL(SITE_URL).pathname; // '/science-around-us/'
@@ -23,11 +25,13 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 const strip = (html) => String(html).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 
 /** Every address of the site, as routes ('' is the home page). */
-export const ROUTES = ['', ...Object.keys(FIELDS), 'questions', 'about', ...TOPICS.map((t) => t.id)];
+export const ROUTES = ['', ...Object.keys(FIELDS), 'questions', 'sources', 'about', ...TOPICS.map((t) => t.id), ...QUESTIONS.map((q) => `questions/${q.slug}`)];
 
-const loadModule = async (id) => (await import(new URL(`js/topics/${id}.js`, repo).href)).default;
+const loadModule = async (id, dir = 'topics') => (await import(new URL(`js/${dir}/${id}.js`, repo).href)).default;
+const sourceItem = (s) => `<li><a href="${esc(s.url)}">${esc(s.title)}</a>${s.by || s.year ? ` — ${esc([s.by, s.year && `(${s.year})`].filter(Boolean).join(' '))}` : ''}</li>`;
 
-// Links inside pre-built content are relative to the page: '' at the root, '../' one level down.
+// Links inside pre-built content are relative to the page: '' at the root, '../' one level down,
+// '../../' for a question.
 const link = (up, route) => `${up}${route ? `${route}/` : ''}`;
 
 async function content(route, up) {
@@ -35,7 +39,7 @@ async function content(route, up) {
   if (route === '') {
     return {
       title: 'Around Us — the science behind everything you see',
-      description: `An interactive field guide to the core ideas of physics, chemistry, biology and Earth & space: ${TOPICS.length} ideas in plain words, each with a hands-on lab.`,
+      description: `An interactive field guide to the core ideas of physics, chemistry, biology and Earth & space: ${TOPICS.length} ideas in plain words, each with a 3D lab, and ${QUESTIONS.length} everyday questions answered step by step on animated 3D models.`,
       body: `<div class="page"><h1>The science of everything around you</h1>
         <p>${TOPICS.length} big ideas explain most of what you see every day. Each one gets a short, plain explanation and a lab you can play with.</p>
         ${Object.entries(FIELDS).map(([k, f]) => `<h2><a href="${link(up, k)}">${esc(f.name)}</a></h2><p>${esc(f.blurb)}</p>
@@ -47,7 +51,7 @@ async function content(route, up) {
     const list = topicsIn(route);
     return {
       title: `${f.name} — Around Us`,
-      description: `${f.blurb} ${list.length} ideas, each with a plain explanation and a hands-on lab.`,
+      description: `${f.blurb} ${list.length} ideas, each with a plain explanation and a 3D lab.`,
       body: `<div class="page"><h1>${esc(f.name)}</h1><p>${esc(f.blurb)}</p>
         <ol>${list.map((t) => `<li><a href="${link(up, t.id)}">${esc(t.title)}</a> — ${esc(t.short)}</li>`).join('')}</ol></div>`,
     };
@@ -55,14 +59,46 @@ async function content(route, up) {
   if (route === 'questions') {
     return {
       title: 'Everyday questions — Around Us',
-      description: 'Why does a steel ship float? Why is the sky blue? Start from something you have seen and follow a short trail of ideas.',
-      body: `<div class="page"><h1>Everyday questions</h1><ul>${QUESTIONS.map((q) => `<li><p>${esc(q.q)}</p><p>${q.path.map((id) => `<a href="${link(up, id)}">${esc(topicById(id).title)}</a>`).join(' → ')}</p></li>`).join('')}</ul></div>`,
+      description: `Why does a steel ship float? Why is the sky blue? ${QUESTIONS.length} everyday questions, each answered on an animated 3D model.`,
+      body: `<div class="page"><h1>Everyday questions</h1>${Object.entries(FIELDS).map(([k, f]) => `<h2>${esc(f.name)}</h2><ul>${QUESTIONS.filter((q) => q.field === k).map((q) => `<li><a href="${link(up, `questions/${q.slug}`)}">${esc(q.q)}</a></li>`).join('')}</ul>`).join('')}</div>`,
+    };
+  }
+  if (route.startsWith('questions/')) {
+    const item = QUESTIONS.find((q) => `questions/${q.slug}` === route);
+    const story = item && (await loadModule(item.sim, 'stories')).find((x) => x.slug === item.slug);
+    if (!story) return null;
+    const answer = strip(story.answer);
+    return {
+      title: `${item.q} — Around Us`,
+      description: answer.length > 300 ? `${answer.slice(0, 297).replace(/\s+\S*$/, '')}…` : answer,
+      article: true,
+      jsonld: {
+        '@context': 'https://schema.org', '@type': 'QAPage', url: `${SITE_URL}${route}/`, inLanguage: 'en',
+        isPartOf: { '@type': 'WebSite', name: 'Around Us', url: SITE_URL },
+        mainEntity: { '@type': 'Question', name: item.q, answerCount: 1, acceptedAnswer: { '@type': 'Answer', text: answer } },
+      },
+      body: `<article class="page" data-field="${item.field}">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="${link(up, '')}">Home</a> / <a href="${link(up, 'questions')}">Questions</a></nav>
+        <h1>${esc(item.q)}</h1>
+        <p class="big-idea">${story.answer}</p>
+        <h2>Step by step</h2><p><em>This page plays the steps on a 3D model; that part needs JavaScript.</em></p>
+        <ol>${story.steps.map((x) => `<li><strong>${x.title}.</strong> ${x.text}${x.memos?.length ? `<ul>${x.memos.map((m) => `<li>${m.title ? `<strong>${m.title}:</strong> ` : ''}${m.text}</li>`).join('')}</ul>` : ''}</li>`).join('')}</ol>
+        <h2>Follow the trail</h2><ul>${item.path.map((id) => `<li><a href="${link(up, id)}">${esc(topicById(id).title)}</a> — ${esc(topicById(id).short)}</li>`).join('')}</ul>
+        <h2>Where this comes from</h2><ul>${story.sources.map(sourceItem).join('')}</ul>
+      </article>`,
+    };
+  }
+  if (route === 'sources') {
+    return {
+      title: 'Sources — Around Us',
+      description: 'Every textbook chapter, paper and data source behind the ideas and questions on Around Us, wherever possible open access.',
+      body: `<div class="page"><h1>Sources</h1>${TOPICS.filter((x) => SOURCES[x.id]).map((x) => `<h2><a href="${link(up, x.id)}">${esc(x.title)}</a></h2><ul>${SOURCES[x.id].map(sourceItem).join('')}</ul>`).join('')}</div>`,
     };
   }
   if (route === 'about') {
     return {
       title: 'About — Around Us',
-      description: 'How the ideas on Around Us were chosen, how each page works, and how the labs can be used with a keyboard.',
+      description: 'How the ideas on Around Us were chosen, how the questions and 3D models work, where the facts come from, and how to use it all with a keyboard.',
       body: '<div class="page"><h1>How the topics were chosen</h1><p>The list is the smallest set of ideas that, together, explain most of what an ordinary day puts in front of you. It was chosen by comparing the major attempts to name science’s core ideas.</p></div>',
     };
   }
@@ -75,7 +111,7 @@ async function content(route, up) {
     const field = FIELDS[topic.field];
     const main = mod.sections.filter((s) => !s.deeper);
     const deeper = mod.sections.filter((s) => s.deeper);
-    const description = `${topic.short} A plain-words explanation with a hands-on lab.`;
+    const description = `${topic.short} A plain-words explanation with a 3D model you can take apart.`;
     return {
       title: `${topic.title} — Around Us`,
       description,
@@ -99,7 +135,8 @@ async function content(route, up) {
         <h2>Go deeper</h2><p>${mod.relation.formula}</p><p>${mod.relation.meaning}</p>
         ${deeper.map((s) => `<h3>${esc(s.title)}</h3>${s.body}`).join('')}
         <h2>Related ideas</h2><ul>${topic.related.map((id) => `<li><a href="${link(up, id)}">${esc(topicById(id).title)}</a></li>`).join('')}</ul>
-        <h2>Sources and further reading</h2><ul>${mod.sources.map((s) => `<li><a href="${esc(s.url)}">${esc(s.title)}</a></li>`).join('')}</ul>
+        ${QUESTIONS.some((q) => q.sim === topic.id) ? `<h2>Questions this lab answers</h2><ul>${QUESTIONS.filter((q) => q.sim === topic.id).map((q) => `<li><a href="${link(up, `questions/${q.slug}`)}">${esc(q.q)}</a></li>`).join('')}</ul>` : ''}
+        <h2>Sources and further reading</h2><ul>${mod.sources.map(sourceItem).join('')}</ul>
       </article>`,
     };
   }
@@ -114,7 +151,7 @@ const rebase = (html, prefix) => html.replace(/\b(href|src)="(?![a-z]+:|#|\/)([^
 
 /** HTML for one route, or null if the route does not exist. */
 export async function renderRoute(route) {
-  const up = route ? '../' : '';
+  const up = '../'.repeat(route ? route.split('/').length : 0);
   const c = await content(route, up);
   if (!c) return null;
   const url = `${SITE_URL}${route ? `${route}/` : ''}`;

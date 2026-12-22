@@ -25,7 +25,8 @@ test('every route has a page with its own title, description and canonical addre
     assert.ok(!html.includes('<!--seo-->') && !html.includes('<!--prerender-->'), `"${route}": placeholder left in the page`);
     assert.ok(!html.includes('href="#/'), `"${route}": old #/ link`);
     if (route) {
-      assert.ok(html.includes('src="../js/app.js"') && html.includes('href="../css/style.css"'), `"${route}": assets must load from one folder up`);
+      const up = '../'.repeat(route.split('/').length);
+      assert.ok(html.includes(`src="${up}js/app.js"`) && html.includes(`href="${up}css/style.css"`), `"${route}": assets must load from ${up}`);
     }
   }
 });
