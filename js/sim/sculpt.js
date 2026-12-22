@@ -47,58 +47,77 @@ export function solid(part) {
   };
 }
 
+/** Everything the field needs to know about each piece, once. */
+const prepare = (parts, melt) => parts.map((p) => { const s = solid(p); return { ...s, p, k: p.melt ?? melt, mid: s.lo.map((v, i) => (v + s.hi[i]) / 2), half: s.hi.map((v, i) => (v - s.lo[i]) / 2) }; });
+/** Distance from a point to the skin of a list of pieces. A piece whose box is too far away to touch the skin found so far cannot change it: skip its arithmetic. */
+function distance(solids, x, y, z) {
+  let d = 1e3;
+  for (let i = 0; i < solids.length; i++) {
+    const s = solids[i], near = s.p.cut ? s.k - d : d + s.k;
+    if (Math.abs(x - s.mid[0]) - s.half[0] > near || Math.abs(y - s.mid[1]) - s.half[1] > near || Math.abs(z - s.mid[2]) - s.half[2] > near) continue;
+    const e = s.at(x, y, z); d = s.p.cut ? -smin(-d, e, s.k) : smin(d, e, s.k);
+  }
+  return d;
+}
+
 /** Distance from any point to the skin of the whole clay (negative inside). */
 export function fieldOf(parts, melt = 0.08) {
-  const solids = parts.map((p) => ({ ...solid(p), p, k: p.melt ?? melt }));
-  // A piece whose box is too far away to touch the skin found so far cannot change it: skip its arithmetic.
-  for (const s of solids) s.mid = s.lo.map((v, i) => (v + s.hi[i]) / 2), s.half = s.hi.map((v, i) => (v - s.lo[i]) / 2);
-  return (x, y, z) => {
-    let d = 1e3;
-    for (const s of solids) {
-      const near = s.p.cut ? s.k - d : d + s.k, bx = Math.abs(x - s.mid[0]) - s.half[0], by = Math.abs(y - s.mid[1]) - s.half[1], bz = Math.abs(z - s.mid[2]) - s.half[2];
-      if (bx > near || by > near || bz > near) continue;
-      const e = s.at(x, y, z); d = s.p.cut ? -smin(-d, e, s.k) : smin(d, e, s.k);
-    }
-    return d;
-  };
+  const solids = prepare(parts, melt);
+  return (x, y, z) => distance(solids, x, y, z);
 }
 
 /** Geometry with normals and a colour per corner (0 … n: which part's colour, blended). */
 export function sculptGeometry(parts, { cell = 0.05, melt = 0.08 } = {}, toneOf) {
-  const solids = parts.map((p) => ({ ...solid(p), p, k: p.melt ?? melt }));
+  const solids = prepare(parts, melt);
   const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
   for (const s of solids) if (!s.p.cut) for (let i = 0; i < 3; i++) { lo[i] = Math.min(lo[i], s.lo[i]); hi[i] = Math.max(hi[i], s.hi[i]); }
-  const pad = cell * 2 + melt * 0.3, n = [0, 1, 2].map((i) => Math.max(4, Math.ceil((hi[i] - lo[i] + pad * 2) / cell) + 1)), o = lo.map((v) => v - pad);
-  const field = fieldOf(parts, melt);
-  const [nx, ny, nz] = n, V = new Float32Array(nx * ny * nz), id = (i, j, k) => i + nx * (j + ny * k);
-  for (let k = 0; k < nz; k++) for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) V[id(i, j, k)] = field(o[0] + i * cell, o[1] + j * cell, o[2] + k * cell);
+  const pad = cell * 2 + melt * 0.3, o = lo.map((v) => v - pad), [nx, ny, nz] = [0, 1, 2].map((i) => Math.max(4, Math.ceil((hi[i] - lo[i] + pad * 2) / cell) + 1));
+  const V = new Float32Array(nx * ny * nz), row = nx, floor = nx * ny;
+  // Most of the box is empty air or solid clay. Look at blocks of 4 × 4 × 4 points: far from the skin one look at the middle is enough.
+  // Near the skin only the pieces around the block count (the list is used again for the corners inside it).
+  const B = 4, bx = Math.ceil(nx / B), by = Math.ceil(ny / B), bz = Math.ceil(nz / B), around = new Array(bx * by * bz);
+  // How fast the distance can grow from point to point: 1 for round pieces, more for flat ones.
+  const steep = Math.max(1, ...solids.map((s) => (s.p.limb ? 1 / Math.min(1, ...(s.p.flat || [1])) : Array.isArray(s.p.r) ? Math.max(...s.p.r) / Math.min(...s.p.r) : 1)));
+  const reach = Math.max(...solids.map((s) => s.k)) + Math.max(0, ...solids.map((s) => s.p.over || 0)) + cell * 5, far = cell * 1.5 * Math.sqrt(3) * steep + cell * 0.5;
+  for (let kb = 0; kb < bz; kb++) for (let jb = 0; jb < by; jb++) for (let ib = 0; ib < bx; ib++) {
+    const i0 = ib * B, j0 = jb * B, k0 = kb * B, i1 = Math.min(nx, i0 + B), j1 = Math.min(ny, j0 + B), k1 = Math.min(nz, k0 + B);
+    const cx = o[0] + (i0 + 1.5) * cell, cy = o[1] + (j0 + 1.5) * cell, cz = o[2] + (k0 + 1.5) * cell, d = distance(solids, cx, cy, cz);
+    if (Math.abs(d) > far) { for (let k = k0; k < k1; k++) for (let j = j0; j < j1; j++) V.fill(d, k * floor + j * row + i0, k * floor + j * row + i1); continue; }
+    const wide = reach * steep + cell * 2, list = around[ib + bx * (jb + by * kb)] = solids.filter((s) => Math.abs(cx - s.mid[0]) - s.half[0] < wide && Math.abs(cy - s.mid[1]) - s.half[1] < wide && Math.abs(cz - s.mid[2]) - s.half[2] < wide);
+    for (let k = k0; k < k1; k++) for (let j = j0; j < j1; j++) for (let i = i0; i < i1; i++) V[k * floor + j * row + i] = distance(list, o[0] + i * cell, o[1] + j * cell, o[2] + k * cell);
+  }
   // Surface nets: one corner in every cell that the skin passes through, joined across the edges it crosses.
-  const at = new Int32Array(nx * ny * nz).fill(-1), P = [], index = [];
+  const at = new Int32Array(nx * ny * nz).fill(-1), P = [], from = [], index = [], v = new Float32Array(8);
+  const step = [0, 1, 2, 3, 4, 5, 6, 7].map((q) => (q & 1) + ((q >> 1) & 1) * row + (q >> 2) * floor);
   const EDGE = [[0, 1], [0, 2], [0, 4], [1, 3], [1, 5], [2, 3], [2, 6], [3, 7], [4, 5], [4, 6], [5, 7], [6, 7]];
-  for (let k = 0; k < nz - 1; k++) for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) {
-    const v = [0, 1, 2, 3, 4, 5, 6, 7].map((q) => V[id(i + (q & 1), j + ((q >> 1) & 1), k + (q >> 2))]);
+  for (let k = 0; k < nz - 1; k++) for (let j = 0; j < ny - 1; j++) for (let i = 0, w = k * floor + j * row; i < nx - 1; i++, w++) {
+    let inside = 0;
+    for (let q = 0; q < 8; q++) if (V[w + step[q]] < 0) inside++;
+    if (!inside || inside === 8) continue;
+    for (let q = 0; q < 8; q++) v[q] = V[w + step[q]];
     let c = 0, x = 0, y = 0, z = 0;
     for (const [a, b] of EDGE) if (v[a] < 0 !== v[b] < 0) { const t = v[a] / (v[a] - v[b]); x += (a & 1) + ((b & 1) - (a & 1)) * t; y += ((a >> 1) & 1) + (((b >> 1) & 1) - ((a >> 1) & 1)) * t; z += (a >> 2) + ((b >> 2) - (a >> 2)) * t; c++; }
-    if (c) { at[id(i, j, k)] = P.length / 3; P.push(o[0] + (i + x / c) * cell, o[1] + (j + y / c) * cell, o[2] + (k + z / c) * cell); }
+    at[w] = P.length / 3; P.push(o[0] + (i + x / c) * cell, o[1] + (j + y / c) * cell, o[2] + (k + z / c) * cell); from.push(((i / B) | 0) + bx * (((j / B) | 0) + by * ((k / B) | 0)));
   }
   const quad = (a, b, c, d, turn) => { if (a < 0 || b < 0 || c < 0 || d < 0) return; if (turn) index.push(a, c, b, a, d, c); else index.push(a, b, c, a, c, d); };
-  for (let k = 1; k < nz - 1; k++) for (let j = 1; j < ny - 1; j++) for (let i = 1; i < nx - 1; i++) {
-    const v = V[id(i, j, k)] < 0;
-    if (v !== V[id(i + 1, j, k)] < 0) quad(at[id(i, j - 1, k - 1)], at[id(i, j, k - 1)], at[id(i, j, k)], at[id(i, j - 1, k)], !v);
-    if (v !== V[id(i, j + 1, k)] < 0) quad(at[id(i - 1, j, k - 1)], at[id(i - 1, j, k)], at[id(i, j, k)], at[id(i, j, k - 1)], !v);
-    if (v !== V[id(i, j, k + 1)] < 0) quad(at[id(i - 1, j - 1, k)], at[id(i, j - 1, k)], at[id(i, j, k)], at[id(i - 1, j, k)], !v);
+  for (let k = 1; k < nz - 1; k++) for (let j = 1; j < ny - 1; j++) for (let i = 1, w = k * floor + j * row + 1; i < nx - 1; i++, w++) {
+    const now = V[w] < 0;
+    if (now !== V[w + 1] < 0) quad(at[w - row - floor], at[w - floor], at[w], at[w - row], !now);
+    if (now !== V[w + row] < 0) quad(at[w - 1 - floor], at[w - 1], at[w], at[w - floor], !now);
+    if (now !== V[w + floor] < 0) quad(at[w - 1 - row], at[w - row], at[w], at[w - 1], !now);
   }
   // Two gentle steps back onto the true surface, then normals straight from the solids: smooth even with a coarse net.
   const N = new Float32Array(P.length), C = toneOf ? new Float32Array(P.length) : null, e = cell * 0.4, col = new THREE.Color();
   for (let q = 0; q < P.length; q += 3) {
+    const list = around[from[q / 3]] || solids;
     let [x, y, z] = [P[q], P[q + 1], P[q + 2]], gx, gy, gz;
     for (let r = 0; r < 3; r++) {
-      gx = field(x + e, y, z) - field(x - e, y, z); gy = field(x, y + e, z) - field(x, y - e, z); gz = field(x, y, z + e) - field(x, y, z - e);
-      const l = Math.hypot(gx, gy, gz) || 1; gx /= l; gy /= l; gz /= l;
-      if (r < 2) { const d = Math.max(-cell, Math.min(cell, field(x, y, z))) * 0.8; x -= gx * d; y -= gy * d; z -= gz * d; }
+      gx = distance(list, x + e, y, z) - distance(list, x - e, y, z); gy = distance(list, x, y + e, z) - distance(list, x, y - e, z); gz = distance(list, x, y, z + e) - distance(list, x, y, z - e);
+      const l = len3(gx, gy, gz) || 1; gx /= l; gy /= l; gz /= l;
+      if (r < 2) { const d = Math.max(-cell, Math.min(cell, distance(list, x, y, z))) * 0.8; x -= gx * d; y -= gy * d; z -= gz * d; }
     }
     P[q] = x; P[q + 1] = y; P[q + 2] = z; N[q] = gx; N[q + 1] = gy; N[q + 2] = gz;
-    if (C) { let best = Infinity, who = null; for (const s of solids) if (!s.p.cut) { const d = s.at(x, y, z) - (s.p.over || 0); if (d < best) { best = d; who = s.p; } } col.copy(toneOf(who.name)); col.toArray(C, q); }
+    if (C) { let best = Infinity, who = null; for (const s of list) if (!s.p.cut) { const d = s.at(x, y, z) - (s.p.over || 0); if (d < best) { best = d; who = s.p; } } col.copy(toneOf(who.name)); col.toArray(C, q); }
   }
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(N, 3));

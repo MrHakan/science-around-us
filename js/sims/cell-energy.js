@@ -168,14 +168,14 @@ function leafScene(s) {
   s.anchor('green', () => root.visible && [CX + 0.95, 1.85, 0.78]); s.anchor('yellow', () => root.visible && [2.95, 1.42, 0.6]); s.anchor('eye', () => root.visible && [1.95, 3.7, 0.75]);
   const seen = { up: new T.Vector3(CX + 0.6, 3.3, 0.5), down: new T.Vector3(CX + 0.4, 0.4, 0.5) }; s.anchor('bounced', () => root.visible && seen.up); s.anchor('through', () => root.visible && seen.down);
   const soak = (l) => CHLORO(l) * (p.chloro / 100) + YELLOW(l), rgb = (l) => new T.Color(wavelengthToRGB(l));
-  let table = [], back = 0.1, tick = 0;
+  let table = [], back = 0.1, tick = 0; const glow = (v) => 0.6 * (1 - Math.exp(-3.6 * v)); // share sent back → brightness; bright leaves do not burn out
   // Follow many rays through a flat leaf to find what share of each colour is swallowed or sent back.
   function change() {
     const r = s.rng(3); table = [];
     for (let l = 400; l <= 700; l += 15) { const a = soak(l); let up = 0, down = 0; for (let i = 0; i < 700; i++) { let z = 0, mu = 1; for (;;) { z -= (mu * Math.log(1 - r())) / (a + BOUNCE); if (z < 0) { up++; break; } if (z > 1) { down++; break; } if (r() * (a + BOUNCE) < a) break; mu = 2 * r() - 1; } } table.push([l, 100 * (1 - (up + down) / 700), up / 700]); }
     const [lo, hi] = LAMPS[p.lamp], sum = new T.Color(0, 0, 0), white = new T.Color(0, 0, 0); let kept = 0, sent = 0, n = 0;
     for (const [l, a, R] of table) { const c = rgb(l); white.add(c); if (l < lo - 14 || l > hi + 14) continue; sum.add(c.multiplyScalar(R)); kept += a; sent += R; n += 1; }
-    whole.children[0].material.color.setRGB(clamp(2.1 * sum.r / white.r, 0, 0.8), clamp(2.1 * sum.g / white.g, 0, 0.8), clamp(2.1 * sum.b / white.b, 0, 0.8));
+    const leafTone = whole.children[0].material.color.setRGB(sum.r / white.r, sum.g / white.g, sum.b / white.b), top = Math.max(leafTone.r, leafTone.g, leafTone.b, 1e-4); leafTone.multiplyScalar(glow(top) / top);
     back = sent / n;
     const g = s.tone('yellow').lerp(s.tone('green'), Math.sqrt(p.chloro / 100)); seeds.forEach((_, i) => grains.tint(i, g)); grains.done();
     panel.material.color.copy(p.lamp === 'white' ? s.tone('white') : rgb((lo + hi) / 2));
