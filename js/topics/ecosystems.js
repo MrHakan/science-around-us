@@ -43,14 +43,17 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>The Lotka–Volterra equations assume foxes eat only rabbits, rabbits never run out of grass (apart from a very high cap to keep the simulation stable), and winters, disease, hiding places and migration do not exist. Real ecosystems are tangled food webs rather than neat chains, and real trophic transfer efficiencies vary roughly from 5 to 20 percent depending on whether the animals are warm-blooded or cold-blooded.</p>',
+        '<p>In “Savanna” the numbers are typical for good lion country such as the Serengeti, rounded and averaged over a year. Real herds wander hundreds of kilometres, and lions live in groups. All animals are drawn far too large. Gazelles, buffalo, hyenas and other hunters are missing.</p>',
+        '<p>In “Energy” every step passes on the same share. Real shares run from about 5 to 20 percent, and warm-blooded animals often store much less than that, because they burn so much to keep warm. Dung and dead bodies are not wasted either: they feed beetles, fungi and bacteria.</p>',
+        '<p>“Rabbits and foxes” uses the equations of Lotka and Volterra. They assume that foxes eat only rabbits and that rabbits always find grass, apart from a very high limit that keeps the model stable. Winters, diseases, hiding places and other species do not exist in it.</p>',
+        '<p>“Kelp forest” is a small model of our own. We set it so that about a twelfth of the kelp is left without otters, as measured on the coasts from Vancouver Island to Alaska. The number of years and the growth of the urchins are rough. In reality storms, warm water and diseases matter too, and urchins eat mainly drifting pieces while there is plenty of kelp.</p>',
       ].join(''),
     },
   ],
   everyday: [
     'Producing a kilogram of beef takes far more farmland and plant calories than producing a kilogram of beans because energy is lost at each feeding step.',
     'Garden compost bins rely on decomposer fungi and bacteria to recycle fallen leaves back into soil nutrients.',
-    'When wolves were reintroduced to Yellowstone in 1995, changes in elk grazing allowed riverbank willows and beavers to recover.',
+    'Wolves were brought back to Yellowstone in 1995. Since then, elk eat less in some valleys, and willows have grown back there. Researchers still discuss how much of this is due to the wolves.',
     'A single oak tree supports thousands of caterpillars, dozens of songbirds, and only a fraction of a hawk’s hunting territory.',
   ],
   misconception: {
@@ -62,21 +65,22 @@ export default {
     meaning: 'Each trophic level stores only about 10 % of the chemical energy captured by the level below it; the remaining ~90 % dissipates as heat and waste.',
   },
   tryThis: [
-    'Watch the waves on the left: notice that each fox peak arrives after a rabbit peak.',
-    'Click Big boom–bust (or drag the hollow dot farther from the cross on the right). Both populations swing in wider cycles.',
-    'Switch View to Energy pyramid, then drag Energy passed up from 10 % to 20 %. Top-predator energy jumps from 10 kcal to 80 kcal.',
-    'Switch back to Predator–prey, raise Fox hunting rate or lower Rabbit birth rate, and watch the balance cross shift.',
+    'Choose “Savanna” and drag “Size of the land” below 10 km². The lion disappears, although hundreds of grazers are still there.',
+    'Drag “Rain in a year” from 400 to 1,000 mm. The grazers become four times as many, but the lions do not keep pace.',
+    'Choose “Energy” and drag “Energy passed on” from 10 % to 20 %. The cubes in lions jump from 10 to 40.',
+    'Choose “Rabbits and foxes” and watch the chart. Each peak of the foxes comes after a peak of the rabbits.',
+    'Choose “Kelp forest” and switch off “Sea otters”. Wait ten years, then switch them on again.',
   ],
   predict: {
-    question: 'Plants at the bottom of the pyramid capture 10 000 kcal of energy. Three feeding steps up, how much reaches the top predators?',
+    question: 'Grass stores 1,000 cubes of energy in a year. Wildebeest eat the grass, and lions eat the wildebeest. How many cubes end up in lions?',
     options: [
-      'Nearly all of it, passed up the chain',
-      'About a quarter, shared out between the levels',
-      'About 10 kcal, a tiny fraction',
+      'About 500, shared equally with the wildebeest',
+      'About 100, one tenth of the grass',
+      'About 10, a tiny fraction',
     ],
     answer: 2,
-    check: 'Switch “View” to Energy pyramid and read “Top predator energy”.',
-    explain: 'Only about 10 kcal reaches the top. At each step about 90 % leaves as heat, so 10 000 kcal becomes 1 000, then 100, then 10.',
+    check: 'Choose “Energy” and count the cubes on the shelf above the lion.',
+    explain: 'About nine tenths are lost at each step, mostly as heat. So 1,000 cubes in grass become 100 in wildebeest and only 10 in lions.',
   },
   quiz: [
     {
@@ -113,5 +117,7 @@ export default {
   sources: [
     { title: 'OpenStax Biology 2e, ch. 46 — Ecosystems', url: 'https://openstax.org/books/biology-2e/pages/46-introduction' },
     { title: 'OpenStax Biology 2e, ch. 45 — Population and Community Ecology', url: 'https://openstax.org/books/biology-2e/pages/45-introduction' },
+    { title: 'Do trophic cascades affect the storage and flux of atmospheric carbon? An analysis of sea otters and kelp forests (Wilmers et al., 2012)', url: 'https://doi.org/10.1890/110176' },
+    { title: 'The strength of the Yellowstone trophic cascade after wolf reintroduction (Ripple et al., 2025)', url: 'https://doi.org/10.1016/j.gecco.2025.e03428' },
   ],
 };

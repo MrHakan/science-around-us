@@ -183,6 +183,8 @@ export const QUESTIONS = [
   {"slug":"how-can-a-vaccine-protect-everyone","q":"How can a vaccine protect people who never got it?","sim":"immunity","field":"biology","path":["immunity","microbes"]},
   {"slug":"why-do-you-get-a-fever","q":"Why do you get a fever when you are ill?","sim":"immunity","field":"biology","path":["immunity","homeostasis","enzymes"]},
   {"slug":"why-do-colds-keep-coming-back","q":"Why can you catch a cold again and again?","sim":"immunity","field":"biology","path":["immunity","evolution","microbes"]},
+  {"slug":"why-are-there-so-few-lions","q":"Why are there so few lions?","sim":"ecosystems","field":"biology","path":["ecosystems","energy","cell-energy"]},
+  {"slug":"what-happens-when-a-predator-disappears","q":"What happens when a predator disappears?","sim":"ecosystems","field":"biology","path":["ecosystems","evolution","plants"]},
   {"slug":"how-do-starlings-fly-together","q":"How do thousands of birds turn at once?","sim":"flocking","field":"biology","path":["flocking","neurons","evolution"]},
   {"slug":"why-do-traffic-jams-appear-from-nowhere","q":"Why do traffic jams appear from nowhere?","sim":"flocking","field":"biology","path":["flocking","waves","chaos"]},
   {"slug":"how-do-fireflies-flash-together","q":"How do fireflies flash in time?","sim":"flocking","field":"biology","path":["flocking","resonance","body-clock"]},

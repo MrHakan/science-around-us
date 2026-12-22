@@ -8,7 +8,7 @@ notes that pop up beside the thing they explain. Then take the model over and tr
 
 ## What is inside
 
-- **@Q@ everyday questions**, each with its own address and a short animated explanation on a 3D model: the camera moves,
+- **235 everyday questions**, each with its own address and a short animated explanation on a 3D model: the camera moves,
   the model changes, memos appear on the spot, and every answer lists its sources. Play, pause, step back or have it read aloud.
 - **100 ideas** in four fields — physics (35), chemistry (20), biology (25), Earth & space (20) — chosen by comparing the main
   "big ideas of science" frameworks (Harlen's *Big Ideas of Science Education*, the NGSS core ideas,
@@ -16,7 +16,7 @@ notes that pop up beside the thing they explain. Then take the model over and tr
   for the pages are in [`docs/curriculum.md`](docs/curriculum.md).
 - **A 3D lab on every page**: 100 models built with three.js on WebGPU (WebGL 2 where WebGPU is missing), with controls, live
   readouts and "i" notes. They compute what they show: particles, orbits, circuits, cells, waves, populations.
-- **@S@ references**, most of them open access, collected on one Sources page.
+- **More than 900 references**, most of them open access, collected on one Sources page.
 - **A small island on the home page** whose signs lead to questions.
 - **Start with the basics**: 18 foundation ideas in an order where each needs only the ones before it.
 - **Science at sea**: a 9-step path from buoyancy and ship stability to tides, waves, currents and navigation.

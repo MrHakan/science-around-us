@@ -911,6 +911,15 @@ export const SOURCES = {
   "ecosystems": [
     {"title":"OpenStax Biology 2e, ch. 46 — Ecosystems","url":"https://openstax.org/books/biology-2e/pages/46-introduction"},
     {"title":"OpenStax Biology 2e, ch. 45 — Population and Community Ecology","url":"https://openstax.org/books/biology-2e/pages/45-introduction"},
+    {"title":"Do trophic cascades affect the storage and flux of atmospheric carbon? An analysis of sea otters and kelp forests (Wilmers et al., 2012)","url":"https://doi.org/10.1890/110176"},
+    {"title":"The strength of the Yellowstone trophic cascade after wolf reintroduction (Ripple et al., 2025)","url":"https://doi.org/10.1016/j.gecco.2025.e03428"},
+    {"title":"The predator-prey power law: Biomass scaling across terrestrial and aquatic biomes","by":"I. A. Hatton et al.","year":2015,"url":"https://doi.org/10.1126/science.aac6284"},
+    {"title":"A Common Rule for the Scaling of Carnivore Density","by":"C. Carbone, J. L. Gittleman","year":2002,"url":"https://doi.org/10.1126/science.1067994"},
+    {"title":"Consistent predator-prey biomass scaling in complex food webs","by":"D. M. Perkins et al.","year":2022,"url":"https://doi.org/10.1038/s41467-022-32578-5"},
+    {"title":"Biology 2e, section 46.2: Energy Flow through Ecosystems","by":"OpenStax","url":"https://openstax.org/books/biology-2e/pages/46-2-energy-flow-through-ecosystems"},
+    {"title":"Killer Whale Predation on Sea Otters Linking Oceanic and Nearshore Ecosystems","by":"J. A. Estes et al.","year":1998,"url":"https://doi.org/10.1126/science.282.5388.473"},
+    {"title":"Sea urchin barrens as alternative stable states of collapsed kelp ecosystems","by":"K. Filbee-Dexter, R. E. Scheibling","year":2014,"url":"https://doi.org/10.3354/meps10573"},
+    {"title":"Future Directions in Sea Otter Research and Management","by":"R. W. Davis et al.","year":2019,"url":"https://doi.org/10.3389/fmars.2018.00510"},
   ],
   "flocking": [
     {"title":"Interaction ruling animal collective behavior depends on topological rather than metric distance: Evidence from a field study","by":"M. Ballerini et al.","year":2008,"url":"https://doi.org/10.1073/pnas.0711437105"},

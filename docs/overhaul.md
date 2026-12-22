@@ -1,7 +1,7 @@
 # The 3D overhaul: plan, sources and libraries
 
 Goal: every idea gets a real 3D model; every everyday question opens an animated explanation on such a model, with
-memos that pop up beside the things they explain; and the guide grows from 67 to 100 ideas and from 16 to more than 200
+memos that pop up beside the things they explain; and the guide grows from 67 to 100 ideas and from 16 to 235
 questions, backed by open-access science.
 
 ## Decisions
