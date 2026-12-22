@@ -113,7 +113,7 @@ function hurricane(s) {
         if (c.late > 0.35 + 0.65 * smooth(8, 30, V)) { puffs.hide(i); return; }
         const a = -(c.a * sg + turn * c.w * (0.35 + 0.65 * shape)), r = c.r * (c.w > 1 ? eye : 1), lift = 1 - 0.35 * (1 - shape), x = c.free[0] + (r * Math.cos(a) - c.free[0]) * shape, z = c.free[2] + (r * Math.sin(a) - c.free[2]) * shape, y = c.free[1] + (c.y * lift - c.free[1]) * shape;
         if (p.open && z > 0.02) { puffs.hide(i); return; }
-        const deep = p.open ? clamp((-0.25 - z) * 0.35, 0, 0.3) : 0; puffs.at(i, x, y, z, c.k * (0.52 + 0.3 * (1 - shape)), 0.38 + 0.42 * clamp((y - 0.8) / 1.1, 0, 1) - deep, (c.thin || 0.9) * clamp((R + 0.1 - r) * 3, 0.2, 1)); // farther back = darker, so that the cut face stands out
+        const deep = p.open ? clamp((-0.25 - z) * 0.35, 0, 0.3) : 0; puffs.at(i, x, y, z, c.k * (0.52 + 0.3 * (1 - shape)), 0.32 + 0.38 * clamp((y - 0.8) / 1.1, 0, 1) - deep, (c.thin || 0.9) * clamp((R + 0.1 - r) * 3, 0.2, 1)); // farther back = darker, so that the cut face stands out
       }); puffs.done();
       A.forEach((k, i) => {
         const push = 0.1 + (V / 60) * 0.5, r1 = 0.8 * eye; let r, y, col, dr = 0, dy = 0, wind;

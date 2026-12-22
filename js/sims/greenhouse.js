@@ -108,7 +108,7 @@ function air(s) {
   S.forEach((r) => sunny(r, true));
   const send = (r) => { const a = rand() * 6.283, c = rand.range(0.55, 1), k = 1.9; r.on = true; r.free = 0.3; r.x = rand.range(-X, X); r.y = 0.45; r.z = rand.range(-Z, Z); r.v = [Math.cos(a) * Math.sqrt(1 - c * c) * k, c * k, Math.sin(a) * Math.sqrt(1 - c * c) * k]; };
   const inA = s.arrow('sun', { r: 0.075 }), outA = s.arrow('hot', { r: 0.075 }); root.add(inA, outA);
-  let T = 15.2, deep = 14.4, yr = 0, clock = 1, hist = [];
+  let built = 0, stale = false, T = 15.2, deep = 14.4, yr = 0, clock = 1, hist = [];
   const on = (f) => () => root.visible && f();
   const lin = s.label('', on(() => [-2.5, 5.75, 0]), { side: 'top', tone: 'warn' }), lout = s.label('', on(() => [2.5, 5.75, 0]), { side: 'top', tone: 'hot' }), lt = s.label('', on(() => [-3.55, 2.5, 1.65]), { side: 'top', tone: 'hot', priority: 3 });
   s.anchor('molecule', on(() => { if (!p.gases) return false; const n = Math.round(p.co2 / 10); let best = null, score = -9; for (let i = 0; i < n; i++) { const m = M[i], k = m.z - Math.abs(m.x - 0.4) * 0.7 - Math.abs(m.y - 2.4) * 0.6; if (k > score) { score = k; best = m; } } return [best.x, best.y, best.z]; }));
@@ -116,14 +116,14 @@ function air(s) {
   s.anchor('sunlight', on(() => { const r = S.reduce((a, b) => (Math.abs(b.y - 4) < Math.abs(a.y - 4) ? b : a)); return [r.x, r.y, r.z]; })); s.anchor('infra', on(() => { const r = I.filter((k) => k.on && k.z > 0).sort((a, b) => Math.abs(a.y - 1.6) - Math.abs(b.y - 1.6))[0]; return r && [r.x, r.y, r.z]; }));
   return {
     root,
-    snow() { icy = 0.35 + ((p.bright - 20) / 20) * 2.1; field.set((x, z) => flat(x, z) + sheet(x, z) * (0.1 + 0.08 * hill(x * 2.2, z * 2.2, 3)), (x, z, y, up) => { const i = clamp((sheet(x, z) - 0.12) * 2.4, 0, 1), b = (1 - i) * clamp((x - shore(z) + 0.28) * 7, 0, 1), r = (1 - i - b) * clamp((0.86 - up) * 5, 0, 1); return [1 - i - b - r, r, i, b]; }); },
+    snow() { if (!s.lab.paused && performance.now() - built < 70) { stale = true; return; } built = performance.now(); stale = false; /* a gliding slider shapes the ice at most every 70 ms */ icy = 0.35 + ((p.bright - 20) / 20) * 2.1; field.set((x, z) => flat(x, z) + sheet(x, z) * (0.1 + 0.08 * hill(x * 2.2, z * 2.2, 3)), (x, z, y, up) => { const i = clamp((sheet(x, z) - 0.12) * 2.4, 0, 1), b = (1 - i) * clamp((x - shore(z) + 0.28) * 7, 0, 1), r = (1 - i - b) * clamp((0.86 - up) * 5, 0, 1); return [1 - i - b - r, r, i, b]; }); },
     from(v) { T = v; deep = T - 0.55 * (v > T0); yr = 0; hist = [[0, T]]; clock = 1; },
     start() { const e = settle(p.co2, p.bright, p.gases); T = p.gases && p.co2 === 420 && p.bright === 30 ? 15 : e; deep = T - 0.55; yr = 0; hist = [[0, T]]; clock = 1; },
     update(dt) {
       // Energy balance: six years pass every second. The upper ocean warms first and hands heat on to the deep sea.
       const take = SUN * (1 - p.bright / 100), step = (dt * 6) / 4; let out = 0;
       for (let i = 0; i < 4; i++) { out = heatOut(T, p.co2, p.gases); const down = 0.67 * (T - deep); T += ((take - out - down) / 8.2) * step; deep += (down / 109) * step; }
-      yr += dt * 6;
+      yr += dt * 6; if (stale) this.snow();
       const nC = p.gases ? Math.round(p.co2 / 10) : 0, nW = p.gases ? Math.round(clamp(16 * Math.exp(0.065 * (T - 14)), 4, NW)) : 0;
       M.forEach((m, i) => {
         if (m.wet ? i - NC >= nW : i >= nC) { core.hide(i); sides.hide(i * 2); sides.hide(i * 2 + 1); m.held = null; m.off = true; return; }

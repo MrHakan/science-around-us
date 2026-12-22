@@ -9,6 +9,7 @@ import { attachShapes } from './shapes.js';
 import { createOverlay } from './overlay.js';
 import { shadedPipeline, studioRoom } from './studio.js';
 import { onScan } from './surfaces.js';
+import { tidyText } from './tidy.js';
 
 export { THREE };
 export const TSL = THREE.TSL;
@@ -235,6 +236,7 @@ export async function mountSim(lab, spec, { aspect = 16 / 10, minHeight = 300, m
   // ----- building and rebuilding (a theme change rebuilds with the current parameters) -----
   // Soft shade in corners: not at low quality, not for space scenes, and the first thing a slow device drops.
   let shaded = null, shadeOn = !lowQuality() && spec.shade !== 0 && spec.shadow !== 0 && !spec.heavy && !tooSlow;
+  const paintChart = () => { if (!chart) return; chart.clear(); if (live.chart) tidyText(chart.ctx, chart.w, chart.h, () => live.chart(chart.ctx, chart.w, chart.h, chartColors)); };
   let scene, s, anchors, picks, chartColors, elapsed = 0, speed = 1, dirty = true;
   const place = new THREE.Vector3();
   const resolve = (target, into = new THREE.Vector3()) => {
@@ -440,7 +442,7 @@ export async function mountSim(lab, spec, { aspect = 16 / 10, minHeight = 300, m
     live.update?.(sdt, elapsed);
     rig.update(dt);
     draw(dt);
-    if (chart && (frames % 3 === 0 || dirty)) { chart.clear(); live.chart?.(chart.ctx, chart.w, chart.h, chartColors); }
+    if (frames % 3 === 0 || dirty) paintChart();
     dirty = false;
   };
   // Device too slow for the current resolution? Lower it a notch.
@@ -520,7 +522,7 @@ export async function mountSim(lab, spec, { aspect = 16 / 10, minHeight = 300, m
       for (const [k, w] of tweens) { w.t = Math.min(1, w.t + dt / w.seconds); assign(k, w.from + (w.to - w.from) * ease(w.t)); if (w.t >= 1) tweens.delete(k); }
       elapsed += dt * speed; live.update?.(dt * speed, elapsed); rig.update(dt); overlay.update({ camera, w: size.w, h: size.h, resolve, dt });
     },
-    draw() { draw(0); if (chart) { chart.clear(); live.chart?.(chart.ctx, chart.w, chart.h, chartColors); } },
+    draw() { draw(0); paintChart(); },
     snapshot: (w, h) => snapshot(renderer, scene, camera, w, h),
     renderer,
     get scene() { return scene; },

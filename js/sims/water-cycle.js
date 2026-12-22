@@ -113,25 +113,31 @@ function mountain(s) {
   const far = s.label('', on(() => [3.9, 0.3, 1.2]), { side: 'bottom', tone: 'hot' }), near = s.label('', on(() => [-3.4, 0.05, 1.9]), { side: 'bottom', tone: 'cold' });
   s.anchor('base', on(() => m.wet && [-0.35, Math.max(m.base + 0.1, land(-0.35, 1.3) + 0.5), 1.3])); s.anchor('parcel', on(() => parcel.position.toArray()));
   s.anchor('sea', on(() => [-3.3, 0.05, 1])); s.anchor('rain', on(() => [0, land(0, 1) + 0.4, 1.2])); s.anchor('river', on(() => [-1.6, relief(-1.6, way(-1.6)) + 0.05, way(-1.6)])); s.anchor('far', on(() => [3, relief(3, 1.2) + 0.03, 1.2]));
+  let built = 0, stale = false;
+  const build = () => {
+    built = performance.now(); stale = false;
+    const dryness = clamp(m.rained * 4, 0, 1);
+    ground.set(relief, (x, z, y, up) => {
+      // Weights of grass, rock, snow and sand. Without rain the grass gives way to bare, sandy ground.
+      const n = hill(x * 3, z * 3, 3) - 0.5, beach = clamp((0.07 - y + 0.03 * n) * 30, 0, 1), dry = Math.max(clamp(0.6 - m.rained * 6, 0, 0.6), x > PX ? dryness * clamp((x - PX) * 1.5 + n, 0, 0.92) : 0);
+      const stone = clamp((y - 1.15 - 0.7 * n) * 1.7 + (0.66 - up) * 1.8, 0, 1), cold = y > 0.4 ? clamp((0.5 - m.at(y) + 2.4 * n) * 0.7, 0, 1) * clamp((up - 0.25) * 5, 0.2, 1) : 0, rest = (1 - beach) * (1 - cold) * (1 - stone);
+      return [rest * (1 - dry), (1 - beach) * (1 - cold) * stone, (1 - beach) * cold, beach + rest * dry];
+    });
+    for (const [o, x, z] of things) o.position.set(x, relief(x, z) - 0.02, z);
+    river.set(Array.from({ length: 26 }, (_, i) => { const u = i / 25, x = 0.55 - 2.6 * u, z = way(x); return [x, relief(x, z) + 0.02, z]; }), 0.02 + 0.09 * clamp(m.rained * 1.5, 0, 0.5));
+    river.show(m.rained > 0.01);
+  };
   return {
     root,
     start() { px = -4; },
+    // While a slider glides the ground is shaped at most every 70 ms: it takes longer than one picture may.
     shape() {
-      m = crossing(p.warmth, p.humidity, p.peak);
-      const dryness = clamp(m.rained * 4, 0, 1);
-      ground.set(relief, (x, z, y, up) => {
-        // Weights of grass, rock, snow and sand. Without rain the grass gives way to bare, sandy ground.
-        const n = hill(x * 3, z * 3, 3) - 0.5, beach = clamp((0.07 - y + 0.03 * n) * 30, 0, 1), dry = Math.max(clamp(0.6 - m.rained * 6, 0, 0.6), x > PX ? dryness * clamp((x - PX) * 1.5 + n, 0, 0.92) : 0);
-        const stone = clamp((y - 1.15 - 0.7 * n) * 1.7 + (0.66 - up) * 1.8, 0, 1), cold = y > 0.4 ? clamp((0.5 - m.at(y) + 2.4 * n) * 0.7, 0, 1) * clamp((up - 0.25) * 5, 0.2, 1) : 0, rest = (1 - beach) * (1 - cold) * (1 - stone);
-        return [rest * (1 - dry), (1 - beach) * (1 - cold) * stone, (1 - beach) * cold, beach + rest * dry];
-      });
-      for (const [o, x, z] of things) o.position.set(x, relief(x, z) - 0.02, z);
-      river.set(Array.from({ length: 26 }, (_, i) => { const u = i / 25, x = 0.55 - 2.6 * u, z = way(x); return [x, relief(x, z) + 0.02, z]; }), 0.02 + 0.09 * clamp(m.rained * 1.5, 0, 0.5));
-      river.show(m.rained > 0.01);
+      m = crossing(p.warmth, p.humidity, p.peak); if (s.lab.paused || performance.now() - built > 70) build(); else stale = true;
       near.set(`${p.warmth} °C`); far.set(`${fmt(m.lee(0), 0)} °C`);
       s.read('a', m.wet ? `${fmt(m.base * 1000, 0)} m up` : 'No cloud: the peak is too low or the air too dry'); s.read('b', `${fmt(m.top, 1)} °C`); s.read('c', `${fmt(m.lee(0), 1)} °C`); s.read('d', `${fmt(m.rained * 100, 0)} %`);
     },
     update(dt, t) {
+      if (stale && performance.now() - built > 70) build();
       sea.set((x, z) => 0.02 * Math.sin(x * 3 + t * 1.6) + 0.015 * Math.sin(z * 4 - t));
       const wind = 0.75;
       for (let i = 0; i < N; i++) {

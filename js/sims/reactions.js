@@ -199,7 +199,7 @@ function campfire(s) {
   const flames = Array.from({ length: 9 }, (_, i) => { const back = i > 5, f = flame(s, { size: back ? 1.5 : 1.1 + (i % 3) * 0.25 }); f.position.set(back ? -0.85 + (i - 6) * 0.8 : -1.1 + i * 0.44, 0, back ? -0.5 : (i % 2 ? 1 : -1) * 0.2); f.back = back; root.add(f); return f; });
   // Air-tight dome: everything that takes part stays on the scale.
   const bell = Array.from({ length: 25 }, (_, i) => { const a = (i / 24) * Math.PI / 2; return [2.05 * Math.cos(a) ** 0.75, 1.5 + 2 * Math.sin(a)]; });
-  const dome = s.group(s.lathe([[2.12, 0], [2.05, 0.06], ...bell.slice(0, -1), [0.001, 3.5]], 'glass', { opacity: 0.2, cast: false, seg: 72 }), s.ring(2.08, 0.055, 'black', { rot: [Math.PI / 2, 0, 0] }), s.lathe([[0.06, 3.48], [0.07, 3.56], [0.17, 3.66], [0.17, 3.78], [0.001, 3.87]], 'glass', { opacity: 0.6, cast: false })); dome.position.y = 0.66; dome.scale.z = 0.74; root.add(dome);
+  const dome = s.group(s.lathe([[2.12, 0], [2.05, 0.06], ...bell.slice(0, -1), [0.001, 3.5]], 'glass', { opacity: 0.13, cast: false, seg: 72 }), s.ring(2.08, 0.055, 'black', { rot: [Math.PI / 2, 0, 0] }), s.lathe([[0.06, 3.48], [0.07, 3.56], [0.17, 3.66], [0.17, 3.78], [0.001, 3.87]], 'glass', { opacity: 0.6, cast: false })); dome.position.y = 0.66; dome.scale.z = 0.74; root.add(dome);
   const gas = atomCrowd(s, root, 330), N = 66, G = [], v = new THREE.Vector3();
   const free = (g, born) => { // open air: oxygen drifts to the wood; six CO2 and five H2O leave for every six O2
     g.kind = born; g.t = 0; g.life = 0;
