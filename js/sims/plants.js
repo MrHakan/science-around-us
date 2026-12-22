@@ -1,6 +1,6 @@
 // Three things a plant does without a single moving part: lift water to the crown, lean towards the
 // light, and take its leaves apart in autumn.
-import { fmt, clamp, plot, label } from '../kit.js';
+import { fmt, clamp, lerp, plot, label } from '../kit.js';
 import { leaf as leafProp, person, house } from '../sim/props.js';
 
 const MPA = 0.00981; // megapascals of pressure for every metre of water lifted
@@ -11,9 +11,9 @@ export default {
   mood: 'sky',
   shadow: 6,
   views: {
-    home: { from: [1.5, 3.2, 12], at: [0.4, 2.7, 0] },
-    tree: { from: [1.5, 3.2, 12], at: [0.4, 2.7, 0] },
-    lens: { from: [1.78, 3.1, 3.5], at: [1.72, 3.05, 0.5] },
+    home: { from: [1.5, 3.1, 12.4], at: [0.4, 2.45, 0] },
+    tree: { from: [1.5, 3.1, 12.4], at: [0.4, 2.45, 0] },
+    lens: { from: [-2.4, 2.4, 3.5], at: [-2.45, 2.35, 0.5] },
     under: { from: [2.45, 4.35, 3.4], at: [2.2, 4.5, 0.35] },
     foot: { from: [1.1, 1.1, 4], at: [0.3, 0.75, 0] },
     bend: { from: [0.5, 2.1, 6.8], at: [-0.15, 1.9, 0] },
@@ -40,7 +40,7 @@ export default {
     dark: { title: 'A growing substance', text: 'Auxin gathers on the shaded side. Cells there stretch more, so that side grows longer and the stem leans over.' },
     leaf: { title: 'Green on top of yellow', text: 'The yellow was in the leaf all summer. You only see it once the green is taken apart and carried away.' },
   },
-  anchors: ['pore', 'column', 'foot', 'dark', 'tip', 'leaf', 'cell', 'break'],
+  anchors: ['pore', 'column', 'thread', 'foot', 'dark', 'tip', 'leaf', 'cell', 'break'],
 
   build(s) {
     s.ground(0, 'grass');
@@ -82,10 +82,10 @@ function trunk(s) {
   const NV = 18, vapour = take(s.many('ball', NV, 'foam', { r: 0.062, cast: false, opacity: 0.8 }));
   // the magnifying lens: four water molecules holding hands
   const lens = take(s.group(s.cyl(0.8, 0.03, 'white', { rot: [Math.PI / 2, 0, 0], opacity: 0.3, cast: false }), s.ring(0.81, 0.04, 'steel')));
-  lens.position.set(1.72, 3.05, 0.5);
+  lens.position.set(-2.45, 2.35, 0.5);
   const NM = 3, mol = Array.from({ length: NM }, () => { const g = s.group(s.ball(0.125, 'water'), s.ball(0.065, 'foam', { at: [0.105, 0.105, 0.02] }), s.ball(0.065, 'foam', { at: [-0.115, 0.08, 0.02] })); lens.add(g); return g; });
   const bonds = take(s.many('ball', 8, 'steel', { r: 0.032, cast: false }));
-  s.label('one thread of water, magnified', () => root.visible && [1.72, 2.13, 0.5], { side: 'bottom' });
+  s.label('one thread of water, magnified', () => root.visible && [-2.45, 1.43, 0.5], { side: 'bottom' });
   const mark = take(s.ring(0.5, 0.04, 'hot', { rot: [Math.PI / 2, 0, 0] }));
   const who = take(person(s, { h: 1.7, shirt: 'hot' })), home = take(house(s, { w: 1.6, h: 1, d: 1.2, wall: 'bone', roof: 'brick' }));
   s.label('what a pump could lift', () => root.visible && mark.visible && [0.55, mark.position.y, 0.1], { side: 'right' });
@@ -96,6 +96,7 @@ function trunk(s) {
   const pull = () => p.height * MPA * (1 + 0.95 * flow());
   s.anchor('pore', () => root.visible && guards[1].getWorldPosition(wp).clone().add(dir.set(0, 0, 0.12)));
   s.anchor('column', () => root.visible && [0.22, HU(p.height) * 0.42, 0.25]);
+  s.anchor('thread', () => root.visible && [lens.position.x + 0.06, lens.position.y + 0.42, lens.position.z + 0.12]);
   s.anchor('foot', () => root.visible && [0.3, mark.position.y + 0.05, 0.45]);
   return {
     root, reset() { s.set('height', 60); s.set('pores', true); s.set('damp', false); gust = 0; },
@@ -107,8 +108,8 @@ function trunk(s) {
       big.position.set(1.65, H + 0.1, 0.35); big.scale.setScalar(2.1 * 0.62);
       open += ((p.pores ? 1 : 0) - open) * Math.min(1, dt * 3); guards.forEach((g) => g.set(open));
       mark.position.y = Math.min(H - 0.2, 10 * m); mark.visible = p.height > 12;
-      who.scale.setScalar(clamp(1.7 * m, 0.04, 1.2)); who.position.set(1.1, 0, 2.5); who.rotation.y = -0.6;
-      home.scale.setScalar(clamp(5 * m, 0.08, 2.2)); home.position.set(2.1, 0, 2.3); home.rotation.y = -0.35;
+      who.scale.setScalar(clamp(1.7 * m, 0.04, 1.2)); who.position.set(1.05, 0, 1.35); who.rotation.y = -0.6;
+      home.scale.setScalar(clamp(5 * m, 0.08, 2.2)); home.position.set(1.95, 0, 1.2); home.rotation.y = -0.35;
       u = (u + dt * (0.05 + 0.5 * f)) % 1;
       const gap = (H - 0.25) / PER;
       for (let i = 0; i < NB; i++) { const lane = i % 3, k = Math.floor(i / 3), y = 0.12 + (((k + u) % PER) + 0.02) * gap; beads.at(i, VX[lane], y, 0.14); links.turn(i, VX[lane], y + gap / 2, 0.14, [1, gap * 0.78, 1], ID); }
@@ -145,7 +146,7 @@ function trunk(s) {
 function bending(s) {
   const { p, THREE: T } = s, { root, take } = own(s), NS = 13, SEG = 0.185, R = 0.085, MAXB = 0.95;
   take(s.cyl(0.42, 0.44, 'brick', { top: 0.34, at: [0, 0.22, 0] })); take(s.disc(0.35, 'soil', { at: [0, 0.44, 0] }));
-  const cells = take(s.many(new T.CapsuleGeometry(R * 0.78, 1, 4, 12), NS * 2, 'grass')), aux = take(s.many('ball', 46, 'orange', { r: 0.036, cast: false, glow: 0.25 }));
+  const cells = take(s.many(new T.CapsuleGeometry(R * 0.78, 1, 4, 12), NS * 2, 'grass')), AUX = 66, aux = take(s.many('ball', AUX, 'orange', { r: 0.03, cast: false, glow: 0.25 }));
   const tipG = take(s.group(leafProp(s, { size: 0.66, name: 'grass' }), leafProp(s, { size: 0.66, name: 'grass' })));
   tipG.children[0].rotation.y = 0.55; tipG.children[1].rotation.y = Math.PI - 0.55;
   const lamps = { left: [-2.3, 2, 0.4], right: [2.3, 2, 0.4], above: [0, 3.5, 0.4] }, lamp = take(s.ball(0.3, 'sun', { glow: 0.95, cast: false }));
@@ -159,7 +160,8 @@ function bending(s) {
   };
   const seg = (n, A, B, tone) => { v.set(B[0] - A[0], B[1] - A[1], 0); const len = v.length(); q.setFromUnitVectors(up, v.clone().normalize()); cells.turn(n, (A[0] + B[0]) / 2, (A[1] + B[1]) / 2, 0, [1, Math.max(0.02, len - 0.055), 1], q); cells.tint(n, tone); };
   const pale = s.tone('grass'), deep = s.tone('leaf');
-  s.anchor('dark', () => root.visible && [(side < 0 ? Rr : L)[9][0] + (side < 0 ? -0.1 : 0.1), (side < 0 ? Rr : L)[9][1], 0.12]);
+  const darkFlank = () => (side < 0 ? L : Rr);
+  s.anchor('dark', () => root.visible && [darkFlank()[9][0] + (side < 0 ? 0.12 : -0.12), darkFlank()[9][1], 0.14]);
   s.anchor('tip', () => root.visible && [tipG.position.x, tipG.position.y + 0.1, 0.1]);
   return {
     root, reset() { bend = 0; hours = 0; s.set('lamp', 'left'); }, wait(n) { hours += n; },
@@ -168,23 +170,24 @@ function bending(s) {
       bend += (w * MAXB - bend) * Math.min(1, dt * (hours > 0 ? 1.15 : 0.02));
       if (hours > 0) hours = Math.max(0, hours - dt * 1.4);
       shape();
-      for (let i = 0; i < NS; i++) { seg(i, L[i], L[i + 1], side < 0 ? pale : deep); seg(NS + i, Rr[i], Rr[i + 1], side < 0 ? deep : pale); }
+      for (let i = 0; i < NS; i++) { seg(i, L[i], L[i + 1], side < 0 ? deep : pale); seg(NS + i, Rr[i], Rr[i + 1], side < 0 ? pale : deep); }
       cells.done();
       tipG.position.set(P[NS][0], P[NS][1] + 0.04, 0); tipG.rotation.z = -bend;
       // auxin: about two thirds of it travels down the shaded flank
       flowT = (flowT + dt * 0.18) % 1;
-      const dark = w ? 30 : 23;
-      for (let i = 0; i < 46; i++) {
-        const onDark = i < dark, lane = onDark ? (side < 0 ? Rr : L) : side < 0 ? L : Rr, n = onDark ? dark : 46 - dark;
-        const k = (((onDark ? i : i - dark) + 0.5) / n + flowT) % 1, j = clamp(Math.floor((1 - k) * NS), 0, NS - 1), [x, y] = lane[j];
-        aux.at(i, x + (onDark ? -side : side) * 0.035, y, 0.1);
+      const dark = w ? Math.round(AUX * 0.67) : AUX / 2, out = side < 0 ? 1 : -1;
+      for (let i = 0; i < AUX; i++) {
+        const onDark = i < dark, lane = onDark === side < 0 ? L : Rr, n = onDark ? dark : AUX - dark, m = onDark ? i : i - dark;
+        // Evenly along the flank, in three loose files, so that every dot can be seen and counted.
+        const k = (1 - (((m + 0.5) / n + flowT) % 1)) * NS, a = Math.min(NS - 1, Math.floor(k)), u = k - a, file = (m % 3) * 0.045 + 0.02;
+        aux.at(i, lerp(lane[a][0], lane[a + 1][0], u) + (onDark ? out : -out) * file, lerp(lane[a][1], lane[a + 1][1], u), 0.13 - (m % 3) * 0.05);
       }
       aux.done();
       const LP = lamps[p.lamp]; lamp.position.set(...LP);
       for (let i = 0; i < NR; i++) { const j = Math.floor((i / NR) * (NS - 2)) + 2, [x, y] = P[j]; v.set(x - LP[0], y - LP[1], 0); const len = v.length(); q.setFromUnitVectors(up, v.clone().normalize()); rays.turn(i, (x + LP[0]) / 2, (y + LP[1]) / 2, 0.42, [1, len * 0.82, 1], q); }
       rays.done();
       if ((clock += dt) < 0.12) return; clock = 0;
-      const deg = (Math.abs(bend) * 180) / Math.PI, share = w ? 65 : 50;
+      const deg = (Math.abs(bend) * 180) / Math.PI, share = w ? 67 : 50;
       s.read('a', hours > 0.05 ? 'Growing, hour by hour' : p.lamp === 'above' ? 'Light from straight above' : `Light from the ${p.lamp}`);
       s.read('b', `Leaning ${fmt(deg)}°${p.lamp === 'above' ? ' from upright' : ' towards the lamp'}`);
       s.read('c', w ? `Auxin: ${share} % of it on the shaded side` : 'Auxin: evenly spread, both sides alike');
@@ -229,8 +232,8 @@ function autumn(s) {
   let shown = 0, clock = 0;
   const colour = (d, c = col) => { const a = chl(d) ** 1.3 * 2.2, b = car(d) * 0.95, e = ant(d, p.kind, p.sunny) * 1.4, tot = a + b + e + 0.2; return c.setRGB((G.r * a + Y.r * b + RD.r * e + BR.r * 0.2) / tot, (G.g * a + Y.g * b + RD.g * e + BR.g * 0.2) / tot, (G.b * a + Y.b * b + RD.b * e + BR.b * 0.2) / tot); };
   const when = (i) => 60 + i * 3.2 + (p.sunny ? 2 : 0);
-  s.anchor('leaf', () => root.visible && [leaves[2].position.x + 0.55, leaves[2].position.y - 0.3, 0.35]);
-  s.anchor('break', () => { if (!root.visible) return false; let b = 0, best = -99, low = 9; for (let i = 0; i < NL; i++) { const k = shown - when(i); if (fall[i] < 0.4 && k > best) { best = k; b = i; } if (fall[i] < low) { low = fall[i]; if (best < -98) b = i; } } return [leaves[b].position.x - 0.05, leaves[b].position.y + 0.04, 0.42]; });
+  s.anchor('leaf', () => root.visible && leaves[2].localToWorld(new T.Vector3(0.74, 0.04, 0.05)));
+  s.anchor('break', () => { if (!root.visible) return false; let b = 0, best = -99, low = 9; for (let i = 0; i < NL; i++) { const k = shown - when(i); if (fall[i] < 0.25 && k > best) { best = k; b = i; } if (fall[i] < low) { low = fall[i]; if (best < -98) b = i; } } return leaves[b].localToWorld(new T.Vector3(0.02, 0.05, 0.16)); });
   s.anchor('cell', () => root.visible && [CP[1][0], CP[1][1] + 0.2, CP[1][2] + 0.1]);
   return {
     root, reset() { s.set('day', 0); s.set('kind', 'maple'); s.set('sunny', true); }, jump(v) { if (Math.abs(v - shown) > 9) shown = v; },
