@@ -59,7 +59,7 @@ export default {
       body: [
         '<p>The water molecules are not drawn, and sizes are not to scale. A real micelle has about sixty molecules instead of 26. A real drop of grease carries millions of them, and it is a thousand times larger than drawn next to its soap. The surface curve and the 2.4 grams per litre belong to one common detergent, sodium dodecyl sulphate. Other soaps form balls at other amounts. The loss under “Hard water” is an estimate for true soap in water rich in lime.</p>',
         '<p>Under “Greasy skin” the times are made up. Only the order of events is right, and that rubbing speeds things up.</p>',
-        '<p>The envelope under “Virus” is drawn three times too thick, and it falls apart in a neat way. In experiments some soaps tore the envelope, while others left it whole and still made the virus harmless. The bars in the chart are measured values: one soap test in a dish, and one study of washing hands with two harmless viruses that stand in for the dangerous ones.</p>',
+        '<p>The envelope under “Virus” is drawn three times too thick, and it falls apart in a neat way. In experiments some soaps tore the envelope, while others left it whole and still made the virus harmless. The bars in the chart are measured values: one soap test in a dish, and one study of washing hands with two harmless viruses that stand in for the dangerous ones. In that study plain water removed about as many viruses as soap did, so do not skip washing when there is no soap.</p>',
       ].join(''),
     },
   ],

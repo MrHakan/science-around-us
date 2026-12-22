@@ -1,6 +1,6 @@
 export default [
   {
-    slug: 'why-do-oranges-and-lemons-smell-different',
+    slug: 'how-can-mirror-image-molecules-smell-different',
     q: 'How can mirror-image molecules smell different?',
     path: ['carbon', 'vision', 'dna-protein'],
     answer: 'Some molecules come as left and right, like your hands. The smell receptors in your nose are built in one version only, like a left glove. One twin slips in, the other fits badly and triggers other receptors instead. So your brain gets two different messages: spearmint and caraway.',

@@ -680,6 +680,10 @@ export const SOURCES = {
     {"title":"The transpiration of water at negative pressures in a synthetic tree (T. D. Wheeler, A. D. Stroock, 2008)","url":"https://doi.org/10.1038/nature07226"},
     {"title":"Plant Phototropic Growth (C. Fankhauser, J. M. Christie, 2015)","url":"https://doi.org/10.1016/j.cub.2015.03.020"},
     {"title":"A Cellular Timetable of Autumn Senescence (J. Keskitalo et al., 2005)","url":"https://doi.org/10.1104/pp.105.066845"},
+    {"title":"OpenStax Biology 2e, 30.5 Transport of Water and Solutes in Plants","by":"OpenStax","year":2018,"url":"https://openstax.org/books/biology-2e/pages/30-5-transport-of-water-and-solutes-in-plants"},
+    {"title":"Phototropism: Some History, Some Puzzles, and a Look Ahead","by":"W. R. Briggs","year":2014,"url":"https://doi.org/10.1104/pp.113.230573"},
+    {"title":"Lateral Movement of Auxin in Phototropism","by":"R. K. dela Fuente, A. C. Leopold","year":1968,"url":"https://doi.org/10.1104/pp.43.7.1031"},
+    {"title":"Why Leaves Turn Red in Autumn. The Role of Anthocyanins in Senescing Leaves of Red-Osier Dogwood","by":"T. S. Feild, D. W. Lee, N. M. Holbrook","year":2001,"url":"https://doi.org/10.1104/pp.010063"},
   ],
   "digestion": [
     {"title":"OpenStax Biology 2e, ch. 34 — Animal Nutrition and the Digestive System","url":"https://openstax.org/books/biology-2e/pages/34-introduction"},
@@ -907,6 +911,18 @@ export const SOURCES = {
   "ecosystems": [
     {"title":"OpenStax Biology 2e, ch. 46 — Ecosystems","url":"https://openstax.org/books/biology-2e/pages/46-introduction"},
     {"title":"OpenStax Biology 2e, ch. 45 — Population and Community Ecology","url":"https://openstax.org/books/biology-2e/pages/45-introduction"},
+  ],
+  "flocking": [
+    {"title":"Interaction ruling animal collective behavior depends on topological rather than metric distance: Evidence from a field study","by":"M. Ballerini et al.","year":2008,"url":"https://doi.org/10.1073/pnas.0711437105"},
+    {"title":"Flocks, herds and schools: A distributed behavioral model","by":"C. W. Reynolds","year":1987,"url":"https://doi.org/10.1145/37401.37406"},
+    {"title":"Traffic jams without bottlenecks—experimental evidence for the physical mechanism of the formation of a jam","by":"Y. Sugiyama et al.","year":2008,"url":"https://doi.org/10.1088/1367-2630/10/3/033001"},
+    {"title":"Synchronization of Pulse-Coupled Biological Oscillators","by":"R. E. Mirollo, S. H. Strogatz","year":1990,"url":"https://doi.org/10.1137/0150098"},
+    {"title":"Information transfer and behavioural inertia in starling flocks","by":"A. Attanasi et al.","year":2014,"url":"https://doi.org/10.1038/nphys3035"},
+    {"title":"Birds of a feather flock together: Insights into starling murmuration behaviour revealed using citizen science","by":"A. E. Goodenough et al.","year":2017,"url":"https://doi.org/10.1371/journal.pone.0179277"},
+    {"title":"Dissipation of stop-and-go waves via control of autonomous vehicles: Field experiments","by":"R. E. Stern et al.","year":2018,"url":"https://doi.org/10.1016/j.trc.2018.02.005"},
+    {"title":"Phase transition in traffic jam experiment on a circuit","by":"S. Tadaki et al.","year":2013,"url":"https://doi.org/10.1088/1367-2630/15/10/103034"},
+    {"title":"Self-organization in natural swarms of Photinus carolinus synchronous fireflies","by":"R. Sarfati, J. C. Hayes, O. Peleg","year":2021,"url":"https://doi.org/10.1126/sciadv.abg9259"},
+    {"title":"Firefly synchrony: a behavioral strategy to minimize visual clutter","by":"A. Moiseff, J. Copeland","year":2010,"url":"https://doi.org/10.1126/science.1190421"},
   ],
   "seasons": [
     {"title":"OpenStax Astronomy 2e, section 4.2 — The Seasons","url":"https://openstax.org/books/astronomy-2e/pages/4-2-the-seasons"},
