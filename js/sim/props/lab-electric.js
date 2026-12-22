@@ -233,7 +233,7 @@ export function phone(s, { h = 1.6, name, on = 0.3, screen = 'sky' } = {}) {
   parts.push(slab(d * 0.24, h * 0.075, d * 0.36, d * 0.1, 'steel', { at: [w / 2 + d * 0.03, h * 0.7, 0] }), ...[0.76, 0.67].map((y) => slab(d * 0.24, h * 0.06, d * 0.36, d * 0.1, 'steel', { at: [-w / 2 - d * 0.03, h * y, 0] })));
   g.add(...pack(parts));
   const q = new THREE.Shape(), a = w * 0.465, b = h * 0.478, k = r * 0.72; q.moveTo(-a + k, -b); q.lineTo(a - k, -b); q.absarc(a - k, -b + k, k, -PI / 2, 0); q.absarc(a - k, b - k, k, 0, PI / 2); q.absarc(-a + k, b - k, k, PI / 2, PI); q.absarc(-a + k, -b + k, k, PI, PI * 1.5);
-  g.screen = s.mesh(new THREE.ShapeGeometry(q, 10), screen, { at: [0, h / 2, d * 0.522], cast: false, rough: 0.12, glow: 0.001 }); g.screen.material = g.screen.material.clone(); g.screen.material.emissiveIntensity = on;
-  g.add(g.screen, s.disc(h * 0.009, 'black', { seg: 16, rot: [0, 0, 0], at: [0, h * 0.955, d * 0.526] })); g.w = w; g.h = h; g.d = d;
+  g.screen = s.mesh(new THREE.ShapeGeometry(q, 10), screen, { at: [0, h / 2, d * 0.545], cast: false, rough: 0.12, glow: 0.001 }); g.screen.material = g.screen.material.clone(); g.screen.material.emissiveIntensity = on;
+  g.add(g.screen, s.disc(h * 0.009, 'black', { seg: 16, rot: [0, 0, 0], at: [0, h * 0.955, d * 0.553] })); g.w = w; g.h = h; g.d = d;
   return g;
 }

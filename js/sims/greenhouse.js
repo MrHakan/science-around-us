@@ -188,7 +188,7 @@ function parked(s) {
   let clock = 1, T = 28, low = -1;
   const on = (f) => () => root.visible && f();
   const lIn = s.label('', on(() => [-0.62, 2.62, 0.9]), { side: 'top', tone: 'hot', priority: 3 }), lOut = s.label('', on(() => [-3.7, 1.62, 1.5]), { side: 'top', tone: 'cold' }), lDash = s.label('', on(() => [1.5, 1.78, 0.75]), { side: 'right', tone: 'hot' });
-  s.anchor('dash', on(() => [1.12, 1.66, 0.5])); s.anchor('glass', on(() => [0.9, 2.05, 0.6])); s.anchor('air', on(() => [-0.9, 2.05, 0.6])); s.anchor('seat', on(() => [-0.05, 1.0, 0.75])); s.anchor('gap', on(() => p.open > 0 && [0.2, 2.24 - (p.open / 100) * 0.4, 1])); s.anchor('rays', on(() => !p.shade && [1.95, 2.55, 0.1]));
+  s.anchor('dash', on(() => [1.18, 1.65, 0.05])); s.anchor('glass', on(() => [0.9, 2.05, 0.6])); s.anchor('air', on(() => [-0.9, 2.05, 0.6])); s.anchor('seat', on(() => [-0.05, 1.0, 0.75])); s.anchor('gap', on(() => p.open > 0 && [0.2, 2.24 - (p.open / 100) * 0.4, 1])); s.anchor('rays', on(() => !p.shade && [1.95, 2.55, 0.1]));
   const surface = () => T + (p.shade ? 4 : 23) * (1 - Math.exp(-p.minutes / 12));
   return {
     root,
