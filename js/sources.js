@@ -966,7 +966,7 @@ export const SOURCES = {
     {"title":"Organic Chemistry, section 14.9: Conjugation, Color, and the Chemistry of Vision","by":"OpenStax","url":"https://openstax.org/books/organic-chemistry/pages/14-9-conjugation-color-and-the-chemistry-of-vision"},
     {"title":"Organic Chemistry, section 14.8: Interpreting Ultraviolet Spectra: The Effect of Conjugation","by":"OpenStax","url":"https://openstax.org/books/organic-chemistry/pages/14-8-interpreting-ultraviolet-spectra-the-effect-of-conjugation"},
     {"title":"Indigo Ring Dyeing of Cotton Warp Yarns for Denim Fabric","by":"M. G. Uddin","year":2014,"url":"https://doi.org/10.13189/cme.2014.020701"},
-    {"title":"Early pre-Hispanic use of indigo blue in Peru","by":"J. C. Splitstoser et al.","year":2016,"url":"https://doi.org/10.1126/sciadv.1501623"},
+    {"title":"Early pre-Hispanic use of indigo blue in Peru","by":"J. C. Splitstoser et al.","year":2016,"url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC5023320/"},
     {"title":"Potent antioxidative activity of lycopene: A potential role in scavenging hypochlorous acid","by":"S. Pennathur et al.","year":2010,"url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC3416054/"},
     {"title":"Critical Review on Sustainability in Denim: A Step toward Sustainable Production and Consumption of Denim","by":"A. P. Periyasamy, S. Periyasami","year":2023,"url":"https://doi.org/10.1021/acsomega.2c06374"},
     {"title":"The Importance of Natural Indigo Dye and Its Revitalization and Ethiopian Potential for Indigo Growing","by":"A. K. Kabish et al.","year":2023,"url":"https://doi.org/10.1155/2023/2135014"},
