@@ -84,6 +84,24 @@ export function dress(material, { tex, size = 1, bump = 0.7, shade = 1 }, grain 
   return material;
 }
 
+/**
+ * A piece of land with several grounds, each a scan seen from above: [{ tex, size, bump, shade, where(height, up) }].
+ * `where` gives the weight of a ground from the height of the point and how level it lies (1 = flat), as shader nodes.
+ */
+export function dressLand(material, grounds) {
+  const T = THREE.TSL, p = T.positionGeometry.mul(T.modelScale).toVarying(), n = T.normalize(T.normalGeometry.toVarying()).toVar();
+  let all = T.float(0.0001), mixed = T.vec4(0), lean = T.vec3(0), shades = T.float(0);
+  for (const { tex, size = 1, bump = 0.8, shade = 1, where } of grounds) {
+    const w = T.clamp(where(p.y, n.y, T), 0, 1).toVar(), q = T.texture(scan(tex), p.xz.div(size)).toVar();
+    all = all.add(w); mixed = mixed.add(q.mul(w)); shades = shades.add(w.mul(shade));
+    lean = lean.add(T.vec3(q.y.sub(0.5), 0, q.z.sub(0.5)).mul(w.mul(2 * bump)));
+  }
+  material.colorNode = T.materialColor.mul(T.mix(T.float(1), mixed.x.div(all).mul(2), shades.div(all)));
+  material.normalNode = T.normalize(T.normalViewGeometry.add(T.transformNormalToView(T.normalize(n.add(lean.div(all))))).sub(T.transformNormalToView(n)));
+  material.roughnessNode = T.clamp(T.materialRoughness.mul(mixed.w.div(all).mul(0.7).add(0.55)), 0.05, 1);
+  return material;
+}
+
 /** Glass, ice and water: clear when you look straight through, brighter towards the rim. */
 export function rimmed(material, rim) {
   const T = THREE.TSL, edge = T.float(1).sub(T.abs(T.dot(T.normalView, T.positionViewDirection))).pow(3);
