@@ -5,7 +5,7 @@ import { fmt, clamp, wavelengthToRGB } from '../kit.js';
 import { bloodCell, dna, meter, phone, starfield, table } from '../sim/props.js';
 
 const PI = Math.PI, HC = 1239.84;
-const THING = { bar: { label: 'Iron bar', top: 1750 }, wire: { label: 'Lamp wire', top: 3300 }, star: { label: 'Star', top: 12000 } };
+const THING = { bar: { label: 'Iron bar', low: 300, top: 1750 }, wire: { label: 'Lamp wire', low: 300, top: 3300 }, star: { label: 'Star', low: 2300, top: 12000 } };
 const METAL = { cs: { label: 'Caesium', W: 2.14, tone: 'gold' }, na: { label: 'Sodium', W: 2.36, tone: 'white' }, zn: { label: 'Zinc', W: 4.3, tone: 'zinc' }, cu: { label: 'Copper', W: 4.65, tone: 'copper' } };
 /** Planck's law per wavelength, in relative units; old: what physics before 1900 expected. */
 const planck = (nm, T) => (1000 / nm) ** 5 / (Math.exp(14387769 / (nm * T)) - 1), oldLaw = (nm, T) => ((1000 / nm) ** 4 * T) / 14387.8;
@@ -136,7 +136,7 @@ function glow(s) {
   bulb.add(coil, s.lathe(new THREE.CatmullRomCurve3([[0.22, 0.8], [0.26, 0.98], [0.5, 1.4], [0.66, 1.85], [0.61, 2.24], [0.36, 2.53], [0, 2.64]].map(([x, y]) => new THREE.Vector3(x, y, 0))).getPoints(40).map((v) => [Math.max(0, v.x), v.y]), 'glass', { opacity: 0.16, rough: 0.05, side: undefined, cast: false, seg: 60 }), s.cyl(0.09, 0.65, 'glass', { at: [0, 1.15, 0], opacity: 0.4, top: 0.05 })); for (const k of [-1, 1]) bulb.add(s.tube([[k * 0.05, 0.85, 0], [k * 0.08, 1.45, 0], [k * 0.42, 1.98, 0]], 0.012, 'steel')); bulb.position.x = WX; root.add(bulb); const haloW = s.glow('white', 1, { opacity: 0 }); haloW.position.set(WX, 2.05, 0.05); root.add(haloW);
   // A star: bright disc that is a little darker at its rim.
   const ownS = T.uniform(new THREE.Color('#ffffff')), sm = new THREE.MeshBasicNodeMaterial(), mu = T.abs(T.dot(T.normalView, T.positionViewDirection)); sm.colorNode = ownS.mul(T.mix(0.55, 1.05, T.pow(mu, 0.6))); const star = new THREE.Mesh(new THREE.SphereGeometry(0.85, 64, 40), sm); star.position.set(SX, 1.95, 0); root.add(star, s.cyl(0.05, 1.1, 'steel', { at: [SX, 0.55, 0] }), s.cyl(0.45, 0.08, 'iron', { at: [SX, 0.04, 0] })); const haloS = s.glow('white', 4.2, { opacity: 0.6 }); haloS.position.copy(star.position); root.add(haloS);
-  const temp = () => Math.min(p.kelvin, THING[p.thing].top); let clock = 0;
+  const temp = () => clamp(p.kelvin, THING[p.thing].low, THING[p.thing].top); let clock = 0;
   pin('bar', () => [BX + 1.0, BY + 0.1, 0.1]); pin('wire', () => [WX + 0.1, 2.15, 0.05]); pin('star', () => [SX - 0.3, 2.45, 0.6]); pin('coals', () => [BX - 1, 1.5, -1.3]);
   const name = tag('', () => (p.thing === 'bar' ? [BX + 0.6, BY + 0.55, 0] : p.thing === 'wire' ? [WX, 2.8, 0] : [SX, 2.95, 0]), { side: 'top', tone: 'warn' });
   /**
@@ -148,12 +148,12 @@ function glow(s) {
     root,
     refresh() {
       const K = temp(); name.set(`${fmt(K, 0)} K`); const Tb = p.thing === 'bar' ? K : 300; for (let i = 0; i < pos.count; i++) { const u = clamp((pos.getX(i) + 0.4) / 1.9, 0, 1), k = 300 + (Tb - 300) * u ** 0.55, q = show(k).rgb; tint.set(q, i * 3); } rod.attributes.light.needsUpdate = true; const b = show(Tb); haloB.material.color.setRGB(...b.rgb); haloB.material.opacity = 0.5 * clamp(b.v, 0, 1);
-      const w = show(p.thing === 'wire' ? K : 300); coil.material.color.setRGB(...w.rgb.map((q) => 0.05 + q)); haloW.material.color.setRGB(...w.rgb); haloW.material.opacity = 0.85 * clamp(w.v, 0, 1); haloW.scale.setScalar(1.2 + 2.6 * clamp(w.v, 0, 1.2)); const st = glowOf(p.thing === 'star' ? Math.max(2300, K) : 5772).rgb; ownS.value.setRGB(...st); haloS.material.color.setRGB(...st);
+      const w = show(p.thing === 'wire' ? K : 300); coil.material.color.setRGB(...w.rgb.map((q) => 0.05 + q)); haloW.material.color.setRGB(...w.rgb); haloW.material.opacity = 0.85 * clamp(w.v, 0, 1); haloW.scale.setScalar(1.2 + 2.6 * clamp(w.v, 0, 1.2)); const st = glowOf(p.thing === 'star' ? K : 5772).rgb; ownS.value.setRGB(...st); haloS.material.color.setRGB(...st);
     },
     update(dt, t) {
       for (let i = 0; i < 60; i++) { const c = C[i], q = show(1000 + 190 * Math.sin(t * 1.1 + c[3]) + 60 * Math.sin(t * 2.7 + c[3] * 2)).rgb; coals.at(i, c[0], c[1], c[2]); if (i % 6 === Math.floor(t * 20) % 6) coals.tint(i, new THREE.Color().setRGB(...q)); } coals.done(); ember.material.opacity = 0.32 + 0.05 * Math.sin(t * 1.7);
       if ((clock += dt) < 0.12) return; clock = 0; const K = temp(), peak = 2897772 / K; let vis = 0, all = 0; for (let l = 100; l < 60000; l *= 1.03) { const v = planck(l, K) * l; all += v; if (l > 390 && l < 760) vis += v; }
-      s.read('a', `average ${fmt((HC / peak) * 0.98, 2)} electronvolts at the peak`); s.read('b', `strongest at ${fmt(peak, 0)} nm (${peak > 760 ? 'infrared' : peak < 390 ? 'ultraviolet' : kindOf(peak)})`); s.read('c', `${fmt((vis / all) * 100, vis / all < 0.001 ? 4 : vis / all < 0.05 ? 1 : 0)} % of it is visible light`); s.read('d', `${fmt((K / 300) ** 4, 0)} times the radiation of a warm room`); s.read('e', p.kelvin > THING[p.thing].top ? (p.thing === 'bar' ? 'Iron melts at 1,811 K: no further' : 'Tungsten would melt: no further') : K < 750 ? 'It glows only in the infrared' : K < 1150 ? 'Red heat' : K < 1500 ? 'Orange' : K < 2400 ? 'Yellow' : K < 5000 ? 'Yellowish white' : K < 7500 ? 'White' : 'Bluish white');
+      s.read('a', `average ${fmt((HC / peak) * 0.98, 2)} electronvolts at the peak`); s.read('b', `strongest at ${fmt(peak, 0)} nm (${peak > 760 ? 'infrared' : peak < 390 ? 'ultraviolet' : kindOf(peak)})`); s.read('c', `${fmt((vis / all) * 100, vis / all < 0.001 ? 4 : vis / all < 0.05 ? 1 : 0)} % of it is visible light`); s.read('d', `${fmt((K / 300) ** 4, 0)} times the radiation of a warm room`); s.read('e', p.kelvin < THING[p.thing].low ? 'Hardly any star is cooler than this' : p.kelvin > THING[p.thing].top ? (p.thing === 'bar' ? 'Iron melts at 1,811 K: no further' : 'Tungsten would melt: no further') : K < 750 ? 'It glows only in the infrared' : K < 1150 ? 'Red heat' : K < 1500 ? 'Orange' : K < 2400 ? 'Yellow' : K < 5000 ? 'Yellowish white' : K < 7500 ? 'White' : 'Bluish white');
     },
     chart(ctx, w, h, c) {
       const K = temp(), to = K > 4000 ? 1500 : 3000, from = 100, X = (l) => 22 + ((l - from) / (to - from)) * (w - 40), top = planck(Math.min(to, 2897772 / K), K), high = p.old ? 3 : 1.22, Y = (v) => h - 26 - clamp(v / top / high, 0, 1) * (h - 52); const n = Math.round(w - 40);

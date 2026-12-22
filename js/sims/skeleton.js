@@ -132,7 +132,7 @@ function heal(s) {
     },
     chart(ctx, w, h, c) {
       const line = (still) => Array.from({ length: 121 }, (_, i) => [i / 2, healing(i / 2, still).strength * 100]), m = plot(ctx, { x: 58, y: 10, w: w - 74, h: h - 34, series: [{ data: line(false), color: c.muted, dash: [5, 4] }, { data: line(true), color: c.accent, width: 2.5 }], xmin: 0, xmax: 60, ymin: 0, ymax: 110, c, grid: 2 });
-      for (const [a, name] of [[0.2, 'clot'], [3, 'soft'], [10, 'hard'], [30, 'shaped']]) label(ctx, name, m.mx(a), h - 7, { color: c.muted, size: 11 }); label(ctx, '100 %', 52, m.my(100) + 4, { color: c.muted, size: 11, align: 'right' }); label(ctx, '0', 52, m.my(0), { color: c.muted, size: 11, align: 'right' }); label(ctx, 'strength, held still', w - 20, m.my(84), { color: c.accent, size: 12, align: 'right' }); label(ctx, 'moved all the time', w - 20, m.my(9), { color: c.muted, size: 12, align: 'right' }); label(ctx, 'weeks, 0 to 60', w - 18, h - 7, { color: c.muted, size: 11, align: 'right' });
+      for (const [a, name] of [[0.2, 'clot'], [3, 'soft'], [10, 'hard'], [30, 'shaped']]) if (w > 480 || a !== 3) label(ctx, name, m.mx(a), h - 7, { color: c.muted, size: 11 }); label(ctx, '100 %', 52, m.my(100) + 4, { color: c.muted, size: 11, align: 'right' }); label(ctx, '0', 52, m.my(0), { color: c.muted, size: 11, align: 'right' }); label(ctx, 'strength, held still', w - 20, m.my(84), { color: c.accent, size: 12, align: 'right' }); label(ctx, 'moved all the time', w - 20, m.my(9), { color: c.muted, size: 12, align: 'right' }); label(ctx, 'weeks, 0 to 60', w - 18, h - 7, { color: c.muted, size: 11, align: 'right' });
       ctx.fillStyle = c.accent; ctx.beginPath(); ctx.arc(m.mx(p.week), m.my(now.strength * 100), 5.5, 0, 7); ctx.fill();
     },
   };
@@ -192,7 +192,7 @@ function inside(s) {
       // How much strut runs in which direction, as a fan of bars.
       const B = new Array(12).fill(0), Q = new Array(12).fill(1e-6); for (const e of free) { if (P[e.i][1] < -75) continue; let a = Math.atan2(e.y, e.x) * 57.296; if (a < 0) a += 180; const k = Math.min(11, Math.floor(a / 15)); B[k] += e.A * e.L; Q[k] += e.L; } B.forEach((v, i) => { B[i] = v / Q[i]; }); const top = Math.max(...B, 0.45), X = 58, W = w - 78, bw = W / 12;
       ctx.strokeStyle = c.rule; ctx.beginPath(); ctx.moveTo(X, h - 28.5); ctx.lineTo(X + W, h - 28.5); ctx.stroke(); B.forEach((v, i) => { const k = ((v / top) * (h - 60)) || 0; ctx.fillStyle = c.accent; ctx.globalAlpha = 0.85; ctx.fillRect(X + i * bw + 2, h - 29 - k, bw - 4, k); ctx.globalAlpha = 1; });
-      const load = 90 + p.lean, x = X + (load / 180) * W; ctx.strokeStyle = c.hot; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(x, 14); ctx.lineTo(x, h - 29); ctx.stroke(); ctx.setLineDash([]); label(ctx, 'direction of the load', x + 6, 20, { color: c.hot, size: 12 }); label(ctx, 'average thickness of the struts in each direction', X, 14, { color: c.ink, size: 12 }); for (const [a, t] of [[0, 'level'], [90, 'upright'], [180, 'level']]) label(ctx, t, X + (a / 180) * W, h - 10, { color: c.muted, size: 11, align: a === 0 ? 'left' : a === 180 ? 'right' : 'center' });
+      const load = 90 + p.lean, x = X + (load / 180) * W; ctx.strokeStyle = c.hot; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(x, 14); ctx.lineTo(x, h - 29); ctx.stroke(); ctx.setLineDash([]); label(ctx, 'direction of the load', x + 6, w < 480 ? 34 : 20, { color: c.hot, size: 12 }); label(ctx, w < 480 ? 'thickness of the struts by direction' : 'average thickness of the struts in each direction', X, 14, { color: c.ink, size: 12 }); for (const [a, t] of [[0, 'level'], [90, 'upright'], [180, 'level']]) label(ctx, t, X + (a / 180) * W, h - 10, { color: c.muted, size: 11, align: a === 0 ? 'left' : a === 180 ? 'right' : 'center' });
     },
   };
 }
@@ -229,7 +229,7 @@ function bend(s) {
     },
     chart(ctx, w, h, c) {
       const X = 92, W = w - X - 90, top = 420, H = (h - 26) / 3; beams.forEach((b, i) => { const y = 8 + i * H, L = Math.min(top, b.limit); label(ctx, b.name, X - 10, y + H * 0.55, { color: c.ink, size: 12, align: 'right' }); ctx.fillStyle = c.rule; ctx.fillRect(X, y + 4, W, H - 12); ctx.fillStyle = b.over ? c.bad : [c.accent, c.warn, c.muted][i]; ctx.fillRect(X, y + 4, (W * L) / top, H - 12); label(ctx, `${fmt(b.limit)} kg`, X + W + 8, y + H * 0.55, { color: c.muted, size: 12 }); });
-      const x = X + (W * p.force) / top; ctx.strokeStyle = c.hot; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, 4); ctx.lineTo(x, h - 20); ctx.stroke(); label(ctx, 'weight now', x, h - 6, { color: c.hot, size: 11, align: 'center' }); label(ctx, 'how much each one carries', X + W, h - 6, { color: c.muted, size: 11, align: 'right' });
+      const x = X + (W * p.force) / top; ctx.strokeStyle = c.hot; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, 4); ctx.lineTo(x, h - 20); ctx.stroke(); label(ctx, 'weight now', x, h - 6, { color: c.hot, size: 11, align: 'center' }); if (w > 480) label(ctx, 'how much each one carries', X + W, h - 6, { color: c.muted, size: 11, align: 'right' });
     },
   };
 }

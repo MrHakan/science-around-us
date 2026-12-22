@@ -460,7 +460,7 @@ function float(s) {
       axes(ctx, c, X(60), Y(1), X(300), Y(0), 'resistance (at 300 K = 1)', 'temperature (K)', [77, 92, 150, 200, 250].map((T) => [X(T), T]));
       ctx.lineWidth = 1.6; ctx.setLineDash([5, 4]); ctx.strokeStyle = c.muted; ctx.beginPath(); for (let T = 60; T <= 300; T += 4) ctx[T === 60 ? 'moveTo' : 'lineTo'](X(T), Y(cu(T))); ctx.stroke(); ctx.setLineDash([]);
       ctx.strokeStyle = c.accent; ctx.lineWidth = 2.6; ctx.beginPath(); ctx.moveTo(X(60), Y(0)); ctx.lineTo(X(TC - 0.6), Y(0)); ctx.lineTo(X(TC + 0.6), Y(0.3)); ctx.lineTo(X(300), Y(1)); ctx.stroke();
-      ctx.fillStyle = c.accent; ctx.fillText('the disc', X(150), Y(disc2(150)) - 9); ctx.fillStyle = c.muted; ctx.fillText('copper', X(200), Y(cu(200)) + 18); ctx.fillStyle = c.hot; ctx.beginPath(); ctx.arc(X(p.kelvin), Y(disc2(p.kelvin)), 5.5, 0, 7); ctx.fill();
+      ctx.fillStyle = c.accent; ctx.textAlign = 'right'; ctx.fillText('the disc', X(150), Y(disc2(150)) - 9); ctx.textAlign = 'left'; ctx.fillStyle = c.muted; ctx.fillText('copper', X(200), Y(cu(200)) + 18); ctx.fillStyle = c.hot; ctx.beginPath(); ctx.arc(X(p.kelvin), Y(disc2(p.kelvin)), 5.5, 0, 7); ctx.fill();
     },
   };
 }

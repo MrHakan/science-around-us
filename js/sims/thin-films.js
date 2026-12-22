@@ -87,7 +87,7 @@ function bubble(s) {
   const skin = (r, nx, ny) => { const g = new THREE.SphereGeometry(r, nx, ny); g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count * 3), 3)); const m = s.mesh(g, '#ffffff', { plain: true, opacity: 0.94, vertexColors: true }); root.add(m);
     // Clearer where you look straight through, fuller towards the rim, with the bright image of a window near the top.
     if (!s.low) { m.material = m.material.clone(); const T = THREE.TSL, face = T.abs(T.dot(T.normalView, T.positionViewDirection)); m.material.opacityNode = T.mix(0.98, 0.74, T.pow(face, 1.6)); }
-    for (const [x, y, w, o] of [[-0.42, 0.5, 0.26, 0.85], [0.4, -0.52, 0.16, 0.4]]) { const pane = s.mesh(new THREE.SphereGeometry(r * 1.004, 12, 8, Math.PI / 2 - w, w * 2, Math.PI / 2 - w * 1.2, w * 2.4), 'white', { plain: true, opacity: o, cast: false }); pane.rotation.set(-y, x, 0); m.add(pane); }
+    for (const [x, y, w, o] of [[-0.5, 0.62, 0.13, 0.6], [0.5, -0.62, 0.08, 0.3]]) { const pane = s.mesh(new THREE.SphereGeometry(r * 1.004, 12, 8, Math.PI / 2 - w, w * 2, Math.PI / 2 - w * 1.2, w * 2.4), 'white', { plain: true, opacity: o, cast: false }); pane.rotation.set(-y, x, 0); m.add(pane); }
     return m; };
   const big = skin(R, 72, 54), kids = [[-0.9, 3.7, 0.4, 0.3], [2.9, 3.9, -0.6, 0.36], [3.2, 1.3, 0.5, 0.24], [-0.7, 2.6, 0.7, 0.17], [2.7, 2.7, 0.9, 0.15]].map(([x, y, z, r]) => { const m = skin(r, 20, 14); m.home = new THREE.Vector3(x, y, z); m.t = rand.range(260, 700); return m; });
   const drops = s.many('ball', 60, 'water', { r: 0.035 }), D = Array.from({ length: 60 }, () => ({ q: new THREE.Vector3(), v: new THREE.Vector3() })); root.add(drops.mesh);
@@ -154,7 +154,7 @@ function slab(s) {
 
 function butterfly(s) {
   const { p, THREE } = s, root = s.add(s.group()), G = s.group(); root.visible = false;
-  const perch = leaf(s, { size: 6.4 }); perch.rotation.set(0.05, 2.75, 0.04); perch.position.set(3, 0.42, 1.0); root.add(perch, G, s.tube([[3, 0.42, 1], [3.5, 0.2, 1.25], [3.9, 0.05, 1.6]], 0.06, 'leaf')); G.position.y = 1.12;
+  const perch = leaf(s, { size: 6.4 }); perch.rotation.set(0.05, 2.75, 0.04); perch.position.set(3, 0.42, 1.0); root.add(perch, G); G.position.y = 1.12;
   const smooth = (pts) => new THREE.CatmullRomCurve3(pts.map(([x, y]) => new THREE.Vector3(x, y, 0)), true, 'catmullrom', 0.6).getPoints(90).map((q) => [q.x, q.y]);
   // The edge is lightly scalloped, and every layer of a wing is bent in the same way: arched along its length, low at the hem.
   const scallop = (o, [cx, cy], n) => o.map(([x, y]) => { const a = Math.atan2(y - cy, x - cx), far = Math.max(0, Math.min(1, (Math.hypot(x, y) - 1) / 0.8)), k = 1 - 0.028 * far * (0.5 + 0.5 * Math.cos(a * n)); return [cx + (x - cx) * k, cy + (y - cy) * k]; }), arch = (x, y) => 0.13 * Math.sin(Math.min(1, x / 2.5) * Math.PI) - 0.035 * (x * x + y * y) / 3;
@@ -165,7 +165,7 @@ function butterfly(s) {
   const shine = s.mat('#ffffff', { rough: 0.5, key: 1, side: 'double' }).clone(), wings = [1, -1].map((m) => {
     const h = s.group(), w = s.group(), on = (x, y, d) => [x, arch(x, y) + d, -y];
     for (const [o, c, lift] of [[HIND, [0.85, -0.75], 0], [FORE, [1.05, 0.62], 0.03]]) w.add(sheet(o, c, lift, 'black'), sheet(inner(o, c, 0.8), c, lift + 0.012, shine), sheet(inner(o, c, 0.985), c, lift - 0.012, 'brown'));
-    for (const [x, y] of [[2.17, 1.6], [2.24, 1.36], [2.1, 1.08], [1.93, 0.78], [1.8, 0.45]]) w.add(s.ball(0.045, 'white', { at: on(x, y, 0.032), cast: false }));
+    for (const [x, y] of [[2.17, 1.6], [2.24, 1.36], [2.1, 1.08], [1.93, 0.78], [1.8, 0.45]]) { const q = s.ball(0.05, 'white', { at: on(x, y, 0.034), cast: false }); q.scale.y = 0.35; w.add(q); }
     for (const [x, y, r] of [[0.95, -0.85, 1], [1.35, -1.0, 0.8], [1.2, 0.45, 1], [1.62, 0.95, 0.75]]) w.add(...[[0.15, 'sand', 0], [0.12, 'black', 0.006], [0.05, 'yellow', 0.012]].map(([q, c, d]) => s.cyl(q * r, 0.012, c, { at: on(x, y, (y > 0 ? 0.004 : -0.026) - d), cast: false, r: 0 })));
     for (const [x, y, x2, y2] of [[0.2, 0.15, 1.95, 1.4], [0.2, 0.1, 1.85, 0.8], [0.2, 0.02, 1.6, 0.18], [0.2, 0.17, 1.35, 1.25], [0.2, -0.12, 1.75, -0.4], [0.2, -0.15, 1.65, -0.8], [0.2, -0.2, 1.35, -1.3], [0.18, -0.25, 0.85, -1.45]]) w.add(s.loft(Array.from({ length: 6 }, (_, i) => { const u = i / 5; return { at: on(x + (x2 - x) * u, y + (y2 - y) * u + 0.1 * Math.sin(u * Math.PI) * (y > 0 ? 1 : -0.6), y > 0 ? 0.044 : 0.014), r: 0.014 - 0.008 * u }; }), 'black', { seg: 6, steps: 3, cast: false }));
     w.scale.x = m; h.add(w); G.add(h); h.side = m; return h;

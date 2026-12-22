@@ -214,7 +214,7 @@ function measure(s) {
   const list = []; let rand = s.rng(31), tallest = 20, wait = 0, queue = 0, clock = 1, avg = 0, shown = 0, last = null, seed = 31;
   const shift = () => (p.faulty ? 0.15 : 0); // a clock that runs 7.5 % fast reads 2.15 s
   function add(n) { queue += Math.min(n, N - list.length - queue); }
-  function clear(fresh) { list.length = 0; queue = fresh === true ? 0 : 60; rand = s.rng(++seed); last = null; shown = 0; avg = 0; for (let i = 0; i < N; i++) balls.hide(i); let i = 0; for (let r = 0; r < ROWS; r++) for (let j = 0; j <= r; j++, i++) pegs.turn(i, ((j - r / 2) * U) / p.swings + (shift() / BIN) * U, TOP - 0.22 - r * ROW, 0, [Math.max(0.35, 1 / p.swings), Math.max(0.35, 1 / p.swings), 1], new THREE.Quaternion()); pegs.done(); }
+  function clear(fresh) { list.length = 0; queue = fresh === true ? 0 : 60; rand = s.rng(++seed); last = null; shown = 0; avg = 0; for (let i = 0; i < N; i++) balls.hide(i); let i = 0; for (let r = 0; r < ROWS; r++) for (let j = 0; j <= r; j++, i++) { const px = ((j - r / 2) * U) / p.swings + (shift() / BIN) * U; if (Math.abs(px) > U * 8.6) pegs.hide(i); else pegs.turn(i, px, TOP - 0.22 - r * ROW, 0, [Math.max(0.35, 1 / p.swings), Math.max(0.35, 1 / p.swings), 1], new THREE.Quaternion()); } pegs.done(); }
   function make() {
     const path = [0]; for (let r = 0; r < ROWS; r++) path.push(path[r] + (rand() < 0.5 ? -0.5 : 0.5) / p.swings);
     const err0 = path[ROWS] * BIN + shift(), bin = clamp(Math.round(err0 / BIN + 1e-6 * (rand() - 0.5)), -8, 8), j = list.filter((q) => q.bin === bin).length;

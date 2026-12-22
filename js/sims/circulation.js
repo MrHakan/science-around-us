@@ -95,7 +95,7 @@ function loops(s) {
   pipe(iLungOut, iLungOut + 22, 0.13, 'red', [0, 1]); pipe(iIn - 8, iOut + 8, 0.055, 'pink', [0, 2, 4, 6, 1, 3, 5, 7]); pipe(iLungIn, iLungOut, 0.05, 'pink', [0, 2, 4, 6, 1, 3, 5, 7]);
   const N = 190, cells = take(s.many(bloodCell(s, { r: 0.085 }).geometry, N, 'blood', { cast: false })), rand = s.rng(9);
   const Q = Array.from({ length: N }, (_, i) => ({ u: rand(), l: i % 8, dx: rand.gauss() * 0.035, dy: rand.gauss() * 0.035, dz: rand.gauss() * 0.035 })), quat = new T.Quaternion(), eul = new T.Euler();
-  const bright = s.tone('#e23b2e'), dark = s.tone('#4d1620'), mix = new T.Color(), good = s.tone('muscle'), bad = s.tone('#6b5a72');
+  const bright = s.tone('#e23b2e'), dark = s.tone('#4d1620'), mix = new T.Color(), good = s.tone('muscle'), bad = s.tone('#7b7070');
   const runner = take(person(s, { h: 2.3, shirt: 'accent' })); runner.position.set(4.6, 0.2, 0); runner.rotation.y = -0.9;
   s.label('lungs', () => root.visible && [1.75, 5.9, 0], { side: 'right', plain: true }); s.label('muscle', () => root.visible && [0, -0.38, 0.1], { side: 'bottom', plain: true });
   s.label('nerve from the brain', () => root.visible && [-0.6, 6.2, 0], { side: 'left', plain: true });
@@ -219,7 +219,7 @@ function skin(s) {
   const get = (c, x) => { const f = clamp(Math.abs(x) / B - 0.5, 0, BINS - 1.001), i = Math.floor(f), g = f - i, r = (j) => (sent[c][j] ? back[c][j] / sent[c][j] : 0.3); return lerp(r(i), r(i + 1), g); };
   for (let c = 0; c < 3; c++) for (let i = 0; i < 2500; i++) photon(c, rand() * 4);
   const col = new T.Color(), paint = () => face.set(() => 0, (x) => col.setRGB(Math.min(1, get(0, x) * 1.35), Math.min(1, get(1, x) * 1.35), Math.min(1, get(2, x) * 1.35)));
-  const TR = 14, tracks = Array.from({ length: TR }, (_, i) => { const r = s.rope(46, i % 2 ? 'blue' : 'red', { r: 0.028, cast: false }); root.add(r.bodies.mesh, r.joints.mesh); return { r, c: i % 2 ? 2 : 0, pts: [], len: 0, wait: i * 0.25, end: false }; }), ends = take(s.many('ball', TR, 'ink', { r: 0.075, cast: false }));
+  const TR = 14, tracks = Array.from({ length: TR }, (_, i) => { const r = s.rope(46, i % 2 ? 'blue' : 'red', { r: 0.028, cast: false }); root.add(r.bodies.mesh, r.joints.mesh); return { r, c: i % 2 ? 2 : 0, pts: [], len: 0, wait: i * 0.25, end: false }; }), ends = take(s.many('ball', TR, 'black', { r: 0.075, cast: false }));
   const fresh = (k) => { const x = rand.range(-2.4, 2.4), path = [], out = photon(k.c, x, path); k.pts = [[x, 1.5, 0.22], [x, 0, 0.22], ...path.slice(0, 41).map(([a, b]) => [clamp(a, -3.4, 3.4), Math.max(-3.2, b), 0.22])]; k.end = out && path.length <= 41; if (k.end) { const l = k.pts[k.pts.length - 1]; k.pts.push([l[0] + rand.range(-0.5, 0.5), 1.4, 0.35]); } k.sum = [0]; for (let i = 1; i < k.pts.length; i++) k.sum[i] = k.sum[i - 1] + Math.hypot(k.pts[i][0] - k.pts[i - 1][0], k.pts[i][1] - k.pts[i - 1][1]); k.len = 0; k.wait = 0.9; };
   s.label('skin', () => root.visible && [-W / 2, TOP - 0.7, 0], { side: 'left', plain: true });
   s.anchor('vein', () => root.visible && [0.35, veinY - 0.2, 0.15]); s.anchor('stripe', () => root.visible && [0, TOP + 0.02, -1.6]); s.anchor('beside', () => root.visible && !p.card && [2.4, TOP + 0.02, -1.4]); s.anchor('top', () => root.visible && !p.card && [-2.3, TOP + 0.02, -1.5]);

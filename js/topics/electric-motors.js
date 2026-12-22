@@ -51,7 +51,7 @@ export default {
       title: 'How we found out', deeper: true,
       body: [
         '<p>In 1820 Hans Christian Ørsted in Copenhagen saw a compass needle move beside a wire with a current. A year later Michael Faraday in London made a wire circle around a magnet, the first electric motor. In 1831 he wound two coils on an iron ring and found that a changing current in one makes a current in the other. That ring was the first transformer.</p>',
-        '<p>In the 1880s two systems competed in the United States. Thomas Edison’s company supplied direct current at low voltage and had to build a power station every few streets. George Westinghouse used alternating current with transformers, and motors after ideas of Nikola Tesla. Alternating current won. Today electronics can also raise direct current, and some of the longest lines use it.</p>',
+        '<p>In the 1880s two systems competed in the United States. Thomas Edison’s company supplied direct current at low voltage and needed a power station in almost every neighbourhood. George Westinghouse used alternating current with transformers, and motors after ideas of Nikola Tesla. Alternating current won. Today electronics can also raise direct current, and some of the longest lines use it.</p>',
       ].join(''),
     },
     {

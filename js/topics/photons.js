@@ -56,7 +56,7 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>Photons are drawn as small balls that fly along straight lines. They are not. On the way light behaves as a wave, and only when it is given off or caught does it show up as a portion. The colours of the glowing things are computed from Planck’s law and the response of the eye, but the great range of brightness is strongly squeezed to fit on a screen. Shiny metals glow a little weaker than the ideal curve.</p>',
+        '<p>Photons are drawn as small balls that fly along straight lines. They are not. On the way light behaves as a wave, and only when it is given off or caught does it show up as a portion. The colours of the glowing things are computed from Planck’s law and the response of the eye, but the great range of brightness is strongly squeezed to fit on a screen. The bar and the lamp wire are also drawn a little more yellow than computed, because very bright things look that way to the eye and to a camera. Shiny metals glow a little weaker than the ideal curve.</p>',
         '<p>In the skin one dot stands for a huge number of photons, and only a tiny part of real hits does harm. The sunburn curve is the one agreed on internationally. Real skin differs from person to person, and even light that does not burn at once can do damage. The curve for glass is that of an ordinary window pane.</p>',
       ].join(''),
     },

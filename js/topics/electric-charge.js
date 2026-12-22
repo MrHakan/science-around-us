@@ -51,7 +51,7 @@ export default {
       title: 'What the lab leaves out', deeper: true,
       body: [
         '<p>In “Two charges” the red and blue charges are held in place, though real ones would push on each other and move. The test charge does not disturb the field, and it is slowed a little, as if it moved through syrup. Without that it would swing wildly around the charges. Very close to a charge the force is softened.</p>',
-        '<p>“Hair and balloon” follows about 130 hairs instead of 100,000, and each is as thick as a string. The pushes between them are calculated from their charge, but the strength is adjusted so that it looks like a real balloon. “Where they touch” shows electrons only. How charge really changes sides is still being studied. Charged atoms and tiny crumbs of material can move too, and each surface ends up as a patchwork with both kinds of charge.</p>',
+        '<p>“Hair and balloon” follows about 130 hairs instead of 100,000, and draws each of them as a small lock. The pushes between them are calculated from their charge, but the strength is adjusted so that it looks like a real balloon. “Where they touch” shows electrons only. How charge really changes sides is still being studied. Charged atoms and tiny crumbs of material can move too, and each surface ends up as a patchwork with both kinds of charge.</p>',
         '<p>The voltages in “Over the carpet” are typical ones. Shoes, floor and moisture change them a lot, and many people end up positive instead of negative. The distance that a spark can jump follows a measured rule for smooth metal balls in dry air. A fingertip gets a spark a little earlier.</p>',
       ].join(''),
     },

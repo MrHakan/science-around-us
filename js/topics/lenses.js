@@ -21,7 +21,7 @@ export default {
       body: [
         '<p>Your eye has two lenses. The curved front skin does most of the bending. A soft lens behind it does the fine work: a ring of muscle makes it rounder when you look at something near.</p>',
         '<p>For a sharp view the rays must meet exactly on the <span class="term" data-def="The light-sensitive skin at the back of the eye.">retina</span>. If the eye has grown a little too long, they meet too early, and far things blur. This is called short sight. Glasses that are thinner in the middle spread the light first and set it right. If the eye is too short, glasses that are thicker in the middle help.</p>',
-        '<p>About one person in four is short-sighted, and the number is rising. Children who spend more time outdoors become short-sighted less often. With age, the soft lens of every eye stiffens, and then reading glasses are needed.</p>',
+        '<p>About one person in three is short-sighted, and the number is rising. Children who spend more time outdoors become short-sighted less often. With age, the soft lens of every eye stiffens, and then reading glasses are needed.</p>',
       ].join(''),
     },
     {
