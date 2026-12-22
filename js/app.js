@@ -4,7 +4,7 @@
 //   ./about/      how it was made           ./sources/  every reference in one list
 //   ./<topic-id>/ a topic page with its lab
 // Old links of the form #/<route> are moved to the new address on load.
-import { FIELDS, TOPICS, START_PATH, SEA_PATH, isBasic, topicById, topicsIn, indexInField } from './topics.js';
+import { FIELDS, TOPICS, START_PATH, SEA_PATH, isBasic, topicById, topicsIn, groupsIn, indexInField } from './topics.js';
 import { QUESTIONS } from './questions.js';
 import { createLab } from './kit.js';
 import { mountConceptMap } from './graph.js';
@@ -96,17 +96,18 @@ function renderHome() {
   const s = seen();
   const total = TOPICS.length;
   const done = TOPICS.filter((t) => s.has(t.id)).length;
+  const wide = window.matchMedia('(min-width: 640px)').matches; // on phones the long lists start folded
   const badge = (t) => (isBasic(t.id) ? '<span class="badge">Basics</span>' : '');
   const fieldCol = (key) => {
     const f = FIELDS[key];
-    const items = topicsIn(key).map((t) => `
+    const items = groupsIn(key).map((g) => `<details class="toc-group"${wide ? ' open' : ''}><summary>${esc(g.title)}<small>${g.topics.length}</small></summary><ol class="toc">${g.topics.map((t) => `
       <li><a href="${href(t.id)}">
         <span class="t">${esc(t.title)}</span>${badge(t)}${s.has(t.id) ? '<span class="seen" title="Explored">✓</span>' : ''}
-      </a></li>`).join('');
+      </a></li>`).join('')}</ol></details>`).join('');
     return `<section class="field-col" data-field="${key}" aria-labelledby="col-${key}">
       <h3 id="col-${key}"><a href="${href(key)}">${f.name}</a></h3>
       <p>${esc(f.blurb)}</p>
-      <ol class="toc">${items}</ol>
+      ${items}
     </section>`;
   };
   const basics = START_PATH.map((id, i) => {
@@ -188,7 +189,7 @@ ${review}
       <section class="section" aria-labelledby="contents-title">
         <div class="section-head">
           <h2 id="contents-title">All ${total} ideas</h2>
-          <p class="progress-line">Sorted from basic to advanced in each field${done ? ` · ${done} explored on this device` : ''}.</p>
+          <p class="progress-line">By subject. Learning for school? <a href="${href('textbooks')}">Find your textbook chapter</a>${done ? ` · ${done} explored on this device` : ''}.</p>
         </div>
         <div class="contents">${Object.keys(FIELDS).map(fieldCol).join('')}</div>
       </section>
@@ -352,16 +353,16 @@ async function renderTextbooks() {
 function renderField(key) {
   const f = FIELDS[key];
   setTitle(f.name);
-  const items = topicsIn(key).map((t, i) => `
-    <li><a href="${href(t.id)}"><span class="num">${pad(i + 1)}</span><span class="t">${esc(t.title)}${isBasic(t.id) ? ' <span class="badge">Basics</span>' : ''}</span><span class="s">${esc(t.short)}</span></a></li>`).join('');
+  const items = groupsIn(key).map((g) => `<h2>${esc(g.title)}</h2><ol class="field-list">${g.topics.map((t) => `
+    <li><a href="${href(t.id)}"><span class="num">${pad(topicsIn(key).indexOf(t) + 1)}</span><span class="t">${esc(t.title)}${isBasic(t.id) ? ' <span class="badge">Basics</span>' : ''}</span><span class="s">${esc(t.short)}</span></a></li>`).join('')}</ol>`).join('');
   main.innerHTML = `
     <div class="page" data-field="${key}">
       <header class="field-hero">
-        <p class="kicker">${topicsIn(key).length} ideas, from basic to advanced</p>
+        <p class="kicker">${topicsIn(key).length} ideas, each with a 3D lab</p>
         <h1>${f.name}</h1>
         <p>${esc(f.blurb)}</p>
       </header>
-      <ol class="field-list">${items}</ol>
+      <div class="field-groups">${items}</div>
     </div>`;
 }
 

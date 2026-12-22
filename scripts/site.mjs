@@ -10,7 +10,7 @@
 // tests/serve.mjs renders the same pages on the fly, so local previews match what is deployed.
 import { readFile, writeFile, mkdir, rm, cp } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { FIELDS, TOPICS, topicById, topicsIn } from '../js/topics.js';
+import { FIELDS, TOPICS, topicById, topicsIn, groupsIn } from '../js/topics.js';
 import { QUESTIONS } from '../js/questions.js';
 import { SOURCES } from '../js/sources.js';
 import { TEXTBOOKS } from '../js/textbooks.js';
@@ -54,7 +54,7 @@ async function content(route, up) {
       title: `${f.name} — Around Us`,
       description: `${f.blurb} ${list.length} ideas, each with a plain explanation and a 3D lab.`,
       body: `<div class="page"><h1>${esc(f.name)}</h1><p>${esc(f.blurb)}</p>
-        <ol>${list.map((t) => `<li><a href="${link(up, t.id)}">${esc(t.title)}</a> — ${esc(t.short)}</li>`).join('')}</ol></div>`,
+        ${groupsIn(route).map((g) => `<h2>${esc(g.title)}</h2><ul>${g.topics.map((t) => `<li><a href="${link(up, t.id)}">${esc(t.title)}</a> — ${esc(t.short)}</li>`).join('')}</ul>`).join('')}</div>`,
     };
   }
   if (route === 'questions') {

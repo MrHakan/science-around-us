@@ -212,6 +212,10 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .field-col h3 { font-size: 24px; margin-bottom: 6px; }
 .field-col h3 a { text-decoration: none; }
 .field-col > p { font: 14px/1.5 var(--font-ui); color: var(--muted); margin-bottom: 14px; min-height: 3em; }
+.toc-group { margin: 0 0 14px; }
+.toc-group > summary { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 8px 0; cursor: pointer; list-style: none; font: 600 13px var(--font-ui); letter-spacing: 0.02em; color: var(--accent); }
+.toc-group > summary::-webkit-details-marker { display: none; }
+.toc-group > summary small { font: 500 12px var(--font-mono); color: var(--muted); }
 .toc { list-style: none; margin: 0; padding: 0; }
 .toc li { border-top: 1px solid var(--rule); }
 .toc a {
@@ -258,6 +262,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .field-hero { padding: clamp(40px, 6vw, 72px) 0 28px; border-bottom: 3px solid var(--accent); }
 .field-hero h1 { font-size: clamp(44px, 6vw, 72px); letter-spacing: -0.02em; margin-bottom: 14px; }
 .field-hero p:not(.kicker) { font-size: 21px; max-width: 46ch; color: var(--muted); margin: 0; }
+.field-groups h2 { font: 600 15px var(--font-ui); color: var(--accent); margin: 44px 0 4px; }
 .field-list { list-style: none; margin: 0; padding: 0; }
 .field-list li { border-bottom: 1px solid var(--rule); }
 .field-list a { display: grid; grid-template-columns: 4em minmax(0, 1fr) minmax(0, 1.2fr); gap: 8px 24px; padding: 22px 0; text-decoration: none; align-items: baseline; }
