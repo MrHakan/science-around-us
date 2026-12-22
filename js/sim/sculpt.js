@@ -12,6 +12,7 @@ import * as THREE from '../vendor/three.js';
 
 const kept = new Map();
 
+const len3 = (x, y, z) => Math.sqrt(x * x + y * y + z * z); // much faster than Math.hypot
 const smin = (a, b, k) => { if (k <= 0) return Math.min(a, b); const h = Math.max(k - Math.abs(a - b), 0) / k; return Math.min(a, b) - h * h * k * 0.25; };
 
 /** One piece of clay: its box and the distance from a point to its surface. */
@@ -19,10 +20,10 @@ export function solid(part) {
   if (part.limb) {
     const [a, b] = part.limb, [ra, rb] = Array.isArray(part.r) ? part.r : [part.r, part.r];
     const dx = b[0] - a[0], dy = b[1] - a[1], dz = b[2] - a[2], len2 = dx * dx + dy * dy + dz * dz || 1e-9, flat = part.flat || [1, 1, 1];
-    const big = Math.max(ra, rb);
+    const big = Math.max(ra, rb) * Math.max(1, ...flat);
     return {
       lo: a.map((v, i) => Math.min(v, b[i]) - big), hi: a.map((v, i) => Math.max(v, b[i]) + big),
-      at(x, y, z) { const px = x - a[0], py = y - a[1], pz = z - a[2], t = Math.max(0, Math.min(1, (px * dx + py * dy + pz * dz) / len2)); return Math.hypot((px - dx * t) / flat[0], (py - dy * t) / flat[1], (pz - dz * t) / flat[2]) - (ra + (rb - ra) * t); },
+      at(x, y, z) { const px = x - a[0], py = y - a[1], pz = z - a[2], t = Math.max(0, Math.min(1, (px * dx + py * dy + pz * dz) / len2)); return len3((px - dx * t) / flat[0], (py - dy * t) / flat[1], (pz - dz * t) / flat[2]) - (ra + (rb - ra) * t); },
     };
   }
   const c = part.ball, r = Array.isArray(part.r) ? part.r : [part.r, part.r, part.r], big = Math.max(...r), small = Math.min(...r);
@@ -32,8 +33,8 @@ export function solid(part) {
     at(x, y, z) {
       let px = x - c[0], py = y - c[1], pz = z - c[2];
       if (m) { const qx = m[0] * px + m[4] * py + m[8] * pz, qy = m[1] * px + m[5] * py + m[9] * pz, qz = m[2] * px + m[6] * py + m[10] * pz; px = qx; py = qy; pz = qz; }
-      if (big === small) return Math.hypot(px, py, pz) - big;
-      const k0 = Math.hypot(px / r[0], py / r[1], pz / r[2]), k1 = Math.hypot(px / (r[0] * r[0]), py / (r[1] * r[1]), pz / (r[2] * r[2]));
+      if (big === small) return len3(px, py, pz) - big;
+      const k0 = len3(px / r[0], py / r[1], pz / r[2]), k1 = len3(px / (r[0] * r[0]), py / (r[1] * r[1]), pz / (r[2] * r[2]));
       return k1 < 1e-9 ? -small : (k0 * (k0 - 1)) / k1;
     },
   };
@@ -42,7 +43,17 @@ export function solid(part) {
 /** Distance from any point to the skin of the whole clay (negative inside). */
 export function fieldOf(parts, melt = 0.08) {
   const solids = parts.map((p) => ({ ...solid(p), p, k: p.melt ?? melt }));
-  return (x, y, z) => { let d = 1e3; for (const s of solids) { const e = s.at(x, y, z); d = s.p.cut ? -smin(-d, e, s.k) : smin(d, e, s.k); } return d; };
+  // A piece whose box is too far away to touch the skin found so far cannot change it: skip its arithmetic.
+  for (const s of solids) s.mid = s.lo.map((v, i) => (v + s.hi[i]) / 2), s.half = s.hi.map((v, i) => (v - s.lo[i]) / 2);
+  return (x, y, z) => {
+    let d = 1e3;
+    for (const s of solids) {
+      const near = s.p.cut ? s.k - d : d + s.k, bx = Math.abs(x - s.mid[0]) - s.half[0], by = Math.abs(y - s.mid[1]) - s.half[1], bz = Math.abs(z - s.mid[2]) - s.half[2];
+      if (bx > near || by > near || bz > near) continue;
+      const e = s.at(x, y, z); d = s.p.cut ? -smin(-d, e, s.k) : smin(d, e, s.k);
+    }
+    return d;
+  };
 }
 
 /** Geometry with normals and a colour per corner (0 … n: which part's colour, blended). */

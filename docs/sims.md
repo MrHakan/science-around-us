@@ -156,7 +156,11 @@ users), `s.onClick(object, fn)`.
 
 **Ready-made models** in `js/sim/props.js`, called as `person(s, { h })`: person hand bird fish tree leaf house tower cloud ship sailboat car plane rocket
 table vessel cup pot flame thermometer battery bulb barMagnet compass coil sun globe moon starfield molecule dna virus bacterium
-bloodCell chromosome water. Read the comment above each one for its methods (`flame.flicker(t)`, `vessel.level(v)`,
+bloodCell chromosome water.
+Vehicles, buildings, machines: truck train bicycle road tanker submarine satellite crane bridge dam windTurbine lamp chair bed fridge washingMachine.
+From the lab: stand burner gasBottle balloon balance beamBalance weight dynamometer syringe gasSyringe pipette burette funnel petriDish
+testTubeRack meter multimeter switchKey resistor led motor transformer speaker phone lens prism mirror magnifier microscope telescope
+springCoil pulley gear pendulumBob. Look at any of them with `npm run props`. Read the comment above each one for its methods (`flame.flicker(t)`, `vessel.level(v)`,
 `globe.at(lat, lon)`, `person.walk(t)`, …). Build missing models inside the simulation file; do not change shared files.
 
 `s.THREE` is the full three.js namespace (r188, WebGPU build) and `s.TSL` its shading language. Do not use
