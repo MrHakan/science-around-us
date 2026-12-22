@@ -91,7 +91,7 @@ export default {
     vatAt: { title: 'The vat', text: 'Water, indigo, something alkaline and a reducing agent. The front of the tub is cut away.' },
     dyeAt: { title: 'Enlarged', text: 'One cotton fibre and molecules of indigo. Red pairs are oxygen from the air, small blue balls are electrons.' },
     jeansAt: { title: 'A pair of jeans', text: 'Only the yarns that run lengthwise are dyed. The crosswise ones stay white, so the inside is pale.' },
-    yarnAt: { title: 'One yarn, cut', text: 'A few hundred cotton fibres twisted together. In reality the yarn is about half a millimetre thick.' },
+    yarnAt: { title: 'One yarn, cut', text: 'A few hundred cotton fibres twisted together. In reality the yarn is less than half a millimetre thick.' },
     shirtAt: { title: 'Tomato sauce', text: 'Its red dye is lycopene, a carotene chain with open ends. It likes fat and cotton, not water.' },
     bottleAt: { title: 'Never mix it', text: 'Bleach with vinegar, limescale remover or an ammonia cleaner gives off poisonous gases. Use it alone, with gloves and an open window.' },
     lensAt: { title: 'On the fibre', text: 'Orange: whole dye molecules on cotton. Green and red pairs: the bleach, one chlorine and one oxygen atom.' },

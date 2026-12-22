@@ -86,7 +86,7 @@ export default {
 function open(s) {
   const { p } = s, root = s.add(s.group()), rand = s.rng(6);
   const W = 9, D = 5, DEEP = 3.2, MAIN = s.low ? 16 : 24, N = MAIN + (s.low ? 6 : 10), SHIP = 80;
-  const sea = water(s, { w: W, d: D, h: DEEP, nx: s.low ? 64 : 96, nz: s.low ? 18 : 28, opacity: 0.6 }); sea.position.x = 0.4; root.add(sea);
+  const NX = s.low ? 64 : 96, NZ = s.low ? 18 : 28, sea = water(s, { w: W, d: D, h: DEEP, nx: NX, nz: NZ, opacity: 0.6 }); sea.position.x = 0.4; root.add(sea);
   // A pier at sea level carries things of known size. M is metres per scene unit; it follows the waves.
   root.add(s.box(1.42, DEEP - 0.12, D - 0.06, '#a39a8b', { at: [-4.88, -DEEP / 2 - 0.06, 0], tex: 'stone', texSize: 1.3, r: 0 }), s.box(1.5, 0.16, D, 'concrete', { at: [-4.87, -0.05, 0], r: 0.03, texSize: 1.6 }), s.box(1.44, 0.3, D - 0.03, '#6f7a5c', { at: [-4.87, -0.34, 0], tex: 'stone', texSize: 0.9, r: 0 })); // a quay of stone with weed along the waterline
   for (const z of [-2.05, -0.7, 0.3, 2.05]) root.add(s.lathe([[0.05, 0], [0.036, 0.03], [0.034, 0.08], [0.056, 0.1], [0.05, 0.125], [0, 0.13]], 'iron', { at: [-4.22, 0.03, z], seg: 20 })); for (let i = 0; i < 6; i++) root.add(s.box(1.5, 0.002, 0.012, '#8b867b', { at: [-4.87, 0.031, -2 + i * 0.8], cast: false }));
@@ -104,6 +104,15 @@ function open(s) {
   s.label('28 m', on(() => block.visible && [-4.8, 0.03 + 28 / M, 0.9]), { side: 'top' }); s.label('wind', on(() => gusts[1].visible && [gusts[1].position.x, 1.55, -0.4]), { side: 'top', tone: 'cold' });
   // Sum of the wave trains at a point; also the shift of water at depth y (circles that shrink downwards).
   const eta = (x, z) => { let y = 0; for (const c of comp) { const f = c.k * (x + W / 2) + c.kz * z - c.w * time; y += c.A * Math.cos(f) + c.B * Math.sin(f); } y *= boost; return (y + (0.18 * y * Math.abs(y)) / (st.H * boost + 0.01) * (y > 0 ? 1 : 0.6)) / M; };
+  // The same sum on the whole net of the surface: sines of x and of z are worked out once each and then combined, which is twenty times faster.
+  const field = new Float32Array((NX + 1) * (NZ + 1)), CA = new Float32Array(N * (NX + 1)), SA = new Float32Array(N * (NX + 1)), sweep = () => {
+    comp.forEach((c, n) => { for (let i = 0; i <= NX; i++) { const a = (c.k * W * i) / NX - c.w * time; CA[n * (NX + 1) + i] = Math.cos(a); SA[n * (NX + 1) + i] = Math.sin(a); } });
+    for (let j = 0; j <= NZ; j++) {
+      const row = j * (NX + 1); for (let i = 0; i <= NX; i++) field[row + i] = 0;
+      comp.forEach((c, n) => { const b = c.kz * D * (j / NZ - 0.5), C = Math.cos(b), S = Math.sin(b), P = c.A * C + c.B * S, Q = c.B * C - c.A * S, o = n * (NX + 1); if (P || Q) for (let i = 0; i <= NX; i++) field[row + i] += CA[o + i] * P + SA[o + i] * Q; });
+      for (let i = 0; i <= NX; i++) { const y = field[row + i] * boost; field[row + i] = (y + (0.18 * y * Math.abs(y)) / (st.H * boost + 0.01) * (y > 0 ? 1 : 0.6)) / M; }
+    }
+  };
   const move = (x, y, z) => { let dx = 0, dy = 0; for (const c of comp) { const f = c.k * (x + W / 2) + c.kz * z - c.w * time, e = Math.exp(c.k * y); dx -= (c.A * Math.sin(f) - c.B * Math.cos(f)) * e; dy += (c.A * Math.cos(f) + c.B * Math.sin(f)) * e; } return [(dx * boost) / M, (dy * boost) / M]; };
   s.anchor('crest', on(() => { let best = [-9, 0]; for (let i = 0; i < 20; i++) { const x = -1 + i * 0.12, y = eta(x, 1.6); if (y > best[0]) best = [y, x]; } return [best[1] + 0.4, best[0] + 0.02, 1.6]; }));
   s.anchor('white', on(() => horse)); s.anchor('deep', on(() => [2.6, -DEEP * 0.75, D / 2])); s.anchor('tower', on(() => (block.visible ? [-4.8, 0.03 + 20 / M, 1.15] : [-4.4, 0.3, 1.6]))); s.anchor('wind', on(() => [gusts[2].position.x, 1.5, 0.4]));
@@ -135,7 +144,7 @@ function open(s) {
     update(dt, t) {
       time += dt * (M > 16 ? 1.6 : 1); // large waves are shown a little faster than life
       if (pull > 0) { pull -= dt / 1.6; for (const c of comp) if (c.to) { const k = Math.min(1, dt * 2.2); c.A += (c.to[0] - c.A) * k; c.B += (c.to[1] - c.B) * k; } }
-      sea.set(eta);
+      sweep(); sea.set((x, z) => field[Math.round((z / D + 0.5) * NZ) * (NX + 1) + Math.round((x / W + 0.5) * NX)]);
       const float = (o, x, z, half) => { const a = eta(x - half, z), b = eta(x + half, z), [dx] = move(x, 0, z); o.position.set(x + 0.4 + dx, (a + b + eta(x, z)) / 3, z); o.rotation.z = Math.atan2(b - a, 2 * half) * 0.9; o.rotation.x = Math.atan2(eta(x, z - 0.2) - eta(x, z + 0.2), 0.4) * 0.5; };
       float(boat, 2, 0.2, (SHIP / 2 / M) * 0.7); float(yacht, 0.7, 0.4, (5 / M) * 0.8);
       // White horses: crests that spill once the wind is a fresh breeze or more.
@@ -144,7 +153,7 @@ function open(s) {
       spots.forEach(([x, z, k], i) => {
         const y = eta(x, z), top = (y * M) / st.H, q = k * clamp((top - 0.18) * 6, 0, 1);
         if (white > 0 && i / 190 < white && q > 0) flecks.turn(i, x + 0.4, y + 0.01, z, [q * 0.8, 0.35, q * 1.8], flat); else flecks.hide(i);
-        if (q * white > peak && z > 0.3) { peak = q * white; horse = [x + 0.4, y + 0.02, z]; }
+        if (q * white > peak && z > 0.3 && Math.abs(x) < 3.2) { peak = q * white; horse = [x + 0.4, y + 0.02, z]; }
       });
       flecks.done();
       const spot = (i) => [[-2.4, -0.2, 2][i % 3], -0.12 - Math.floor(i / 3) * 0.26];
@@ -213,7 +222,7 @@ function beach(s) {
         g.setXYZ(m, X, y, z);
         const f = w.b ? clamp(w.s * 1.6 - 0.25, 0, 1) : clamp((w.dx || 0) * 1.4, 0, 0.7);
         (x > SHORE ? mix.copy(pale).lerp(white, 0.55) : mix.copy(wet).lerp(pale, clamp(1 + bed(x) / 1.6, 0, 0.8) * 0.6).lerp(white, f)).toArray(col.array, m * 3);
-        if (j === NZ) { wall.set(i, X, Math.max(y, bed(X)), Math.min(y, bed(x)), z + 0.004, x); if (w.s && x > xb - 1.5 && x < xb + 1.5 && w.y > best) { best = w.y; crestX = x; } }
+        if (j === NZ) { wall.set(i, X, Math.max(y, bed(X)), bed(x), z + 0.004, x); if (w.s && x > xb - 1.5 && x < xb + 1.5 && w.y > best) { best = w.y; crestX = x; } }
       }
       g.needsUpdate = col.needsUpdate = true; wall.done(); top.geometry.computeVertexNormals();
       for (let i = 0; i < FOAM; i++) {
@@ -343,9 +352,9 @@ function puffPicture(THREE) {
     const H = new Float32Array(S * S); for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) { const X = (x / S) * 2 - 1, Y = (y / S) * 2 - 1; let h = 0; for (const [a, b, r] of balls) { const q = r * r - (X - a) ** 2 - (Y - b) ** 2; if (q > 0) h = Math.max(h, Math.sqrt(q) + 0.55 * Math.sqrt(Math.max(0, 0.75 - a * a - b * b)) - 0.2); } H[y * S + x] = h; }
     const at = (x, y) => H[clamp(y, 0, S - 1) * S + clamp(x, 0, S - 1)];
     for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
-      const gx = (at(x - 2, y) - at(x + 2, y)) * 9, gy = (at(x, y - 2) - at(x, y + 2)) * 9, l = 1 / Math.sqrt(gx * gx + gy * gy + 1), light = clamp(0.3 + 0.62 * (-0.42 * gx + 0.72 * gy + 0.55) * l, 0, 1);
+      const gx = (at(x - 3, y) - at(x + 3, y)) * 4.2, gy = (at(x, y - 3) - at(x, y + 3)) * 4.2, l = 1 / Math.sqrt(gx * gx + gy * gy + 1), light = clamp(0.3 + 0.62 * (-0.42 * gx + 0.72 * gy + 0.55) * l, 0, 1);
       let a = 0; for (let j = -4; j <= 4; j += 2) for (let i = -4; i <= 4; i += 2) a += at(x + i, y + j); a = clamp((a / 25) * 2.1, 0, 1); const r = Math.hypot((x / S) * 2 - 1, (y / S) * 2 - 1), o = (((v >> 1) * S + y) * W + (v & 1) * S + x) * 4;
-      data[o] = data[o + 1] = data[o + 2] = light * 255; data[o + 3] = 255 * a * clamp((0.98 - r) * 4, 0, 1);
+      data[o] = data[o + 1] = data[o + 2] = light * 255; data[o + 3] = 255 * a * clamp((0.98 - r) * 2.4, 0, 1);
     }
   }
   heads = new THREE.DataTexture(data, W, W, THREE.RGBAFormat); heads.minFilter = heads.magFilter = THREE.LinearFilter; heads.needsUpdate = true; return heads;

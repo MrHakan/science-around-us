@@ -40,7 +40,7 @@ export default {
 
   build(s) {
     const { p } = s;
-    s.ground(-0.01);
+    s.ground(-0.16);
     const scenes = { coffee: coffee(s), box: gasBox(s), egg: egg(s), protein: protein(s) };
     const need = (m) => { if (p.mode !== m) s.set('mode', m); };
     return {
@@ -52,6 +52,21 @@ export default {
   },
 };
 
+/** Joins all parts of a group that never move against each other into one mesh per material. */
+function weld({ THREE }, g) {
+  const sets = new Map(), own = new THREE.Matrix4(); g.updateMatrixWorld(true); own.copy(g.matrixWorld).invert();
+  g.traverse((m) => {
+    if (!m.isMesh) return;
+    const key = [m.material.uuid, m.castShadow, m.receiveShadow, m.renderOrder].join(), at = own.clone().multiply(m.matrixWorld), q = m.geometry.clone().applyMatrix4(at); q.deleteAttribute('uv');
+    if (!q.index) q.setIndex(Array.from({ length: q.attributes.position.count }, (_, i) => i));
+    if (at.determinant() < 0) { const a = q.index.array; for (let k = 0; k < a.length; k += 3) [a[k], a[k + 1]] = [a[k + 1], a[k]]; }
+    if (!sets.has(key)) sets.set(key, [m, []]); sets.get(key)[1].push(q);
+  });
+  g.clear(); for (const [m, list] of sets.values()) { const one = new THREE.Mesh(list.length > 1 ? THREE.mergeGeometries(list) : list[0], m.material); one.castShadow = m.castShadow; one.receiveShadow = m.receiveShadow; one.renderOrder = m.renderOrder; g.add(one); }
+  return g;
+}
+/** A smooth turned profile through a few points [radius, y]. */
+const smooth = ({ THREE }, pts, n = 6) => new THREE.CatmullRomCurve3(pts.map(([x, y]) => new THREE.Vector3(x, y, 0)), false, 'centripetal').getPoints((pts.length - 1) * n).map((v) => [Math.max(0, v.x), v.y]);
 // ---------- 1. packets of energy ----------
 
 // Balls sit on a grid of 15 × 9 × 7 places. Extra energy comes in equal packets, and each packet jumps to a
@@ -61,8 +76,9 @@ function coffee(s) {
   const id = (x, y, z) => x + NX * (y + NY * z), pos = [], mug = new Uint8Array(K);
   for (let z = 0; z < NZ; z++) for (let y = 0; y < NY; y++) for (let x = 0; x < NX; x++) { const i = id(x, y, z); if (Math.hypot(x - 7, z - 3) < 2.4 && y < 5) mug[i] = 1; const j = mug[i] ? 0.03 : 0.12; pos[i] = [(x - 7) * D + rand.range(-j, j), 0.44 + y * D * 0.93 + rand.range(-j, j) * 0.7, (z - 3) * D + rand.range(-j, j)]; }
   const wet = pos.map((_, i) => i).filter((i) => mug[i]), dry = pos.map((_, i) => i).filter((i) => !mug[i]);
-  root.add(table(s, { w: 8.6, d: 4.4, h: 0.14, y: 0.12 }));
-  const R = 1.36, H = 2.62, cup = s.lathe([[0, 0.14], [R - 0.05, 0.14], [R, 0.2], [R, H], [R - 0.07, H], [R - 0.07, 0.24], [0, 0.22]], 'glass', { opacity: 0.3, rough: 0.15, cast: false }), ear = s.tube([[R - 0.02, 2.1, 0], [R + 0.55, 2.05, 0], [R + 0.62, 1.4, 0], [R + 0.4, 0.8, 0], [R - 0.02, 0.75, 0]], 0.09, 'glass', { opacity: 0.45, cast: false }); root.add(cup, ear, s.ring(R - 0.03, 0.04, 'glass', { at: [0, H, 0], rot: [Math.PI / 2, 0, 0], opacity: 0.7, cast: false }));
+  root.add(table(s, { w: 8.8, d: 4.6, h: 0.26, y: 0.12 }));
+  const R = 1.36, H = 2.62, cup = s.lathe(smooth(s, [[0, 0.13], [1.05, 0.13], [1.24, 0.17], [1.33, 0.3], [R, 0.6], [R, 2.3], [R + 0.01, H - 0.02], [R - 0.02, H + 0.02], [R - 0.06, H - 0.01], [R - 0.08, 2.3], [R - 0.08, 0.6], [1.22, 0.32], [1.0, 0.26], [0, 0.25]]), 'glass', { opacity: 0.26, rough: 0.08, cast: false, seg: 90 });
+  const ear = s.loft([{ at: [R - 0.04, 2.2, 0], r: [0.09, 0.17] }, { at: [R + 0.35, 2.24, 0], r: [0.075, 0.12] }, { at: [R + 0.66, 1.95, 0], r: [0.075, 0.12] }, { at: [R + 0.7, 1.4, 0], r: [0.075, 0.12] }, { at: [R + 0.5, 0.9, 0], r: [0.075, 0.12] }, { at: [R - 0.04, 0.66, 0], r: [0.09, 0.17] }], 'glass', { opacity: 0.4, rough: 0.08, cast: false, steps: 12 }); root.add(cup, ear, s.ring(R - 0.025, 0.035, 'glass', { at: [0, H, 0], rot: [Math.PI / 2, 0, 0], opacity: 0.7, cast: false }));
   const balls = s.many('ball', K, 'white', { r: 0.12, cast: false }); root.add(balls.mesh); const wob = pos.map(() => rand() * 40);
   const M = wet.length * N0, at = new Int32Array(M), full = new Int32Array(K), path = [], rope = s.rope(26, 'ink', { r: 0.028 }); root.add(rope.bodies.mesh, rope.joints.mesh);
   const cols = ['bone', 'yellow', 'orange', 'hot'].map((c) => s.tone(c)), step = [1, -1, NX, -NX, NX * NY, -NX * NY];
@@ -97,8 +113,11 @@ function coffee(s) {
 
 function gasBox(s) {
   const { p } = s, root = s.add(s.group()), rand = s.rng(14), W = 3.3, H = 3.2, Z = 1.3, N = 200;
-  const edge = (a, b) => root.add(s.tube([a, b], 0.035, 'darkwood', { cast: false })); for (const y of [0.1, H]) { for (const z of [-Z, Z]) edge([-W, y, z], [W, y, z]); for (const x of [-W, W]) edge([x, y, -Z], [x, y, Z]); } for (const x of [-W, W]) for (const z of [-Z, Z]) edge([x, 0.1, z], [x, H, z]);
-  root.add(s.box(2 * W, 0.06, 2 * Z, 'panel', { at: [0, 0.06, 0] })); const mid = s.box(0.05, H - 0.1, 2 * Z, 'glass', { at: [0, H / 2 + 0.05, 0], opacity: 0.45, cast: false }), dash = s.tube([[0, 0.12, Z], [0, H, Z]], 0.018, 'muted', { cast: false }); root.add(mid, dash);
+  // Glass box on a wooden base, its panes held by brass bars with a knob at every corner. 
+  const bars = s.group(s.box(2 * W + 0.5, 0.16, 2 * Z + 0.5, 'darkwood', { at: [0, 0.01, 0] }), s.box(2 * W + 0.02, 0.03, 2 * Z + 0.02, 'white', { at: [0, 0.095, 0], r: 0 })), rod = { cast: false, seg: 16 };
+  for (const z of [-Z, Z]) bars.add(s.cyl(0.035, 2 * W, 'gold', { rot: [0, 0, Math.PI / 2], at: [0, H, z], ...rod })); for (const x of [-W, W]) { bars.add(s.cyl(0.035, 2 * Z, 'gold', { rot: [Math.PI / 2, 0, 0], at: [x, H, 0], ...rod })); for (const z of [-Z, Z]) bars.add(s.cyl(0.035, H - 0.08, 'gold', { at: [x, H / 2 + 0.04, z], ...rod }), s.ball(0.07, 'gold', { at: [x, H + 0.01, z], seg: 18, cast: false })); }
+  root.add(weld(s, bars), s.box(2 * W, H - 0.1, 2 * Z, 'glass', { at: [0, H / 2 + 0.05, 0], opacity: 0.08, cast: false, receive: false, r: 0 }), table(s, { w: 9, d: 5, h: 0.12, y: -0.07 }));
+  const mid = s.box(0.05, H - 0.1, 2 * Z, 'glass', { at: [0, H / 2 + 0.05, 0], opacity: 0.5, cast: false }), dash = s.tube([[0, 0.12, Z], [0, H, Z]], 0.018, 'muted', { cast: false }); root.add(mid, dash);
   const balls = s.many('ball', N, 'accent', { r: 0.1 }); root.add(balls.mesh); const Q = Array.from({ length: N }, () => ({ x: 0, y: 0, z: 0, u: 0, v: 0, w: 0 }));
   const lab = [-1, 1].map((k) => s.label('', () => root.visible && [k * W * 0.55, H + 0.1, 0], { side: 'top' }));
   s.anchor('left', () => root.visible && [-1.9, 1.7, 0.9]); s.anchor('right', () => root.visible && [1.9, 1.7, 0.9]); s.anchor('middle', () => root.visible && [0, 2.4, Z]);
@@ -131,15 +150,18 @@ function gasBox(s) {
 // backwards would unmix the egg, if it were not for the small random jiggles added in between.
 function egg(s) {
   const { p } = s, root = s.add(s.group()), rand = s.rng(31), R = 2.5, N = s.low ? 700 : 1100, W = 1.42, Y = 0.72;
-  root.add(s.lathe([[0, 0.12], [1.1, 0.12], [1.2, 0], [1.35, 0], [1.4, 0.14], [2.5, 0.55], [2.95, 1.3], [3.05, 1.32], [3.02, 1.22], [2.62, 0.5], [2.4, 0.42], [1.3, 0.2], [0, 0.2]], 'sky', { rough: 0.35 }), s.cyl(2.72, 0.22, 'foam', { at: [0, Y - 0.2, 0], opacity: 0.75, cast: false }));
+  const bowl = smooth(s, [[1.12, 0.12], [1.2, 0], [1.42, 0], [1.5, 0.13], [2.2, 0.36], [2.75, 0.86], [2.98, 1.3], [3.07, 1.38], [3.1, 1.32], [2.98, 0.95], [2.55, 0.45], [1.8, 0.24], [0, 0.18]]);
+  root.add(s.lathe(bowl, 'sky', { rough: 0.2, seg: 110 }), s.lathe([[3.055, 1.375], [3.085, 1.395], [3.11, 1.36], [3.095, 1.3]], 'accent', { rough: 0.2, seg: 110 }), s.cyl(2.72, 0.22, 'foam', { at: [0, Y - 0.2, 0], opacity: 0.75, cast: false }), table(s, { w: 11.4, d: 8.4, h: 0.15 }), s.box(8.4, 0.03, 7.2, '#c8b9a0', { tex: 'fabric', texSize: 0.8, r: 0.014, at: [0, 0.012, 0] }));
+  // The broken shell: two halves with a jagged edge, white inside.
+  const shell = (x, z, rot, seed) => { const { THREE } = s, r = s.rng(seed), cut = Array.from({ length: 26 }, () => r.range(-0.1, 0.1)), mk = (k, name) => { const g = new THREE.SphereGeometry(0.62 * k, 52, 18, 0, TAU, Math.PI * 0.48, Math.PI * 0.52), P = g.attributes.position; for (let i = 0; i < P.count; i++) { const a = ((Math.atan2(P.getZ(i), P.getX(i)) / TAU + 1) % 1) * 26, u = 1 + P.getY(i) / (0.62 * k), e = cut[Math.floor(a) % 26] * (1 - (a % 1)) + cut[(Math.floor(a) + 1) % 26] * (a % 1); P.setY(i, P.getY(i) * 1.2 + (u > 0.75 ? e * (u - 0.75) * 4 : 0)); } g.computeVertexNormals(); return s.mesh(g, name, { side: 'double', rough: 0.55 }); }; const g = s.group(mk(1, '#d9a27a'), mk(0.965, 'white')); g.position.set(x, 0.76, z); g.rotation.set(...rot); root.add(g); }; shell(-3.2, 2.25, [0.55, 0, 0.5], 3); shell(-2.35, 3.05, [0.2, 0.6, -0.75], 8);
   const balls = s.many('ball', N, 'white', { r: 0.105, cast: false }); root.add(balls.mesh);
   const Q = Array.from({ length: N }, (_, i) => { const r = R * Math.sqrt((i + 0.5) / N), a = i * 2.39996, y = Math.hypot(r * Math.cos(a) - 0.45, r * Math.sin(a) - 0.2) < 0.95; return { x0: r * Math.cos(a), z0: r * Math.sin(a), x: 0, z: 0, yolk: y, h: rand() }; });
-  const whisk = s.group(s.cyl(0.075, 1.7, 'steel', { at: [0, 2.1, 0] }), s.cyl(0.1, 0.5, 'darkwood', { at: [0, 3, 0] })); for (let i = 0; i < 4; i++) { const w = s.tube([[0, 1.35, 0], [0.33, 0.85, 0], [0.26, 0.3, 0], [0, 0.12, 0], [-0.26, 0.3, 0], [-0.33, 0.85, 0], [0, 1.35, 0]], 0.022, 'steel', { seg: 40 }); w.rotation.y = (i * Math.PI) / 4; whisk.add(w); } whisk.position.y = Y - 0.35; whisk.rotation.z = -0.12; root.add(whisk);
+  const whisk = s.group(s.lathe(smooth(s, [[0, 1.3], [0.06, 1.31], [0.085, 1.4], [0.075, 1.7], [0.1, 2.0], [0.115, 2.5], [0.1, 3.0], [0.075, 3.12], [0, 3.14]]), 'steel', { rough: 0.24, seg: 28 }), s.ring(0.07, 0.016, 'steel', { at: [0, 3.2, 0], seg: 28 })); for (let i = 0; i < 5; i++) { const w = s.tube([[0.03, 1.35, 0], [0.14, 1.15, 0], [0.34, 0.75, 0], [0.33, 0.38, 0], [0.18, 0.15, 0], [0, 0.1, 0], [-0.18, 0.15, 0], [-0.33, 0.38, 0], [-0.34, 0.75, 0], [-0.14, 1.15, 0], [-0.03, 1.35, 0]], 0.017, 'steel', { seg: 80, rough: 0.24 }); w.rotation.y = (i * Math.PI) / 5; whisk.add(w); } weld(s, whisk); whisk.position.y = Y - 0.35; whisk.rotation.z = -0.12; root.add(whisk);
   const yolk = s.tone('orange'), white = s.tone('white'), dome = s.tone('yellow'); let k = 0, dir = 0, goal = 0, acc = 0, clock = 0, hist = [], mix = 0, m0 = 0.15, idle = 0, phase = 'fresh';
   const spin = (i, d) => { const a = i * 0.043, cx = 1.05 * Math.cos(a), cz = 1.05 * Math.sin(a); for (const q of Q) { const x = q.x - cx, z = q.z - cz, r2 = (x * x + z * z) / (W * W); if (r2 < 1) { const f = d * 0.3 * (1 - r2) ** 2, c = Math.cos(f), n = Math.sin(f); q.x = cx + x * c - z * n; q.z = cz + x * n + z * c; } } };
   // How mixed: compare yolk and white in small patches. 0 = separate, 100 % = evenly spread.
   const cells = new Float32Array(200), all = new Float32Array(200), share = Q.filter((q) => q.yolk).length / N; const measure = () => { cells.fill(0); all.fill(0); for (const q of Q) { const i = Math.floor((q.x + 2.8) / 0.4) + 14 * Math.floor((q.z + 2.8) / 0.4); all[i] += 1; if (q.yolk) cells[i] += 1; } let v = 0, n = 0, noise = 0; for (let i = 0; i < 200; i++) if (all[i] > 2) { v += (cells[i] / all[i] - share) ** 2 * all[i]; n += all[i]; noise += share * (1 - share); } return clamp(1 - Math.sqrt(Math.max(0, v / n - noise / n) / (share * (1 - share))), 0, 1); };
-  s.anchor('yolk', () => root.visible && [0.45, Y + 0.12, 0.35]); s.anchor('whisk', () => root.visible && [whisk.position.x, 1.35, whisk.position.z]); s.anchor('strip', () => root.visible && [-1.1, Y + 0.05, 0.9]);
+  s.anchor('yolk', () => root.visible && [0.45, Y + 0.3, 0.35]); s.anchor('whisk', () => root.visible && [whisk.position.x, 1.35, whisk.position.z]); s.anchor('strip', () => root.visible && [-1.1, Y + 0.05, 0.9]);
   return {
     root,
     start() { for (const q of Q) { q.x = q.x0; q.z = q.z0; } k = 0; goal = 0; dir = 0; hist = []; clock = 1; phase = 'fresh'; idle = 0; },
@@ -163,7 +185,7 @@ function egg(s) {
 // them; the sticky beads that were hidden inside then bond to beads of other chains, and these bonds stay.
 function protein(s) {
   const { p } = s, root = s.add(s.group()), rand = s.rng(17), C = 9, B = 16, N = C * B, R0 = 0.2;
-  const balls = s.many('ball', N, 'violet', { r: 0.115 }), sticks = s.many('ball', N * 2, 'muted', { r: 0.05, cast: false }); root.add(balls.mesh, sticks.mesh, s.box(6.6, 0.06, 3, 'panel', { at: [0, 0.03, 0] })); const NW = 130, wet = s.many('ball', NW, 'sky', { r: 0.05, cast: false }); root.add(wet.mesh); const drops = Array.from({ length: NW }, () => [rand.range(-3.2, 3.2), rand.range(0.2, 3.6), rand.range(-1.3, 1.3)]);
+  const balls = s.many('ball', N, 'violet', { r: 0.115 }), sticks = s.many('ball', N * 2, 'muted', { r: 0.05, cast: false }); root.add(balls.mesh, sticks.mesh, s.box(6.9, 0.16, 3.3, '#d9d2c4', { tex: 'stone', texSize: 1.8, at: [0, -0.02, 0], r: 0.03 })); const NW = 130, wet = s.many('ball', NW, 'sky', { r: 0.05, cast: false }); root.add(wet.mesh); const drops = Array.from({ length: NW }, () => [rand.range(-3.2, 3.2), rand.range(0.2, 3.6), rand.range(-1.3, 1.3)]);
   const home = Array.from({ length: C }, (_, c) => [((c % 5) - 2) * 1.22 + (c > 4 ? 0.61 : 0), c > 4 ? 2.85 : 1.15, ((c * 0.37) % 1) * 1.2 - 0.6]), X = new Float32Array(N * 3), V = new Float32Array(N * 3), col = ['violet', 'teal', 'orange', 'blue', 'green', 'pink', 'gold', 'accent', 'red'].map((c) => s.tone(c)), sticky = (i) => i % B % 3 === 1;
   // Folded shape: a compact coil. All pairs closer than 0.46 in it are contacts.
   const shape = Array.from({ length: B }, (_, i) => { const a = i * 1.45, u = (i / (B - 1) - 0.5) * 1.7, r = 0.3 * Math.sqrt(1 - (u / 1.05) ** 2); return [r * Math.cos(a), u * 0.36, r * Math.sin(a)]; }), pairs = []; for (let i = 0; i < B; i++) for (let j = i + 2; j < B; j++) { const d = Math.hypot(...[0, 1, 2].map((k) => shape[i][k] - shape[j][k])); if (d < 0.46) pairs.push([i, j, d]); }

@@ -89,7 +89,7 @@ function air(s) {
   const { p, THREE } = s, root = s.add(s.group()), rand = s.rng(5), X = 3.7, Z = 1.8, TOP = 4.7;
   // A piece of the Earth: ice on the left (it grows with the brightness), meadows and woods, a beach and the sea.
   const hill = hills(s.rng(9)), shore = (z) => 2.1 + 0.3 * Math.sin(z * 1.3 + 0.6), flat = (x, z) => 0.4 + 0.1 * (hill(x * 0.9, z * 0.9, 3) - 0.5) + 0.22 * clamp(-z - 0.7, 0, 1) * hill(x * 0.8 + 6, z, 3) * clamp((shore(z) - x) * 1.2, 0, 1) - 0.3 * clamp((x - shore(z)) * 1.1 + 0.08, 0, 1);
-  let icy = 1; const sheet = (x, z) => clamp((-3.9 + icy + 0.5 * (hill(z * 1.4 + 2, 7, 2) - 0.5) - x) * 7, 0, 1), field = land(s, { w: 7.8, d: 4, nx: s.low ? 80 : 156, nz: s.low ? 42 : 80, grounds: [['grass', 0.8, 0.9, 'grass'], ['rock', 1.2, 1.2, 'rock'], ['snow', 0.9, 0.6, 'white'], ['sand', 0.9, 0.6, 'sand']], layers: [[(x, z) => 0.03 + 0.14 * sheet(x, z), '#6a5a48'], [(x, z) => 0.16 + 0.05 * hill(x * 1.3, z * 1.3), '#8a6b4c'], [9, '#8f887d']] });
+  let icy = 1; const sheet = (x, z) => clamp((-3.9 + icy + 0.5 * (hill(z * 1.4 + 2, 7, 2) - 0.5) - x) * 3.6, 0, 1), field = land(s, { w: 7.8, d: 4, nx: s.low ? 80 : 156, nz: s.low ? 42 : 80, grounds: [['grass', 0.8, 0.9, 'grass'], ['rock', 1.2, 1.2, 'rock'], ['snow', 0.9, 0.6, 'white'], ['sand', 0.9, 0.6, 'sand']], layers: [[(x, z) => 0.03 + 0.14 * sheet(x, z), '#6a5a48'], [(x, z) => 0.16 + 0.05 * hill(x * 1.3, z * 1.3), '#8a6b4c'], [9, '#8f887d']] });
   root.add(field, s.box(2.35, 0.3, 3.99, 'water', { r: 0, opacity: 0.8, cast: false, at: [2.72, 0.215, 0] }), edges(s, 7.8, TOP - 0.42, 4, 'faint', [0, (TOP + 0.42) / 2, 0]));
   const home = house(s, { w: 0.6, h: 0.4, d: 0.45 }); home.position.set(-0.4, flat(-0.4, 1.1) - 0.01, 1.1); root.add(home);
   for (const [x, z, h] of [[0.4, 1.3, 0.75], [0.8, -0.9, 0.9], [-1, -1.1, 0.8], [1.5, 0.6, 0.7], [-0.2, -0.4, 0.65], [1.2, 1.4, 0.6], [0.2, -1.6, 0.7], [1.4, -1.5, 0.8], [-0.6, -1.7, 0.6], [1.75, 1.1, 0.5]]) { const o = tree(s, { h, seed: x * 3, kind: x > 1 ? 'pine' : 'round' }); o.position.set(x, flat(x, z) - 0.02, z); root.add(o); }
@@ -116,7 +116,7 @@ function air(s) {
   s.anchor('sunlight', on(() => { const r = S.reduce((a, b) => (Math.abs(b.y - 4) < Math.abs(a.y - 4) ? b : a)); return [r.x, r.y, r.z]; })); s.anchor('infra', on(() => { const r = I.filter((k) => k.on && k.z > 0).sort((a, b) => Math.abs(a.y - 1.6) - Math.abs(b.y - 1.6))[0]; return r && [r.x, r.y, r.z]; }));
   return {
     root,
-    snow() { icy = 0.35 + ((p.bright - 20) / 20) * 2.1; field.set((x, z) => flat(x, z) + sheet(x, z) * (0.1 + 0.08 * hill(x * 2.2, z * 2.2, 3)), (x, z, y, up) => { const i = sheet(x, z) > 0.3 ? 1 : 0, b = (1 - i) * clamp((x - shore(z) + 0.28) * 7, 0, 1), r = (1 - i - b) * clamp((0.86 - up) * 5, 0, 1); return [1 - i - b - r, r, i, b]; }); },
+    snow() { icy = 0.35 + ((p.bright - 20) / 20) * 2.1; field.set((x, z) => flat(x, z) + sheet(x, z) * (0.1 + 0.08 * hill(x * 2.2, z * 2.2, 3)), (x, z, y, up) => { const i = clamp((sheet(x, z) - 0.12) * 2.4, 0, 1), b = (1 - i) * clamp((x - shore(z) + 0.28) * 7, 0, 1), r = (1 - i - b) * clamp((0.86 - up) * 5, 0, 1); return [1 - i - b - r, r, i, b]; }); },
     from(v) { T = v; deep = T - 0.55 * (v > T0); yr = 0; hist = [[0, T]]; clock = 1; },
     start() { const e = settle(p.co2, p.bright, p.gases); T = p.gases && p.co2 === 420 && p.bright === 30 ? 15 : e; deep = T - 0.55; yr = 0; hist = [[0, T]]; clock = 1; },
     update(dt) {
@@ -171,7 +171,7 @@ function parked(s) {
   root.add(s.box(8.8, 0.1, 4.7, '#6b6e72', { at: [0, 0.03, 0], rough: 0.9, tex: 'concrete', texSize: 1.3 }), s.box(8.8, 0.16, 0.14, 'concrete', { at: [0, 0.08, -2.4] }), s.box(8.8, 0.14, 1, 'grass', { at: [0, 0.07, -2.97] })); for (const z of [-1.95, 1.95]) root.add(s.box(7.4, 0.012, 0.09, '#efece2', { at: [-0.2, 0.084, z], rough: 0.8, cast: false })); root.add(s.box(0.09, 0.012, 3.99, '#efece2', { at: [3.55, 0.084, 0], rough: 0.8, cast: false }));
   // The near doors are left away so that we look inside; the side windows slide down with "Windows open".
   const own = (m) => { m.material = m.material.clone(); return m; }, shell = openCar(s, paint); root.add(shell, s.box(4, 0.08, 1.9, '#3a3d42', { at: [-0.25, 0.66, 0], tex: 'fabric', texSize: 0.6 }));
-  const dash = own(s.extrude([[1.05, 1.28], [1.0, 1.55], [1.1, 1.7], [1.5, 1.74], [1.75, 1.5], [1.6, 0.8], [1.35, 0.75]], 1.9, 'black', { bevel: 0.04, rough: 0.75 })), seats = []; root.add(dash);
+  const dash = own(s.extrude([[0.99, 1.22], [0.95, 1.46], [1.02, 1.58], [1.3, 1.62], [1.44, 1.48], [1.4, 0.8], [1.2, 0.75]], 1.9, 'black', { bevel: 0.04, rough: 0.75 })), seats = []; root.add(dash);
   for (const x of [-0.05, -1.42]) for (const z of [-0.47, 0.47]) { const o = seat(s, 0.82, '#5d6470'); o.position.set(x, 0.7, z); o.cloth.forEach((m) => seats.push(own(m))); root.add(o); }
   root.add(s.ring(0.25, 0.032, 'black', { at: [0.84, 1.52, -0.47], rot: [0, Math.PI / 2, 0.38] }), s.cyl(0.075, 0.05, 'black', { at: [0.86, 1.52, -0.47], rot: [0, 0, Math.PI / 2 + 0.38] }), s.cyl(0.03, 0.4, 'iron', { at: [1.03, 1.45, -0.47], rot: [0, 0, Math.PI / 2 + 0.38] })); for (const a of [0.5, 2.64, 4.71]) root.add(s.box(0.022, 0.23, 0.045, 'black', { at: [0.84 - Math.sin(a) * 0.045, 1.52 + Math.sin(a) * 0.125, -0.47 + Math.cos(a) * 0.125], rot: [Math.PI / 2 - a, 0, 0.38] }));
   const star = sun(s, { r: 0.42 }); star.position.set(3.4, 5, -1.4); root.add(star);
@@ -179,7 +179,7 @@ function parked(s) {
   // Sunlight aims at the dashboard and the seats; every ray that arrives leaves a red one that stays inside.
   const dart = new THREE.CapsuleGeometry(0.03, 0.22, 3, 8), NR = 30, rays = s.many(dart, NR, 'sun', { cast: false, plain: true }), infra = s.many(dart, NR, 'hot', { cast: false, plain: true }); root.add(rays.mesh, infra.mesh);
   const dir = new THREE.Vector3(-0.55, -0.83, 0.16).normalize(), UP = new THREE.Vector3(0, 1, 0), qs = new THREE.Quaternion().setFromUnitVectors(UP, dir), q = new THREE.Quaternion(), v = new THREE.Vector3();
-  const goals = [[1.35, 1.76], [1.18, 1.75], [0.1, 0.98], [0.25, 0.99], [-0.05, 0.97], [-1.3, 0.97]], R = Array.from({ length: NR }, (_, i) => ({ g: goals[i % goals.length], z: rand.range(-0.85, 0.85), u: rand() * 1.8, a: rand() * 6.28 }));
+  const goals = [[1.24, 1.68], [1.1, 1.67], [0.1, 0.98], [0.25, 0.99], [-0.05, 0.97], [-1.3, 0.97]], R = Array.from({ length: NR }, (_, i) => ({ g: goals[i % goals.length], z: rand.range(-0.85, 0.85), u: rand() * 1.8, a: rand() * 6.28 }));
   // Air inside: grains that heat up, rise and go round; an open window lets some of them out.
   const NA = 130, air = s.many('ball', NA, 'sky', { r: 0.045, cast: false }); root.add(air.mesh);
   const A = Array.from({ length: NA }, () => ({ x: rand.range(-1.8, 1.2), y: rand.range(1, 2.25), z: rand.range(-0.9, 0.9), k: rand.range(0.6, 1.3), s: rand() * 6.3, out: 0 }));
@@ -188,7 +188,7 @@ function parked(s) {
   let clock = 1, T = 28, low = -1;
   const on = (f) => () => root.visible && f();
   const lIn = s.label('', on(() => [-0.62, 2.62, 0.9]), { side: 'top', tone: 'hot', priority: 3 }), lOut = s.label('', on(() => [-3.7, 1.62, 1.5]), { side: 'top', tone: 'cold' }), lDash = s.label('', on(() => [1.5, 1.78, 0.75]), { side: 'right', tone: 'hot' });
-  s.anchor('dash', on(() => [1.25, 1.75, 0.5])); s.anchor('glass', on(() => [0.9, 2.05, 0.6])); s.anchor('air', on(() => [-0.9, 2.05, 0.6])); s.anchor('seat', on(() => [-0.05, 1.0, 0.75])); s.anchor('gap', on(() => p.open > 0 && [0.2, 2.24 - (p.open / 100) * 0.4, 1])); s.anchor('rays', on(() => !p.shade && [1.95, 2.55, 0.1]));
+  s.anchor('dash', on(() => [1.12, 1.66, 0.5])); s.anchor('glass', on(() => [0.9, 2.05, 0.6])); s.anchor('air', on(() => [-0.9, 2.05, 0.6])); s.anchor('seat', on(() => [-0.05, 1.0, 0.75])); s.anchor('gap', on(() => p.open > 0 && [0.2, 2.24 - (p.open / 100) * 0.4, 1])); s.anchor('rays', on(() => !p.shade && [1.95, 2.55, 0.1]));
   const surface = () => T + (p.shade ? 4 : 23) * (1 - Math.exp(-p.minutes / 12));
   return {
     root,
@@ -203,7 +203,7 @@ function parked(s) {
         if (r.u < 1) rays.turn(i, r.g[0] - dir.x * back, r.g[1] - dir.y * back, r.z - dir.z * back, 1, qs); else rays.hide(i);
         // Infrared light runs from the hot surface to the glass or the roof and is taken up there.
         const w = clamp(r.u - 1, 0, 1) * 1.15; v.set(Math.cos(r.a) * 0.75, 0.9, Math.sin(r.a) * 0.5).normalize();
-        const y = r.g[1] + v.y * w; if (r.u >= 1 && y < 2.28 && p.minutes > 1) infra.turn(i, clamp(r.g[0] + v.x * w, -1.7, 1.2), y, clamp(r.z + v.z * w, -0.9, 0.9), 1, q.setFromUnitVectors(UP, v)); else infra.hide(i);
+        const y = r.g[1] + v.y * w; if (r.u >= 1 && y < 2.28 && p.minutes > 1) infra.turn(i, clamp(r.g[0] + v.x * w, -1.7, Math.min(1.2, 1.2 - (y - 1.75) * 1.5)), y, clamp(r.z + v.z * w, -0.9, 0.9), 1, q.setFromUnitVectors(UP, v)); else infra.hide(i);
       }); rays.done(); infra.done();
       const c = shadeOf(T).clone();
       A.forEach((a, i) => {
@@ -315,7 +315,7 @@ function openCar(s, paint, opacity = 1) {
   g.windows = [];
   for (const { m, q, P, n, is, mid } of parts) {
     const keep = [], glass = { 1: [], '-1': [], 0: [] }; let painted = false;
-    for (let i = 0; i < n; i++) { const c = mid(i); painted ||= is(i, coat); if (is(i, dark)) glass[upright(P, i) ? Math.sign(c[2]) : 0].push(i); else if (!panes.has(key(...c)) && !(door(c) && upright(P, i))) keep.push(i); }
+    for (let i = 0; i < n; i++) { const c = mid(i); painted ||= is(i, coat); if (is(i, dark)) glass[upright(P, i) ? Math.sign(c[2]) : 0].push(i); else if (!panes.has(key(...c)) && !(door(c) && (c[1] < 0.6 || upright(P, i)))) keep.push(i); }
     for (const side of [1, -1, 0]) if (glass[side].length) { const mesh = s.mesh(pick(q, glass[side]), 'glass', { opacity: 0.2, side: 'double', cast: false }); g.body.add(mesh); if (side) g.windows.push({ mesh, side, all: mesh.geometry.attributes.position.array.slice() }); }
     m.geometry = pick(q, keep); m.material = m.material.clone(); m.material.side = THREE.DoubleSide; if (painted && opacity < 1) { m.material.transparent = true; m.material.opacity = opacity; m.castShadow = false; }
   }

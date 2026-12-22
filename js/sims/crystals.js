@@ -2,7 +2,7 @@
 // diffuses and freezes, with the habit (plate or column) set by temperature. Ice close up and salt:
 // particles settle on a lattice, most easily where they touch the most neighbours (terrace–step–kink).
 import { fmt, clamp, plot, label } from '../kit.js';
-import { ATOM } from '../sim/props.js';
+import { ATOM, table } from '../sim/props.js';
 
 const smooth = (x) => { const k = clamp(x, 0, 1); return k * k * (3 - 2 * k); }, hexes = [[1, 0], [0, 1], [-1, 1], [-1, 0], [0, -1], [1, -1]];
 // How column-like the crystal grows at each temperature, after the snow crystal chart of Nakaya and Libbrecht.
@@ -130,7 +130,7 @@ function ice(s) {
 
 function salt(s) {
   const { p } = s, root = s.add(s.group()), rand = s.rng(9), n = 13, mid = 6, u = 0.265, FULL = 729, C = [1.75, 2.15, 0], X = -3.1, id = (x, y, z) => (x * n + y) * n + z, DIR = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]], spots = Array.from({ length: n ** 3 }, (_, i) => [Math.floor(i / n / n), Math.floor(i / n) % n, i % n]);
-  root.add(s.box(10, 0.2, 5, 'darkwood', { r: 0.05, at: [-0.4, -0.12, 0] })); const dish = s.lathe([[0, 0.03], [1.25, 0.03], [1.42, 0.5], [1.5, 0.5], [1.32, 0], [0, 0]], 'glass', { side: 'double', opacity: 0.35, cast: false }); dish.position.set(X, 0, 0); root.add(dish); const sea = s.cyl(1, 1, 'water', { opacity: 0.55, cast: false, seg: 48 }); root.add(sea);
+  root.add(table(s, { w: 10.4, d: 5, h: 0.2, y: -0.02, name: 'darkwood', legs: 3 }).translateX(-0.4)); const dish = s.lathe([[0.001, 0.03], [1.2, 0.03], [1.27, 0.06], [1.46, 0.5], [1.5, 0.53], [1.55, 0.52], [1.53, 0.47], [1.34, 0.03], [1.26, -0.01], [0.001, -0.01]], 'glass', { side: 'double', opacity: 0.35, cast: false, seg: 96 }); dish.position.set(X, 0, 0); root.add(dish); const sea = s.lathe([[0.001, -0.5], [0.86, -0.5], [1, 0.5], [0.001, 0.5]], 'water', { opacity: 0.55, cast: false, seg: 96, side: undefined }); root.add(sea);
   const G = Array.from({ length: 34 }, () => { const a = rand.range(0, 6.3), r = 1.08 * Math.sqrt(rand()); return { x: X + Math.cos(a) * r, z: Math.sin(a) * r, k: rand.range(0.6, 1.25), a: rand.range(0, 1.6), late: rand() * 0.5 }; }), grains = s.many(new s.THREE.BoxGeometry(1, 1, 1), 34, 'white', { rough: 0.3 }), steam = s.many('ball', 24, 'sky', { r: 0.03, seg: 1, cast: false }), quat = new s.THREE.Quaternion(), UP = new s.THREE.Vector3(0, 1, 0); root.add(grains.mesh, steam.mesh);
   const na = s.many('ball', 1000, ATOM.Na[0], { r: 0.102, seg: 3 }), cl = s.many('ball', 1000, ATOM.Cl[0], { r: 0.158, seg: 3 }), free = s.many('ball', 44, 'white', { r: 0.12, seg: 2 }); root.add(na.mesh, cl.mesh, free.mesh); const tie = [0, 1].map(() => { const r = s.rope(2, 'faint', { r: 0.012 }); root.add(r.bodies.mesh, r.joints.mesh); return r; });
   const FI = Array.from({ length: 44 }, (_, i) => ({ q: [rand.range(-2.1, 2.1), rand.range(-1.75, 1.75), rand.range(-1.4, 1.6)], f: rand.range(0, 6), k: i % 2 })); let top = [mid, mid, mid]; const far = FI.reduce((m, o, i) => (i < 14 && Math.abs(o.q[0]) + Math.abs(o.q[1]) * 0.4 > Math.abs(FI[m].q[0]) + Math.abs(FI[m].q[1]) * 0.4 ? i : m), 0); let on, list, held, wait = 0, now = 0, clock = 0, last = 0, flat = [0, 0, 0];

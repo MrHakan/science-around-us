@@ -109,7 +109,7 @@ function column(s) {
   const NO = 70, oz = s.many('ball', NO, 'violet', { r: 0.05, cast: false, seg: 2 }); root.add(oz.mesh);
   const O = Array.from({ length: NO }, () => [rand.range(-W / 2 + 0.1, W / 2 - 0.1), Y(clamp(24 + rand.gauss() * 5.5, 13, 38)), rand.range(-D / 2 + 0.2, D / 2), rand() * 6.3]);
   // What the slider moves: a weather balloon, and above 35 km a small research rocket.
-  const bag = s.ball(1, 'white', { opacity: 0.8, rough: 0.4 }), box = s.box(0.12, 0.1, 0.1, 'orange'), line = s.cyl(0.008, 1, 'ink', { cast: false }), balloon = s.group(bag, box, line), shot = rocket(s, { h: 0.8 }); root.add(balloon, shot);
+  const bag = s.ball(1, 'white', { opacity: 0.8, rough: 0.4 }), box = s.box(0.12, 0.1, 0.1, 'orange'), line = s.cyl(0.008, 1, 'black', { cast: false }), balloon = s.group(bag, box, line), shot = rocket(s, { h: 0.8 }); root.add(balloon, shot);
   const on = (f) => () => root.visible && f(), X = -0.15, Z = 0.75;
   const lt = s.label('', on(() => [X + 0.42, Y(p.height) + 0.1, Z]), { side: 'right', tone: 'hot', priority: 3 });
   for (const h of [0, 10, 20, 30, 40, 50]) s.label(`${h} km`, on(() => [W / 2 + 0.12, Y(h), 0.6]), { side: 'right', plain: true });
@@ -311,7 +311,7 @@ function cabin(s) {
   const outP = [s.arrow('cold', { r: 0.05 }), s.arrow('cold', { r: 0.05 })], inP = [s.arrow('ink', { r: 0.045 }), s.arrow('ink', { r: 0.045 })]; root.add(...outP, ...inP);
   const on = (f) => () => root.visible && f(), axis = new THREE.Vector3(Math.sin(1.2), 0, Math.cos(1.2));
   const lp = s.label('', on(() => [PX, PY + 0.92, PZ]), { side: 'top', tone: 'hot', priority: 3 }), lo = s.label('', on(() => [1.9, 5.75, 0.3]), { side: 'right', tone: 'cold' }), lc = s.label('', on(() => [-0.7, 4.55, 0.2]), { side: 'top', tone: 'cold' }); s.label('at home', on(() => [-2.55, 0.22, 2.97]), { side: 'center' });
-  s.anchor('packet', on(() => [PX + 0.1, PY + 0.45, PZ + 0.35])); s.anchor('window', on(() => [0.8, 3.15, -R + 0.24])); s.anchor('push', on(() => [PX + axis.x * (bag.T + 0.3), PY, PZ + axis.z * (bag.T + 0.3)])); s.anchor('gas', on(() => [PX, PY + 0.1, PZ + 0.2])); s.anchor('bottle', on(() => [1.62, 2.35, 0.3])); s.anchor('cabinAir', on(() => [-0.7, 4.1, 0.2])); s.anchor('home', on(() => [-2.45, 1.7, 2.6]));
+  s.anchor('packet', on(() => [PX + 0.1, PY + 0.45, PZ + 0.35])); s.anchor('window', on(() => [0.8, 3.15, -R + 0.24])); s.anchor('push', on(() => [PX + axis.x * (bag.T + 0.3), PY, PZ + axis.z * (bag.T + 0.3)])); s.anchor('gas', on(() => [PX, PY + 0.1, PZ + 0.2])); s.anchor('bottle', on(() => [1.62, 2.35, 0.3])); s.anchor('cabinAir', on(() => [-1.05, 3.72, 0.4])); s.anchor('home', on(() => [-2.45, 1.7, 2.6]));
   let clock = 1, going = 0, h1 = 0;
   return {
     root,

@@ -1,7 +1,7 @@
 // Heat on the move. Three scenes: two fingertips touching wood and another material (real heat
 // conduction on a grid, enlarged), a vacuum flask cut open beside a mug, and a person in the wind.
 import { fmt, clamp, plot, label } from '../kit.js';
-import { person, thermometer, cup, vessel } from '../sim/props.js';
+import { person, thermometer, cup, table, tree, vessel } from '../sim/props.js';
 
 // Conductivity k (W/m·K), density rho (kg/m³), specific heat c (J/kg·K).
 const SKIN = { k: 0.37, rho: 1050, c: 3100 }, BODY = 33;
@@ -54,7 +54,7 @@ export default {
 
   build(s) {
     const { p } = s;
-    s.ground(-0.01);
+    s.ground(-0.19);
     const scenes = { touch: touchTest(s), flask: flask(s), wind: windy(s) };
     const go = (m) => { if (p.mode !== m) s.set('mode', m); };
     const again = (k) => () => scenes[k].start();
@@ -67,6 +67,29 @@ export default {
   },
 };
 
+/** Joins all parts of a group that never move against each other into one mesh per material. */
+function weld({ THREE }, g) {
+  const sets = new Map(), own = new THREE.Matrix4(); g.updateMatrixWorld(true); own.copy(g.matrixWorld).invert();
+  g.traverse((m) => {
+    if (!m.isMesh) return;
+    const key = [m.material.uuid, m.castShadow, m.receiveShadow, m.renderOrder].join(), at = own.clone().multiply(m.matrixWorld), q = m.geometry.clone().applyMatrix4(at); q.deleteAttribute('uv');
+    if (!q.index) q.setIndex(Array.from({ length: q.attributes.position.count }, (_, i) => i));
+    if (at.determinant() < 0) { const a = q.index.array; for (let k = 0; k < a.length; k += 3) [a[k], a[k + 1]] = [a[k + 1], a[k]]; }
+    if (!sets.has(key)) sets.set(key, [m, []]); sets.get(key)[1].push(q);
+  });
+  g.clear(); for (const [m, list] of sets.values()) { const one = new THREE.Mesh(list.length > 1 ? THREE.mergeGeometries(list) : list[0], m.material); one.castShadow = m.castShadow; one.receiveShadow = m.receiveShadow; one.renderOrder = m.renderOrder; g.add(one); }
+  return g;
+}
+
+/** A smooth line through a few points [x, y]; closed: back to the first one. */
+const smooth = ({ THREE }, pts, n = 6, closed = false) => new THREE.CatmullRomCurve3(pts.map(([x, y]) => new THREE.Vector3(x, y, 0)), closed, 'centripetal').getPoints((pts.length - (closed ? 0 : 1)) * n).slice(0, closed ? -1 : undefined).map((v) => [Math.max(0, v.x), v.y]);
+/** Turned vessel with a slice cut out of its front; the two cut faces get a lighter tone. */
+function sliced(s, profile, name, { from, arc, face = '#d5dadc', ...o }) {
+  const { THREE } = s, g = s.group(s.lathe(profile, name, { from, arc, ...o })), flat = new THREE.ShapeGeometry(new THREE.Shape(profile.map(([x, y]) => new THREE.Vector2(x, y))));
+  for (const a of [from, from + arc]) g.add(s.mesh(flat, face, { side: 'double', rough: 0.4, rot: [0, a - Math.PI / 2, 0], cast: false })); return g;
+}
+/** Turned wooden foot that carries a thermometer. */
+const foot = (s, h, at) => s.lathe(smooth(s, [[0.36, 0], [0.37, 0.05], [0.3, 0.1], [0.12, 0.17], [0.085, 0.3], [0.09, h * 0.75], [0.15, h - 0.05], [0.19, h - 0.02], [0.18, h], [0, h]]), 'wood', { tex: 'wood', at, seg: 40 });
 /** Colour of a temperature: deep blue −10 °C, pale blue 15, warm orange 33, red 60. */
 function heatScale(s) {
   const stops = [[-10, 'blue'], [12, 'sky'], [22, 'ice'], [33, 'warm'], [58, 'red']].map(([v, n]) => [v, n === 'warm' ? s.tone('skin').lerp(s.tone('orange'), 0.45) : s.tone(n)]), out = new s.THREE.Color();
@@ -81,7 +104,8 @@ function touchTest(s) {
   const { p, THREE } = s, root = s.add(s.group());
   const NX = 34, NB = 26, NF = 32, D = 0.1, NY = NB + NF, TOP = NB * D;
   const colour = heatScale(s), rand = s.rng(4);
-  root.add(s.box(9.4, 0.16, 4.6, 'white', { r: 0.04, at: [0, -0.08, -0.3] }));
+  root.add(s.box(10.6, 0.18, 5.4, '#c9c5bb', { tex: 'stone', texSize: 2.2, r: 0.05, rough: 0.45, at: [0, -0.09, -0.2] }));
+  const stuff = { wood: ['wood'], steel: ['steel', { rough: 0.3 }], copper: ['copper', { rough: 0.3 }], glass: ['#a5cccf', { rough: 0.06 }], foam: ['white', { tex: 'plaster', texSize: 0.7, rough: 0.95 }] }, solidOf = (m, grain) => { const [n, o = {}] = stuff[Object.keys(MATTER).find((k) => MATTER[k] === m)]; return s.mat(n, o, grain); };
   // Half-width of the fingertip at a height above the contact.
   const tip = (h) => (h > 1.3 ? 1.5 : 0.95 + 0.55 * Math.sqrt(1 - (1 - h / 1.3) ** 2));
 
@@ -89,12 +113,14 @@ function touchTest(s) {
     const g = root.add(s.group()) && s.group(); g.position.x = x0; root.add(g);
     const T = new Float64Array(NX * NY), dT = new Float64Array(NX * NY), solid = new Uint8Array(NX * NY);
     for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) solid[j * NX + i] = j < NB || Math.abs((i + 0.5) * D - 1.7) < tip((j - NB + 0.5) * D) ? 1 : 0;
-    const block = s.box(3.4, TOP, 1.9, 'wood', { at: [0, TOP / 2, -0.96] }); block.material = block.material.clone(); g.add(block);
+    const block = s.box(3.4, TOP, 1.9, 'wood', { at: [0, TOP / 2, -0.96] }); g.add(block);
     const finger = s.group(); g.add(finger);
-    const profile = [[0, 0]]; for (let k = 0; k <= 16; k++) profile.push([tip((k / 16) * 1.3), (k / 16) * 1.3]); profile.push([1.5, NF * D]);
-    finger.add(s.lathe(profile, 'skin', { from: Math.PI / 2, arc: Math.PI }), s.box(0.16, 1.45, 1.3, 'pink', { r: 0.06, at: [-1.5, 1.25, -0.5], rot: [0, 0, 0.09] }));
-    // Bone inside, so that the cut reads as a finger.
-const bone = s.capsule(0.42, 1, 'bone', { at: [0.12, 2.2, 0] }); bone.scale.z = 0.12; finger.add(bone, s.box(0.84, 0.95, 0.1, 'bone', { at: [0.12, 2.72, 0], cast: false }));
+    // Back half of the fingertip with its fine ridges; the nail lies on the left, the bone shows on the cut.
+    const profile = [[0, 0]], nail = [], edge = [], side = Math.PI * 1.5; for (let k = 0; k <= 110; k++) { const h = (k / 110) * 1.5; profile.push([tip(Math.max(0.004, h)) + (h < 1.35 ? 0.009 * Math.sin(h * 62) * clamp((1.35 - h) * 4, 0, 1) : 0), h]); } profile.push([1.5, 2.2], [1.485, 2.32], [1.5, 2.44], [1.488, 2.56], [1.5, 2.7], [1.5, NF * D]);
+    for (let k = 0; k <= 16; k++) { const h = 0.5 + (k / 16) * 1.55; (h < 0.72 ? edge : nail).push([tip(h) + 0.085 - 0.05 * (k / 16) ** 4, h]); } const back = (q) => [...q, ...[...q].reverse().map(([x, y]) => [x - 0.075, y])]; nail.unshift(edge.at(-1));
+    const plate = (q, name) => sliced(s, back(q), name, { from: side - 0.78, arc: 0.78, face: name, rough: 0.22 }), roof = s.mesh(new THREE.CircleGeometry(1.5, 40, 0, Math.PI), '#c4675b', { rough: 0.6, rot: [-Math.PI / 2, 0, 0], at: [0, NF * D, 0], cast: false });
+    const bone = new THREE.ExtrudeGeometry(new THREE.Shape(new THREE.CatmullRomCurve3([[-0.3, 1.36], [0.12, 1.24], [0.54, 1.36], [0.58, 1.62], [0.4, 1.9], [0.34, 2.25], [0.42, 2.6], [0.62, 2.84], [0.56, 3.03], [0.12, 2.98], [-0.32, 3.03], [-0.38, 2.84], [-0.18, 2.6], [-0.1, 2.25], [-0.16, 1.9], [-0.34, 1.62]].map(([x, y]) => new THREE.Vector3(x, y, 0)), true, 'centripetal').getPoints(90).slice(0, -1).map((v) => new THREE.Vector2(v.x, v.y))), { depth: 0.03, bevelEnabled: true, bevelSize: 0.03, bevelThickness: 0.03, bevelSegments: 3 });
+    finger.add(weld(s, s.group(s.lathe(profile, 'skin', { from: Math.PI / 2, arc: Math.PI, seg: 60 }), roof, plate(nail, '#e9b3a4'), plate(edge, '#f3e6d6'), s.mesh(bone, 'bone', { tex: 'bone', texSize: 0.5, cast: false }), s.tube(Array.from({ length: 41 }, (_, i) => { const u = Math.abs(i - 20) / 20, h = u ** 1.7 * NF * D; return [Math.sign(i - 20) * (h < 0.02 ? 0.93 * (u / 0.15) : tip(h)) * 0.992, Math.max(0.03, h), 0]; }), 0.03, '#c17a58', { seg: 160, cast: false }))));
     // The cut faces, painted with the computed temperatures.
     const face = (w, h, shape) => { const geo = new THREE.PlaneGeometry(1, 1, 24, 30), q = geo.attributes.position; for (let i = 0; i < q.count; i++) { const y = (q.getY(i) + 0.5) * h; q.setXYZ(i, q.getX(i) * 2 * shape(y), y, 0); } geo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(q.count * 3), 3)); return s.mesh(geo, '#ffffff', { vertexColors: true, plain: true }); };
     const cut = face(3.4, TOP, () => 1.7), skin = face(3, NF * D, (y) => tip(y));
@@ -107,7 +133,7 @@ const bone = s.capsule(0.42, 1, 'bone', { at: [0.12, 2.2, 0] }); bone.scale.z = 
     let due = 0;
     const self = {
       g, finger, flux: 0, contact: BODY, mat: MATTER.wood,
-      reset() { self.mat = pick(); for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) T[j * NX + i] = j < NB ? p.temp : BODY; block.material.color.copy(s.tone(self.mat.tone)); parcels.fill(null); self.flux = 0; self.contact = BODY; paint(cut, false); paint(skin, true); dots.mesh.count = 0; },
+      reset() { self.mat = pick(); for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) T[j * NX + i] = j < NB ? p.temp : BODY; block.material = solidOf(self.mat, 'y'); parcels.fill(null); self.flux = 0; self.contact = BODY; paint(cut, false); paint(skin, true); dots.mesh.count = 0; },
       step(dt, touching) {
         const m = self.mat, aB = m.k / (m.rho * m.c), aS = SKIN.k / (SKIN.rho * SKIN.c), h = 0.0005, n = Math.max(1, Math.ceil((dt * Math.max(aB, aS)) / (0.2 * h * h))), q = dt / n / (h * h);
         const kk = (2 * m.k * SKIN.k) / (m.k + SKIN.k), jB = q * (kk / (m.rho * m.c)), jS = q * (kk / (SKIN.rho * SKIN.c));
@@ -148,15 +174,15 @@ const bone = s.capsule(0.42, 1, 'bone', { at: [0.12, 2.2, 0] }); bone.scale.z = 
   };
   const wood = side(-2.1, () => MATTER.wood), other = side(2.1, () => MATTER[p.material]), both = [wood, other];
   // The two spoons the blocks stand for.
-  const spoon = (name, x) => { const g = s.group(s.capsule(0.075, 1.7, name, { rot: [0, 0, Math.PI / 2] })), bowl = s.ball(0.3, name, { seg: 20 }); bowl.scale.set(1.35, 0.35, 0.9); bowl.position.x = 1.15; g.add(bowl); g.position.set(x, 0.12, 1.15); g.rotation.y = 0.12; root.add(g); return g; };
-  spoon('wood', -2.3); const twin = spoon('steel', 1.9); twin.traverse((o) => { if (o.material) o.material = o.material.clone(); });
+  const spoon = (thick, x) => { const g = s.sculpt([{ ball: [1.15, 0, 0], r: [0.42, 0.13, 0.3] }, { ball: [1.17, 0.14, 0], r: [0.36, 0.17, 0.245], cut: true, melt: 0.02 }, { limb: [[0.8, 0.0, 0], [0.4, 0.045, 0], [-0.5, 0.05, 0], [-1.15, 0.03, 0]], r: thick ? [0.075, 0.07, 0.085, 0.1] : [0.075, 0.055, 0.075, 0.125], flat: [1, thick ? 0.85 : 0.42, 1] }], 'wood', { cell: 0.032, melt: 0.1 }); g.position.set(x, 0.12, 1.35); g.rotation.y = 0.12; root.add(g); return g; };
+  spoon(true, -2.3); const twin = spoon(false, 1.9);
   both.forEach((b, k) => { b.tag = s.label('', () => root.visible && [b.g.position.x + (k ? 1.15 : -1.15), TOP + 0.02 + lift, 0.05], { side: k ? 'right' : 'left', tone: 'hot', priority: 2 }); b.name = s.label('', () => root.visible && [b.g.position.x, 0.42, 0.05], { side: 'center', plain: true }); });
   s.anchor('left', () => root.visible && [-2.7, TOP - 0.12, 0.05]); s.anchor('right', () => root.visible && [2.7, TOP - 0.5, 0.05]);
   s.anchor('woodBlock', () => root.visible && [-2.9, 1.2, 0.05]); s.anchor('metalBlock', () => root.visible && [1.4, 1.2, 0.05]);
   let time = 0, lift = 1, on = true, hist = [], clock = 0;
   return {
     root,
-    start() { time = 0; hist = []; clock = 1; lift = on ? 0.45 : 0.9; both.forEach((b) => b.reset()); twin.traverse((o) => o.material?.color.copy(s.tone(other.mat.tone))); wood.name.set(`wood, ${fmt(p.temp)} °C`); other.name.set(`${other.mat.name}, ${fmt(p.temp)} °C`); },
+    start() { time = 0; hist = []; clock = 1; lift = on ? 0.45 : 0.9; both.forEach((b) => b.reset()); twin.material = solidOf(other.mat, 'x'); wood.name.set(`wood, ${fmt(p.temp)} °C`); other.name.set(`${other.mat.name}, ${fmt(p.temp)} °C`); },
     down(v) { on = v; lift = v ? 0.45 : 0.9; },
     update(dt) {
       lift += clamp((on ? 0 : 0.9) - lift, -1.6 * dt, 1.6 * dt);
@@ -187,19 +213,17 @@ const bone = s.capsule(0.42, 1, 'bone', { at: [0.12, 2.2, 0] }); bone.scale.z = 
 function flask(s) {
   const { p } = s, root = s.add(s.group()), X = -1.1, G = s.group(); G.position.x = X; root.add(G);
   const rand = s.rng(8), open = 0.9, mid = 0.32; // the wedge cut out of the front, in radians either side of `mid`
-  const inner = [[0, 0.5], [0.9, 0.5], [0.95, 0.56], [0.95, 4.1], [0.52, 4.75], [0.52, 5.3]], outer = [[0, 0.06], [1.32, 0.06], [1.42, 0.16], [1.42, 4.2], [0.68, 5.05], [0.68, 5.3]];
-  const from = mid + open, arc = Math.PI * 2 - 2 * open;
-  const shine = [];
-  for (const [pr, r] of [[inner, 0.028], [outer, 0.04]]) {
-    const wall = s.lathe(pr, 'steel', { from, arc, rough: 0.35 }); wall.material = wall.material.clone(); shine.push(wall.material); G.add(wall);
-    for (const a of [from, from + arc]) G.add(s.tube(pr.map(([x, y]) => [x * Math.sin(a), y, x * Math.cos(a)]), r, 'iron', { tension: 0, seg: 80, cast: false }));
-  }
-  G.add(s.ring(0.6, 0.085, 'iron', { at: [0, 5.3, 0], rot: [Math.PI / 2, 0, 0], arc: Math.PI * 2 }), s.cyl(1.44, 0.1, 'iron', { at: [0, 0.03, 0] }));
-  G.add(s.lathe([[0, 0.54], [0.9, 0.54], [0.9, 4.05], [0, 4.05]], 'brown', { rough: 0.35 }));
-  const cork = s.group(s.cyl(0.47, 0.75, 'wood', { top: 0.51, at: [0, 0, 0] }), s.cyl(0.62, 0.22, 'accent', { at: [0, 0.48, 0] })); G.add(cork);
+  const inner = smooth(s, [[0, 0.5], [0.72, 0.5], [0.92, 0.6], [0.95, 0.85], [0.95, 3.75], [0.88, 4.2], [0.62, 4.6], [0.52, 4.85], [0.52, 5.3]]), outer = smooth(s, [[0, 0.06], [1.22, 0.06], [1.39, 0.14], [1.42, 0.35], [1.42, 3.85], [1.34, 4.35], [0.98, 4.8], [0.74, 5.05], [0.7, 5.3]]);
+  // Both walls have a thickness; the cut runs through them, bright like fresh metal.
+  const from = mid + open, arc = Math.PI * 2 - 2 * open, shine = [], wall = (pr, d) => [...pr, ...[...pr].reverse().map(([x, y], i, a) => { const [ax, ay] = a[Math.max(0, i - 1)], [bx, by] = a[Math.min(a.length - 1, i + 1)], l = Math.hypot(bx - ax, by - ay) || 1; return [Math.max(0, x + ((by - ay) / l) * d), y - ((bx - ax) / l) * d]; })];
+  for (const [pr, d] of [[inner, 0.05], [outer, 0.07]]) { const g = sliced(s, wall(pr, d), 'steel', { from, arc, seg: 90, rough: 0.2, face: '#eef2f3' }); g.children[0].material = g.children[0].material.clone(); shine.push(g.children[0].material); G.add(g); }
+  G.add(weld(s, s.group(s.lathe(smooth(s, [[0.5, 5.27], [0.5, 5.36], [0.62, 5.4], [0.76, 5.34], [0.78, 5.2], [0.74, 5.12]]), 'iron', { seg: 60 }), s.lathe([[0, -0.0], [1.44, 0], [1.47, 0.05], [1.47, 0.3], [1.43, 0.33]], 'accent', { rough: 0.4, seg: 80, from, arc }), s.cyl(1.44, 0.05, 'accent', { at: [0, 0.025, 0], rough: 0.4 }), ...[0, 1].map((i) => s.lathe([[1.425, 4.02 - i * 0.12], [1.445, 4.0 - i * 0.12], [1.425, 3.97 - i * 0.12]], 'accent', { from, arc, seg: 80 })))));
+  G.add(s.lathe(smooth(s, [[0, 0.58], [0.66, 0.58], [0.84, 0.66], [0.87, 0.9], [0.87, 3.7], [0.84, 3.99], [0.88, 4.05], [0.8, 4.02], [0, 4.02]]), '#7b3f18', { rough: 0.1, seg: 70 }));
+  // Stopper: a ribbed plug with a rubber ring, and a knob to turn it.
+  const cork = weld(s, s.group(s.lathe([[0, -0.4], [0.4, -0.4], [0.44, -0.36], ...[0, 1, 2, 3].flatMap((i) => [[0.46, -0.3 + i * 0.13], [0.49, -0.26 + i * 0.13], [0.46, -0.22 + i * 0.13]]), [0.5, 0.34], [0, 0.34]], '#d9d3c4', { rough: 0.6 }), s.ring(0.47, 0.045, 'red', { at: [0, 0.24, 0], rot: [Math.PI / 2, 0, 0], rough: 0.8 }), s.lathe(smooth(s, [[0.0, 0.34], [0.6, 0.35], [0.66, 0.4], [0.66, 0.58], [0.58, 0.66], [0.3, 0.68], [0, 0.68]]), 'accent', { rough: 0.35 }), ...Array.from({ length: 18 }, (_, i) => s.box(0.03, 0.16, 0.05, 'accent', { r: 0.01, at: [Math.sin(i * 0.349) * 0.665, 0.49, Math.cos(i * 0.349) * 0.665], rot: [0, i * 0.349, 0], rough: 0.35 })))); G.add(cork); root.add(table(s, { w: 10.4, d: 4.8, h: 0.18 }));
   const mug = cup(s, { r: 0.75, h: 1.35, name: 'white', drink: 'brown' }); mug.position.set(2.7, 0, 0.3); root.add(mug);
-  const tf = thermometer(s, { h: 3.4 }), tm = thermometer(s, { h: 3.4 }); tf.position.set(X - 2.15, 0, 0.2); tm.position.set(4.25, 0, 0); root.add(tf, tm);
-  const tagF = s.label('', () => root.visible && [X - 2.15, 3.55, 0.2], { side: 'top', tone: 'hot' }), tagM = s.label('', () => root.visible && [4.25, 3.55, 0], { side: 'top', tone: 'hot' });
+  const tf = thermometer(s, { h: 3.4 }), tm = thermometer(s, { h: 3.4 }); tf.position.set(X - 2.15, 0.32, 0.2); tm.position.set(4.25, 0.32, 0); root.add(tf, tm, foot(s, 0.32, [X - 2.15, 0, 0.2]), foot(s, 0.32, [4.25, 0, 0]));
+  const tagF = s.label('', () => root.visible && [X - 2.15, 3.85, 0.2], { side: 'top', tone: 'hot' }), tagM = s.label('', () => root.visible && [4.25, 3.85, 0], { side: 'top', tone: 'hot' });
   // Air molecules in the gap, drawn next to the two cut edges where you can look in.
   const N = 110, air = s.many('ball', N, 'faint', { r: 0.045, cast: false }); G.add(air.mesh);
   const mol = Array.from({ length: N }, (_, i) => ({ a: i % 2 ? from + rand() ** 2 * 0.5 : from + arc - rand() ** 2 * 0.5, r: rand.range(1, 1.36), y: rand.range(0.7, 4), vr: rand.pick([-1, 1]) * rand.range(0.6, 1.2), vy: rand.range(-0.6, 0.6), hot: rand() }));
@@ -222,7 +246,7 @@ function flask(s) {
       const dh = hours < 12 ? dt / 3 : 0; hours += dh;
       T += (20 - T) * (1 - Math.exp((-loss() * dh * 3600) / 2095)); M += (20 - M) * (1 - Math.exp(-dh / 0.75));
       up += ((p.lid ? 0 : 1) - up) * Math.min(1, dt * 5); cork.position.set(up * 1.5, 5.02 + up * 0.75, up * 0.3); cork.rotation.z = -up * 0.5;
-      shine.forEach((m) => { m.color.copy(s.tone(p.silver ? 'steel' : 'glass')); m.metalness = 0; });
+      shine.forEach((m) => { m.color.copy(s.tone(p.silver ? 'steel' : 'glass')); m.metalness = p.silver ? (s.low ? 0.2 : 0.8) : 0; });
       const n = p.vacuum ? 0 : N;
       mol.forEach((o, i) => { if (i >= n) return air.hide(i); o.r += o.vr * dt; o.y += o.vy * dt; if (o.r < 1) { o.r = 1; o.vr = Math.abs(o.vr); o.hot = 1; } if (o.r > 1.37) { o.r = 1.37; o.vr = -Math.abs(o.vr); o.hot = 0; } if (o.y < 0.7 || o.y > 4) { o.y = clamp(o.y, 0.7, 4); o.vy *= -1; } air.at(i, o.r * Math.sin(o.a), o.y, o.r * Math.cos(o.a)); air.tint(i, mix.lerpColors(cold, hot, o.hot)); return null; });
       air.done();
@@ -259,17 +283,20 @@ function flask(s) {
 // layer next to the skin (really millimetres thin) is drawn much thicker.
 function windy(s) {
   const { p } = s, root = s.add(s.group()), rand = s.rng(6);
-  root.add(s.disc(4.6, 'grass', { at: [0, 0.005, 0], rough: 1 }));
+  root.add(s.cyl(4.7, 0.16, 'grass', { at: [0, -0.08, 0], seg: 90 })); const oak = tree(s, { h: 3, seed: 5 }); oak.position.set(3.0, 0, -2.9); root.add(oak);
   const who = person(s, { h: 3.4, shirt: 'teal', skin: '#e0ab86' }); who.rotation.y = 0.55; root.add(who);
   const skin = who.joints.head.children[0].material, base = s.tone('skin'), numb = s.tone('blue'), flush = s.tone('red');
   who.pose({ lArm: [0.15, 0, 0.16], rArm: [0.15, 0, -0.16] });
-  const jacket = s.group(s.lathe([[0.45, 1.55], [0.56, 1.7], [0.52, 2.5], [0.46, 2.8], [0.2, 2.98]], 'orange', { side: 'double' }), s.lathe([[0.2, 2.86], [0.34, 3.0], [0.37, 3.2], [0.3, 3.42], [0, 3.52]], 'orange', { from: 1.35, arc: Math.PI * 1.55 }));
-  for (const k of [-1, 1]) jacket.add(s.capsule(0.15, 0.95, 'orange', { at: [0.5 * k * Math.cos(0.55), 2.15, -0.5 * k * Math.sin(0.55) + 0.08], rot: [0.1, 0, 0.17 * k] }));
-  root.add(jacket);
-  const shape = [[0.3, 0], [0.34, 0.8], [0.44, 1.6], [0.62, 1.8], [0.62, 2.6], [0.4, 2.85], [0.34, 3.2], [0.22, 3.45], [0, 3.55]];
-  const halo = s.lathe(shape, 'orange', { opacity: 0.2, cast: false, plain: true, side: undefined }); halo.material = halo.material.clone(); root.add(halo);
-  const post = s.group(s.cyl(0.05, 1.1, 'darkwood', { at: [0, 0.55, 0] }), s.box(0.42, 1.75, 0.08, 'white', { r: 0.03, at: [0, 1.75, -0.12] })), th = thermometer(s, { h: 1.6 }); th.position.y = 0.95; post.add(th); post.position.set(2.75, 0, 0.35); root.add(post);
-  const stump = s.cyl(0.42, 0.55, 'darkwood', { top: 0.38, at: [1.75, 0.27, 1.05] }); root.add(stump);
+  // Padded jacket with a hood, pulled over the same person.
+  const jacket = s.group(s.sculpt([
+    { limb: [[0, 1.66, 0.0], [0, 2.1, 0.01], [0, 2.62, 0]], r: [0.4, 0.38, 0.4], flat: [1, 0.8, 0.68] }, { limb: [[-0.34, 2.72, 0], [0.34, 2.72, 0]], r: 0.16 }, { limb: [[0, 2.7, 0], [0, 2.95, 0.02]], r: [0.24, 0.2] },
+    ...[-1, 1].flatMap((k) => [{ limb: [[0.42 * k, 2.68, 0], [0.54 * k, 2.24, 0.03], [0.6 * k, 1.74, 0.14]], r: [0.165, 0.145, 0.12] }]),
+    { ball: [0, 3.2, -0.04], r: [0.295, 0.375, 0.32], melt: 0.12 }, { ball: [0, 3.15, 0.26], r: [0.2, 0.26, 0.3], cut: true, melt: 0.03 }, { ball: [0, 3.13, 0.02], r: [0.235, 0.27, 0.24], cut: true, melt: 0.02 }, { ball: [0, 1.3, 0], r: [0.5, 0.2, 0.4], cut: true, melt: 0.04 },
+  ], 'orange', { cell: 0.038, melt: 0.1, tex: 'fabric', texSize: 0.35, rough: 0.8 }), s.box(0.03, 1.25, 0.02, 'black', { at: [0, 2.15, 0.292], r: 0.005 }), ...[-1, 1].flatMap((k) => [s.box(0.2, 0.025, 0.02, 'black', { at: [0.2 * k, 1.98, 0.255], rot: [0, 0.35 * k, -0.35 * k], r: 0.005 }), s.tube([[0.07 * k, 2.86, 0.23], [0.075 * k, 2.72, 0.285], [0.07 * k, 2.6, 0.3]], 0.009, 'white')])); jacket.rotation.y = 0.55; root.add(jacket);
+  const halo = s.lathe(smooth(s, [[0.3, 0], [0.33, 0.5], [0.42, 1.3], [0.6, 1.8], [0.63, 2.4], [0.5, 2.8], [0.37, 3.1], [0.29, 3.4], [0.15, 3.55], [0, 3.58]], 8), 'orange', { opacity: 0.2, cast: false, plain: true, side: undefined, seg: 72 }); halo.material = halo.material.clone(); root.add(halo);
+  // Weather post: a board with a small roof. A tree stump with its rings carries the bottle.
+  const post = weld(s, s.group(s.cyl(0.06, 1.2, 'darkwood', { at: [0, 0.6, -0.14] }), s.box(0.5, 1.8, 0.07, 'white', { r: 0.02, at: [0, 1.76, -0.12] }), ...[-1, 1].map((k) => s.box(0.42, 0.05, 0.42, 'darkwood', { at: [0.17 * k, 2.74, 0], rot: [0, 0, -0.42 * k] })))), th = thermometer(s, { h: 1.6 }); th.position.y = 0.95; post.add(th); post.position.set(2.75, 0, 0.35); root.add(post);
+  const stump = weld(s, s.group(s.lathe(smooth(s, [[0.62, 0], [0.5, 0.06], [0.42, 0.2], [0.4, 0.44], [0.42, 0.53], [0.38, 0.545]]), 'bark', { texSize: 0.7, tex: 'bark' }), s.cyl(0.39, 0.03, 'wood', { at: [0, 0.535, 0] }), ...[0.06, 0.12, 0.17, 0.23, 0.28, 0.33].map((r) => s.ring(r, 0.006, 'darkwood', { at: [0.01, 0.55, 0], rot: [Math.PI / 2, 0, 0], cast: false })), ...[0.4, 2.3, 4.4].map((a) => s.loft([{ at: [Math.cos(a) * 0.36, 0.2, Math.sin(a) * 0.36], r: 0.12 }, { at: [Math.cos(a) * 0.6, 0.05, Math.sin(a) * 0.6], r: 0.08 }, { at: [Math.cos(a) * 0.82, -0.03, Math.sin(a) * 0.82], r: 0.03 }], 'bark', { texSize: 0.7 })))); stump.position.set(1.75, 0, 1.05); root.add(stump);
   const bottle = vessel(s, { kind: 'bottle', r: 0.2, h: 0.85, level: 0.62 }); bottle.position.set(1.75, 0.55, 1.05); root.add(bottle);
   const tagA = s.label('', () => root.visible && [2.75, 2.65, 0.35], { side: 'top', tone: 'cold' }), tagB = s.label('', () => root.visible && [1.75, 0.62, 1.25], { side: 'bottom', tone: 'cold' }), tagS = s.label('', () => root.visible && [0.3, 3.2, 0.3], { side: 'right', tone: 'hot' });
   const N = 520, dots = s.many('ball', N, 'sky', { r: 0.045, cast: false }); root.add(dots.mesh);

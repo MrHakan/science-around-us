@@ -1,7 +1,7 @@
 // Changing state takes energy. Five scenes: ice heated until it boils away (real heat bookkeeping),
 // sweat evaporating from skin, a pot next to a pressure cooker, drops on a hot pan, a popcorn kernel.
 import { fmt, clamp, plot, label } from '../kit.js';
-import { flame, thermometer, vessel } from '../sim/props.js';
+import { flame, table, thermometer, vessel } from '../sim/props.js';
 
 // Vapour pressure of water in kPa at T °C (Antoine equation) and its inverse, the boiling point.
 const ANT = (T) => (T < 100 ? [8.07131, 1730.63, 233.426] : [8.14019, 1810.94, 244.485]);
@@ -51,7 +51,7 @@ export default {
 
   build(s) {
     const { p } = s;
-    s.ground(-0.01);
+    s.ground(-0.17);
     const scenes = { melt: melt(s), sweat: sweat(s), cooker: cooker(s), pan: hotPan(s), corn: corn(s) };
     const go = (m) => { if (p.mode !== m) s.set('mode', m); };
     return {
@@ -63,6 +63,37 @@ export default {
   },
 };
 
+/** Joins all parts of a group that never move against each other into one mesh per material. */
+function weld({ THREE }, g) {
+  const sets = new Map(), own = new THREE.Matrix4(); g.updateMatrixWorld(true); own.copy(g.matrixWorld).invert();
+  g.traverse((m) => {
+    if (!m.isMesh) return;
+    const key = [m.material.uuid, m.castShadow, m.receiveShadow, m.renderOrder].join(), at = own.clone().multiply(m.matrixWorld), q = m.geometry.clone().applyMatrix4(at); q.deleteAttribute('uv');
+    if (!q.index) q.setIndex(Array.from({ length: q.attributes.position.count }, (_, i) => i));
+    if (at.determinant() < 0) { const a = q.index.array; for (let k = 0; k < a.length; k += 3) [a[k], a[k + 1]] = [a[k + 1], a[k]]; }
+    if (!sets.has(key)) sets.set(key, [m, []]); sets.get(key)[1].push(q);
+  });
+  g.clear(); for (const [m, list] of sets.values()) { const one = new THREE.Mesh(list.length > 1 ? THREE.mergeGeometries(list) : list[0], m.material); one.castShadow = m.castShadow; one.receiveShadow = m.receiveShadow; one.renderOrder = m.renderOrder; g.add(one); }
+  return g;
+}
+
+/** A smooth line through a few points [x, y]; closed: back to the first one. */
+const smooth = ({ THREE }, pts, n = 6, closed = false) => new THREE.CatmullRomCurve3(pts.map(([x, y]) => new THREE.Vector3(x, y, 0)), closed, 'centripetal').getPoints((pts.length - (closed ? 0 : 1)) * n).slice(0, closed ? -1 : undefined).map((v) => [Math.max(0, v.x), v.y]);
+/** Turned vessel with a slice cut out of its front; the two cut faces get a lighter tone. */
+function sliced(s, profile, name, { from, arc, face = '#d5dadc', ...o }) {
+  const { THREE } = s, g = s.group(s.lathe(profile, name, { from, arc, ...o })), flat = new THREE.ShapeGeometry(new THREE.Shape(profile.map(([x, y]) => new THREE.Vector2(x, y))));
+  for (const a of [from, from + arc]) g.add(s.mesh(flat, face, { side: 'double', rough: 0.4, rot: [0, a - Math.PI / 2, 0], cast: false })); return g;
+}
+/** Turned wooden foot that carries a thermometer. */
+const foot = (s, h, at) => s.lathe(smooth(s, [[0.36, 0], [0.37, 0.05], [0.3, 0.1], [0.12, 0.17], [0.085, 0.3], [0.09, h * 0.75], [0.15, h - 0.05], [0.19, h - 0.02], [0.18, h], [0, h]]), 'wood', { tex: 'wood', at, seg: 40 });
+/** Gas ring of a cooker with its iron grate; .flicker(t, k) moves the small blue flames. r: radius of the flames, top: height of the grate. */
+function hob(s, { r = 0.62, top = 0.68, reach = 1.42, n = 7, size = 0.42, y = 0, grate = true } = {}) {
+  const g = s.group(), fix = s.group(s.lathe([[0, 0], [r * 0.95, 0], [r * 0.98, 0.05], [r * 0.9, 0.09], [r * 0.9, 0.15], [r * 0.7, 0.2], [0, 0.21]], 'iron', { rough: 0.55 }), s.lathe([[r * 1.5, 0], [r * 1.42, 0.035], [r * 1.05, 0.02]], 'steel', { rough: 0.3 }));
+  if (grate) for (let i = 0; i < 4; i++) { const a = i * 1.571 + 0.785, c = Math.cos(a), q = Math.sin(a); fix.add(s.loft([{ at: [c * reach, 0.02, q * reach], r: 0.05 }, { at: [c * reach, top - 0.09, q * reach], r: 0.05 }, { at: [c * (reach - 0.06), top - 0.045, q * (reach - 0.06)], r: 0.05 }, { at: [c * reach * 0.3, top - 0.045, q * reach * 0.3], r: 0.045 }], 'black', { steps: 6, seg: 10, rough: 0.6 })); }
+  if (grate) fix.add(s.ring(reach * 0.98, 0.035, 'black', { at: [0, 0.045, 0], rot: [Math.PI / 2, 0, 0], rough: 0.6 })); g.add(weld(s, fix));
+  const jets = Array.from({ length: n }, (_, i) => { const f = flame(s, { size, inner: '#d6f0ff', outer: '#3f8fe0' }), a = (i / n) * Math.PI * 2 + 0.25; f.position.set(Math.cos(a) * r, 0.1, Math.sin(a) * r); g.add(f); return f; });
+  g.position.y = y; g.flicker = (t, k) => jets.forEach((f, i) => f.flicker(t + i * 1.3, k)); return g;
+}
 /** Little clouds of steam that rise and fade. */
 function puffs(s, root, n, r = 0.15) {
   const m = s.many('ball', n, 'foam', { r, opacity: 0.45, cast: false }); root.add(m.mesh);
@@ -81,14 +112,15 @@ function melt(s) {
   // Energy needed (kJ) up to: ice at 0 °C, all melted, water at 100 °C, all boiled away.
   const E = [M * 2.1 * 20]; E.push(E[0] + M * 334, 0, 0); E[2] = E[1] + M * 418; E[3] = E[2] + M * 2257;
   const glass = vessel(s, { kind: 'beaker', r: 1.35, h: 2.7, level: 0 }); glass.position.set(-1.5, 1.35, 0); root.add(glass);
-  root.add(s.cyl(1.5, 0.08, 'iron', { at: [-1.5, 1.28, 0] })); for (let i = 0; i < 3; i++) root.add(s.cyl(0.05, 1.28, 'iron', { at: [-1.5 + Math.sin(i * 2.09) * 1.35, 0.64, Math.cos(i * 2.09) * 1.35] }));
-  const fire = [-0.45, 0, 0.45].map((x) => { const f = flame(s, { size: 1.15 }); f.position.set(-1.5 + x, 0.12, 0.1); root.add(f); return f; }); root.add(s.cyl(0.8, 0.16, 'steel', { at: [-1.5, 0.08, 0.1] }));
+  // Laboratory bench, tripod with a wire gauze, gas burner.
+  const legs = s.group(s.ring(1.3, 0.055, 'iron', { at: [0, 1.26, 0], rot: [Math.PI / 2, 0, 0] }), s.cyl(1.34, 0.025, 'grey', { at: [0, 1.325, 0], rough: 0.8 }), s.cyl(0.85, 0.03, 'white', { at: [0, 1.328, 0], rough: 0.95 })); for (let i = 0; i < 3; i++) { const x = Math.sin(i * 2.094 + 1.42), z = Math.cos(i * 2.094 + 1.42); legs.add(s.tube([[x * 1.3, 1.26, z * 1.3], [x * 1.36, 0.8, z * 1.36], [x * 1.47, 0.03, z * 1.47]], 0.045, 'iron', { seg: 20 }), s.cyl(0.07, 0.05, 'black', { at: [x * 1.47, 0.025, z * 1.47], seg: 16 })); } weld(s, legs); legs.position.x = -1.5;
+  const fire = hob(s, { r: 0.6, n: 9, size: 0.95, grate: false }); fire.position.x = -1.5; root.add(table(s, { w: 10.4, d: 4.6, h: 0.16 }), legs, fire);
   const cubes = Array.from({ length: 9 }, (_, i) => { const c = s.box(0.72, 0.72, 0.72, 'ice', { r: 0.1, opacity: 0.85 }); c.rotation.set(rand(), rand() * 3, rand()); c.userData = { x: Math.cos(i * 2.1) * 0.72 * (i % 3 ? 1 : 0.15), z: Math.sin(i * 2.1) * 0.72 * (i % 3 ? 1 : 0.15), y: 0.42 + Math.floor(i / 3) * 0.7 }; c.castShadow = true; glass.add(c); return c; });
-  const th = thermometer(s, { h: 3.6 }); th.position.set(-3.75, 1.1, 0.2); root.add(th, s.box(0.5, 1.1, 0.5, 'wood', { r: 0.04, at: [-3.75, 0.55, 0.2] }));
+  const th = thermometer(s, { h: 3.6 }); th.position.set(-3.75, 1.1, 0.2); root.add(th, foot(s, 1.1, [-3.75, 0, 0.2]));
   const tag = s.label('', () => root.visible && [-3.75, 4.85, 0.2], { side: 'top', tone: 'hot' });
   // Magnifier with 85 molecules: a lattice that loosens, then flies apart.
   const L = s.group(); L.position.set(2.55, 2.9, 0); root.add(L);
-  L.add(s.ring(1.55, 0.1, 'darkwood'), s.disc(1.5, 'paper', { rot: [0, 0, 0], at: [0, 0, -0.25] }), s.cyl(0.13, 1.3, 'darkwood', { at: [0.99, -2.05, 0], rot: [0, 0, 0.45] }));
+  L.add(s.disc(1.5, 'paper', { rot: [0, 0, 0], at: [0, 0, -0.25] }), weld(s, s.group(s.lathe([[1.47, -0.17], [1.62, -0.17], [1.66, -0.1], [1.66, 0.1], [1.62, 0.17], [1.47, 0.17], [1.47, -0.17]], 'gold', { rot: [Math.PI / 2, 0, 0], seg: 96, rough: 0.3 }), s.lathe(smooth(s, [[0, 0], [0.09, 0.01], [0.14, 0.1], [0.15, 0.3], [0.115, 0.75], [0.13, 1.1], [0.1, 1.22], [0, 1.22]]), 'darkwood', { tex: 'darkwood', at: [1.3, -2.72, 0], rot: [0, 0, 0.45], seg: 32 }), s.cyl(0.105, 0.24, 'gold', { at: [0.76, -1.58, 0], rot: [0, 0, 0.45], rough: 0.3 }))));
   const mol = s.many('ball', 85, 'water', { r: 0.115 }); L.add(mol.mesh);
   const Q = []; for (let r = -5; r <= 5; r++) for (let c = -5; c <= 5; c++) { const x = (c + (r % 2 ? 0.5 : 0)) * 0.27, y = r * 0.235; if (Math.hypot(x, y) < 1.33 && Q.length < 85) Q.push({ hx: x, hy: y, x, y, vx: 0, vy: 0, d: Math.hypot(x, y) }); }
   const order = Q.map((_, i) => i).sort((a, b) => Q[b].d - Q[a].d), rank = []; order.forEach((q, i) => { rank[q] = i / Q.length; });
@@ -110,7 +142,7 @@ function melt(s) {
       if (e < E[3]) { const add = (p.power * dt * 20) / 1000; e = Math.min(E[3], e + add); if (add) time += dt * 20; } // 20 times faster than real
       const { T, f, g, n } = state(), level = 0.62 * f * (1 - g) + 0.0001;
       if (Math.abs(level - lvl) > 0.004) { glass.level(level); lvl = level; }
-      fire.forEach((o, i) => o.flicker(t + i * 1.7, 0.25 + p.power / 1100));
+      fire.flicker(t, p.power ? 0.35 + p.power / 1500 : 0);
       cubes.forEach((c, i) => { const k = clamp(1 - f, 0, 1) ** 0.36; c.visible = f < 0.995; c.scale.setScalar(Math.max(0.01, k)); const u = c.userData, afloat = Math.max(0.36 * k, level * 2.7 - 0.2 * k + (i > 5 ? 0.25 : i > 2 ? 0.05 : -0.2) * k); c.position.set(u.x, u.y * (1 - f) + afloat * f, u.z); });
       const boil = f === 1 && T >= 100 && g < 1 && p.power > 0, small = f === 1 && T > 70 && g < 1;
       B.forEach((b, i) => { if (!small || i > (boil ? 40 : 14)) return bub.hide(i); b.y += dt * 1.6; if (b.y > level * 2.7 - 0.06) { b.y = 0.05; b.x = rand.gauss() * 0.45; b.z = rand.gauss() * 0.45; } return bub.at(i, clamp(b.x, -1.1, 1.1), b.y, clamp(b.z, -0.9, 0.9), 0.7 + b.y); }); bub.done();
@@ -141,9 +173,17 @@ function melt(s) {
 // surface escapes and takes more than its fair share along, so the average of the rest drops.
 function sweat(s) {
   const { p } = s, root = s.add(s.group()), rand = s.rng(9), N = 190, V = 70, A = 2.5, H = 0.95, C = 1.35, Y = 1.62;
-  root.add(s.box(7, 0.34, 3, 'skin', { at: [0, Y - 0.17, 0], r: 0.03 }), s.box(7, 1.28, 3, 'pink', { at: [0, 0.64, 0], r: 0.03 }));
-  const F = 1.53;
+  // A block of skin, much enlarged: horny layer, living layer with its wavy lower edge, tissue full of fibres, fat.
+  const F = 1.53, fix = s.group(), xs = Array.from({ length: 141 }, (_, i) => -3.5 + i * 0.05), low = xs.map((x) => [x, Y - 0.36 + 0.07 * Math.sin(x * 5.2) + 0.03 * Math.sin(x * 11 + 1)]), deep = xs.map((x) => [x, 0.4 + 0.045 * Math.sin(x * 6.5) + 0.03 * Math.sin(x * 3.1)]);
+  const layer = (pts, name, o) => { const { THREE } = s, q = new THREE.ExtrudeGeometry(new THREE.Shape(pts.map(([x, y]) => new THREE.Vector2(x, y))), { depth: 3, bevelEnabled: false }); q.translate(0, 0, -1.5); fix.add(s.mesh(q, name, o)); }, line = (y) => [[3.5, y], [-3.5, y]];
+  layer([[-3.5, Y - 0.07], [3.5, Y - 0.07], ...line(Y)], 'skin', { texSize: 1.6, rough: 0.6 }); layer([...low, ...line(Y - 0.065)], '#d68e6c', { tex: 'skin', texSize: 0.9 }); layer([...deep, ...[...low].reverse()], '#e3a19b', { tex: 'skin', texSize: 1.4, rough: 0.6 }); layer([[-3.5, 0], [3.5, 0], ...[...deep].reverse()], '#ecc774', { tex: 'skin', texSize: 0.8 });
+  for (let i = 0; i < 15; i++) { const y = 0.52 + rand() * 0.55, x = rand.range(-3.4, 2.2), l = rand.range(0.7, 1.4), a = rand.range(-0.12, 0.12); fix.add(s.tube([0, 0.25, 0.5, 0.75, 1].map((u) => [Math.min(3.45, x + l * u), y + a * u + 0.03 * Math.sin(u * 9 + i), 1.5]), 0.012, '#f3c9bf', { cast: false })); }
+  const lobes = s.many('ball', 74, 'fat', { r: 0.16, cast: false, rough: 0.45 }), still = new s.THREE.Quaternion(); root.add(lobes.mesh); for (let i = 0; i < 74; i++) { const k = rand.range(0.7, 1.15); lobes.turn(i, -3.36 + (i % 37) * 0.187, (i < 37 ? 0.1 : 0.27) + rand() * 0.04, 1.46, [k, k * 0.85, 0.5], still); } lobes.done();
   root.add(s.tube([[-3.4, 0.45, F], [-2.2, 0.85, F], [-1.2, 0.5, F], [0, 0.9, F], [1.2, 0.5, F], [2.3, 0.85, F], [3.4, 0.45, F]], 0.1, 'blood', { seg: 90 }));
+  for (const [x, y] of [[-2.55, 0.74], [-0.72, 0.62], [0.42, 0.8], [1.95, 0.76]]) fix.add(s.tube([[x, y, F], [x - 0.04, y + 0.25, F], [x - 0.02, 1.2, F], [x + 0.08, 1.27, F], [x + 0.17, 1.18, F], [x + 0.16, y + 0.28, F], [x + 0.26, y - 0.02, F]], 0.026, 'blood', { seg: 50, cast: false }));
+  // Hairs: one is cut through down to its root.
+  const sheath = [[2.78, 0.62, 1.5], [2.82, 0.8, 1.5], [2.95, 1.2, 1.5], [3.08, Y, 1.5]]; fix.add(s.loft(sheath.map((at, i) => ({ at, r: [0.17, 0.13, 0.09, 0.075][i] })), '#c4776a', { steps: 8, rough: 0.5 })); for (const [x, z] of [[3.08, 1.55], [-3.1, -0.9], [-2.9, 0.6], [3.15, -0.5]]) fix.add(s.loft([...(z > 1.5 ? [{ at: [2.79, 0.66, 1.62], r: 0.075 }, { at: [2.95, 1.2, 1.6], r: 0.045 }] : []), { at: [x, Y - 0.02, z], r: 0.042 }, { at: [x + 0.2, Y + 0.55, z + 0.05], r: 0.034 }, { at: [x + 0.55, Y + 1.0, z + 0.1], r: 0.02 }, { at: [x + 0.95, Y + 1.25, z + 0.12], r: 0.003 }], '#5a3c26', { seg: 10, steps: 6, rough: 0.4 }));
+  root.add(weld(s, fix));
   const coil = []; for (let i = 0; i <= 26; i++) coil.push([Math.sin(i * 0.9) * 0.2, 0.42 + i * 0.012 + Math.cos(i * 1.7) * 0.09, F + 0.03]); coil.push([0.05, 0.95, F], [-0.05, 1.25, F], [0.02, Y, F]);
   const gland = s.tube(coil, 0.05, 'sky', { seg: 200 }); gland.position.x = -1.75; root.add(gland);
   const film = s.mesh(new s.THREE.SphereGeometry(1, 40, 14, 0, Math.PI * 2, 0, Math.PI / 2), 'water', { opacity: 0.3, rough: 0.15, cast: false }); film.scale.set(A + 0.08, H + 0.08, C + 0.08); film.position.y = Y; film.renderOrder = 4; root.add(film);
@@ -206,26 +246,33 @@ function cooker(s) {
   const { p } = s, root = s.add(s.group()), rand = s.rng(12), arc = Math.PI * 1.42, from = Math.PI * 0.35, R = 1.45, H = 2.2;
   const air = () => 101.3 * (1 - 2.25577e-5 * p.height) ** 5.2559, speed = (T) => Math.exp((85000 / 8.314) * (1 / 373.15 - 1 / (T + 273.15)));
   const make = (x, lid) => {
-    const g = s.group(); g.position.set(x, 0.75, 0); root.add(g);
-    g.add(s.lathe([[0, 0], [R - 0.05, 0], [R, 0.08], [R, H], [R - 0.09, H], [R - 0.09, 0.1], [0, 0.09]], lid ? 'iron' : 'steel', { from, arc, rough: 0.45 }));
-    g.add(s.box(0.8, 0.16, 0.22, 'black', { r: 0.05, at: [lid ? 1.75 : -1.75, 1.75, -0.35], rot: [0, lid ? 0.2 : -0.2, 0] }));
+    const g = s.group(); g.position.set(x, 0.75, 0); root.add(g); const name = lid ? 'iron' : 'steel', side = lid ? 1 : -1, cut = { from, arc, rough: lid ? 0.36 : 0.24, seg: 80 }, fix = s.group();
+    fix.add(sliced(s, [[0, 0], [R - 0.1, 0], [R - 0.02, 0.04], [R, 0.12], [R, H - 0.05], [R + 0.05, H - 0.01], [R + 0.05, H + 0.02], [R - 0.05, H + 0.02], [R - 0.09, H - 0.04], [R - 0.09, 0.17], [R - 0.16, 0.09], [0, 0.09]], name, cut), sliced(s, [[0, -0.07], [R - 0.14, -0.07], [R - 0.1, -0.05], [R - 0.1, 0], [0, 0]], 'copper', { ...cut, face: 'copper' }));
+    // Handles of black plastic, riveted to the wall.
+    fix.add(s.loft([{ at: [side * (R - 0.02), 1.72, -0.42], r: [0.09, 0.15] }, { at: [side * (R + 0.2), 1.8, -0.45], r: [0.075, 0.1] }, { at: [side * (R + 0.75), 1.86, -0.52], r: [0.09, 0.13] }, { at: [side * (R + 1.25), 1.82, -0.58], r: [0.07, 0.11] }], 'black', { steps: 8, rough: 0.35 }), ...[1.66, 1.78].map((y) => s.ball(0.035, 'steel', { at: [side * (R + 0.01), y, -0.26], seg: 12 })), s.loft([{ at: [-side * (R - 0.02), 1.72, -0.5], r: [0.06, 0.09] }, { at: [-side * (R + 0.2), 1.78, -0.5], r: [0.055, 0.08] }, { at: [-side * (R + 0.26), 1.78, -0.25], r: [0.055, 0.07] }, { at: [-side * (R + 0.18), 1.78, 0], r: [0.055, 0.08] }, { at: [-side * (R - 0.02), 1.72, 0], r: [0.06, 0.09] }], 'black', { steps: 8, rough: 0.35 }));
     const wet = s.cyl(R - 0.1, 1.35, 'water', { at: [0, 0.77, 0], opacity: 0.42, rough: 0.15, cast: false }); wet.renderOrder = 4; g.add(wet);
     let weight = null;
-    if (lid) { g.add(s.lathe([[R + 0.04, H], [R + 0.04, H + 0.12], [1.1, H + 0.3], [0.14, H + 0.4], [0.14, H + 0.3], [1.08, H + 0.2], [R - 0.05, H + 0.03]], 'iron', { from, arc, rough: 0.45 }), s.cyl(0.1, 0.24, 'steel', { at: [0, H + 0.48, 0] })); weight = s.cyl(0.2, 0.26, 'red', { at: [0, H + 0.72, 0] }); g.add(weight); }
-    const spuds = [[-0.55, 0.42, 0.3], [0.45, 0.4, 0.5], [0.05, 0.4, -0.5], [0.72, 0.42, -0.3], [-0.75, 0.42, -0.35], [0, 0.95, 0.15]].map(([a, b, c], i) => { const m = s.blob(0.34, 'fat', { bump: 0.12, seed: i + 1, seg: 4, squash: [1.15, 0.85, 1], at: [a, b, c] }); m.material = spuds0(m, i ? null : 1); g.add(m); return m; });
-    const f = [-0.6, 0, 0.6].map((k) => { const q = flame(s, { size: 0.75 }); q.position.set(x + k, 0.05, 0.1); root.add(q); return q; }); root.add(s.cyl(1.05, 0.1, 'iron', { at: [x, 0.03, 0.05] }));
-    for (const k of [0, 1, 2, 3]) root.add(s.cyl(0.05, 0.75, 'iron', { at: [x + Math.cos(k * 1.57 + 0.6) * 1.25, 0.37, Math.sin(k * 1.57 + 0.6) * 1.25] }));
+    if (lid) {
+      // The lid with its red rubber seal, the locking handle and the valve: a weight that the steam has to lift.
+      fix.add(sliced(s, [[R + 0.07, H - 0.12], [R + 0.11, H - 0.1], [R + 0.11, H + 0.08], [R + 0.02, H + 0.16], [1.1, H + 0.29], [0.5, H + 0.39], [0.13, H + 0.42], [0.13, H + 0.34], [0.5, H + 0.31], [1.08, H + 0.21], [R - 0.02, H + 0.09], [R + 0.07, H + 0.05]], name, cut), s.lathe([[R - 0.08, H + 0.02], [R + 0.05, H + 0.02], [R + 0.05, H + 0.07], [R - 0.08, H + 0.09], [R - 0.08, H + 0.02]], 'red', { from, arc, rough: 0.8, seg: 80 }));
+      fix.add(s.loft([{ at: [1.0, H + 0.33, -0.36], r: [0.08, 0.14] }, { at: [1.5, H + 0.22, -0.42], r: [0.08, 0.13] }, { at: [2.05, H + 0.02, -0.5], r: [0.085, 0.14] }, { at: [2.68, H - 0.12, -0.58], r: [0.065, 0.11] }], 'black', { steps: 8, rough: 0.35 }), s.box(0.2, 0.05, 0.1, 'red', { r: 0.02, at: [1.75, H + 0.22, -0.46], rot: [0, 0, -0.35] }), s.lathe([[0.12, 0.36], [0.17, 0.36], [0.17, 0.44], [0.1, 0.47], [0.1, 0.62], [0.045, 0.63], [0.045, 0.36]], 'steel', { at: [0, H, 0], rough: 0.25 }), s.lathe([[0.1, 0], [0.1, 0.07], [0.06, 0.1], [0, 0.1]], 'steel', { at: [0.55, H + 0.38, -0.45], rough: 0.25 }));
+      weight = s.lathe(smooth(s, [[0.06, -0.1], [0.2, -0.1], [0.215, -0.05], [0.2, 0], [0.215, 0.05], [0.2, 0.1], [0.17, 0.15], [0.08, 0.18], [0, 0.18]], 5), 'red', { at: [0, H + 0.72, 0], rough: 0.35 }); g.add(weight);
+    }
+    g.add(weld(s, fix));
+    const spuds = [[-0.55, 0.42, 0.3], [0.45, 0.4, 0.5], [0.05, 0.4, -0.5], [0.72, 0.42, -0.3], [-0.75, 0.42, -0.35], [0, 0.95, 0.15]].map(([a, b, c], i) => { const m = s.blob(0.34, 'fat', { bump: 0.13, seed: i * 3 + 1, seg: s.low ? 4 : 9, squash: [1.2, 0.85, 0.98], tex: 'skin', texSize: 0.9, rough: 0.6, at: [a, b, c], rot: [0, i * 1.3, 0] }); m.material = spuds0(m, i ? null : 1); g.add(m); return m; });
+    const f = hob(s); f.position.x = x; root.add(f);
     const bubbles = s.many('ball', 46, 'foam', { r: 0.075, opacity: 0.85, cast: false }); g.add(bubbles.mesh); const B = Array.from({ length: 46 }, () => ({ x: rand.range(-1, 1), z: rand.range(-0.8, 0.9), y: rand() * 1.3 }));
-    const th = thermometer(s, { h: 2.7 }); th.position.set(x + (lid ? 2.35 : -2.35), 0.4, 0.3); root.add(th);
+    const th = thermometer(s, { h: 2.7 }); th.position.set(x + (lid ? 2.35 : -2.35), 0.4, 0.3); root.add(th, foot(s, 0.4, [x + (lid ? 2.35 : -2.35), 0, 0.3]));
     const tag = s.label('', () => root.visible && [x + (lid ? 2.35 : -2.35), 3.2, 0.3], { side: 'top', tone: 'hot' }), state = s.label('', () => root.visible && [x, 0.5, 1.6], { side: 'bottom' });
     return { g, x, spuds, f, bubbles, B, th, tag, state, weight, T: 90, cooked: 0, hist: [] };
   };
   const mats = []; const spuds0 = (m, fresh) => { if (fresh) mats.push(m.material.clone()); return mats[mats.length - 1]; };
+  root.add(s.box(10.6, 0.16, 4.4, '#e6e2d9', { r: 0.05, rough: 0.2, at: [0, -0.08, 0] }), ...[-2.35, 2.35].map((x) => s.box(3.7, 0.02, 3.6, '#34363a', { r: 0.01, rough: 0.2, at: [x, 0.004, 0] })));
   const open = make(-2.35, false), shut = make(2.35, true), both = [open, shut], steam = puffs(s, root, 70, 0.17);
   // One enlarged bubble at the bottom of the cooker: vapour pushes out, the pressure of water and gas pushes in.
   const big = s.ball(1, 'foam', { opacity: 0.75, cast: false, rough: 0.2 }); big.renderOrder = 5; root.add(big);
   const arrows = Array.from({ length: 6 }, (_, i) => { const a = s.arrow('physics', { r: 0.035 }), b = s.arrow('hot', { r: 0.035 }); root.add(a, b); return [a, b, (i / 6) * Math.PI * 2 + 0.5]; });
-  const raw = s.tone('fat'), done = s.tone('gold'), BX = 2.35, BY = 1.75, BZ = 1.02;
+  const raw = s.tone('fat'), done = s.tone('#dfb04a'), BX = 2.35, BY = 1.75, BZ = 1.02;
   s.anchor('pot', () => root.visible && [-2.35, 2.2, 1.1]); s.anchor('lidded', () => root.visible && [2.6, 3.05, 0.6]); s.anchor('valve', () => root.visible && [2.35, 3.55, 0.1]); s.anchor('potato', () => root.visible && [2.8, 1.2, 0.75]); s.anchor('rawPotato', () => root.visible && [-1.9, 1.2, 0.75]); s.anchor('bubble', () => root.visible && [BX + 0.2, BY + 0.15, BZ + 0.3]);
   let time = 0, clock = 0, near = 0;
   return {
@@ -239,7 +286,7 @@ function cooker(s) {
         o.P = P; o.Tb = Tb; o.T += clamp(Tb - o.T, -25 * dt, 11 * dt); const boil = o.T > Tb - 0.4;
         o.cooked = Math.min(1.6, o.cooked + (speed(o.T) * dt) / 20); // done after 20 minutes at 100 °C
         const k = clamp(o.cooked, 0, 1); o.spuds[0].material.color.lerpColors(raw, done, k); o.spuds.forEach((m) => { m.scale.set(1 + 0.12 * k, 1 - 0.2 * k, 1 + 0.12 * k); });
-        o.f.forEach((q, i) => q.flicker(t + i + o.x, 1));
+        o.f.flicker(t + o.x, 1);
         o.B.forEach((b, i) => { if (!boil) { if (i > 8 || o.T < 60) return o.bubbles.hide(i); } b.y += dt * (boil ? 1.5 : 0.3); if (b.y > (boil ? 1.42 : 0.35)) { b.y = 0.12; b.x = rand.range(-1.1, 1.1); b.z = rand.range(-0.8, 0.95); } return o.bubbles.at(i, b.x, b.y, b.z, (boil ? 0.6 + b.y * 0.7 : 0.5)); }); o.bubbles.done();
         o.th.set((o.T - 40) / 100);
         if (boil) { if (o === open && rand() < dt * 16) steam.emit(o.x + rand.gauss() * 0.6, 2.4, rand.gauss() * 0.4, [rand.gauss() * 0.15, 1.4, 0], 1.8); if (o === shut && rand() < dt * 12) steam.emit(o.x, 3.65, 0, [(rand() < 0.5 ? -1 : 1) * rand.range(0.8, 1.6), 0.8, rand.gauss() * 0.3], 0.9, 0.7); }
@@ -271,11 +318,12 @@ const lifetime = (T) => { const touch = T < 100 ? 25 + 260 * ((100 - T) / 40) **
 
 function hotPan(s) {
   const { p } = s, root = s.add(s.group()), rand = s.rng(15), RP = 3.6, Y = 0.5;
-  const metal = s.lathe([[0, Y - 0.16], [RP, Y - 0.1], [RP + 0.25, Y + 0.55], [RP + 0.16, Y + 0.57], [RP - 0.08, Y + 0.02], [0, Y]], 'steel', { rough: 0.5 }); metal.material = metal.material.clone(); root.add(metal);
-  root.add(s.box(2.6, 0.2, 0.5, 'black', { r: 0.08, at: [-RP - 1.5, Y + 0.55, 0], rot: [0, 0, -0.08] }));
-  const fire = Array.from({ length: 10 }, (_, i) => { const f = flame(s, { size: 0.5 }); f.position.set(Math.cos(i * 0.628) * 2.2, -0.05, Math.sin(i * 0.628) * 2.2); root.add(f); return f; });
+  const metal = s.lathe([...smooth(s, [[0, Y - 0.13], [RP - 0.3, Y - 0.13], [RP - 0.05, Y - 0.08], [RP + 0.12, Y + 0.16], [RP + 0.27, Y + 0.52], [RP + 0.33, Y + 0.57], [RP + 0.31, Y + 0.61], [RP + 0.22, Y + 0.56], [RP + 0.06, Y + 0.2], [RP - 0.12, Y + 0.03], [RP - 0.4, Y]]), [0, Y]], 'steel', { rough: 0.32, seg: 110 }); metal.material = metal.material.clone(); root.add(metal);
+  // Handle with its rivets, held by a steel bracket; the hob underneath.
+  root.add(weld(s, s.group(s.loft([{ at: [-RP - 0.15, Y + 0.36, 0], r: [0.05, 0.3] }, { at: [-RP - 0.5, Y + 0.55, 0], r: [0.05, 0.17] }, { at: [-RP - 0.85, Y + 0.66, 0], r: [0.06, 0.13] }], 'steel', { steps: 8, rough: 0.3 }), s.loft([{ at: [-RP - 0.72, Y + 0.62, 0], r: [0.1, 0.17] }, { at: [-RP - 1.2, Y + 0.75, 0], r: [0.12, 0.2] }, { at: [-RP - 2.2, Y + 0.95, 0], r: [0.13, 0.24] }, { at: [-RP - 3.0, Y + 1.02, 0], r: [0.09, 0.19] }], 'black', { steps: 10, rough: 0.45 }), ...[-0.17, 0.17].map((z) => s.ball(0.05, 'steel', { at: [-RP - 0.06, Y + 0.4, z], seg: 12 })), s.box(9.6, 0.1, 8.4, '#34363a', { r: 0.05, rough: 0.22, at: [0, -0.12, 0] }))));
+  const fire = hob(s, { r: 2.1, top: Y - 0.11, reach: 3.5, n: 12, size: 0.42, y: -0.07 }); root.add(fire);
   const mat = s.mat('water', { opacity: 0.62, rough: 0.1 }), skin = () => { const m = new s.THREE.Mesh(new s.THREE.SphereGeometry(1, 36, 24), mat); m.castShadow = true; m.renderOrder = 4; root.add(m); return m; };
-  const hero = { m: skin(), r0: 0.72, x: 0, z: 0 }, shine = s.ball(0.07, 'white', { cast: false }); root.add(shine, s.cyl(0.022, 3, 'steel', { at: [0, Y + 2.1, 0], cast: false }));
+  const hero = { m: skin(), r0: 0.72, x: 0, z: 0 }, shine = s.ball(0.07, 'white', { cast: false }); root.add(shine, s.cyl(0.022, 3, 'steel', { at: [0, Y + 2.1, 0], cast: false }), s.lathe([[0.03, 0], [0.1, 0.05], [0.16, 0.3], [0.16, 0.6], [0.2, 0.62], [0.2, 0.7], [0, 0.7]], '#4b7fb0', { at: [0, Y + 2.9, 0], rough: 0.35 }));
   const small = Array.from({ length: 6 }, () => ({ m: skin(), r0: 0.24 }));
   const J = 90, jet = s.many('ball', J, 'foam', { r: 0.045, cast: false }); root.add(jet.mesh); const jets = Array.from({ length: J }, () => ({ a: rand() * 6.283, u: rand() }));
   const steam = puffs(s, root, 60, 0.12);
@@ -291,7 +339,7 @@ function hotPan(s) {
       const T = p.pan, w = wetting(T), life = lifetime(T), fast = 1; age += dt * fast;
       const cooked = T >= 100 ? w : 0; // boiling in contact
       metal.material.color.copy(s.tone('steel')).lerp(s.tone('orange'), clamp((T - 160) / 600, 0, 0.3));
-      fire.forEach((f, i) => f.flicker(t + i, clamp((T - 40) / 260, 0.15, 1.1)));
+      fire.flicker(t, clamp((T - 40) / 260, 0.15, 1.1));
       gap += ((1 - w) * 0.17 - gap) * Math.min(1, dt * 5);
       // The held drop is refilled through the wire, so it keeps its size.
       const wob = 1 + (w < 0.5 ? 0.04 * Math.sin(t * 7) : 0) + cooked * 0.05 * Math.sin(t * 31), flat = 0.74 - 0.3 * w, R = hero.r0 * (1 + 0.3 * w);
@@ -326,26 +374,30 @@ function hotPan(s) {
 
 function corn(s) {
   const { p, THREE } = s, root = s.add(s.group()), rand = s.rng(21);
-  root.add(s.cyl(4.2, 0.12, 'iron', { at: [0, -0.02, 0], rough: 0.6 }));
+  root.add(s.lathe([...smooth(s, [[4.0, -0.12], [4.35, -0.02], [4.66, 0.34], [4.74, 0.5], [4.68, 0.53], [4.56, 0.4], [4.25, 0.1], [3.9, 0.03]]), [0, 0.03]], 'iron', { rough: 0.42, seg: 110 }));
   const body = s.group(); body.position.y = 0.06; root.add(body);
-  const from = 0.95, arc = Math.PI * 2 - 1.25, shape = [[0, 0], [0.32, 0.06], [0.75, 0.6], [1.22, 1.35], [1.42, 2.1], [1.28, 2.75], [0.75, 3.12], [0, 3.2]], inner = shape.map(([x, y]) => [x * 0.93, 0.08 + y * 0.945]);
-  const hullMat = s.mat('gold', { rough: 0.35, side: 'double' }).clone(), shell = new THREE.Mesh(new THREE.LatheGeometry(shape.map(([x, y]) => new THREE.Vector2(x, y)), 56, from, arc), hullMat); shell.castShadow = true;
-  const flesh = s.lathe(inner, 'bone', { from, arc, side: 'double' }); flesh.material = flesh.material.clone();
-  const faces = [from, from + arc].map((a) => { const f = s.mesh(new THREE.ShapeGeometry(new THREE.Shape(inner.map(([x, y]) => new THREE.Vector2(x, y)))), 'bone', { side: 'double', rough: 0.95 }); f.material = flesh.material; f.rotation.y = a - Math.PI / 2; return f; });
-  const rims = [from, from + arc].map((a) => s.tube(shape.map(([x, y]) => [x * Math.sin(a), y, x * Math.cos(a)]), 0.05, 'gold', { cast: false }));
-  const germ = s.ball(0.42, 'fat', { at: [0.05, 0.85, -0.05] }); germ.scale.set(0.8, 1.35, 0.6);
+  const from = 0.95, arc = Math.PI * 2 - 1.25, husk = '#dd9d30', shape = smooth(s, [[0.02, 0], [0.2, 0.03], [0.33, 0.16], [0.46, 0.36], [0.76, 0.78], [1.13, 1.35], [1.37, 1.95], [1.4, 2.45], [1.2, 2.86], [0.72, 3.09], [0.3, 3.06], [0, 3.02]], 6), inner = shape.map(([x, y]) => [x * 0.94, 0.08 + y * 0.945]);
+  const hullMat = s.mat(husk, { rough: 0.26, side: 'double' }).clone(), shell = new THREE.Mesh(new THREE.LatheGeometry(shape.map(([x, y]) => new THREE.Vector2(x, y)), 80, from, arc), hullMat); shell.castShadow = true;
+  // On the cut: glassy hard starch around a floury white middle, and the germ with the seedling in it; a brown cap at the tip.
+  const flesh = s.lathe(inner, '#ecbf72', { from, arc, side: 'double', rough: 0.4 }); flesh.material = flesh.material.clone(); const white = s.mat('bone', { side: 'double', tex: 'bone', texSize: 0.8, rough: 0.95 }).clone();
+  const cutOn = (pts, material, lift) => [from, from + arc].map((a, i) => { const f = s.mesh(new THREE.ShapeGeometry(new THREE.Shape(pts.map(([x, y]) => new THREE.Vector2(x, y)))), material, { cast: false }), m = i ? -1 : 1; f.rotation.y = a - Math.PI / 2; f.position.set(-Math.cos(a) * lift * m, 0, Math.sin(a) * lift * m); return f; });
+  const heart = [[0.0, 1.62], ...smooth(s, [[0.02, 1.62], [0.45, 1.6], [0.86, 1.95], [0.98, 2.35], [0.8, 2.66], [0.4, 2.8], [0.02, 2.82]])], sprout = smooth(s, [[0.01, 0.42], [0.22, 0.44], [0.5, 0.85], [0.55, 1.25], [0.34, 1.48], [0.01, 1.46]]), root0 = smooth(s, [[0.09, 0.62], [0.17, 0.6], [0.23, 0.9], [0.3, 1.2], [0.2, 1.3], [0.12, 1.0]]);
+  const faces = [...cutOn(inner, flesh.material, 0), ...cutOn(heart, white, 0.012), ...cutOn(sprout, s.mat('#f3e2a0', { side: 'double', rough: 0.5 }), 0.014), ...cutOn(root0, s.mat('#cfa045', { side: 'double', rough: 0.5 }), 0.02)];
+  const rims = [from, from + arc].map((a) => s.tube(shape.filter((_, i) => i % 2 === 0).map(([x, y]) => [x * Math.sin(a), y, x * Math.cos(a)]), 0.045, husk, { cast: false, rough: 0.26 }));
+  const germ = s.lathe(shape.slice(0, 14).map(([x, y]) => [x + 0.02, y - 0.01]), '#8a5a30', { rough: 0.8, from, arc });
   const whole = s.group(shell, flesh, ...faces, ...rims, germ); body.add(whole);
-  const split = s.tube([[-1.02, 1.05, 0.25], [-1.2, 1.4, 0.3], [-1.16, 1.75, 0.55], [-1.32, 2.1, 0.45], [-1.2, 2.5, 0.5]], 0.045, 'black', { cast: false }); body.add(split);
+  const crackAt = (y, a, out = 0) => { let i = 1; while (i < shape.length - 1 && shape[i][1] < y) i++; const [r0, y0] = shape[i - 1], [r1, y1] = shape[i], r = r0 + ((r1 - r0) * (y - y0)) / (y1 - y0) + out; return [r * Math.sin(a), y, r * Math.cos(a)]; };
+  const split = s.group(s.tube([[1.0, -0.72], [1.3, -0.8], [1.5, -0.7], [1.75, -0.84], [1.95, -0.74], [2.2, -0.86], [2.5, -0.78]].map(([y, a]) => crackAt(y, a, 0.002)), 0.026, '#3a2413', { cast: false, seg: 60, tension: 0.1 }), s.tube([[1.75, -0.84], [1.85, -0.97], [2.02, -1.0]].map(([y, a]) => crackAt(y, a, 0.002)), 0.018, '#3a2413', { cast: false, tension: 0.1 })); body.add(split);
   // Water between the starch grains, seen on the cut faces.
   const N = 90, water = s.many('ball', N, 'water', { r: 0.055, cast: false }); body.add(water.mesh);
   const W = []; while (W.length < N) { const x = rand.range(0.05, 1.3), y = rand.range(0.25, 3), k = W.length % 2, lim = [0, 0.3, 0.75, 1.15, 1.3, 1.2, 0.7, 0.2][Math.min(7, Math.floor(y / 0.45))]; if (x < lim) W.push({ x, y, a: k ? from + arc : from, k: k ? 1 : -1 }); }
   const push = [[0.55, 0.9], [0.95, 1.6], [1.08, 2.3], [0.7, 2.85]].flatMap(([r, y]) => [from, from + arc].map((a) => { const q = s.arrow('hot', { r: 0.045 }); body.add(q); return [q, r, y, a]; }));
-  const flake = s.many(s.blob(1, 'white', { bump: 0.22, seg: 4, seed: 5 }).geometry, 30, 'white', { rough: 1 }); const puffed = s.group(flake.mesh); puffed.position.y = 1.75; body.add(puffed);
+  const flake = s.many(s.sculpt([{ ball: [0, 0, 0], r: 0.72 }, { ball: [0.52, 0.38, 0.1], r: 0.48 }, { ball: [-0.46, 0.45, 0.2], r: 0.46 }, { ball: [0.1, -0.3, 0.56], r: 0.47 }, { ball: [-0.2, 0.12, -0.6], r: 0.44 }, { ball: [0.45, -0.45, -0.3], r: 0.42 }, { ball: [-0.56, -0.38, -0.1], r: 0.44 }, { ball: [0.05, 0.75, -0.2], r: 0.34 }, { ball: [0.6, 0.0, 0.55], r: 0.3 }], 'white', { cell: 0.09, melt: 0.1 }).geometry, 30, 'white', { rough: 0.9 }); for (let i = 0; i < 30; i++) flake.tint(i, new THREE.Color('#fbf6e6').lerp(new THREE.Color('#f0d99c'), 0.5 * rand() ** 2)); const puffed = s.group(flake.mesh); puffed.position.y = 1.75; body.add(puffed);
   const F = Array.from({ length: 30 }, (_, i) => { const y = 1 - (2 * (i + 0.5)) / 30, r = Math.sqrt(1 - y * y), a = i * 2.4, k = rand.range(0.95, 1.55); return { x: Math.cos(a) * r * k * 1.15, y: y * k * 0.85, z: Math.sin(a) * r * k * 0.95, r: rand.range(0.55, 0.95), late: rand() * 0.12, q: new THREE.Quaternion().setFromEuler(new THREE.Euler(rand() * 3, rand() * 3, rand() * 3)) }; });
-  const bits = Array.from({ length: 7 }, (_, i) => { const m = s.mesh(new THREE.SphereGeometry(1.3, 10, 8, i, 0.7, 0.8 + (i % 3) * 0.4, 0.6), 'gold', { side: 'double', rough: 0.35 }); body.add(m); return m; });
+  const bits = Array.from({ length: 7 }, (_, i) => { const m = s.mesh(new THREE.SphereGeometry(1.3, 10, 8, i, 0.7, 0.8 + (i % 3) * 0.4, 0.6), husk, { side: 'double', rough: 0.3 }); body.add(m); return m; });
   const steam = puffs(s, root, 60, 0.26), tag = s.label('', () => root.visible && [-1.75, 2.6, 0.4], { side: 'left', tone: 'hot' });
   let popped = 0, on = false, auto = false, clock = 0;
-  s.anchor('hull', () => root.visible && !on && [1.42 * Math.sin(from), 2.16, 1.42 * Math.cos(from)]); s.anchor('starch', () => root.visible && !on && [0.62 * Math.sin(from), 2.2, 0.62 * Math.cos(from) + 0.05]); s.anchor('water', () => root.visible && !on && [0.8 * Math.sin(from), 1.7, 0.8 * Math.cos(from) + 0.05]); s.anchor('flake', () => root.visible && on && [0.7, body.position.y + 2.6, 1.1]); s.anchor('crack', () => root.visible && p.crack && !on && [-1.2, 1.8, 0.55]);
+  s.anchor('hull', () => root.visible && !on && [1.42 * Math.sin(from), 2.16, 1.42 * Math.cos(from)]); s.anchor('starch', () => root.visible && !on && [0.62 * Math.sin(from), 2.2, 0.62 * Math.cos(from) + 0.05]); s.anchor('water', () => root.visible && !on && [0.8 * Math.sin(from), 1.7, 0.8 * Math.cos(from) + 0.05]); s.anchor('flake', () => root.visible && on && [0.7, body.position.y + 2.6, 1.1]); s.anchor('crack', () => root.visible && p.crack && !on && crackAt(1.78, -0.83, 0.08));
   const pressure = () => (p.crack ? 101 : Math.max(101, vapour(p.temp)));
   return {
     root,
@@ -356,12 +408,12 @@ function corn(s) {
       if (!on && !p.crack && p.temp >= 180) { on = true; popped = 0; for (let i = 0; i < 34; i++) steam.emit(rand.gauss() * 0.7, 1.8 + rand.gauss() * 0.6, rand.gauss() * 0.7, [rand.gauss() * 2.2, 1.2 + rand.gauss() * 1.4, rand.gauss() * 2.2], 1.1 + rand() * 0.6, 1.2); }
       if (on && p.temp < 150) { on = false; body.position.set(0, 0.06, 0); puffed.rotation.z = 0; }
       const P = pressure(), heat = clamp((p.temp - 20) / 160, 0, 1);
-      whole.visible = !on; split.visible = !on && p.crack; hullMat.color.copy(s.tone('gold')).lerp(s.tone('brown'), p.crack ? clamp((p.temp - 150) / 60, 0, 0.8) : 0);
+      whole.visible = !on; split.visible = !on && p.crack; hullMat.color.copy(s.tone(husk)).lerp(s.tone('brown'), p.crack ? clamp((p.temp - 150) / 60, 0, 0.8) : 0);
       // Above about 150 °C the wet starch turns into a soft, jelly-like mass.
-      flesh.material.color.copy(s.tone('bone')).lerp(s.tone('fat'), clamp((p.temp - 100) / 60, 0, 1) * 0.7);
+      flesh.material.color.copy(s.tone('#ecbf72')).lerp(s.tone('fat'), clamp((p.temp - 100) / 60, 0, 1) * 0.7); white.color.copy(s.tone('bone')).lerp(s.tone('fat'), clamp((p.temp - 100) / 60, 0, 1) * 0.7);
       W.forEach((o, i) => { const j = 0.02 + 0.07 * heat, dry = p.crack ? clamp((p.temp - 100) / 70, 0, 1) : 0; if (on || i / N < dry) return water.hide(i); const x = o.x + Math.sin(t * (4 + heat * 14) + i) * j, y = o.y + Math.cos(t * (5 + heat * 13) + i * 2) * j; return water.at(i, x * Math.sin(o.a), y, x * Math.cos(o.a) + 0.05, 1 + heat * 0.5); }); water.done();
       push.forEach(([q, r, y, a]) => { const L = clamp((P - 101) / 900, 0, 1) * 0.62, dy = (y - 1.7) * 0.35; q.set([(r - 0.1) * Math.sin(a), y, (r - 0.1) * Math.cos(a) + 0.1], [(r - 0.1 + L) * Math.sin(a), y + dy * L, (r - 0.1 + L) * Math.cos(a) + 0.1]); if (on) q.visible = false; });
-      if (p.crack && !on && p.temp > 100 && rand() < dt * 14) steam.emit(-1.3, rand.range(1.3, 2.4), 0.6, [-0.9 + rand.gauss() * 0.2, 0.6, 0.4], 1, 0.6);
+      if (p.crack && !on && p.temp > 100 && rand() < dt * 14) steam.emit(-1.02, rand.range(1.3, 2.4), 0.95, [-0.8 + rand.gauss() * 0.2, 0.6, 0.6], 1, 0.6);
       if (on) popped += dt;
       F.forEach((f, i) => { if (!on) return flake.hide(i); const k = clamp((popped - f.late) / 0.28, 0, 1), e = 1 - (1 - k) ** 3; return flake.turn(i, f.x * e, f.y * e, f.z * e, f.r * (0.25 + 0.75 * e), f.q); }); flake.done();
       bits.forEach((m, i) => { m.visible = on && popped < 1.6; const a = i * 0.95, d = popped * 3.4; m.position.set(Math.cos(a) * d, 1.7 + popped * 3 - 4.5 * popped * popped, Math.sin(a) * d); m.rotation.set(popped * 7 + i, popped * 5, i); });

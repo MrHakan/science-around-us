@@ -2,7 +2,7 @@
 // (and 28,800 bath toys adrift on them), a river and a sea that keeps the salt, and a tank with two waters.
 import { fmt, clamp } from '../kit.js';
 import LAND from '../vendor/land.js';
-import { globe, cloud, tree, table, sun } from '../sim/props.js';
+import { globe, cloud, tree, table, sun, drawLand } from '../sim/props.js';
 import { wobble } from '../sim/shapes.js';
 import { dress, dressLand } from '../sim/surfaces.js';
 
@@ -170,7 +170,7 @@ export default {
 function world(s) {
   const { p, THREE } = s, root = s.add(s.group()), rand = s.rng(11), R = 2.6, { land, flow } = ocean(), V3 = THREE.Vector3;
   root.position.set(0, 3, 0);
-  const earth = globe(s, { r: R, real: true, clouds: false, paint(ctx, w, h) { ctx.fillStyle = 'rgba(255,255,255,.45)'; ctx.fillRect(0, 0, w, h * 0.055); } }); /* sea ice */ earth.rotation.y = Math.PI / 2; root.add(earth); // 180° faces the reader
+  const earth = globe(s, { r: R, real: true, clouds: false, paint(ctx, w, h, rings) { brightSea(ctx, w, h, rings); ctx.fillStyle = 'rgba(255,255,255,.45)'; ctx.fillRect(0, 0, w, h * 0.055); } }); /* sea ice */ earth.rotation.y = Math.PI / 2; root.add(earth); // 180° faces the reader
   root.add(s.cyl(0.95, 0.24, 'wood', { top: 0.7, at: [0, -2.86, 0] }), s.ring(0.72, 0.07, 'darkwood', { at: [0, -2.52, 0], rot: [Math.PI / 2, 0, 0] }));
   const pos = (lat, lon, h, v) => { const a = lat * DEG, l = lon * DEG, r = R + h, c = Math.cos(a) * r; return v.set(-c * Math.sin(l), Math.sin(a) * r, -c * Math.cos(l)); };
   const spot = (lat, lon, h = 0.05) => pos(lat, lon, h, new V3()).add(root.position).toArray();
@@ -200,7 +200,7 @@ function world(s) {
   const far = (a, b, c, d) => Math.acos(clamp(Math.sin(a * DEG) * Math.sin(c * DEG) + Math.cos(a * DEG) * Math.cos(c * DEG) * Math.cos((b - d) * DEG), -1, 1)) * 6371;
   s.anchor('duck', on(() => duck.position.clone().add(root.position).toArray())); s.anchor('spill', on(() => spot(...PLACES[p.place], 0.1))); s.anchor('sitka', on(() => spot(57, -135.5))); s.anchor('coast', on(() => spot(56, -160, 0.1)));
   s.anchor('kuroshio', on(() => facing(33, 141))); s.anchor('patch', on(() => facing(31, -145))); s.anchor('bering', on(() => spot(66, -169))); s.anchor('ice', on(() => spot(84, -10))); s.anchor('westerly', on(() => spot(43, -165, 0.22)));
-  s.label('Sitka', on(() => p.place === 'pacific' && facing(57, -135.5)), { side: 'right', plain: true });
+  s.label('Sitka', on(() => p.place === 'pacific' && facing(57, -135.5)), { side: 'right' });
   const api = {
     root,
     place() {
@@ -369,6 +369,9 @@ function tank(s) {
 }
 
 // ---------- helpers ----------
+
+/** The photo of the deep sea is almost black: a blue haze over the water only, so that marks on it stay readable. */
+function brightSea(ctx, w, h, rings, haze = '#205a82') { if (!rings) return; ctx.save(); drawLand(ctx, w, h, rings); ctx.rect(0, 0, w, h); ctx.clip('evenodd'); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = haze; ctx.fillRect(0, 0, w, h); ctx.restore(); }
 
 /** Smooth hills from a table of random numbers, 0…1; rough adds smaller and smaller ones, sharp turns the hollows into crests. */
 function hills(rand) {

@@ -104,7 +104,7 @@ function mountain(s) {
   const P = s.low ? 300 : 560, puffs = mist(s, P), W = Array.from({ length: P }, (_, i) => ({ x: -1.6 + (4 * i) / P, h: rand.range(0.45, 1.25), z: rand.range(-1.55, 1.55), k: rand.range(0.7, 1.25) }));
   const R = 170, rain = s.many(new THREE.CylinderGeometry(0.014, 0.014, 0.2, 5), R, 'physics', { cast: false }), D = Array.from({ length: R }, () => ({ x: rand(), z: rand.range(-1.7, 1.7), u: rand() }));
   root.add(dots.mesh, puffs.mesh, rain.mesh); W.sort((a, b) => a.z - b.z); // the nearest puffs are drawn last
-  const parcel = s.ball(0.2, 'orange', { opacity: 0.55, cast: false }); root.add(parcel);
+  const parcel = s.ball(0.2, 'orange', { opacity: 0.55, cast: false }); parcel.renderOrder = 3; root.add(parcel); // stays visible inside the cloud
   const rays = [0, 1, 2].map(() => { const a = s.arrow('sun', { r: 0.035 }); root.add(a); return a; });
   let m = crossing(22, 65, 2.5), px = -4, clock = 0;
   const on = (f) => () => root.visible && f();
@@ -353,9 +353,9 @@ function puffPicture(THREE) {
     const H = new Float32Array(S * S); for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) { const X = (x / S) * 2 - 1, Y = (y / S) * 2 - 1; let h = 0; for (const [a, b, r] of balls) { const q = r * r - (X - a) ** 2 - (Y - b) ** 2; if (q > 0) h = Math.max(h, Math.sqrt(q) + 0.55 * Math.sqrt(Math.max(0, 0.75 - a * a - b * b)) - 0.2); } H[y * S + x] = h; }
     const at = (x, y) => H[clamp(y, 0, S - 1) * S + clamp(x, 0, S - 1)];
     for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
-      const gx = (at(x - 2, y) - at(x + 2, y)) * 9, gy = (at(x, y - 2) - at(x, y + 2)) * 9, l = 1 / Math.sqrt(gx * gx + gy * gy + 1), light = clamp(0.3 + 0.62 * (-0.42 * gx + 0.72 * gy + 0.55) * l, 0, 1);
+      const gx = (at(x - 3, y) - at(x + 3, y)) * 4.2, gy = (at(x, y - 3) - at(x, y + 3)) * 4.2, l = 1 / Math.sqrt(gx * gx + gy * gy + 1), light = clamp(0.3 + 0.62 * (-0.42 * gx + 0.72 * gy + 0.55) * l, 0, 1);
       let a = 0; for (let j = -4; j <= 4; j += 2) for (let i = -4; i <= 4; i += 2) a += at(x + i, y + j); a = clamp((a / 25) * 2.1, 0, 1); const r = Math.hypot((x / S) * 2 - 1, (y / S) * 2 - 1), o = (((v >> 1) * S + y) * W + (v & 1) * S + x) * 4;
-      data[o] = data[o + 1] = data[o + 2] = light * 255; data[o + 3] = 255 * a * clamp((0.98 - r) * 4, 0, 1);
+      data[o] = data[o + 1] = data[o + 2] = light * 255; data[o + 3] = 255 * a * clamp((0.98 - r) * 2.4, 0, 1);
     }
   }
   heads = new THREE.DataTexture(data, W, W, THREE.RGBAFormat); heads.minFilter = heads.magFilter = THREE.LinearFilter; heads.needsUpdate = true; return heads;

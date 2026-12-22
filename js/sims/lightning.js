@@ -186,7 +186,7 @@ function caged(s) {
   // The same car twice, cut open on the near side: once in steel, once in plastic.
   const shells = { metal: openCar(s, 'teal'), plastic: openCar(s, 'yellow', 0.6) }; root.add(shells.metal, shells.plastic); for (const c of Object.values(shells)) for (const w of c.windows) w.mesh.visible = w.side < 0;
   root.add(s.box(4, 0.08, 1.9, '#3a3d42', { at: [-0.25, 0.66, 0], tex: 'fabric', texSize: 0.6 })); for (const x of [-0.05, -1.42]) { const o = seat(s, 1.7, '#5d6470'); o.position.set(x, 0.7, 0); root.add(o); }
-  root.add(s.extrude([[1.05, 1.28], [1.0, 1.55], [1.1, 1.7], [1.5, 1.74], [1.75, 1.5], [1.6, 0.8], [1.35, 0.75]], 1.9, '#33363b', { bevel: 0.04, rough: 0.75 }), s.ring(0.25, 0.032, 'black', { at: [0.84, 1.52, 0.45], rot: [0, Math.PI / 2, 0.38] }), s.cyl(0.075, 0.05, 'black', { at: [0.86, 1.52, 0.45], rot: [0, 0, Math.PI / 2 + 0.38] }), s.cyl(0.03, 0.4, 'iron', { at: [1.03, 1.45, 0.45], rot: [0, 0, Math.PI / 2 + 0.38] })); for (const a of [0.5, 2.64, 4.71]) root.add(s.box(0.022, 0.23, 0.045, 'black', { at: [0.84 - Math.sin(a) * 0.045, 1.52 + Math.sin(a) * 0.125, 0.45 + Math.cos(a) * 0.125], rot: [Math.PI / 2 - a, 0, 0.38] }));
+  root.add(s.extrude([[0.99, 1.22], [0.95, 1.46], [1.02, 1.58], [1.3, 1.62], [1.44, 1.48], [1.4, 0.8], [1.2, 0.75]], 1.9, '#33363b', { bevel: 0.04, rough: 0.75 }), s.ring(0.25, 0.032, 'black', { at: [0.84, 1.52, 0.45], rot: [0, Math.PI / 2, 0.38] }), s.cyl(0.075, 0.05, 'black', { at: [0.86, 1.52, 0.45], rot: [0, 0, Math.PI / 2 + 0.38] }), s.cyl(0.03, 0.4, 'iron', { at: [1.03, 1.45, 0.45], rot: [0, 0, Math.PI / 2 + 0.38] })); for (const a of [0.5, 2.64, 4.71]) root.add(s.box(0.022, 0.23, 0.045, 'black', { at: [0.84 - Math.sin(a) * 0.045, 1.52 + Math.sin(a) * 0.125, 0.45 + Math.cos(a) * 0.125], rot: [Math.PI / 2 - a, 0, 0.38] }));
   const guest = person(s, { h: 1.6, shirt: 'orange' }); guest.rotation.y = Math.PI / 2; guest.position.set(0.02, 0.24, 0.45); guest.pose({ lLeg: [-1.4, 0, 0], rLeg: [-1.4, 0, 0], lShin: [1.1, 0, 0], rShin: [1.1, 0, 0], lArm: [-0.5, 0, 0.08], rArm: [-0.5, 0, -0.08], lFore: [-0.5, 0, 0], rFore: [-0.5, 0, 0] }); root.add(guest);
   const NP = s.low ? 160 : 300, puffs = mist(s, NP, '#8f97a4', '#2c333f'), mix = new THREE.Color(); Array.from({ length: NP }, () => [rand.range(-4.1, 4.1), 5.75 + rand() * 0.9, rand.range(-1.6, 0.9), rand.range(1, 1.8)]).sort((a, b) => a[2] - b[2]).forEach(([x, y, z, k], i) => puffs.at(i, x, y, z, k, 0.15 + 0.5 * (y - 5.75) + 0.1 * rand(), 0.85)); puffs.done(); root.add(puffs.mesh);
   const HIT = [-0.35, 2.52, 0.2], bang = bolt(s, 220, 0.026), leaps = bolt(s, 60, 0.014), glow = s.glow('#aab4ff', 3, { opacity: 0 }); glow.position.set(...HIT); root.add(bang, leaps, glow);
@@ -244,7 +244,7 @@ function openCar(s, paint, opacity = 1) {
   g.windows = [];
   for (const { m, q, P, n, is, mid } of parts) {
     const keep = [], glass = { 1: [], '-1': [], 0: [] }; let painted = false;
-    for (let i = 0; i < n; i++) { const c = mid(i); painted ||= is(i, coat); if (is(i, dark)) glass[upright(P, i) ? Math.sign(c[2]) : 0].push(i); else if (!panes.has(key(...c)) && !(door(c) && upright(P, i))) keep.push(i); }
+    for (let i = 0; i < n; i++) { const c = mid(i); painted ||= is(i, coat); if (is(i, dark)) glass[upright(P, i) ? Math.sign(c[2]) : 0].push(i); else if (!panes.has(key(...c)) && !(door(c) && (c[1] < 0.6 || upright(P, i)))) keep.push(i); }
     for (const side of [1, -1, 0]) if (glass[side].length) { const mesh = s.mesh(pick(q, glass[side]), 'glass', { opacity: 0.2, side: 'double', cast: false }); g.body.add(mesh); if (side) g.windows.push({ mesh, side, all: mesh.geometry.attributes.position.array.slice() }); }
     m.geometry = pick(q, keep); m.material = m.material.clone(); m.material.side = THREE.DoubleSide; if (painted && opacity < 1) { m.material.transparent = true; m.material.opacity = opacity; m.castShadow = false; }
   }
@@ -311,9 +311,9 @@ function puffPicture(THREE) {
     const H = new Float32Array(S * S); for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) { const X = (x / S) * 2 - 1, Y = (y / S) * 2 - 1; let h = 0; for (const [a, b, r] of balls) { const q = r * r - (X - a) ** 2 - (Y - b) ** 2; if (q > 0) h = Math.max(h, Math.sqrt(q) + 0.55 * Math.sqrt(Math.max(0, 0.75 - a * a - b * b)) - 0.2); } H[y * S + x] = h; }
     const at = (x, y) => H[clamp(y, 0, S - 1) * S + clamp(x, 0, S - 1)];
     for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
-      const gx = (at(x - 2, y) - at(x + 2, y)) * 9, gy = (at(x, y - 2) - at(x, y + 2)) * 9, l = 1 / Math.sqrt(gx * gx + gy * gy + 1), light = clamp(0.3 + 0.62 * (-0.42 * gx + 0.72 * gy + 0.55) * l, 0, 1);
+      const gx = (at(x - 3, y) - at(x + 3, y)) * 4.2, gy = (at(x, y - 3) - at(x, y + 3)) * 4.2, l = 1 / Math.sqrt(gx * gx + gy * gy + 1), light = clamp(0.3 + 0.62 * (-0.42 * gx + 0.72 * gy + 0.55) * l, 0, 1);
       let a = 0; for (let j = -4; j <= 4; j += 2) for (let i = -4; i <= 4; i += 2) a += at(x + i, y + j); a = clamp((a / 25) * 2.1, 0, 1); const r = Math.hypot((x / S) * 2 - 1, (y / S) * 2 - 1), o = (((v >> 1) * S + y) * W + (v & 1) * S + x) * 4;
-      data[o] = data[o + 1] = data[o + 2] = light * 255; data[o + 3] = 255 * a * clamp((0.98 - r) * 4, 0, 1);
+      data[o] = data[o + 1] = data[o + 2] = light * 255; data[o + 3] = 255 * a * clamp((0.98 - r) * 2.4, 0, 1);
     }
   }
   heads = new THREE.DataTexture(data, W, W, THREE.RGBAFormat); heads.minFilter = heads.magFilter = THREE.LinearFilter; heads.needsUpdate = true; return heads;

@@ -1,7 +1,7 @@
 // Ice ages. Three scenes: the northern ice sheets on a globe through the last 400,000 years (a small model driven by the
 // real changes of the orbit), the Earth on its orbit with the three slow changes, and an ice core with its old air.
 import { fmt, clamp, plot, label } from '../kit.js';
-import { globe, latLon, landRings, sun, starfield, person, thermometer } from '../sim/props.js';
+import { globe, latLon, landRings, drawLand, sun, starfield, person, thermometer } from '../sim/props.js';
 import { dress, dressLand } from '../sim/surfaces.js';
 
 // Measured series, newest first. Every 2,000 years back to 420,000: sunlight on 21 June at 65° north (W/m², worked out
@@ -94,18 +94,20 @@ export default {
 const DOMES = [[60, -88, 21, 25], [55, -120, 12, 10], [63, 22, 13, 15], [73, 48, 9, 13], [57, -5, 6, 6], [73, -42, 13, 9, 'now'], [79, -88, 7, 9]];
 
 function sheets(s) {
-  const { p, THREE } = s, root = s.add(s.group()), R = 2.5, earth = globe(s, { r: R, real: true, clouds: false }), turn = s.group(earth); turn.rotation.y = -58 * rad; root.add(turn);
+  const { p, THREE } = s, root = s.add(s.group()), R = 2.5, earth = globe(s, { r: R, real: true, clouds: false, paint(ctx, w, h, rings) { brightSea(ctx, w, h, rings, '#1f5479'); const g = ctx.createLinearGradient(0, 0, 0, h * 0.1); g.addColorStop(0, 'rgba(240,246,250,.75)'); g.addColorStop(0.6, 'rgba(240,246,250,.5)'); g.addColorStop(1, 'rgba(240,246,250,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, w, h * 0.1); } }), turn = s.group(earth); turn.rotation.y = -58 * rad; root.add(turn);
   const ring = s.tube(Array.from({ length: 72 }, (_, i) => latLon(65, i * 5, R * 1.004)), 0.011, 'yellow', { closed: true, plain: true, cast: false }); turn.add(ring);
   // The ice sheets: one skin over the north of the globe. Where there is no ice it lies hidden under the ground.
-  const LA0 = 34, NA = s.low ? 62 : 118, NO = s.low ? 150 : 300, UP = new THREE.Vector3(0, 1, 0), v = new THREE.Vector3(), rough = hills(s.rng(3)), count = (NA + 1) * (NO + 1), DIR = new Float32Array(count * 3), KEEP = new Float32Array(count).fill(9), BUMP = new Float32Array(count), sheet = new THREE.BufferGeometry(), mesh = s.mesh(sheet, 'white', { tex: 'snow', texSize: 0.7, rough: 0.75, cast: false });
+  const LA0 = 34, NA = s.low ? 62 : 118, NO = s.low ? 150 : 300, UP = new THREE.Vector3(0, 1, 0), v = new THREE.Vector3(), rough = hills(s.rng(3)), count = (NA + 1) * (NO + 1), DIR = new Float32Array(count * 3), KEEP = new Float32Array(count).fill(9), FULL = new Float32Array(count), BUMP = new Float32Array(count), sheet = new THREE.BufferGeometry(), mesh = s.mesh(sheet, 'white', { tex: 'snow', texSize: 0.7, rough: 0.75, cast: false });
   { const idx = []; for (let i = 0; i <= NA; i++) for (let j = 0; j <= NO; j++) { const k = i * (NO + 1) + j, la = LA0 + ((89.5 - LA0) * i) / NA, lo = -180 + (360 * j) / NO; v.copy(latLon(la, lo, 1)).toArray(DIR, k * 3); BUMP[k] = rough(v.x * 9 + 20, v.z * 9 + 20, 4) - 0.5; if (i < NA && j < NO) idx.push(k, k + 1, k + NO + 1, k + 1, k + NO + 2, k + NO + 1); } sheet.setAttribute('position', new THREE.BufferAttribute(DIR.slice().map((q) => q * R * 0.97), 3)); sheet.setAttribute('normal', new THREE.BufferAttribute(DIR.slice(), 3)); sheet.setIndex(idx); } mesh.frustumCulled = false; turn.add(mesh);
   let shown = -1; const share = (la, lo) => { let best = 9; for (const [a, b, ns, ew, now] of DOMES) { const x = ((((lo - b + 540) % 360) - 180) * Math.cos(la * rad)) / ew, y = (la - a) / ns, d = Math.hypot(x, y); if (d < 1) best = Math.min(best, now ? d * 0.0001 : 0.06 + 0.9 * d ** 1.5); } return best; };
   landRings().then((rings) => {
     // Land or water, one circle of latitude at a time.
     for (let i = 0; i <= NA; i++) {
       const la = LA0 + ((89.5 - LA0) * i) / NA, y = la * 10 + 0.013, cut = []; for (const r of rings) for (let a = 0, b = r.length - 2; a < r.length; b = a, a += 2) if (r[a + 1] > y !== r[b + 1] > y) cut.push((((r[b] - r[a]) * (y - r[a + 1])) / (r[b + 1] - r[a + 1]) + r[a]) / 10); cut.sort((a, b) => a - b);
-      for (let j = 0, n = 0; j <= NO; j++) { const lo = -180 + (360 * j) / NO, q = i * (NO + 1) + j; while (n < cut.length && cut[n] < lo) n++; const k = share(la, lo), shallow = (la > 52 && la < 66 && lo > -96 && lo < -76) || (la > 53 && la < 66 && lo > -6 && lo < 30) || (la > 68 && la < 81 && lo > 18 && lo < 70); if (k < 5 && (n % 2 || (shallow && k > 0.05))) KEEP[q] = k; }
+      for (let j = 0, n = 0; j <= NO; j++) { const lo = -180 + (360 * j) / NO, q = i * (NO + 1) + j; while (n < cut.length && cut[n] < lo) n++; const k = share(la, lo), shallow = (la > 52 && la < 66 && lo > -96 && lo < -76) || (la > 53 && la < 66 && lo > -6 && lo < 30) || (la > 68 && la < 81 && lo > 18 && lo < 70); KEEP[q] = k; FULL[q] = k < 5 && (n % 2 || (shallow && k > 0.05)) ? 1 : 0; }
     }
+    // Soften the edge: narrow straits fill up and the margins slope down to the coast.
+    for (let n = 0; n < 3; n++) { const old = FULL.slice(), w = NO + 1; for (let i = 1; i < NA; i++) for (let j = 0; j <= NO; j++) { const q = i * w + j, a = i * w + ((j + NO - 1) % NO), b = i * w + ((j + 1) % NO); FULL[q] = (2 * old[q] + old[a] + old[b] + old[q - w] + old[q + w]) / 6; } }
     shown = -1; s.lab.redraw();
   });
   // Rays: sunlight that falls on ice goes back into space, on dark land and sea most of it stays.
@@ -117,7 +119,7 @@ function sheets(s) {
     root, model() { V = history(help()); shown = -1; }, stop() { going = 0; }, play() { going = 1; T1 = 400; s.set('time', 400); },
     update(dt, t) {
       if (going) { T1 = Math.max(0, T1 - dt * 13); if (Math.abs(p.time - T1) > 25) going = 0; else { s.set('time', Math.round(T1)); if (T1 <= 0) going = 0; } }
-      const x = now(); if (Math.abs(x - shown) > 0.004) { shown = x; const a = sheet.attributes.position.array; for (let i = 0; i < count; i++) { const k = KEEP[i], h = k > 5 ? -0.05 : k < 0.01 ? 0.022 + 0.02 * BUMP[i] : x > k ? 0.016 + 0.15 * Math.sqrt(x - k) + 0.035 * BUMP[i] : -0.05, r = R + h; a[i * 3] = DIR[i * 3] * r; a[i * 3 + 1] = DIR[i * 3 + 1] * r; a[i * 3 + 2] = DIR[i * 3 + 2] * r; } sheet.attributes.position.needsUpdate = true; sheet.computeVertexNormals(); }
+      const x = now(); if (Math.abs(x - shown) > 0.004) { shown = x; const a = sheet.attributes.position.array; for (let i = 0; i < count; i++) { const k = KEEP[i], thick = k > 5 || x <= k ? 0 : k < 0.01 ? 0.024 + 0.02 * BUMP[i] : 0.016 + 0.15 * Math.sqrt(x - k) + 0.035 * BUMP[i], f = clamp((FULL[i] - 0.22) * 3.2, 0, 1), h = thick * f > 0 ? thick * Math.sqrt(f) - 0.03 * (1 - f) : -0.05, r = R + h; a[i * 3] = DIR[i * 3] * r; a[i * 3 + 1] = DIR[i * 3 + 1] * r; a[i * 3 + 2] = DIR[i * 3 + 2] * r; } sheet.attributes.position.needsUpdate = true; sheet.computeVertexNormals(); }
       let j = 0; HITS.forEach((h, i) => { const n = h.clone().normalize(), a = h.clone().addScaledVector(S0, 1.7), out = S0.clone().negate().reflect(n), white = i < 2 ? clamp(x * 2.2 - [0.3, 0.45][i], 0, 1) : 0, back = p.mirror ? 0.1 + 0.6 * white : 0.1, e = h.clone().addScaledVector(out, 1.3); rays.line(i * 2, [a.x, a.y, a.z], [h.x, h.y, h.z], 0.7); rays.line(i * 2 + 1, [h.x, h.y, h.z], [e.x, e.y, e.z], back * 1.6); for (let k = 0; k < 10; k++) { const u = ((k + t * 0.9) % 10) / 10; if (u < 0.6) { v.lerpVectors(a, h, u / 0.6); dots.at(j, v.x, v.y, v.z, 1); } else if (k < back * 10) { v.lerpVectors(h, e, (u - 0.6) / 0.4); dots.at(j, v.x, v.y, v.z, 1); } else dots.hide(j); j++; } }); rays.done(); dots.done();
       const n = Math.round(ppm() / 5); GAS.forEach(([a, b, h], i) => { if (i >= n) { cloud.hide(i); return; } v.copy(latLon(a + 2 * Math.sin(t * 0.3 + i), b + 3 * Math.sin(t * 0.2 + i * 2), R + h)); cloud.at(i, v.x, v.y, v.z, 1); }); cloud.done();
       s.read('a', `${ago(p.time)}: sea level ${x * SEA < 6 ? 'as today' : `${fmt(x * SEA)} m lower`}`); s.read('b', `Whole Earth: ${warm() > -0.25 ? 'as warm as before 1850' : `${fmt(-warm(), 1)} °C colder than before 1850`}`); s.read('c', `Carbon dioxide: ${fmt(ppm())} ppm`);
@@ -210,6 +212,9 @@ function core(s) {
 }
 
 // ---------- helpers ----------
+
+/** The photo of the deep sea is almost black: a blue haze over the water only, so that marks on it stay readable. */
+function brightSea(ctx, w, h, rings, haze = '#205a82') { if (!rings) return; ctx.save(); drawLand(ctx, w, h, rings); ctx.rect(0, 0, w, h); ctx.clip('evenodd'); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = haze; ctx.fillRect(0, 0, w, h); ctx.restore(); }
 
 /** Smooth hills from a table of random numbers, 0…1; rough adds smaller and smaller ones, sharp turns the hollows into crests. */
 function hills(rand) {
