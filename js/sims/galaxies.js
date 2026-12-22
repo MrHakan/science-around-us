@@ -83,10 +83,11 @@ export default {
     // Gas between the stars: faint blue light of the arms, warm light near the centre, and pink knots where stars are born.
     const gas = s.particles(s.low ? 500 : 3200, {
       ...motion,
-      colour: ({ rand, vel }) => { const old = rand(3).lessThan(0.16), d = vel.z.mul(0.85).clamp(-1, 1), own = select(old, color('#ffc58a'), select(rand(12).lessThan(0.045), color('#ff5f8a'), color('#7f9cff'))); return mix(own, select(d.greaterThan(0), mix(color('#c9c9d6'), color('#4f8dff'), d), mix(color('#c9c9d6'), color('#ff5a3c'), d.negate())), shift); },
+      colour: ({ rand, vel }) => { const old = rand(3).lessThan(0.16), d = vel.z.mul(0.85).clamp(-1, 1), own = select(old, color('#7a5a3c'), select(rand(12).lessThan(0.045), color('#ff5f8a'), color('#7f9cff'))); return mix(own, select(d.greaterThan(0), mix(color('#c9c9d6'), color('#4f8dff'), d), mix(color('#c9c9d6'), color('#ff5a3c'), d.negate())), shift); },
       sizeNode: ({ rand }) => select(rand(12).lessThan(0.045).and(rand(3).greaterThan(0.16)), float(0.2), rand(13).mul(0.6).add(0.6)),
-      opacity: s.low ? 0.05 : 0.016, add: true,
+      add: true,
     });
+    gas.mesh.material.opacityNode = TSL.smoothstep(0.5, 0, length(TSL.uv().sub(0.5))).pow(2.4).mul(s.low ? 0.12 : 0.036); // no edges, or single clouds show as discs
     const stars = s.particles(N, {
       ...motion,
       colour: ({ i, vel, rand }) => {

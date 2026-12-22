@@ -213,7 +213,7 @@ function starlight(s) {
   let shift = 0;
   const field = (x, z, out) => { let S = 0, gx = 0, gz = 0, xx = 0, zz = 0, xz = 0; for (const w of waves) { const q = w.x * (x - shift) + w.z * z + w.f, c = w.a * Math.cos(q), n = w.a * Math.sin(q); S += c; gx -= w.x * n; gz -= w.z * n; xx -= w.x * w.x * c; zz -= w.z * w.z * c; xz -= w.x * w.z * c; } const k = p.restless / 50; out.S = S; out.dx = gx * k; out.dz = gz * k; out.I = clamp(1 / Math.max(0.12, Math.abs((1 + xx * k) * (1 + zz * k) - (xz * k) ** 2)), 0, 5); return out; };
   const o = {}, land = (X, Z) => { field(X, Z, o); field(X - o.dx, Z - o.dz, o); return o; }; // the light that arrives at X, Z
-  const lawn = s.surface(s.low ? 60 : 84, s.low ? 22 : 30, W, D, 'grass', { paint: true, rough: 1 }); lawn.position.y = YG; lawn.receiveShadow = false; root.add(lawn);
+  const lawn = s.surface(s.low ? 60 : 84, s.low ? 22 : 30, W, D, 'grass', { paint: true, rough: 1 }); lawn.position.y = YG; lawn.receiveShadow = false; root.add(lawn); if (!s.low) { lawn.material = lawn.material.clone(); dress(lawn.material, { tex: 'grass', size: 0.9, bump: 0.8 }); }
   const dark = s.tone('#3f5a45'), bright = s.tone('#fff1b8'), mix = new THREE.Color();
   // The patches of air.
   const NP = 190, puffs = s.many('ball', NP, 'water', { r: 0.15, cast: false, opacity: 0.55 }), PU = Array.from({ length: NP }, () => [rand.range(-W / 2, W / 2), rand.range(-0.3, 0.42), rand.range(-D / 2 + 0.1, D / 2 - 0.1), rand.range(0.6, 1.2)]); root.add(puffs.mesh); const blue = s.tone('physics'), warm = s.tone('orange'), none = s.tone('sky');
@@ -265,10 +265,26 @@ function starlight(s) {
 function cabin(s) {
   const { p, THREE } = s, root = s.add(s.group()), rand = s.rng(14), R = 2.35, L = 6.6, CY = 2.85;
   const shell = (r, name) => { const m = s.mesh(new THREE.CylinderGeometry(r, r, L, 56, 1, true, 1.25, 3.75), name, { side: 'double' }); m.rotation.z = Math.PI / 2; m.position.y = CY; return m; };
-  root.add(shell(R, 'bone'), shell(R + 0.12, 'white'), s.box(L, 0.12, 3.6, 'steel', { at: [0, 1, -0.35] })); for (const x of [-2.3, -0.75, 0.8, 2.35]) root.add(s.box(0.52, 0.72, 0.06, 'steel', { r: 0.2, at: [x, 3.15, -R + 0.14] }), s.box(0.4, 0.6, 0.08, 'sky', { r: 0.17, at: [x, 3.15, -R + 0.16], glow: 0.35 }));
-  const seat = (x) => root.add(s.box(0.85, 0.24, 1, 'physics', { r: 0.1, at: [x, 1.62, -0.55] }), s.box(0.24, 1.35, 1, 'physics', { r: 0.1, at: [x - 0.46, 2.25, -0.55], rot: [0, 0, 0.14] }), s.box(0.6, 0.5, 0.7, 'iron', { at: [x, 1.3, -0.55] })); seat(-1.9); seat(2.5);
-  const guest = person(s, { h: 1.95, shirt: 'orange' }); guest.rotation.y = Math.PI / 2; guest.position.set(-1.85, 0.78, -0.55); guest.pose({ lLeg: [-1.5, 0, 0], rLeg: [-1.5, 0, 0], lShin: [1.45, 0, 0], rShin: [1.45, 0, 0], lArm: [-0.75, 0, 0.1], rArm: [-0.75, 0, -0.1], lFore: [-0.6, 0, 0], rFore: [-0.6, 0, 0] }); root.add(guest);
-  root.add(s.box(2.7, 0.08, 1.3, 'panel', { r: 0.03, at: [0.62, 1.72, 0.05] }), s.box(0.08, 0.7, 0.9, 'steel', { at: [1.9, 1.4, 0] }));
+  root.add(shell(R, '#efe9dc'), shell(R + 0.14, 'white'), s.box(L, 0.1, 3.6, 'steel', { at: [0, 0.96, -0.35] }), s.box(L - 0.02, 0.05, 3.56, '#4c5a74', { at: [0, 1.03, -0.35], tex: 'fabric', texSize: 0.7, rough: 1 }));
+  // The cut edges show the wall: skin outside, insulation, lining inside; ribs of the hull stand in between.
+  for (const x of [-L / 2, L / 2]) root.add(s.mesh(new THREE.RingGeometry(R, R + 0.14, 60, 1, Math.PI - 5, 3.75), '#d9b45a', { side: 'double', tex: 'fabric', texSize: 0.4, at: [x, CY, 0], rot: [0, Math.PI / 2, 0], cast: false }));
+  // Windows: a rounded frame, a deep reveal, the pane with the sky behind, and a blind that is half down in one of them.
+  const round = (w, h) => Array.from({ length: 40 }, (_, i) => { const a = (i / 40) * 6.2832, c = Math.cos(a), n = Math.sin(a); return [(Math.sign(c) * Math.abs(c) ** 0.6 * w) / 2, (Math.sign(n) * Math.abs(n) ** 0.6 * h) / 2]; });
+  const skyPic = s.paint(8, 128, (ctx, w, h) => { const g = ctx.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#1d4f91'); g.addColorStop(0.55, '#7fb4dd'); g.addColorStop(0.72, '#eaf3f7'); g.addColorStop(1, '#c9dbe6'); ctx.fillStyle = g; ctx.fillRect(0, 0, w, h); });
+  for (const x of [-2.3, -0.75, 0.8, 2.35]) { const z = -R + 0.1; root.add(s.extrude(round(0.66, 0.86), 0.05, 'white', { bevel: 0.03, at: [x, 3.15, z], rough: 0.5 }), s.extrude(round(0.5, 0.7), 0.05, '#c4bfb2', { bevel: 0.01, at: [x, 3.15, z + 0.035], rough: 0.6 })); const pane = s.textured(new THREE.ShapeGeometry(new THREE.Shape(round(0.44, 0.64).map(([a, b]) => new THREE.Vector2(a, b)))), skyPic, { plain: true }); { const u = pane.geometry.attributes.uv, q = pane.geometry.attributes.position; for (let i = 0; i < u.count; i++) u.setXY(i, q.getX(i) + 0.5, q.getY(i) / 0.64 + 0.5); } pane.position.set(x, 3.15, z + 0.075); root.add(pane); if (x > 2) root.add(s.box(0.42, 0.24, 0.012, '#e9e4d6', { at: [x, 3.32, z + 0.083], r: 0.004 })); }
+  // Lockers for the bags along the ceiling, with their doors, and a strip of light below.
+  const locker = s.extrude([[2.02, 4.06], [1.35, 4.12], [1.22, 4.3], [1.3, 4.68], [1.62, 4.72]], L - 0.04, '#f4f0e6', { bevel: 0.03, rough: 0.45 }); locker.rotation.y = Math.PI / 2; root.add(locker, s.box(L - 0.3, 0.02, 0.12, '#fff4d6', { at: [0, 4.03, -1.78], glow: 0.7, cast: false })); for (const x of [-1.65, 0, 1.65]) root.add(s.box(0.014, 0.42, 0.02, '#a9a496', { at: [x, 4.46, -1.24], rot: [-0.2, 0, 0], cast: false })); for (const x of [-2.45, -0.8, 0.8, 2.45]) root.add(s.box(0.2, 0.035, 0.03, 'steel', { at: [x, 4.33, -1.19] }));
+  // The wall below the windows is a panel of its own.
+  root.add(s.box(L - 0.04, 0.05, 0.05, '#c4bfb2', { at: [0, 2.35, -2.27], cast: false }));
+  // Aircraft seats: shell, cushions with a seam, headrest, armrests, belt and legs on a rail.
+  const cloth = { tex: 'fabric', texSize: 0.35, rough: 0.95 }, seat = (x) => { const g = s.group(
+    s.extrude([[-0.45, 1.52], [0.36, 1.5], [0.45, 1.58], [0.42, 1.7], [0.3, 1.75], [-0.1, 1.7], [-0.42, 1.68]], 0.86, 'physics', { bevel: 0.045, ...cloth }), s.extrude([[-0.42, 1.66], [-0.3, 1.7], [-0.36, 2.0], [-0.42, 2.35], [-0.5, 2.62], [-0.62, 2.6], [-0.6, 2.2], [-0.55, 1.8]], 0.82, 'physics', { bevel: 0.05, ...cloth }),
+    s.box(0.13, 0.3, 0.6, '#5f8fd0', { r: 0.06, at: [-0.5, 2.78, 0], rot: [0, 0, 0.12], ...cloth }), s.box(0.016, 0.26, 0.5, 'white', { r: 0.006, at: [-0.436, 2.8, 0], rot: [0, 0, 0.12], tex: 'fabric', texSize: 0.2 }),
+    s.extrude([[-0.52, 1.5], [-0.47, 1.62], [-0.64, 2.3], [-0.68, 2.94], [-0.74, 2.94], [-0.72, 2.2], [-0.6, 1.46]], 0.96, '#d6d2c6', { bevel: 0.02, rough: 0.5 }),
+    ...[-0.53, 0.53].flatMap((z) => [s.box(0.62, 0.07, 0.1, '#3b3f47', { r: 0.03, at: [-0.12, 1.98, z] }), s.box(0.08, 0.42, 0.06, '#8d9299', { r: 0.02, at: [-0.4, 1.78, z] })]),
+    s.box(0.03, 0.02, 0.7, '#2f3238', { at: [0.02, 1.76, 0], rot: [0, 0.18, 0] }), s.box(0.07, 0.03, 0.09, 'steel', { at: [0.02, 1.77, 0.02], rot: [0, 0.18, 0] }), ...[-0.3, 0.3].flatMap((z) => [s.tube([[0.26, 1.48, z], [0.2, 1.3, z], [0.3, 1.06, z]], 0.03, 'steel', { seg: 12 }), s.tube([[-0.36, 1.48, z], [-0.3, 1.3, z], [-0.42, 1.06, z]], 0.03, 'steel', { seg: 12 }), s.box(0.9, 0.03, 0.06, 'steel', { at: [-0.06, 1.07, z] })])); g.position.set(x, 0, -0.55); root.add(g); }; seat(-1.9); seat(2.5);
+  const guest = person(s, { h: 1.95, shirt: 'orange' }); guest.rotation.y = Math.PI / 2; guest.position.set(-1.88, 0.8, -0.55); guest.pose({ lLeg: [-1.5, 0, 0], rLeg: [-1.5, 0, 0], lShin: [1.45, 0, 0], rShin: [1.45, 0, 0], lArm: [-0.75, 0, 0.1], rArm: [-0.75, 0, -0.1], lFore: [-0.6, 0, 0], rFore: [-0.6, 0, 0] }); root.add(guest);
+  root.add(s.box(2.7, 0.07, 1.3, '#f1ede2', { r: 0.03, at: [0.62, 1.725, 0.05], rough: 0.4 }), s.box(2.74, 0.03, 1.34, 'steel', { r: 0.012, at: [0.62, 1.685, 0.05] }), ...[-0.35, 0.45].map((z) => s.tube([[1.88, 1.68, z], [1.8, 1.4, z], [1.88, 1.08, z]], 0.035, 'steel')), s.box(0.12, 0.04, 1.1, 'steel', { at: [1.88, 1.07, 0.05] }));
   // The packet: a pillow whose thickness follows from the volume of the gas inside.
   const packet = (hues) => {
     const nu = 26, nv = 30, g = new THREE.BufferGeometry(), n = (nu + 1) * (nv + 1), pos = new Float32Array(n * 6), col = new Float32Array(n * 6), idx = [];
@@ -282,7 +298,7 @@ function cabin(s) {
     }; return m;
   };
   const hues = [s.tone('red'), s.tone('bone'), s.tone('yellow')], bag = packet(hues), PX = 0.35, PY = 2.63, PZ = 0.1, hold = s.group(bag); hold.position.set(PX, PY, PZ); hold.rotation.y = 1.2; root.add(hold);
-  const twin = packet(hues).fill(1), stand = s.group(twin, s.cyl(0.62, 0.5, 'wood', { at: [0, -1.12, 0] })); stand.position.set(-2.55, 1.37, 2.35); stand.rotation.y = 1.2; root.add(stand);
+  const twin = packet(hues).fill(1), stand = s.group(twin, s.cyl(0.62, 0.07, 'wood', { at: [0, -0.9, 0] }), s.cyl(0.07, 0.4, 'darkwood', { at: [0, -1.12, 0] }), s.cyl(0.4, 0.06, 'wood', { at: [0, -1.33, 0] })); stand.position.set(-2.55, 1.37, 2.35); stand.rotation.y = 1.2; root.add(stand);
   const crisp = (parent, seed) => { const q = s.rng(seed); for (let i = 0; i < 7; i++) parent.add(s.mesh(new THREE.SphereGeometry(0.19, 14, 6, 0, 6.3, 0, 0.8), 'yellow', { side: 'double', at: [q.range(-0.3, 0.3), q.range(-0.62, -0.25), q.range(-0.05, 0.05)], rot: [q.range(1, 2), q.range(0, 3), q.range(0, 3)] })); }; crisp(hold, 3); crisp(stand, 3);
   const NG = 34, gas = s.many('ball', NG, 'physics', { r: 0.04, cast: false }), GP = Array.from({ length: NG }, () => ({ u: rand.range(-0.75, 0.75), v: rand.range(-0.72, 0.8), w: rand.range(-0.8, 0.8), f: rand() * 6.3 })); root.add(gas.mesh);
   // Air in the cabin and outside, at the same scale: 3 balls for each cubic unit at sea level.
