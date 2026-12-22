@@ -85,7 +85,7 @@ export default {
     'Set “On the sea floor settles” to Mud or Shells and move “Trip round the cycle” to 48 % and then to 60 %. Mud becomes shale and slate; shells become limestone and marble.',
     'Choose Fossil and press “Let the animal sink”. Then switch off “Buried quickly” and press it again: this time nothing is left.',
     'Choose Beach sand and press “Send the grains to sea”. The share of quartz grows from 30 % to almost 90 %. Then compare the sand of a coral reef and of a volcano.',
-    'Choose Settling jar, set “Speed-up” to ×10,000 and press “Shake the jar”. The clay lands last, after about five hours of real time.',
+    'Choose Settling jar, set “Speed-up” to ×10,000 and press “Shake the jar”. The clay lands last, after five to six hours of real time.',
   ],
   predict: {
     question: 'You shake a jar of soil and water and put it down. Which grains reach the bottom first?',

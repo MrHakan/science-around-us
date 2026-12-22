@@ -452,6 +452,16 @@ export const SOURCES = {
     {"title":"Molecular dynamics simulation of ice growth from supercooled pure water and from salt solution","by":"M. A. Carignano et al.","year":2006,"url":"https://doi.org/10.3189/172756406781811646"},
     {"title":"The ecosystem implications of road salt as a pollutant of freshwaters","by":"H. A. Dugan, S. E. Arnott","year":2022,"url":"https://doi.org/10.1002/wat2.1629"},
   ],
+  "soap": [
+    {"title":"OpenStax Chemistry 2e, 11.5 — Colloids","url":"https://openstax.org/books/chemistry-2e/pages/11-5-colloids"},
+    {"title":"Hubbe et al. (2022) — Detergency mechanisms and cellulosic surfaces: A review","url":"https://doi.org/10.15376/biores.17.4.hubbe"},
+    {"title":"Routh et al. (1996) — Soaps: From the phoenicians to the 20th century—A historical review","url":"https://doi.org/10.1016/0738-081x(95)00101-k"},
+    {"title":"Yamamoto et al. (2026) — Differential mechanisms of SARS-CoV-2 inactivation by anionic surfactants","url":"https://doi.org/10.1038/s41598-026-36858-8"},
+    {"title":"Anderson et al. (2023) — Investigating the Efficacy of Various Handwashing Methods against Enveloped and Non-Enveloped Viruses","url":"https://doi.org/10.4269/ajtmh.22-0287"},
+    {"title":"Surfactants and Detergents","by":"A. K. Dutta","year":2019,"url":"https://doi.org/10.5772/intechopen.77548"},
+    {"title":"Effect of surfactants on SARS-CoV-2: Molecular dynamics simulations","by":"M. Domingo, J. Faraudo","year":2023,"url":"https://doi.org/10.1063/5.0135251"},
+    {"title":"Soap, water, and severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2): an ancient handwashing strategy for preventing dissemination of a novel virus","by":"M. K. Ijaz et al.","year":2021,"url":"https://doi.org/10.7717/peerj.12041"},
+  ],
   "materials": [
     {"title":"OpenStax University Physics Vol. 1, 12.3 — Stress, Strain, and Elastic Modulus","url":"https://openstax.org/books/university-physics-volume-1/pages/12-3-stress-strain-and-elastic-modulus"},
     {"title":"OpenStax Chemistry 2e, 10.5 — The Solid State of Matter","url":"https://openstax.org/books/chemistry-2e/pages/10-5-the-solid-state-of-matter"},
@@ -663,6 +673,13 @@ export const SOURCES = {
     {"title":"Agriculture for Space: People and Places Paving the Way","by":"R. M. Wheeler","year":2017,"url":"https://doi.org/10.1515/opag-2017-0002"},
     {"title":"When did oxygenic photosynthesis evolve?","by":"R. Buick","year":2008,"url":"https://doi.org/10.1098/rstb.2008.0041"},
     {"title":"Timing and tempo of the Great Oxidation Event","by":"A. P. Gumsley et al.","year":2017,"url":"https://doi.org/10.1073/pnas.1608824114"},
+  ],
+  "plants": [
+    {"title":"The limits to tree height (G. W. Koch, S. C. Sillett, G. M. Jennings, S. D. Davis, 2004)","url":"https://doi.org/10.1038/nature02417"},
+    {"title":"The cohesion-tension theory of sap ascent: current controversies (M. T. Tyree, 1997)","url":"https://doi.org/10.1093/jxb/48.10.1753"},
+    {"title":"The transpiration of water at negative pressures in a synthetic tree (T. D. Wheeler, A. D. Stroock, 2008)","url":"https://doi.org/10.1038/nature07226"},
+    {"title":"Plant Phototropic Growth (C. Fankhauser, J. M. Christie, 2015)","url":"https://doi.org/10.1016/j.cub.2015.03.020"},
+    {"title":"A Cellular Timetable of Autumn Senescence (J. Keskitalo et al., 2005)","url":"https://doi.org/10.1104/pp.105.066845"},
   ],
   "digestion": [
     {"title":"OpenStax Biology 2e, ch. 34 — Animal Nutrition and the Digestive System","url":"https://openstax.org/books/biology-2e/pages/34-introduction"},

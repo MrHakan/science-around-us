@@ -97,6 +97,8 @@ export const QUESTIONS = [
   {"slug":"why-does-ice-float","q":"Why does ice float on water?","sim":"water","field":"chemistry","path":["water","bonding","pressure-buoyancy"]},
   {"slug":"why-do-pipes-burst-in-winter","q":"Why do pipes burst in winter?","sim":"water","field":"chemistry","path":["water","materials","phase-changes"]},
   {"slug":"why-does-salt-melt-ice-on-roads","q":"Why does salt melt ice on roads?","sim":"water","field":"chemistry","path":["water","mixtures","phase-changes"]},
+  {"slug":"how-does-soap-clean-greasy-hands","q":"How does soap clean greasy hands?","sim":"soap","field":"chemistry","path":["soap","water","mixtures"]},
+  {"slug":"how-does-soap-destroy-a-virus","q":"How does soap destroy a virus?","sim":"soap","field":"chemistry","path":["soap","microbes","membranes"]},
   {"slug":"why-does-glass-shatter-but-steel-bends","q":"Why does glass shatter but steel bends?","sim":"materials","field":"chemistry","path":["materials","bonding","atoms"]},
   {"slug":"why-does-a-bent-paper-clip-snap","q":"Why does a paper clip snap when you bend it back and forth?","sim":"materials","field":"chemistry","path":["materials","energy"]},
   {"slug":"why-is-concrete-full-of-steel","q":"Why is concrete full of steel bars?","sim":"materials","field":"chemistry","path":["materials","forces-motion","redox"]},

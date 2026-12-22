@@ -23,6 +23,11 @@ questions, backed by open-access science.
 | [three.js](https://github.com/mrdoob/three.js) r188 | MIT | 3D rendering, WebGPU, TSL |
 | [Natural Earth](https://www.naturalearthdata.com/) 1:110m land, through [world-atlas](https://github.com/topojson/world-atlas) | public domain / ISC | coastlines on every globe |
 | [PubChem](https://pubchem.ncbi.nlm.nih.gov/) element data | public domain | periodic table |
+| [Plate edges](https://github.com/fraxen/tectonicplates) of P. Bird (2003), digital version by H. Ahlenius, Nordpil | ODC-By 1.0 (credited on the About page) | plate tectonics |
+| [USGS](https://earthquake.usgs.gov/) earthquake catalogue | public domain | plate tectonics |
+| [UniProt](https://www.uniprot.org/) protein sequences | CC BY 4.0 (credited on the About page) | tree of life |
+| [NASA Ozone Watch](https://ozonewatch.gsfc.nasa.gov/) | public domain | ozone |
+| LR04 stack (Lisiecki & Raymo 2005), EPICA Dome C ice cores | published data, cited in the stories | ice ages |
 
 Development only: [esbuild](https://esbuild.github.io/) (bundles three.js once, `npm run vendor`),
 [topojson-client](https://github.com/topojson/topojson-client), [Playwright](https://playwright.dev/) (browser tests and the

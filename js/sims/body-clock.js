@@ -34,7 +34,7 @@ export default {
     desk: { from: [0.8, 3.2, 8.6], at: [0.35, 1.5, 0] },
     tube: { from: [-1.1, 2.9, 4.6], at: [-2.3, 1.9, 0] },
     docks: { from: [0, 4.3, 7.2], at: [0, 2.1, 0] },
-    close: { from: [-0.4, 3, 3.6], at: [-0.5, 2.1, 0.3] },
+    close: { from: [0.5, 2.95, 3.9], at: [0.45, 2.05, 0.1] },
   },
   params: {
     mode: { label: 'Show', value: 'clock', options: [{ value: 'clock', label: 'Jet lag', view: 'globe' }, { value: 'pressure', label: 'A whole day awake', view: 'desk' }, { value: 'docks', label: 'Where coffee acts', view: 'docks' }] },
@@ -149,7 +149,7 @@ function desk(s) {
   const N = 54, beads = take(s.many('ball', N, 'orange', { r: 0.105, cast: false })), lid = take(s.cyl(0.43, 0.09, 'white', { at: [-2.3, 2.1, 0], opacity: 0.85, cast: false }));
   const face = dial(s, take, 1.5, 2.55, 'time of day', 'top');
   const stand = { body: [0.08, 0, 0], lArm: [-0.5, 0, 0.25], rArm: [-0.5, 0, -0.25], lFore: [-0.9, 0, 0], rFore: [-0.9, 0, 0], lLeg: [0, 0, 0], rLeg: [0, 0, 0], lShin: [0, 0, 0], rShin: [0, 0, 0], head: [0, 0, 0] };
-  const lying = { ...stand, body: [0, 0, 0], lArm: [0, 0, 0.5], rArm: [0, 0, -0.5], lFore: [-0.5, 0, 0], rFore: [-0.5, 0, 0], head: [0, 0, 0] };
+  const lying = { ...stand, body: [0, 0, 0], lArm: [0.2, 0, 0.12], rArm: [0.2, 0, -0.12], lFore: [-0.25, 0, 0], rFore: [-0.25, 0, 0], head: [0, 0, 0] };
   let res = night(p), shown = 7, clock = 0, down = 0;
   s.anchor('tube', () => root.visible && [-2.3, 2.6, 0.5]); s.anchor('cup', () => root.visible && [0.62, 1.05, 0.26]);
   return {
@@ -193,6 +193,7 @@ function docks(s) {
   const { p, THREE: T } = s, { root, take } = own(s), ND = 18, rand = s.rng(12);
   take(s.mesh(new T.SphereGeometry(7, 64, 32, 0, Math.PI * 2, 0, 0.55), 'teal', { at: [0, -5.1, 0], opacity: 0.95 }));
   const P = Array.from({ length: ND }, (_, i) => { const a = i * 2.4, r = 2.5 * Math.sqrt((i + 0.6) / ND); return [Math.cos(a) * r, Math.sin(a) * r * 0.62]; });
+  const CO = [...P.keys()].sort((a, b) => P[a][0] ** 2 + P[a][1] ** 2 - P[b][0] ** 2 - P[b][1] ** 2);
   const cups = take(s.many(new T.CylinderGeometry(0.2, 0.15, 0.3, 14), ND, 'violet')), balls = take(s.many('ball', ND, 'orange', { r: 0.17 })), caps = take(s.many('ball', ND, 'white', { r: 0.17 }));
   const FL = 26, free = take(s.many('ball', FL, 'orange', { r: 0.13, cast: false })), freeC = take(s.many('ball', 14, 'white', { r: 0.13, cast: false }));
   const fibre = take(s.tube([[-5.6, 2.5, -3.6], [-2, 3.05, -3.8], [2, 3.05, -3.8], [5.6, 2.5, -3.6]], 0.2, 'nerve', { opacity: 0.9 })), pulses = take(s.many('ball', 4, 'yellow', { r: 0.16, glow: 0.7, cast: false }));
@@ -200,15 +201,16 @@ function docks(s) {
   const Y = (x, z) => 1.9 + Math.sqrt(Math.max(0, 49 - x * x - z * z)) - 7;
   const F = Array.from({ length: FL }, () => ({ a: rand() * 6.3, r: 0.9 + rand() * 2.1, h: 0.35 + rand() * 0.6, w: 0.3 + rand() * 0.5 }));
   let res = night(p), shown = 7, clock = 0, run = 0, held = 0;
-  s.anchor('dock', () => root.visible && [P[0][0], Y(P[0][0], P[0][1]) + 0.45, P[0][1]]);
-  s.anchor('caff', () => root.visible && [P[ND - 1][0], Y(P[ND - 1][0], P[ND - 1][1]) + 0.45, P[ND - 1][1]]);
+  s.anchor('dock', () => root.visible && [P[1][0], Y(P[1][0], P[1][1]) + 0.45, P[1][1]]);
+  s.anchor('caff', () => root.visible && [P[CO[0]][0], Y(P[CO[0]][0], P[CO[0]][1]) + 0.45, P[CO[0]][1]]);
   return {
     root, redo() { res = night(p); }, jump(v) { shown = v; },
     update(dt, t) {
       shown += clamp(p.hour - shown, -6, 6) * Math.min(1, dt * 4);
       const [, S] = at(res, shown), q = busy(caffeine(shown, p)), nC = Math.round(ND * q), nA = Math.min(ND - nC, Math.round(ND * (0.15 + 0.78 * S) * (1 - q)));
       held = nA;
-      P.forEach(([x, z], i) => { const y = Y(x, z); cups.at(i, x, y + 0.15, z, 1); cups.tint(i, s.tone(i < nA ? 'violet' : i >= ND - nC ? 'stone' : 'violet')); if (i < nA) balls.at(i, x, y + 0.42, z); else balls.hide(i); if (i >= ND - nC) caps.at(i, x, y + 0.42, z); else caps.hide(i); });
+      const held2 = new Set(CO.slice(0, nC)); let left2 = nA;
+      P.forEach(([x, z], i) => { const y = Y(x, z), blocked = held2.has(i), full = !blocked && left2 > 0 && (left2 -= 1) >= 0; cups.at(i, x, y + 0.15, z, 1); cups.tint(i, s.tone(blocked ? 'stone' : 'violet')); if (full) balls.at(i, x, y + 0.42, z); else balls.hide(i); if (blocked) caps.at(i, x, y + 0.42, z); else caps.hide(i); });
       cups.done(); balls.done(); caps.done();
       const nF = Math.round(FL * (0.1 + 0.9 * S)), nFC = Math.round(14 * q * 2.2);
       F.forEach((f, i) => { const a = f.a + t * f.w * 0.25; if (i < nF) free.at(i, Math.cos(a) * f.r, 2.35 + f.h + 0.08 * Math.sin(t * f.w + i), Math.sin(a) * f.r * 0.7); else free.hide(i); if (i < Math.min(14, nFC)) freeC.at(i, Math.cos(a + 2) * (f.r + 0.35), 2.5 + f.h, Math.sin(a + 2) * (f.r + 0.35) * 0.7); else freeC.hide(i); });

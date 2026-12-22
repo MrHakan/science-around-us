@@ -19,7 +19,7 @@ export default {
     {
       title: 'Why a flight east is worse',
       body: [
-        '<p>Fly from London to Tokyo and the local clocks jump eight hours forward. Your own clock does not. For a few days it still says night when Tokyo says morning, and that mismatch is <span class="term" data-def="The tired, out-of-step feeling after a long flight, while your body clock still runs on the time of the place you left.">jet lag</span>.</p>',
+        '<p>Fly from London to Tokyo in summer and the local clocks jump eight hours forward. Your own clock does not. For a few days it still says night when Tokyo says morning, and that mismatch is <span class="term" data-def="The tired, out-of-step feeling after a long flight, while your body clock still runs on the time of the place you left.">jet lag</span>.</p>',
         '<p>The clock can move, but slowly: about an hour a day, sometimes a little more. Going east you have to pull it earlier, and that is the harder direction, partly because the clock runs slightly longer than a day anyway. Going west you let it run late, which it does willingly, and about an hour and a half a day is normal.</p>',
         '<p>So eight hours east can take a week, while the same journey west takes four or five days. Daylight at the right hour is the strongest help: morning light after flying east, late afternoon and evening light after flying west.</p>',
       ].join(''),

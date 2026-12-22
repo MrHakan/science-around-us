@@ -17,9 +17,7 @@ export default {
   views: {
     home: { from: [0.6, 2.6, 11.6], at: [0, 0.45, 0] },
     cycle: { from: [0.6, 2.6, 11.6], at: [0, 0.45, 0] },
-    lens: { from: [3.4, 3.1, 5.6], at: [2.6, 2.1, 0] },
     fossil: { from: [0.8, 2.6, 10], at: [0.35, 1.4, 0] },
-    shell: { from: [-0.7, 2, 5.2], at: [-0.75, 1.2, 0.6] },
     pores: { from: [2.9, 2.1, 5.4], at: [2.75, 1.55, 0] },
     sand: { from: [0.4, 3.4, 10.6], at: [0.1, 0.95, 0] },
     grains: { from: [2.2, 3, 5.8], at: [2.2, 2.45, 0] },
@@ -195,18 +193,18 @@ const SORTS = [['Gravel', 5e-3, 46, 0.12, '#8c857b', 0.36], ['Sand', 2e-4, 380, 
 
 function jar(s) {
   const { p, THREE } = s, root = s.add(s.group()), rand = s.rng(31), R = 1.02, B = 0.14, H = 3; root.add(s.box(5, 0.12, 3, 'wood', { at: [0, -0.06, 0], r: 0.04 }));
-  const glass = s.cyl(R + 0.06, H + 0.5, 'glass', { at: [0, (H + 0.5) / 2, 0], opacity: 0.16, open: true, seg: 56, cast: false }), water = s.cyl(R, H, 'water', { at: [0, B + H / 2 - 0.05, 0], opacity: 0.22, seg: 56, cast: false }), murky = s.cyl(R - 0.01, H - 0.02, '#a8672f', { at: [0, B + H / 2 - 0.06, 0], opacity: 0.5, seg: 56, cast: false, plain: true }), lid = s.cyl(R + 0.1, 0.22, 'red', { at: [0, H + 0.6, 0], seg: 56 }); murky.material = murky.material.clone(); murky.material.depthWrite = water.material.depthWrite = glass.material.depthWrite = false; const jarG = s.group(glass, water, murky, lid, s.cyl(R + 0.06, 0.08, 'glass', { at: [0, 0.05, 0], opacity: 0.5 })); root.add(jarG);
+  const glass = s.cyl(R + 0.06, H + 0.5, 'glass', { at: [0, (H + 0.5) / 2, 0], opacity: 0.16, open: true, seg: 56, cast: false }), water = s.cyl(R, H, 'water', { at: [0, B + H / 2 - 0.05, 0], opacity: 0.22, seg: 56, cast: false }), murky = s.cyl(0.92, H - 0.02, '#a8672f', { at: [0, B + H / 2 - 0.06, 0], opacity: 0.5, seg: 56, cast: false, plain: true }), lid = s.cyl(R + 0.1, 0.22, 'red', { at: [0, H + 0.6, 0], seg: 56 }); murky.material = murky.material.clone(); murky.material.depthWrite = water.material.depthWrite = glass.material.depthWrite = false; const jarG = s.group(glass, water, murky, lid, s.cyl(R + 0.06, 0.08, 'glass', { at: [0, 0.05, 0], opacity: 0.5 })); root.add(jarG);
   for (let i = 0; i <= 12; i++) jarG.add(s.box(i % 5 ? 0.1 : 0.2, 0.012, 0.01, 'ink', { at: [0, B + i * 0.25, R + 0.075], cast: false, plain: true })); for (const k of [0, 5, 10]) s.label(`${k} cm`, () => root.visible && [0.16, B + k * 0.25, R + 0.08], { side: 'right', plain: true });
   let base = B; const sets = SORTS.map(([name, d, n, r, col, th]) => { const m = s.many(name === 'Gravel' ? new THREE.IcosahedronGeometry(r, 1) : 'ball', n, col, { r, cast: name === 'Gravel', flat: name === 'Gravel' }), y0 = base; base += th; const core = s.cyl(0.9, 1, col, { cast: false }); jarG.add(m.mesh, core); return { name, d, m, core, th, y0, v: sinking(d) * 25, G: Array.from({ length: n }, (_, i) => { const a = rand() * 6.283, q = (R - r - 0.02) * rand() ** 0.2; return { x: q * Math.cos(a), z: q * Math.sin(a), h: rand(), y: y0 + r * 0.6 + ((i + 0.5) / n) * (th - r * 0.6), w: rand() * 6.28 }; }).sort((a, b) => a.y - b.y) }; }); sets.forEach((k) => { const hs = k.G.map((g) => g.h).sort((a, b) => a - b); k.G.forEach((g, i) => { g.h = hs[i]; }); });
   // Grains of one sort all sink equally fast, so the lowest ones land first.
-  let T = 12, wob = 0; const up = (g) => g.y + g.h * (B + H - 0.25 - g.y), yAt = (g, k) => Math.max(g.y, up(g) - k.v * T), left = (k, t = T) => k.G.reduce((a, g) => a + (up(g) - k.v * t > g.y ? 1 : 0), 0) / k.G.length, on = (f) => () => root.visible && f(), say = (t) => (t < 60 ? `${fmt(t)} seconds` : t < 3600 ? `${fmt(t / 60)} minutes` : t < 172800 ? `${fmt(t / 3600)} hours` : `${fmt(t / 86400)} days`);
+  let T = 12, wob = 0; const up = (g) => g.y + g.h * (B + H - 0.25 - g.y), yAt = (g, k) => Math.max(g.y, up(g) - k.v * T), left = (k, t = T) => k.G.reduce((a, g) => a + (up(g) - k.v * t > g.y ? 1 : 0), 0) / k.G.length, on = (f) => () => root.visible && f(), few = (n, one) => (fmt(n) === '1' ? `1 ${one}` : `${fmt(n)} ${one}s`), say = (t) => (t < 60 ? few(t, 'second') : t < 3600 ? few(t / 60, 'minute') : t < 172800 ? few(t / 3600, 'hour') : few(t / 86400, 'day'));
   const curves = sets.map((k) => Array.from({ length: 66 }, (_, i) => [-1 + i / 10, 100 * left(k, 10 ** (-1 + i / 10))]));
   s.anchor('layers', on(() => [0.55, 0.75, R - 0.12])); s.anchor('gravel', on(() => [-0.4, 0.34, R - 0.08])); s.anchor('cloudy', on(() => [-0.45, 2.3, R - 0.05])); sets.forEach((k, i) => s.label(k.name.toLowerCase(), on(() => left(k) < 0.5 && [R + 0.1, k.y0 + k.th / 2, 0.2]), { side: 'right', tone: i % 2 ? 'warn' : undefined }));
   return {
     root, shake() { T = 0; wob = s.calm ? 0 : 0.8; }, stop() {},
     update(dt, t) {
       if (wob > 0) { wob = Math.max(0, wob - dt); jarG.rotation.z = 0.12 * Math.sin(t * 26) * wob; } else { jarG.rotation.z = 0; T = Math.min(6e5, T + dt * 10 ** p.fast); }
-      for (const k of sets) { k.G.forEach((g, i) => { const y = yAt(g, k), free = y > g.y + 0.001; k.m.at(i, g.x + (free ? 0.03 * Math.sin(t * 1.3 + g.w) : 0), y, g.z, 1); }); k.m.done(); const f = k.th * (1 - left(k)); k.core.visible = f > 0.01; k.core.scale.y = Math.max(0.01, f); k.core.position.y = k.y0 + f / 2; } const murk = 0.35 * left(sets[2]) + 0.65 * left(sets[3]); murky.visible = murk > 0.02; murky.material.opacity = 0.62 * murk;
+      for (const k of sets) { k.G.forEach((g, i) => { const y = yAt(g, k), free = y > g.y + 0.001; k.m.at(i, g.x + (free ? 0.03 * Math.sin(t * 1.3 + g.w) : 0), y, g.z, 1); }); k.m.done(); const f = k.th * (1 - left(k)); k.core.visible = f > 0.01; k.core.scale.y = Math.max(0.01, f); k.core.position.y = k.y0 + f / 2; } const murk = 0.35 * left(sets[2]) + 0.65 * left(sets[3]); murky.visible = murk > 0.02; murky.material.opacity = 0.8 * Math.sqrt(murk);
       s.read('a', `Since shaking: ${say(T)}`); const f = sets.filter((k) => left(k) > 0.02).map((k) => k.name.toLowerCase()); s.read('b', f.length ? `Still sinking: ${f.join(', ')}` : 'Everything has settled'); s.read('c', murk > 0.6 ? 'Water: very cloudy' : murk > 0.05 ? 'Water: a little cloudy' : 'Water: clear');
     },
     chart(ctx, w, h, c) {

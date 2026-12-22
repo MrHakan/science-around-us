@@ -92,7 +92,9 @@ pushes to `main` deploy to GitHub Pages.
 ## Credits
 
 3D engine: [three.js](https://threejs.org/) (MIT, [licence](js/vendor/three.LICENSE.txt)). Coastlines:
-[Natural Earth](https://www.naturalearthdata.com/) through [world-atlas](https://github.com/topojson/world-atlas).
+[Natural Earth](https://www.naturalearthdata.com/) through [world-atlas](https://github.com/topojson/world-atlas). The data sets inside single models (plate edges, earthquakes, protein
+sequences, ozone, ice cores) keep their own terms; they are listed in [docs/overhaul.md](docs/overhaul.md) and credited on the
+About page.
 Element data: [PubChem periodic table](https://pubchem.ncbi.nlm.nih.gov/periodic-table/) (NCBI, public domain).
 References are listed on the site's [Sources](https://mrhakan.github.io/science-around-us/sources/) page.
 
