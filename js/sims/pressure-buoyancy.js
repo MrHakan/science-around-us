@@ -243,7 +243,7 @@ function ear(s) {
   // The drum: a thin round skin, seen as a half disc behind the cut, with its cut edge in front.
   const rho = 7, turnN = 14, skinG = new T.BufferGeometry(), DP = new Float32Array((rho + 1) * (turnN + 1) * 3), DI = [];
   for (let i = 0; i < rho; i++) for (let j = 0; j < turnN; j++) { const a = i * (turnN + 1) + j, b = a + turnN + 1; DI.push(a, a + 1, b, a + 1, b + 1, b); }
-  skinG.setAttribute('position', new T.BufferAttribute(DP, 3)); skinG.setIndex(DI);
+  skinG.setAttribute('position', new T.BufferAttribute(DP, 3)); skinG.setIndex(DI); skinG.computeVertexNormals();
   const drum = s.mesh(skinG, 'skin', { side: 'double', rough: 0.35, tex: false }); drum.material = drum.material.clone(); drum.frustumCulled = false; root.add(drum);
   const rimLine = s.rope(18, 'red', { r: 0.032 }); root.add(rimLine.bodies.mesh, rimLine.joints.mesh);
   root.add(s.ring(0.56, 0.05, '#e8c3a0', { arc: Math.PI, at: [0.58, cy, z0], rot: [-Math.PI / 2, Math.PI / 2, 0] }));
@@ -354,7 +354,7 @@ function boat(s) {
   // Water in the tanks: a jacket whose level rises. TABLE turns "how full" into a height, because the tanks are round.
   const N = 26, jacket = new T.BufferGeometry(), JP = new Float32Array(N * 4 * 3), JI = [], R1 = R - 0.006, half = (h, q) => (Math.abs(h) < q ? Math.sqrt(q * q - h * h) : 0);
   for (let i = 0; i < N - 1; i++) for (const k of [0, 2]) { const a = i * 4 + k; JI.push(a, a + 4, a + 1, a + 1, a + 4, a + 5); }
-  jacket.setAttribute('position', new T.BufferAttribute(JP, 3)); jacket.setIndex(JI);
+  jacket.setAttribute('position', new T.BufferAttribute(JP, 3)); jacket.setIndex(JI); jacket.computeVertexNormals();
   const fill = s.mesh(jacket, SEA, { opacity: 0.72, rough: 0.12, side: 'double', cast: false }); fill.frustumCulled = false; model.add(fill);
   const TABLE = [0]; for (let i = 1; i <= 60; i++) { const h = -R1 + ((i - 0.5) / 60) * 2 * R1; TABLE.push(TABLE[i - 1] + half(h, R1) - half(h, r)); }
   const level = (q) => { const goal = q * TABLE[60]; let i = 1; while (i < 60 && TABLE[i] < goal) i++; return -R1 + ((i - 1 + (goal - TABLE[i - 1]) / (TABLE[i] - TABLE[i - 1])) / 60) * 2 * R1; };

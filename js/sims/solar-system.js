@@ -134,7 +134,7 @@ export default {
       const cloth = ['shirt', 'trousers', 'skin'].map((k) => { const m = man.looks[k], own = m.clone(), parts = []; own.colorNode = m.colorNode; own.normalNode = m.normalNode; own.roughnessNode = m.roughnessNode; man.traverse((o) => { if (o.isMesh && o.material === m && (k !== 'skin' || !o.isSkinnedMesh)) parts.push(o); }); for (const o of parts) o.material = own; return [own, own.color.clone()]; });
       const dress = (suit) => { for (const [m, c] of cloth) m.color.set(suit ? '#e6e8ec' : c); pack.visible = suit; };
       const mark = s.box(0.95, 0.025, 0.03, 'sun', { plain: true }); mark.position.set(0, 0, -0.12); root.add(mark);
-      const tag = s.label('', () => field.visible && [x, -0.86, BALL], { side: 'center', plain: true }), top = s.label('', () => field.visible && [x + 0.42, mark.position.y, 0], { side: 'right', tone: 'warn' });
+      const tag = s.label('', () => field.visible && [x, -0.6, BALL], { side: 'center', plain: true }), top = s.label('', () => field.visible && [x + 0.42, mark.position.y, 0], { side: 'right', tone: 'warn' });
       return { name, g, man, dress, mark, tag, top, best: 0 };
     });
     let tick = 9, again = false; // seconds since the crouch began; keep jumping?

@@ -2,7 +2,8 @@
 // real repulsion, sped-up odds), the life of the Sun at true scale (Schröder & Smith 2008), a heavy star
 // whose atoms end up in a person, and stars of any mass with their colour, size and lifetime.
 import { fmt, clamp } from '../kit.js';
-import { sun, starfield, tree, person, globe } from '../sim/props.js';
+import { sun, starfield, tree, person, globe, planet } from '../sim/props.js';
+import { wobble } from '../sim/shapes.js';
 
 const TAU = Math.PI * 2;
 // the Sun’s life: slider position, age (billion years), brightness, surface temperature, radius (Sun today = 1), mass
@@ -16,6 +17,36 @@ const star = (m) => { const L = m ** (m < 0.43 ? 2.3 : 3.5) * (m < 0.43 ? 0.35 :
 const ATOMS = [['Oxygen', 0.65, 0.24, 'red', 1.0], ['Carbon', 0.185, 0.12, '#8f97a8', 1.4], ['Hydrogen', 0.095, 0.62, '#f4f4f0', 2.25], ['Nitrogen', 0.032, 0.012, 'physics', 1.8], ['Calcium', 0.015, 0.004, 'green', 0.6], ['Phosphorus', 0.011, 0.002, 'orange', 0.75], ['Iron and others', 0.012, 0.002, 'copper', 0.35]];
 const SHELLS = [[2.4, '#f4f4f0', 'hydrogen'], [1.95, '#f0dca0', 'helium'], [1.5, '#8f97a8', 'carbon'], [1.12, '#c4453a', 'oxygen'], [0.72, '#c98a3a', 'silicon'], [0.4, '#7c5a48', 'iron']];
 const STAGE = [[0.12, 'The heavy star shines'], [0.19, 'The iron core collapses'], [0.42, 'The star explodes'], [0.66, 'Its atoms mix with other gas'], [0.86, 'New stars and planets form'], [2, 'Atoms in a person']];
+
+/** Skin of a star of any colour: islands of hot gas that rise and sink, darker towards the rim. .cells: how many lie across the star. */
+function starSkin(s, colour, cells = 13) {
+  const { THREE, TSL: T } = s, m = new THREE.MeshBasicNodeMaterial({ color: colour }); m.cells = T.uniform(cells); if (s.low) return m;
+  const p = T.normalize(T.positionGeometry), slow = s.calm ? T.float(0) : T.time.mul(0.045), drift = T.vec3(slow, slow.mul(0.6), slow.negate()), rim = T.float(1).sub(T.clamp(T.dot(T.normalView, T.positionViewDirection), 0, 1));
+  const cell = T.smoothstep(0.05, 0.75, T.mx_worley_noise_float(p.mul(m.cells).add(drift))), patch = T.mx_noise_float(p.mul(m.cells.mul(0.2)).sub(drift)), light = T.mix(1.12, 0.88, cell.mul(0.75).add(patch.mul(0.4)).clamp(0, 1));
+  m.colorNode = T.mix(T.materialColor.mul(light), T.pow(T.materialColor, T.vec3(1.8)).mul(0.62), rim.pow(2.3).mul(0.7)); return m;
+}
+
+/** A small piece of Earth that floats in space: meadow on top, soil and rock below. top(r): height of the meadow. */
+function isle(s, R, top) {
+  const { THREE } = s, SEG = s.low ? 48 : 96, g = s.group(), rim = (a) => R * (1 + 0.035 * wobble(Math.cos(a) * 3, Math.sin(a) * 3, 2));
+  const net = (rows, at) => { const P = [], I = []; for (let j = 0; j <= rows; j++) for (let i = 0; i <= SEG; i++) { const a = (i / SEG) * TAU, [r, y] = at(j / rows, a); P.push(Math.cos(a) * r, y, Math.sin(a) * r); } for (let j = 0; j < rows; j++) for (let i = 0; i < SEG; i++) { const k = j * (SEG + 1) + i; I.push(k, k + SEG + 1, k + 1, k + 1, k + SEG + 1, k + SEG + 2); } const q = new THREE.BufferGeometry(); q.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); q.setIndex(I); q.computeVertexNormals(); return q; };
+  const edge = top(R) - 0.05, rough = (a, v) => 1 + 0.12 * wobble(Math.cos(a) * 4, v * 6, Math.sin(a) * 4) + 0.06 * wobble(Math.cos(a) * 11, v * 15, Math.sin(a) * 11);
+  g.add(s.mesh(net(16, (v, a) => { const r = rim(a) * (1 - v); return [r, v ? top(r) - 0.03 * Math.max(0, 1 - v * 8) ** 2 : edge]; }), 'grass', { texSize: 0.8 }));
+  g.add(s.mesh(net(8, (v, a) => [rim(a) * (1 - 0.16 * v ** 2) * (v ? rough(a, v) * 0.99 : 1), edge - 0.17 * v]), 'soil', { texSize: 0.7, side: 'double' }), s.mesh(net(12, (v, a) => [rim(a) * 0.86 * rough(a, 1 + v) * Math.sqrt(1 - v ** 1.5), edge - 0.15 - 0.42 * v + 0.03 * wobble(Math.cos(a) * 3, v * 4, Math.sin(a) * 3)]), 'rock', { texSize: 0.8, side: 'double' }));
+  return g;
+}
+
+/** Soft round puffs of light: .put(i, x, y, z, size, r, g, b, alpha), then .done(). */
+function puffs(s, root, n) {
+  const { THREE, TSL: T } = s, at = new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4), col = new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4); at.setUsage(THREE.DynamicDrawUsage); col.setUsage(THREE.DynamicDrawUsage);
+  const m = new THREE.SpriteNodeMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }), a = T.instancedDynamicBufferAttribute(at), c = T.instancedDynamicBufferAttribute(col), d = T.smoothstep(0.5, 0, T.length(T.uv().sub(0.5)));
+  m.positionNode = a.xyz; m.scaleNode = a.w; m.colorNode = c.rgb; m.opacityNode = d.mul(d).mul(c.a);
+  const mesh = new THREE.Sprite(m), A = at.array, C = col.array; mesh.count = n; mesh.frustumCulled = false; mesh.renderOrder = 3; root.add(mesh);
+  return { mesh, put(i, x, y, z, k, r, g, b, o) { const j = i * 4; A[j] = x; A[j + 1] = y; A[j + 2] = z; A[j + 3] = k; C[j] = r; C[j + 1] = g; C[j + 2] = b; C[j + 3] = o; }, hide(i) { A[i * 4 + 3] = 0; C[i * 4 + 3] = 0; }, done() { at.needsUpdate = true; col.needsUpdate = true; } };
+}
+
+/** An apple with its stalk, about 2 r wide. */
+const apple = (s, r = 0.065) => s.group(s.lathe([[0, -0.72], [0.22, -0.88], [0.5, -0.78], [0.84, -0.36], [1, 0.12], [0.94, 0.5], [0.68, 0.78], [0.36, 0.82], [0.12, 0.66], [0, 0.55]].map(([x, y]) => [x * r, y * r]), '#c43a2a', { rough: 0.32, seg: 32 }), s.tube([[0, 0.5 * r, 0], [0.05 * r, 0.95 * r, 0], [0.2 * r, 1.35 * r, 0]], 0.07 * r, 'bark', { seg: 8 }));
 
 export default {
   id: 'stars',
@@ -58,22 +89,25 @@ export default {
 
   build(s) {
     const { p, THREE } = s, V = (...a) => new THREE.Vector3(...a), rand = s.rng(11), rootOf = () => s.add(s.group());
-    s.scene.add(starfield(s, { n: s.low ? 300 : 700, r: 60, size: 0.12 }));
+    s.scene.add(starfield(s, { n: s.low ? 300 : 700, r: 60, size: 0.12, band: true }));
     s.key.position.set(-6, 4, 9);
     const own = (m, c) => { m.material = m.material.clone(); m.material.color.set(c); return m; };
     /** A ball with the front right quarter cut away; paint(ctx, size) draws the cut. */
-    const cutaway = (r, skin, paint) => { const g = s.group(), tex = s.paint(1024, 1024, (c, w) => paint(c, w)), shell = s.mesh(new THREE.SphereGeometry(r, 64, 40, Math.PI, Math.PI * 1.5), skin, { plain: true, side: 'double' }); g.add(shell); for (const y of [0, -Math.PI / 2]) { const m = new THREE.MeshBasicNodeMaterial({ map: tex, side: THREE.DoubleSide }), f = new THREE.Mesh(new THREE.CircleGeometry(r, 48, -Math.PI / 2, Math.PI), m); f.rotation.y = y; g.add(f); } return g; };
+    const cutaway = (r, skin, cells, paint) => { const g = s.group(), tex = s.paint(1024, 1024, (c, w) => paint(c, w)), shell = new THREE.Mesh(new THREE.SphereGeometry(r, 72, 48, Math.PI, Math.PI * 1.5), starSkin(s, skin, cells)); g.add(shell); for (const y of [0, -Math.PI / 2]) { const m = new THREE.MeshBasicNodeMaterial({ map: tex, side: THREE.DoubleSide }), f = new THREE.Mesh(new THREE.CircleGeometry(r, 48, -Math.PI / 2, Math.PI), m); f.rotation.y = y; g.add(f); } return g; };
 
     // ----- 1. from the core to the apple -----
     const trip = rootOf(), RS = 2.1, X0 = -1.9, CORE = 0.25 * RS, RAD = 0.71 * RS, XE = 4.4;
-    const solar = cutaway(RS, '#f7b733', (c, w) => { const h = w / 2, g = c.createRadialGradient(h, h, 0, h, h, h); for (const [t, k] of [[0, '#fffbe6'], [0.22, '#fff0b0'], [0.27, '#ffd257'], [0.68, '#f08a24'], [0.715, '#d9661c'], [0.74, '#ef8d2a'], [1, '#f7b733']]) g.addColorStop(t, k); c.fillStyle = g; c.fillRect(0, 0, w, w); c.strokeStyle = 'rgba(120,40,0,.35)'; c.lineWidth = 3; for (const r of [0.25, 0.71]) { c.beginPath(); c.arc(h, h, r * h, 0, 7); c.stroke(); } });
+    const solar = cutaway(RS, '#ffc94d', 24, (c, w) => { const h = w / 2, g = c.createRadialGradient(h, h, 0, h, h, h); for (const [t, k] of [[0, '#fffbe6'], [0.22, '#fff0b0'], [0.27, '#ffd257'], [0.68, '#f08a24'], [0.715, '#d9661c'], [0.74, '#ef8d2a'], [1, '#f7b733']]) g.addColorStop(t, k); c.fillStyle = g; c.fillRect(0, 0, w, w); const q = s.rng(3), ray = (a, r0, r1, wide, k) => { c.strokeStyle = k; c.lineWidth = wide; c.beginPath(); c.moveTo(h + Math.cos(a) * r0 * h, h + Math.sin(a) * r0 * h); c.lineTo(h + Math.cos(a) * r1 * h, h + Math.sin(a) * r1 * h); c.stroke(); };
+      for (let i = 0; i < 520; i++) { const a = q() * TAU, r0 = q.range(0.27, 0.6); ray(a, r0, r0 + q.range(0.04, 0.1), 2, q() < 0.5 ? 'rgba(255,240,180,.10)' : 'rgba(150,50,0,.10)'); } // light fights its way outwards
+      for (let i = 0; i < 2600; i++) { const a = q() * TAU, up = Math.cos(a * 27 + 0.5 * Math.sin(a * 5)), r0 = q.range(0.73, 0.93); ray(a, r0, r0 + q.range(0.03, 0.07), 7, up > 0 ? `rgba(255,216,128,${0.075 * up})` : `rgba(176,66,12,${-0.065 * up})`); } // hot gas rises, cooler gas sinks
+      c.strokeStyle = 'rgba(255,236,170,.75)'; c.lineWidth = 5; c.beginPath(); c.arc(h, h, h * 0.992, 0, 7); c.stroke(); c.strokeStyle = 'rgba(120,40,0,.35)'; c.lineWidth = 3; for (const r of [0.25, 0.71]) { c.beginPath(); c.arc(h, h, r * h, 0, 7); c.stroke(); } });
     solar.position.x = X0; trip.add(solar); const shine = s.glow('sun', 8, { opacity: 0.32 }); shine.position.set(X0, 0, -1); trip.add(shine);
-    const CELLS = 9, boil = s.many('ball', CELLS * 6, '#ffd98a', { r: 0.035, plain: true, seg: 8 }); trip.add(boil.mesh);
+    const CELLS = 9, LOOP = 11, boil = s.many('ball', CELLS * LOOP, '#ffe6a8', { r: 0.024, plain: true, seg: 8 }); trip.add(boil.mesh);
     const NL = s.low ? 60 : 110, rays = s.many('ball', NL, 'yellow', { r: 0.045, plain: true, seg: 10 }), walk = Array.from({ length: NL }, (_, i) => ({ x: 0, y: 0, a: 0, out: false, t: (i / NL) * 14, gone: true })); trip.add(rays.mesh);
-    const hill = s.ball(0.95, 'grass'); hill.scale.y = 0.4; hill.position.set(XE, -0.72, 0); const plant = tree(s, { h: 1.35 }); plant.position.set(XE - 0.15, -0.36, 0); const eater = person(s, { h: 0.55, shirt: 'teal' }); eater.position.set(XE + 0.5, -0.4, 0.2); eater.pose({ rArm: [-1.5, 0, 0.2], rFore: [-1.1, 0, 0] }); trip.add(hill, plant, eater);
-    const crown = V(XE - 0.15, 0.55, 0), apples = [[-0.28, 0.25, 0.38], [0.1, 0.4, 0.45], [0.27, 0.18, 0.36]].map(([x, y, z]) => { const a = s.ball(0.065, 'red'); a.position.set(crown.x + x, y, z); trip.add(a); return a; });
+    const hill = isle(s, 0.95, (r) => -0.34 - 0.14 * r * r); hill.position.set(XE, 0, 0); const plant = tree(s, { h: 1.35 }); plant.position.set(XE - 0.15, -0.36, 0); const eater = person(s, { h: 0.55, shirt: 'teal' }); eater.position.set(XE + 0.5, -0.4, 0.2); eater.pose({ rArm: [-1.5, 0, 0.2], rFore: [-1.1, 0, 0] }); { const snack = apple(s, 0.045); snack.position.set(0, -0.31, 0.03); eater.joints.rFore.add(snack); } trip.add(hill, plant, eater);
+    const crown = V(XE - 0.15, 0.55, 0), apples = [[-0.28, 0.25, 0.38], [0.1, 0.4, 0.45], [0.27, 0.18, 0.36]].map(([x, y, z]) => { const a = apple(s); a.position.set(crown.x + x, y, z); trip.add(a); return a; });
     const sugar = s.many('ball', 12, 'white', { r: 0.028, plain: true, seg: 8 }); trip.add(sugar.mesh);
-    s.label('core', () => trip.visible && [X0 + 0.2, -0.22, 0.3], { side: 'center', plain: true }); s.label('Earth, not to scale', () => trip.visible && [XE, -1.15, 0], { side: 'bottom', plain: true });
+    s.label('core', () => trip.visible && [X0 + 0.2, -0.22, 0.3], { side: 'center', plain: true }); s.label('Earth, not to scale', () => trip.visible && [XE, -1.02, 0], { side: 'bottom', plain: true });
     const roam = (dt, t) => {
       walk.forEach((o, i) => {
         o.t += dt; if (o.gone) { if (o.t < 14) { rays.hide(i); return; } o.gone = false; o.out = false; o.t = rand.range(0, 6); o.x = rand.range(0.02, CORE); o.y = rand.range(-CORE, CORE) * 0.8; }
@@ -81,7 +115,7 @@ export default {
         else { o.x += o.vx * dt; o.y += o.vy * dt; if (Math.hypot(o.x + X0 - crown.x, o.y - crown.y) < 0.42 || Math.hypot(o.x, o.y) > 9) { o.gone = true; o.t = rand.range(6, 14); } }
         const r = Math.hypot(o.x, o.y); rays.at(i, X0 + o.x, o.y, 0.03, 1); rays.tint(i, r < CORE ? 'violet' : r < RAD ? 'blue' : o.out ? 'yellow' : 'white');
       }); rays.done();
-      for (let c = 0; c < CELLS; c++) { const a = (-0.42 + (0.84 * (c + 0.5)) / CELLS) * Math.PI, dir = c % 2 ? 1 : -1; for (let k = 0; k < 6; k++) { const w = t * 0.9 * dir + (k / 6) * TAU, r = 0.855 * RS + Math.cos(w) * 0.19, b = a + (Math.sin(w) * 0.2) / RS; boil.at(c * 6 + k, X0 + Math.cos(b) * r, Math.sin(b) * r, 0.025, 1); } } boil.done();
+      for (let c = 0; c < CELLS; c++) { const a = (-0.42 + (0.84 * (c + 0.5)) / CELLS) * Math.PI, dir = c % 2 ? 1 : -1; for (let k = 0; k < LOOP; k++) { const w = t * 0.9 * dir + (k / LOOP) * TAU, r = 0.855 * RS + Math.cos(w) * 0.19, b = a + (Math.sin(w) * 0.2) / RS; boil.at(c * LOOP + k, X0 + Math.cos(b) * r, Math.sin(b) * r, 0.025, 1 + 0.35 * Math.cos(w)); } } boil.done();
       for (let k = 0; k < 12; k++) { const u = (t * 0.16 + k / 12) % 1, a = apples[k % 3].position; sugar.at(k, crown.x + (a.x - crown.x) * u + Math.sin(k * 5) * 0.2 * (1 - u), crown.y + 0.12 + (a.y - crown.y - 0.12) * u, 0.42 + (a.z - 0.4) * u, 1); } sugar.done(); apples.forEach((a, i) => a.scale.setScalar(1 + 0.12 * Math.sin(t * 1.4 + i * 2)));
     };
 
@@ -113,28 +147,36 @@ export default {
     };
 
     // ----- 3. the Sun’s life: 1 unit = 100 radii of today’s Sun -----
-    const life = rootOf(), AU = 2.15, orbs = [['Mercury', 0.387, 0.05, '#b3a79a', 0.24], ['Venus', 0.723, 0.07, '#e8cf9a', 0.62], ['Earth', 1, 0.075, '#4f93d8', 1], ['Mars', 1.524, 0.055, '#c9623c', 1.88]].map(([name, a, r, c, T], i) => { const b = own(s.ball(r, c), c), ring = s.ring(1, 0.004, 'faint', { rot: [Math.PI / 2, 0, 0], plain: true, seg: 120 }); life.add(b, ring); s.label(name, () => life.visible && b.visible && s.camera.position.length() > 6 && b, { side: 'top', plain: true }); return { name, a, b, ring, T, ph: i * 1.9 + 0.6 }; });
-    const giant = own(s.ball(1, 'sun', { plain: true, seg: 64 }), '#fff'), halo = s.glow('#fff', 1, { opacity: 0.6 }); halo.material = halo.material.clone(); life.add(giant, halo);
-    const puff = s.many('ball', 260, 'teal', { r: 0.03, plain: true, seg: 8 }), dirs = Array.from({ length: 260 }, () => V(rand.gauss(), rand.gauss(), rand.gauss()).normalize()); life.add(puff.mesh); const veil = s.glow('teal', 7, { opacity: 0 }); veil.material = veil.material.clone(); life.add(veil); dirs.forEach((_, i) => puff.tint(i, i % 3 ? 'teal' : 'pink'));
-    const wet = globe(s, { r: 0.72 }), dry = own(s.ball(0.715, 'sand'), '#b08a5a'), then = s.group(wet, dry); then.position.set(-3.75, 1.85, 0); life.add(then); wet.ball.material.transparent = true;
+    const life = rootOf(), AU = 2.15, lamp = new THREE.PointLight('#fff4e0', 3.2, 0, 0), orbs = [['Mercury', 0.387, 0.05, '#b3a79a', 0.24], ['Venus', 0.723, 0.07, '#e8cf9a', 0.62], ['Earth', 1, 0.075, '#4f93d8', 1], ['Mars', 1.524, 0.055, '#c9623c', 1.88]].map(([name, a, r, c, T], i) => { const b = planet(s, name.toLowerCase(), { r, light: lamp }), ring = s.ring(1, 0.004, 'faint', { rot: [Math.PI / 2, 0, 0], plain: true, seg: 120 }); life.add(b, ring); s.label(name, () => life.visible && b.visible && s.camera.position.length() > 6 && b, { side: 'top', plain: true }); return { name, a, b, ring, T, ph: i * 1.9 + 0.6 }; });
+    life.add(lamp); const ember = own(s.ball(0.075, 'rock'), '#b08a5a'); life.add(ember); // the Earth once it has dried out
+    const giant = new THREE.Mesh(new THREE.SphereGeometry(1, 72, 48), starSkin(s, '#ffffff')), halo = s.glow('#fff', 1, { opacity: 0.6 }); halo.material = halo.material.clone(); life.add(giant, halo);
+    const puff = puffs(s, life, 420), dirs = Array.from({ length: 420 }, () => V(rand.gauss(), rand.gauss(), rand.gauss()).normalize()); const veil = s.glow('teal', 7, { opacity: 0 }); veil.material = veil.material.clone(); life.add(veil);
+    const wet = globe(s, { r: 0.72, real: true, light: [0, 0, 60] }), dry = globe(s, { r: 0.715, ocean: '#c9a878', ground: '#94704a', ice: false }), then = s.group(wet, dry); then.position.set(-3.75, 1.85, 0); life.add(then); wet.ball.material.transparent = true;
     const thenTag = s.label('', () => life.visible && then.visible && [then.position.x, then.position.y - 0.75, 0], { side: 'bottom', plain: true });
     let now = at(3);
     const grow = () => {
       now = at(p.age); const r = now.R / 100, c = heat(now.T); giant.scale.setScalar(Math.max(r, 0.014)); giant.material.color.setRGB(...c, THREE.SRGBColorSpace); halo.material.color.setRGB(...c, THREE.SRGBColorSpace); halo.scale.setScalar(Math.max(r * 3.1, 0.5 + 0.16 * Math.log10(now.L + 1))); const lost = p.age > 9.05 ? clamp((p.age - 9.05) / 0.95, 0, 1) : 0;
-      dirs.forEach((v, i) => { if (!lost) { puff.hide(i); return; } const q = 1.5 + lost * (2.6 + (i % 7) * 0.13); puff.at(i, v.x * q, v.y * q, v.z * q, 1.3 - lost * 0.6); }); puff.done(); veil.material.opacity = lost ? 0.4 * (1 - lost * 0.6) : 0; veil.scale.setScalar(5 + lost * 4);
+      dirs.forEach((v, i) => { if (!lost) { puff.hide(i); return; } const k = (i % 7) / 7, q = (1.5 + lost * (2.2 + k * 0.9)) * (0.92 + 0.1 * wobble(v.x * 5, v.y * 5, v.z * 5)), f = 0.2 - 0.1 * lost; if (k > 0.55) puff.put(i, v.x * q, v.y * q, v.z * q, 1.1, 1, 0.38, 0.36, f); else puff.put(i, v.x * q, v.y * q, v.z * q, 1.25, 0.22, 0.85, 0.72, f); }); // glowing shell: hydrogen red outside, oxygen green inside puff.done(); veil.material.opacity = lost ? 0.4 * (1 - lost * 0.6) : 0; veil.scale.setScalar(5 + lost * 4);
       const gone = p.age >= 7.4; for (const o of orbs) { const d2 = (o.a * AU) / now.M; o.d = o.name === 'Mars' || p.age < 7 ? d2 : Math.min(d2, o.a * AU * 1.22); o.ring.scale.setScalar(o.d); o.b.visible = o.name === 'Mars' || (o.name === 'Earth' ? !gone : p.age < (o.name === 'Venus' ? 7.33 : 7.18)); o.ring.visible = o.b.visible; }
-      const boil2 = clamp((p.age - 3.35) / 0.5, 0, 1), glow = clamp((p.age - 6.3) / 0.9, 0, 1); dry.material.color.setRGB(0.69 + 0.31 * glow, 0.54 - 0.3 * glow, 0.35 - 0.27 * glow); dry.scale.setScalar(0.985); wet.ball.material.opacity = 1 - boil2; wet.visible = boil2 < 1; then.visible = !gone; orbs[2].b.material.color.set(boil2 < 0.5 ? '#4f93d8' : glow > 0.4 ? '#ff6a3c' : '#b08a5a'); thenTag.set(boil2 < 0.3 ? 'Earth: oceans and life' : glow < 0.3 ? 'Earth: dry and hot' : 'Earth: molten rock');
+      const boil2 = clamp((p.age - 3.35) / 0.5, 0, 1), glow = clamp((p.age - 6.3) / 0.9, 0, 1); { const m = dry.ball.material; m.color.setRGB(1, 1 - 0.55 * glow, 1 - 0.7 * glow); m.emissive.setRGB(1, 0.16, 0.03); m.emissiveIntensity = 0.75 * glow; } dry.scale.setScalar(0.985); for (const m of [wet.clouds, wet.air]) if (m) m.visible = boil2 < 0.3; wet.ball.material.opacity = 1 - boil2; wet.visible = boil2 < 1; then.visible = !gone; ember.visible = boil2 >= 0.5 && !gone; orbs[2].b.scale.setScalar(ember.visible ? 0.9 : 1); ember.material.color.set(glow > 0.4 ? '#ff6a3c' : '#b08a5a'); giant.material.cells.value = clamp(13 - 3.4 * Math.log10(Math.max(now.R, 1)), 4.5, 13); thenTag.set(boil2 < 0.3 ? 'Earth: oceans and life' : glow < 0.3 ? 'Earth: dry and hot' : 'Earth: molten rock');
       s.read('a', `${fmt(now.age, 2)} billion years old`); s.read('b', `Surface ${fmt(now.T - 273, 0)} °C`); s.read('c', now.L < 0.95 ? `${fmt(now.L, 2)} × today` : `${fmt(now.L, now.L < 10 ? 2 : 0)} × as bright as today`); s.read('d', now.R > 1.5 ? `${fmt(now.R, 0)} × as wide as today` : now.R < 0.1 ? 'As small as the Earth' : `${fmt(now.R, 2)} × as wide as today`);
     };
 
     // ----- 4. a heavy star, its explosion, and a person -----
-    const dust = rootOf(), onion = cutaway(2.4, '#cfe0ff', (c, w) => { for (const [r, k] of SHELLS) { c.fillStyle = k; c.beginPath(); c.arc(w / 2, w / 2, ((r / 2.4) * w) / 2, 0, 7); c.fill(); } }); dust.add(onion);
+    const dust = rootOf(), onion = cutaway(2.4, '#cfe0ff', 11, (c, w) => {
+      const h = w / 2, q = s.rng(5), px = (r) => (r / 2.4) * h, disc = (r, k) => { c.fillStyle = k; c.beginPath(); c.arc(h, h, r, 0, 7); c.fill(); };
+      SHELLS.forEach(([r, k], i) => { // each layer glows more towards its hot inner side, where the next fusion burns
+        const inner = SHELLS[i + 1]?.[0] ?? 0, g = c.createRadialGradient(h, h, px(inner), h, h, px(r)), base = new THREE.Color(k), mixed = (o, f) => `#${base.clone().lerp(new THREE.Color(o), f).getHexString()}`; g.addColorStop(0, mixed(inner ? '#fff2cf' : '#ffb070', 0.3)); g.addColorStop(0.35, k); g.addColorStop(1, mixed('#1c1420', 0.16)); disc(px(r), g);
+        for (let n = 0; n < 190; n++) { const a = q() * TAU, d2 = px(q.range(inner + 0.02, r - 0.02)); c.strokeStyle = q() < 0.5 ? 'rgba(255,255,255,.07)' : 'rgba(60,20,30,.035)'; c.lineWidth = q.range(2, 9); c.beginPath(); c.arc(h, h, d2, a, a + q.range(0.05, 0.3)); c.stroke(); }
+      });
+      SHELLS.slice(1).forEach(([r]) => { c.strokeStyle = 'rgba(255,226,160,.6)'; c.lineWidth = 5; c.beginPath(); c.arc(h, h, px(r), 0, 7); c.stroke(); });
+    }); dust.add(onion);
     SHELLS.forEach(([r, , name], i) => { const m = (r + (SHELLS[i + 1]?.[0] ?? 0)) / 2, a = [62, 42, 22, 0, -48, 0][i] * (Math.PI / 180); s.label(name, () => dust.visible && p.time < 0.12 && (i < 5 ? [m * Math.cos(a), m * Math.sin(a), 0.05] : [0.05, 0, 0.1]), { side: i < 5 ? 'center' : 'left' }); });
-    const young = s.group(sun(s, { r: 0.3 }), own(s.ball(0.15, 'water', { at: [1, -0.1, 0.4] }), '#4f93d8')); young.position.set(-2.7, 1.25, -0.5); dust.add(young);
+    const young = s.group(sun(s, { r: 0.3 }), s.group(planet(s, 'earth', { r: 0.15 }))); young.children[1].position.set(1, -0.1, 0.4); young.position.set(-2.7, 1.25, -0.5); dust.add(young);
     s.label('new Sun and Earth', () => dust.visible && young.visible && young.scale.x > 0.8 && [-2.4, 0.85, -0.5], { side: 'bottom', plain: true });
     const NA = s.low ? 520 : 760, atoms = s.many('ball', NA, 'white', { r: 0.062, seg: 10 }), flash = s.glow('#eaf2ff', 9, { opacity: 0 }), rest = s.ball(0.09, '#cfe0ff', { plain: true }); dust.add(atoms.mesh, flash, rest);
     // Points inside a standing person: [x1, y1, x2, y2, thickness] for body, head, arms and legs.
-    const PARTS = [[0, 0.98, 0, 1.4, 0.165, 5], [0, 1.66, 0, 1.7, 0.12, 1.4], [0.24, 1.38, 0.36, 0.86, 0.055, 1], [-0.24, 1.38, -0.36, 0.86, 0.055, 1], [0.1, 0.9, 0.13, 0.06, 0.082, 2.3], [-0.1, 0.9, -0.13, 0.06, 0.082, 2.3]], WEIGHT = PARTS.reduce((a, q) => a + q[5], 0);
+    const PARTS = [[0, 0.98, 0, 1.4, 0.165, 5], [0, 1.44, 0, 1.6, 0.055, 0.45], [0, 1.66, 0, 1.7, 0.12, 1.4], [0.24, 1.38, 0.36, 0.86, 0.055, 1], [-0.24, 1.38, -0.36, 0.86, 0.055, 1], [0.1, 0.9, 0.13, 0.06, 0.082, 2.3], [-0.1, 0.9, -0.13, 0.06, 0.082, 2.3]], WEIGHT = PARTS.reduce((a, q) => a + q[5], 0);
     const bits = Array.from({ length: NA }, () => { let w = rand() * WEIGHT, q = PARTS[0]; for (const e of PARTS) { if (w < e[5]) { q = e; break; } w -= e[5]; } const t = rand(), g = V(rand.gauss(), rand.gauss(), rand.gauss()).normalize().multiplyScalar(q[4] * Math.cbrt(rand())), k = 2.05; return { to: V((q[0] + (q[2] - q[0]) * t + g.x) * k, (q[1] + (q[3] - q[1]) * t + g.y - 0.9) * k, g.z * k), dir: V(rand.gauss(), rand.gauss(), rand.gauss()).normalize(), v: rand.range(0.7, 1.15), late: rand.range(0, 0.35), kind: 0, wob: rand() * 6 }; });
     const sort = () => { const k = p.count === 'weight' ? 1 : 2; let i = 0; const order = [...bits.keys()].sort((a, b) => bits[a].wob - bits[b].wob); ATOMS.forEach((e, n) => { const last2 = n === ATOMS.length - 1, m = last2 ? NA - i : Math.max(2, Math.round(e[k] * NA)); for (let c = 0; c < m && i < NA; c++, i++) { bits[order[i]].kind = n; atoms.tint(order[i], e[3]); } }); };
     const ease = (x) => { const v = clamp(x, 0, 1); return v * v * (3 - 2 * v); };
@@ -146,7 +188,7 @@ export default {
     s.label('neutron star', () => dust.visible && rest.visible && p.time > 0.36 && p.time < 0.6 && rest, { side: 'bottom', plain: true });
 
     // ----- 5. stars of other mass -----
-    const many = rootOf(), other = own(s.ball(1, 'sun', { plain: true, seg: 64 }), '#fff'), aura = s.glow('#fff', 1, { opacity: 0.55 }), base = sun(s, { r: 0.75 }); aura.material = aura.material.clone(); many.add(other, aura, base); base.position.x = 3.6;
+    const many = rootOf(), body = new THREE.SphereGeometry(1, 72, 48), sunny = new THREE.Color().setRGB(...heat(5772), THREE.SRGBColorSpace), other = new THREE.Mesh(body, starSkin(s, '#ffffff')), aura = s.glow('#fff', 1, { opacity: 0.55 }), base = s.group(new THREE.Mesh(body, starSkin(s, sunny)), s.glow('#fff', 5.2, { opacity: 0.55 })); aura.material = aura.material.clone(); base.scale.setScalar(0.75); base.children[1].material.color.copy(sunny); many.add(other, aura, base); base.position.x = 3.6;
     s.label('the Sun', () => many.visible && base.visible && [3.6, -0.8, 0], { side: 'bottom', plain: true }); const nameTag = s.label('', () => many.visible && [-0.9, -other.scale.y, 0], { side: 'bottom', plain: true });
     let that = star(1); const weigh = () => { that = star(10 ** p.mass); const c = heat(that.T), r = 0.75 * that.R ** 0.45; other.position.x = aura.position.x = -0.9; other.scale.setScalar(r); aura.scale.setScalar(r * 5.2); other.material.color.setRGB(...c, THREE.SRGBColorSpace); aura.material.color.setRGB(...c, THREE.SRGBColorSpace); base.visible = p.ref; nameTag.set(`${fmt(10 ** p.mass, 10 ** p.mass < 3 ? 2 : 0)} Suns`); s.read('a', that.R < 0.95 || that.R > 1.05 ? `${fmt(that.R, that.R < 3 ? 2 : 0)} × as wide as the Sun` : 'As wide as the Sun'); s.read('b', `Surface ${fmt(that.T, 0)} K`); s.read('c', `${that.L < 1 ? fmt(that.L, 3) : fmt(that.L, 0)} × as bright as the Sun`); s.read('d', `Shines ${that.life >= 1 ? `${fmt(that.life, 0)} billion` : `${fmt(that.life * 1000, 0)} million`} years. ${that.end}`); };
 
@@ -162,7 +204,7 @@ export default {
       else if (dust.visible) { s.read('a', STAGE.find((e) => p.time < e[0])[1]); s.read('b', p.time < 0.12 ? 'Iron core: over 3 billion °C' : '—'); s.read('c', p.count === 'weight' ? 'Body: 90 % of its weight was made in stars' : 'Body: 38 % of its atoms were made in stars'); s.read('d', 'Hydrogen: from the Big Bang'); }
     };
     const show = () => {
-      const m = p.mode; trip.visible = m === 'sun'; heart.visible = m === 'core'; life.visible = m === 'life'; dust.visible = m === 'dust'; many.visible = m === 'mass'; running = false; s.key.intensity = 2.4; s.hemi.intensity = 0.9;
+      const m = p.mode; trip.visible = m === 'sun'; heart.visible = m === 'core'; life.visible = m === 'life'; dust.visible = m === 'dust'; many.visible = m === 'mass'; running = false; s.key.intensity = m === 'life' ? 1.7 : 2.4; s.hemi.intensity = m === 'life' ? 0.3 : 0.9;
       if (m === 'core' && !nuclei.length) fill(); if (m === 'life') grow(); if (m === 'dust') { sort(); scatter(); } if (m === 'mass') weigh(); tell();
     };
     const pickMass = (v) => () => { s.set('mode', 'mass'); s.set('mass', v); };
@@ -171,7 +213,7 @@ export default {
       act: { boom() { s.set('mode', 'dust'); s.set('time', 0.1); running = true; }, dwarf: pickMass(-0.7), one: pickMass(0), ten: pickMass(1), reset() { s.set('temp', 15); s.set('age', 3); s.set('time', 0); s.set('count', 'weight'); s.set('mass', 0); s.set('ref', true); running = false; fill(); show(); } },
       update(dt, t) {
         wave += dt; if (trip.visible) roam(dt, t); if (heart.visible) fuse(dt);
-        if (life.visible) for (const o of orbs) { const a = (t * 0.9) / Math.sqrt(o.T) + o.ph; o.b.position.set(Math.cos(a) * o.d, 0, -Math.sin(a) * o.d); } if (life.visible) { wet.rotation.y = t * 0.3; dry.rotation.y = t * 0.3; }
+        if (life.visible) for (const o of orbs) { const a = (t * 0.9) / Math.sqrt(o.T) + o.ph; o.b.position.set(Math.cos(a) * o.d, 0, -Math.sin(a) * o.d); } if (life.visible) { wet.rotation.y = t * 0.3; dry.rotation.y = t * 0.3; ember.position.copy(orbs[2].b.position); for (const o of orbs) o.b.rotation.y = t * 0.8; }
         if (dust.visible) { if (running) { const v = p.time + dt * 0.075; s.set('time', Math.min(v, 1)); if (v >= 1) running = false; } else if (p.time > 0.19 && p.time < 0.98) scatter(); }
         if ((clock += dt) > 0.15) { clock = 0; tell(); s.lab.redraw(); }
       },

@@ -1160,6 +1160,16 @@ export const SOURCES = {
     {"title":"The Role of Subtractive Color Mixing in the Perception of Blue Nevi and Veins—Beyond the Tyndall Effect","by":"M. L. Shive et al.","year":2016,"url":"https://doi.org/10.1001/jamadermatol.2016.2201"},
     {"title":"Optical properties of human skin","by":"T. Lister et al.","year":2012,"url":"https://doi.org/10.1117/1.JBO.17.9.090901"},
   ],
+  "blood": [
+    {"title":"Anatomy and Physiology 2e, ch. 18.1: An Overview of Blood","by":"OpenStax","year":2022,"url":"https://openstax.org/books/anatomy-and-physiology-2e/pages/18-1-an-overview-of-blood"},
+    {"title":"Mechanisms of Thrombus Formation","by":"B. Furie, B. C. Furie","year":2008,"url":"https://doi.org/10.1056/NEJMra0801082"},
+    {"title":"Biological and clinical aspects of ABO blood group system","by":"E. Hosoi","year":2008,"url":"https://doi.org/10.2152/jmi.55.174"},
+    {"title":"Determinant of the optimal hematocrit","by":"J. W. Crowell, E. E. Smith","year":1967,"url":"https://doi.org/10.1152/jappl.1967.22.3.501"},
+    {"title":"Anatomy and Physiology 2e, ch. 18.5: Hemostasis","by":"OpenStax","year":2022,"url":"https://openstax.org/books/anatomy-and-physiology-2e/pages/18-5-hemostasis"},
+    {"title":"Platelet secretion: From haemostasis to wound healing and beyond","by":"E. M. Golebiewska, A. W. Poole","year":2015,"url":"https://doi.org/10.1016/j.blre.2014.10.003"},
+    {"title":"Karl Landsteiner and his major contributions to haematology","by":"H. P. Schwarz, F. Dorner","year":2003,"url":"https://doi.org/10.1046/j.1365-2141.2003.04295.x"},
+    {"title":"Anatomy and Physiology 2e, ch. 18.6: Blood Typing","by":"OpenStax","year":2022,"url":"https://openstax.org/books/anatomy-and-physiology-2e/pages/18-6-blood-typing"},
+  ],
   "kidneys": [
     {"title":"Anatomy and Physiology 2e, ch. 25.5: Physiology of Urine Formation","by":"OpenStax","year":2022,"url":"https://openstax.org/books/anatomy-and-physiology-2e/pages/25-5-physiology-of-urine-formation"},
     {"title":"Biology 2e, ch. 41.2: The Kidneys and Osmoregulatory Organs","by":"OpenStax","year":2018,"url":"https://openstax.org/books/biology-2e/pages/41-2-the-kidneys-and-osmoregulatory-organs"},

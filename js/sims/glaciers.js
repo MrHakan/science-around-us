@@ -292,7 +292,7 @@ function valley(s) {
     chart(ctx, w, h, c2) {
       const k = (h - 16) / 950, x0 = w / 2, X1 = (i) => x0 + (i - 32) * VSTEP * k, Y1 = (y) => h - 6 - (y - 110) * k; const trace = (b, col, dash) => { ctx.beginPath(); b.forEach((y, i) => ctx[i ? 'lineTo' : 'moveTo'](X1(i), Y1(y))); ctx.setLineDash(dash); ctx.strokeStyle = col; ctx.lineWidth = 2.4; ctx.stroke(); ctx.setLineDash([]); };
       if (p.ice) { ctx.beginPath(); let open = false; prof.forEach((y, i) => { if (y < SURF) { if (!open) { ctx.moveTo(X1(i), Y1(SURF)); open = true; } ctx.lineTo(X1(i), Y1(y)); } }); ctx.closePath(); ctx.fillStyle = c2.cold; ctx.globalAlpha = 0.22; ctx.fill(); ctx.globalAlpha = 1; }
-      trace(VEE, c2.muted, [5, 5]); trace(prof, c2.accent, []); label(ctx, 'before the ice: a V', X1(60), Y1(700), { color: c2.muted, size: 11 }); label(ctx, `after ${fmt(p.carve)} thousand years`, X1(60), Y1(520), { color: c2.accent, size: 11 });
+      trace(VEE, c2.muted, [5, 5]); trace(prof, c2.accent, []); const tx = w < 480 ? 8 : X1(60); label(ctx, w < 480 ? 'before: a V' : 'before the ice: a V', tx, Y1(700), { color: c2.muted, size: 11 }); label(ctx, w < 480 ? `${(p.carve * 1000).toLocaleString('en-US')} years` : `after ${fmt(p.carve)} thousand years`, tx, Y1(520), { color: c2.accent, size: 11 });
     },
   };
 }

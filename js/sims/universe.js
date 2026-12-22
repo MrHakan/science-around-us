@@ -2,7 +2,8 @@
 // per megaparsec, 31 % matter), seen from any galaxy you like, and a night sky that fills with stars the
 // longer light has had time to arrive. In the first scene 1 unit = 1 billion light-years today.
 import { fmt, clamp } from '../kit.js';
-import { person, tree, house } from '../sim/props.js';
+import { person, telescope, tree, house } from '../sim/props.js';
+import { wobble } from '../sim/shapes.js';
 
 const H0 = 67.7, OM = 0.311, GYR = 977.8 / H0; // GYR: 1 / H0 in billion years
 const K = Math.sqrt(1 - OM), size = (t) => ((OM / (1 - OM)) * Math.sinh((1.5 * K * t) / GYR) ** 2) ** (1 / 3); // how large space is; today = 1
@@ -54,8 +55,11 @@ export default {
 
     // ----- 1. growing space: galaxies sit at fixed places in it; the picture is always centred on your home -----
     const space = s.add(s.group()), N = s.low ? 3000 : 5400, V0 = 6.6;
-    const flat = new THREE.SphereGeometry(1, 10, 6); flat.scale(1, 0.16, 1);
-    const discs = s.many(flat, N, 'white', { plain: true }), cores = s.many('ball', N, 'white', { r: 0.34, plain: true, seg: 8 }); space.add(discs.mesh, cores.mesh);
+    // A galaxy is a thin lens of light: two in three show spiral arms, the others are smooth.
+    const flat = new THREE.SphereGeometry(1.9, 14, 6); flat.scale(1, 0.09, 1);
+    const discs = s.many(flat, N, 'white', { plain: true }), cores = s.many('ball', N, 'white', { r: 0.2, plain: true, seg: 8 }); space.add(discs.mesh, cores.mesh);
+    { const T = TSL, m = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }), q = T.positionGeometry.xz.div(1.9), r = T.length(q), lot = T.hash(T.instanceIndex), arms = T.cos(T.atan(q.y, q.x).mul(2).add(T.log(r.add(0.06)).mul(4.6)).add(lot.mul(40))).mul(0.5).add(0.5).pow(1.6);
+      const light = T.exp(r.mul(-3.4)).mul(1.5), spiral = T.exp(r.mul(-2.1)).mul(1.35).mul(T.mix(1, arms.mul(1.25).add(0.12), T.smoothstep(0.1, 0.32, r))); m.opacityNode = T.select(lot.lessThan(0.34), light, spiral).mul(T.smoothstep(1, 0.72, r)).clamp(0, 1); m.colorNode = T.mix(T.vec3(1.1, 1.04, 0.92), T.vec3(0.9, 0.98, 1.1), T.smoothstep(0.1, 0.6, r)); discs.mesh.material = m; }
     const spots = Array.from({ length: N }, (_, i) => { const fixed = Object.values(HOMES)[i]; return { x: fixed ? V(...fixed) : V(...SIDE.map((w) => rand.range(-w / 2, w / 2))), q: new THREE.Quaternion().setFromEuler(new THREE.Euler(rand() * 6, rand() * 6, rand() * 6)), k: rand.range(0.75, 1.3), c: i < 3 ? ['#ffd76a', '#ff9d6b', '#7fb8ff'][i] : rand.pick(FACES) }; });
     spots.forEach((g, i) => { discs.tint(i, g.c); cores.tint(i, '#fff6e2'); });
     const ARROWS = 80, pointers = Array.from({ length: ARROWS }, () => { const a = s.arrow('violet', { r: 0.016, plain: true }); space.add(a); return a; });
@@ -85,7 +89,10 @@ export default {
     const stars = Array.from({ length: MAX }, (_, i) => { return { x: rand() * W, y: rand() * H, r: 0, c: rand.pick(['#fff6df', '#fff1cc', '#ffffff', '#ffe9c4']) }; });
     const FEW = 420, AREA = W * H, per = (FILL / MAX) * AREA; stars.forEach((o, i) => { const big = i < FEW ? 1.1 + rand() ** 5 * 3 : 0; o.r = big || Math.sqrt(per / Math.PI) * rand.range(0.8, 1.2); });
     const tex = s.paint(W, H, (ctx) => { ink = ctx; ctx.fillStyle = '#070b18'; ctx.fillRect(0, 0, W, H); }), dome = new THREE.Mesh(new THREE.CylinderGeometry(15, 15, 24, 72, 1, true), new THREE.MeshBasicNodeMaterial({ map: tex, side: THREE.BackSide })); tex.wrapS = THREE.RepeatWrapping; tex.repeat.x = 2; dome.rotation.y = Math.PI / 2; dome.position.y = 11; night.add(dome);
-    const soil = s.mesh(new THREE.CylinderGeometry(15.1, 15.1, 0.5, 72), '#1d2a22', { rough: 1 }); soil.position.y = -0.72; night.add(soil);
+    const land = (x, z) => { const far = clamp((Math.hypot(x, z) - 4.5) / 9, 0, 1); return -0.47 + 0.03 * wobble(x * 0.8, 1, z * 0.8) + far * far * (0.75 + 0.75 * wobble(x * 0.28, 2, z * 0.28) + 0.2 * wobble(x * 0.9, 1, z * 0.9)); };
+    const meadow = s.surface(s.low ? 40 : 90, s.low ? 40 : 90, 30, 30, '#42603f', { rough: 1, tex: 'grass', texSize: 1.6 }); meadow.set(land); night.add(meadow);
+    for (const [x, z, h, kind, seed] of [[5.6, -3.4, 1.5, 'round', 2], [6.6, -2.6, 1.9, 'round', 3], [-6.4, -3.2, 1.7, 'pine', 1], [-5.6, -4.2, 1.3, 'pine', 2], [-7.6, -4.4, 1.9, 'pine', 3], [1.2, -8, 1.2, 'pine', 2], [2, -8.4, 1.5, 'pine', 1]]) { const t = tree(s, { h, kind, seed }); t.position.set(x, land(x, z) - 0.03, z); night.add(t); }
+    const tube = telescope(s, { h: 0.85 }); tube.position.set(0.1, land(0.1, 1.15), 1.15); tube.rotation.y = 1.9; night.add(tube);
     const man = person(s, { h: 1.05, shirt: 'accent' }); man.position.set(-0.7, -0.47, 1.4); man.rotation.y = Math.PI - 0.5; man.joints.head.rotation.x = -0.55; const oak = tree(s, { h: 1.9 }); oak.position.set(2.7, -0.47, 0.5); const hut = house(s, { w: 1.1, h: 0.62, d: 0.8, lit: true }); hut.position.set(-3.1, -0.47, 0.2); night.add(man, oak, hut);
     let painted = -1, wasRadio = null; const need = () => Math.max(FEW, Math.round(part(p.time) * MAX));
     const paintSky = () => {

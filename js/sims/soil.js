@@ -275,7 +275,7 @@ function water3(s) {
     },
     chart(ctx, w, h, c) {
       const k = (w - 190) / 20; EARTHS.forEach((e, i) => { const y = 16 + i * 30, [pond, held, ran] = state[i], tight = Math.min(held, e.tight * LONG), use = useful(i), sinking = held - tight - use; label(ctx, e.name, 62, y + 14, { color: c.ink, size: 12, align: 'right' }); let x = 72; for (const [v, col, a] of [[tight, c.muted, 0.7], [use, c.good, 1], [pond + sinking, c.cold, 0.55], [ran, c.cold, 1]]) { ctx.fillStyle = col; ctx.globalAlpha = a; ctx.fillRect(x, y, v * k, 19); x += v * k; } ctx.globalAlpha = 1; });
-      let x = 72; for (const [n, col, a] of [['held too tightly', c.muted, 0.7], ['for plants', c.good, 1], ['still sinking in', c.cold, 0.55], ['ran through', c.cold, 1]]) { ctx.fillStyle = col; ctx.globalAlpha = a; ctx.fillRect(x, h - 17, 10, 10); ctx.globalAlpha = 1; label(ctx, n, x + 14, h - 8, { color: c.muted, size: 11 }); x += 24 + n.length * 6.4; }
+      let x = w < 480 ? 14 : 72; for (const [n, col, a] of [[w < 480 ? 'too tight' : 'held too tightly', c.muted, 0.7], [w < 480 ? 'plants' : 'for plants', c.good, 1], [w < 480 ? 'sinking' : 'still sinking in', c.cold, 0.55], ['ran through', c.cold, 1]]) { ctx.fillStyle = col; ctx.globalAlpha = a; ctx.fillRect(x, h - 17, 10, 10); ctx.globalAlpha = 1; label(ctx, n, x + 14, h - 8, { color: c.muted, size: 11 }); x += 24 + n.length * 6.4; }
     },
   };
 }

@@ -250,6 +250,8 @@ export const QUESTIONS = [
   {"slug":"why-is-it-hard-to-breathe-on-everest","q":"Why is it so hard to breathe on Mount Everest?","sim":"breathing","field":"biology","path":["breathing","atmosphere","blood"]},
   {"slug":"why-does-your-heart-beat-faster-when-you-run","q":"Why does your heart beat faster when you run?","sim":"circulation","field":"biology","path":["circulation","cell-energy","homeostasis"]},
   {"slug":"why-do-veins-look-blue","q":"Blood is red, so why do veins look blue?","sim":"circulation","field":"biology","path":["circulation","light-color","vision"]},
+  {"slug":"how-does-a-cut-stop-bleeding","q":"How does a cut stop bleeding?","sim":"blood","field":"biology","path":["blood","skin","enzymes"]},
+  {"slug":"why-can-the-wrong-blood-kill-you","q":"Why can the wrong blood kill you?","sim":"blood","field":"biology","path":["blood","immunity","inheritance"]},
   {"slug":"how-do-kidneys-clean-your-blood","q":"How do your kidneys clean your blood?","sim":"kidneys","field":"biology","path":["kidneys","membranes","blood"]},
   {"slug":"why-is-urine-darker-on-a-hot-day","q":"Why is your urine darker on a hot day?","sim":"kidneys","field":"biology","path":["kidneys","homeostasis","water-cycle"]},
   {"slug":"how-does-a-broken-bone-heal","q":"How does a broken bone heal?","sim":"skeleton","field":"biology","path":["skeleton","cell-division","materials"]},
