@@ -4,7 +4,7 @@
 //   ./about/      how it was made           ./sources/  every reference in one list
 //   ./<topic-id>/ a topic page with its lab
 // Old links of the form #/<route> are moved to the new address on load.
-import { FIELDS, TOPICS, START_PATH, SEA_PATH, isBasic, topicById, topicsIn, indexInField } from './topics.js';
+import { FIELDS, TOPICS, START_PATH, SEA_PATH, isBasic, topicById, topicsIn, groupsIn, indexInField } from './topics.js';
 import { QUESTIONS } from './questions.js';
 import { createLab } from './kit.js';
 import { mountConceptMap } from './graph.js';
@@ -96,17 +96,18 @@ function renderHome() {
   const s = seen();
   const total = TOPICS.length;
   const done = TOPICS.filter((t) => s.has(t.id)).length;
+  const wide = window.matchMedia('(min-width: 640px)').matches; // on phones the long lists start folded
   const badge = (t) => (isBasic(t.id) ? '<span class="badge">Basics</span>' : '');
   const fieldCol = (key) => {
     const f = FIELDS[key];
-    const items = topicsIn(key).map((t) => `
+    const items = groupsIn(key).map((g) => `<details class="toc-group"${wide ? ' open' : ''}><summary>${esc(g.title)}<small>${g.topics.length}</small></summary><ol class="toc">${g.topics.map((t) => `
       <li><a href="${href(t.id)}">
         <span class="t">${esc(t.title)}</span>${badge(t)}${s.has(t.id) ? '<span class="seen" title="Explored">✓</span>' : ''}
-      </a></li>`).join('');
+      </a></li>`).join('')}</ol></details>`).join('');
     return `<section class="field-col" data-field="${key}" aria-labelledby="col-${key}">
       <h3 id="col-${key}"><a href="${href(key)}">${f.name}</a></h3>
       <p>${esc(f.blurb)}</p>
-      <ol class="toc">${items}</ol>
+      ${items}
     </section>`;
   };
   const basics = START_PATH.map((id, i) => {
@@ -188,7 +189,7 @@ ${review}
       <section class="section" aria-labelledby="contents-title">
         <div class="section-head">
           <h2 id="contents-title">All ${total} ideas</h2>
-          <p class="progress-line">Sorted from basic to advanced in each field${done ? ` · ${done} explored on this device` : ''}.</p>
+          <p class="progress-line">By subject. Learning for school? <a href="${href('textbooks')}">Find your textbook chapter</a>${done ? ` · ${done} explored on this device` : ''}.</p>
         </div>
         <div class="contents">${Object.keys(FIELDS).map(fieldCol).join('')}</div>
       </section>
@@ -314,19 +315,54 @@ async function renderSources() {
   main.querySelector('.src-list').innerHTML = `<p class="q-count">${total} references</p>${Object.entries(FIELDS).map(([k, f]) => `<section class="q-group" data-field="${k}"><h2>${f.name}</h2>${topicsIn(k).filter((t) => SOURCES[t.id]).map((t) => `<details class="deeper" style="margin:0 0 8px"><summary><span style="font-size:17px">${esc(t.title)}</span><small>${SOURCES[t.id].length}</small></summary><div class="deeper-body"><ul class="sources">${SOURCES[t.id].map(sourceItem).join('')}</ul></div></details>`).join('')}</section>`).join('')}`;
 }
 
+/** From a chapter of a school book to the models that show it. */
+async function renderTextbooks() {
+  setTitle('Textbooks');
+  const { TEXTBOOKS } = await import('./textbooks.js');
+  if (currentRoute() !== 'textbooks') return;
+  main.innerHTML = `
+    <div class="page">
+      <header class="field-hero">
+        <p class="kicker">Learning for school?</p>
+        <h1>Find your chapter</h1>
+        <p>Pick your book and open the chapter you are working on: each one leads to the 3D models that show it. The books are the free OpenStax textbooks and the official science programmes of Türkiye.</p>
+      </header>
+      <section class="section books">
+        <div class="q-tools"><input id="b-filter" type="search" placeholder="Filter: Newton, acids, hücre, fizik 11…" aria-label="Filter chapters" autocomplete="off"><p class="q-count" role="status"></p></div>
+        <div class="b-list"></div>
+      </section>
+    </div>`;
+  const input = main.querySelector('#b-filter'), list = main.querySelector('.b-list');
+  const plain = (x) => x.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i');
+  const paint = () => {
+    const words = plain(input.value).trim().split(/\s+/).filter(Boolean);
+    let count = 0;
+    list.innerHTML = TEXTBOOKS.map((b, i) => {
+      const units = b.units.filter(([unit, ideas]) => words.every((w) => plain(`${b.title} ${b.by} ${unit} ${ideas.split(' ').map((id) => topicById(id).title).join(' ')}`).includes(w)));
+      count += units.length;
+      return units.length ? `<details class="deeper book" ${words.length || i === 0 ? 'open' : ''}><summary><span lang="${b.lang || 'en'}">${esc(b.title)}</span><small>${esc(b.by)} · <span lang="${b.lang || 'en'}">${esc(b.level)}</span></small></summary>
+        <div class="deeper-body"><ol class="units">${units.map(([unit, ideas]) => `<li><strong lang="${b.lang || 'en'}">${esc(unit)}</strong><span class="chain">${ideas.split(' ').map((id) => { const t = topicById(id); return `<a class="chip" data-field="${t.field}" href="${href(id)}">${esc(t.title)}</a>`; }).join('')}</span></li>`).join('')}</ol>
+        <p class="by"><a href="${esc(b.url)}">Open the book or programme</a> · <span lang="${b.lang || 'en'}">${esc(b.free)}</span></p></div></details>` : '';
+    }).join('') || '<p>No chapter matches. Try a shorter word.</p>';
+    main.querySelector('.q-count').textContent = `${count} chapter${count === 1 ? '' : 's'}`;
+  };
+  input.addEventListener('input', paint);
+  paint();
+}
+
 function renderField(key) {
   const f = FIELDS[key];
   setTitle(f.name);
-  const items = topicsIn(key).map((t, i) => `
-    <li><a href="${href(t.id)}"><span class="num">${pad(i + 1)}</span><span class="t">${esc(t.title)}${isBasic(t.id) ? ' <span class="badge">Basics</span>' : ''}</span><span class="s">${esc(t.short)}</span></a></li>`).join('');
+  const items = groupsIn(key).map((g) => `<h2>${esc(g.title)}</h2><ol class="field-list">${g.topics.map((t) => `
+    <li><a href="${href(t.id)}"><span class="num">${pad(topicsIn(key).indexOf(t) + 1)}</span><span class="t">${esc(t.title)}${isBasic(t.id) ? ' <span class="badge">Basics</span>' : ''}</span><span class="s">${esc(t.short)}</span></a></li>`).join('')}</ol>`).join('');
   main.innerHTML = `
     <div class="page" data-field="${key}">
       <header class="field-hero">
-        <p class="kicker">${topicsIn(key).length} ideas, from basic to advanced</p>
+        <p class="kicker">${topicsIn(key).length} ideas, each with a 3D lab</p>
         <h1>${f.name}</h1>
         <p>${esc(f.blurb)}</p>
       </header>
-      <ol class="field-list">${items}</ol>
+      <div class="field-groups">${items}</div>
     </div>`;
 }
 
@@ -337,7 +373,7 @@ function renderAbout() {
       <article class="prose">
         <p class="kicker">About this guide</p>
         <h1>How the topics were chosen</h1>
-        <p>The list is not a syllabus. It is the smallest set of ideas that, together, explain most of what an ordinary day puts in front of you: why things fall, float, cool, burn, rust, glow, grow, get sick and get better. To pick them, the major attempts to name science’s core ideas were read side by side and the ideas they agree on were kept.</p>
+        <p>The list is not a syllabus. Its core is a small set of ideas that, together, explain most of what an ordinary day puts in front of you: why things fall, float, cool, burn, rust, glow, grow, get sick and get better. To pick them, the major attempts to name science’s core ideas were read side by side and the ideas they agree on were kept. In a second round the guide was compared with school books, chapter by chapter, and the ideas that were still missing were added.</p>
         <h2>Sources compared</h2>
         <ul>
           <li><a href="https://www.interacademies.org/sites/default/files/publication/principles-and-big-ideas-of-science-education.pdf">Principles and Big Ideas of Science Education</a> (Wynne Harlen et al., 2010) — ten “ideas of science” that every school leaver should reach, from “all material is made of very small particles” to “the diversity of organisms is the result of evolution”.</li>
@@ -355,9 +391,11 @@ function renderAbout() {
         <p>History, formulas and what the lab leaves out sit in a folded <strong>Go deeper</strong> box at the end, for when you want them.</p>
         <h2>Where the facts come from</h2>
         <p>Every question and every idea lists its references, most of them open access: papers on <a href="https://arxiv.org/">arXiv</a> and <a href="https://pmc.ncbi.nlm.nih.gov/">PubMed Central</a>, open journals, the free <a href="https://openstax.org/">OpenStax</a> textbooks and agencies such as NASA and NOAA. They are all together on the <a href="${href('sources')}">sources page</a>.</p>
+        <p>The chapter lists of the OpenStax textbooks and of the official science programmes of Türkiye were compared with this guide, so that students find what they are learning: see <a href="${href('textbooks')}">Find your chapter</a>. No text was copied from any book.</p>
         <h2>The 3D models</h2>
         <p>The models compute what they show, with real laws and real constants wherever that is possible; sizes and speeds are changed only so that you can see them, and each page says how. They are drawn with <a href="https://threejs.org/">three.js</a>, on WebGPU where your browser has it and on WebGL otherwise. Drag to turn a model, pinch or hold Ctrl and scroll to zoom. Coastlines come from <a href="https://www.naturalearthdata.com/">Natural Earth</a>.</p>
         <p>Some models are built on measured data: elements from <a href="https://pubchem.ncbi.nlm.nih.gov/periodic-table/">PubChem</a>; earthquakes from the <a href="https://earthquake.usgs.gov/">US Geological Survey</a>; plate edges by <a href="https://doi.org/10.1029/2001GC000252">Peter Bird (2003)</a> in the <a href="https://github.com/fraxen/tectonicplates">digital version</a> by Hugo Ahlenius, Nordpil, under the <a href="https://opendatacommons.org/licenses/by/1-0/">Open Data Commons Attribution License</a>, simplified here; protein sequences from <a href="https://www.uniprot.org/">UniProt</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; the ozone hole from <a href="https://ozonewatch.gsfc.nasa.gov/">NASA Ozone Watch</a>; ice and air of the past from the <a href="https://doi.org/10.1029/2004PA001071">LR04 stack</a> and Antarctic ice cores.</p>
+        <p>The organs and bones are real: they come from the <a href="https://humanatlas.io/3d-reference-library">Human Reference Atlas 3D library</a> (HuBMAP; Kristen Browne, Heidi Schlehlein and others), made from scans of the Visible Human, and from “<a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html">BodyParts3D</a>, © The Database Center for Life Science licensed under CC Attribution 4.0 International”; both under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, simplified and recoloured here. The maps of the Earth, the Moon and Pluto come from <a href="https://www.nasa.gov/">NASA</a> and <a href="https://www.noaa.gov/">NOAA</a>, those of the other planets and the clouds from <a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a> (CC BY 4.0, made smaller, some recoloured). Wood, stone, bricks, soil and other surfaces are scans from <a href="https://polyhaven.com/">Poly Haven</a> (public domain). Every file is listed with its makers in the <a href="https://github.com/MrHakan/science-around-us/blob/main/docs/credits.md">full credits</a>.</p>
         <h2>Guess first, then check yourself</h2>
         <p>Before each lab you are asked to guess what will happen; at the end of each page are three short questions. Both are there because they work: people remember more when they predict before they experiment, and when they pull an idea back out of memory a few days later instead of rereading it. After a quiz, the page comes back on the home page for a quick review after a day, a week and a month.</p>
         <p>Your answers and the pages you have opened are kept only in your own browser. Nothing is sent anywhere, there are no accounts and no tracking.</p>
@@ -439,6 +477,11 @@ async function renderTopic(topic) {
   aside.innerHTML = `
     ${mod.everyday?.length ? `<section><h3>You meet it when…</h3><ul>${mod.everyday.map((e) => `<li>${e}</li>`).join('')}</ul></section>` : ''}
     ${mod.misconception ? `<section class="myth"><h3>Common misconception</h3><p class="wrong">${mod.misconception.wrong}</p><p class="right">${mod.misconception.right}</p></section>` : ''}`;
+  import('./textbooks.js').then(({ inTextbooks }) => {
+    const seen = new Set(), places = inTextbooks(topic.id).filter(({ book }) => !seen.has(book.id) && seen.add(book.id)).slice(0, 4);
+    if (!places.length || !aside.isConnected) return;
+    aside.insertAdjacentHTML('beforeend', `<section><h3>In your textbook</h3><ul>${places.map(({ book, unit }) => `<li lang="${book.lang || 'en'}"><strong>${esc(book.title)}</strong>: ${esc(unit)}</li>`).join('')}</ul><p><a href="${href('textbooks')}">All books and chapters</a></p></section>`);
+  }).catch(() => {});
   main.querySelector('.sources').innerHTML = (mod.sources || []).map(sourceItem).join('');
   const asked = questionsOf(topic.id);
   if (asked.length) {
@@ -487,6 +530,7 @@ function route() {
   else if (r === 'questions') renderQuestions();
   else if (r.startsWith('questions/') && questionBySlug(r.slice(10))) renderQuestion(questionBySlug(r.slice(10)));
   else if (r === 'sources') renderSources();
+  else if (r === 'textbooks') renderTextbooks();
   else if (r === 'about') renderAbout();
   else if (topic) renderTopic(topic);
   else renderNotFound(r);

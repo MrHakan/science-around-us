@@ -2,7 +2,7 @@
 // the Moon and the Sun (tides), and how Earth’s pull brought the Moon’s spin into step with its orbit.
 // Sizes are roughly right between Earth and Moon, distances are not; the tide is hugely exaggerated.
 import { fmt, clamp } from '../kit.js';
-import { globe, moon, starfield, latLon } from '../sim/props.js';
+import { globe, moon, sailboat, starfield } from '../sim/props.js';
 
 const TAU = Math.PI * 2, MONTH = 29.53, SUN = 0.46; // the Sun raises 46 % of the Moon’s tide
 const PHASES = ['New Moon', 'Waxing crescent', 'First quarter', 'Waxing gibbous', 'Full Moon', 'Waning gibbous', 'Last quarter', 'Waning crescent'];
@@ -52,17 +52,18 @@ export default {
     const beams = s.group(); s.add(beams);
     for (const z of [-2.2, -0.75, 0.75, 2.2]) { const a = s.arrow('sun', { r: 0.03, plain: true }); beams.add(a); a.set([5.7, 0, z], [4.6, 0, z]); }
     s.label('sunlight', () => beams.visible && [5.1, 0.15, -2.2], { side: 'top', plain: true });
-    const earth = globe(s, { r: 1, grid: false }); s.add(earth);
+    const earth = globe(s, { r: 1, real: true, light: [1000, 0, 0] }); s.add(earth);
     const D = 3.1, orbit = s.ring(D, 0.008, 'faint', { rot: [Math.PI / 2, 0, 0], plain: true, seg: 120 }); s.add(orbit);
     const luna = s.group(moon(s, { r: 1 })); s.add(luna);
     // A flag planted in the middle of the side we know.
-    const flag = s.group(s.cyl(0.03, 0.5, 'white', { at: [0, 0, 1.2], rot: [Math.PI / 2, 0, 0], plain: true }), s.box(0.03, 0.26, 0.24, 'red', { at: [0, 0.13, 1.34], plain: true })); luna.add(flag);
+    const cloth = new THREE.PlaneGeometry(0.3, 0.2, 14, 1); { const q = cloth.attributes.position; for (let i = 0; i < q.count; i++) q.setZ(i, 0.022 * Math.sin((q.getX(i) + 0.15) * 21) * (0.4 + q.getX(i) + 0.15)); cloth.computeVertexNormals(); }
+    const flag = s.group(s.cyl(0.055, 0.03, 'grey', { at: [0, 0.99, 0] }), s.cyl(0.016, 0.52, 'white', { at: [0, 1.24, 0] }), s.ball(0.028, 'gold', { at: [0, 1.51, 0] }), s.mesh(cloth, 'red', { at: [0.165, 1.39, 0], side: 'double', glow: 0.35 })); flag.rotation.x = Math.PI / 2; luna.add(flag);
     const gaze = s.cyl(0.012, 1, 'white', { plain: true, opacity: 0.45, rot: [Math.PI / 2, 0, 0] }), line = s.group(gaze); s.add(line);
 
     // ----- the Moon as seen from Earth: lit by the true angle, whatever the reader’s camera does -----
     const big = moon(s, { r: 0.95 }), light = TSL.uniform(V(1, 0, 0)), lamp = TSL.uniform(0);
     const m = new THREE.MeshBasicNodeMaterial(); m.map = big.material.map;
-    const facing = TSL.normalView.dot(light), lit = TSL.smoothstep(-0.03, 0.08, facing).mul(facing.max(0).mul(0.3).add(0.75));
+    const rough = big.material.normalNode, facing = (rough ? TSL.mix(TSL.normalView, rough, 0.6).normalize() : TSL.normalView).dot(light), lit = TSL.smoothstep(-0.03, rough ? 0.16 : 0.08, facing).mul(facing.max(0).mul(0.3).add(0.75)); // hills throw light and shade along the border of day and night
     m.colorNode = TSL.texture(m.map, TSL.uv()).rgb.mul(TSL.mix(lit.max(0.07), TSL.float(0.95), lamp));
     big.material = m; big.position.set(-3.5, 2.95, -0.4); s.add(big);
     const dot = s.ball(0.07, 'red', { plain: true }); big.add(dot); dot.position.set(0, 0, 0.96);
@@ -70,13 +71,16 @@ export default {
     const tag = s.label('', () => big.visible && [big.position.x, big.position.y - 1, big.position.z], { side: 'bottom', plain: true });
 
     // ----- the sea, stretched -----
-    const seaGeo = new THREE.SphereGeometry(1, 72, 36), unit = seaGeo.attributes.position.array.slice();
-    const sea = s.mesh(seaGeo, 'water', { opacity: 0.42, rough: 0.9 }); s.add(sea);
+    const seaGeo = new THREE.SphereGeometry(1, 56, 28), unit = seaGeo.attributes.position.array.slice();
+    const sea = s.mesh(seaGeo, 'water', { opacity: 0.42, rough: 0.3 }); s.add(sea);
+    if (!s.low) { sea.material = sea.material.clone(); const edge = TSL.float(1).sub(TSL.abs(TSL.dot(TSL.normalView, TSL.positionViewDirection))); sea.material.opacityNode = TSL.mix(0.2, 0.86, edge.pow(1.7)); } // clear in the middle, deeper towards the rim
     const RE = 1.4, LEVEL = 1.63, RISE = 0.24;
     const harbour = s.group(); s.add(harbour);
-    const post = s.cyl(0.035, 0.8, 'red', { plain: true }), boat = s.group(s.extrude([[-0.15, 0.06], [0.15, 0.06], [0.09, -0.05], [-0.09, -0.05]], 0.12, 'white'), s.cyl(0.01, 0.2, 'white', { at: [0, 0.14, 0] })); boat.scale.setScalar(1.7); harbour.add(post, boat);
+    // A pole with red and white bands shows how high the water stands; a small light is on top.
+    const post = s.group(...Array.from({ length: 7 }, (_, i) => s.cyl(0.04, 0.1, i % 2 ? 'white' : 'red', { at: [0, i * 0.1 - 0.34, 0], r: 0, seg: 20, glow: 0.25 })), s.cyl(0.075, 0.025, 'steel', { at: [0, 0.32, 0], seg: 24 }), s.cyl(0.045, 0.07, 'sun', { at: [0, 0.365, 0], glow: 0.9, seg: 20 }), s.cone(0.068, 0.06, 'red', { at: [0, 0.43, 0], glow: 0.25 }));
+    const boat = sailboat(s, { l: 0.5 }); boat.trim(0.35); harbour.add(post, boat); post.rotation.z = -Math.PI / 2; boat.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(V(0, 0, 1), V(1, 0, 0), V(0, 1, 0))); // its mast points away from the Earth
     const pulls = [1, 0, -1].map((k) => { const a = s.arrow('orange', { r: 0.045, plain: true }); return { a, k }; });
-    const pullTag = s.label('the Moon’s pull', () => pulls[1].a.visible && [0, 2.15, 0], { side: 'top', plain: true });
+    const pullTag = s.label('the Moon’s pull', () => { const e = ang(p.age), k = -RE * 1.05 - 0.8; return pulls[1].a.visible && [Math.cos(e) * k, 1.95, -Math.sin(e) * k]; }, { side: 'center', plain: true }); // behind the smallest arrow
 
     let phi = 0.9, theta = 0.9, om = 1, clock = 0, log = [], since = 0, ownStep = false;
     const N = 0.72; // orbit, radians per second of model time
@@ -96,7 +100,7 @@ export default {
         // Three equal pieces of Earth, three different pulls. The differences are exaggerated.
         for (const { a, k } of pulls) { const x = mx * RE * 1.05 * k, z = mz * RE * 1.05 * k, l = 0.95 + 0.42 * k; a.set([x, 1.95, z], [x + mx * l, 1.95, z + mz * l]); a.visible = p.pull; }
         const w = spinOf(p.age); harbour.position.set(Math.cos(w), 0, -Math.sin(w)).multiplyScalar(RE + 0.33); harbour.rotation.set(0, w, 0);
-        post.rotation.z = Math.PI / 2; boat.rotation.z = -Math.PI / 2; boat.position.set(LEVEL - RE - 0.33 + RISE * tide(w, p.age, p.sun) + 0.03, 0, 0.16);
+        boat.position.set(LEVEL - RE - 0.33 + RISE * tide(w, p.age, p.sun) + 0.02, 0, 0.36);
         earth.rotation.y = w;
       }
     };
@@ -104,8 +108,8 @@ export default {
     const show = () => {
       const m2 = p.mode, t = m2 === 'tides', turn = m2 === 'turn';
       earth.scale.setScalar(t ? RE : 0.8); luna.scale.setScalar(t ? 0.38 : turn ? 0.62 : 0.36); if (turn) luna.scale.z = 0.72; // stretched towards Earth
-      orbit.scale.setScalar(t ? 3.9 / D : 1); sea.visible = harbour.visible = t; big.visible = halo.visible = !t; flag.visible = dot.visible = turn;
-      lamp.value = turn ? 1 : 0; s.hemi.intensity = turn ? 1.1 : t ? 0.7 : 0.24; beams.visible = !turn; line.visible = !t;
+      orbit.scale.setScalar(t ? 3.9 / D : 1); sea.visible = harbour.visible = t; for (const x of [earth.clouds, earth.air]) if (x) x.visible = !t; big.visible = halo.visible = !t; flag.visible = dot.visible = turn;
+      lamp.value = turn ? 1 : 0; s.hemi.intensity = turn ? 0.9 : t ? 0.7 : 0.1; s.scene.environmentIntensity = turn || t ? 0.16 : 0.04; beams.visible = !turn; line.visible = !t;
       for (const { a } of pulls) a.visible = t && p.pull; pullTag.show(t && p.pull); if (turn) { log = []; since = 0; }
       draw();
     };

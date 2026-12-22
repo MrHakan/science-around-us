@@ -42,9 +42,9 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>The lab sends all blood through one muscle. Real blood splits into parallel routes for the brain, kidneys, gut, skin and muscles, and the body widens some and narrows others. The model also leaves out blood pressure and the four one-way valves whose snapping shut you hear as a heartbeat. The numbers are for a healthy adult of about 70 kg; yours will differ.</p>',
+        '<p>The lab sends all blood through one muscle. Real blood splits into parallel routes for the brain, kidneys, gut, skin and muscles, and the body widens some and narrows others. The model also leaves out blood pressure. The pale one-way valves are drawn, but they do not open and close here; in life you hear them snap shut as your heartbeat. The numbers are for a healthy adult of about 70 kg; yours will differ.</p>',
         '<p>In “One air sac” a few hundred balls stand for billions of billions of molecules, and holding your breath takes longer to show in real blood, because the lungs hold a store of air.</p>',
-        '<p>“Vein under skin” follows red, green and blue light through skin of one even kind. Real skin has layers, hair and different amounts of brown pigment, and published measurements of how skin treats light vary a lot. How strong the blue looks also depends on the size of the vein and on the lamp.</p>',
+        '<p>“Vein under skin” follows red, green and blue light as if the skin were of one even kind, although its layers are drawn. Real skin also has hair and different amounts of brown pigment, and published measurements of how skin treats light vary a lot. How strong the blue looks also depends on the size of the vein and on the lamp.</p>',
       ].join(''),
     },
   ],

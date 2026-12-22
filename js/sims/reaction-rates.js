@@ -1,7 +1,7 @@
 // How fast? A glass box of molecules that react only when they hit hard enough; germs from one single
 // germ in the fridge and on the table; and a car's catalytic converter with its metal surface enlarged.
 import { fmt, clamp, lerp, plot, label } from '../kit.js';
-import { ATOM } from '../sim/props.js';
+import { ATOM, table, thermometer, vessel } from '../sim/props.js';
 
 const RT = (C) => 0.008314 * (C + 273.15), HILL = 11, LOW = 5.5; // kJ/mol: barrier without and with the metal
 const double = (C) => 1.7 * (30 / Math.max(0.01, C + 10)) ** 2; // hours for one germ to become two (square-root law, none below −10 °C)
@@ -46,7 +46,6 @@ export default {
 
   build(s) {
     const { p } = s;
-    s.ground(-0.01);
     const scenes = { box: box(s), fridge: fridge(s), car: car(s) };
     const go = (m) => { if (p.mode !== m) s.set('mode', m); return scenes[m]; };
     return {
@@ -62,11 +61,13 @@ export default {
 
 function box(s) {
   const { p } = s, root = s.add(s.group()), rand = s.rng(77), W = [2.3, 1.55, 1.55], C = [0, 1.75, 0], N = 60, R = 0.15;
-  root.add(s.box(W[0] * 2 + 0.3, 0.12, W[2] * 2 + 0.3, 'faint', { r: 0.04, at: [0, 0.06, 0] }));
+  s.add(s.ground(-1.76), undefined, undefined, undefined, root); root.add(table(s, { w: 8.6, d: 5, h: 0.16, name: 'planks', legs: 1.6 }), s.box(W[0] * 2 + 0.5, 0.15, W[2] * 2 + 0.5, 'darkwood', { r: 0.04, at: [0, 0.075, 0] }), s.box(W[0] * 2 + 0.06, 0.05, W[2] * 2 + 0.06, 'zinc', { r: 0.01, at: [0, 0.172, 0] }));
+  const th = thermometer(s, { h: 2.7 }); th.position.set(3.35, 0, 0.5); root.add(th); th.set((p.temp + 73) / 500);
   const glass = s.box(W[0] * 2, W[1] * 2, W[2] * 2, 'glass', { opacity: 0.1, cast: false, at: C }); glass.renderOrder = 4; root.add(glass);
-  for (const x of [-1, 1]) for (const z of [-1, 1]) root.add(s.cyl(0.025, W[1] * 2, 'faint', { at: [x * W[0], C[1], z * W[2]], cast: false }));
-  for (const y of [-1, 1]) for (const z of [-1, 1]) root.add(s.cyl(0.025, W[0] * 2, 'faint', { at: [0, C[1] + y * W[1], z * W[2]], rot: [0, 0, Math.PI / 2], cast: false }));
-  for (const y of [-1, 1]) for (const x of [-1, 1]) root.add(s.cyl(0.025, W[2] * 2, 'faint', { at: [x * W[0], C[1] + y * W[1], 0], rot: [Math.PI / 2, 0, 0], cast: false }));
+  for (const x of [-1, 1]) for (const z of [-1, 1]) root.add(s.cyl(0.035, W[1] * 2, 'gold', { at: [x * W[0], C[1], z * W[2]], cast: false }));
+  for (const y of [-1, 1]) for (const z of [-1, 1]) root.add(s.cyl(0.035, W[0] * 2, 'gold', { at: [0, C[1] + y * W[1], z * W[2]], rot: [0, 0, Math.PI / 2], cast: false }));
+  for (const y of [-1, 1]) for (const x of [-1, 1]) root.add(s.cyl(0.035, W[2] * 2, 'gold', { at: [x * W[0], C[1] + y * W[1], 0], rot: [Math.PI / 2, 0, 0], cast: false }));
+  for (const x of [-1, 1]) for (const y of [-1, 1]) for (const z of [-1, 1]) root.add(s.ball(0.06, 'gold', { at: [x * W[0], C[1] + y * W[1], z * W[2]], seg: 20, cast: false }));
   // The catalyst: a plate of metal atoms on the floor of the box.
   const plate = s.group(), atoms = s.many('ball', 23 * 15, 'zinc', { r: 0.115, rough: 0.35, metal: 0.25 }); plate.add(atoms.mesh); root.add(plate);
   for (let i = 0; i < 23; i++) for (let j = 0; j < 15; j++) atoms.at(i * 15 + j, (i - 11) * 0.2, 0.2, (j - 7) * 0.2); atoms.done();
@@ -102,7 +103,7 @@ function box(s) {
     } }
   }
   return {
-    root, fresh, heat() { const T1 = p.temp + 273.15, k = Math.sqrt(T1 / T); T = T1; for (const q of M) { q.vx *= k; q.vy *= k; q.vz *= k; } },
+    root, fresh, heat() { th.set((p.temp + 73) / 500); const T1 = p.temp + 273.15, k = Math.sqrt(T1 / T); T = T1; for (const q of M) { q.vx *= k; q.vy *= k; q.vz *= k; } },
     update(dt, t) {
       plate.visible = p.metal; const n = Math.max(1, Math.ceil(dt / 0.012)), was = hits; for (let i = 0; i < n; i++) step(dt / n); if (dt > 0) rate += ((hits - was) / dt - rate) * Math.min(1, dt * 0.8);
       M.forEach((q, i) => { if (i >= N && q.mate >= 0) return; if (!q.on) { m.hide(i); return; } if (q.mate >= 0) { const a = q.ph + t * 2.2, ux = Math.cos(a) * R * 0.85, uy = Math.sin(a * 0.7) * R * 0.5, uz = Math.sin(a) * R * 0.85; m.at(i, C[0] + q.x + ux, C[1] + q.y + uy, C[2] + q.z + uz).at(q.mate, C[0] + q.x - ux, C[1] + q.y - uy, C[2] + q.z - uz); } else m.at(i, C[0] + q.x, C[1] + q.y, C[2] + q.z); }); m.done();
@@ -122,14 +123,11 @@ function box(s) {
 
 function fridge(s) {
   const { p, THREE } = s, root = s.add(s.group()), rand = s.rng(6), X = -3.35;
-  const bottle = (x, y, z) => { const g = s.group(s.lathe([[0, 0], [0.3, 0], [0.32, 0.05], [0.32, 0.72], [0.15, 1.02], [0.15, 1.2], [0, 1.2]], 'white', { rough: 0.35 }), s.cyl(0.17, 0.12, 'blue', { at: [0, 1.22, 0] }), s.cyl(0.327, 0.34, 'blue', { at: [0, 0.4, 0] })); g.position.set(x, y, z); root.add(g); return g; };
-  const wall = (w, h, d, x, y, z) => root.add(s.box(w, h, d, 'white', { r: 0.04, at: [X + x, y, z] }));
-  wall(2.1, 0.12, 1.6, 0, 0.12, 0); wall(2.1, 0.12, 1.6, 0, 3.5, 0); wall(0.12, 3.5, 1.6, -1, 1.8, 0); wall(0.12, 3.5, 1.6, 1, 1.8, 0); wall(2.1, 3.5, 0.1, 0, 1.8, -0.78);
-  for (const y of [1.15, 2.35]) root.add(s.box(1.9, 0.05, 1.4, 'glass', { at: [X, y, 0], opacity: 0.6 }));
-  const door = s.group(s.box(1.5, 3.5, 0.14, 'white', { r: 0.05, at: [0.75, 0, 0] }), s.box(1.2, 0.3, 0.3, 'glass', { at: [0.75, -0.6, -0.2], opacity: 0.5 })); door.position.set(X - 1.05, 1.8, 0.82); door.rotation.y = -1.95; root.add(door);
-  root.add(s.ball(0.24, 'red', { at: [X - 0.55, 0.42, 0.3] }), s.ball(0.24, 'red', { at: [X - 0.05, 0.42, 0.2] }), s.ball(0.24, 'green', { at: [X + 0.5, 0.42, 0.35] }), s.box(0.8, 0.35, 0.6, 'fat', { r: 0.05, at: [X - 0.3, 2.56, 0.1] }));
-  root.add(s.box(2.4, 0.14, 1.7, 'wood', { r: 0.04, at: [3.35, 1.1, 0] })); for (const x of [2.35, 4.35]) for (const z of [-0.65, 0.65]) root.add(s.box(0.12, 1.05, 0.12, 'wood', { at: [x, 0.52, z] }));
-  bottle(X + 0.35, 1.18, 0.35); bottle(3.35, 1.17, 0.2);
+  s.add(s.ground(-0.15), undefined, undefined, undefined, root); root.add(s.box(10.6, 0.14, 4, '#cfc6b4', { tex: 'tiles', at: [0, -0.07, 0.25], texSize: 2 })); larder(s, root, X);
+  // The same milk twice: a glass bottle with a foil lid and a paper band.
+  const bottle = (x, y, z) => { const g = vessel(s, { kind: 'bottle', r: 0.32, h: 1.2, liquid: 'white', level: 0.76 }); g.liquid.material = s.mat('#fbf8ef', { rough: 0.4 }); g.add(s.cyl(0.326, 0.3, 'blue', { open: true, r: 0, side: 'double', at: [0, 0.4, 0], rough: 0.8 }), s.lathe([[0.155, 1.1], [0.16, 1.2], [0.13, 1.24], [0.001, 1.235]], 'blue', { rough: 0.3, metal: 0.4 })); g.position.set(x, y, z); root.add(g); };
+  root.add(table(s, { w: 2.7, d: 1.9, h: 0.13, y: 1.17, name: 'wood', legs: 1.04 }).translateX(3.45)); bottle(X + 0.42, 1.18, 0.32); bottle(3.35, 1.17, 0.2);
+  { const mug = vessel(s, { kind: 'glass', r: 0.19, h: 0.48, liquid: 'white', level: 0.7 }); mug.liquid.material = s.mat('#fbf8ef', { rough: 0.4 }); mug.position.set(4.05, 1.17, 0.45); root.add(mug, s.lathe([[0.001, 0.015], [0.2, 0.015], [0.24, 0], [0.26, 0.02], [0.42, 0.075], [0.4, 0.085], [0.24, 0.035], [0.001, 0.035]], 'white', { at: [4.2, 1.17, -0.3], rough: 0.25 })); for (const [x, y, z, a] of [[4.12, 1.235, -0.33, 0], [4.32, 1.24, -0.22, 0.12], [4.2, 1.29, -0.38, 0.1]]) root.add(s.blob(0.15, '#b9803f', { squash: [1, 0.24, 1], bump: 0.1, seed: x * 7, at: [x, y, z], rot: [a, 0, a], rough: 0.95 })); }
   // Two round windows with everything that has grown out of one germ.
   const N = 420, germ = new THREE.CapsuleGeometry(0.03, 0.06, 4, 8), q = new THREE.Quaternion(), Z = new THREE.Vector3(0, 0, 1);
   const lens = [[-1.17, 'cold', 'cold', X + 0.65], [1.17, 'warm', 'hot', 3.05]].map(([x, key, tone, bx]) => {
@@ -157,12 +155,38 @@ function fridge(s) {
   };
 }
 
+/** An open fridge, cut to the few things that matter: body, lining, shelves, food, and a door with a seal and racks. */
+function larder(s, root, X) {
+  const g = s.group(); g.position.set(X, 0, 0); root.add(g); const box = (w, h, d, name, x, y, z, o) => g.add(s.box(w, h, d, name, { at: [x, y, z], ...o }));
+  const shell = { r: 0.05, rough: 0.32 }; for (const x of [-1, 1]) box(0.14, 3.5, 1.6, 'white', x, 1.81, 0, shell); for (const y of [0.16, 3.52]) box(2.14, 0.14, 1.6, 'white', 0, y, 0, shell); box(2.1, 3.4, 0.1, 'white', 0, 1.8, -0.76, shell);
+  box(1.88, 3.24, 0.02, '#dfeaee', 0, 1.84, -0.7, { r: 0 }); for (const x of [-1, 1]) box(0.02, 3.24, 1.4, '#e3edf0', x * 0.925, 1.84, 0, { r: 0 }); box(0.5, 0.05, 0.2, 'yellow', 0, 3.42, 0.3, { glow: 0.7 }); box(2.0, 0.07, 1.4, 'black', 0, 0.05, -0.05); 
+  for (const y of [1.15, 2.35]) { box(1.84, 0.035, 1.34, 'glass', 0, y, 0, { opacity: 0.5, cast: false }); box(1.86, 0.07, 0.045, 'white', 0, y, 0.69, { r: 0.015 }); }
+  box(1.8, 0.62, 0.03, 'glass', 0, 0.56, 0.66, { opacity: 0.35, cast: false }); box(1.8, 0.05, 0.06, 'white', 0, 0.88, 0.66, { r: 0.015 });
+  const fruit = (x, y, z, r, name) => g.add(s.lathe([[0.001, -0.7], [0.3, -0.84], [0.66, -0.6], [0.95, 0], [0.88, 0.5], [0.5, 0.76], [0.18, 0.68], [0.001, 0.5]].map(([a, b]) => [a * r, b * r]), name, { at: [x, y + r * 0.84, z], rot: [0.12, x, 0.1], rough: 0.35, side: undefined, seg: 32 }), s.tube([[x, y + r * 1.4, z], [x + r * 0.1, y + r * 1.95, z]], r * 0.05, 'darkwood', { seg: 4 }));
+  fruit(-0.58, 0.24, 0.3, 0.27, 'red'); fruit(-0.02, 0.24, 0.18, 0.26, '#d9543f'); fruit(0.52, 0.24, 0.32, 0.27, '#86a83f');
+  // Cheese on a board, a jar of jam, a row of eggs.
+  const cheese = s.extrude([[0, 0], [0.72, 0], [0.72, 0.34]], 0.44, '#efc75a', { bevel: 0.015, rough: 0.6 }); cheese.position.set(-0.78, 2.41, 0.15); cheese.rotation.y = 0.25; box(0.95, 0.035, 0.66, 'wood', -0.42, 2.385, 0.1); g.add(cheese); for (const [x, y, r] of [[-0.3, 2.55, 0.035], [-0.2, 2.47, 0.025], [-0.42, 2.48, 0.03]]) g.add(s.ball(r, '#c99a35', { at: [x, y, 0.29], seg: 12, cast: false }));
+  g.add(s.lathe([[0.001, 0], [0.17, 0], [0.19, 0.03], [0.19, 0.34], [0.16, 0.39], [0.001, 0.39]], '#8f1f33', { at: [0.42, 2.37, 0.05], rough: 0.15, side: undefined }), s.cyl(0.18, 0.09, 'gold', { at: [0.42, 2.79, 0.05] })); for (let i = 0; i < 6; i++) { const e = s.ball(0.09, i % 2 ? '#e2b48c' : '#efd2b0', { at: [-0.75 + (i % 3) * 0.2, 1.28, -0.05 - Math.floor(i / 3) * 0.2], seg: 20 }); e.scale.y = 1.3; g.add(e); } box(0.66, 0.1, 0.46, '#a9a396', -0.55, 1.215, -0.15, { rough: 0.95 });
+  // The door stands open to the left: outside white, a grey rubber seal, three racks with small bottles.
+  const d = s.group(s.box(1.98, 3.5, 0.13, 'white', { r: 0.05, at: [0.99, 0, 0.05], rough: 0.32 }), s.box(1.9, 3.42, 0.05, 'grey', { r: 0.02, at: [0.99, 0, -0.035], rough: 0.85 }), s.box(1.72, 3.24, 0.08, '#e9f0f2', { r: 0.03, at: [0.99, 0, -0.06] }), s.tube([[1.8, -0.6, 0.12], [1.8, -0.56, 0.24], [1.8, 0.56, 0.24], [1.8, 0.6, 0.12]], 0.035, 'steel', { seg: 24, tension: 0.1 }));
+  for (const y of [-1.25, -0.15, 0.9]) { d.add(s.box(1.6, 0.04, 0.34, 'white', { r: 0.01, at: [0.99, y, -0.26] }), s.box(1.6, 0.2, 0.025, 'glass', { at: [0.99, y + 0.1, -0.42], opacity: 0.45, cast: false })); [[0.42, 'green', 0.72], [0.75, '#d9772f', 0.62], [1.12, 'red', 0.5], [1.48, '#e8dfc6', 0.58]].forEach(([x, c, h], i) => { if ((i + Math.round(y * 3)) % 4 === 0) return; d.add(s.lathe([[0.001, 0], [0.11, 0], [0.12, 0.03], [0.12, h * 0.6], [0.05, h * 0.82], [0.05, h], [0.001, h]], c, { at: [x, y + 0.02, -0.27], rough: 0.2, side: undefined, seg: 20 })); }); }
+  d.position.set(-1.05, 1.81, 0.82); d.rotation.y = -1.95; g.add(d);
+}
+
 // ---------- 3. the catalytic converter ----------
 
 function car(s) {
   const { p, THREE } = s, root = s.add(s.group()), rand = s.rng(40), Y = 3.05, L = 1.5, R = 0.98;
   // The steel can, cut open along its length. The cut faces the reader.
-  const can = s.lathe([[0.42, -3.6], [0.42, -2.35], [1.1, -1.75], [1.1, 1.75], [0.42, 2.35], [0.42, 3.6]], 'steel', { rough: 0.4, metal: 0.15, from: Math.PI / 2, arc: Math.PI }); can.rotation.set(0, 0, Math.PI / 2); can.position.y = Y; root.add(can);
+  s.add(s.ground(-0.13), undefined, undefined, undefined, root); root.add(s.box(9.4, 0.12, 4.2, 'concrete', { at: [0, -0.06, 0.1] }));
+  const can = s.group(), half = { from: Math.PI / 2, arc: Math.PI, seg: 60 }, soft = (list) => { const out = []; for (let i = 1; i < list.length; i++) for (let k = 0; k < 8; k++) { const [a, b] = [list[i - 1], list[i]], u = k / 8; out.push([lerp(a[0], b[0], a[0] === b[0] ? u : u * u * (3 - 2 * u)), lerp(a[1], b[1], u)]); } return [...out, list[list.length - 1]]; };
+  const hull = soft([[0.4, -3.6], [0.4, -2.55], [1.1, -1.72], [1.1, 1.72], [0.4, 2.55], [0.4, 3.6]]), shell = [...hull.map(([r, y]) => [r + 0.07, y]), ...[...hull].reverse()], mat = [[1.0, -1.5], [1.1, -1.5], [1.1, 1.5], [1.0, 1.5]];
+  for (const [prof, name, o] of [[shell, 'steel', { rough: 0.38 }], [mat, '#cfc9bd', { tex: 'fabric' }]]) { can.add(s.lathe([...prof, prof[0]], name, { ...half, ...o })); for (const k of [-1, 1]) can.add(s.extrude(prof.map(([r, y]) => [r * k, y]), 0.012, name, o)); }
+  // Beads and weld seams on the can, a bolted flange at each end, and a pair of stands.
+  for (const y of [-1.15, -0.4, 0.4, 1.15]) can.add(s.ring(1.175, 0.035, 'steel', { arc: Math.PI, rot: [-Math.PI / 2, 0, 0], at: [0, y, 0] })); for (const y of [-1.72, 1.72]) can.add(s.ring(1.175, 0.022, 'iron', { arc: Math.PI, rot: [-Math.PI / 2, 0, 0], at: [0, y, 0] }));
+  for (const y of [-3.5, 3.5]) { can.add(s.lathe([[0.46, -0.06], [0.72, -0.06], [0.72, 0.06], [0.46, 0.06], [0.46, -0.06]], 'iron', { ...half, at: [0, y, 0] })); for (const k of [-1, 1]) can.add(s.box(0.26, 0.12, 0.012, 'iron', { r: 0, at: [k * 0.59, y, 0] })); for (const a of [0.5, 1.57, 2.64]) can.add(s.cyl(0.055, 0.24, 'steel', { seg: 6, at: [Math.cos(a) * 0.6, y, -Math.sin(a) * 0.6] })); }
+  can.rotation.set(0, 0, Math.PI / 2); can.position.y = Y; root.add(can);
+  for (const x of [-2.95, 2.95]) root.add(s.cyl(0.055, Y - 0.45, 'iron', { at: [x, (Y - 0.45) / 2, -0.35] }), s.lathe([[0.001, 0.12], [0.07, 0.12], [0.1, 0.06], [0.42, 0.04], [0.44, 0], [0.001, 0]], 'iron', { at: [x, 0, -0.35] }), s.ring(0.52, 0.04, 'iron', { arc: Math.PI * 0.8, rot: [0, Math.PI / 2, 0], at: [x, Y, 0] })); 
   const comb = s.group(); comb.position.y = Y; root.add(comb); const g0 = 0.3;
   for (let i = -3; i <= 3; i++) { const y = i * g0, c = Math.sqrt(Math.max(0, R * R - y * y)); if (c > 0.1) comb.add(s.box(L * 2, 0.025, c, 'sand', { at: [0, y, -c / 2] })); if (i < 0) comb.add(s.box(L * 2, c * 2, 0.025, 'sand', { at: [0, 0, y] })); }
   // Exhaust: groups of two CO and two NO that turn into two CO2 and one N2, eight atoms before and after.
@@ -171,7 +195,7 @@ function car(s) {
   const A = [[-0.48, 0], [-0.48 + q, 0.03], [0.1, 0.03], [0.1 + q, 0], [-0.19, -0.03], [-0.19 + q, 0], [0.38, -0.02], [0.38 + q, 0.03]], B = [[-0.36, 0], [-0.36 - q, 0], [0.38, 0], [0.38 - q, 0], [-0.045, 0], [-0.36 + q, 0], [0.065, 0], [0.38 + q, 0]];
   const G = Array.from({ length: U }, (_, i) => ({ x: -3.9 + (i / U) * 7.8, row: rand.int(-3, 2), z: rand.range(0.04, 0.16), at: rand.range(-L * 0.85, L * 0.6), luck: rand(), done: 0 })); for (let i = 0; i < U; i++) for (let j = 0; j < 8; j++) gas.tint(i * 8 + j, tint[j]);
   // The metal surface, enlarged some millions of times.
-  const slab = s.group(); root.add(slab); slab.add(s.box(5.4, 0.2, 2, 'sand', { r: 0.04, at: [0, 0.1, 0] }));
+  const slab = s.group(); root.add(slab); slab.add(s.box(5.5, 0.2, 2.1, '#dcc79c', { r: 0.05, at: [0, 0.1, 0], tex: 'stone', texSize: 1.3 }));
   const met = s.many('ball', 21 * 7, 'zinc', { r: 0.14, rough: 0.35, metal: 0.25 }); slab.add(met.mesh); for (let i = 0; i < 21; i++) for (let j = 0; j < 7; j++) { met.at(i * 7 + j, (i - 10) * 0.25 + (j % 2) * 0.12, 0.27, (j - 3) * 0.25); if ((i * 3 + j * 5) % 7 === 0) met.tint(i * 7 + j, s.tone('gold')); } met.done();
   for (const x of [-1, 1]) root.add(s.tube([[x * 0.1, Y - 0.2, 0.1], [x * 2.6, 0.42, 0.9]], 0.013, 'accent', { cast: false }));
   const S = [-1.75, 0, 1.75].map((x, i) => ({ x, t: i * 2.6, go: true, share: 1 })), big = s.many('ball', S.length * 8, 'grey', { r: 1, seg: 3, rough: 0.45 }); slab.add(big.mesh); S.forEach((_, i) => { for (let j = 0; j < 8; j++) big.tint(i * 8 + j, tint[j]); });

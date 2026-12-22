@@ -2,6 +2,13 @@
 // cell (diffusion against use, so a cell that grows too wide starves in the middle), and the merger
 // that gave complex cells their mitochondria.
 import { fmt, clamp } from '../kit.js';
+import { wobble } from '../sim/shapes.js';
+
+const TAU = Math.PI * 2;
+/** A net of triangles (P corners, I triangles, C a colour per corner); several nets as one; one shade for a whole net. */
+const net = (s, P, I, C) => { const g = new s.THREE.BufferGeometry(); g.setAttribute('position', new s.THREE.Float32BufferAttribute(P, 3)); if (C) g.setAttribute('color', new s.THREE.Float32BufferAttribute(C, 3)); g.setIndex(I); g.computeVertexNormals(); return g; };
+const merged = (s, list) => s.THREE.mergeGeometries(list.map((g) => { const h = new s.THREE.BufferGeometry(); for (const k of ['position', 'normal', 'color']) if (k !== 'color' || list.every((q) => q.attributes.color)) h.setAttribute(k, g.attributes[k]); h.setIndex(g.index || Array.from({ length: g.attributes.position.count }, (_, i) => i)); return h; }));
+const tint = (s, g, v) => { const n = g.attributes.position.count, C = new Float32Array(n * 3); for (let i = 0; i < n; i++) C.set(v, i * 3); g.setAttribute('color', new s.THREE.BufferAttribute(C, 3)); return g; };
 
 const PARTS = {
   nucleus: ['Nucleus', 'about 6 µm wide', 'Stores the DNA, the building plans'],
@@ -71,77 +78,128 @@ export default {
   },
 };
 
-/** Lower half of a rounded body, open at the top: a ball (a = 0) or a rod along x. w(angle) waves the outline. */
-function bowl(s, r, name, { a = 0, deep = 0.8, w = () => 1, opts = {} } = {}) {
-  const nu = 72, nv = 14, pos = [], idx = [];
+/** Closed outline in the xz plane: a ball (a = 0) or a rod along x; w(angle) waves it. */
+const outline = (r, { a = 0, w = () => 1, n = 96 } = {}) => Array.from({ length: n }, (_, i) => { const u = (i / n) * TAU; return [Math.sign(Math.cos(u)) * a + r * w(u) * Math.cos(u), r * w(u) * Math.sin(u)]; });
+/** Lower half of a rounded body, open at the top. lumps: how much its skin is ruffled. */
+function bowl(s, r, name, { a = 0, deep = 0.8, w = () => 1, lumps = 0, ...opts } = {}) {
+  const nu = s.low ? 48 : 120, nv = s.low ? 10 : 30, P = [], I = [];
   for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) {
-    const u = (i / nu) * Math.PI * 2, f = (j / nv) * (Math.PI / 2), k = r * w(u);
-    pos.push(Math.sign(Math.cos(u)) * a + k * Math.cos(f) * Math.cos(u), -r * deep * Math.sin(f), k * Math.cos(f) * Math.sin(u));
-    if (i < nu && j < nv) { const q = j * (nu + 1) + i; idx.push(q, q + 1, q + nu + 1, q + 1, q + nu + 2, q + nu + 1); }
+    const u = (i / nu) * TAU, f = (j / nv) * (Math.PI / 2), c = Math.cos(f), k = r * w(u) * (1 + lumps * Math.sin(2 * f) * wobble(5 * Math.cos(u) * c, 7 * f, 5 * Math.sin(u) * c));
+    P.push(Math.sign(Math.cos(u)) * a + k * c * Math.cos(u), -r * deep * Math.sin(f), k * c * Math.sin(u));
+    if (i < nu && j < nv) { const q = j * (nu + 1) + i; I.push(q, q + 1, q + nu + 1, q + 1, q + nu + 2, q + nu + 1); }
   }
-  const g = new s.THREE.BufferGeometry(); g.setAttribute('position', new s.THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
-  return s.mesh(g, name, { side: 'double', ...opts });
+  return s.mesh(net(s, P, I), name, { side: 'double', ...opts });
 }
-const outline = (r, { a = 0, w = () => 1, n = 72 } = {}) => Array.from({ length: n }, (_, i) => { const u = (i / n) * Math.PI * 2; return [Math.sign(Math.cos(u)) * a + r * w(u) * Math.cos(u), r * w(u) * Math.sin(u)]; });
-/** Flat cut face of a body, just under y = 0, with its skin drawn as a rounded edge. */
-const face = (s, pts, fill, edge, tube) => s.group(s.extrude(pts, 0.04, fill, { rot: [Math.PI / 2, 0, 0], at: [0, -0.03, 0] }), s.tube(pts.map(([x, y]) => [x, 0, y]), tube, edge, { closed: true, seg: 160 }));
+/** What fills a body, seen from above: a soft surface under the outline; high(x, z, q): its height, q = 0 middle … 1 edge. */
+function fill(s, pts, name, high, opts = {}) {
+  const n = pts.length, J = s.low ? 6 : 16, P = [0, high(0, 0, 0), 0], I = [];
+  for (let j = 1; j <= J; j++) for (let i = 0; i < n; i++) { const q = j / J, x = pts[i][0] * q, z = pts[i][1] * q, m = (i + 1) % n, o = 1 + (j - 1) * n; P.push(x, high(x, z, q), z); if (j === 1) I.push(0, o + m, o + i); else I.push(o - n + i, o + m, o + i, o - n + i, o - n + m, o + m); }
+  return s.mesh(net(s, P, I), name, { rough: 0.55, ...opts });
+}
+const jelly = (seed = 0, y = -0.09) => (x, z, q) => y + 0.035 * wobble(x * 2.6 + seed, z * 2.6, seed) + 0.06 * q ** 8;
+const line = (s, pts, y, r, name, opts) => s.tube(pts.map(([x, z]) => [x, y, z]), r, name, { closed: true, seg: s.low ? 90 : 220, ...opts });
+/** The cut edge of a skin: two layers with a groove between them. */
+const lip = (s, r, o, d, name, inner) => s.group(line(s, outline(r + d * 0.6, o), 0, d, name), line(s, outline(r - d * 0.75, o), 0.004, d * 0.85, inner));
+const threads = (s, lists, r, seg = 40) => merged(s, lists.map((pts) => s.tube(pts, r, 'white', { seg: s.low ? Math.ceil(seg / 2) : seg }).geometry));
 
-/** Mitochondrion cut open lengthwise: outer skin, folded inner skin, its own ring of DNA. */
-function mito(s, l = 1) {
-  const g = s.group(bowl(s, 0.3, 'orange', { a: 0.34, deep: 0.9 }), face(s, outline(0.29, { a: 0.34 }), 'yellow', 'orange', 0.045));
-  for (let i = 0; i < 6; i++) g.add(s.box(0.045, 0.1, 0.34, 'orange', { r: 0.02, at: [-0.42 + i * 0.17, 0.03, (i % 2 ? 1 : -1) * 0.07] }));
-  g.ring = s.ring(0.055, 0.016, 'blue', { at: [0.53, 0.05, 0.02], rot: [Math.PI / 2, 0, 0], seg: 24 }); g.add(g.ring);
-  g.scale.setScalar(l);
-  return g;
+/** Makes mitochondria, cut open lengthwise: outer skin, an inner skin in deep folds, the yellow filling and its own ring of DNA. */
+function mitos(s) {
+  // The inner skin is one closed line; its folds reach in from both sides in turn.
+  const R = 0.222, A = 0.34, side = (k) => [0, 1, 2, 3, 4].map((i) => [-0.36 + i * 0.16, i]).filter(([, i]) => i % 2 === (k > 0 ? 0 : 1)).flatMap(([x]) => [[-0.034, R], [-0.022, R - 0.03], [-0.02, -0.04], [-0.014, -0.085], [0, -0.1], [0.014, -0.085], [0.02, -0.04], [0.022, R - 0.03], [0.034, R]].map(([dx, z]) => [x + dx, z * k]));
+  const cap = (k) => Array.from({ length: 9 }, (_, i) => { const a = -Math.PI / 2 + ((i + 1) / 10) * Math.PI; return [k * (A + R * Math.cos(a)), k * -R * Math.sin(a)]; });
+  const fold = [...side(1), ...cap(1), ...side(-1).reverse(), ...cap(-1)], dark = s.tone('orange').lerp(s.tone('brown'), 0.45);
+  const body = bowl(s, 0.3, 'orange', { a: A, deep: 0.9, lumps: 0.03 }).geometry, edge = line(s, outline(0.288, { a: A, n: 48 }), 0.055, 0.032, 'orange').geometry, floor = s.extrude(outline(0.285, { a: A, n: 48 }), 0.05, 'orange', { rot: [Math.PI / 2, 0, 0] }).geometry.rotateX(Math.PI / 2);
+  const matrix = s.extrude(fold, 0.05, 'yellow', { bevel: 0.008 }).geometry.rotateX(Math.PI / 2), skin = s.tube(fold.map(([x, z]) => [x, 0, z]), 0.017, 'orange', { closed: true, seg: s.low ? 160 : 420 }).geometry, loop = s.tube(Array.from({ length: 26 }, (_, i) => { const a = (i / 26) * TAU, r = 0.058 + 0.013 * Math.sin(a * 5); return [r * Math.cos(a), 0.012 * Math.sin(a * 8), r * Math.sin(a)]; }), 0.012, 'blue', { closed: true, seg: 110 }).geometry;
+  return (l = 1) => {
+    const g = s.group(s.mesh(body, 'orange', { side: 'double', rough: 0.45 }), s.mesh(edge, 'orange', { rough: 0.45 }), s.mesh(floor, dark), s.mesh(matrix, 'yellow', { at: [0, 0.035, 0], rough: 0.6 }), s.mesh(skin, dark, { at: [0, 0.068, 0], rough: 0.4 }));
+    g.ring = s.mesh(loop, 'blue', { at: [0.42, 0.09, 0.03] }); g.add(g.ring);
+    g.scale.setScalar(l);
+    return g;
+  };
+}
+/** Makes chloroplasts, cut open: two skins, and inside stacks of green coins joined by thin sheets, with grains of starch. */
+function chloros(s) {
+  const o = { a: 0.17, n: 48 }, spots = [[-0.27, 0.02], [-0.13, 0.12], [-0.12, -0.1], [0.02, 0.02], [0.15, 0.13], [0.15, -0.09], [0.28, 0.03]], stack = [[0, -0.08]]; for (let i = 0; i < 5; i++) stack.push([0.056, -0.078 + i * 0.034], [0.062, -0.066 + i * 0.034], [0.056, -0.054 + i * 0.034], [0.043, -0.05 + i * 0.034]); stack.push([0, 0.092]);
+  const body = bowl(s, 0.27, 'green', { ...o, deep: 0.85 }).geometry, rims = merged(s, [line(s, outline(0.268, o), 0.02, 0.018, 'green', { seg: 90 }).geometry, line(s, outline(0.238, o), 0.02, 0.013, 'green', { seg: 90 }).geometry]);
+  const coins = merged(s, spots.map(([x, z]) => s.lathe(stack, 'leaf', { seg: 20, side: undefined }).geometry.clone().translate(x, 0.03, z))), sheets = merged(s, [[0, 1], [0, 2], [1, 3], [2, 3], [3, 4], [3, 5], [4, 6], [5, 6], [1, 4]].map(([p, q], i) => { const [a, b] = [spots[p], spots[q]]; return s.box(Math.hypot(b[0] - a[0], b[1] - a[1]), 0.012, 0.05, 'leaf', { r: 0 }).geometry.rotateY(-Math.atan2(b[1] - a[1], b[0] - a[0])).translate((a[0] + b[0]) / 2, 0.015 + (i % 3) * 0.028, (a[1] + b[1]) / 2); }));
+  const soup = s.tone('leaf').lerp(s.tone('yellow'), 0.3).lerp(s.tone('white'), 0.35);
+  return () => s.group(s.mesh(body, 'green', { side: 'double', rough: 0.4 }), s.mesh(rims, 'green', { rough: 0.4 }), fill(s, outline(0.255, o), soup, () => -0.03), s.mesh(coins, 'leaf', { rough: 0.5 }), s.mesh(sheets, 'leaf'), s.sculpt([{ ball: [0.02, 0, -0.145], r: [0.06, 0.035, 0.035] }, { ball: [-0.21, 0, -0.1], r: [0.03, 0.03, 0.03] }], 'white', { cell: 0.01, melt: 0 }));
 }
 
 // ---------- 1. a cell cut open ----------
 
 function cellScene(s) {
-  const { p } = s, root = s.add(s.group()), rand = s.rng(4), kinds = {};
-  const flesh = s.tone('skin').lerp(s.tone('white'), 0.62), sap = s.tone('leaf').lerp(s.tone('white'), 0.72), pale = s.tone('teal').lerp(s.tone('white'), 0.68);
+  const { p, THREE: T } = s, root = s.add(s.group()), rand = s.rng(4), kinds = {}, mito = mitos(s), chloro = chloros(s), pale = (name, k) => s.tone(name).lerp(s.tone('white'), k);
   const make = (id, build) => { const g = s.group(); root.add(g); kinds[id] = { g, parts: {}, labels: [] }; build(g, (key, obj, at, tag = true) => { g.add(obj); kinds[id].parts[key] = { obj, at }; s.onClick(obj, () => root.visible && g.visible && pick(key)); if (tag) kinds[id].labels.push([key, s.label(PARTS[key][0].replace('Endoplasmic reticulum', 'ER'), () => root.visible && g.visible && p.names && at, { side: 'top' })]); return obj; }); };
+  // The model stands on a board, on two steel posts.
+  root.add(s.box(3.7, 0.12, 2.1, 'darkwood', { r: 0.05, at: [0, -2.29, 0] }));
+  const posts = (g, x, y) => g.add(...[-x, x].flatMap((q) => [s.cyl(0.05, y + 2.3, 'steel', { at: [q, (y - 2.24) / 2, 0] }), s.cyl(0.2, 0.05, 'steel', { at: [q, -2.21, 0] })]));
   const nucleus = (r) => {
-    const g = s.group(bowl(s, r, 'violet', { deep: 0.9 }), face(s, outline(r * 0.98), s.tone('violet').lerp(s.tone('white'), 0.45), 'violet', r * 0.06), s.ball(r * 0.26, 'violet', { at: [r * 0.3, 0.03, -r * 0.2], seg: 20 }));
-    const pts = Array.from({ length: 46 }, (_, i) => { const a = i * 0.83, q = r * (0.2 + 0.62 * Math.abs(Math.sin(i * 1.31))); return [Math.cos(a) * q, 0.05 + 0.04 * Math.sin(i), Math.sin(a) * q]; });
-    g.add(s.tube(pts, r * 0.035, 'blue', { seg: 300 }));
+    const g = s.group(bowl(s, r * 1.02, 'violet', { deep: 0.95, lumps: 0.02 }), lip(s, r * 0.97, {}, r * 0.045, 'violet', s.tone('violet').lerp(s.tone('night'), 0.3)), fill(s, outline(r * 0.93, { n: 60 }), pale('violet', 0.5), (x, z) => 0.01 + 0.025 * wobble(x * 5, z * 5, 2)));
+    // Pores: gates through both skins.
+    const pores = s.many(new T.TorusGeometry(r * 0.075, r * 0.03, 8, 16), 16, pale('violet', 0.35), { rough: 0.45 }), q = new T.Quaternion(), e = new T.Euler(); for (let i = 0; i < 16; i++) { const a = (i / 16) * TAU + 0.1; pores.turn(i, r * 0.965 * Math.cos(a), -0.012, r * 0.965 * Math.sin(a), 1, q.setFromEuler(e.set(0, Math.PI / 2 - a, 0))); } pores.done(); g.add(pores.mesh);
+    // Each chromosome is a long loose thread that keeps to its own corner of the nucleus.
+    const own = Array.from({ length: 9 }, (_, k) => { const a = k * 2.4, far = r * 0.66 * Math.sqrt((k + 0.4) / 9), c = [far * Math.cos(a), far * Math.sin(a)], tint1 = 0.75 + 0.5 * ((k * 5) % 9) / 9; return tint(s, s.tube(Array.from({ length: 34 }, (_, i) => { const u = i * 1.9 + k, v = i * 0.71 + k * 2; return [c[0] + r * 0.2 * Math.sin(u) * (0.6 + 0.4 * Math.cos(v)), r * 0.09 + r * 0.1 * Math.sin(v * 1.7), c[1] + r * 0.2 * Math.cos(u * 0.83 + k) * (0.6 + 0.4 * Math.sin(v))]; }), r * 0.024, 'blue', { seg: s.low ? 80 : 140 }).geometry, [tint1, tint1, tint1]); });
+    g.add(s.mesh(merged(s, own), s.mat('blue', { vertexColors: true, rough: 0.5 })), s.sculpt([{ ball: [0, 0, 0], r: 0.22 }, { ball: [0.12, 0.02, 0.1], r: 0.13 }, { ball: [-0.13, 0, 0.07], r: 0.12 }, { ball: [0.04, 0.06, -0.12], r: 0.14 }], s.tone('violet').lerp(s.tone('night'), 0.25), { cell: 0.03, melt: 0.05, at: [r * 0.32, r * 0.08, -r * 0.22], rough: 0.6 })); g.children.at(-1).scale.setScalar(r * 1.15);
     return g;
   };
-  const ribosomes = (n, inside) => { const m = s.many('ball', n, 'ink', { r: 0.028, seg: 1 }); for (let i = 0; i < n;) { const x = rand.range(-3.2, 3.2), z = rand.range(-2.4, 2.4); if (inside(x, z)) m.at(i++, x, 0.03, z); } m.done(); return m.mesh; };
-  const free = (list) => (x, z) => list.every(([cx, cz, r]) => Math.hypot(x - cx, z - cz) > r);
+  // A ribosome: a large and a small half.
+  const grain = s.sculpt([{ ball: [0, 0, 0], r: 0.032 }, { ball: [0.008, 0.034, 0], r: [0.03, 0.02, 0.024] }], 'black', { cell: 0.009, melt: 0.008 }).geometry, ink = s.tone('night').lerp(s.tone('violet'), s.c.dark ? 0.6 : 0.3);
+  const ribosomes = (list) => { const m = s.many(grain, list.length, ink, { rough: 0.6 }), q = new T.Quaternion(), e = new T.Euler(); list.forEach(([x, y, z], i) => m.turn(i, x, y, z, 1, q.setFromEuler(e.set(rand() * 3, rand() * 6, rand() * 3)))); m.done(); return m.mesh; };
+  const strew = (n, inside) => { const list = []; while (list.length < n) { const x = rand.range(-3.2, 3.2), z = rand.range(-2.4, 2.4); if (inside(x, z)) list.push([x, -0.055, z]); } return list; };
 
   make('animal', (g, part) => {
-    const w = (u) => 1 + 0.05 * Math.sin(2 * u + 1) + 0.035 * Math.sin(3 * u);
-    part('skin', s.group(bowl(s, 2.6, 'skin', { w, deep: 0.72 }), face(s, outline(2.58, { w }), flesh, 'skin', 0.075)), [-2.3, 0.1, 1.1]);
-    part('nucleus', nucleus(0.92), [-0.4, 0.15, -0.6]).position.set(-0.4, 0, -0.35);
-    const er = s.group(); // curved sheets wrapped round the nucleus
-    for (let k = 0; k < 3; k++) er.add(s.tube(Array.from({ length: 9 }, (_, i) => { const a = 1.9 + i * 0.3, r = 1.16 + k * 0.19 + 0.04 * Math.sin(i * 2 + k); return [-0.4 + r * Math.cos(a), 0.02, -0.35 + r * Math.sin(a) * 0.98]; }), 0.055, 'blue', { seg: 60 }));
-    part('er', er, [-1.75, 0.1, -0.9]);
-    const golgi = s.group(); for (let k = 0; k < 5; k++) golgi.add(s.tube([[-0.5 + k * 0.06, 0.04, k * 0.14], [0, 0.04, 0.16 + k * 0.14], [0.5 - k * 0.06, 0.04, k * 0.14]], 0.05, 'gold', { seg: 24 }));
-    part('golgi', golgi, [1.3, 0.15, -1.15]).position.set(1.3, 0, -1.4);
-    const ms = s.group(); for (const [x, z, a, l] of [[1.55, 1.05, 0.5, 1], [-0.3, 1.65, -0.15, 0.9], [-1.7, 0.75, 1.1, 0.8], [1.75, -0.1, 1.3, 0.75], [0.35, -1.95, 0.1, 0.8]]) { const m = mito(s, l); m.position.set(x, 0.015, z); m.rotation.y = a; ms.add(m); }
-    part('mito', ms, [1.55, 0.15, 1.05]);
-    const spots = [[-0.4, -0.35, 1.7], [1.3, -1.2, 0.7], [1.55, 1.05, 0.7], [-0.3, 1.65, 0.6], [-1.7, 0.75, 0.6], [1.75, -0.1, 0.5], [0.35, -1.95, 0.55]];
-    part('ribo', ribosomes(150, (x, z) => Math.hypot(x, z) < 2.4 && free(spots)(x, z)), [0.75, 0.1, 0.75]);
+    const w = (u) => 1 + 0.05 * Math.sin(2 * u + 1) + 0.035 * Math.sin(3 * u), N = [-0.4, -0.35]; posts(g, 1.1, -1.55);
+    part('skin', s.group(bowl(s, 2.62, 'skin', { w, deep: 0.72, lumps: 0.035 }), lip(s, 2.57, { w, n: 140 }, 0.055, 'skin', pale('skin', 0.4)), fill(s, outline(2.55, { w, n: 140 }), pale('skin', 0.4), jelly(1), { tex: 'bone', texSize: 1.3 })), [-2.3, 0.1, 1.1]);
+    // Thin rails that start at one point beside the nucleus; vesicles ride along them.
+    const hub = [0.8, -0.62], rails = Array.from({ length: 17 }, (_, i) => { const a = -2.0 + i * 0.255, end = 2.32 * w(Math.atan2(Math.sin(a), Math.cos(a))), e = [Math.cos(a) * end, Math.sin(a) * end], side = 0.13 * Math.sin(i * 2.1); return [[hub[0], -0.03, hub[1]], [(hub[0] + e[0]) / 2 - side * Math.sin(a), -0.045, (hub[1] + e[1]) / 2 + side * Math.cos(a)], [e[0], -0.02, e[1]]]; });
+    g.add(s.mesh(threads(s, rails, 0.011, 18), s.tone('teal').lerp(s.tone('sand'), 0.65), { cast: false }), ...[0, 1].map((k) => s.cyl(0.06, 0.17, 'teal', { at: [hub[0], 0.0, hub[1]], rot: k ? [Math.PI / 2, 0, 0.4] : [0, 0, Math.PI / 2], seg: 9, r: 0 })));
+    part('nucleus', nucleus(0.92), [-0.4, 0.25, -0.6]).position.set(N[0], 0.05, N[1]);
+    // Curved, flattened sacs wrapped round the nucleus, dotted with ribosomes; further out they run into a net of smooth tubes.
+    const er = s.group(), dots = [], arc = (k, i, d = 0) => { const a = 1.85 + i * 0.29 + k * 0.03, r = 1.17 + k * 0.165 + 0.03 * Math.sin(i * 2 + k) + d; return [N[0] + r * Math.cos(a), N[1] + r * Math.sin(a) * 0.98]; };
+    er.add(s.mesh(merged(s, [0, 1, 2, 3].map((k) => s.loft(Array.from({ length: 10 }, (_, i) => { const [x, z] = arc(k, i), end = i === 0 || i === 9; return { at: [x, -0.03 + 0.015 * Math.sin(i * 1.7 + k), z], r: end ? [0.09, 0.055] : [0.17 + 0.015 * Math.sin(i + k * 2), 0.034] }; }), 'blue', { seg: 18, steps: s.low ? 3 : 7 }).geometry)), 'blue', { rough: 0.45 }));
+    for (let k = 0; k < 4; k++) for (let i = 0; i < 27; i++) for (const d of [-0.055, 0.055]) if (rand() < 0.8) { const [x, z] = arc(k, 0.2 + i / 3.1, d); dots.push([x, 0.02 + 0.07 * rand(), z]); }
+    er.add(ribosomes(dots), s.sculpt([[[-0.95, -1.62], [-1.25, -1.78]], [[-1.25, -1.78], [-0.98, -1.98]], [[-0.98, -1.98], [-0.72, -1.76]], [[-0.72, -1.76], [-0.95, -1.62]], [[-0.98, -1.98], [-0.62, -2.13]], [[-0.62, -2.13], [-0.4, -1.92]], [[-0.4, -1.92], [-0.72, -1.76]], [[-0.4, -1.92], [-0.34, -1.68]], [[-0.34, -1.68], [-0.72, -1.76]], [[-1.25, -1.78], [-1.5, -1.62]]].map(([a, b]) => ({ limb: [[a[0], 0, a[1]], [b[0], 0, b[1]]], r: 0.042 })), 'blue', { cell: 0.042, melt: 0.06, rough: 0.45 }));
+    part('er', er, [-1.75, 0.2, -0.9]);
+    // A stack of bent sacs with swollen rims; small bubbles arrive on one side and leave on the other.
+    const golgi = s.group(), sac = Array.from({ length: 6 }, (_, k) => { const wide = 0.5 - Math.abs(k - 2) * 0.05; return tint(s, s.loft([-1, -0.86, -0.5, 0, 0.5, 0.86, 1].map((q) => ({ at: [q * wide, 0.02 * k, k * 0.15 + 0.2 * (1 - q * q) - 0.12], r: Math.abs(q) === 1 ? [0.05, 0.03] : Math.abs(q) > 0.8 ? [0.1, 0.066] : [0.115, 0.036] })), 'gold', { seg: 18, steps: s.low ? 3 : 7 }).geometry, [1.15 - k * 0.06, 1.12 - k * 0.12, 1.2 - k * 0.16]); });
+    const bubbles = [[-0.62, 0.1, 0.06], [0.63, 0.16, 0.055], [-0.58, 0.45, 0.07], [0.6, 0.5, 0.075], [-0.2, 0.86, 0.08], [0.22, 0.88, 0.07], [0.5, 0.82, 0.055], [-0.1, -0.12, 0.05], [0.24, -0.1, 0.05], [0.02, 1.08, 0.06]].map(([x, z, r]) => tint(s, new T.SphereGeometry(r, 18, 12).translate(x, 0, z), [0.95, 0.85, 0.75]));
+    golgi.add(s.mesh(merged(s, [...sac, ...bubbles.map((b) => { b.deleteAttribute('uv'); return b; })]), s.mat('gold', { vertexColors: true, rough: 0.42, metal: 0 })));
+    part('golgi', golgi, [1.3, 0.2, -1.15]).position.set(1.3, 0, -1.55);
+    const ms = s.group(); for (const [x, z, a, l] of [[1.55, 1.05, 0.5, 1], [-0.3, 1.65, -0.15, 0.9], [-1.7, 0.75, 1.1, 0.8], [1.75, -0.1, 1.3, 0.75], [0.35, -1.95, 0.1, 0.8]]) { const m = mito(l); m.position.set(x, 0.03, z); m.rotation.y = a; ms.add(m); }
+    part('mito', ms, [1.55, 0.2, 1.05]);
+    // Bags in which worn-out parts are taken apart.
+    for (const [x, z, r] of [[0.62, 1.2, 0.13], [-1.12, 1.45, 0.12], [2.12, -0.78, 0.11], [-2.08, -0.2, 0.1], [0.95, 1.86, 0.1], [0.55, 0.62, 0.085]]) { const bag = s.sculpt([{ ball: [0, 0, 0], r: 1 }, { ball: [0.5, 0.15, 0.4], r: 0.7 }], 'pink', { cell: 0.2, melt: 0.3, rough: 0.35, at: [x, -0.02, z] }); bag.scale.setScalar(r); g.add(bag); }
+    const spots = [[-0.4, -0.35, 1.05], [1.3, -1.2, 0.72], [1.55, 1.05, 0.66], [-0.3, 1.65, 0.6], [-1.7, 0.75, 0.55], [1.75, -0.1, 0.5], [0.35, -1.95, 0.55]];
+    part('ribo', ribosomes(strew(190, (x, z) => Math.hypot(x, z) < 2.36 && spots.every(([cx, cz, r]) => Math.hypot(x - cx, z - cz) > r) && !(Math.hypot(x + 0.4, z + 0.35) < 1.8 && x < -0.5 && z < 0.9))), [0.75, 0.1, 0.75]);
   });
   make('plant', (g, part) => {
     const box = (x, z, r) => { const o = []; for (const [sx, sz, a0] of [[1, 1, 0], [-1, 1, 1], [-1, -1, 2], [1, -1, 3]]) for (let i = 0; i <= 8; i++) { const a = (a0 + i / 8) * Math.PI / 2; o.push([sx * (x - r) + r * Math.cos(a), sz * (z - r) + r * Math.sin(a)]); } return o; };
-    part('wall', s.group(s.extrude(box(3.1, 2.15, 0.35), 1, 'leaf', { rot: [Math.PI / 2, 0, 0], at: [0, -0.55, 0] }), s.tube(box(3.02, 2.07, 0.35).map(([x, z]) => [x, 0, z]), 0.13, 'leaf', { closed: true, seg: 200 })), [-3, 0.1, 1.2]);
-    part('skin', face(s, box(2.86, 1.91, 0.3), sap, 'skin', 0.045), [2.75, 0.1, 1.4]);
-    const v = (u) => 1 + 0.07 * Math.sin(2 * u) + 0.05 * Math.cos(3 * u), vac = face(s, outline(1.32, { a: 0.35, w: v }), s.tone('water').lerp(s.tone('white'), 0.35), 'water', 0.05);
-    part('vac', vac, [0.2, 0.1, -0.2]).position.set(0.2, 0.02, 0);
-    part('nucleus', nucleus(0.62), [-2.1, 0.15, -0.95]).position.set(-2.1, 0, -0.95);
-    const cs = s.group(); for (const [x, z, a] of [[-2.2, 0.55, 1.4], [-1.1, 1.52, 0.1], [0.5, 1.58, -0.05], [2.35, 0.75, 1.5], [2.3, -0.85, 1.7], [0.7, -1.6, 0]]) { const c = s.group(s.ball(0.42, 'green', { seg: 24 })); c.children[0].scale.set(1, 0.42, 0.62); for (let i = 0; i < 4; i++) c.add(s.cyl(0.085, 0.1, 'leaf', { at: [-0.25 + i * 0.165, 0.16 - Math.abs(i - 1.5) * 0.025, 0], seg: 14 })); c.position.set(x, 0.02, z); c.rotation.y = a; cs.add(c); }
+    const long = (pts, step = 0.12) => pts.flatMap((q, i) => { const e = pts[(i + 1) % pts.length], n = Math.max(1, Math.round(Math.hypot(e[0] - q[0], e[1] - q[1]) / step)); return Array.from({ length: n }, (_, k) => [q[0] + ((e[0] - q[0]) * k) / n, q[1] + ((e[1] - q[1]) * k) / n]); });
+    // The wall: a thick box of fibres, laid down in layers.
+    const plan = new T.Shape(box(3.12, 2.17, 0.36).map(([x, y]) => new T.Vector2(x, y))); plan.holes.push(new T.Path(box(2.9, 1.95, 0.3).map(([x, y]) => new T.Vector2(x, y))));
+    const wall = s.mesh(new T.ExtrudeGeometry(plan, { depth: 1, bevelEnabled: true, bevelSize: 0.03, bevelThickness: 0.03, bevelSegments: 3 }).rotateX(Math.PI / 2), pale('leaf', 0.22), { tex: 'fabric', texSize: 0.9 }), floor = s.extrude(box(3.0, 2.05, 0.3), 0.08, 'leaf', { rot: [Math.PI / 2, 0, 0], at: [0, -1.0, 0] });
+    part('wall', s.group(wall, floor, ...[[3.06, 0.34], [2.99, 0.32]].map(([x, r]) => line(s, long(box(x, x - 0.95, r)), 0.03, 0.014, s.tone('leaf').lerp(s.tone('soil'), 0.35)))), [-3, 0.1, 1.2]); posts(g, 1.7, -1.02);
+    part('skin', s.group(line(s, long(box(2.84, 1.89, 0.3)), 0.0, 0.04, 'skin'), line(s, long(box(2.77, 1.82, 0.27)), 0.0, 0.034, pale('skin', 0.4)), fill(s, long(box(2.78, 1.83, 0.28)), pale('leaf', 0.6).lerp(s.tone('yellow'), 0.12), jelly(4), { tex: 'bone', texSize: 1.3 })), [2.75, 0.1, 1.4]);
+    const v = (u) => 1 + 0.07 * Math.sin(2 * u) + 0.05 * Math.cos(3 * u), o = { a: 0.35, w: v }, vac = s.group(fill(s, outline(1.3, o), 'water', (x, z, q) => -0.03 + 0.03 * q * q, { rough: 0.3 }), fill(s, outline(1.33, o), pale('water', 0.55), (x, z, q) => 0.5 * Math.sqrt(Math.max(0, 1 - q * q)) + 0.02 * wobble(x * 3, z * 3, 1), { opacity: 0.4, rough: 0.05 }), line(s, outline(1.32, o), 0.0, 0.045, 'water', { rough: 0.3 }));
+    part('vac', vac, [0.2, 0.42, -0.2]).position.set(0.2, 0.02, 0);
+    part('nucleus', nucleus(0.62), [-2.1, 0.2, -0.95]).position.set(-2.1, 0.02, -0.95);
+    const cs = s.group(); for (const [x, z, a] of [[-2.2, 0.55, 1.4], [-1.1, 1.5, 0.1], [0.5, 1.53, -0.05], [2.35, 0.75, 1.5], [2.3, -0.85, 1.7], [0.7, -1.54, 0]]) { const c = chloro(); c.position.set(x, 0.05, z); c.rotation.y = a; cs.add(c); }
     part('chloro', cs, [0.5, 0.2, 1.58]);
-    const ms = s.group(); for (const [x, z, a] of [[1.7, 1.55, 0.2], [-0.7, -1.6, 0.1], [-2.35, 1.45, 0.7]]) { const m = mito(s, 0.62); m.position.set(x, 0.015, z); m.rotation.y = a; ms.add(m); }
-    part('mito', ms, [1.7, 0.15, 1.55]);
+    const ms = s.group(); for (const [x, z, a] of [[1.7, 1.5, 0.2], [-0.7, -1.55, 0.1], [-2.35, 1.45, 0.7]]) { const m = mito(0.62); m.position.set(x, 0.015, z); m.rotation.y = a; ms.add(m); }
+    part('mito', ms, [1.7, 0.15, 1.5]);
   });
   make('bacterium', (g, part) => {
-    part('skin', s.group(bowl(s, 1.15, 'teal', { a: 1, deep: 0.95 }), face(s, outline(1.13, { a: 1 }), pale, 'teal', 0.09)), [-1.6, 0.1, 0.95]);
-    const pts = Array.from({ length: 90 }, (_, i) => { const a = (i / 90) * Math.PI * 2, k = 0.55 + 0.42 * Math.sin(a * 9) * Math.cos(a * 2); return [1.35 * k * Math.cos(a), 0.07 + 0.06 * Math.sin(a * 13), 0.72 * k * Math.sin(a)]; });
-    part('loop', s.tube(pts, 0.035, 'blue', { closed: true, seg: 400 }), [0.1, 0.15, 0]);
-    part('ribo', ribosomes(170, (x, z) => Math.hypot(Math.max(0, Math.abs(x) - 1), z) < 0.98), [1.35, 0.1, 0.55]);
-    const tail = s.rope(40, 'teal', { r: 0.035 }); const tg = s.group(tail.bodies.mesh, tail.joints.mesh); tg.swim = (t) => tail.set(Array.from({ length: 41 }, (_, i) => { const e = Math.min(1, i / 8) * 0.22; return [-2.15 - i * 0.06, -0.3 + Math.sin(i * 0.42 - t * 5) * e, Math.cos(i * 0.42 - t * 5) * e]; }));
+    const o = { a: 1 }; posts(g, 0.9, -1.0);
+    // From outside in: a slimy coat, the wall and the skin; short hairs to hold on with.
+    const hairs = Array.from({ length: 74 }, (_, i) => { const a = i * 2.39996, f = 0.04 + 1.25 * ((i * 0.618) % 1) ** 2, n = [Math.cos(a) * Math.cos(f), -Math.sin(f), Math.sin(a) * Math.cos(f)], q = [Math.sign(n[0]) * (0.25 + 0.75 * ((i * 0.37) % 1)) + n[0] * 1.2, n[1] * 1.13, n[2] * 1.2], L = 0.22 + 0.1 * Math.sin(i); return [q, q.map((c, k) => c + n[k] * L * 0.5 + 0.03 * Math.sin(i * 3 + k)), q.map((c, k) => c + n[k] * L + 0.07 * Math.sin(i * 3 + k))]; });
+    part('skin', s.group(bowl(s, 1.2, 'teal', { ...o, deep: 0.95, lumps: 0.02 }), line(s, outline(1.18, o), 0, 0.075, 'teal'), line(s, outline(1.09, o), 0.01, 0.042, 'orange', { rough: 0.45 }), line(s, outline(1.025, o), 0.01, 0.036, pale('orange', 0.4), { rough: 0.45 }), fill(s, outline(1.03, o), pale('teal', 0.58), jelly(7), { tex: 'bone', texSize: 1.3 }), s.mesh(threads(s, hairs, 0.011, 6), 'teal')), [-1.6, 0.1, 0.95]);
+    // One closed loop of DNA, wound up on itself like an old telephone cord.
+    const at = (u) => { const a = u * TAU, k = 0.56 + 0.4 * Math.sin(a * 9) * Math.cos(a * 2); return [1.35 * k * Math.cos(a), 0.05 + 0.07 * Math.sin(a * 13), 0.74 * k * Math.sin(a)]; }, n = s.low ? 400 : 1100, coil = Array.from({ length: n }, (_, i) => { const u = i / n, [x, y, z] = at(u), b = u * TAU * 120; return [x + 0.032 * Math.cos(b), y + 0.032 * Math.sin(b), z + 0.032 * Math.cos(b + 1.2)]; });
+    part('loop', s.tube(coil, 0.0155, 'blue', { closed: true, seg: Math.round(n * 1.6) }), [0.1, 0.2, 0]);
+    part('ribo', ribosomes(strew(210, (x, z) => Math.hypot(Math.max(0, Math.abs(x) - 1), z) < 0.95)), [1.35, 0.1, 0.55]);
+    // The tail with its motor: rings in the skin, a bent hook, and the corkscrew that they turn.
+    const tail = s.rope(60, 'teal', { r: 0.034 }), tg = s.group(tail.bodies.mesh, tail.joints.mesh, ...[[0.17, -2.02], [0.13, -2.16], [0.15, -2.26]].map(([r, x]) => s.cyl(r, 0.06, x < -2.2 ? 'gold' : 'copper', { at: [x, -0.3, 0], rot: [0, 0, Math.PI / 2], metal: 0.2 }))); tg.swim = (t) => tail.set(Array.from({ length: 61 }, (_, i) => { const e = Math.min(1, i / 12) * 0.2; return [-2.2 - i * 0.042, -0.3 + Math.sin(i * 0.3 - t * 5) * e, Math.cos(i * 0.3 - t * 5) * e]; }));
     part('tail', tg, [-3.4, 0, 0]); kinds.bacterium.tail = tg;
   });
   const bar = s.group(s.box(1, 0.05, 0.05, 'ink')); root.add(bar); const barTag = s.label('', () => root.visible && bar.getWorldPosition(new s.THREE.Vector3()), { side: 'bottom', plain: true });
@@ -170,6 +228,17 @@ function cellScene(s) {
   };
 }
 
+/** A piece of human hair, 80 µm wide: overlapping flat scales outside; the cut end shows the fibres and the loose core. */
+function strand(s) {
+  const nu = s.low ? 24 : 60, nv = s.low ? 90 : 340, P = [], C = [], I = [], h = 4.4;
+  for (let j = 0; j <= nv; j++) for (let i = 0; i < nu; i++) {
+    const a = (i / nu) * TAU, y = (j / nv) * h, up = y * 4.6 + 0.6 * wobble(Math.cos(a) * 1.6, y * 1.3, Math.sin(a) * 1.6) + 0.12 * wobble(Math.cos(a) * 5, y * 4, Math.sin(a) * 5), f = up - Math.floor(up), r = 0.168 + 0.009 * f, v = 0.94 + 0.12 * f - (f > 0.9 ? 0.16 : 0);
+    P.push(r * Math.cos(a), y - h / 2, r * Math.sin(a)); C.push(v, v, v); if (j < nv) { const b = j * nu + i, d = j * nu + ((i + 1) % nu); I.push(b, b + nu, d, d, b + nu, d + nu); }
+  }
+  const g = net(s, P, I, C);
+  return s.group(s.mesh(g, s.mat('brown', { vertexColors: true, rough: 0.5 })), s.disc(0.168, s.tone('brown').lerp(s.tone('sand'), 0.25), { at: [0, h / 2, 0], tex: 'bark', texSize: 0.3 }), s.disc(0.045, 'darkwood', { at: [0, h / 2 + 0.004, 0], tex: false }));
+}
+
 // ---------- 2. how far oxygen gets ----------
 
 // Oxygen soaks in at the edge (0.05 mol/m³, as in tissue), spreads at 2·10⁻⁹ m²/s and is used up at
@@ -182,8 +251,9 @@ function growScene(s) {
   const pos = [0, 0, 0], idx = [];
   for (let j = 1; j <= RINGS; j++) for (let i = 0; i < SEG; i++) { const a = (i / SEG) * Math.PI * 2; pos.push((j / RINGS) * Math.cos(a), (j / RINGS) * Math.sin(a), 0); const q = 1 + (j - 1) * SEG, n = (i + 1) % SEG; if (j === 1) idx.push(0, q + i, q + n); else idx.push(q - SEG + i, q + i, q + n, q - SEG + i, q + n, q - SEG + n); }
   const disc = new T.BufferGeometry(); disc.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); disc.setAttribute('normal', new T.Float32BufferAttribute(pos.map((_, i) => (i % 3 === 2 ? 1 : 0)), 3)); disc.setAttribute('color', new T.Float32BufferAttribute(new Float32Array(pos.length).fill(1), 3)); disc.setIndex(idx);
-  const half = new T.SphereGeometry(1, 40, 20, Math.PI, Math.PI); // the back half
-  const rim = new T.TorusGeometry(1, 0.035, 10, 72);
+  const half = new T.SphereGeometry(1, 48, 28, Math.PI, Math.PI), hp = half.attributes.position; // the back half, a little uneven
+  for (let i = 0; i < hp.count; i++) { const x = hp.getX(i), y = hp.getY(i), z = hp.getZ(i), k = 1 + 0.03 * Math.min(1, -z * 4) * wobble(x * 5, y * 5, z * 5); hp.setXYZ(i, x * k, y * k, z * k); } half.computeVertexNormals();
+  const rim = merged(s, [new T.TorusGeometry(1.012, 0.03, 10, 90), new T.TorusGeometry(0.966, 0.02, 8, 90).translate(0, 0, 0.012)]);
   const cells = Array.from({ length: 64 }, () => { const g = s.group(s.mesh(half, 'skin'), s.mesh(disc, '#ffffff', { vertexColors: true, receive: false }), s.mesh(rim, 'skin')); root.add(g); return g; });
   const dots = s.many('ball', N, 'red', { r: 0.034, seg: 1, cast: false }); root.add(dots.mesh);
   // The thread: the same amount of cell as a 600 µm ball, 150 µm wide and 6.4 mm long, laid in loops.
@@ -191,7 +261,7 @@ function growScene(s) {
   const thread = s.group(s.tube(path, 0.375, 'skin', { seg: 420, opacity: 0.35, cast: false })), core = s.tube(path, 0.3, 'good', { seg: 420 }); core.material = core.material.clone(); thread.add(core); root.add(thread);
   const ruler = s.group(s.box(1, 0.04, 0.04, 'ink', { cast: false }), s.box(0.03, 0.16, 0.04, 'ink', { cast: false }), s.box(0.03, 0.16, 0.04, 'ink', { cast: false })); root.add(ruler);
   const tag = s.label('', () => root.visible && [0, ruler.position.y, 0.1], { side: 'bottom', plain: true });
-  const hair = s.cyl(0.175, 4.4, 'brown', { at: [-2.6, H, -0.2] }); root.add(hair); s.label('a hair', () => root.visible && hair.visible && [-2.6, H + 1.6, 0], { side: 'left' });
+  const hair = s.add(strand(s), -2.6, H, -0.2, root); s.label('a hair', () => root.visible && hair.visible && [-2.6, H + 1.6, 0], { side: 'left' });
   s.anchor('supply', () => root.visible && count > 0 && [spots[0][0] - R * 0.7, spots[0][1] - R * 0.55, 0.03]);
   s.anchor('thread', () => root.visible && [0.6, H + 0.92 * thread.scale.x, 0.35]);
   const fed = s.tone('red').lerp(s.tone('white'), 0.45), low = s.tone('violet').lerp(s.tone('white'), 0.25), dead = s.tone('night').lerp(s.tone('grey'), 0.25), tmp = new T.Color();
@@ -251,13 +321,16 @@ function guestScene(s) {
   const skin = new T.SphereGeometry(1, 64, 48); skin.rotateZ(-Math.PI / 2);
   const base = Float32Array.from(skin.attributes.position.array), shell = s.mesh(skin, 'water', { opacity: 0.2, side: 'double', cast: false, rough: 0.6 });
   shell.renderOrder = 6; shell.frustumCulled = false; root.add(shell);
-  const loops = Array.from({ length: 60 }, (_, i) => { const a = (i / 60) * Math.PI * 2, k = 0.42 + 0.3 * Math.sin(a * 7); return [k * Math.cos(a), 0.3 * Math.sin(a * 5), k * Math.sin(a)]; });
-  const plans = s.group(s.tube(loops, 0.045, 'violet', { closed: true, seg: 260 })), wrap = s.ball(0.8, 'violet', { opacity: 0.22, cast: false }); wrap.material = wrap.material.clone(); wrap.renderOrder = 5; plans.add(wrap); root.add(plans);
-  const specks = s.many('ball', 90, 'ink', { r: 0.03, seg: 1, cast: false }); root.add(specks.mesh);
+  const loops = Array.from({ length: 900 }, (_, i) => { const a = (i / 900) * TAU, k = 0.42 + 0.27 * Math.sin(a * 7), b = a * 110; return [k * Math.cos(a) + 0.035 * Math.cos(b), 0.3 * Math.sin(a * 5) + 0.035 * Math.sin(b), k * Math.sin(a) + 0.035 * Math.cos(b + 1)]; }); // a thread wound up like a cord
+  const plans = s.group(s.tube(loops, 0.018, 'violet', { closed: true, seg: s.low ? 900 : 1500, rough: 0.5 })), wrap = s.ball(0.8, 'violet', { opacity: 0.22, cast: false }); wrap.material = wrap.material.clone(); wrap.renderOrder = 5; plans.add(wrap); root.add(plans);
+  const specks = s.many(s.sculpt([{ ball: [0, 0, 0], r: 0.032 }, { ball: [0.008, 0.034, 0], r: [0.03, 0.02, 0.024] }], 'black', { cell: 0.009, melt: 0.008 }).geometry, 90, s.tone('night').lerp(s.tone('violet'), s.c.dark ? 0.6 : 0.3), { cast: false }); root.add(specks.mesh);
   const dust = Array.from({ length: 90 }, () => { const v = new T.Vector3(rand.gauss(), rand.gauss(), rand.gauss()).normalize().multiplyScalar(0.35 + 0.55 * rand()); return [v.x, v.y, v.z]; });
-  const makeGuest = () => {
-    const g = s.group(), body = s.capsule(0.3, 0.62, 'orange', { rot: [0, 0, Math.PI / 2], opacity: 0.62, cast: false }), coat = s.capsule(0.38, 0.62, 'water', { rot: [0, 0, Math.PI / 2], opacity: 0.25, cast: false });
-    const ring = s.ring(0.2, 0.03, 'blue', { rot: [0, 0, 0], seg: 40 }), folds = s.group(...[-0.42, -0.27, -0.12, 0.03, 0.18].map((x, i) => s.box(0.05, 0.4, 0.42, 'orange', { r: 0.02, at: [x, (i % 2 ? 1 : -1) * 0.05, 0] })));
+  // Skin, DNA ring and folds of a guest, made once for all eight of them.
+  const hull = s.loft(Array.from({ length: 17 }, (_, i) => { const x = -0.61 + (i / 16) * 1.22, e = Math.max(0, Math.abs(x) - 0.31) / 0.3; return { at: [x, 0.02 * Math.cos(x * 4), 0], r: Math.max(0.012, 0.3 * Math.sqrt(Math.max(0, 1 - e * e)) * (1 + 0.03 * Math.sin(x * 9))) }; }), 'orange', { seg: 36, steps: 3 }).geometry;
+  const wound = s.tube(Array.from({ length: 480 }, (_, i) => { const a = (i / 480) * TAU, r = 0.19 + 0.035 * Math.sin(a * 5), b = a * 48; return [r * Math.cos(a) * 1.25 + 0.016 * Math.cos(b), r * Math.sin(a) * 0.8 + 0.016 * Math.sin(b), 0.03 * Math.sin(a * 4) + 0.016 * Math.cos(b + 1)]; }), 0.011, 'blue', { closed: true, seg: 960 }).geometry;
+  const sheets = merged(s, [-0.42, -0.27, -0.12, 0.03, 0.18].map((x, i) => { const k = i % 2 ? 1 : -1; return s.sculpt([{ ball: [0, 0, 0], r: [0.028, 0.21, 0.23] }, { limb: [[0, k * 0.12, -0.12], [0, k * 0.12, 0.12]], r: 0.035 }], 'orange', { cell: 0.022, melt: 0.03 }).geometry.translate(x, k * 0.045, 0); }));
+  const makeGuest = () => { // the folds grow later; the coat is a piece of the host's skin
+    const g = s.group(), body = s.mesh(hull, 'orange', { opacity: 0.5, cast: false, rough: 0.3 }), coat = s.capsule(0.38, 0.62, 'water', { rot: [0, 0, Math.PI / 2], opacity: 0.25, cast: false, seg: 36 }), ring = s.mesh(wound, 'blue', { rough: 0.5 }), folds = s.group(s.mesh(sheets, 'orange', { rough: 0.45 }));
     body.renderOrder = 4; coat.renderOrder = 5; coat.material = coat.material.clone();
     g.add(body, coat, ring, folds); Object.assign(g, { ring, coat, folds }); root.add(g); return g;
   };

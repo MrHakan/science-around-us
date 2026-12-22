@@ -2,7 +2,7 @@
 // again, salt water pressed through a membrane (osmotic pressure decides the flow), and oil shaken
 // into vinegar (drops rise by Stokes' law and merge). An enlarged view shows the molecules.
 import { fmt, clamp } from '../kit.js';
-import { vessel, flame, ATOM } from '../sim/props.js';
+import { vessel, burner, flame, balance, table, ATOM } from '../sim/props.js';
 
 // Grams that dissolve in 100 g of water at 0, 20, 40, 60, 80, 100 °C.
 const LIMIT = { sugar: [179, 204, 238, 287, 362, 487], salt: [35.7, 35.9, 36.4, 37.1, 38, 39.2] };
@@ -47,7 +47,7 @@ export default {
 
   build(s) {
     const { p } = s;
-    s.ground(-0.32);
+    s.add(table(s, { w: 13.4, d: 5.6, h: 0.18, y: -0.32, legs: 3 })); s.ground(-3.5);
     const scenes = { sugar: dissolve(s), boil: boil(s), press: press(s), oil: oil(s) };
     return {
       on: { mode(v) { for (const [k, m] of Object.entries(scenes)) m.root.visible = k === v; scenes[v].start(); }, solid: () => scenes.sugar.start(), grams: (v) => scenes.sugar.pour(v) },
@@ -81,6 +81,11 @@ function pointer(s, root, from, ends) {
   for (const e of ends) { const a = new s.THREE.Vector3(...from), d = new s.THREE.Vector3(...e).sub(a), m = s.cyl(0.01, d.length(), 'faint', { seg: 6, cast: false }); m.position.copy(a).addScaledVector(d, 0.5); m.quaternion.setFromUnitVectors(new s.THREE.Vector3(0, 1, 0), d.normalize()); root.add(m); }
 }
 const wander = (s, rand, sp = 1) => ({ v: [rand.gauss() * sp, rand.gauss() * sp, rand.gauss() * sp], q: new s.THREE.Quaternion().setFromEuler(new s.THREE.Euler(rand() * 6, rand() * 6, rand() * 6)), ax: new s.THREE.Vector3(rand.gauss(), rand.gauss(), rand.gauss()).normalize() });
+/** Screw cap with a fluted edge, its rim at height y. */
+function screwCap(s, r, h, name, y) {
+  const n = s.low ? 60 : 180, g = new s.THREE.CylinderGeometry(r, r, h, n, 3), q = g.attributes.position; for (let i = 0; i < q.count; i++) { const x = q.getX(i), z = q.getZ(i), d = Math.hypot(x, z); if (d < r * 0.5) continue; const a = Math.atan2(z, x), up = q.getY(i) / h + 0.5, k = 1 + (up > 0.1 && up < 0.99 ? 0.012 * Math.sign(Math.sin(a * 30)) : 0) - (up > 0.99 ? 0.03 : 0); q.setX(i, x * k); q.setZ(i, z * k); } g.computeVertexNormals();
+  return s.group(s.mesh(g, name, { rough: 0.4, at: [0, y + h / 2, 0] }), s.ring(r * 0.86, 0.018, name, { rough: 0.4, at: [0, y + h, 0], rot: [Math.PI / 2, 0, 0] }));
+}
 const turnQ = (o, w, tmp) => o.q.premultiply(tmp.setFromAxisAngle(o.ax, w));
 
 // ---------- 1. dissolving ----------
@@ -88,15 +93,15 @@ const turnQ = (o, w, tmp) => o.q.premultiply(tmp.setFromAxisAngle(o.ax, w));
 function dissolve(s) {
   const { p, THREE } = s, root = s.add(s.group()), rand = s.rng(3), GX = -2.5, NG = 300, tmp = new THREE.Quaternion();
   // Glass on a scale.
-  root.add(s.box(3, 0.26, 2.6, 'white', { r: 0.08, at: [GX, -0.16, 0] }), s.box(1.1, 0.02, 0.36, 'ink', { at: [GX, -0.1, 1.31], rot: [Math.PI / 2, 0, 0], cast: false }));
+  const scale = balance(s, { w: 3.3 }); scale.scale.y = 0.3 / scale.top; scale.position.set(GX, -0.32, 0.33); root.add(scale);
   const glass = vessel(s, { kind: 'beaker', r: 1.12, h: 3, level: 0.34 }); glass.position.set(GX, 0, 0); root.add(glass);
-  const scaleTag = s.label('', () => root.visible && [GX, -0.13, 1.5], { side: 'center', priority: 1 });
+  const scaleTag = s.label('', () => root.visible && [GX - 0.17, -0.13, 1.68], { side: 'center', priority: 1 });
   const grains = s.many(new THREE.BoxGeometry(0.12, 0.12, 0.12), NG, 'white', { rough: 0.6 }), dots = s.many('ball', NG, 'white', { r: 0.034, seg: 1, cast: false }); root.add(grains.mesh, dots.mesh);
   const heap = Array.from({ length: NG }, () => { const a = rand() * 6.28, r = Math.sqrt(rand()) * 0.96; return [r * Math.cos(a), 0, r * Math.sin(a), new THREE.Quaternion().setFromEuler(new THREE.Euler(rand() * 6, rand() * 6, rand() * 6))]; });
   // Pile them up: each grain lands on what is already there, a little higher in the middle.
   heap.forEach((g, i) => { g[1] = 0.07 + (i / NG) * 0.95 * (1.25 - 0.75 * Math.hypot(g[0], g[2])); });
   const float = Array.from({ length: NG }, () => ({ r: Math.sqrt(rand()) * 1, a: rand() * 6.28, y: rand(), ph: rand() * 6 }));
-  const spoon = s.group(s.cyl(0.035, 3.6, 'steel', { at: [0, 1.95, 0], metal: 0.3 }), s.ball(0.2, 'steel', { at: [0, 0.18, 0], metal: 0.3 })); spoon.children[1].scale.set(1, 1.3, 0.35); root.add(spoon);
+  const spoon = s.group(s.loft([[0.4, 0.035, 0.03], [0.7, 0.028, 0.022], [2.4, 0.03, 0.022], [3.3, 0.06, 0.018], [3.68, 0.085, 0.016], [3.78, 0.05, 0.012]].map(([y, a, b]) => ({ at: [0, y, 0], r: [a, b] })), 'steel'), s.mesh(new THREE.SphereGeometry(0.2, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2).rotateX(-Math.PI / 2).scale(1, 1.35, 0.4), 'steel', { at: [0, 0.2, 0], side: 'double' })); root.add(spoon);
   // The enlarged corner of a crystal: 5 × 4 × 3 molecules.
   const C = [2.5, 1.85, 0], B = [4.4, 3.4, 2.2], M = 60; frame(s, root, B, C); pointer(s, root, [GX + 0.6, 0.25, 0.5], [[C[0] - B[0] / 2, C[1] + B[1] / 2, 1.1], [C[0] - B[0] / 2, C[1] - B[1] / 2, 1.1]]);
   const big = s.many('ball', M, 'bone', { r: 0.19, seg: 2, rough: 0.6 }), small = s.many('ball', M, 'sand', { r: 0.16, seg: 2, rough: 0.6 }); root.add(big.mesh, small.mesh);
@@ -107,7 +112,7 @@ function dissolve(s) {
   let S = 0, U = p.grams, seen = p.grams, level = 0, clock = 0, swap = 0, spin = 0;
   const salt = () => p.solid === 'salt';
   s.anchor('grain', () => root.visible && [C[0] - B[0] / 2 + 1, C[1] - B[1] / 2 + 1.1, 0.7]);
-  s.anchor('scale', () => root.visible && [GX + 0.95, -0.05, 1.3]);
+  s.anchor('scale', () => root.visible && [GX + 1.2, -0.1, 1.35]);
   s.anchor('loose', () => { const m = mol.filter((x) => x.free).sort((a, b) => b.at[2] - a.at[2])[0]; return root.visible && (m ? m.at : mol[59].at); });
   s.anchor('tea', () => root.visible && [GX + 0.45, level * 2.1, 0.75]);
   const reset = () => { mol.forEach((m) => { m.free = false; m.at = [...m.home]; }); };
@@ -176,15 +181,20 @@ function dissolve(s) {
 
 function boil(s) {
   const { p, THREE } = s, root = s.add(s.group()), rand = s.rng(9), FX = -2.7, CX = 2.9, tmp = new THREE.Quaternion();
-  root.add(s.box(9, 0.16, 3, 'wood', { at: [0, -0.2, 0], r: 0.04 }));
+  root.add(s.box(8.4, 0.18, 2.7, 'stone', { at: [0, -0.23, 0], r: 0.03 }));
   for (const a of [0, 2.09, 4.19]) root.add(s.cyl(0.035, 1, 'iron', { at: [FX + Math.cos(a) * 0.85, 0.36, Math.sin(a) * 0.85] })); root.add(s.ring(0.88, 0.04, 'iron', { at: [FX, 0.88, 0], rot: [Math.PI / 2, 0, 0] }));
   const pot = vessel(s, { kind: 'flask', r: 1.15, h: 2.1, level: 0.42 }); pot.position.set(FX, 0.92, 0); root.add(pot);
   const cup = vessel(s, { kind: 'beaker', r: 0.72, h: 1.5, level: 0.04 }); cup.position.set(CX, -0.12, 0); root.add(cup);
-  const fire = flame(s, { size: 1 }); fire.position.set(FX, 0, 0); root.add(fire);
+  const lit = burner(s, { h: 0.5 }), fire = flame(s, { size: 0.62 }); lit.scale.set(1.5, 1, 1.5); lit.position.set(FX, -0.14, 0); fire.position.set(FX, 0.34, 0); root.add(lit, fire);
   // Steam rises, bends over and turns back into drops inside a cold water jacket.
   const path = new THREE.CatmullRomCurve3([[FX, 2.6, 0], [FX, 3.45, 0], [FX + 0.7, 3.85, 0], [FX + 1.7, 3.6, 0], [CX - 1.5, 2.4, 0], [CX - 0.35, 1.7, 0], [CX, 1.3, 0]].map((q) => new THREE.Vector3(...q)));
   root.add(s.mesh(new THREE.TubeGeometry(path, 60, 0.3, 14), 'glass', { opacity: 0.25, cast: false, rough: 0.2 }));
   const a = path.getPoint(0.5), b = path.getPoint(0.84), jacket = s.cyl(0.55, a.distanceTo(b), 'ice', { opacity: 0.35, cast: false }); jacket.position.copy(a).lerp(b, 0.5); jacket.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize()); root.add(jacket);
+  // Condenser: rounded glass ends, two pipes for the cooling water with rubber hoses, and a stand that holds it.
+  const J = a.distanceTo(b), along = jacket.quaternion, spot = (u, side) => new THREE.Vector3(0, side, 0).applyQuaternion(along).multiplyScalar(0).add(new THREE.Vector3(side, (u - 0.5) * J, 0).applyQuaternion(along)).add(jacket.position);
+  for (const e of [-1, 1]) { const cap = s.lathe([[0.31, 0.2], [0.4, 0.17], [0.52, 0.06], [0.55, 0]], 'glass', { opacity: 0.45, cast: false }); if (e < 0) cap.rotation.x = Math.PI; const g = s.group(cap); g.position.copy(spot(e > 0 ? 1 : 0, 0)); g.quaternion.copy(along); root.add(g); }
+  for (const [u, side, col, drop] of [[0.86, 0.55, 'blue', 1], [0.14, -0.55, 'red', -1]]) { const q0 = spot(u, side), q1 = spot(u, side * 1.55); root.add(s.tube([q0, q1], 0.085, 'glass', { opacity: 0.55, cast: false }), s.tube(drop > 0 ? [spot(u, side * 1.35), q1, [q1.x - 0.12, q1.y - 0.3, -0.12], [q1.x - 0.1, 0.12, -0.75], [q1.x, -0.2, -1.5], [q1.x + 0.4, -0.24, -2.4]] : [spot(u, side * 1.35), q1, [q1.x + 0.12, q1.y + 0.16, -0.25], [q1.x + 0.1, q1.y - 0.9, -1.1], [q1.x, 0.3, -1.6], [q1.x + 0.1, -0.22, -2.5]], 0.075, col, { rough: 0.6 })); }
+  const hold = spot(0.42, 0); root.add(s.cyl(0.05, 4, 'steel', { at: [hold.x, 1.86, -1.05] }), s.box(0.9, 0.1, 1.1, 'iron', { at: [hold.x, -0.08, -0.85] }), s.cyl(0.035, 0.7, 'steel', { at: [hold.x, hold.y, -0.72], rot: [Math.PI / 2, 0, 0] }), s.box(0.16, 0.18, 0.16, 'iron', { at: [hold.x, hold.y, -1.02] })); const clampRing = s.ring(0.58, 0.035, 'iron', { seg: 48 }); clampRing.position.copy(hold); clampRing.quaternion.copy(along).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), Math.PI / 2)); root.add(clampRing);
   s.label('cold water jacket', () => root.visible && [jacket.position.x + 0.25, jacket.position.y + 0.6, 0], { side: 'right', plain: true });
   const N = 170, wat = waters(s, root, N, 1.05), ions = s.many('ball', 28, ATOM.Na[0], { r: 0.12, seg: 2 }); root.add(ions.mesh);
   const M = Array.from({ length: N }, () => ({ u: 0, where: 0, r: Math.sqrt(rand()), a: rand() * 6.28, y: rand(), ...wander(s, rand) })), I = Array.from({ length: 28 }, (_, i) => { ions.tint(i, i % 2 ? ATOM.Na[0] : ATOM.Cl[0]); return { r: Math.sqrt(rand()), a: rand() * 6.28, y: rand(), w: rand.range(0.5, 1.4) }; });
@@ -265,7 +275,7 @@ function oil(s) {
   const jar = s.group(); jar.position.set(JX, 0, 0); root.add(jar); root.add(s.cyl(1.35, 0.12, 'wood', { at: [JX, -0.22, 0] }));
   const shell = s.lathe([[0, -0.1], [R + 0.05, -0.1], [R + 0.08, 0], [R + 0.08, 3], [R * 0.8, 3.3], [R * 0.8, 3.45]], 'glass', { opacity: 0.26, rough: 0.12, cast: false }); shell.renderOrder = 6;
   const vinegar = s.cyl(R, 1, 'ice', { opacity: 0.42, cast: false }), top = s.cyl(R, 1, 'yellow', { opacity: 0.72, cast: false, rough: 0.3 }); vinegar.renderOrder = 4; top.renderOrder = 5;
-  jar.add(vinegar, top, shell, s.cyl(R * 0.86, 0.3, 'accent', { at: [0, 3.55, 0] }));
+  jar.add(vinegar, top, shell, screwCap(s, R * 0.86, 0.34, 'accent', 3.38));
   const ball = s.many('ball', MAX, 'yellow', { r: 1, seg: 2, rough: 0.35, cast: false }); jar.add(ball.mesh);
   let drops = [], layer = V, rock = 0, clock = 0, age = 9, mixed = false;
   // Right: the border between a drop of oil and the water around it.

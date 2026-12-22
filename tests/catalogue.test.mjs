@@ -3,7 +3,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { FIELDS, TOPICS, START_PATH, SEA_PATH, topicById } from '../js/topics.js';
+import { FIELDS, TOPICS, START_PATH, SEA_PATH, GROUPS, groupsIn, topicById, topicsIn } from '../js/topics.js';
+import { TEXTBOOKS } from '../js/textbooks.js';
 import { QUESTIONS } from '../js/questions.js';
 import { indexes } from '../scripts/index.mjs';
 import { checkIdea, checkSim, load } from './rules.mjs';
@@ -16,13 +17,30 @@ test('catalogue ids are unique, fields are known and links resolve', () => {
   for (const t of TOPICS) {
     assert.ok(FIELDS[t.field], `${t.id}: unknown field ${t.field}`);
     assert.match(t.id, /^[a-z0-9-]+$/, `${t.id}: id must be kebab-case`);
-    assert.ok(!FIELDS[t.id] && !['questions', 'about', 'sources'].includes(t.id), `${t.id}: collides with a route`);
+    assert.ok(!FIELDS[t.id] && !['questions', 'about', 'sources', 'textbooks'].includes(t.id), `${t.id}: collides with a route`);
     assert.ok(t.short.length > 20 && t.short.length < 140, `${t.id}: short text length ${t.short.length}`);
     assert.ok(t.related.length >= 2, `${t.id}: needs at least two related topics`);
     for (const r of t.related) assert.ok(topicById(r), `${t.id}: related topic ${r} does not exist`);
     assert.ok(!t.related.includes(t.id), `${t.id}: relates to itself`);
   }
   for (const id of [...START_PATH, ...SEA_PATH]) assert.ok(topicById(id), `learning path: ${id} missing`);
+});
+
+test('every idea stands in a group and in a textbook chapter', () => {
+  for (const f of Object.keys(FIELDS)) {
+    assert.ok(GROUPS[f][topicsIn(f)[0].id], `${f}: the first idea must start a group`);
+    assert.equal(groupsIn(f).length, Object.keys(GROUPS[f]).length, `${f}: a group starts at an idea that does not exist`);
+    assert.equal(groupsIn(f).flatMap((g) => g.topics).length, topicsIn(f).length);
+  }
+  const used = new Set();
+  for (const book of TEXTBOOKS) {
+    assert.match(book.url, /^https:\/\//, book.id);
+    for (const [unit, ideas] of book.units) {
+      assert.ok(unit.length > 3 && unit.length < 110, `${book.id}: ${unit}`);
+      for (const id of ideas.split(' ')) { assert.ok(topicById(id), `${book.id}, ${unit}: ${id} does not exist`); used.add(id); }
+    }
+  }
+  for (const t of TOPICS) assert.ok(used.has(t.id), `${t.id}: in no textbook chapter`);
 });
 
 test('no stray files and no duplicate questions', () => {

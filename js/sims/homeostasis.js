@@ -1,7 +1,8 @@
 // Two feedback loops that run on real balances: body temperature (core and skin as two stores of heat,
 // with vessels, shivering and sweat as the pushes) and blood sugar (gut, blood, insulin, cells, liver).
 import { fmt, clamp, plot, label } from '../kit.js';
-import { person, thermometer } from '../sim/props.js';
+import { person, thermometer, organ, bloodCell } from '../sim/props.js';
+import { rimmed } from '../sim/surfaces.js';
 
 export default {
   id: 'homeostasis',
@@ -50,6 +51,17 @@ export default {
   },
 };
 
+/** Turns a skin into tinted glass: clear where you look straight through it, denser towards its edges. */
+const clear = (m, rim, opacity) => { m.material = m.material.clone(); Object.assign(m.material, { side: 0, transparent: true, depthWrite: false, opacity }); rimmed(m.material, rim); m.castShadow = m.receiveShadow = false; return m; };
+/** Fine fibres in a material: k = how often the pattern repeats along x, y and z. */
+const fibres = (s, material, k, amp = 0.2) => { const m = material.clone(); if (!s.low) { const X = s.TSL; m.colorNode = X.materialColor.mul(X.mx_noise_float(X.positionGeometry.mul(X.vec3(...k))).mul(amp).add(1)); } return m; };
+/** Joins meshes (with their positions and turns) into one shape. */
+function joined(s, list) {
+  const P = [], N = [], I = [];
+  for (const m of list) { m.updateMatrix(); const g = m.geometry.clone().applyMatrix4(m.matrix), base = P.length / 3, n = g.attributes.position.count; for (const v of g.attributes.position.array) P.push(v); for (const v of g.attributes.normal.array) N.push(v); for (let i = 0, c = g.index ? g.index.count : n; i < c; i++) I.push(base + (g.index ? g.index.getX(i) : i)); }
+  const q = new s.THREE.BufferGeometry(); q.setAttribute('position', new s.THREE.Float32BufferAttribute(P, 3)); q.setAttribute('normal', new s.THREE.Float32BufferAttribute(N, 3)); q.setIndex(I);
+  return q;
+}
 const own = (s) => { const root = s.add(s.group()); return { root, take: (m) => { root.add(m.mesh || m); return m; } }; };
 
 /** Strip chart: green band of safe values, one line, optional dashed second line. */
@@ -66,24 +78,43 @@ function strip(ctx, w, h, c, { data, extra, hours, lo, hi, band, name, unit }) {
 
 function warmth(s) {
   const { p, THREE: T } = s, { root, take } = own(s), H = 4.7;
-  const flesh = s.mat('skin', { opacity: 0.45, rough: 0.7 }).clone(), who = take(person(s, { h: H, shirt: flesh, trousers: flesh, skin: flesh, hair: 'brown' }));
+  const flesh = rimmed(s.mat('skin', { opacity: 0.3, rough: 0.7 }).clone(), 0.6), who = take(person(s, { h: H, shirt: flesh, trousers: flesh, skin: flesh, hair: 'brown' }));
   const J = who.joints, k = H / 1.7;
   who.traverse((o) => { if (o.isMesh && o.material === flesh) o.castShadow = true; });
-  // Warm core, limb muscles and the vessels just under the skin (in the person's own units).
-  const core = s.capsule(0.085, 0.26, 'hot', { glow: 0.35, at: [0, 0.26, 0], cast: false }); core.material = core.material.clone(); J.body.add(core);
-  const muscles = []; for (const [j, y, r, h] of [['lArm', -0.13, 0.028, 0.16], ['rArm', -0.13, 0.028, 0.16], ['lFore', -0.1, 0.022, 0.13], ['rFore', -0.1, 0.022, 0.13], ['lLeg', -0.2, 0.042, 0.22], ['rLeg', -0.2, 0.042, 0.22], ['lShin', -0.17, 0.032, 0.18], ['rShin', -0.17, 0.032, 0.18]]) { const m = s.capsule(r, h, 'muscle', { at: [0, y, 0], cast: false }); J[j].add(m); muscles.push(m); }
-  const red = s.mat('blood', {}), lines = []; for (const [j, x, y, h] of [['lFore', 0.036, -0.12, 0.24], ['lFore', -0.036, -0.12, 0.24], ['rFore', 0.036, -0.12, 0.24], ['rFore', -0.036, -0.12, 0.24], ['lArm', 0.042, -0.13, 0.24], ['rArm', -0.042, -0.13, 0.24], ['lShin', 0.05, -0.18, 0.32], ['rShin', -0.05, -0.18, 0.32], ['lLeg', 0.062, -0.2, 0.34], ['rLeg', -0.062, -0.2, 0.34], ['body', 0.13, 0.26, 0.4], ['body', -0.13, 0.26, 0.4], ['body', 0.05, 0.26, 0.4], ['body', -0.05, 0.26, 0.4]]) { const m = s.cyl(0.0085, h, red, { at: [x, y, j === 'body' ? 0.12 : 0.02], seg: 8, cast: false }); J[j].add(m); lines.push(m); }
-  const brain = s.ball(0.034, 'nerve', { at: [0, 0.13, 0.02], glow: 0.5, cast: false }); J.head.add(brain);
-  const coat = take(s.group(s.lathe([[0.95, 1.55], [0.72, 2.6], [0.68, 3.6], [0.58, 3.98], [0.24, 4.12]], 'accent', { opacity: 0.42, cast: false, rough: 0.95 }))); coat.scale.z = 0.85;
-  for (const [a, x] of [['lArm', 1], ['rArm', -1]]) { const m = s.capsule(0.082, 0.24, 'accent', { opacity: 0.42, at: [0, -0.13, 0], cast: false }); J[a].add(m); coat[a] = m; const f = s.capsule(0.074, 0.2, 'accent', { opacity: 0.42, at: [x * 0, -0.08, 0], cast: false }); J[a === 'lArm' ? 'lFore' : 'rFore'].add(f); coat[`${a}2`] = f; }
+  // The warm core: the organs of the trunk, each in its place (in the person's own units, metres). They glow with their warmth.
+  const small = Object.fromEntries(['heart.mitralValve', 'heart.tricuspidValve', 'heart.aorticValve', 'heart.pulmonaryValve', 'heart.papillaryMuscles', 'heart.septum', 'heart.cardiacVeins', 'heart.coronaryArteries', 'lungs.bronchi', 'lungs.cartilage', 'liver.portalVein', 'liver.hepaticArtery', 'liver.hepaticVeins', 'largeIntestine.appendix', 'stomach.esophagus'].map((n) => [n, false]));
+  const core = organ(s, ['heart', 'lungs', 'liver', 'stomach', 'smallIntestine', 'largeIntestine'], { size: 0.522, parts: small }); core.position.set(0.004, 0.2435, 0.008); J.body.add(core);
+  const warm = [...new Set(Object.values(core.parts))].map((m) => { m.material = m.material.clone(); m.castShadow = false; return m.material; });
+  // Muscles of the limbs: spindles with fibres, two or three beside each other.
+  const red2 = fibres(s, s.mat('muscle', { rough: 0.45 }), [160, 9, 160], 0.35), belly = (x, z, y, l, w) => s.loft([[0, 0.12], [0.08, 0.4], [0.25, 0.82], [0.45, 1], [0.65, 0.86], [0.85, 0.42], [1, 0.12]].map(([u, q]) => ({ at: [x * (0.6 + 0.4 * q), y + (0.5 - u) * l, z * q], r: w * q })), 'muscle', { seg: 14, steps: 3 });
+  const PACK = { Arm: [[0, 0.014, -0.135, 0.24, 0.024], [0.006, -0.016, -0.14, 0.24, 0.021]], Fore: [[0.012, 0.004, -0.1, 0.2, 0.017], [-0.012, 0.002, -0.1, 0.2, 0.016]], Leg: [[0.026, 0.018, -0.2, 0.36, 0.031], [-0.026, 0.018, -0.21, 0.36, 0.031], [0, -0.026, -0.2, 0.34, 0.032]], Shin: [[0.017, -0.02, -0.14, 0.27, 0.025], [-0.017, -0.02, -0.14, 0.27, 0.025], [0, 0.014, -0.17, 0.3, 0.017]] };
+  const muscles = []; for (const j of ['lArm', 'rArm', 'lFore', 'rFore', 'lLeg', 'rLeg', 'lShin', 'rShin']) { const list = PACK[j.slice(1)], m = s.mesh(joined(s, list.map((q) => belly(...q))), 'muscle', { cast: false }); m.material = red2; const y = list[0][2]; m.geometry.translate(0, -y, 0); m.position.y = y; J[j].add(m); muscles.push(m); }
+  // The vessels just under the skin: a net round the front of every limb and the trunk. Their width is set for all of them at once.
+  const red = s.mat('blood', {}).clone(), width = s.TSL.uniform(0.002); red.positionNode = s.TSL.positionLocal.add(s.TSL.normalLocal.mul(width));
+  const web = (j, ys, rs, n, span) => {
+    const at = (u, v) => { const a = u * span, f = v * (rs.length - 1), i = Math.min(rs.length - 2, Math.floor(f)), [ax, az] = rs[i], [bx, bz] = rs[i + 1], g = f - i; return [Math.sin(a) * (ax + (bx - ax) * g), ys[0] + (ys[1] - ys[0]) * v, Math.cos(a) * (az + (bz - az) * g)]; }, list = [];
+    for (let i = 0; i < n; i++) { const u = n === 1 ? 0 : (i / (n - 1)) * 2 - 1; list.push(s.tube(Array.from({ length: 9 }, (_, q) => at(u + (0.5 / n) * Math.sin(q * 1.7 + i * 2.3), q / 8)), 0.0009, 'blood', { seg: 40 })); if (i) for (let q = 0; q < 4; q++) { const v = 0.12 + q * 0.23 + 0.07 * Math.sin(i * 3 + q), u0 = ((i - 1) / (n - 1)) * 2 - 1; list.push(s.tube([at(u0 + (0.5 / n) * Math.sin(v * 13.6 + (i - 1) * 2.3), v), at((u0 + u) / 2, v + 0.05), at(u + (0.5 / n) * Math.sin((v + 0.07) * 13.6 + i * 2.3), v + 0.07)], 0.0005, 'blood', { seg: 10 })); } }
+    const m = s.mesh(joined(s, list), 'blood', { cast: false }); m.material = red; J[j].add(m);
+  };
+  for (const d of ['l', 'r']) { web(`${d}Fore`, [0.0, -0.21], [[0.037, 0.04], [0.036, 0.038], [0.026, 0.026]], 4, 1.5); web(`${d}Arm`, [-0.02, -0.27], [[0.05, 0.05], [0.049, 0.049], [0.044, 0.045]], 4, 1.4); web(`${d}Leg`, [-0.05, -0.41], [[0.082, 0.085], [0.07, 0.073], [0.058, 0.06]], 5, 1.3); web(`${d}Shin`, [-0.02, -0.4], [[0.056, 0.058], [0.05, 0.052], [0.046, 0.044]], 4, 1.4); }
+  web('body', [0.42, 0.06], [[0.165, 0.088], [0.165, 0.108], [0.142, 0.103], [0.15, 0.108]], 8, 1.25);
+  // The thermostat is a pea-sized part at the bottom of the brain.
+  const brain = organ(s, 'brain', { size: 0.152, opacity: 0.42 }), pea = s.ball(0.013, 'nerve', { glow: 0.7, cast: false }); brain.position.set(0, 0.155, -0.008); pea.position.set(0, 0.147, 0.006); J.head.add(brain, pea);
+  // A quilted winter coat with sleeves, collar and zip.
+  const quilt = (pts, seams, deep) => pts.flatMap(([at, rx, rz], i) => { if (i === pts.length - 1) return [{ at, r: [rx, rz] }]; const [to, sx, sz] = pts[i + 1]; return Array.from({ length: seams * 6 }, (_, q) => { const u = q / (seams * 6), puff = deep * Math.sqrt(Math.abs(Math.sin(u * seams * Math.PI))); return { at: at.map((v, n) => v + (to[n] - v) * u), r: [rx + (sx - rx) * u + puff, rz + (sz - rz) * u + puff] }; }); });
+  const down = (rings, seg = 40) => clear(s.loft(rings, 'accent', { seg, steps: 1, cast: false, rough: 0.8 }), 0.45, 0.62), coat = take(s.group(down(quilt([[[0, 1.62, 0], 0.74, 0.5], [[0, 2.7, 0], 0.62, 0.42], [[0, 3.6, 0], 0.66, 0.4]], 3, 0.06)), down([[3.6, 0.66, 0.4], [3.78, 0.6, 0.36], [3.92, 0.42, 0.3], [4.0, 0.3, 0.29], [4.2, 0.31, 0.31], [4.24, 0.27, 0.28]].map(([y, a, b]) => ({ at: [0, y, 0], r: [a, b] }))), s.tube([[0, 1.62, 0.53], [0, 2.7, 0.46], [0, 3.6, 0.44], [0, 4.0, 0.31]], 0.016, 'steel', { cast: false })));
+  for (const a of ['lArm', 'rArm']) { const m = down(quilt([[[0, 0.02, 0], 0.062, 0.062], [[0, -0.29, 0], 0.056, 0.056]], 4, 0.011), 24), f = down(quilt([[[0, 0.01, 0], 0.056, 0.056], [[0, -0.23, 0], 0.043, 0.043]], 3, 0.01), 24); J[a].add(m); J[a === 'lArm' ? 'lFore' : 'rFore'].add(f); coat[a] = m; coat[`${a}2`] = f; }
+  // A round piece of pavement; snow settles on it when it is freezing.
+  take(s.cyl(3.95, 0.1, 'concrete', { at: [0, -0.05, 0], seg: 90 })); const drift = take(s.mesh(new T.RingGeometry(0.01, 3.9, 80, 16).rotateX(-Math.PI / 2), '#dfe5ec', { tex: 'snow', cast: false })), dp = drift.geometry.attributes.position;
+  for (let i = 0; i < dp.count; i++) { const x = dp.getX(i), z = dp.getZ(i), q = Math.hypot(x, z) / 3.9; dp.setY(i, (0.14 + 0.05 * Math.sin(x * 2.1 + 1) * Math.cos(z * 1.7) + 0.03 * Math.sin(x * 4.3 + z * 3.1)) * Math.sqrt(Math.max(0, 1 - q ** 8))); } drift.geometry.computeVertexNormals();
   const spots = [[0.75, 3.2, 1], [-0.75, 3.2, -1], [1, 2.15, 1], [-1, 2.15, -1], [0.55, 1, 1], [-0.55, 1, -1], [0.45, 4.35, 1], [-0.45, 4.35, -1]], arrows = spots.map(() => { const a = s.arrow('hot', { r: 0.055 }); root.add(a); return a; });
   const therm = take(thermometer(s, { h: 3.4 })); therm.position.set(3.1, 0, 0.2); const air = take(thermometer(s, { h: 2.2, name: 'cold' })); air.position.set(-3.2, 0, 0.2);
   s.label('body core', () => root.visible && [3.1, 3.5, 0.2], { side: 'top', plain: true }); s.label('air', () => root.visible && [-3.2, 2.3, 0.2], { side: 'top', plain: true });
   const spark = take(s.many('ball', 12, 'nerve', { r: 0.06, glow: 0.6, cast: false })), flakes = take(s.many('ball', 70, 'white', { r: 0.045, cast: false })), rand = s.rng(3), F = Array.from({ length: 70 }, () => [rand.range(-4.4, 4.4), rand.range(0, 5.4), rand.range(-2.5, 1.8), rand.range(0.5, 1)]);
   const at = new T.Vector3(); const spot = (obj) => obj.getWorldPosition(at);
-  s.anchor('thermostat', () => root.visible && spot(brain)); s.anchor('limb', () => root.visible && spot(muscles[4])); s.anchor('hand', () => root.visible && spot(muscles[2])); s.anchor('core', () => root.visible && spot(core)); s.anchor('heat', () => root.visible && arrows[2].visible && arrows[2].tip);
+  s.anchor('thermostat', () => root.visible && spot(pea)); s.anchor('limb', () => root.visible && spot(muscles[4])); s.anchor('hand', () => root.visible && spot(muscles[2])); const inner = core.spot('heart.leftVentricle'); s.anchor('core', () => root.visible && (inner() || spot(core))); s.anchor('heat', () => root.visible && arrows[2].visible && arrows[2].tip);
   // Two stores of heat for an adult of 70 kg, 1.8 m² of skin. Temperatures in °C, heat in watts.
-  let Tc = 37, Ts = 33.5, clock = 0, hour = 0, out = {}; const A = 1.8, hist = [];
+  let lay = 0, Tc = 37, Ts = 33.5, clock = 0, hour = 0, out = {}; const A = 1.8, hist = [];
   const flows = () => {
     const cold = Math.max(0, 33 - Ts), warm = Math.max(0, Tc - 36.95) * 1.2 + Math.max(0, Ts - 34.2) * 0.12;
     const blood = p.vessels ? clamp(6.3 / (1 + 0.5 * cold) + warm * 110, 0.5, 90) : 6.3 + warm * 110; // litres an hour per m² of skin
@@ -101,14 +132,14 @@ function warmth(s) {
       advance(dt * 200); if (!hist.length || hour - hist[hist.length - 1][0] > 0.02) hist.push([hour, Tc]); while (hist.length && hour - hist[0][0] > 3) hist.shift();
       const f = out, sh = clamp(f.shake / 300, 0, 1);
       flesh.color.copy(Ts < 33 ? mix.lerpColors(rosy, pale, clamp((33 - Ts) / 11, 0, 1)) : mix.lerpColors(rosy, flush, clamp((Ts - 34.5) / 5, 0, 0.55)));
-      const wide = clamp(0.25 + Math.sqrt(f.blood) * 0.3, 0.3, 2.4); lines.forEach((m) => { m.scale.x = m.scale.z = wide; });
-      core.material.color.copy(mix.lerpColors(chill, hot, clamp((Tc - 33.5) / 3.3, 0, 1))); core.material.emissive.copy(core.material.color); brain.scale.setScalar(1 + (sh > 0.02 || f.sweat > 20 ? 0.25 * Math.sin(t * 5) : 0));
+      const wide = clamp(0.25 + Math.sqrt(f.blood) * 0.3, 0.3, 2.4); width.value = wide * 0.0036 - 0.0016; // much thicker than real ones, so that the change shows
+      mix.lerpColors(chill, hot, clamp((Tc - 33.5) / 3.3, 0, 1)); for (const m of warm) { m.emissive.copy(mix); m.emissiveIntensity = 0.34; } pea.scale.setScalar(1 + (sh > 0.02 || f.sweat > 20 ? 0.25 * Math.sin(t * 5) : 0));
       // Shivering: about ten small twitches a second, with no useful movement.
       const j = s.calm ? 0 : sh * 0.055; who.pose({ lArm: [0.03 * Math.sin(t * 61) * j * 20, 0, 0.16 - 0.1 * sh + Math.sin(t * 57) * j], rArm: [0, 0, -0.16 + 0.1 * sh + Math.sin(t * 63 + 1) * j], lFore: [-0.15 - 1.1 * sh + Math.sin(t * 66) * j * 2, 0, -0.45 * sh], rFore: [-0.15 - 1.1 * sh + Math.sin(t * 59 + 2) * j * 2, 0, 0.45 * sh], lLeg: [Math.sin(t * 55) * j * 0.5, 0, 0.02], rLeg: [Math.sin(t * 60) * j * 0.5, 0, -0.02], head: [0.1 * sh, Math.sin(t * 64) * j * 0.7, 0] });
       muscles.forEach((m, i) => { const b = 1 + sh * (0.25 + 0.18 * Math.sin(t * 60 + i)); m.scale.set(b, 1, b); });
       const L = clamp((f.lost + f.sweat) / 105, 0, 4.5); arrows.forEach((a, i) => { const [x, y, d] = spots[i], w = 0.06 * Math.sin(t * 3 + i); a.set([x, y, 0.15], [x + d * (L * 0.36 + w * Math.min(1, L)), y + 0.1, 0.15]); });
       for (let i = 0; i < 12; i++) { const u = (t * 0.6 + i / 12) % 1; if (sh > 0.03) { J.head.getWorldPosition(at); const leg = i % 2 ? muscles[4] : muscles[5], y0 = 0.35 * k * 0.4; const top = [0, at.y + y0, 0.1]; spot(leg); spark.at(i, top[0] + (at.x - top[0]) * u, top[1] + (at.y - top[1]) * u, 0.12); } else spark.hide(i); } spark.done();
-      const snow = clamp((3 - p.air) / 5, 0, 1); F.forEach((q, i) => { q[1] -= dt * q[3]; if (q[1] < 0) q[1] = 5.4; if (i / 70 < snow) flakes.at(i, q[0] + Math.sin(t + i) * 0.15, q[1], q[2]); else flakes.hide(i); }); flakes.done();
+      const snow = clamp((3 - p.air) / 5, 0, 1); F.forEach((q, i) => { q[1] -= dt * q[3]; if (q[1] < 0) q[1] = 5.4; if (i / 70 < snow) flakes.at(i, q[0] + Math.sin(t + i) * 0.15, q[1], q[2]); else flakes.hide(i); }); flakes.done(); lay += (snow - lay) * Math.min(1, dt * 0.7); drift.visible = lay > 0.02; drift.scale.y = Math.max(0.01, lay);
       therm.set((Tc - 33) / 6); air.set((p.air + 10) / 50);
       if ((clock += dt) < 0.15) return; clock = 0;
       s.read('a', `Core ${fmt(Tc, 1)} °C, skin ${fmt(Ts, 0)} °C`); s.read('b', `${fmt(f.made)} watts of heat made`); s.read('c', `${fmt(f.lost + f.sweat)} watts of heat lost`);
@@ -122,14 +153,22 @@ function warmth(s) {
 
 function sugar(s) {
   const { p, THREE: T } = s, { root, take } = own(s), rand = s.rng(17), VY = 2.15, VR = 0.72, V = 8;
-  take(s.cyl(VR, V, 'blood', { open: true, opacity: 0.16, side: 'double', rot: [0, 0, Math.PI / 2], at: [0, VY, 0], cast: false }));
-  const X = [-2.5, 0, 2.5]; X.forEach((x) => take(s.box(2, 1.05, 1.4, 'muscle', { r: 0.18, opacity: 0.5, at: [x, 0.55, 0], cast: false })));
-  const pan = take(s.group(...[-0.75, -0.45, -0.15, 0.15, 0.45, 0.72].map((x, i) => s.blob(0.26 - Math.abs(x) * 0.08, 'sand', { bump: 0.18, seed: i, at: [x, 3.62 + 0.08 * Math.sin(i * 2), 0] })))), islets = [-0.55, -0.1, 0.35].map((x) => { const m = take(s.ball(0.12, 'violet', { at: [x, 3.6, 0.24] })); m.material = m.material.clone(); return m; });
-  take(s.tube([[-4.4, 4.3, 0], [-3.3, 4.35, 0], [-3.2, 3.95, 0], [-4.1, 3.85, 0], [-4.1, 3.45, 0], [-3.1, 3.4, 0], [-2.9, 3, 0]], 0.17, 'orange', { opacity: 0.75 }));
-  const liver = take(s.blob(0.75, 'brick', { bump: 0.1, seed: 2, squash: [1.25, 0.62, 0.7], at: [3.2, 3.75, 0] }));
-  s.label('gut', () => root.visible && [-3.6, 4.5, 0], { side: 'top', plain: true }); s.label('pancreas', () => root.visible && [0, 3.95, 0], { side: 'top', plain: true }); s.label('liver', () => root.visible && [3.2, 4.25, 0], { side: 'top', plain: true }); s.label('blood', () => root.visible && [-4, VY, 0.4], { side: 'left', plain: true }); s.label('muscle cells', () => root.visible && [-3.5, 0.5, 0.6], { side: 'left', plain: true });
+  // The vessel: a wall with an inner skin, and red cells drifting along with everything else.
+  clear(take(s.cyl(VR, V, 'blood', { open: true, rot: [0, 0, Math.PI / 2], at: [0, VY, 0], cast: false })), 0.75, 0.1); for (const x of [-V / 2, V / 2]) take(s.lathe([[VR - 0.07, -0.05], [VR, -0.06], [VR + 0.05, 0], [VR, 0.06], [VR - 0.07, 0.05], [VR - 0.07, -0.05]], '#d58a86', { rot: [0, 0, Math.PI / 2], at: [x, VY, 0], cast: false }));
+  const RED = 46, reds = take(s.many(bloodCell(s, { r: 0.17 }).geometry, RED, 'blood', { cast: false })), RC = Array.from({ length: RED }, (_, i) => { const a = rand() * 6.28, q = Math.sqrt(rand()) * 0.5; return [rand.range(-V / 2, V / 2), Math.sin(a) * q - 0.02, Math.cos(a) * q - 0.12, i]; });
+  // Pieces of muscle cells: striped inside, with flat nuclei under the skin.
+  const X = [-2.5, 0, 2.5], stripes = s.mat('muscle', { rough: 0.5 }).clone(); if (!s.low) { const Z = s.TSL; stripes.colorNode = Z.materialColor.mul(Z.sin(Z.positionGeometry.x.mul(62)).mul(0.16).add(1)); }
+  const cellSkin = s.loft([[-1.02, 0.8], [-0.99, 0.93], [-0.92, 0.99], [-0.6, 1], [0.6, 1], [0.92, 0.99], [0.99, 0.93], [1.02, 0.8]].map(([x, q]) => ({ at: [x, 0, 0], r: [0.525 * q, 0.72 * q] })), 'muscle', { power: 4, seg: 56, cast: false }), rods = s.mesh(joined(s, Array.from({ length: 14 }, (_, i) => s.cyl(0.085, 1.94, 'muscle', { seg: 14, rot: [0, 0, Math.PI / 2], at: [0, -0.33 + (i % 2) * 0.17, -0.55 + Math.floor(i / 2) * 0.183] }))), 'muscle', { cast: false }); rods.material = stripes;
+  const nucleus = s.ball(0.12, 'violet', { cast: false }); nucleus.scale.set(1.9, 0.8, 0.45);
+  X.forEach((x, i) => { const skin = clear(cellSkin.clone(), 0.5, 0.26), n = nucleus.clone(), n2 = nucleus.clone(); if (skin.geometry.boundingBox === null) skin.geometry.computeBoundingBox(); skin.position.set(x, 0.55, 0); const q = rods.clone(); q.position.set(x, 0.55, 0); n.position.set(x + [-0.5, 0.25, -0.2][i], 0.62, 0.66); n2.position.set(x + [0.55, -0.6, 0.6][i], 0.4, 0.66); take(q); take(n); take(n2); take(skin); });
+  // The three organs, from scans: pancreas with its islets, small intestine and liver.
+  const pan = take(s.group(organ(s, 'pancreas', { size: 1.9 }))), islets = [[-0.62, -0.02, 0.24], [-0.2, 0.05, 0.28], [0.3, 0.13, 0.16]].map((q) => { const m = s.blob(0.085, 'violet', { bump: 0.25, seed: 3, at: q }); m.material = m.material.clone(); pan.add(m); return m; }); pan.position.set(0, 3.62, 0);
+  take(organ(s, 'smallIntestine', { size: 1.95 })).position.set(-3.35, 3.95, -0.1); const liver = take(organ(s, 'liver', { size: 2 })); liver.position.set(3.1, 3.85, 0);
+  // Short vessels that bring their goods into the stream.
+  for (const [q, n] of [[[[-3.05, 3.15, -0.05], [-3, 2.95, 0], [-2.92, 2.66, 0]], '#8d5570'], [[[2.75, 3.5, -0.1], [2.72, 3.1, 0.05], [2.7, 2.66, 0.05]], 'blood'], [[[0.05, 3.5, -0.05], [0.02, 3.1, 0], [0, 2.7, 0]], '#8d5570']]) take(s.tube(q, 0.1, n, { cast: false, rough: 0.4 }));
+  s.label('gut', () => root.visible && [-3.35, 4.95, 0], { side: 'top', plain: true }); s.label('pancreas', () => root.visible && [0, 4.0, 0], { side: 'top', plain: true }); s.label('liver', () => root.visible && [3.1, 4.6, 0], { side: 'top', plain: true }); s.label('blood', () => root.visible && [-4, VY, 0.4], { side: 'left', plain: true }); s.label('muscle cells', () => root.visible && [-3.5, 0.5, 0.6], { side: 'left', plain: true });
   // Doors on top of every cell: two flaps, and beside them the lock where insulin docks.
-  const doors = []; for (const x of X) for (const d of [-0.5, 0.5]) { const g = take(s.group(s.ring(0.17, 0.035, 'bone', { rot: [Math.PI / 2, 0, 0] }))); g.position.set(x + d, 1.1, 0.25); const flaps = [-1, 1].map((k) => { const h = s.group(s.box(0.15, 0.03, 0.26, 'bone', { at: [-k * 0.075, 0, 0] })); h.position.x = k * 0.155; g.add(h); return h; }), lock = s.cyl(0.075, 0.12, 'accent', { top: 0.1, at: [0.3, 0.03, 0.02] }); lock.material = lock.material.clone(); g.add(lock); doors.push({ x: x + d, flaps, lock, open: 0 }); }
+  const doors = []; for (const x of X) for (const d of [-0.5, 0.5]) { const g = take(s.group(s.ring(0.17, 0.035, 'bone', { rot: [Math.PI / 2, 0, 0] }))); g.position.set(x + d, 1.1, 0.25); const flaps = [-1, 1].map((k) => { const h = s.group(s.extrude(Array.from({ length: 15 }, (_, q) => { const a = (q / 14) * Math.PI - Math.PI / 2; return [-k * (0.15 - 0.145 * Math.cos(a)), 0.145 * Math.sin(a)]; }), 0.022, 'bone', { bevel: 0.006, side: 'double', rot: [Math.PI / 2, 0, 0] })); h.position.x = k * 0.155; g.add(h); return h; }), lock = s.lathe([[0.03, -0.2], [0.035, -0.06], [0.06, -0.03], [0.1, 0.02], [0.115, 0.1], [0.085, 0.1], [0.07, 0.04], [0, 0.02]], 'accent', { seg: 32, at: [0.3, 0.02, 0.02] }); lock.material = lock.material.clone(); g.add(lock); doors.push({ x: x + d, flaps, lock, open: 0 }); }
   const N = 330, dots = take(s.many('ball', N, 'white', { r: 0.062, cast: false })), M = 90, keys = take(s.many(new T.CapsuleGeometry(0.05, 0.12, 4, 10), M, 'violet', { cast: false }));
   const D = Array.from({ length: N }, () => ({ on: 0, u: 0 })), K = Array.from({ length: M }, () => ({ on: 0, u: 0 })), white = s.tone('white'), gold = s.tone('yellow');
   const inVessel = (d) => { d.on = 1; const a = rand() * 6.28, r = Math.sqrt(rand()) * 0.58; d.x = rand.range(-V / 2, V / 2); d.oy = Math.sin(a) * r; d.oz = Math.cos(a) * r; };
@@ -173,6 +212,7 @@ function sugar(s) {
         dots.at(i, x, y, z, k); dots.tint(i, d.on === 3 && d.u > 0.9 ? gold : white);
       });
       dots.done();
+      RC.forEach((q, i) => { q[0] += dt * 0.55; if (q[0] > V / 2) q[0] -= V; reds.turn(i, q[0], VY + q[1] + 0.03 * Math.sin(t * 2 + i), q[2], 1, Q0.setFromEuler(e.set(i + t * 0.4, i * 2, t * 0.3 + i))); }); reds.done();
       const kWant = Math.round(Math.min(I, 10) * 7); let kHave = 0; for (const q of K) if (q.on) kHave += 1; let add = kWant - kHave;
       keySpot = false;
       K.forEach((q, i) => {
@@ -182,7 +222,7 @@ function sugar(s) {
         keys.turn(i, x, y, z, 1, Q0.setFromEuler(e.set(i + t, 0, i * 2)));
       });
       keys.done(); if (!keySpot) keySpot = [doors[3].x + 0.3, 1.2, 0.27];
-      pan.scale.setScalar(1 + 0.02 * Math.sin(t * 3)); liver.rotation.y = 0.03 * Math.sin(t);
+      pan.scale.setScalar(1 + 0.02 * Math.sin(t * 3)); 
       if ((clock += dt) < 0.15) return; clock = 0;
       s.read('a', `${fmt(G, 1)} mmol of sugar in a litre of blood`); s.read('b', f.Ra > 0.02 ? 'Sugar from the meal, some from the liver' : 'A little sugar from the liver'); s.read('c', walkLeft > 0 ? 'Working muscles take in more' : open > 0.45 ? 'Cells take in a lot' : 'Cells take in a little');
       s.read('d', p.body === 'type1' ? (I > 0.4 ? 'Injected insulin opens the doors' : 'No insulin: the doors stay almost shut') : `Insulin ${fmt(I, 1)} × the fasting level`);

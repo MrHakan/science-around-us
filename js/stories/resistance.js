@@ -1,0 +1,60 @@
+export default [
+  {
+    slug: 'why-does-a-toaster-glow-but-not-its-cable',
+    q: 'Why does a toaster glow while its cable stays cool?',
+    path: ['resistance', 'home-electricity', 'photons'],
+    answer: 'The same current runs through both. But the heating wire is thin and made of an alloy that throws electrons off course, so each metre of it holds the current back hundreds of times more than the cable does. Nearly all the energy is therefore set free inside the toaster.',
+    steps: [
+      { title: 'Red hot here, cool there', text: 'Push the lever, and within seconds the wires in the toaster glow at more than 600 °C. Yet you can touch the cable that feeds them. It is barely warmer than the room.', view: 'toast', set: { mode: 'toast', heater: 'nichrome', cable: 0.75 }, act: 'toast', hold: 12, memos: [{ at: 'ribbon', title: 'Heating wire', text: 'About six metres of it, wound up and down.' }, { at: 'cord', title: 'Cable', text: 'A few degrees above room temperature.' }] },
+      { title: 'One current passes through both', text: 'Here is a piece of each, enlarged. The blue dots are electrons. As many pass through the thin wire as through the thick one in every second: 4 amperes. They only have to hurry more where it is narrow.', view: 'pieces', hold: 13, memos: [{ at: 'pieceHot', title: 'Thin heating wire', text: 'Little room, so the electrons rush.' }, { at: 'pieceCool', title: 'Thick copper', text: 'Plenty of room, so they crawl.' }] },
+      { title: 'A tidy metal lets electrons slip through', text: 'In copper the atoms stand in neat rows, and electrons pass almost undisturbed. They lose little energy on the way. A copper wire of this size has a resistance of only a quarter of an ohm.', view: 'inside', set: { mode: 'wire', metal: 'copper', thick: 0.3, long: 1, volts: 1 }, ease: 0, hold: 12, memos: [{ at: 'ions', title: 'Copper atoms', text: 'All alike and in order.' }] },
+      { title: 'An untidy one makes them stumble', text: 'Heating wire is nichrome, a mixture of nickel and chromium. The mixed-up atoms knock electrons off course all the time, and every knock shakes the atoms. That shaking is heat. Nichrome resists 65 times more than copper.', set: { metal: 'nichrome', volts: 6, long: 0.25 }, ease: 1, hold: 14, memos: [{ at: 'ions', title: 'Two kinds of atoms', text: 'Each hit passes a little energy on.' }, { at: 'ammeter', title: 'Less current', text: 'Even with six times the voltage.' }] },
+      { title: 'What if the toaster used copper?', text: 'You might expect a cooler toaster. But with almost no resistance in the way, nearly 200 amperes would rush in. The wires in the wall could not stand that, so the circuit breaker cuts the current at once.', view: 'socket', set: { mode: 'toast', heater: 'copper' }, act: 'toast', ease: 0, hold: 13, memos: [{ at: 'breaker', title: 'Click', text: 'The breaker has opened the circuit.' }] },
+      { title: 'So a heater needs the right resistance', text: 'High enough to keep the current safe, and nearly all of it in the place that should get hot. Hair dryers, kettles and electric ovens are built the same way.', view: 'toast', set: { heater: 'nichrome' }, act: 'toast', ease: 0, hold: 12, memos: [{ at: 'pieceHot', title: '145 watts per metre', text: 'The cable gives off less than one.' }] },
+    ],
+    sources: [
+      { title: 'College Physics 2e, section 20.3: Resistance and Resistivity', by: 'OpenStax', url: 'https://openstax.org/books/college-physics-2e/pages/20-3-resistance-and-resistivity' },
+      { title: 'University Physics Volume 2, section 9.3: Resistivity and Resistance', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-2/pages/9-3-resistivity-and-resistance' },
+      { title: 'College Physics 2e, section 20.4: Electric Power and Energy', by: 'OpenStax', url: 'https://openstax.org/books/college-physics-2e/pages/20-4-electric-power-and-energy' },
+    ],
+  },
+  {
+    slug: 'what-is-the-difference-between-volts-and-amps',
+    q: 'Volts or amps: which one is dangerous?',
+    path: ['resistance', 'circuits', 'neurons'],
+    answer: 'Volts measure the push, amperes measure how much electricity flows. The flow does the harm: a tenth of an ampere through the chest for a second can stop a heart from beating properly. But it takes voltage to push that much through your skin, which is why wall sockets are deadly and torch batteries are not.',
+    steps: [
+      { title: 'Volts push, amperes flow', text: 'The voltmeter shows how hard the supply pushes. The ammeter shows how many electrons pass. Turn up the push, and the flow grows in step with it: twice the volts, twice the amperes.', view: 'home', set: { mode: 'wire', metal: 'iron', thick: 0.3, long: 1, volts: 6 }, ease: 5, hold: 13, memos: [{ at: 'voltmeter', title: 'Volts: the push', text: 'Measured between two points.' }, { at: 'ammeter', title: 'Amperes: the flow', text: 'How much passes every second.' }] },
+      { title: 'Dry skin holds back a battery', text: 'This glass figure stands in for you. A car battery can drive hundreds of amperes through a starter motor. Through dry skin, its 12 volts push only a tenth of a thousandth of an ampere. You would feel nothing.', view: 'shock', set: { mode: 'shock', source: 'car', wet: false, guard: false }, ease: 0, hold: 13, memos: [{ at: 'mark', title: 'Not felt', text: 'Skin is a poor conductor when it is dry.' }] },
+      { title: 'A wall socket breaks through', text: 'At 230 volts the skin gives way. Now only about 1,500 ohms are left between hand and feet, and 150 thousandths of an ampere flow. That is less than a small lamp needs, but it passes the heart.', view: 'heart', set: { source: 'mains' }, ease: 0, hold: 13, memos: [{ at: 'heart', title: 'Out of step', text: 'The heart only quivers and no longer pumps blood.' }] },
+      { title: 'Water opens the door', text: 'Wet skin conducts far better than dry skin. Even the 12 volts of a car battery can now be felt. In a bathroom, a voltage that is harmless elsewhere can become dangerous.', view: 'shock', set: { source: 'car', wet: true }, ease: 0, hold: 12, memos: [{ at: 'mark', title: 'A hundred times more', text: 'Same battery, wet hands.' }] },
+      { title: 'Ten thousand volts, and only a prick', text: 'The spark from a door handle has far more volts than a socket, and for a moment amperes flow. But there is very little charge behind it. After a millionth of a second it is used up. Time matters as well.', set: { source: 'spark', wet: false }, ease: 0, speed: 0.5, hold: 12, memos: [{ at: 'hand', title: 'Over in a blink', text: 'The body stores very little charge.' }] },
+      { title: 'A switch that watches', text: 'Many homes have a safety switch, called an RCD or GFCI. It notices when current leaks away through a person and cuts the circuit in about three hundredths of a second. The jolt is nasty, but the heart nearly always keeps its beat.', set: { source: 'mains', guard: true }, ease: 0, hold: 14, memos: [{ at: 'mark', title: 'Switched off', text: 'Too short to throw the heart out of step.' }] },
+    ],
+    sources: [
+      { title: 'Conduction of electrical current to and through the human body: a review', by: 'R. M. Fish, L. A. Geddes', year: 2009, url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC2763825/' },
+      { title: 'College Physics 2e, section 20.6: Electric Hazards and the Human Body', by: 'OpenStax', url: 'https://openstax.org/books/college-physics-2e/pages/20-6-electric-hazards-and-the-human-body' },
+      { title: 'On the probability of ventricular fibrillation due to electric shock', by: 'G. Pritchard et al.', year: 2022, url: 'https://doi.org/10.21914/anziamj.v62.15969' },
+    ],
+  },
+  {
+    slug: 'how-does-a-magnet-float-over-a-superconductor',
+    q: 'How can a magnet float over a cold black disc?',
+    path: ['resistance', 'magnetism', 'quantum'],
+    answer: 'The disc is a superconductor. Below about −181 °C it has no electrical resistance at all, so the magnet starts currents in it that never die down. These currents make a magnetic field of their own. It holds the magnet in the air, and even keeps it from sliding away.',
+    steps: [
+      { title: 'A warm disc does nothing', text: 'A small, strong magnet stands on a wooden block above a black ceramic disc. The violet lines show its field. They pass straight through. Take the block away, and the magnet drops.', view: 'float', set: { mode: 'float', kelvin: 300, block: false, turn: false, field: true }, ease: 0, hold: 11, memos: [{ at: 'disc', title: 'Warm ceramic', text: 'It conducts badly and is not magnetic.' }] },
+      { title: 'Cool it down', text: 'Now the block is back, and liquid nitrogen at −196 °C is poured around the disc. Watch the curve below: the resistance falls slowly, then drops to zero at 92 kelvin. Not small, zero.', set: { block: true, kelvin: 77 }, ease: 6, hold: 14, memos: [{ at: 'nitro', title: 'Liquid nitrogen', text: 'So cold that it boils in the open dish.' }] },
+      { title: 'Take the block away', text: 'The magnet stays up. Nothing holds it but its own field and the field of the disc. You could slip a sheet of paper through the gap.', view: 'gap', set: { block: false }, hold: 11, memos: [{ at: 'magnet', title: 'Eight millimetres of air', text: 'It has hardly sunk at all.' }] },
+      { title: 'Currents that never stop', text: 'The field of the magnet drives currents round in the skin of the disc. In copper they would fade in a fraction of a second. Here nothing slows them. Their field pushes back at the magnet and closes most of the way through the disc.', set: { field: true }, hold: 14, memos: [{ at: 'ring', title: 'Endless currents', text: 'No battery, no loss, as long as it stays cold.' }] },
+      { title: 'Held in place', text: 'Give it a push. The magnet springs back and goes on spinning. Some field lines were caught in the disc when it was cooled, and they are pinned to tiny flaws in the crystal. They work like invisible springs.', view: 'float', act: 'nudge', speed: 0.7, hold: 12, memos: [{ at: 'magnet', title: 'Pinned', text: 'It wants to keep exactly the field it was cooled in.' }] },
+      { title: 'It even hangs', text: 'Turn everything over, and the magnet does not fall. The same caught field lines now hold it up. This lasts until the disc warms to 92 kelvin. Superconducting wires carry the huge currents in the magnets of MRI scanners.', view: 'hang', set: { turn: true }, hold: 14, memos: [{ at: 'magnet', title: 'Hanging in the air', text: 'Pushed away and held fast at the same time.' }] },
+    ],
+    sources: [
+      { title: 'University Physics Volume 2, section 9.6: Superconductors', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-2/pages/9-6-superconductors' },
+      { title: 'A classroom demonstration of levitation and suspension of a superconductor over a magnetic track', by: 'C. P. Strehlow, M. C. Sullivan', year: 2009, url: 'https://arxiv.org/abs/0803.3090' },
+      { title: 'The wonders of levitation', by: 'M. M. J. French', year: 2010, url: 'https://arxiv.org/abs/1010.5761' },
+      { title: 'Superconducting magnetic levitation: principle, materials, physics and models', by: 'P. Bernstein, J. Noudem', year: 2020, url: 'https://doi.org/10.1088/1361-6668/ab63bd' },
+    ],
+  },
+];

@@ -1,7 +1,7 @@
 // Three small models of particles in motion: atoms that attract and repel (Lennard-Jones, so they
 // really freeze, melt and boil), a smell spreading between two rooms, and a gas squeezed by a pump.
 import { fmt, clamp } from '../kit.js';
-import { thermometer, cup, person } from '../sim/props.js';
+import { chair, person, pot, table, thermometer } from '../sim/props.js';
 
 const K = 0.5; // scene units per atom diameter
 
@@ -13,8 +13,8 @@ export default {
     close: { from: [2.6, 1.9, 3.6], at: [0, 0.9, 0] },
     rooms: { from: [0.5, 7.2, 9.6], at: [0.2, 0.7, 0] },
     nose: { from: [5.6, 3.1, 4.6], at: [2.9, 1.2, 0] },
-    pump: { from: [5.2, 5, 11], at: [0, 2.7, 0], tall: true },
-    piston: { from: [3.2, 4.4, 6.6], at: [0, 2.1, 0], tall: true },
+    pump: { from: [5.2, 5, 11.6], at: [0, 2.85, 0], tall: true },
+    piston: { from: [3.3, 4.7, 7.2], at: [0, 2.35, 0], tall: true },
   },
   params: {
     mode: { label: 'Show', value: 'state', options: [{ value: 'state', label: 'Heat it' }, { value: 'smell', label: 'Let a smell loose', view: 'rooms' }, { value: 'pump', label: 'Squeeze it' }] },
@@ -33,7 +33,7 @@ export default {
 
   build(s) {
     const { p } = s;
-    s.ground(-0.02);
+    s.ground(-0.16);
     const scenes = { state: stateModel(s), smell: smellModel(s), pump: pumpModel(s) };
     let now = scenes[p.mode];
     s.anchor('atom', () => now.atom());
@@ -49,6 +49,21 @@ export default {
   },
 };
 
+/** Joins all parts of a group that never move against each other into one mesh per material. */
+function weld({ THREE }, g) {
+  const sets = new Map(), own = new THREE.Matrix4(); g.updateMatrixWorld(true); own.copy(g.matrixWorld).invert();
+  g.traverse((m) => {
+    if (!m.isMesh) return;
+    const key = [m.material.uuid, m.castShadow, m.receiveShadow, m.renderOrder].join(), at = own.clone().multiply(m.matrixWorld), q = m.geometry.clone().applyMatrix4(at); q.deleteAttribute('uv');
+    if (!q.index) q.setIndex(Array.from({ length: q.attributes.position.count }, (_, i) => i));
+    if (at.determinant() < 0) { const a = q.index.array; for (let k = 0; k < a.length; k += 3) [a[k], a[k + 1]] = [a[k + 1], a[k]]; }
+    if (!sets.has(key)) sets.set(key, [m, []]); sets.get(key)[1].push(q);
+  });
+  g.clear(); for (const [m, list] of sets.values()) { const one = new THREE.Mesh(list.length > 1 ? THREE.mergeGeometries(list) : list[0], m.material); one.castShadow = m.castShadow; one.receiveShadow = m.receiveShadow; one.renderOrder = m.renderOrder; g.add(one); }
+  return g;
+}
+/** Turned wooden foot that carries a thermometer. */
+const foot = (s, h) => s.lathe([[0, 0], [0.4, 0], [0.42, 0.03], [0.4, 0.07], [0.24, 0.12], [0.13, 0.2], [0.13, h - 0.08], [0.2, h - 0.04], [0.2, h], [0, h]], 'wood', { tex: 'wood', seg: 44 });
 // Everything a model draws goes into its own group so models can be shown one at a time.
 const own = (s) => { const root = s.add(s.group()); return { root, take: (m) => { root.add(m.mesh || m); return m; } }; };
 
@@ -60,9 +75,9 @@ function stateModel(s) {
   const x = new Float64Array(N * 3), v = new Float64Array(N * 3), a = new Float64Array(N * 3);
   const rand = rng(42);
   const balls = take(s.many('ball', N, 'accent', { r: K * 0.5, rough: 0.55 }));
-  take(glassBox(s, L.map((l) => l * K), [0, (L[1] * K) / 2, 0]));
+  take(glassBox(s, L.map((l) => l * K), [0, (L[1] * K) / 2 + 0.03, 0]));
   const therm = take(thermometer(s, { h: 3.4 }));
-  therm.position.set(-3.9, 0, 0.6);
+  therm.position.set(-3.9, 0.32, 0.6); const base = take(foot(s, 0.32)); base.position.set(-3.9, 0, 0.6); take(table(s, { w: 9.8, d: 5.8, h: 0.15 }));
   s.anchor('heat', () => therm.getWorldPosition(new s.THREE.Vector3()).add(new s.THREE.Vector3(0, 1.6, 0)));
   let T = 0.25, count = 0;
 
@@ -140,19 +155,22 @@ function smellModel(s) {
   const rand = rng(7), N = 420, SMELL = 130, X = 4, Z = 2, H = 2.1, R = 0.055;
   const pos = [], vel = [];
   const dots = take(s.many('ball', N, 'faint', { r: R, cast: false }));
-  take(s.box(X * 2 + 0.2, 0.1, Z * 2 + 0.2, 'wood', { at: [0, -0.05, 0] }));
-  take(s.box(X * 2 + 0.2, H, 0.08, 'glass', { at: [0, H / 2, -Z - 0.04], opacity: 0.35 }));
-  for (const x of [-1, 1]) take(s.box(0.08, H, Z * 2, 'glass', { at: [x * (X + 0.04), H / 2, 0], opacity: 0.25 }));
-  for (const z of [-1.25, 1.25]) take(s.box(0.1, H, 1.5, 'white', { at: [0, H / 2, z] }));
-  take(s.box(0.1, 0.5, 1, 'white', { at: [0, H - 0.25, 0] }));
-  const leaf = take(s.group(s.box(0.06, H - 0.52, 1, 'wood', { at: [0, (H - 0.52) / 2, 0.5] })));
+  // Two rooms with glass outer walls: floor boards, a plastered wall with a door frame, a panelled door with its handle.
+  const fix = take(s.group()), trim = '#8a5a34'; fix.add(s.box(X * 2 + 0.3, 0.12, Z * 2 + 0.3, 'planks', { r: 0, at: [0, -0.06, 0] }), s.box(X * 2 + 0.16, H, 0.06, 'glass', { at: [0, H / 2, -Z - 0.04], opacity: 0.35 }), s.box(X * 2 + 0.24, 0.05, 0.1, 'white', { at: [0, H + 0.02, -Z - 0.04] }), s.box(X * 2, 0.12, 0.03, 'white', { at: [0, 0.06, -Z + 0.01] }));
+  for (const x of [-1, 1]) fix.add(s.box(0.06, H, Z * 2, 'glass', { at: [x * (X + 0.04), H / 2, 0], opacity: 0.25 }));
+  for (const z of [-1.25, 1.25]) fix.add(s.box(0.1, H, 1.5, 'plaster', { r: 0, at: [0, H / 2, z] }), s.box(0.13, 0.12, 1.42, 'white', { at: [0, 0.06, z * 1.03] })); fix.add(s.box(0.1, 0.5, 1, 'plaster', { r: 0, at: [0, H - 0.25, 0] }), s.box(0.14, 0.05, 4, 'white', { at: [0, H + 0.02, 0] }));
+  for (const z of [-0.53, 0.53]) fix.add(s.box(0.16, H - 0.46, 0.07, trim, { at: [0, (H - 0.46) / 2, z] })); fix.add(s.box(0.16, 0.07, 1.13, trim, { at: [0, H - 0.47, 0] }));
+  const LH = H - 0.53, leaf = take(weld(s, s.group(s.box(0.05, LH, 0.96, 'wood', { at: [0, LH / 2 + 0.01, 0.5] }), ...[0.42, 1.12].flatMap((y) => [-1, 1].map((k) => s.box(0.014, y > 1 ? 0.6 : 0.52, 0.66, 'wood', { at: [k * 0.03, y, 0.5], r: 0.006 }))), ...[-1, 1].flatMap((k) => [s.cyl(0.03, 0.02, 'steel', { rot: [0, 0, Math.PI / 2], at: [k * 0.035, 0.8, 0.89] }), s.box(0.02, 0.022, 0.14, 'steel', { at: [k * 0.065, 0.8, 0.84] }), s.cyl(0.01, 0.05, 'steel', { rot: [0, 0, Math.PI / 2], at: [k * 0.05, 0.8, 0.89] })]))));
   leaf.position.set(0, 0, -0.5);
-  take(s.box(1.1, 0.8, 0.7, 'white', { at: [-3.2, 0.4, -1.2] }));
-  const pot = take(cup(s, { r: 0.3, h: 0.34, name: 'steel', drink: 'orange' })); pot.position.set(-3.2, 0.8, -1.2);
+  // Kitchen: cooker with its oven, a cupboard with a worktop, a pot of soup. Next door: a table and a chair.
+  const kit = s.group(s.box(1.1, 0.74, 0.68, 'white', { rough: 0.3, at: [0, 0.39, 0] }), s.box(1.12, 0.04, 0.7, '#2f3236', { rough: 0.15, at: [0, 0.78, 0] }), s.box(0.86, 0.42, 0.03, '#2f3236', { rough: 0.15, at: [0, 0.32, 0.345] }), s.box(0.62, 0.24, 0.02, '#5b4632', { rough: 0.1, at: [0, 0.31, 0.36] }), s.cyl(0.014, 0.8, 'steel', { rot: [0, 0, Math.PI / 2], at: [0, 0.57, 0.4] }), ...[-0.36, 0.36].map((x) => s.box(0.02, 0.02, 0.05, 'steel', { at: [x, 0.57, 0.375] })), ...[-0.4, -0.24, 0.24, 0.4].map((x) => s.cyl(0.035, 0.04, 'steel', { rot: [Math.PI / 2, 0, 0], at: [x, 0.68, 0.355], seg: 20 })), ...[[-0.3, 0.12], [0.3, -0.12], [-0.3, -0.18], [0.3, 0.2]].map(([x, z], i) => s.ring(i < 2 ? 0.14 : 0.1, 0.006, 'grey', { rot: [Math.PI / 2, 0, 0], at: [x, 0.802, z], cast: false })),
+    s.box(1.0, 0.7, 0.62, '#7fa3a0', { at: [1.08, 0.4, -0.02], rough: 0.6 }), s.box(1.04, 0.05, 0.7, 'wood', { at: [1.08, 0.775, 0] }), ...[0.84, 1.33].flatMap((x) => [s.box(0.45, 0.6, 0.02, '#8db1ae', { at: [x, 0.42, 0.3], rough: 0.6 }), s.ball(0.02, 'steel', { at: [x + (x < 1 ? 0.18 : -0.18), 0.55, 0.32], seg: 12 })]), s.box(0.5, 0.02, 0.32, 'darkwood', { at: [1.0, 0.81, 0.08] }), ...[[0.92, 0.02], [1.06, 0.12], [1.12, 0.0]].map(([x, z]) => s.ball(0.06, x > 1.1 ? 'green' : 'red', { at: [x, 0.87, z], seg: 20 }))); kit.position.set(-3.2, 0, -1.2); fix.add(kit);
+  const stool = chair(s, { h: 0.95, seat: 'red' }), board = table(s, { w: 1.3, d: 0.8, h: 0.05, legs: 0.68, y: 0.74 }); stool.position.set(1.25, 0, -1.1); stool.rotation.y = Math.PI / 2; board.position.set(2.15, 0, -1.4); fix.add(s.cyl(0.17, 0.02, 'white', { at: [2.0, 0.75, -1.3], rough: 0.2 }), s.cyl(0.05, 0.13, 'glass', { at: [2.35, 0.805, -1.35], opacity: 0.6 })); take(stool); take(board); weld(s, fix);
+  const soup = take(pot(s, { r: 0.27, h: 0.3, liquid: 'orange', level: 0.8 })); soup.position.set(-3.2, 0.81, -1.2);
   const nose = take(person(s, { h: 1.6, shirt: 'teal' })); nose.position.set(3.1, 0, 0); nose.rotation.y = -Math.PI / 2;
   s.anchor('cook', [-3.2, 1.3, -1.2]);
   s.anchor('door', () => [0, 1.1, 0]);
-  s.anchor('nose', [2.9, 1.42, 0]);
+  s.anchor('nose', [2.97, 1.49, 0]);
   const orange = s.tone('orange'), air = s.tone(s.c.dark ? 'grey' : 'rule');
   let time = 0, swing = 0, clock = 0;
   function reset() {
@@ -199,11 +217,14 @@ function pumpModel(s) {
   const rand = rng(11), N = 150, R = 0.07, W = 0.86, FULL = 3.2, V0 = 2.4;
   const pos = [], vel = [];
   const dots = take(s.many('ball', N, 'accent', { r: R }));
-  take(s.cyl(1, FULL + 0.7, 'glass', { open: true, opacity: 0.25, side: 'double', at: [0, (FULL + 0.7) / 2, 0] }));
-  take(s.cyl(1.08, 0.12, 'iron', { at: [0, -0.02, 0] }));
-  const piston = take(s.group(s.cyl(0.97, 0.18, 'steel', { at: [0, 0.09, 0] }), s.cyl(0.09, 2.3, 'steel', { at: [0, 1.3, 0] }), s.capsule(0.13, 1.1, 'darkwood', { at: [0, 2.5, 0], rot: [0, 0, Math.PI / 2] })));
-  const therm = take(thermometer(s, { h: 2.8 })); therm.position.set(-1.9, 0, 0.4);
-  s.anchor('handle', () => [0.5, piston.position.y + 2.5, 0]);
+  // A floor pump with a clear barrel: foot plates, a hose with its end plugged, a piston with rubber seals, wooden grips.
+  const TOP = FULL + 0.36; take(s.box(7.4, 0.14, 4.2, 'planks', { r: 0, at: [-0.4, -0.29, 0] })); take(s.lathe([[1, 0.02], [1, TOP], [0.94, TOP], [0.94, 0.02]], 'glass', { opacity: 0.24, seg: 72, cast: false }));
+  take(weld(s, s.group(s.lathe([[0, -0.2], [1.12, -0.2], [1.16, -0.16], [1.16, 0.06], [1.1, 0.12], [1.02, 0.14], [1.02, 0.02], [0, 0.02]], 'iron', { seg: 72 }), ...[-1, 1].map((k) => s.box(0.95, 0.09, 0.8, 'iron', { at: [k * 1.35, -0.165, 0], r: 0.035 })), ...[-1, 1].flatMap((k) => [0, 1, 2, 3].map((i) => s.box(0.06, 0.03, 0.62, 'black', { at: [k * (1.3 + i * 0.13), -0.11, 0], r: 0.012 }))),
+    s.lathe([[0.94, TOP - 0.1], [1.05, TOP - 0.1], [1.07, TOP - 0.05], [1.07, TOP + 0.05], [1.0, TOP + 0.1], [0.22, TOP + 0.16], [0.2, TOP + 0.3], [0.11, TOP + 0.32], [0.11, TOP]], 'steel', { seg: 72, rough: 0.3 }), s.cyl(0.07, 0.3, 'steel', { at: [0.3, -0.06, 1.14], rot: [Math.PI / 2, 0, 0] }),
+    s.tube([[0.3, -0.06, 1.25], [0.32, -0.1, 1.5], [0.7, -0.15, 1.8], [1.5, -0.15, 1.75], [2.1, -0.15, 1.2], [2.35, -0.15, 0.6]], 0.06, 'black', { seg: 70, rough: 0.7 }), s.lathe([[0, 0], [0.08, 0], [0.09, 0.03], [0.09, 0.24], [0.06, 0.27], [0, 0.28]], 'steel', { at: [2.35, -0.14, 0.62], rot: [-Math.PI / 2, 0, -0.35], rough: 0.3 }), s.cyl(0.12, 0.14, 'red', { at: [2.44, -0.14, 0.33], rot: [Math.PI / 2, 0, 0.3] }))));
+  const piston = take(weld(s, s.group(s.lathe([[0, 0], [0.88, 0], [0.9, 0.02], [0.9, 0.16], [0.86, 0.18], [0.3, 0.2], [0.22, 0.3], [0.12, 0.34], [0, 0.34]], 'steel', { seg: 64, rough: 0.3 }), ...[0.045, 0.135].map((y) => s.ring(0.9, 0.034, 'black', { at: [0, y, 0], rot: [Math.PI / 2, 0, 0], rough: 0.8 })), s.cyl(0.085, 2.55, 'steel', { at: [0, 1.45, 0], rough: 0.2 }), s.lathe([[0, 0], [0.13, 0], [0.13, 0.28], [0, 0.28]], 'steel', { at: [0, 2.6, 0], rough: 0.3 }), ...[-1, 1].map((k) => s.lathe([[0, 0], [0.09, 0], [0.13, 0.08], [0.145, 0.25], [0.12, 0.48], [0.13, 0.62], [0.08, 0.68], [0, 0.68]], 'darkwood', { tex: 'darkwood', at: [k * 0.1, 2.75, 0], rot: [0, 0, -k * Math.PI / 2], seg: 32 }))))); 
+  const therm = take(thermometer(s, { h: 2.8 })); therm.position.set(-2.1, 0.14, 0.4); const base = take(foot(s, 0.36)); base.position.set(-2.1, -0.22, 0.4);
+  s.anchor('handle', () => [0.5, piston.position.y + 2.78, 0.05]);
   s.anchor('gas', () => [0.3, piston.position.y * 0.5, 0.5]);
   const hot = s.tone('hot'), cold = s.tone('cold'), mid = s.tone('accent'), mix = new s.THREE.Color();
   let y = FULL, T = 293, clock = 0;
@@ -248,10 +269,11 @@ function pumpModel(s) {
 
 /** Thin-edged glass box. */
 export function glassBox(s, [w, h, d], at) {
-  const g = s.group(s.box(w, h, d, 'glass', { opacity: 0.1, cast: false, receive: false }));
+  const g = s.group(s.box(w, h, d, 'glass', { opacity: 0.1, cast: false, receive: false, r: 0 })), bars = s.group(), rod = { seg: 12, cast: false }, name = 'steel';
   g.children[0].renderOrder = 3;
-  for (const [x, z] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) g.add(s.cyl(0.02, h, 'faint', { at: [(x * w) / 2, 0, (z * d) / 2], seg: 8, cast: false }));
-  for (const y of [-1, 1]) { for (const z of [-1, 1]) g.add(s.cyl(0.02, w, 'faint', { at: [0, (y * h) / 2, (z * d) / 2], rot: [0, 0, Math.PI / 2], seg: 8, cast: false })); for (const x of [-1, 1]) g.add(s.cyl(0.02, d, 'faint', { at: [(x * w) / 2, (y * h) / 2, 0], rot: [Math.PI / 2, 0, 0], seg: 8, cast: false })); }
+  for (const [x, z] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) bars.add(s.cyl(0.028, h, name, { at: [(x * w) / 2, 0, (z * d) / 2], ...rod }), s.ball(0.055, name, { at: [(x * w) / 2, h / 2, (z * d) / 2], seg: 14, cast: false }));
+  for (const z of [-1, 1]) bars.add(s.cyl(0.028, w, name, { at: [0, h / 2, (z * d) / 2], rot: [0, 0, Math.PI / 2], ...rod })); for (const x of [-1, 1]) bars.add(s.cyl(0.028, d, name, { at: [(x * w) / 2, h / 2, 0], rot: [Math.PI / 2, 0, 0], ...rod }));
+  bars.add(s.box(w + 0.24, 0.1, d + 0.24, 'darkwood', { at: [0, -h / 2 - 0.03, 0] })); g.add(weld(s, bars));
   g.position.set(...at);
   return g;
 }

@@ -17,6 +17,16 @@ const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 
 const dateOf = (d) => new Date(Date.UTC(2028, 0, 1) + d * 864e5), dateText = (d) => { const t = dateOf(Math.min(d, 365.9)); return `${t.getUTCDate()} ${MONTHS[t.getUTCMonth()]}`; };
 const hours = (v) => (Math.abs(v) < 0.05 ? 'middle' : `${fmt(Math.abs(v), 1)} h ${v < 0 ? 'before' : 'after'}`);
 
+/** The Sun's corona: threads of thin hot gas that reach far out, and a few pink flames at the edge. r: radius of the Sun. */
+function corona(s, r) {
+  const { THREE, TSL: T } = s, m = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
+  const q = T.uv().sub(0.5).mul(7), d = T.length(q), way = q.div(d.max(0.01)), far = T.max(d, 1), n = (k, z) => T.mx_noise_float(T.vec3(way.mul(k), far.mul(0.12).add(z)));
+  const rays = n(2.1, 0).mul(0.75).add(n(6, 3).mul(0.35)).add(n(17, 7).mul(0.16)).add(0.62).max(0.05), light = far.pow(-9).mul(1.1).add(far.pow(-2.6).mul(rays).mul(0.85)).mul(T.smoothstep(3.5, 1.6, d));
+  const flame = T.smoothstep(0.25, 0.55, n(9, 11)).mul(T.smoothstep(1.13, 1.04, d));
+  m.colorNode = T.mix(T.vec3(0.86, 0.91, 1), T.vec3(1, 0.35, 0.45), flame); m.opacityNode = light.add(flame).clamp(0, 1);
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(r * 7, r * 7), m); mesh.renderOrder = -1; return mesh;
+}
+
 export default {
   id: 'eclipses',
   label: 'The Earth going round the Sun and the Moon going round the Earth on a tilted orbit, with the shadows of both',
@@ -62,7 +72,12 @@ export default {
     s.scene.add(starfield(s, { n: s.low ? 300 : 700, r: 60, size: 0.12 }));
     const lamp = new THREE.PointLight('#fff4e0', 4, 0, 0); s.scene.add(lamp);
     s.key.position.set(10, 0, 0);
-    const veil = (r1, r2, l, colour, opacity) => { const m = s.cyl(r1, l, colour, { top: r2, open: true, opacity, plain: true, side: 'double' }); m.rotation.z = -Math.PI / 2; const g = s.group(m); m.position.x = l / 2; return g; }; // starts at 0 and runs along +x
+    /** A shadow in space: a cone that starts at 0, runs along +x and fades out. It looks densest where the line of sight passes through most of it. */
+    const veil = (r1, r2, l, colour, opacity, end = 0.45) => {
+      const m = s.cyl(r1, l, colour, { top: r2, open: true, opacity, plain: true, side: 'double' }); m.rotation.z = -Math.PI / 2; m.position.x = l / 2;
+      if (!s.low) { m.material = m.material.clone(); m.material.opacityNode = TSL.materialOpacity.mul(TSL.abs(TSL.dot(TSL.normalView, TSL.positionViewDirection)).pow(0.8).mul(1.15).add(0.12)).mul(TSL.mix(1, end, TSL.positionGeometry.y.div(l).add(0.5))); }
+      return s.group(m);
+    };
     const point = (g, from, dir) => { g.position.copy(from); g.quaternion.setFromUnitVectors(V(1, 0, 0), dir); };
 
     // ----- 1. a year -----
@@ -70,7 +85,7 @@ export default {
     const C = -135 - (sunLon(114.84) + 180); // turns the scene so that April and July lie in front
     const dir = (a, out = V()) => out.set(Math.cos(a * RAD), 0, -Math.sin(a * RAD));
     year.add(sun(s, { r: 0.45 }), s.ring(R, 0.01, 'faint', { rot: [Math.PI / 2, 0, 0], plain: true, seg: 140 }), s.disc(R + 1.1, 'physics', { opacity: 0.08, plain: true, side: 'double' }));
-    const home = globe(s, { r: rE }), luna = moon(s, { r: rM }); year.add(home, luna);
+    const home = globe(s, { r: rE, real: true, light: lamp }), luna = moon(s, { r: rM }); year.add(home, luna);
     const loop = s.group(), hoop = (c, turn) => { const m = s.mesh(new THREE.TorusGeometry(D, 0.011, 6, 60, Math.PI), c, { plain: true }); m.rotation.set(-Math.PI / 2, 0, turn); return m; };
     loop.add(hoop('sun', 0), hoop('blue', Math.PI)); const tip = s.group(loop); year.add(tip);
     const shadeM = veil(rM, 0.02, 1.9, '#c9b8ff', 0.55), shadeE = veil(rE, 0.15, 1.7, '#8fb6ff', 0.2); year.add(shadeM, shadeE);
@@ -93,13 +108,14 @@ export default {
     const close = () => { const c = s.camera.position; return p.mode === 'lunar' && c.x < -1 && Math.hypot(c.y, c.z) < 1.2; }; // the reader stands on the Moon
     const wideShot = () => s.camera.position.distanceTo(world.position) > 8.6; // the picture from Earth needs room
     // ----- a surface lit from +x that also knows which shadow it lies in -----
-    const shaded = (map, spot, inner, outer, low, tint, flat) => {
-      const m = new THREE.MeshBasicNodeMaterial(), w = flat ? TSL.positionLocal.xy.mul(flat).add(spot.mul(TSL.vec2(-1, 1))) : TSL.vec2(TSL.positionWorld.z, TSL.positionWorld.y).sub(spot);
-      const gap = w.length(), light = TSL.smoothstep(inner, outer, gap), sunlit = flat ? TSL.float(1) : TSL.smoothstep(-0.02, 0.35, TSL.normalWorld.x).mul(0.85).add(0.05);
+    const RIGHT = TSL.cameraViewMatrix.mul(TSL.vec4(1, 0, 0, 0)).xyz;
+    const lit = (spot, inner, outer, low, tint, flat, hilly) => {
+      const w = flat ? TSL.positionLocal.xy.mul(flat).add(spot.mul(TSL.vec2(-1, 1))) : TSL.vec2(TSL.positionWorld.z, TSL.positionWorld.y).sub(spot);
+      const gap = w.length(), light = TSL.smoothstep(inner, outer, gap), sunlit = flat ? TSL.float(1) : TSL.smoothstep(-0.02, 0.35, hilly ? TSL.dot(hilly, RIGHT) : TSL.normalWorld.x).mul(0.97).add(0.03);
       const glow = tint.mul(TSL.mix(0.55, 1.25, gap.div(inner.max(0.05)).clamp(0, 1)));
-      m.colorNode = TSL.texture(map, TSL.uv()).rgb.mul(TSL.mix(glow.mul(sunlit.add(0.1)), TSL.vec3(sunlit), TSL.mix(low, TSL.float(1), light)));
-      return m;
+      return TSL.mix(glow.mul(sunlit.add(0.1)), TSL.vec3(sunlit), TSL.mix(low, TSL.float(1), light));
     };
+    const shaded = (map, ...how) => { const m = new THREE.MeshBasicNodeMaterial(); m.colorNode = TSL.texture(map, TSL.uv()).rgb.mul(lit(...how)); return m; };
     const beams = s.group(); s.add(beams);
     const rays = [-1.4, 0, 1.4].map((z) => { const a = s.arrow('sun', { r: 0.035, plain: true }); beams.add(a); return [a, z]; });
     s.label('sunlight', () => beams.visible && !close() && [p.mode === 'solar' ? 3.6 : 3.5, 0.2, -1.4], { side: 'top', plain: true });
@@ -107,14 +123,16 @@ export default {
     // ----- 2. the Moon’s shadow on the Earth -----
     const solar = s.add(s.group()), rG = 1.5, xG = -2.2, xM = 1.7, Y = 0.55, KM = rG / 6371;
     const spot = TSL.uniform(new THREE.Vector2()), umbra = TSL.uniform(0.05), rest = TSL.uniform(0);
-    const earth = globe(s, { r: rG, grid: false }); earth.position.x = xG; earth.rotation.y = -30 * RAD; solar.add(earth);
-    earth.ball.material = shaded(earth.texture, spot, umbra, TSL.float(3500 * KM), rest, TSL.vec3(0.03, 0.03, 0.05));
+    const earth = globe(s, { r: rG, real: true, light: [1000, 0, 0] }), how = [spot, umbra, TSL.float(3500 * KM), rest, TSL.vec3(0.03, 0.03, 0.05), 0]; earth.position.x = xG; earth.rotation.y = -30 * RAD; solar.add(earth);
+    earth.ball.material = shaded(earth.texture, ...how, earth.ball.material.normalNode);
+    { const m = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false }); m.opacityNode = earth.clouds.material.opacityNode; m.colorNode = lit(...how); earth.clouds.material = m; } // the shadow falls on the clouds as well
     const ball = moon(s, { r: 0.41 }); solar.add(ball);
     const core = s.group(), wide = s.group(); solar.add(core, wide);
-    const pin = s.group(s.cyl(0.014, 0.26, 'red', { at: [0, 0.13, 0], plain: true }), s.ball(0.05, 'red', { at: [0, 0.28, 0], plain: true })); solar.add(pin);
+    const pin = s.group(s.cyl(0.012, 0.26, 'red', { at: [0, 0.13, 0], plain: true }), s.ball(0.05, 'red', { at: [0, 0.28, 0], glow: 0.55 })); solar.add(pin);
     const pic = s.group(); pic.position.set(0.1, 2.6, 0); solar.add(pic);
-    const face = s.mesh(new THREE.CircleGeometry(0.6, 64), 'sun', { plain: true }), cover = s.mesh(new THREE.CircleGeometry(0.6, 64), '#0b0d16', { plain: true }), crown = s.glow('#e8ecff', 3, { opacity: 0.75 }), warm = s.glow('sun', 2.6, { opacity: 0.35 });
-    crown.position.z = -0.7; warm.position.z = -0.7; cover.position.z = 0.01; pic.add(face, cover, crown, warm);
+    const SR = 0.6, face = s.mesh(new THREE.CircleGeometry(SR, 80), 'sun', { plain: true }), cover = s.mesh(new THREE.CircleGeometry(SR, 80), '#0b0d16', { plain: true }), crown = corona(s, SR), warm = s.glow('sun', 2.6, { opacity: 0.35 });
+    face.material = face.material.clone(); face.material.colorNode = TSL.mix(TSL.color('#fff2bd'), TSL.color('#f0a02c'), TSL.uv().sub(0.5).length().mul(2).pow(3).mul(0.8)); // the rim of the Sun looks darker
+    crown.position.z = -0.02; warm.position.z = -0.7; cover.position.z = 0.01; pic.add(face, cover, crown, warm);
     s.label('from the pin', () => solar.visible && [pic.position.x, pic.position.y - 0.68, 0], { side: 'bottom', plain: true });
     let made = -1;
     const eclipse = () => {
@@ -133,12 +151,16 @@ export default {
     // ----- 3. the Moon in Earth’s shadow -----
     const lunar = s.add(s.group()), r3 = 1.1, x3 = 1.6, xL = -3.2, rL = 0.3, U = 0.72 * r3, P = 1.27 * r3, OFF = 0.14;
     const place3 = TSL.uniform(new THREE.Vector2()), tint = TSL.uniform(V(0.6, 0.16, 0.05)), zero = TSL.uniform(new THREE.Vector2());
-    const world = globe(s, { r: r3 }); world.position.x = x3; world.rotation.y = -20 * RAD; lunar.add(world);
-    const shell = s.ball(r3 * 1.07, 'sky', { opacity: 0.3, plain: true, seg: 48 }); shell.position.x = x3; lunar.add(shell);
-    const rim = s.ring(r3 * 1.03, 0.035, '#ff7a3c', { plain: true, seg: 90 }); rim.rotation.y = Math.PI / 2; rim.position.x = x3 - 0.05; lunar.add(rim);
+    const world = globe(s, { r: r3, real: true, light: [1000, 0, 0] }); world.position.x = x3; world.rotation.y = -20 * RAD; lunar.add(world);
+    // All sunrises and sunsets at once: the ring of air between day and night, where sunlight just passes through.
+    const rim = s.ball(r3 * 1.045, '#ff7a3c', { plain: true, opacity: 0.9, seg: 80 }); rim.position.x = x3; lunar.add(rim); rim.material = rim.material.clone();
+    { const x = TSL.positionGeometry.x.div(r3), edge = TSL.float(1).sub(TSL.abs(TSL.dot(TSL.normalView, TSL.positionViewDirection))); rim.material.colorNode = TSL.mix(TSL.color('#ff4a1c'), TSL.color('#ffb35c'), TSL.smoothstep(-0.12, 0.1, x)); rim.material.opacityNode = TSL.exp(x.add(0.02).div(0.075).pow(2).negate()).mul(TSL.mix(0.38, 1, edge.pow(2))); }
+    const dawn = s.ball(r3 * 1.075, '#ff7a3c', { plain: true, opacity: 0.9, side: 'back', seg: 90 }); dawn.position.x = x3; lunar.add(dawn); dawn.material = dawn.material.clone(); // the same air as somebody on the Moon sees it: a thin burning ring
+    { const deep = TSL.clamp(TSL.abs(TSL.dot(TSL.normalView, TSL.positionViewDirection)).div(Math.sqrt(1 - 1 / 1.075 ** 2)), 0, 1); dawn.material.colorNode = TSL.mix(TSL.color('#f0301a'), TSL.color('#ffc27a'), TSL.smoothstep(0.35, 1, deep)); dawn.material.opacityNode = deep.pow(1.4); }
+
     const blaze = s.glow('#ff6a2c', 5.4, { opacity: 0.6 }); blaze.position.x = x3 + 1.4; lunar.add(blaze);
     const back = s.ball(1.35, 'sun', { plain: true }); back.position.x = 18; lunar.add(back);
-    const cone = veil(r3 * 0.99, 0.67 * r3, 6.2, '#6f8fd8', 0.13); cone.position.x = x3; cone.rotation.z = Math.PI; lunar.add(cone);
+    const cone = veil(r3 * 0.99, 0.67 * r3, 6.2, '#6f8fd8', 0.13); cone.position.x = x3; cone.rotation.z = Math.PI; lunar.add(cone); const veils = [world.air, world.clouds].filter(Boolean);
     const small = moon(s, { r: rL }), big = moon(s, { r: 0.8 }); lunar.add(small, big); big.position.set(-2.9, 2.55, 0);
     small.material = shaded(small.material.map, zero, TSL.float(U), TSL.float(U + (P - U) * 0.35), TSL.float(0), tint); big.material = shaded(big.material.map, place3, TSL.float(U), TSL.float(U + (P - U) * 0.35), TSL.float(0), tint, rL / 0.8);
     s.label('from Earth', () => lunar.visible && wideShot() && [big.position.x, big.position.y - 0.85, 0], { side: 'bottom', plain: true });
@@ -157,7 +179,7 @@ export default {
     };
     const shadowed = () => {
       const z = (p.hour * 3680 * r3) / 6371, gap = Math.hypot(z, OFF); small.position.set(xL, OFF, z); place3.value.set(z, OFF); small.rotation.y = Math.PI / 2;
-      const k = p.air ? 1 - 0.85 * p.dust : 0; tint.value.set(0.004 + 0.78 * k, 0.004 + 0.2 * k * k, 0.005 + 0.07 * k * k); rim.visible = p.air;
+      const k = p.air ? 1 - 0.85 * p.dust : 0; tint.value.set(0.004 + 0.78 * k, 0.004 + 0.2 * k * k, 0.005 + 0.07 * k * k); rim.visible = p.air; for (const m of veils) m.visible = p.air && !(m === world.air && close());
       const inside = gap < U - rL, touch = gap < U + rL; s.read('a', p.hour === 0 ? 'Middle of the eclipse' : `${hours(p.hour)} the middle`); s.read('b', inside ? 'Deep in Earth’s shadow' : touch ? 'Partly in the shadow' : 'Beside the dark shadow');
       s.read('c', inside ? (p.air ? (p.dust > 0.6 ? 'Total, and very dark' : 'Total, and the Moon is red') : 'Total, and the Moon is black') : touch ? 'Partial' : 'Not yet, or already over'); s.read('d', 'Moonlight ' + (inside ? (p.air ? 'many thousand times weaker' : 'gone') : touch ? 'weaker than usual' : 'nearly normal'));
     };
@@ -171,7 +193,7 @@ export default {
 
     const show = () => {
       const m = p.mode; year.visible = m === 'year'; solar.visible = m === 'solar'; lunar.visible = m === 'lunar'; beams.visible = m !== 'year'; lamp.visible = m === 'year'; cry.show(false);
-      s.key.intensity = m === 'year' ? 0 : 3; s.hemi.intensity = m === 'year' ? 0.35 : 0.2; for (const [a, z] of rays) { const x = m === 'solar' ? 4.1 : 4; a.set([x, 0, z], [x - 1, 0, z]); }
+      s.key.intensity = m === 'year' ? 0 : 3; s.hemi.intensity = m === 'year' ? 0.35 : 0.08; s.scene.environmentIntensity = m === 'year' ? 0.16 : 0.05; for (const [a, z] of rays) { const x = m === 'solar' ? 4.1 : 4; a.set([x, 0, z], [x - 1, 0, z]); }
       all(); if (m === 'year') tally();
     };
     const all = () => (p.mode === 'year' ? yearly() : p.mode === 'solar' ? eclipse() : shadowed());
@@ -186,7 +208,7 @@ export default {
       update(dt) {
         if (p.run) { if (p.mode === 'year') s.set('day', (p.day + dt * (hit ? 1.1 : 4.5)) % 366); else s.set('hour', p.hour > 2.95 ? -3 : p.hour + dt * 0.22); }
         if (p.mode === 'solar') pic.lookAt(s.camera.position);
-        if (p.mode === 'lunar') { big.lookAt(s.camera.position); travel(dt); const c = close(); blaze.visible = p.air && c; shell.visible = p.air && !c; small.visible = cone.visible = !c; big.visible = wideShot(); }
+        if (p.mode === 'lunar') { big.lookAt(s.camera.position); travel(dt); const c = close(); blaze.visible = dawn.visible = p.air && c; if (world.air) world.air.visible = p.air && !c; small.visible = cone.visible = !c; big.visible = wideShot(); }
         if ((clock += dt) > 0.12) { clock = 0; s.lab.redraw(); }
       },
       chart(ctx, w, h, c) {

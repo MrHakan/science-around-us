@@ -1,7 +1,7 @@
 // Levers: a seesaw with two people, a door with a closing spring, and a car lifted by a bar or a screw jack.
 // The turning effects are force × distance from the pivot, and every motion follows from their difference.
 import { fmt, clamp, lerp } from '../kit.js';
-import { person, car, hand } from '../sim/props.js';
+import { person, car, hand, tree } from '../sim/props.js';
 
 const G = 9.81;
 const CLOSER = 18; // N·m, what a common door closer pushes back with
@@ -57,9 +57,18 @@ export default {
 
 function seesaw(s) {
   const { p } = s, root = s.add(s.group()), H = 0.85, HALF = 3.9, beam = s.group(); beam.position.y = H; root.add(beam);
-  root.add(s.extrude([[-0.5, 0], [0.5, 0], [0.07, H - 0.03], [-0.07, H - 0.03]], 0.7, 'steel', { bevel: 0.02 })); beam.add(s.cyl(0.07, 0.9, 'iron', { rot: [Math.PI / 2, 0, 0] }), s.box(2 * HALF, 0.09, 0.5, 'wood', { at: [0, 0.07, 0], r: 0.03 }));
+  // A playground: a lawn, wood chips under the seesaw, two frames of steel tube that carry the axle.
+  root.add(s.disc(5.6, 'grass', { at: [0, 0.004, 0], rough: 1 }), s.extrude(Array.from({ length: 72 }, (_, i) => { const a = (i / 72) * Math.PI * 2, k = 1 + 0.02 * Math.sin(a * 9) + 0.02 * Math.sin(a * 17 + 1); return [Math.cos(a) * 4.5 * k, Math.sin(a) * 1.45 * k]; }), 0.02, '#a9804f', { tex: 'soil', texSize: 0.7, rot: [-Math.PI / 2, 0, 0], at: [0, 0.004, 0], cast: false }));
+  for (const [x, z, h, seed] of [[-3.4, -3.6, 3.1, 2], [3.7, -3.2, 2.5, 5]]) root.add(s.group(tree(s, { h, seed })).translateX(x).translateZ(z));
+  for (const z of [-0.36, 0.36]) root.add(s.tube([[-0.62, 0.03, z * 1.15], [-0.1, H - 0.08, z], [0, H - 0.015, z], [0.1, H - 0.08, z], [0.62, 0.03, z * 1.15]], 0.045, 'red', { rough: 0.4, seg: 60 }), s.cyl(0.085, 0.09, 'steel', { rot: [Math.PI / 2, 0, 0], at: [0, H, z] }), ...[-0.62, 0.62].map((x) => s.cyl(0.12, 0.04, 'concrete', { at: [x, 0.025, z * 1.15] })));
+  root.add(s.cyl(0.03, 0.8, 'red', { rot: [Math.PI / 2, 0, 0], at: [-0.42, 0.36, 0], rough: 0.4 }), s.cyl(0.03, 0.8, 'red', { rot: [Math.PI / 2, 0, 0], at: [0.42, 0.36, 0], rough: 0.4 }));
+  beam.add(s.cyl(0.04, 0.95, 'steel', { rot: [Math.PI / 2, 0, 0] }), s.box(0.5, 0.05, 0.3, 'steel', { at: [0, 0.01, 0] }), s.box(2 * HALF, 0.09, 0.5, 'wood', { at: [0, 0.07, 0], r: 0.03 }), ...[-1, 1].map((k) => s.cyl(0.11, 0.09, 'black', { rot: [Math.PI / 2, 0, 0], at: [k * (HALF - 0.16), -0.02, 0] })));
   for (let i = -7; i <= 7; i++) if (i) beam.add(s.box(0.02, 0.012, 0.5, 'darkwood', { at: [i / 2, 0.121, 0], cast: false }));
-  const make = (shirt, k) => { const q = person(s, { h: 1.7, shirt }), g = s.group(q); q.rotation.y = (-k * Math.PI) / 2; q.pose({ lLeg: [-1.4, 0, 0.1], rLeg: [-1.4, 0, -0.1], lShin: [1.2, 0, 0], rShin: [1.2, 0, 0], lArm: [-0.75, 0, 0.1], rArm: [-0.75, 0, -0.1], lFore: [-0.5, 0, 0], rFore: [-0.5, 0, 0] }); beam.add(g); return { g, q, k, tall: 1 }; };
+  // Light riders get the figure of a child. Everyone brings a seat and a handle along.
+  const make = (shirt, k) => {
+    const g = s.group(), sit = (child) => { const q = person(s, { h: 1.7, shirt, child, hairstyle: k > 0 ? 'long' : 'short' }); q.rotation.y = (-k * Math.PI) / 2; q.pose({ lLeg: [-1.36, 0, 0.5], rLeg: [-1.36, 0, -0.5], lShin: [1.25, 0, 0], rShin: [1.25, 0, 0], lArm: [-0.62, 0, 0.05], rArm: [-0.62, 0, -0.05], lFore: [-0.62, 0, 0], rFore: [-0.62, 0, 0] }); g.add(q); return q; };
+    const bar = s.group(s.tube([[0, 0, -0.13], [0, 0.3, -0.15], [0, 0.36, -0.07], [0, 0.36, 0.07], [0, 0.3, 0.15], [0, 0, 0.13]], 0.018, 'steel', { seg: 60 }), s.box(0.36, 0.03, 0.44, shirt, { at: [k * 0.42, 0.015, 0], r: 0.012 })); beam.add(g, bar); return { g, bar, old: sit(false), young: sit(true), k, tall: 1 };
+  };
   const A = make('accent', -1), B = make('red', 1), wa = s.arrow('accent', { r: 0.05 }), wb = s.arrow('red', { r: 0.05 }); root.add(wa, wb);
   const la = s.label('', () => root.visible && beam.localToWorld(new s.THREE.Vector3(-p.da, 0.15 + 0.95 * A.tall, 0)), { side: 'top', tone: 'accent' }), lb = s.label('', () => root.visible && beam.localToWorld(new s.THREE.Vector3(p.db, 0.15 + 0.95 * B.tall, 0)), { side: 'top', tone: 'hot' });
   s.drag(A.g, { plane: 'z', onMove: (q) => s.set('da', clamp(Math.round(-q.x * 10) / 10, 0.5, 3.6)) }); s.drag(B.g, { plane: 'z', onMove: (q) => s.set('db', clamp(Math.round(q.x * 10) / 10, 0.5, 3.6)) });
@@ -71,7 +80,7 @@ function seesaw(s) {
       const L = p.ma * G * p.da, R = p.mb * G * p.db, even = Math.abs(L - R) < 0.02 * Math.max(L, R), I = p.ma * p.da ** 2 + p.mb * p.db ** 2 + 60;
       w += ((even ? -a * I * 6 - w * I * 3 : (L - R) * Math.cos(a)) / I - w * 0.5) * dt; a += w * dt; if (Math.abs(a) > MAX) { a = Math.sign(a) * MAX; w = Math.abs(w) > 0.25 ? -w * 0.22 : 0; }
       beam.rotation.z = a;
-      for (const [q, m, d] of [[A, p.ma, p.da], [B, p.mb, p.db]]) { q.tall = clamp(Math.cbrt(m / 65), 0.55, 1.2); q.q.scale.setScalar(q.tall); q.g.position.set(q.k * d, 0.12 - 0.77 * q.tall, 0); }
+      for (const [q, m, d] of [[A, p.ma, p.da], [B, p.mb, p.db]]) { q.tall = clamp(Math.cbrt(m / 65), 0.55, 1.2); const child = m < 45; q.old.visible = !child; q.young.visible = child; (child ? q.young : q.old).scale.setScalar(q.tall); q.g.position.set(q.k * d, 0.15 - (child ? 0.7 : 0.77) * q.tall, 0); q.bar.position.set(q.k * (d - 0.42 * q.tall), 0.115, 0); q.bar.scale.setScalar(q.tall); }
       for (const [q, m, x] of [[wa, p.ma, -p.da], [wb, p.mb, p.db]]) { const at = beam.localToWorld(new s.THREE.Vector3(x, 0, 0.42)); q.set([at.x, at.y, at.z], [at.x, at.y - Math.max(0.16, m * 0.0125), at.z]); }
       if ((clock += dt) < 0.1) return; clock = 0;
       la.set(`${fmt(p.ma)} kg × ${fmt(p.da, 1)} m`); lb.set(`${fmt(p.mb)} kg × ${fmt(p.db, 1)} m`);
@@ -88,7 +97,7 @@ function door(s) {
   const W = 0.9, H = 2, leaf = s.group();
   leaf.add(s.box(W, H, 0.012, 'glass', { opacity: 0.3, at: [W / 2, H / 2, 0], cast: false }), s.box(0.09, H, 0.045, 'physics', { at: [0.045, H / 2, 0] }), s.box(0.09, H, 0.045, 'physics', { at: [W - 0.045, H / 2, 0] }), s.box(W, 0.09, 0.045, 'physics', { at: [W / 2, H - 0.045, 0] }), s.box(W, 0.14, 0.045, 'physics', { at: [W / 2, 0.07, 0] }), s.box(W, 0.07, 0.045, 'physics', { at: [W / 2, 1.0, 0] }), s.box(0.14, 0.03, 0.03, 'steel', { at: [W - 0.1, 1.06, 0.05], r: 0.01 })); m.add(leaf);
   // Wall, cut down so that the floor behind stays in view; hinge post and closer.
-  m.add(s.box(0.08, H + 0.08, 0.12, 'darkwood', { at: [-0.04, H / 2 + 0.04, 0] }), s.box(0.08, H + 0.08, 0.12, 'darkwood', { at: [W + 0.05, H / 2 + 0.04, 0] }), s.box(W + 0.17, 0.08, 0.12, 'darkwood', { at: [W / 2, H + 0.08, 0] }), s.box(1.15, 0.5, 0.1, 'white', { at: [-0.66, 0.25, 0] }), s.box(1.0, 0.5, 0.1, 'white', { at: [W + 0.6, 0.25, 0] }));
+  m.add(s.box(0.08, H + 0.08, 0.12, 'darkwood', { at: [-0.04, H / 2 + 0.04, 0] }), s.box(0.08, H + 0.08, 0.12, 'darkwood', { at: [W + 0.05, H / 2 + 0.04, 0] }), s.box(W + 0.17, 0.08, 0.12, 'darkwood', { at: [W / 2, H + 0.08, 0] }), ...[[1.15, -0.66], [1.0, W + 0.6]].flatMap(([w, x]) => [s.box(w, 0.5, 0.1, 'plaster', { at: [x, 0.25, 0], r: 0 }), s.box(w, 0.08, 0.125, 'darkwood', { at: [x, 0.04, 0] }), s.box(w, 0.012, 0.1, '#c9bfa9', { at: [x, 0.505, 0], cast: false })]), s.box(4.0, 0.03, 3.1, 'planks', { at: [0.55, -0.011, -0.05], cast: false }));
   for (const y of [0.3, 1.7]) m.add(s.cyl(0.03, 0.14, 'steel', { at: [0, y, -0.02] }));
   const box = s.box(0.26, 0.07, 0.07, 'steel', { r: 0.01, at: [0.2, H - 0.05, -0.06] }); leaf.add(box);
   const who = person(s, { h: 1.7 }), stand = s.group(who); m.add(stand); who.rotation.y = Math.PI;
@@ -127,7 +136,8 @@ function door(s) {
 function lifting(s) {
   const { p } = s, root = s.add(s.group()), body = car(s, { l: 4, name: 'accent' }), axle = s.group(body); axle.position.set(-1.16, 0.38, 0); body.position.set(1.16, -0.38, 0); root.add(axle);
   const X = 1.8, PX = X + SHORT, BASE = 0.42, A0 = 0.27, A1 = -0.11, HP = BASE + SHORT * Math.sin(A0) + 0.03, LONG = 3.06, JZ = 0.3; // the bumper sits at X, the pivot at PX
-  const bar = s.group(), rod = s.box(1, 0.06, 0.07, 'steel', { r: 0.02 }); bar.add(rod); bar.position.set(PX, HP, 0); const block = s.group(s.box(0.34, HP - 0.1, 0.5, 'wood', { r: 0.02, at: [0, (HP - 0.1) / 2, 0] }), s.extrude([[-0.12, 0], [0.12, 0], [0, 0.09]], 0.44, 'iron', { at: [0, HP - 0.115, 0] })); block.position.x = PX; const marks = Array.from({ length: 14 }, (_, i) => { const q = s.box(0.012, 0.064, 0.074, 'ink', { cast: false }); bar.add(q); q.position.x = SHORT * (i + 1); return q; });
+  root.add(s.box(9.4, 0.05, 3.6, 'concrete', { at: [0.55, -0.021, 0], cast: false }));
+  const bar = s.group(), rod = s.mesh(new s.THREE.CylinderGeometry(0.034, 0.034, 1, 20).rotateZ(Math.PI / 2), 'steel'); bar.add(rod, s.extrude([[-0.1, -0.03], [0.1, -0.034], [0.1, 0.034], [-0.02, 0.034], [-0.1, 0.0]], 0.075, 'steel', { at: [-SHORT, 0, 0], bevel: 0.006 })); bar.position.set(PX, HP, 0); const block = s.group(...[0, 1, 2].map((i) => { const h = (HP - 0.1) / 3; return s.box(i % 2 ? 0.44 : 0.34, h - 0.006, i % 2 ? 0.42 : 0.52, 'wood', { r: 0.014, at: [0, h * (i + 0.5), 0], texSize: 1 + i * 0.3 }); }), s.extrude([[-0.12, 0], [0.12, 0], [0, 0.09]], 0.44, 'iron', { at: [0, HP - 0.115, 0] })); block.position.x = PX; const marks = Array.from({ length: 14 }, (_, i) => { const q = s.cyl(0.0355, 0.014, 'black', { rot: [0, 0, Math.PI / 2], cast: false }); bar.add(q); q.position.x = SHORT * (i + 1); return q; });
   const who = person(s, { h: 1.7, shirt: 'orange' }); who.rotation.y = -Math.PI / 2; root.add(bar, block, who);
   // The screw jack: a stand with a nut on top, a threaded rod and a handle.
   const jack = s.group(); jack.position.set(X - 0.02, 0, JZ); root.add(jack); jack.add(s.box(0.4, 0.03, 0.4, 'iron', { r: 0.01, at: [0, 0.015, 0] }), s.lathe([[0.18, 0.03], [0.09, 0.17], [0.09, 0.25], [0.05, 0.25], [0.05, 0.03]], 'red'));

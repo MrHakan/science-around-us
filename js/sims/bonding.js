@@ -4,7 +4,7 @@
 // and 16 chlorine molecules turn into a 64-ion crystal, all to scale. Carbon: the two real crystals.
 import { fmt, clamp } from '../kit.js';
 import { bySymbol } from '../data/elements.js';
-import { ATOM, flame } from '../sim/props.js';
+import { ATOM, flame, table } from '../sim/props.js';
 
 const chi = (el) => bySymbol(el).electronegativity;
 // re: distance of the nuclei when bound (pm); D: energy to pull them apart (kJ/mol); a: width of the valley (1/Å)
@@ -153,8 +153,9 @@ function metal(s) {
 
 function salt(s) {
   const { p, THREE } = s, root = s.add(s.group()), rand = s.rng(12), JX = -3.6, u = 0.17, C = [1.9, 1.75, 0], B = [6, 3.7, 2.5];
-  // The jar with a lump of sodium on a spoon.
-  root.add(s.lathe([[0, -0.4], [1.05, -0.4], [1.1, -0.3], [1.1, 2.75], [1.02, 2.85]], 'glass', { opacity: 0.25, rough: 0.12, cast: false }), s.cyl(1.15, 0.12, 'steel', { at: [JX, 2.95, 0] }), s.cyl(0.035, 1.75, 'iron', { at: [JX + 0.3, 2.1, 0] }), s.lathe([[0, 0], [0.3, 0.06], [0.36, 0.18]], 'iron', { side: 'double' })); root.children[0].position.x = JX; root.children[3].position.set(JX + 0.03, 1.14, 0); root.children[0].renderOrder = 6;
+  // The jar with a lump of sodium on a spoon, on the lab bench.
+  root.add(s.group(table(s, { w: 12.4, d: 4.6, h: 0.2, y: -0.42, legs: 0 })));
+  root.add(s.lathe([[0, -0.4], [1.05, -0.4], [1.1, -0.3], [1.1, 2.75], [1.02, 2.85]], 'glass', { opacity: 0.25, rough: 0.12, cast: false }), s.cyl(1.15, 0.12, 'steel', { at: [JX, 2.95, 0] }), s.cyl(0.035, 1.75, 'iron', { at: [JX + 0.3, 2.1, 0] }), s.lathe([[0, 0], [0.3, 0.06], [0.36, 0.18]], 'iron', { side: 'double' })); root.children[1].position.x = JX; root.children[4].position.set(JX + 0.03, 1.14, 0); root.children[1].renderOrder = 6;
   const gas = s.cyl(1.05, 3.1, '#c3cf52', { at: [JX, 1.2, 0], opacity: 0.5, cast: false }); gas.material = gas.material.clone(); gas.renderOrder = 5; root.add(gas);
   const lump = s.blob(0.24, 'steel', { bump: 0.2, seed: 4, metal: 0.4 }); lump.position.set(JX + 0.03, 1.36, 0); root.add(lump); const fire = flame(s, { size: 0.62 }); fire.position.set(JX + 0.03, 1.4, 0); root.add(fire); const glow = s.glow('yellow', 2.6, { opacity: 0.5 }); glow.position.set(JX, 1.6, 0.2); root.add(glow);
   const NF = 150, fume = s.many('ball', NF, 'white', { r: 0.034, seg: 1, cast: false }), F = Array.from({ length: NF }, () => ({ a: rand() * 6.28, r: Math.sqrt(rand()), ph: rand(), v: rand.range(0.14, 0.3) })), heap = s.cyl(1.02, 1, 'white', { at: [JX, -0.36, 0] }); root.add(fume.mesh, heap);
@@ -214,8 +215,10 @@ function carbon(s) {
   const arrows = [CD, CG].map(() => { const a = s.arrow('hot', { r: 0.07 }); root.add(a); return a; });
   s.label('diamond', () => root.visible && [CD[0], 4.35, 0], { side: 'top' }); s.label('graphite', () => root.visible && [CG[0], 4.85, 0], { side: 'top' });
   // Below: the same two at work. A glass cutter on a pane, a pencil on paper.
-  root.add(s.box(3.2, 0.08, 1.5, 'glass', { at: [-2.5, -0.42, 2.3], opacity: 0.55 }), s.box(3.2, 0.03, 1.5, 'white', { at: [2.5, -0.45, 2.3] }));
-  const tool = s.group(s.mesh(new THREE.OctahedronGeometry(0.09), 'ice', { rough: 0.1 }), s.cyl(0.07, 0.5, 'steel', { at: [0, 0.32, 0], metal: 0.4 }), s.cyl(0.1, 1.2, 'darkwood', { at: [0, 1.15, 0] })), pen = s.group(s.cone(0.05, 0.16, 'black', { at: [0, 0.08, 0] }), s.cyl(0.05, 0.3, 'wood', { top: 0.13, at: [0, 0.3, 0] }), s.cyl(0.13, 1.5, 'yellow', { seg: 6, flat: true, at: [0, 1.2, 0] })); pen.children[0].rotation.x = Math.PI; for (const g of [tool, pen]) { g.rotation.set(0.35, 0, -0.5); root.add(g); }
+  root.add(s.box(9.4, 0.14, 3, 'wood', { at: [0, -0.535, 2.2], r: 0.03 }), s.box(3.2, 0.08, 1.5, 'glass', { at: [-2.5, -0.42, 2.3], opacity: 0.55 }), s.box(3.2, 0.03, 1.5, 'white', { at: [2.5, -0.45, 2.3], r: 0 }));
+  const tool = s.group(s.mesh(new THREE.OctahedronGeometry(0.085), 'ice', { rough: 0.05, flat: true }), s.lathe([[0.05, 0.03], [0.085, 0.09], [0.1, 0.2], [0.075, 0.26], [0.055, 0.32], [0.055, 0.6], [0.09, 0.64]], 'steel', { side: undefined }), s.lathe([[0.105, 0.62], [0.115, 0.66], [0.115, 0.76], [0.1, 0.8]], 'gold', { side: undefined }), s.lathe([[0.09, 0.78], [0.1, 0.84], [0.13, 1.05], [0.115, 1.35], [0.085, 1.62], [0.1, 1.82], [0.09, 1.93], [0.001, 1.97]], 'darkwood', { side: undefined, rough: 0.4 })),
+    // A pencil: lead, the wood that the sharpener bared, six painted sides, a metal sleeve and a rubber.
+    pen = s.group(s.lathe([[0.001, 0], [0.012, 0.01], [0.044, 0.15]], 'black', { side: undefined, rough: 0.4 }), s.lathe([[0.043, 0.148], [0.13, 0.46], [0.12, 0.5]], '#dcb482', { side: undefined, tex: 'wood', texSize: 0.7 }), s.extrude(Array.from({ length: 6 }, (_, i) => [0.125 * Math.cos((i * Math.PI) / 3), 0.125 * Math.sin((i * Math.PI) / 3)]), 1.42, 'yellow', { rot: [Math.PI / 2, 0, 0], at: [0, 1.17, 0], bevel: 0.012, rough: 0.35 }), s.lathe([[0.12, 1.86], ...[0, 1, 2, 3, 4, 5].map((i) => [i % 2 ? 0.118 : 0.132, 1.89 + i * 0.03]), [0.125, 2.08]], 'zinc', { side: undefined }), s.lathe([[0.115, 2.06], [0.118, 2.2], [0.09, 2.24], [0.001, 2.25]], 'pink', { side: undefined, rough: 0.9 })); for (const g of [tool, pen]) { g.rotation.set(0.35, 0, -0.5); root.add(g); }
   const cut = s.rope(3, 'white', { r: 0.016 }), line = s.rope(90, 'black', { r: 0.018 }); root.add(cut.bodies.mesh, cut.joints.mesh, line.bodies.mesh, line.joints.mesh);
   const flakes = s.many(new THREE.CylinderGeometry(0.055, 0.055, 0.008, 6), 40, BLACK, {}); root.add(flakes.mesh); const rand = s.rng(4), FL = Array.from({ length: 40 }, () => [rand.gauss() * 0.05, rand.gauss() * 0.05, rand() * 6]);
   const path = (k) => [1.25 + k * 2.4, -0.425, 2.35 + Math.sin(k * 26) * 0.24]; let off = 0, clock = 0, turn = 0, tipAt = [0, 0, 0], penAt = [0, 0, 0]; const SLIP = 0.14; // GPa, measured for perfect graphite

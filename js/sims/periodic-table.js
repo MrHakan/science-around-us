@@ -132,9 +132,10 @@ const RHO = { air: 1.204, H2: 0.0838, He: 0.1664 }; // kg/m³ at 20 °C and sea-
 function balloons(s) {
   const { p, THREE } = s, root = s.add(s.group()), rand = s.rng(4), Y = 3.5, X = 1.75, N = 34;
   root.add(s.box(7.6, 0.16, 3, 'wood', { at: [0, -0.08, 0], r: 0.04 }));
+  const SKIN = new THREE.SplineCurve([[0, -1.2], [0.1, -1.17], [0.45, -0.86], [0.8, -0.42], [0.98, 0.05], [0.92, 0.5], [0.62, 0.87], [0.28, 1.03], [0, 1.07]].map((q) => new THREE.Vector2(...q))).getPoints(s.low ? 20 : 56).map((q) => [Math.max(0, q.x), q.y]);
   const make = (x, name) => {
-    const g = s.group(s.lathe([[0, -1.2], [0.1, -1.17], [0.45, -0.86], [0.8, -0.42], [0.98, 0.05], [0.92, 0.5], [0.62, 0.87], [0.28, 1.03], [0, 1.07]], name, { opacity: 0.3, rough: 0.35, side: undefined, cast: false }), s.cone(0.1, 0.16, name, { at: [0, -1.27, 0] }));
-    g.children[0].renderOrder = 3; root.add(g); root.add(s.cyl(0.24, 0.3, 'iron', { at: [x, 0.15, 0], top: 0.18 })); return g;
+    const g = s.group(s.lathe(SKIN, name, { opacity: 0.3, rough: 0.12, side: undefined, cast: false, seg: 72 }), s.lathe([[0.03, -1.2], [0.05, -1.24], [0.035, -1.27], [0.09, -1.33], [0.115, -1.345], [0.1, -1.36], [0.05, -1.32], [0.02, -1.27]], name, { rough: 0.4 }), s.ring(0.045, 0.014, 'white', { at: [0, -1.265, 0], rot: [Math.PI / 2, 0, 0], seg: 24 }));
+    g.children[0].renderOrder = 3; root.add(g); root.add(s.lathe([[0.001, 0], [0.23, 0], [0.25, 0.02], [0.25, 0.17], [0.23, 0.2], [0.1, 0.215], [0.06, 0.24], [0.05, 0.27]], 'iron', { at: [x, 0, 0], side: undefined }), s.ring(0.055, 0.018, 'iron', { at: [x, 0.3, 0], seg: 28 })); return g;
   };
   const skins = [make(-X, 'red'), make(X, 'blue')], strings = [0, 1].map(() => { const r = s.rope(8, 'muted', { r: 0.012 }); root.add(r.bodies.mesh, r.joints.mesh); return r; });
   // The same number of particles in both: equal volumes of gas at equal pressure hold equal numbers.
@@ -201,10 +202,11 @@ function rust(s) {
   const cloud = s.many('ball', 60, ATOM.O[0], { r: 0.12, seg: 2, rough: 0.5 }); root.add(cloud.mesh);
   const free = Array.from({ length: 30 }, (_, i) => ({ x: (i % 2 ? X : -X) + rand.range(-1.5, 1.5), y: rand.range(1.5, 3.1), z: rand.range(-1.4, 0.3), v: [rand.gauss() * 0.5, -rand.range(0.5, 1.1), rand.gauss() * 0.4], a: rand() * 6, w: rand.range(1, 3), touch: 0 }));
   // The real things in front of the enlarged atoms: an iron nail and a gold ring.
-  const nail = s.group(s.cyl(0.13, 2.6, 'steel', { rot: [0, 0, Math.PI / 2], metal: 0.2 }), s.cyl(0.34, 0.1, 'steel', { at: [-1.34, 0, 0], rot: [0, 0, Math.PI / 2] }), s.cone(0.13, 0.4, 'steel', { at: [1.5, 0, 0], rot: [0, 0, -Math.PI / 2] })); nail.position.set(-X, 0.33, 1.35); nail.rotation.z = 0.02; root.add(nail);
+  const nail = s.group(s.lathe([[0.001, 1.42], [0.27, 1.415], [0.32, 1.385], [0.33, 1.34], [0.3, 1.31], [0.16, 1.27], [0.13, 1.2], ...Array.from({ length: 13 }, (_, i) => [i % 2 ? 0.128 : 0.114, 1.1 - i * 0.045]), [0.13, 0.5], [0.13, -1.3]], 'steel', { rot: [0, 0, Math.PI / 2], side: undefined }), s.mesh(new THREE.ConeGeometry(0.155, 0.44, 4, 1), 'steel', { at: [1.51, 0, 0], rot: [0.5, 0, -Math.PI / 2], flat: true })); // a flat head, grip marks and a point with four faces
+  nail.position.set(-X, 0.33, 1.35); nail.rotation.z = 0.02; root.add(nail);
   const skin = s.mat('steel', { rough: 0.6 }).clone(); nail.children.forEach((m) => { m.material = skin; });
   const crumbs = s.many(new THREE.IcosahedronGeometry(0.07, 0), 70, ATOM.Fe[0], { flat: true }); root.add(crumbs.mesh); const C = Array.from({ length: 70 }, () => { const x = rand.range(-1.35, 1.3), a = rand() * 6.28; return [x - X, 0.33 + Math.sin(a) * 0.13, 1.35 + Math.cos(a) * 0.13, rand.range(0.6, 1.5)]; });
-  const ring = s.ring(0.62, 0.13, 'gold', { rough: 0.25, metal: 0.35, rot: [Math.PI / 2, 0, 0] }); ring.position.set(X, 0.13, 1.35); root.add(ring);
+  const ring = s.lathe([[0.53, -0.1], [0.56, -0.14], [0.64, -0.15], [0.69, -0.1], [0.715, 0], [0.69, 0.1], [0.64, 0.15], [0.56, 0.14], [0.53, 0.1], [0.52, 0], [0.53, -0.1]], 'gold', { rough: 0.16, seg: 96 }); ring.position.set(X, 0.15, 1.35); root.add(ring);
   const steel = s.tone('steel'), red = s.tone(ATOM.Fe[0]).lerp(s.tone('brown'), 0.25), col = new THREE.Color(), H0 = A * (0.5 + (NY - 1) * 0.82);
   s.label('iron', () => root.visible && [-X, -0.02, 2.15], { side: 'bottom' }); s.label('gold', () => root.visible && [X, -0.02, 2.15], { side: 'bottom' });
   s.anchor('nail', [-X - 0.5, 0.44, 1.4]); s.anchor('ring', [X + 0.45, 0.22, 1.75]); s.anchor('ironatom', () => root.visible && [-X + 0.3, H0 + 0.1, -0.1]); s.anchor('oxide', [-X - 0.7, H0 + 0.25, -0.1]); s.anchor('goldatom', () => root.visible && [X + 0.35, H0 + 0.14, -0.1]); s.anchor('bounce', () => { let b = free[1]; for (let i = 1; i < 30; i += 2) if (free[i].y < b.y) b = free[i]; return root.visible && [b.x, b.y, b.z]; });

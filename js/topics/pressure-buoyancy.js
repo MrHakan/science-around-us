@@ -50,6 +50,7 @@ export default {
       title: 'What the lab leaves out', deeper: true,
       body: [
         '<p>The tank tracks vertical motion only and omits tilting, capsizing stability, water pouring over the rim of a low hull, surface tension, and the slight compressibility of water at extreme ocean depths. Still, it uses real densities and exact Archimedes forces, so the submerged fraction, waterline shift between fresh and salty water, and the hollow-hull contrast match real physics.</p>',
+        '<p>The submarine is drawn stouter than a real one, so that you can see into its ballast tanks. After you swallow, the tube in the ear stays open for some seconds; in reality it opens only for a moment.</p>',
       ].join(''),
     },
   ],

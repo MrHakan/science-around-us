@@ -2,7 +2,7 @@
 // (hydrogen to uranium, real shell filling and real stable isotopes), a metal in white light (measured
 // reflectivity), and the atoms of a shoe pressed onto the atoms of a floor.
 import { fmt, clamp } from '../kit.js';
-import { person } from '../sim/props.js';
+import { person, table } from '../sim/props.js';
 import { byZ, bySymbol } from '../data/elements.js';
 
 // Neutron numbers of the stable nuclides for Z = 1–82 (half-life above 10¹⁵ years counts as stable). Source: IAEA Live Chart.
@@ -58,10 +58,10 @@ export default {
   build(s) {
     const { p } = s;
     const scenes = { build: atom(s), colour: colour(s), floor: floor(s) };
-    s.ground(-3.95);
+    const ground = s.ground(-3.95);
     const make = (z, n, e) => () => { s.set('mode', 'build'); s.set('protons', z); s.set('neutrons', n); s.set('electrons', e); };
     return {
-      on: { mode(v) { for (const [k, m] of Object.entries(scenes)) m.root.visible = k === v; scenes[v].start(); } },
+      on: { mode(v) { for (const [k, m] of Object.entries(scenes)) m.root.visible = k === v; ground.visible = v !== 'floor'; scenes[v].start(); } },
       act: { add() { s.set('mode', 'build'); s.set('protons', p.protons + 1); }, carbon: make(6, 6, 6), c14: make(6, 8, 6), sodium: make(11, 12, 10), gold: make(79, 118, 79), lead: make(82, 126, 82) },
       update(dt, t) { scenes[p.mode].update(dt, t); },
     };
@@ -160,13 +160,24 @@ const BACK = { gold: [0.38, 0.48, 0.73, 0.91, 0.95, 0.97], silver: [0.97, 0.98, 
 
 function colour(s) {
   const { p, THREE } = s, root = s.add(s.group(), 0, 0, 0), rand = s.rng(8);
-  root.add(s.box(9, 0.16, 4, 'wood', { at: [0, -0.1, 0], r: 0.04 }));
-  const shape = s.extrude([[-1.75, 0], [1.75, 0], [1.35, 0.86], [-1.35, 0.86]], 2, 'gold', { bevel: 0.06, rough: 0.32, metal: 0.25, at: [0, 0.05, 0] });
+  root.add(table(s, { w: 9.6, d: 4.4, h: 0.16, y: -0.02, legs: 3.77 }));
+  // A cast bar: a rounded block that narrows towards the top, with the stamp of the foundry.
+  const shape = s.box(3.5, 0.88, 2, 'gold', { r: 0.13, at: [0, 0.42, 0] }), sp = shape.geometry.attributes.position, sn = shape.geometry.attributes.normal, stamp = s.group();
+  for (let i = 0; i < sp.count; i++) { const k = 1 - 0.2 * (sp.getY(i) / 0.88 + 0.5), nx = sn.getX(i), nz = sn.getZ(i), side = Math.max(Math.abs(nx) * 0.4, Math.abs(nz) * 0.23), ny = sn.getY(i) + side, l = Math.hypot(nx, ny, nz); sp.setXYZ(i, sp.getX(i) * k, sp.getY(i) - 0.035 * Math.max(0, ny - 0.8) * 5 * Math.max(0, 1 - (sp.getX(i) / 1.3) ** 2) * Math.max(0, 1 - (sp.getZ(i) / 0.7) ** 2), sp.getZ(i) * k); sn.setXYZ(i, nx / l, ny / l, nz / l); }
   shape.material = shape.material.clone(); root.add(shape);
-  const lamp = s.group(s.cone(0.5, 0.8, 'iron'), s.ball(0.22, 'sun', { at: [0, -0.36, 0], glow: 0.9 })); lamp.position.set(-3.4, 4, 0); lamp.rotation.z = 0.82; root.add(lamp);
-  // The eye looks at the bar from the right.
-  const eye = s.group(s.ball(0.48, 'white'), s.ball(0.24, 'teal', { at: [0, 0, 0.31] }), s.ball(0.13, 'black', { at: [0, 0, 0.47] })); eye.position.set(3.4, 3.9, 0); eye.lookAt(-0.4, 1.6, 5); root.add(eye);
+  stamp.add(s.ring(0.2, 0.016, 'gold', { seg: 40 }), s.ring(0.11, 0.013, 'gold', { arc: 4.4, rot: [0, 0, 0.9], seg: 30 }), ...[0, 1, 2, 3, 4].map((i) => s.box(0.035, i % 2 ? 0.13 : 0.18, 0.02, 'gold', { at: [0.42 + i * 0.085, 0, 0], r: 0.008 })), s.box(0.5, 0.03, 0.02, 'gold', { at: [0.59, -0.16, 0], r: 0.008 })); stamp.traverse((m) => { if (m.isMesh) m.material = shape.material; }); stamp.position.set(-0.9, 0.43, 0.955); stamp.rotation.x = -0.23; root.add(stamp);
+  // Spotlight on a stand: an enamelled shade, white inside, with a round bulb.
+  const lamp = s.group(s.lathe([[0.001, 0.44], [0.13, 0.43], [0.16, 0.38], [0.17, 0.25], [0.3, 0.14], [0.46, -0.12], [0.54, -0.4], [0.565, -0.41]], 'teal', { rough: 0.35 }), s.lathe([[0.001, 0.2], [0.14, 0.2], [0.28, 0.1], [0.44, -0.13], [0.53, -0.4]], 'white', { rough: 0.5, cast: false }), s.ball(0.22, 'sun', { at: [0, -0.2, 0], glow: 0.9, cast: false }), s.cyl(0.05, 0.16, 'iron', { at: [0, 0.5, 0] })); lamp.position.set(-3.4, 4, 0); lamp.rotation.z = 0.82; root.add(lamp);
+  root.add(s.tube([[-3.76, 4.42, -0.02], [-3.98, 4.5, -0.1], [-4.18, 4.3, -0.3], [-4.24, 3.9, -0.42]], 0.045, 'iron'), s.cyl(0.045, 3.95, 'iron', { at: [-4.24, 1.95, -0.42] }), s.lathe([[0.001, 0], [0.56, 0], [0.58, 0.04], [0.52, 0.1], [0.14, 0.15], [0.07, 0.24], [0.045, 0.34]], 'iron', { at: [-4.24, -0.02, -0.42], side: undefined }), s.cyl(0.075, 0.14, 'black', { rot: [Math.PI / 2, 0, 0], at: [-4.24, 3.88, -0.34] }));
+  // The eye looks at the bar from the right: a model with a painted iris between two lids.
+  const iris = s.paint(256, 256, (ctx) => { const g = ctx.createRadialGradient(128, 128, 30, 128, 128, 128); g.addColorStop(0, '#8a6a34'); g.addColorStop(0.3, '#3f8f86'); g.addColorStop(0.8, '#2a6d6c'); g.addColorStop(1, '#173c42'); ctx.fillStyle = g; ctx.fillRect(0, 0, 256, 256); for (let i = 0; i < 150; i++) { const a = i * 0.0419 + 0.02 * Math.sin(i * 5); ctx.strokeStyle = i % 3 ? 'rgba(214,235,214,.26)' : 'rgba(10,40,44,.35)'; ctx.lineWidth = 1 + (i % 4) * 0.6; ctx.beginPath(); ctx.moveTo(128 + Math.cos(a) * 44, 128 + Math.sin(a) * 44); ctx.lineTo(128 + Math.cos(a + 0.03) * (96 + (i * 13) % 28), 128 + Math.sin(a + 0.03) * (96 + (i * 13) % 28)); ctx.stroke(); } });
+  const lid = (up) => { const g = new THREE.SphereGeometry(0.52, 48, 14), q = g.attributes.position; // skin all round, with an almond-shaped opening at the front
+    for (let i = 0; i < q.count; i++) { const v = Math.floor(i / 49) / 14, a = ((i % 49) / 48) * Math.PI * 2, f = Math.max(0, Math.cos(a)) ** 0.7, end = Math.PI / 2 - (up ? 0.46 : 0.56) * f, th = up ? v * end : Math.PI - v * end, r = 0.52 + 0.022 * f * v ** 6; q.setXYZ(i, Math.sin(a) * Math.sin(th) * r, Math.cos(th) * r, Math.cos(a) * Math.sin(th) * r); }
+    if (!up) { const n = g.index.array; for (let i = 0; i < n.length; i += 3) [n[i], n[i + 1]] = [n[i + 1], n[i]]; } g.computeVertexNormals(); return s.mesh(g, 'skin', { side: 'double', texSize: 0.3 }); }, lash = (up, i) => { const a = (i / 12 - 0.5) * 2.1, y = up ? 0.23 * Math.cos(a * 0.95) + 0.03 : -0.26 * Math.cos(a * 0.95), r0 = Math.sqrt(0.525 ** 2 - y * y), x = Math.sin(a) * r0, z = Math.cos(a) * r0, k = up ? 0.14 : 0.07; return s.tube([[x, y, z], [x * 1.12, y + (up ? 0.03 : -0.04), z + k * 0.8], [x * 1.25, y + (up ? 0.12 : -0.08), z + k]], 0.007, 'black', { seg: 6, cast: false }); };
+  const pupil = s.textured(new THREE.SphereGeometry(0.487, 36, 12, 0, Math.PI * 2, 0, 0.5), iris, { rough: 0.12 }), uv = pupil.geometry.attributes.uv, pp = pupil.geometry.attributes.position; for (let i = 0; i < uv.count; i++) uv.setXY(i, 0.5 + pp.getX(i) / 0.47, 0.5 + pp.getZ(i) / 0.47); pupil.rotation.x = Math.PI / 2;
+  const upper = lid(true), lower = lid(false); const eye = s.group(s.ball(0.48, 'white', { rough: 0.16 }), pupil, s.mesh(new THREE.SphereGeometry(0.493, 28, 8, 0, Math.PI * 2, 0, 0.2), 'black', { rot: [Math.PI / 2, 0, 0], rough: 0.1 }), upper, lower, ...(s.low ? [] : Array.from({ length: 13 }, (_, i) => lash(true, i))), ...(s.low ? [] : [1, 3, 5, 7, 9, 11].map((i) => lash(false, i)))); eye.position.set(3.4, 3.9, 0); eye.lookAt(-0.4, 1.6, 5); eye.scale.setScalar(1.12); root.add(eye);
   const N = 150, light = s.many('ball', N, 'white', { r: 0.075, seg: 2, plain: true }); root.add(light.mesh);
+  const SHINE = { gold: [0.26, 0.9], silver: [0.16, 0.95], lead: [0.5, 0.6] }; // rough, metal
   const A = [-3.05, 3.65, 0], B = [0, 1.03, 0], C = [3.1, 3.55, 0], tones = COLOURS.map(([, c]) => new THREE.Color(c));
   const list = Array.from({ length: N }, (_, i) => ({ k: i % 6, u: -i / N, on: true, z: 0, x: 0 }));
   const flash = s.many('ball', 24, 'blue', { r: 0.09, cast: false, opacity: 0.6 }); root.add(flash.mesh);
@@ -177,7 +188,7 @@ function colour(s) {
     root,
     start() { shape.material.color.copy(s.tone({ gold: 'gold', silver: 'zinc', lead: 'iron' }[p.metal])); },
     update(dt) {
-      shape.material.color.lerp(s.tone({ gold: 'gold', silver: 'zinc', lead: 'iron' }[p.metal]), Math.min(1, dt * 5));
+      shape.material.color.lerp(s.tone({ gold: 'gold', silver: 'zinc', lead: 'iron' }[p.metal]), Math.min(1, dt * 5)); shape.material.roughness = SHINE[p.metal][0]; if (!s.low) shape.material.metalness = SHINE[p.metal][1];
       list.forEach((o, i) => {
         const was = o.u; o.u += dt * 0.32;
         if (o.u > 1) { if (o.on) seen[o.k] += 1; o.u -= 1; o.on = true; o.x = rand.range(-0.55, 0.55); o.z = rand.range(-0.45, 0.45); }
@@ -221,7 +232,8 @@ function floor(s) {
   const arrows = [0, 1, 2].map(() => { const x = s.arrow('good', { r: 0.055 }); box.add(x); return x; }), load = s.arrow('hot', { r: 0.075 }); box.add(load);
   // The everyday size next to it: a person, the boards, and lines that lead to the enlarged spot.
   const who = person(s, { h: 3.9, shirt: 'accent' }); who.position.set(-5.2, -0.42, 0); who.rotation.y = 0.5; root.add(who);
-  for (let i = 0; i < 3; i++) root.add(s.box(3, 0.2, 0.62, 'wood', { at: [-5.2, -0.52, -0.65 + i * 0.65], r: 0.03 }));
+  for (let i = 0; i < 5; i++) root.add(s.box(3.4, 0.14, 0.51, 'wood', { at: [-5.2 + (i % 2) * 0.05, -0.49, -1.04 + i * 0.52], r: 0.02, texSize: 1.9 + (i % 3) * 0.4 }));
+  for (const x of [-6.4, -5.2, -4.0]) root.add(s.box(0.2, 0.34, 2.55, 'darkwood', { at: [x, -0.73, 0] })); const under = s.ground(-0.9, { size: 4.6 }); under.position.x = -5.2; root.add(under);
   for (const y of [3.9, -2.2]) root.add(s.cyl(0.012, 1, 'faint', { seg: 6, cast: false }));
   const lines = root.children.slice(-2); const spot = new s.THREE.Vector3(-4.95, -0.32, 0.4);
   [[-1.9, 4], [-3.6, -1.9]].forEach(([x, y], i) => { const to = new s.THREE.Vector3(1.6 + x + 0.1, y + 0.2, 0.9), d = to.clone().sub(spot); lines[i].position.copy(spot).addScaledVector(d, 0.5); lines[i].scale.y = d.length(); lines[i].quaternion.setFromUnitVectors(new s.THREE.Vector3(0, 1, 0), d.normalize()); });

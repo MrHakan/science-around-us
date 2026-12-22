@@ -2,6 +2,7 @@
 // down and break, and an ocean basin where a jump of the seabed starts a tsunami.
 import { fmt, clamp } from '../kit.js';
 import { water, ship, sailboat, tower, person, house, tree } from '../sim/props.js';
+import { dress, dressLand } from '../sim/surfaces.js';
 
 const G = 9.81, TAU = Math.PI * 2;
 // [from m/s, name] of the Beaufort scale
@@ -85,9 +86,10 @@ export default {
 function open(s) {
   const { p } = s, root = s.add(s.group()), rand = s.rng(6);
   const W = 9, D = 5, DEEP = 3.2, MAIN = s.low ? 16 : 24, N = MAIN + (s.low ? 6 : 10), SHIP = 80;
-  const sea = water(s, { w: W, d: D, h: DEEP, nx: s.low ? 64 : 96, nz: s.low ? 18 : 28, opacity: 0.6 }); sea.position.x = 0.4; root.add(sea);
+  const NX = s.low ? 64 : 96, NZ = s.low ? 18 : 28, sea = water(s, { w: W, d: D, h: DEEP, nx: NX, nz: NZ, opacity: 0.6 }); sea.position.x = 0.4; root.add(sea);
   // A pier at sea level carries things of known size. M is metres per scene unit; it follows the waves.
-  root.add(s.box(1.5, DEEP + 0.03, D, 'sand', { at: [-4.87, -DEEP / 2 + 0.015, 0] }));
+  root.add(s.box(1.42, DEEP - 0.12, D - 0.06, '#a39a8b', { at: [-4.88, -DEEP / 2 - 0.06, 0], tex: 'stone', texSize: 1.3, r: 0 }), s.box(1.5, 0.16, D, 'concrete', { at: [-4.87, -0.05, 0], r: 0.03, texSize: 1.6 }), s.box(1.44, 0.3, D - 0.03, '#6f7a5c', { at: [-4.87, -0.34, 0], tex: 'stone', texSize: 0.9, r: 0 })); // a quay of stone with weed along the waterline
+  for (const z of [-2.05, -0.7, 0.3, 2.05]) root.add(s.lathe([[0.05, 0], [0.036, 0.03], [0.034, 0.08], [0.056, 0.1], [0.05, 0.125], [0, 0.13]], 'iron', { at: [-4.22, 0.03, z], seg: 20 })); for (let i = 0; i < 6; i++) root.add(s.box(1.5, 0.002, 0.012, '#8b867b', { at: [-4.87, 0.031, -2 + i * 0.8], cast: false }));
   const block = tower(s, { w: 0.5, h: 0.9, d: 0.5, name: 'stone', floors: 9 }), man = person(s, { h: 1, shirt: 'red' }); block.position.set(-4.8, 0.03, 0.9); man.position.set(-4.4, 0.03, 1.6); root.add(block, man);
   const boat = ship(s, { l: 1, hull: 'red' }), yacht = sailboat(s, { l: 1 }); root.add(boat, yacht);
   const dots = s.many('ball', 36, 'hot', { r: 0.055, cast: false }); root.add(dots.mesh);
@@ -96,12 +98,21 @@ function open(s) {
   const flecks = s.many('ball', 190, 'foam', { r: 0.055, cast: false, seg: 1 }), spots = Array.from({ length: 190 }, () => [rand.range(-W / 2, W / 2), rand.range(-D / 2, D / 2), rand.range(0.6, 1.3)]); root.add(flecks.mesh);
   const comp = Array.from({ length: N }, () => ({ f0: rand() * TAU, to: null }));
   const on = (f) => () => root.visible && f();
-  const flat = new s.THREE.Quaternion(); let horse = [0, 0, 1];
+  const flat = new s.THREE.Quaternion(); let horse = [0, 0, 1], high = 0.5, chief = 0;
   let st = seaState(20, 1000, 24), M = 24, time = 0, clock = 1, boost = 1, target = { x: 0.6, t: -99 }, pull = 0;
   const width = s.label('', on(() => [0.4, -DEEP - 0.02, D / 2]), { side: 'bottom', plain: true });
   s.label('28 m', on(() => block.visible && [-4.8, 0.03 + 28 / M, 0.9]), { side: 'top' }); s.label('wind', on(() => gusts[1].visible && [gusts[1].position.x, 1.55, -0.4]), { side: 'top', tone: 'cold' });
   // Sum of the wave trains at a point; also the shift of water at depth y (circles that shrink downwards).
   const eta = (x, z) => { let y = 0; for (const c of comp) { const f = c.k * (x + W / 2) + c.kz * z - c.w * time; y += c.A * Math.cos(f) + c.B * Math.sin(f); } y *= boost; return (y + (0.18 * y * Math.abs(y)) / (st.H * boost + 0.01) * (y > 0 ? 1 : 0.6)) / M; };
+  // The same sum on the whole net of the surface: sines of x and of z are worked out once each and then combined, which is twenty times faster.
+  const field = new Float32Array((NX + 1) * (NZ + 1)), CA = new Float32Array(N * (NX + 1)), SA = new Float32Array(N * (NX + 1)), sweep = () => {
+    comp.forEach((c, n) => { for (let i = 0; i <= NX; i++) { const a = (c.k * W * i) / NX - c.w * time; CA[n * (NX + 1) + i] = Math.cos(a); SA[n * (NX + 1) + i] = Math.sin(a); } });
+    for (let j = 0; j <= NZ; j++) {
+      const row = j * (NX + 1); for (let i = 0; i <= NX; i++) field[row + i] = 0;
+      comp.forEach((c, n) => { const b = c.kz * D * (j / NZ - 0.5), C = Math.cos(b), S = Math.sin(b), P = c.A * C + c.B * S, Q = c.B * C - c.A * S, o = n * (NX + 1); if (P || Q) for (let i = 0; i <= NX; i++) field[row + i] += CA[o + i] * P + SA[o + i] * Q; });
+      for (let i = 0; i <= NX; i++) { const y = field[row + i] * boost; field[row + i] = (y + (0.18 * y * Math.abs(y)) / (st.H * boost + 0.01) * (y > 0 ? 1 : 0.6)) / M; }
+    }
+  };
   const move = (x, y, z) => { let dx = 0, dy = 0; for (const c of comp) { const f = c.k * (x + W / 2) + c.kz * z - c.w * time, e = Math.exp(c.k * y); dx -= (c.A * Math.sin(f) - c.B * Math.cos(f)) * e; dy += (c.A * Math.cos(f) + c.B * Math.sin(f)) * e; } return [(dx * boost) / M, (dy * boost) / M]; };
   s.anchor('crest', on(() => { let best = [-9, 0]; for (let i = 0; i < 20; i++) { const x = -1 + i * 0.12, y = eta(x, 1.6); if (y > best[0]) best = [y, x]; } return [best[1] + 0.4, best[0] + 0.02, 1.6]; }));
   s.anchor('white', on(() => horse)); s.anchor('deep', on(() => [2.6, -DEEP * 0.75, D / 2])); s.anchor('tower', on(() => (block.visible ? [-4.8, 0.03 + 20 / M, 1.15] : [-4.4, 0.3, 1.6]))); s.anchor('wind', on(() => [gusts[2].position.x, 1.5, 0.4]));
@@ -133,18 +144,21 @@ function open(s) {
     update(dt, t) {
       time += dt * (M > 16 ? 1.6 : 1); // large waves are shown a little faster than life
       if (pull > 0) { pull -= dt / 1.6; for (const c of comp) if (c.to) { const k = Math.min(1, dt * 2.2); c.A += (c.to[0] - c.A) * k; c.B += (c.to[1] - c.B) * k; } }
-      sea.set(eta);
+      else if (target.t > 0 && time > target.t + 14) for (const c of comp) { const k = Math.min(1, dt * 0.35); c.A += (c.a - c.A) * k; c.B += (c.b - c.B) * k; } // some time after the rogue wave the sea is as rough as before
+      sweep(); sea.set((x, z) => field[Math.round((z / D + 0.5) * NZ) * (NX + 1) + Math.round((x / W + 0.5) * NX)]);
       const float = (o, x, z, half) => { const a = eta(x - half, z), b = eta(x + half, z), [dx] = move(x, 0, z); o.position.set(x + 0.4 + dx, (a + b + eta(x, z)) / 3, z); o.rotation.z = Math.atan2(b - a, 2 * half) * 0.9; o.rotation.x = Math.atan2(eta(x, z - 0.2) - eta(x, z + 0.2), 0.4) * 0.5; };
       float(boat, 2, 0.2, (SHIP / 2 / M) * 0.7); float(yacht, 0.7, 0.4, (5 / M) * 0.8);
       // White horses: crests that spill once the wind is a fresh breeze or more.
       const white = clamp((p.wind - 6) / 14, 0, 1) * (p.clean ? 0 : 1);
-      let peak = 0;
+      let tall = 0.05, best = -1, top0 = -9, now = -9; const lim = Math.min(0.18, 0.55 * high), span = Math.min(0.167, 0.35 * high); // in a lull the highest crests there are still spill
       spots.forEach(([x, z, k], i) => {
-        const y = eta(x, z), top = (y * M) / st.H, q = k * clamp((top - 0.18) * 6, 0, 1);
-        if (white > 0 && i / 190 < white && q > 0) flecks.turn(i, x + 0.4, y + 0.01, z, [q * 0.8, 0.35, q * 1.8], flat); else flecks.hide(i);
-        if (q * white > peak && z > 0.3) { peak = q * white; horse = [x + 0.4, y + 0.02, z]; }
+        const y = eta(x, z), top = (y * M) / st.H, lead = i === chief || Math.hypot(x - spots[chief][0], (z - spots[chief][1]) * 0.6) < 0.3, q = k * Math.max(lead && top > 0 ? 0.6 : 0, clamp((top - lim) / span, 0, 1)); tall = Math.max(tall, top);
+        if (white > 0 && (lead || i / 190 < white) && q > 0) flecks.turn(i, x + 0.4, y + 0.01, z, [q * 0.8, 0.35, q * 1.8], flat); else flecks.hide(i);
+        if (i === chief) { now = top; horse = [x + 0.4, y + 0.02, z]; }
+        if (z > 0.3 && Math.abs(x) < 3.2 && top > top0) { top0 = top; best = i; }
       });
-      flecks.done();
+      if (now < 0.05 || top0 > now + 0.15) chief = best; // the crest that the note points at
+      flecks.done(); high = tall;
       const spot = (i) => [[-2.4, -0.2, 2][i % 3], -0.12 - Math.floor(i / 3) * 0.26];
       for (let i = 0; i < 36; i++) { const [x, y] = spot(i), [dx, dy] = move(x, y, D / 2); dots.at(i, x + 0.4 + dx, y + dy, D / 2 + 0.03); } dots.done();
       rings.forEach((r, i) => { const [x, y] = spot(i), R = (st.H / 2 / M) * boost * Math.exp(comp[0].k * y); r.visible = p.clean && R > 0.012; r.position.set(x + 0.4, y, D / 2 + 0.02); r.scale.set(R, R, 1); });
@@ -161,12 +175,17 @@ function beach(s) {
   const { p, THREE } = s, root = s.add(s.group());
   const V = 3, DEEP = 7, X0 = -5, SHORE = 2.7, NX = s.low ? 120 : 200, NZ = 12, D = 4.4; // V: metres per unit upwards
   const bed = (x) => (((x - SHORE) / (SHORE - X0)) * DEEP) / V; // sand height in units
-  root.add(s.extrude([[X0, -2.75], [5, -2.75], [5, bed(5)], [X0, bed(X0)]], D, 'sand'));
-  for (const [x, z, h] of [[4.75, -1.5, 1.1], [4.5, 1.7, 0.9]]) root.add(s.add(tree(s, { h, seed: z }), x, bed(x) - 0.03, z));
+  // Sea floor and beach: ripples under the water, a dune with grass behind the dry sand.
+  const wild = noise(s.rng(7)), dune = (x, z) => bed(x) + 0.42 * clamp((x - 3.9) * 1.1, 0, 1) ** 1.6 * (0.55 + 0.9 * wild(z * 0.8, 3, 2)) + 0.035 * clamp((x - 2.9) * 2, 0, 1) * (wild(x * 3, z * 3, 3) - 0.5) + (x < SHORE - 0.4 ? 0.016 * Math.sin(x * 17 + 2 * wild(x, z * 0.8)) : 0);
+  const shore = landscape(s, { w: 10, d: D, nx: s.low ? 120 : 240, nz: s.low ? 36 : 70, base: -2.75, tex: 'sand', size: 1.6, grounds: [['sand', 1.1, 0.7, 'sand'], ['sand', 1.1, 0.6, '#c2a877'], ['grass', 0.8, 0.9, '#94a35f']], layers: [[(x, z) => 0.16 + 0.05 * wild(x, z), '#dcc592'], [(x, z) => 0.5 + 0.12 * wild(x * 0.6, z), '#cbb07c'], [(x, z) => 0.85 + 0.2 * wild(x * 0.5 + 4, z), '#b5976a'], [9, '#a08a6c']] });
+  shore.set(dune, (x, z) => { const wetness = clamp((SHORE + 0.35 - x) * 2.2, 0, 1), g = clamp((x - 4.05 + 0.9 * (wild(x * 2, z * 2, 3) - 0.5)) * 2.4, 0, 1); return [(1 - wetness) * (1 - g), wetness, g]; }); root.add(shore);
+  { const blades = s.many(new THREE.ConeGeometry(0.012, 1, 4).translate(0, 0.5, 0), 190, '#8ea35c', { rough: 0.9 }), r2 = s.rng(3), q0 = new THREE.Quaternion(), e0 = new THREE.Euler(); root.add(blades.mesh); for (let i = 0; i < 190; i++) { const c = i % 14, x = 4.2 + 0.75 * ((c * 0.618) % 1) + r2.gauss() * 0.05, z = clamp(-2 + 4 * ((c * 0.377) % 1) + r2.gauss() * 0.06, -2.15, 2.15); blades.turn(i, Math.min(4.96, x), dune(Math.min(4.96, x), z) - 0.02, z, [1, r2.range(0.16, 0.36), 1], q0.setFromEuler(e0.set(r2.gauss() * 0.28, 0, r2.gauss() * 0.28))); } blades.done(); }
+  { const towel = s.group(s.box(0.62, 0.012, 0.3, 'physics', { tex: 'fabric', texSize: 0.2 }), s.box(0.1, 0.013, 0.301, 'white', { at: [0.2, 0.001, 0], tex: 'fabric', texSize: 0.2 }), s.box(0.1, 0.013, 0.301, 'white', { at: [-0.2, 0.001, 0], tex: 'fabric', texSize: 0.2 })), pole = s.group(s.cyl(0.013, 0.95, 'white', { at: [0, 0.45, 0] })), N8 = 8; towel.position.set(3.78, dune(3.78, -0.75) + 0.02, -0.75); towel.rotation.set(0, 0.25, 0.09); for (let i = 0; i < N8; i++) pole.add(s.mesh(new THREE.SphereGeometry(0.62, 6, 10, (i / N8) * 6.2832, 6.2832 / N8, 0, 0.92).scale(1, 0.75, 1), i % 2 ? 'white' : 'red', { side: 'double', rough: 0.9, at: [0, 0.46, 0] })); pole.position.set(3.95, dune(3.95, -0.95), -0.95); pole.rotation.z = 0.16; root.add(towel, pole); }
+  for (const [x, z, h] of [[4.75, -1.75, 1.1], [4.6, 1.75, 0.9]]) root.add(s.add(tree(s, { h, seed: z, kind: 'pine' }), x, dune(x, z) - 0.03, z));
   const man = person(s, { h: 0.6, shirt: 'orange' }); man.position.set(4.1, bed(4.1), 0.9); man.rotation.y = -1.7; root.add(man);
   const top = s.surface(NX, NZ, 1, 1, 'water', { paint: true, opacity: 0.88, rough: 0.25, cast: false }); root.add(top);
   const wall = strip(s, NX, 'water', { plain: true, opacity: 0.5 }); root.add(wall.mesh);
-  const foam = s.many('ball', 260, 'foam', { r: 0.075, cast: false, seg: 1 }), dots = s.many('ball', 60, 'hot', { r: 0.045, cast: false }); root.add(foam.mesh, dots.mesh);
+  const FOAM = s.low ? 420 : 900, foam = mist(s, FOAM, '#ffffff', '#b9d3da'), dots = s.many('ball', 60, 'hot', { r: 0.045, cast: false }); root.add(foam.mesh, dots.mesh);
   const c1 = s.arrow('accent', { r: 0.045 }), c2 = s.arrow('accent', { r: 0.045 }); root.add(c1, c2);
   const on = (f) => () => root.visible && f();
   let xb = 1, scale = 40, time = 0, clock = 1, lean = 0, crestX = 1, kind = '';
@@ -206,12 +225,12 @@ function beach(s) {
         g.setXYZ(m, X, y, z);
         const f = w.b ? clamp(w.s * 1.6 - 0.25, 0, 1) : clamp((w.dx || 0) * 1.4, 0, 0.7);
         (x > SHORE ? mix.copy(pale).lerp(white, 0.55) : mix.copy(wet).lerp(pale, clamp(1 + bed(x) / 1.6, 0, 0.8) * 0.6).lerp(white, f)).toArray(col.array, m * 3);
-        if (j === NZ) { wall.set(i, X, Math.max(y, bed(X)), Math.min(y, bed(x)), z + 0.004, x); if (w.s && x > xb - 1.5 && x < xb + 1.5 && w.y > best) { best = w.y; crestX = x; } }
+        if (j === NZ) { wall.set(i, X, Math.max(y, bed(X)), bed(x), z + 0.004, x); if (w.s && x > xb - 1.5 && x < xb + 1.5 && w.y > best) { best = w.y; crestX = x; } }
       }
       g.needsUpdate = col.needsUpdate = true; wall.done(); top.geometry.computeVertexNormals();
-      for (let i = 0; i < 260; i++) {
+      for (let i = 0; i < FOAM; i++) {
         const x = xb + 0.1 + ((i * 0.618) % 1) * (SHORE - xb), z = -D / 2 + ((i * 0.377) % 1) * D, w = wave(x, z);
-        if (w.s > 0.35) foam.at(i, x + w.dx + 0.08 * Math.sin(i), w.y + 0.02 + 0.03 * Math.sin(t * 5 + i), z, clamp((w.s - 0.35) * 2, 0, 1) * (0.7 + (i % 5) * 0.14)); else foam.hide(i);
+        if (w.s > 0.35) foam.at(i, x + w.dx + 0.08 * Math.sin(i), w.y + 0.015 + 0.03 * Math.sin(t * 5 + i), z, clamp((w.s - 0.35) * 2, 0, 1) * (0.15 + (i % 5) * 0.035), 0.82, 0.9); else foam.hide(i);
       }
       foam.done();
       for (let i = 0; i < 60; i++) {
@@ -242,10 +261,10 @@ function tsunami(s) {
   let lift = 0;
   const jump = (x) => (x < FX ? 0 : Math.exp(-(((x - FX - 0.55) / 0.62) ** 2)));
   const bed = (x) => floor(x) + lift * 0.42 * jump(x) + (x < FX ? -0.12 * ease(1 - (FX - x) / 0.6) : 0);
-  const land = s.surface(200, 6, 10, D, 'sand', { paint: true, rough: 0.95 }); root.add(land);
+  const wild = noise(s.rng(9)), land = s.surface(200, 40, 10, D, 'sand', { paint: true, rough: 0.95 }); root.add(land); if (!s.low) { land.material = land.material.clone(); dressLand(land.material, [{ tex: 'rock', size: 1.4, bump: 1, where: (y, up, T) => T.float(1).sub(T.smoothstep(-1.4, -0.7, y)) }, { tex: 'sand', size: 1, bump: 0.6, where: (y, up, T) => T.smoothstep(-1.4, -0.7, y).mul(T.float(1).sub(T.smoothstep(0.04, 0.16, y))) }, { tex: 'grass', size: 0.7, bump: 0.9, where: (y, up, T) => T.smoothstep(0.04, 0.16, y) }]); }
   const face = strip(s, 200, 'rock'); root.add(face.mesh, s.box(0.02, 4, D, 'rock', { at: [5, -1.3, 0] }));
   const crack = s.rope(6, 'lava', { r: 0.03, cast: false }); root.add(crack.bodies.mesh, crack.joints.mesh);
-  const homes = [[4.45, 0.9, 'white'], [4.72, 0.1, 'sand'], [4.5, -0.9, 'white']].map(([x, z, wall]) => { const o = house(s, { w: 0.34, h: 0.24, d: 0.28, wall }); o.position.set(x, bed(x) - 0.02, z); o.rotation.y = -Math.PI / 2; root.add(o); return o; });
+  const homes = [[4.45, 0.9, 'white'], [4.72, 0.1, 'sand'], [4.5, -0.9, 'white']].map(([x, z, wall]) => { const o = house(s, { w: 0.34, h: 0.24, d: 0.28, wall }); o.position.set(x, bed(x) - 0.02, z); o.rotation.y = -Math.PI / 2; root.add(o); return o; }); for (const [x, z, h] of [[4.8, 1.35, 0.4], [4.85, 0.6, 0.34], [4.88, -0.4, 0.42], [4.75, -1.4, 0.36], [4.35, 0.4, 0.26], [4.4, -0.35, 0.28]]) { const o = tree(s, { h, seed: x * 9 + z }); o.position.set(x, bed(x) - 0.02, z); root.add(o); }
   const vessel = ship(s, { l: 0.75, hull: 'red' }); root.add(vessel);
   const dots = s.many('ball', 90, 'hot', { r: 0.045, cast: false }); root.add(dots.mesh);
   const up = s.arrow('lava', { r: 0.07 }); root.add(up);
@@ -257,7 +276,7 @@ function tsunami(s) {
   s.anchor('fault', on(() => [FX + 0.5, bed(FX + 0.5) + 0.05, D / 2])); s.anchor('wave', on(() => [top.x, top.y / UP + 0.02, D / 2])); s.anchor('bottom', on(() => [clamp(top.x, -2.4, 1), -2.2, D / 2])); s.anchor('town', on(() => homes[0].position));
   const sand = s.tone('sand'), rock = s.tone('rock'), green = s.tone('grass'), mix = new THREE.Color();
   const paintBed = () => {
-    land.set(bed, (x, z, y) => (x > COAST + 0.3 ? green : mix.copy(rock).lerp(sand, clamp((y + 2.4) / 2, 0.15, 1))));
+    land.set((x, z) => bed(x) + (x > COAST + 0.2 ? 0.07 * (wild(x * 2.5, z * 2, 2) - 0.5) * clamp((D / 2 - Math.abs(z)) * 5, 0, 1) : 0.06 * (wild(x * 1.6, z * 1.6, 3) - 0.5) * clamp((-1.2 - bed(x)) * 2, 0, 1) * clamp((D / 2 - Math.abs(z)) * 5, 0, 1)), (x, z, y) => (x > COAST + 0.25 + 0.1 * (wild(z * 2, 4) - 0.5) ? green : mix.copy(rock).lerp(sand, clamp((y + 2.4) / 2, 0.15, 1))));
     for (let i = 0; i <= 200; i++) { const x = X0 + i * 0.05; face.set(i, x, bed(x), -3.3, D / 2); } face.done();
     crack.set([[FX - 0.05, bed(FX) + 0.02, D / 2 + 0.02], [FX + 0.5, -2.85, D / 2 + 0.02], [FX + 1.2, -3.05, D / 2 + 0.02], [FX + 2.1, -3.2, D / 2 + 0.02]]);
   };
@@ -292,6 +311,65 @@ function tsunami(s) {
       s.read('a', started ? `${fmt(time / 60, 0)} minutes after the quake` : 'Press “Shake the seabed”'); s.read('b', started ? `${fmt(top.y, 1)} m` : '–'); s.read('c', started ? 'About 60 km out at sea' : '–'); s.read('d', `${fmt(v * 3.6, 0)} km/h`);
     },
   };
+}
+
+/** Smooth hills from a table of random numbers, 0…1; rough adds smaller and smaller ones, sharp turns the hollows into crests. */
+function noise(rand) {
+  const G = Array.from({ length: 1024 }, () => rand()), q = (a, b) => G[((a & 31) << 5) + (b & 31)];
+  const one = (x, y) => { const i = Math.floor(x), j = Math.floor(y), u = x - i, v = y - j, a = u * u * (3 - 2 * u), b = v * v * (3 - 2 * v); return (q(i, j) * (1 - a) + q(i + 1, j) * a) * (1 - b) + (q(i, j + 1) * (1 - a) + q(i + 1, j + 1) * a) * b; };
+  return (x, y, rough = 1, sharp = false) => { let h = 0, k = 0.5, all = 0; for (let i = 0; i < rough; i++) { const v = one(x + i * 7.3, y - i * 3.1); h += k * (sharp ? 1 - Math.abs(2 * v - 1) : v); all += k; k *= 0.5; [x, y] = [x * 1.62 + y * 1.18, y * 1.62 - x * 1.18]; } return h / all; };
+}
+
+/**
+ * Land cut out as a block of w × d: a skin with several grounds over cut faces that show the layers below.
+ * grounds: up to four [scan, size of a tile, relief, colour]; layers: [[lower edge below the skin, colour], …] from the top down.
+ * .set((x, z) => height, (x, z, height, level) => [weight of each ground])
+ */
+function landscape(s, { w, d, nx, nz, base = 0, grounds, layers, tex = 'rock', size = 1.6 }) {
+  const { THREE } = s, g = s.group(), top = s.surface(nx, nz, w, d, 'white', { paint: true, rough: 0.96 }), { position: P, normal: N, color: C } = top.geometry.attributes, K = new THREE.BufferAttribute(new Float32Array(P.count * 4), 4), hue = grounds.map((q) => s.tone(q[3])), L = layers.length;
+  top.geometry.setAttribute('kinds', K); top.material = top.material.clone(); top.material.side = THREE.FrontSide; g.add(top);
+  const rock = new THREE.MeshStandardNodeMaterial({ color: '#ffffff', vertexColors: true, roughness: 0.96 });
+  if (!s.low) { dressLand(top.material, grounds.map(([scan, tile, bump], i) => ({ tex: scan, size: tile, bump, where: (y, up, T) => T.attribute('kinds', 'vec4')['xyzw'[i]] }))); dress(rock, { tex, size, bump: 0.9, shade: 0.8 }); }
+  const walls = [[nx, 0, 1], [nz, 1, 0], [nx, 0, -1], [nz, -1, 0]].map(([n, ax, az]) => {
+    const m = n + 1, p = new Float32Array(m * L * 6), q = new Float32Array(m * L * 6), c = new Float32Array(m * L * 6), idx = [];
+    layers.forEach(([, colour], k) => { const t = s.tone(colour); for (let i = 0; i < m; i++) for (const e of [0, 1]) { const o = ((k * m + i) * 2 + e) * 3, u = i / n - 0.5; p[o] = ax ? (ax * w) / 2 : az * u * w; p[o + 2] = az ? (az * d) / 2 : -ax * u * d; q[o] = ax; q[o + 2] = az; t.toArray(c, o); if (!e && i < n) { const a = (k * m + i) * 2; idx.push(a, a + 2, a + 3, a, a + 3, a + 1); } } });
+    const b = new THREE.BufferGeometry(); b.setAttribute('position', new THREE.BufferAttribute(p, 3)); b.setAttribute('normal', new THREE.BufferAttribute(q, 3)); b.setAttribute('color', new THREE.BufferAttribute(c, 3)); b.setIndex(idx);
+    const o = new THREE.Mesh(b, rock); o.castShadow = o.receiveShadow = true; o.frustumCulled = false; g.add(o); return { m, p, b };
+  });
+  g.set = (height, kinds) => {
+    top.set(height);
+    for (let i = 0; i < P.count; i++) { const k = kinds(P.getX(i), P.getZ(i), P.getY(i), N.getY(i)); let r = 0, a = 0, b = 0, all = 1e-4; for (let j = 0; j < hue.length; j++) { const v = Math.max(0, k[j] || 0); K.array[i * 4 + j] = v; r += v * hue[j].r; a += v * hue[j].g; b += v * hue[j].b; all += v; } C.setXYZ(i, r / all, a / all, b / all); }
+    K.needsUpdate = C.needsUpdate = true;
+    for (const { m, p, b } of walls) { for (let i = 0; i < m; i++) { const x = p[i * 6], z = p[i * 6 + 2], h = height(x, z); let hi = h; layers.forEach(([deep], k) => { const lo = k === L - 1 ? base : Math.min(hi, Math.max(base, h - (typeof deep === 'function' ? deep(x, z) : deep))), o = (k * m + i) * 6; p[o + 1] = lo; p[o + 4] = hi; hi = lo; }); } b.attributes.position.needsUpdate = true; }
+    return g;
+  };
+  return g;
+}
+let heads = null;
+/** Picture of four puffs of cloud, each a heap of small balls: red = light that falls on it, alpha = how thick it is. */
+function puffPicture(THREE) {
+  if (heads) return heads;
+  const S = 128, W = S * 2, data = new Uint8Array(W * W * 4); let n = 3; const dice = () => { n += 1; const q = Math.sin(n * 78.233) * 43758.5453; return q - Math.floor(q); };
+  for (let v = 0; v < 4; v++) {
+    const balls = [[0, 0, 0.44]]; for (let i = 0; i < 46; i++) { const a = dice() * 6.283, r = 0.6 * Math.sqrt(dice()), k = 0.12 + 0.17 * dice() * (1.1 - r); balls.push([Math.cos(a) * r, Math.sin(a) * r * 0.9, k]); }
+    const H = new Float32Array(S * S); for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) { const X = (x / S) * 2 - 1, Y = (y / S) * 2 - 1; let h = 0; for (const [a, b, r] of balls) { const q = r * r - (X - a) ** 2 - (Y - b) ** 2; if (q > 0) h = Math.max(h, Math.sqrt(q) + 0.55 * Math.sqrt(Math.max(0, 0.75 - a * a - b * b)) - 0.2); } H[y * S + x] = h; }
+    const at = (x, y) => H[clamp(y, 0, S - 1) * S + clamp(x, 0, S - 1)];
+    for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+      const gx = (at(x - 3, y) - at(x + 3, y)) * 4.2, gy = (at(x, y - 3) - at(x, y + 3)) * 4.2, l = 1 / Math.sqrt(gx * gx + gy * gy + 1), light = clamp(0.3 + 0.62 * (-0.42 * gx + 0.72 * gy + 0.55) * l, 0, 1);
+      let a = 0; for (let j = -4; j <= 4; j += 2) for (let i = -4; i <= 4; i += 2) a += at(x + i, y + j); a = clamp((a / 25) * 2.1, 0, 1); const r = Math.hypot((x / S) * 2 - 1, (y / S) * 2 - 1), o = (((v >> 1) * S + y) * W + (v & 1) * S + x) * 4;
+      data[o] = data[o + 1] = data[o + 2] = light * 255; data[o + 3] = 255 * a * clamp((0.98 - r) * 2.4, 0, 1);
+    }
+  }
+  heads = new THREE.DataTexture(data, W, W, THREE.RGBAFormat); heads.minFilter = heads.magFilter = THREE.LinearFilter; heads.needsUpdate = true; return heads;
+}
+/** Soft cloud out of n puffs that face the reader; the first is drawn first. .at(i, x, y, z, size, light 0…1, thickness), then .done(). */
+function mist(s, n, bright = 'white', dim = '#8fa3b5') {
+  const { THREE } = s, T = THREE.TSL, make = (k) => { const b = new THREE.InstancedBufferAttribute(new Float32Array(n * k), k); b.setUsage(THREE.DynamicDrawUsage); return b; }, at = make(4), look = make(4), a = T.instancedDynamicBufferAttribute(at), c = T.instancedDynamicBufferAttribute(look).toVarying();
+  const m = new THREE.SpriteNodeMaterial({ transparent: true, depthWrite: false }), q = T.texture(puffPicture(THREE), T.uv().mul(0.498).add(0.001).add(c.zw)), hi = s.tone(bright), lo = s.tone(dim);
+  m.positionNode = a.xyz; m.scaleNode = a.w; m.colorNode = T.mix(T.vec3(lo.r, lo.g, lo.b), T.vec3(hi.r, hi.g, hi.b), T.clamp(q.r.mul(0.75).add(c.x).sub(0.3), 0, 1)); m.opacityNode = q.a.mul(c.y);
+  const mesh = new THREE.Sprite(m), A = at.array, L = look.array; mesh.count = n; mesh.frustumCulled = false; mesh.renderOrder = 2;
+  for (let i = 0; i < n; i++) { L[i * 4 + 2] = (i & 1) * 0.5; L[i * 4 + 3] = ((i >> 1) & 1) * 0.5; }
+  return { mesh, at(i, x, y, z, k, light = 0.7, thick = 1) { const j = i * 4; A[j] = x; A[j + 1] = y; A[j + 2] = z; A[j + 3] = k; L[j] = light; L[j + 1] = thick; }, hide(i) { A[i * 4 + 3] = 0; L[i * 4 + 1] = 0; }, done() { at.needsUpdate = look.needsUpdate = true; } };
 }
 
 /** Upright wall of n cells facing +z whose upper and lower edge can move: .set(i, x, top, bottom, z, x at the bottom), .done(). */

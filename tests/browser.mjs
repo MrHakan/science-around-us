@@ -142,7 +142,7 @@ async function pages() {
   assert.ok(await page.evaluate(() => window.__noReload === true), 'clicking a link reloaded the page');
   await page.goto(`${base}#/atoms`);
   await page.waitForFunction(() => location.pathname.endsWith('/atoms/') && document.querySelector('.topic-head h1'));
-  for (const route of ['physics', 'chemistry', 'biology', 'earth', 'questions', 'about', 'sources']) {
+  for (const route of ['physics', 'chemistry', 'biology', 'earth', 'questions', 'textbooks', 'about', 'sources']) {
     page.where = route;
     await page.goto(`${base}${route}/`);
     await page.waitForSelector('main h1');
@@ -153,6 +153,13 @@ async function pages() {
   await page.waitForSelector('.src-list details');
   assert.ok(await page.locator('.src-list a').count() > 100, 'sources page lists the references');
 
+  page.where = 'textbooks';
+  await visit(page, 'textbooks');
+  await page.waitForSelector('.units li'); // the map of the books is loaded on its own
+  const chapters = await page.locator('.units li').count();
+  await page.locator('#b-filter').fill('hucre');
+  const found = await page.locator('.units li').count();
+  assert.ok(chapters > 150 && found > 0 && found < chapters, 'the textbook filter works, also without Turkish letters');
   page.where = 'question list';
   await visit(page, 'questions');
   assert.equal(await page.locator('.q-cards li').count(), QUESTIONS.length, 'every question is listed');

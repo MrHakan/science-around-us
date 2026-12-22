@@ -10,22 +10,23 @@
 // tests/serve.mjs renders the same pages on the fly, so local previews match what is deployed.
 import { readFile, writeFile, mkdir, rm, cp } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { FIELDS, TOPICS, topicById, topicsIn } from '../js/topics.js';
+import { FIELDS, TOPICS, topicById, topicsIn, groupsIn } from '../js/topics.js';
 import { QUESTIONS } from '../js/questions.js';
 import { SOURCES } from '../js/sources.js';
+import { TEXTBOOKS } from '../js/textbooks.js';
 
 export const SITE_URL = 'https://mrhakan.github.io/science-around-us/';
 const BASE = new URL(SITE_URL).pathname; // '/science-around-us/'
 const repo = new URL('../', import.meta.url);
 const OG_IMAGE = `${SITE_URL}og.png`;
 /** Files and folders that make up the deployed site. */
-export const SITE_FILES = ['index.html', 'favicon.svg', 'og.png', 'css', 'js'];
+export const SITE_FILES = ['index.html', 'favicon.svg', 'og.png', 'css', 'js', 'assets'];
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const strip = (html) => String(html).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 
 /** Every address of the site, as routes ('' is the home page). */
-export const ROUTES = ['', ...Object.keys(FIELDS), 'questions', 'sources', 'about', ...TOPICS.map((t) => t.id), ...QUESTIONS.map((q) => `questions/${q.slug}`)];
+export const ROUTES = ['', ...Object.keys(FIELDS), 'questions', 'textbooks', 'sources', 'about', ...TOPICS.map((t) => t.id), ...QUESTIONS.map((q) => `questions/${q.slug}`)];
 
 const loadModule = async (id, dir = 'topics') => (await import(new URL(`js/${dir}/${id}.js`, repo).href)).default;
 const sourceItem = (s) => `<li><a href="${esc(s.url)}">${esc(s.title)}</a>${s.by || s.year ? ` — ${esc([s.by, s.year && `(${s.year})`].filter(Boolean).join(' '))}` : ''}</li>`;
@@ -53,7 +54,7 @@ async function content(route, up) {
       title: `${f.name} — Around Us`,
       description: `${f.blurb} ${list.length} ideas, each with a plain explanation and a 3D lab.`,
       body: `<div class="page"><h1>${esc(f.name)}</h1><p>${esc(f.blurb)}</p>
-        <ol>${list.map((t) => `<li><a href="${link(up, t.id)}">${esc(t.title)}</a> — ${esc(t.short)}</li>`).join('')}</ol></div>`,
+        ${groupsIn(route).map((g) => `<h2>${esc(g.title)}</h2><ul>${g.topics.map((t) => `<li><a href="${link(up, t.id)}">${esc(t.title)}</a> — ${esc(t.short)}</li>`).join('')}</ul>`).join('')}</div>`,
     };
   }
   if (route === 'questions') {
@@ -95,11 +96,18 @@ async function content(route, up) {
       body: `<div class="page"><h1>Sources</h1>${TOPICS.filter((x) => SOURCES[x.id]).map((x) => `<h2><a href="${link(up, x.id)}">${esc(x.title)}</a></h2><ul>${SOURCES[x.id].map(sourceItem).join('')}</ul>`).join('')}</div>`,
     };
   }
+  if (route === 'textbooks') {
+    return {
+      title: 'Textbooks: find your chapter — Around Us',
+      description: 'From a chapter of a school science book to the 3D models that show it: OpenStax physics, chemistry, biology, anatomy and astronomy, and the MEB programmes for fen bilimleri, fizik, kimya, biyoloji and coğrafya.',
+      body: `<div class="page"><h1>Find your chapter</h1>${TEXTBOOKS.map((b) => `<h2 lang="${b.lang || 'en'}">${esc(b.title)} (${esc(b.by)})</h2><ul>${b.units.map(([unit, ideas]) => `<li><strong lang="${b.lang || 'en'}">${esc(unit)}</strong>: ${ideas.split(' ').map((id) => `<a href="${link(up, id)}">${esc(topicById(id).title)}</a>`).join(', ')}</li>`).join('')}</ul>`).join('')}</div>`,
+    };
+  }
   if (route === 'about') {
     return {
       title: 'About — Around Us',
       description: 'How the ideas on Around Us were chosen, how the questions and 3D models work, where the facts come from, and how to use it all with a keyboard.',
-      body: '<div class="page"><h1>How the topics were chosen</h1><p>The list is the smallest set of ideas that, together, explain most of what an ordinary day puts in front of you. It was chosen by comparing the major attempts to name science’s core ideas.</p></div>',
+      body: '<div class="page"><h1>How the topics were chosen</h1><p>The core of the list is a small set of ideas that, together, explain most of what an ordinary day puts in front of you. It was chosen by comparing the major attempts to name science’s core ideas.</p></div>',
     };
   }
   if (topic) {

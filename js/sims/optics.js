@@ -2,7 +2,7 @@
 // glass with the place where the eye sees it, a beam with its wave fronts crossing a surface, one raindrop,
 // a whole rainbow of falling drops, a mirror, and a lens.
 import { fmt, clamp } from '../kit.js';
-import { person, vessel, flame } from '../sim/props.js';
+import { cloud, flame, organ, person, table, tree, vessel } from '../sim/props.js';
 
 const RAD = Math.PI / 180;
 const N = { air: 1, water: 1.333, glass: 1.5, oil: 1.47 };
@@ -66,7 +66,7 @@ export default {
     const redo = (m) => () => { if (p.mode === m) scenes[m].refresh(); };
     return {
       on: {
-        mode(v) { for (const [k, m] of Object.entries(scenes)) m.root.visible = k === v; ground.position.y = { straw: -0.02, bend: -2.6, drop: -3.4, bow: -0.02, mirror: -0.02, lens: -2.3 }[v]; scenes[v].refresh(); },
+        mode(v) { for (const [k, m] of Object.entries(scenes)) m.root.visible = k === v; ground.position.y = { straw: -0.22, bend: -2.6, drop: -3.4, bow: -0.12, mirror: -0.12, lens: -2.42 }[v]; scenes[v].refresh(); },
         fill: redo('straw'), real: redo('straw'), way: redo('bend'), angle: redo('bend'), hit: redo('drop'), crowd: redo('drop'), sun: redo('bow'), cone: redo('bow'), hold: redo('mirror'), twin: redo('mirror'), axes: redo('mirror'), dist: redo('lens'),
       },
       update(dt, t) { scenes[p.mode].update(dt, t); },
@@ -93,18 +93,20 @@ function ray(s, root, name, max = 6, r = 0.028, beads = 3) {
     },
   };
 }
-/** An eye looking along +z of its own frame. */
-const eyeball = (s, r) => s.group(s.ball(r, 'white'), s.ball(r * 0.62, 'blue', { at: [0, 0, r * 0.47] }), s.ball(r * 0.36, 'black', { at: [0, 0, r * 0.78] }));
+/** An eye (from a scan) looking along +z of its own frame. */
+const eyeball = (s, r) => { const e = organ(s, 'eye', { size: r * 2.4, parts: { ciliaryBody: false, zonules: false, choroid: false, retina: false, macula: false, opticDisc: false, vitreous: false } }); e.position.z = -0.32 * r; return s.group(e); }; // the ball itself in the middle, its nerve behind
 
 // ---------- 1. the straw ----------
 
 function straw(s) {
   const { p, THREE } = s, root = s.add(s.group()), S = 2.35, E = new THREE.Vector3(-2.4, 5.3, 4.7);
-  const glass = vessel(s, { kind: 'glass', r: 1.5, h: 3, level: S / 3 }); root.add(glass);
+  const glass = vessel(s, { kind: 'glass', r: 1.5, h: 3, level: S / 3 }); root.add(glass, table(s, { w: 8.4, d: 6.2, h: 0.2, y: 0 }));
   const low = new THREE.Vector3(1, 0.12, -0.25), high = new THREE.Vector3(-1.75, 4.55, 0.2), at = (u) => low.clone().lerp(high, u), us = (S - low.y) / (high.y - low.y);
   const rope = (name, r, o) => { const q = s.rope(16, name, { r, ...o }); root.add(q.bodies.mesh, q.joints.mesh); return q; };
   const above = rope('red', 0.085), under = rope('red', 0.085), ghost = rope('accent', 0.09, { cast: false });
-  above.set([at(us), high]);
+  // Red and white stripes run on from the upper to the lower part.
+  const striped = (q, a, b) => { const list = [a], n = 0.09; for (let k = Math.floor(a / n) + 1; k * n < b; k++) list.push(k * n); list.push(b); q.set(list.map(at)); for (let i = 0; i < 16; i++) { const tone = Math.floor((list[Math.min(i, list.length - 2)] + 1e-6) / n) % 2 ? 'white' : 'red'; q.bodies.tint(i, tone); } q.joints.show(0); };
+  striped(above, us, 1); root.add(s.cyl(0.062, 0.02, '#7a1f16', { at: at(1.0005).toArray(), cast: false }).rotateZ(Math.atan2(high.y - low.y, high.x - low.x) - Math.PI / 2));
   const eye = eyeball(s, 0.36); eye.position.copy(E); eye.lookAt(0, S, 0); root.add(eye);
   const rays = [0, 1].map(() => ray(s, root, 'warn', 3, 0.024)), trace = s.many('ball', 40, 'accent', { r: 0.03, cast: false }); root.add(trace.mesh);
   const look = (P) => { // where light from P leaves the surface towards the eye, and where P seems to be
@@ -120,7 +122,7 @@ function straw(s) {
     root,
     refresh() {
       const wet = p.fill !== 'air'; glass.liquid.visible = wet; glass.liquid.material.color.copy(s.tone(p.fill === 'oil' ? 'yellow' : 'water')); glass.liquid.material.opacity = 0.34;
-      under.set([low, at(us)]); under.show(p.real || !wet);
+      striped(under, 0, us); under.show(p.real || !wet);
       ghost.set(Array.from({ length: 15 }, (_, i) => look(at(us * (i / 14) * 0.999)).seen)); ghost.show(wet);
       tip = look(low); mid.copy(look(at(us * 0.35)).seen);
       rays[0].set([low, tip.out, E]); const q = look(at(us * 0.5)); rays[1].set([at(us * 0.5), q.out, E]); rays.forEach((k) => k.show(p.real)); eye.visible = trace.mesh.visible = p.real;
@@ -211,7 +213,11 @@ function drop(s) {
 function bow(s) {
   const { p, THREE } = s, root = s.add(s.group()), rand = s.rng(21), COUNT = s.low ? 2800 : 4800, H = 7;
   root.visible = false;
-  root.add(s.box(15.4, H + 0.6, 0.1, '#5a6873', { plain: true, at: [0, H / 2 + 0.3, -6] }), s.box(15.4, 0.1, 8.4, 'grass', { at: [0, -0.06, -1.9] }));
+  // A curtain of rain under dark clouds: dense in the middle, open at the sides. In front of it a meadow with far hills.
+  const veil = s.textured(new THREE.PlaneGeometry(17.5, H + 1.6), s.paint(256, 128, (ctx, w, h) => { const q = ctx.createLinearGradient(0, 0, 0, h); q.addColorStop(0, '#46535e'); q.addColorStop(0.75, '#5f6e79'); q.addColorStop(1, '#7c8a92'); ctx.fillStyle = q; ctx.fillRect(0, 0, w, h); ctx.globalCompositeOperation = 'destination-in'; const e = ctx.createLinearGradient(0, 0, w, 0); e.addColorStop(0, 'rgba(0,0,0,0)'); e.addColorStop(0.09, 'rgba(0,0,0,1)'); e.addColorStop(0.91, 'rgba(0,0,0,1)'); e.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = e; ctx.fillRect(0, 0, w, h); }), { plain: true }); veil.material.transparent = true; veil.position.set(0, (H + 1.6) / 2 - 0.1, -6.2); veil.renderOrder = -1; root.add(veil);
+  for (const [x, y, size, seed, tone] of [[-5.6, 7.9, 5.2, 1, '#7b8791'], [-1.7, 8.2, 6, 2, '#6c7882'], [2.6, 8.1, 5.8, 3, '#74808a'], [6.2, 7.8, 4.8, 4, '#838e97']]) { const g = cloud(s, { size, name: tone, seed }); g.position.set(x, y, -6); root.add(g); }
+  root.add(s.cyl(9.6, 0.1, 'grass', { at: [0, -0.06, -1.9], texSize: 2.2, seg: 96 })); for (const [x, w, h, tone] of [[-5.2, 4.6, 0.75, '#6f9455'], [0.6, 5.4, 0.5, '#7c9f60'], [5.6, 4.2, 0.85, '#6f9455']]) root.add(s.extrude([[-w / 2, 0], ...Array.from({ length: 21 }, (_, i) => { const u = i / 20; return [w * (u - 0.5), h * Math.sin(u * Math.PI) ** 1.3 + 0.02]; }), [w / 2, 0]], 0.25, tone, { at: [x, 0, -5.98], cast: false }));
+  for (const [x, z, h, seed] of [[-7.2, -4.6, 1.7, 1], [-6.3, -3.4, 1.35, 2], [7.4, -3.9, 1.6, 3], [6.7, -5.2, 1.2, 4]]) { const g = tree(s, { h, seed }); g.position.set(x, 0, z); root.add(g); }
   const who = person(s, { h: 1.7, shirt: 'orange' }); who.rotation.y = Math.PI; root.add(who);
   const eye = new THREE.Vector3(0, 1.56, 0), d = new THREE.Vector3(), v = new THREE.Vector3(), tint = new THREE.Color(), pale = new THREE.Color('#93a3ad'), inside = new THREE.Color('#b9c4cb');
   const cols = HUES.map(([c]) => new THREE.Color(c)), one = HUES.map(([, n]) => edge(n)), two = HUES.map(([, n]) => edge(n, 2));
@@ -260,7 +266,9 @@ function mirror(s) {
   };
   const here = figure(), there = figure(); there.scale.z = -1; root.add(here, there);
   const twin = person(s, { h: 1.9, shirt: 'teal' }); twin.joints.rFore.children[1].material = s.mat('accent'); twin.joints.rFore.children[1].scale.setScalar(1.7); const walk = s.group(twin); root.add(walk);
-  root.add(s.box(3.1, 2.5, 0.03, 'glass', { at: [0, 1.32, 0], opacity: 0.22, rough: 0.1 }), ...[[-1.58, 1.32, 0.08, 2.62], [1.58, 1.32, 0.08, 2.62]].map(([x, y, w, h]) => s.box(w, h, 0.1, 'wood', { at: [x, y, 0] })), ...[0.05, 2.6].map((y) => s.box(3.24, 0.08, 0.1, 'wood', { at: [0, y, 0] })));
+  // A standing mirror in a carved frame. The floor and the rug go on behind it, as everything does in a mirror.
+  root.add(s.box(5.2, 0.1, 5.6, 'planks', { at: [0, -0.06, 0] }), ...[-1, 1].map((k) => s.cyl(0.92, 0.015, 'teal', { at: [0, 0.0, k * Z], tex: 'fabric', texSize: 0.4 })), ...[-1, 1].map((k) => s.ring(0.82, 0.02, 'sand', { at: [0, 0.008, k * Z], rot: [Math.PI / 2, 0, 0], cast: false })));
+  root.add(s.box(3.1, 2.5, 0.03, 'glass', { at: [0, 1.32, 0], opacity: 0.22, rough: 0.1 }), ...[-1, 1].flatMap((k) => [s.box(0.13, 2.76, 0.13, 'darkwood', { at: [k * 1.6, 1.32, 0], r: 0.03 }), s.box(0.03, 2.5, 0.15, 'gold', { at: [k * 1.53, 1.32, 0] }), s.ball(0.085, 'gold', { at: [k * 1.6, 2.76, 0] }), s.box(0.16, 0.1, 0.62, 'darkwood', { at: [k * 1.6, 0.04, 0], r: 0.03 })]), ...[0.02, 2.62].map((y) => s.box(3.2, 0.13, 0.13, 'darkwood', { at: [0, y, 0], r: 0.03 })), ...[0.09, 2.55].map((y) => s.box(3.06, 0.03, 0.15, 'gold', { at: [0, y, 0] })));
   const light = ray(s, root, 'warn', 3, 0.02), A = [0, 1, 2, 3, 4, 5].map((i) => { const a = s.arrow(['good', 'physics', 'hot'][i % 3], { r: 0.035 }); root.add(a); return a; });
   s.label('mirror', () => root.visible && [1.58, 2.5, 0], { side: 'right', plain: true });
   const hand = new THREE.Vector3(), hand2 = new THREE.Vector3(), eye = new THREE.Vector3(0, 1.77, Z - 0.12), t1 = new THREE.Vector3();
@@ -292,10 +300,13 @@ function lens(s) {
   const { p, THREE } = s, root = s.add(s.group()), f = 1.6, U = 0.08; // 1 unit = 12.5 cm; the focus is 20 cm away
   root.visible = false;
   const prof = []; for (let i = 0; i <= 20; i++) { const a = -Math.PI / 2 + (Math.PI * i) / 20; prof.push([1.45 * Math.cos(a) ** 0.55, 0.26 * Math.sin(a)]); }
-  root.add(s.lathe(prof, 'glass', { rot: [0, 0, Math.PI / 2], opacity: 0.5, rough: 0.1 }), s.cyl(0.02, 13, 'faint', { rot: [0, 0, Math.PI / 2], cast: false }), s.box(0.1, 0.8, 0.3, 'wood', { at: [0, -1.85, 0] }), s.box(12.6, 0.08, 1.4, 'wood', { at: [0.4, -2.26, 0] }));
+  // An optical bench: a metal rail with a scale (a tick every 5 cm), and riders that carry the candle, the lens and the screen.
+  const rider = (h, w = 0.5) => s.group(s.box(w, 0.2, 0.74, 'black', { at: [0, -2.02, 0], r: 0.03 }), s.cyl(0.06, h, 'steel', { at: [0, -1.95 + h / 2, 0] }), s.cyl(0.045, 0.16, 'steel', { at: [0, -2.02, 0.42], rot: [Math.PI / 2, 0, 0] }), s.cyl(0.09, 0.05, 'black', { at: [0, -2.02, 0.5], rot: [Math.PI / 2, 0, 0] })); const ticks = s.many(new THREE.BoxGeometry(0.02, 0.012, 1), 31, 'white', { cast: false }), flat = new THREE.Quaternion();
+  root.add(s.lathe(prof, 'glass', { rot: [0, 0, Math.PI / 2], opacity: 0.5, rough: 0.1, seg: 72 }), s.ring(1.47, 0.07, 'black', { rot: [0, Math.PI / 2, 0], rough: 0.4 }), rider(0.5), s.cyl(0.02, 13, 'faint', { rot: [0, 0, Math.PI / 2], cast: false }), s.box(12.6, 0.18, 0.62, 'zinc', { at: [0.4, -2.2, 0] }), s.box(12.6, 0.05, 0.3, 'black', { at: [0.4, -2.1, 0] }), ticks.mesh, ...[-5.4, 6.2].map((x) => s.box(0.3, 0.12, 1.3, 'black', { at: [x, -2.34, 0] })));
+  for (let i = 0; i < 31; i++) { const long = i % 2 ? 0.07 : 0.13; ticks.turn(i, -5.6 + i * 0.4, -2.105, 0.31 - long / 2, [1, 1, long], flat); } ticks.done();
   for (const x of [-f, f]) root.add(s.ball(0.07, 'hot', { at: [x, 0, 0] })); s.label('focus', () => root.visible && [f, 0, 0], { side: 'bottom', plain: true });
-  const wax = () => { const g = s.group(s.cyl(0.13, 0.62, 'white', { at: [0, 0.31, 0] })), fl = flame(s, { size: 0.52 }); fl.position.y = 0.62; g.add(fl); g.fl = fl; return g; };
-  const real = wax(), img = wax(), sheet = s.box(0.03, 3.4, 1.8, 'white', { opacity: 0.5 }); root.add(real, img, sheet);
+  const wax = () => { const g = s.group(s.lathe([[0, 0], [0.13, 0], [0.13, 0.57], [0.122, 0.62], [0.1, 0.61], [0.05, 0.585], [0, 0.58]], 'bone', { rough: 0.45 }), s.capsule(0.024, 0.2, 'bone', { at: [0.125, 0.46, 0.03], rough: 0.45 }), s.capsule(0.02, 0.09, 'bone', { at: [-0.06, 0.53, 0.112], rough: 0.45 }), s.cyl(0.012, 0.09, 'black', { at: [0, 0.62, 0] })), fl = flame(s, { size: 0.52 }); fl.position.y = 0.62; g.add(fl); g.fl = fl; return g; };
+  const real = wax(), img = wax(), sheet = s.group(s.box(0.03, 3.4, 1.8, 'white', { opacity: 0.5 }), ...[-1, 1].map((k) => s.box(0.05, 3.44, 0.04, 'black', { at: [0, 0, k * 0.91] })), ...[-1, 1].map((k) => s.box(0.05, 0.04, 1.86, 'black', { at: [0, k * 1.71, 0] })), rider(0.28)); real.add(s.cyl(0.24, 0.04, 'gold', { at: [0, -0.02, 0] }), s.cyl(0.15, 0.1, 'gold', { at: [0, 0.04, 0], top: 0.145 }), rider(1.92)); root.add(real, img, sheet);
   const rays = [0, 1, 2].map((i) => ray(s, root, ['warn', 'orange', 'gold'][i], 3, 0.02)), dash = s.many('ball', 60, 'accent', { r: 0.022, cast: false }); root.add(dash.mesh);
   const h = 0.98; let di = 1;
   s.anchor('focus', () => root.visible && [clamp(di, -5, 6.6), clamp(-di * h / (p.dist * U), -2, 2) * 0.6, 0.15]);

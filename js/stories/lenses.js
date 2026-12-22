@@ -1,0 +1,60 @@
+export default [
+  {
+    slug: 'how-do-glasses-sharpen-the-world',
+    q: 'How do glasses make a blurred world sharp?',
+    path: ['lenses', 'vision', 'optics'],
+    answer: 'You see sharply when all light from one point meets again in one point on the skin at the back of your eye. In a short-sighted eye, which is a little too long, the rays meet too early. A lens that spreads the light slightly moves the meeting point back to the right place.',
+    steps: [
+      { title: 'A good eye', text: 'Light comes from a house far away. The front of the eye and the soft lens behind it bend the rays, so that they meet in one point on the retina, the light-sensitive skin at the back. The picture is sharp.', view: 'eye', set: { mode: 'eye', eye: 'ok', glass: 0, at: 'far', young: true }, hold: 13, memos: [{ at: 'retina', title: 'Retina', text: 'Here the rays have to meet.' }] },
+      { title: 'One millimetre too long', text: 'A short-sighted eye has grown a bit too long, here by just over one millimetre. The rays meet in front of the retina and have spread apart again when they reach it. Each point becomes a smudge.', view: 'retina', set: { eye: 'short' }, ease: 0, hold: 14, memos: [{ at: 'inner', title: 'Met too early', text: 'The length is drawn three times too large, so that you can see it.' }] },
+      { title: 'The view with this eye', text: 'Everything far away is blurred. The eye cannot help itself: its lens can only bend light more, never less. Near things are different. A book at arm’s length still looks sharp.', view: 'picture', hold: 12, memos: [{ at: 'seen', title: 'What this eye sees', text: 'House, tree and birds melt together.' }] },
+      { title: 'Spread the light first', text: 'Glasses for short-sighted people are thinner in the middle than at the rim. Such a lens spreads the light a little before it enters the eye. The rays then need a longer way to meet, and this puts the point exactly on the retina.', view: 'eye', set: { glass: -3 }, ease: 3, hold: 15, memos: [{ at: 'glasses', title: 'Minus 3 dioptres', text: 'The minus sign stands for spreading.' }, { at: 'retina', title: 'Now they meet here', text: 'And the picture is sharp.' }] },
+      { title: 'Why older people need reading glasses', text: 'For near things a young eye lens grows rounder. With age it stiffens, usually from about 45 on. Light from a book then meets too late, behind the retina. Everybody gets this, with good eyes too.', set: { eye: 'ok', glass: 0, at: 'near', young: false }, ease: 0, hold: 15, memos: [{ at: 'lensEye', title: 'Stiff lens', text: 'It can hardly change its shape any more.' }] },
+      { title: 'Collect the light', text: 'Reading glasses are thicker in the middle. They collect the light a little and do the work the eye lens can no longer do. The letters are sharp again. But through these glasses, the house far away would be blurred.', set: { glass: 3 }, ease: 3, hold: 14, memos: [{ at: 'glasses', title: 'Plus 3 dioptres', text: 'A weak magnifying glass.' }] },
+    ],
+    sources: [
+      { title: 'College Physics 2e, section 26.2: Vision Correction', by: 'OpenStax', url: 'https://openstax.org/books/college-physics-2e/pages/26-2-vision-correction' },
+      { title: 'Global Prevalence of Myopia and High Myopia and Temporal Trends from 2000 through 2050', by: 'B. A. Holden et al.', year: 2016, url: 'https://doi.org/10.1016/j.ophtha.2016.01.006' },
+      { title: 'Presbyopia: physiology, prevention and pathways to correction', by: 'L. N. Davies et al.', year: 2015, url: 'https://doi.org/10.1111/opo.12272' },
+    ],
+  },
+  {
+    slug: 'how-does-a-telescope-bring-the-moon-close',
+    q: 'How does a telescope bring the Moon close?',
+    path: ['lenses', 'moon-tides', 'star-distances'],
+    answer: 'It works in two steps. A large lens or mirror at the front gathers the light and makes a small, sharp image of the Moon inside the tube. A second, small lens lets you look at that image from very close, like a magnifying glass. The Moon then fills a much larger part of your view.',
+    steps: [
+      { title: 'Half a degree wide', text: 'The Moon looks small because it is 384,000 kilometres away. Your little finger at arm’s length covers it twice. To see its mountains, light from its left and right edge must reach your eye at a much larger angle.', view: 'scope', set: { mode: 'scope', fo: 800, fe: 25, wide: 70 }, hold: 12, memos: [{ at: 'moonpic', title: 'Through the eyepiece', text: 'Here already 32 times larger than without.' }] },
+      { title: 'Step one: make a small image', text: 'A collecting lens turns light from a distant thing into a small image behind it, upside down. Here a figure 45 centimetres away shows it on the bench. The further away the thing, the closer the image sits to the focus.', view: 'long', set: { mode: 'bench', kind: 'convex', o: 45, f: 12 }, ease: 0, hold: 14, memos: [{ at: 'image', title: 'An image in the air', text: 'Small, sharp and upside down.' }] },
+      { title: 'Step two: look very closely', text: 'Move the figure inside the focus of a strong lens, and the rays no longer meet. To your eye they seem to come from a big, upright figure further back. This is a magnifying glass.', view: 'home', set: { o: 8 }, ease: 3, hold: 14, memos: [{ at: 'image', title: 'Three times as large', text: 'The dotted lines show where the light seems to come from.' }] },
+      { title: 'Put both together', text: 'In a telescope the front lens makes the image of the Moon inside the tube, and the eyepiece magnifies it. The two focal lengths decide how much: 800 millimetres divided by 25 gives 32 times.', view: 'ocular', set: { mode: 'scope', fo: 800, fe: 25 }, ease: 0, hold: 15, memos: [{ at: 'ocular', title: 'Eyepiece', text: 'It looks at the green image from close by.' }] },
+      { title: 'Larger is not always better', text: 'With a stronger eyepiece the Moon grows, 100 times now. But this front lens is only 15 millimetres wide, about as much as Galileo used in 1609. Light spreads at such a narrow opening, and the image stays soft and dark.', view: 'moonview', set: { fe: 8, wide: 15 }, ease: 2, hold: 14, memos: [{ at: 'moonpic', title: 'Big but blurred', text: 'More magnification shows no more craters.' }] },
+      { title: 'What counts is the width', text: 'A front lens of 150 millimetres gathers a hundred times more light than the narrow one, and shows details ten times finer. That is why observatories build mirrors many metres wide. A mirror can be held from behind and does not split colours.', set: { wide: 150 }, ease: 4, hold: 14, memos: [{ at: 'moonpic', title: 'Sharp', text: 'Now craters two kilometres across appear.' }] },
+    ],
+    sources: [
+      { title: 'College Physics 2e, section 26.5: Telescopes', by: 'OpenStax', url: 'https://openstax.org/books/college-physics-2e/pages/26-5-telescopes' },
+      { title: 'Astronomy 2e, section 6.1: Telescopes', by: 'OpenStax', url: 'https://openstax.org/books/astronomy-2e/pages/6-1-telescopes' },
+      { title: 'Galileo knowledge of optics and the functioning of the telescope - revised', by: 'Y. Zik, G. Hon', year: 2013, url: 'https://arxiv.org/abs/1307.4963' },
+      { title: 'Dealing with telescope magnification and resolution: recreating Galileo’s observations in the lab', by: 'A. Marzoa Domínguez, S. Vallmitjana', year: 2024, url: 'https://doi.org/10.1117/1.oe.63.7.071412' },
+    ],
+  },
+  {
+    slug: 'how-does-light-turn-corners-in-a-glass-fibre',
+    q: 'How can light run round corners in a glass fibre?',
+    path: ['lenses', 'optics', 'signals'],
+    answer: 'It does not bend. It runs straight until it hits the wall of the glass, and there it is thrown back completely, again and again. This works because light that strikes the wall at a flat angle cannot leave the glass. So it follows the fibre through every gentle bend.',
+    steps: [
+      { title: 'Light in a glass rod', text: 'A lamp shines into one end of a bent glass rod, and the light comes out at the other. The rod stands for a glass fibre, which is thinner than a hair. Look closely: the red rays are straight lines with corners.', view: 'fibre', set: { mode: 'fibre', into: 25, bend: 1.1, coat: 'air' }, hold: 13, memos: [{ at: 'start', title: 'In here', text: 'A narrow beam of red light.' }, { at: 'end', title: 'Out there', text: 'A lamp shows when light arrives.' }] },
+      { title: 'A perfect mirror without silver', text: 'Going from glass to air, light is bent towards the surface. If it hits the wall at a flat angle, it would have to bend further than along the surface. That is impossible. So all of it stays inside. No metal mirror is as good.', view: 'corner', hold: 15, memos: [{ at: 'wall', title: 'Nothing gets out', text: 'Glass against air: all rays that hit at more than 43° from the upright.' }] },
+      { title: 'Too steep, and it is gone', text: 'Now the rod lies in water, which is closer to glass, and the light enters at a steep slant. It hits the wall too steeply. At every bounce most of it escapes, and nothing reaches the end.', view: 'fibre', set: { coat: 'water', into: 60 }, ease: 2, hold: 13, memos: [{ at: 'leak', title: 'It leaks out', text: 'Bent away from the upright as it leaves.' }] },
+      { title: 'Sharp bends leak too', text: 'In a very sharp bend the light meets the outer wall more steeply. Part of it slips out. So a glass fibre cable must not be folded. It may turn round a corner, but in a curve of a few centimetres.', view: 'corner', set: { coat: 'air', into: 25, bend: 0.4 }, ease: 2, hold: 13, memos: [{ at: 'leak', title: 'Lost at the bend', text: 'The graph below drops here.' }] },
+      { title: 'Glass inside glass', text: 'A bare fibre would lose light wherever something touches it. So the core is wrapped in a second glass that bends light a little less. The light is thrown back at the border between the two, deep inside, where no dirt can get.', view: 'fibre', set: { bend: 1.1 }, ease: 2, hold: 14, memos: [{ at: 'cable', title: 'Layer by layer', text: 'Glass in the middle, then plastic, threads and a jacket.' }] },
+      { title: 'Flashes carry the message', text: 'A tiny laser blinks on and off billions of times a second. Each flash or gap is a one or a zero. After a hundred kilometres enough light is left to read them. Nearly all traffic between continents runs through such fibres on the sea floor.', hold: 14, memos: [{ at: 'end', title: 'On, off, on, on', text: 'Here the light is turned back into electricity.' }] },
+    ],
+    sources: [
+      { title: 'College Physics 2e, section 25.4: Total Internal Reflection', by: 'OpenStax', url: 'https://openstax.org/books/college-physics-2e/pages/25-4-total-internal-reflection' },
+      { title: 'University Physics Volume 3, section 1.4: Total Internal Reflection', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-3/pages/1-4-total-internal-reflection' },
+      { title: 'The Nobel Prize in Physics 2009: Popular information', by: 'The Royal Swedish Academy of Sciences', year: 2009, url: 'https://www.nobelprize.org/prizes/physics/2009/popular-information/' },
+    ],
+  },
+];

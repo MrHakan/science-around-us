@@ -1,7 +1,7 @@
 // The ozone layer: sunlight of four kinds coming down through the air to a person and to the DNA in a skin cell;
 // one chlorine atom eating ozone; and the hole over Antarctica from 1970 to 2070, with and without the treaty.
 import { fmt, clamp, lerp, plot, label } from '../kit.js';
-import { ATOM, dna, globe, person, tree } from '../sim/props.js';
+import { ATOM, dna, flower, globe, person, tree } from '../sim/props.js';
 
 const sm = (u) => u * u * (3 - 2 * u), TAU = 6.2832;
 // Sunlight above the air (W per m² and nm) and how strongly one ozone molecule blocks it (cm²), every 10 nm from 240 to 400 nm.
@@ -65,14 +65,25 @@ export default {
 
 /** Round window for an enlarged view, with a line to the place it shows. */
 function lens(s, root, L, R, from, tone) {
-  root.add(s.ring(R, 0.035, 'muted', { at: [L[0], L[1], -0.5] }), s.cyl(R, 0.05, tone, { at: [L[0], L[1], -0.75], rot: [Math.PI / 2, 0, 0], cast: false })); if (from) root.add(s.tube([from, [L[0] - R, L[1], -0.4]], 0.012, 'muted', { cast: false }));
+  root.add(s.ring(R, 0.045, 'gold', { at: [L[0], L[1], -0.5] }), s.cyl(R, 0.05, tone, { at: [L[0], L[1], -0.75], rot: [Math.PI / 2, 0, 0], cast: false })); if (from) root.add(s.tube([from, [L[0] - R, L[1], -0.4]], 0.012, 'muted', { cast: false }));
 }
 
 // ---------- 1. the shield ----------
 
+/** A round piece of meadow, cut out of the ground: turf, earth, stones, flowers. */
+function meadow(s, root, X) {
+  const { THREE } = s, g = s.group(), r = s.rng(12); g.position.x = X; root.add(g);
+  const wob = (m, k) => { const P = m.geometry.attributes.position; for (let i = 0; i < P.count; i++) { const x = P.getX(i), z = P.getZ(i), y = P.getY(i), d = Math.hypot(x, z), a = Math.atan2(z, x), q = 1 + (0.035 * Math.sin(a * 3 + 1) + 0.02 * Math.sin(a * 7) + k * 0.03 * Math.sin(a * 11 + y * 9)) * Math.min(1, d / 1.2); P.setX(i, x * q); P.setZ(i, z * q); } m.geometry.computeVertexNormals(); return m; };
+  g.add(wob(s.lathe([[1.9, -0.02], [1.94, 0.02], [1.9, 0.06], [1.4, 0.07], [0.7, 0.07], [0.001, 0.07]], 'grass', { side: undefined, seg: 90 }), 0), wob(s.lathe([[0.001, -0.36], [0.7, -0.34], [1.35, -0.26], [1.75, -0.12], [1.9, 0.0]], 'soil', { side: undefined, seg: 90 }), 1));
+  for (const [x, z, k] of [[1.25, 0.9, 0.13], [1.42, 0.68, 0.08], [-0.45, 1.35, 0.1]]) g.add(s.blob(k, 'stone', { tex: 'stone', seg: 3, seed: x * 9, bump: 0.25, squash: [1.3, 0.8, 1], at: [x, 0.09, z] }));
+  for (const [x, z, h, c] of [[-0.35, 0.95, 0.24, 'red'], [-0.15, 1.15, 0.2, 'yellow'], [1.05, 1.15, 0.22, 'pink'], [-1.3, 0.75, 0.24, 'white'], [-1.05, 0.98, 0.2, 'yellow']]) { const f = flower(s, { h, petal: c }); f.position.set(x, 0.06, z); g.add(f); }
+  const m = s.many(new THREE.ConeGeometry(0.008, 1, 3).translate(0, 0.5, 0), 420, 'leaf', { side: 'double', cast: false }), q = new THREE.Quaternion(), e = new THREE.Euler(), c = s.tone('leaf'), c2 = s.tone('grass'); g.add(m.mesh);
+  for (let i = 0; i < 420; i++) { const n = Math.floor(i / 7), a = n * 2.39996, d = 0.5 + 1.3 * Math.sqrt((n + 0.5) / 60); m.turn(i, Math.cos(a) * d + r.range(-0.04, 0.04), 0.06, Math.sin(a) * d + r.range(-0.04, 0.04), [1, r.range(0.05, 0.13), 1], q.setFromEuler(e.set(r.range(-0.45, 0.45), 0, r.range(-0.45, 0.45)))).tint(i, c.clone().lerp(c2, r())); } m.done();
+}
+
 function shield(s) {
   const { p, THREE } = s, root = s.add(s.group()), rand = s.rng(8), X = -1.75, W = 1.55, Y0 = 3.15, Y1 = 4.15, TOP = 5.3, LA = [2.3, 4.0, 0], LB = [2.3, 1.35, 0], R = 1.18;
-  root.add(s.cyl(1.95, 0.08, 'grass', { at: [X, 0.03, 0] })); const one = person(s, { h: 1.25, shirt: 'teal' }); one.position.set(X + 0.45, 0.07, 0.35); one.rotation.y = 0.35; root.add(one); const oak = tree(s, { h: 1.5 }); oak.position.set(X - 0.95, 0.07, -0.5); root.add(oak);
+  meadow(s, root, X); const one = person(s, { h: 1.25, shirt: 'teal' }); one.position.set(X + 0.45, 0.07, 0.35); one.rotation.y = 0.35; root.add(one); const oak = tree(s, { h: 1.5 }); oak.position.set(X - 0.95, 0.07, -0.5); root.add(oak);
   const band = s.cyl(1.85, Y1 - Y0, 'blue', { at: [X, (Y0 + Y1) / 2, 0], opacity: 0.16, cast: false }); root.add(band);
   // Molecules of ozone in the layer: their number follows the slider.
   const NM = 110, mol = s.many('ball', NM * 3, ATOM.O[0], { r: 0.052, seg: 2, cast: false }), ML = Array.from({ length: NM }, (_, i) => { const a = i * 0.7549 * TAU, r = Math.sqrt(rand()) * 1.72; return [X + Math.cos(a) * r, Y0 + 0.1 + ((i * 0.5698) % 1) * (Y1 - Y0 - 0.2), Math.sin(a) * r, rand() * 6, rand.range(0.4, 1)]; }); root.add(mol.mesh);
@@ -109,10 +120,21 @@ function shield(s) {
 
 // ---------- 2. one chlorine atom ----------
 
+/** A kitchen corner of the 1970s: fridge with round shoulders, the black coil on its back, and a spray can. */
+function seventies(s, root, F, C) {
+  const g = s.group(), door = { r: 0.085, rough: 0.28 }, tone = '#e9dfc0'; g.position.set(...F); root.add(g, s.box(3.1, 0.08, 2.5, '#cdbf9f', { tex: 'tiles', texSize: 1.4, at: [-2.55, -0.045, 0.2] }));
+  g.add(s.box(1.15, 1.84, 0.82, tone, { r: 0.1, at: [0, 1.0, -0.06], rough: 0.3 }), s.box(1.13, 0.5, 0.13, tone, { ...door, r: 0.06, at: [0, 1.64, 0.41] }), s.box(1.13, 1.27, 0.13, tone, { ...door, r: 0.06, at: [0, 0.74, 0.41] }), s.box(1.04, 1.74, 0.03, '#6d675a', { at: [0, 0.99, 0.345] }), s.box(1.0, 0.1, 0.5, 'black', { at: [0, 0.06, 0] }));
+  const grip = (y, h) => g.add(s.tube([[0.44, y - h / 2, 0.46], [0.44, y - h / 2 + 0.03, 0.55], [0.44, y + h / 2 - 0.03, 0.55], [0.44, y + h / 2, 0.46]], 0.024, 'steel', { seg: 40, tension: 0.12 })); grip(1.62, 0.32); grip(1.08, 0.46);
+  g.add(s.box(0.3, 0.05, 0.015, 'steel', { r: 0.006, at: [-0.33, 1.74, 0.48] }), s.box(1.0, 0.03, 0.01, 'steel', { r: 0.004, at: [0, 0.2, 0.477] })); for (const x of [-0.42, 0.42]) g.add(s.cyl(0.05, 0.07, 'black', { at: [x, 0.03, 0.28] }));
+  const pts = []; for (let i = 0; i < 9; i++) { const k = i % 2 ? 1 : -1; pts.push([k * 0.46, 0.4 + i * 0.16, -0.56], [-k * 0.46, 0.4 + i * 0.16, -0.56]); } g.add(s.tube(pts, 0.02, 'black', { seg: 200, tension: 0.05 }), s.cyl(0.17, 0.26, 'black', { at: [0.15, 0.2, -0.56] })); for (let i = 0; i < 9; i++) g.add(s.cyl(0.008, 1.5, 'black', { at: [-0.4 + i * 0.1, 1.02, -0.58], seg: 6, r: 0 }));
+  // Spray can: crimped rims, printed bands, valve and button.
+  root.add(s.lathe([[0.001, 0.02], [0.17, 0.02], [0.2, 0], [0.212, 0.02], [0.2, 0.045], [0.2, 0.74], [0.21, 0.76], [0.205, 0.78], [0.17, 0.84], [0.11, 0.885], [0.1, 0.9], [0.1, 0.92], [0.06, 0.93], [0.035, 0.93], [0.035, 0.97]], 'steel', { at: C, rough: 0.25 }), s.cyl(0.2025, 0.66, 'orange', { open: true, r: 0, at: [C[0], 0.4, C[2]], rough: 0.4 }), ...[[0.2, 0.05, '#7a4a21'], [0.27, 0.05, 'yellow'], [0.56, 0.12, 'white']].map(([y, h, c]) => s.cyl(0.2045, h, c, { open: true, r: 0, at: [C[0], y, C[2]], cast: false })), s.lathe([[0.001, 1.04], [0.045, 1.03], [0.06, 1.0], [0.065, 0.95], [0.04, 0.94]], 'white', { at: C, rough: 0.4 }), s.cyl(0.014, 0.02, 'black', { at: [C[0] + 0.02, 1.0, C[2] + 0.06], rot: [Math.PI / 2, 0, 0], seg: 12 }));
+}
+
 function cycle(s) {
   const { THREE } = s, root = s.add(s.group()), rand = s.rng(15), L = [1.35, 2.6, 0], R = 2.35;
   // A fridge and a spray can of the 1970s.
-  const F = [-3.1, 0, -0.3]; root.add(s.box(1.15, 1.9, 0.95, 'panel', { r: 0.1, at: [F[0], 1.0, F[2]] }), s.box(1.09, 0.03, 0.03, 'muted', { at: [F[0], 1.42, F[2] + 0.48] }), s.box(0.06, 0.34, 0.08, 'steel', { r: 0.02, at: [F[0] + 0.42, 1.64, F[2] + 0.52] }), s.box(0.06, 0.5, 0.08, 'steel', { r: 0.02, at: [F[0] + 0.42, 1.08, F[2] + 0.52] }), ...[-0.4, 0.4].map((x) => s.cyl(0.06, 0.1, 'black', { at: [F[0] + x, 0.05, F[2] + 0.3] }))); const C = [-1.75, 0, 0.75]; root.add(s.cyl(0.2, 0.8, 'orange', { at: [C[0], 0.4, C[2]] }), s.cyl(0.13, 0.1, 'steel', { at: [C[0], 0.85, C[2]] }), s.cyl(0.07, 0.12, 'white', { at: [C[0], 0.95, C[2]] }), s.cyl(0.202, 0.22, 'white', { at: [C[0], 0.42, C[2]], cast: false }));
+  const F = [-3.1, 0, -0.3], C = [-1.75, 0, 0.75]; seventies(s, root, F, C);
   const puff = s.many('ball', 40, ATOM.Cl[0], { r: 0.05, seg: 2, cast: false }); root.add(puff.mesh); lens(s, root, L, R, null, 'ice'); const spot = (r = R - 0.4) => { const a = rand() * TAU, q = Math.sqrt(rand()) * r; return [L[0] + Math.cos(a) * q, L[1] + Math.sin(a) * q, rand.range(-0.25, 0.25)]; };
   // Oxygen atoms keep their identity: 16 ozone, 16 single atoms and 5 ordinary oxygen molecules hold 74 atoms, at the start and at the end.
   const N3 = 16, N1 = 16, N2 = 5, NA = N3 * 3 + N1 + N2 * 2, halos = s.many('ball', N3, 'blue', { r: 0.34, opacity: 0.22, cast: false }), balls = s.many('ball', NA, ATOM.O[0], { r: 0.115, seg: 3, rough: 0.5 }), pos = Array.from({ length: NA }, () => new THREE.Vector3()); root.add(balls.mesh, halos.mesh); const SHAPE = { O3: [[0, 0.07], [-0.15, -0.05], [0.15, -0.05]], O2: [[-0.08, 0], [0.08, 0]], O: [[0, 0]] }; let mols = [];
@@ -142,9 +164,9 @@ function cycle(s) {
 // ---------- 3. the hole ----------
 
 function earth(s) {
-  const { p, THREE } = s, root = s.add(s.group()), RG = 1.62, O = [0, 2.45, 0], ball = globe(s, { r: RG }), tilt = s.group(ball); tilt.position.set(...O); tilt.rotation.x = -1.02; root.add(tilt);
+  const { p, THREE } = s, root = s.add(s.group()), RG = 1.62, O = [0, 2.45, 0], ball = globe(s, { r: RG, real: true, clouds: false, air: false }), tilt = s.group(ball); tilt.position.set(...O); tilt.rotation.x = -1.02; root.add(tilt);
   // The ozone as a skin around the Earth. Its height and colour follow the amount, in units of 0.01 mm.
-  const U = 120, V = s.low ? 70 : 110, g = new THREE.SphereGeometry(1, U, V), q = g.attributes.position, dir = Array.from({ length: q.count }, (_, i) => new THREE.Vector3().fromBufferAttribute(q, i).normalize()), colat = dir.map((d) => (Math.acos(clamp(-d.y, -1, 1)) * 180) / Math.PI), lon = dir.map((d) => Math.atan2(-d.z, d.x)); g.setAttribute('color', new THREE.Float32BufferAttribute(new Float32Array(q.count * 3), 3)); const skin = s.mesh(g, 'white', { opacity: 0.8, rough: 0.6, cast: false }); skin.material = skin.material.clone(); skin.material.color.set('#ffffff'); skin.material.vertexColors = true; ball.add(skin);
+  const U = 120, V = s.low ? 70 : 110, g = new THREE.SphereGeometry(1, U, V), q = g.attributes.position, dir = Array.from({ length: q.count }, (_, i) => new THREE.Vector3().fromBufferAttribute(q, i).normalize()), colat = dir.map((d) => (Math.acos(clamp(-d.y, -1, 1)) * 180) / Math.PI), lon = dir.map((d) => Math.atan2(-d.z, d.x)); g.setAttribute('color', new THREE.Float32BufferAttribute(new Float32Array(q.count * 3), 3)); const skin = s.mesh(g, 'white', { opacity: 0.7, rough: 0.6, cast: false }); skin.material = skin.material.clone(); skin.material.color.set('#ffffff'); skin.material.vertexColors = true; ball.add(skin);
   const SCALE = [[60, '#4a2a86'], [130, '#7a4fc0'], [200, '#7f8fe0'], [235, '#6fc0dc'], [290, '#79c98c'], [340, '#d9d36a'], [400, '#eebb55']].map(([v, k]) => [v, s.tone(k)]), col = new THREE.Color(), paint = (d) => { let i = 1; while (i < SCALE.length - 1 && d > SCALE[i][0]) i++; const [a, A] = SCALE[i - 1], [b, B] = SCALE[i]; return col.lerpColors(A, B, clamp((d - a) / (b - a), 0, 1)); };
   const area = (y, ok) => (ok || y < 1987 ? hole(y) : Math.min(29, lerp(19, 29, clamp((y - 1987) / 20, 0, 1)))), low = (a) => (a < 1 ? lerp(300, 220, a) : 225 - 5 * a), amount = (th, a, f) => { const edge = a > 0.2 ? (Math.acos(1 - a / 255) * 180) / Math.PI : 0, m = low(a), ring = 345, w = Math.max(30, edge + 14); let d; if (th < edge) d = m + (220 - m) * (th / edge) ** 2; else if (th < w) d = lerp(edge ? 220 : 300, ring, sm((th - edge) / (w - edge))); else if (th < w + 22) d = lerp(ring, 300, sm((th - w) / 22)); else if (th < 90) d = lerp(300, 262, sm((th - w - 22) / (68 - w))); else d = lerp(262, 340, sm((th - 90) / 90)); const z = Math.cos((th * Math.PI) / 180) ** 2, late = clamp((f - 0.45) / 0.2, 0, 1); return d * (1 - Math.min(0.85, f * lerp(0.4 + 1.8 * z, 1, late))); };
   const loss = (y, ok) => (ok ? 0.04 * clamp((y - 1978) / 15, 0, 1) * clamp((2045 - y) / 40, 0, 1) : worse(y)), size = (y, ok) => { const a = area(y, ok), f = loss(y, ok); let sum = 0; for (let t = 0.5; t < 180; t++) if (amount(t, a, f) < 220) sum += Math.sin((t * Math.PI) / 180); return ok ? a : (sum * 255 * Math.PI) / 180; }; let key = '', clock = 1, yr = 2025, ok = true;

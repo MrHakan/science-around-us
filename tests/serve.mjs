@@ -9,7 +9,7 @@ import { renderRoute, render404 } from '../scripts/site.mjs';
 const repoRoot = resolve(new URL('..', import.meta.url).pathname);
 const TYPES = {
   '.js': 'text/javascript', '.mjs': 'text/javascript', '.html': 'text/html', '.css': 'text/css',
-  '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.md': 'text/markdown',
+  '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.bin': 'application/octet-stream', '.md': 'text/markdown',
   '.xml': 'application/xml', '.txt': 'text/plain',
 };
 

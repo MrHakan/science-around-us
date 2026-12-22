@@ -2,7 +2,8 @@
 // catch it (temperature from an energy balance with a warm upper and a slow deep ocean), a parked car cut open,
 // and the fingerprints that show where the extra carbon dioxide comes from.
 import { fmt, clamp, plot, label } from '../kit.js';
-import { tree, house, cloud, thermometer, sun } from '../sim/props.js';
+import { tree, house, cloud, thermometer, sun, car, flame, water } from '../sim/props.js';
+import { dress, dressLand } from '../sim/surfaces.js';
 
 const SUN = 340, SIGMA = 5.67e-8, T0 = 14, KEEP = 1.25; // W/m² of sunlight, °C in 1850, W/m² more heat to space per °C (3 °C for doubled CO₂)
 export const trapped = (ppm) => 5.35 * Math.log(ppm / 280); // W/m² held back compared with 1850
@@ -86,16 +87,18 @@ export default {
 
 function air(s) {
   const { p, THREE } = s, root = s.add(s.group()), rand = s.rng(5), X = 3.7, Z = 1.8, TOP = 4.7;
-  root.add(s.box(7.8, 0.36, 4, 'soil', { at: [0, 0.18, 0] }), s.box(4.7, 0.07, 4, 'grass', { at: [-0.2, 0.39, 0] }), s.box(1.75, 0.05, 4, 'water', { at: [3.02, 0.385, 0] }));
-  const snow = s.box(1, 0.1, 4, 'white'); root.add(snow, edges(s, 7.8, TOP - 0.42, 4, 'faint', [0, (TOP + 0.42) / 2, 0]));
-  const home = house(s, { w: 0.6, h: 0.4, d: 0.45 }); home.position.set(-0.4, 0.42, 1.1); root.add(home);
-  for (const [x, z, h] of [[0.4, 1.3, 0.75], [0.8, -0.9, 0.9], [-1, -1.1, 0.8], [1.5, 0.6, 0.7], [-0.2, -0.4, 0.65], [1.2, 1.4, 0.6]]) { const o = tree(s, { h, seed: x * 3, kind: x > 1 ? 'pine' : 'round' }); o.position.set(x, 0.42, z); root.add(o); }
+  // A piece of the Earth: ice on the left (it grows with the brightness), meadows and woods, a beach and the sea.
+  const hill = hills(s.rng(9)), shore = (z) => 2.1 + 0.3 * Math.sin(z * 1.3 + 0.6), flat = (x, z) => 0.4 + 0.1 * (hill(x * 0.9, z * 0.9, 3) - 0.5) + 0.22 * clamp(-z - 0.7, 0, 1) * hill(x * 0.8 + 6, z, 3) * clamp((shore(z) - x) * 1.2, 0, 1) - 0.3 * clamp((x - shore(z)) * 1.1 + 0.08, 0, 1);
+  let icy = 1; const sheet = (x, z) => clamp((-3.9 + icy + 0.5 * (hill(z * 1.4 + 2, 7, 2) - 0.5) - x) * 3.6, 0, 1), field = land(s, { w: 7.8, d: 4, nx: s.low ? 80 : 156, nz: s.low ? 42 : 80, grounds: [['grass', 0.8, 0.9, 'grass'], ['rock', 1.2, 1.2, 'rock'], ['snow', 0.9, 0.6, 'white'], ['sand', 0.9, 0.6, 'sand']], layers: [[(x, z) => 0.03 + 0.14 * sheet(x, z), '#6a5a48'], [(x, z) => 0.16 + 0.05 * hill(x * 1.3, z * 1.3), '#8a6b4c'], [9, '#8f887d']] });
+  root.add(field, s.box(2.35, 0.3, 3.99, 'water', { r: 0, opacity: 0.8, cast: false, at: [2.72, 0.215, 0] }), edges(s, 7.8, TOP - 0.42, 4, 'faint', [0, (TOP + 0.42) / 2, 0]));
+  const home = house(s, { w: 0.6, h: 0.4, d: 0.45 }); home.position.set(-0.4, flat(-0.4, 1.1) - 0.01, 1.1); root.add(home);
+  for (const [x, z, h] of [[0.4, 1.3, 0.75], [0.8, -0.9, 0.9], [-1, -1.1, 0.8], [1.5, 0.6, 0.7], [-0.2, -0.4, 0.65], [1.2, 1.4, 0.6], [0.2, -1.6, 0.7], [1.4, -1.5, 0.8], [-0.6, -1.7, 0.6], [1.75, 1.1, 0.5]]) { const o = tree(s, { h, seed: x * 3, kind: x > 1 ? 'pine' : 'round' }); o.position.set(x, flat(x, z) - 0.02, z); root.add(o); }
   const puff = cloud(s, { size: 1.5, seed: 4 }); puff.position.set(-0.9, 3.35, -0.7); root.add(puff);
-  const therm = thermometer(s, { h: 2 }); therm.position.set(-3.55, 0.42, 1.65); root.add(therm);
+  const therm = thermometer(s, { h: 2 }); therm.position.set(-3.55, 0.5, 1.65); root.add(therm);
   // Molecules: carbon dioxide (one for 10 ppm) and water vapour.
-  const NC = 112, NW = 26, N = NC + NW, core = s.many('ball', N, 'ink', { r: 0.085, cast: false, seg: 2 }), sides = s.many('ball', N * 2, 'red', { r: 0.065, cast: false, seg: 2 }); root.add(core.mesh, sides.mesh);
+  const NC = 112, NW = 26, N = NC + NW, core = s.many('ball', N, 'black', { r: 0.085, cast: false, seg: 2 }), sides = s.many('ball', N * 2, 'red', { r: 0.065, cast: false, seg: 2 }); root.add(core.mesh, sides.mesh);
   const M = Array.from({ length: N }, (_, i) => ({ x: rand.range(-X, X), y: rand.range(0.8, TOP - 0.25), z: rand.range(-Z, Z), vx: rand.gauss() * 0.12, vy: rand.gauss() * 0.12, vz: rand.gauss() * 0.12, a: rand() * 6.3, b: rand() * 3, hot: 0, wet: i >= NC, held: null }));
-  const black = s.tone('ink'), blue = s.tone('water'), white = s.tone('white'), glowing = s.tone('orange');
+  const black = s.tone('black'), blue = s.tone('water'), white = s.tone('white'), glowing = s.tone('orange');
   M.forEach((m, i) => { for (const k of [0, 1]) sides.tint(i * 2 + k, m.wet ? white : 'red'); });
   // Light: yellow darts from the Sun, red ones for infrared.
   const dart = new THREE.CapsuleGeometry(0.035, 0.24, 3, 8), NS = 26, NI = 54, rays = s.many(dart, NS, 'sun', { cast: false, plain: true }), heat = s.many(dart, NI, 'hot', { cast: false, plain: true }); root.add(rays.mesh, heat.mesh);
@@ -105,7 +108,7 @@ function air(s) {
   S.forEach((r) => sunny(r, true));
   const send = (r) => { const a = rand() * 6.283, c = rand.range(0.55, 1), k = 1.9; r.on = true; r.free = 0.3; r.x = rand.range(-X, X); r.y = 0.45; r.z = rand.range(-Z, Z); r.v = [Math.cos(a) * Math.sqrt(1 - c * c) * k, c * k, Math.sin(a) * Math.sqrt(1 - c * c) * k]; };
   const inA = s.arrow('sun', { r: 0.075 }), outA = s.arrow('hot', { r: 0.075 }); root.add(inA, outA);
-  let T = 15.2, deep = 14.4, yr = 0, clock = 1, hist = [];
+  let built = 0, stale = false, T = 15.2, deep = 14.4, yr = 0, clock = 1, hist = [];
   const on = (f) => () => root.visible && f();
   const lin = s.label('', on(() => [-2.5, 5.75, 0]), { side: 'top', tone: 'warn' }), lout = s.label('', on(() => [2.5, 5.75, 0]), { side: 'top', tone: 'hot' }), lt = s.label('', on(() => [-3.55, 2.5, 1.65]), { side: 'top', tone: 'hot', priority: 3 });
   s.anchor('molecule', on(() => { if (!p.gases) return false; const n = Math.round(p.co2 / 10); let best = null, score = -9; for (let i = 0; i < n; i++) { const m = M[i], k = m.z - Math.abs(m.x - 0.4) * 0.7 - Math.abs(m.y - 2.4) * 0.6; if (k > score) { score = k; best = m; } } return [best.x, best.y, best.z]; }));
@@ -113,14 +116,14 @@ function air(s) {
   s.anchor('sunlight', on(() => { const r = S.reduce((a, b) => (Math.abs(b.y - 4) < Math.abs(a.y - 4) ? b : a)); return [r.x, r.y, r.z]; })); s.anchor('infra', on(() => { const r = I.filter((k) => k.on && k.z > 0).sort((a, b) => Math.abs(a.y - 1.6) - Math.abs(b.y - 1.6))[0]; return r && [r.x, r.y, r.z]; }));
   return {
     root,
-    snow() { const w = 0.35 + ((p.bright - 20) / 20) * 2.1; snow.scale.x = w; snow.position.set(-3.9 + w / 2, 0.4, 0); },
+    snow() { if (!s.lab.paused && performance.now() - built < 70) { stale = true; return; } built = performance.now(); stale = false; /* a gliding slider shapes the ice at most every 70 ms */ icy = 0.35 + ((p.bright - 20) / 20) * 2.1; field.set((x, z) => flat(x, z) + sheet(x, z) * (0.1 + 0.08 * hill(x * 2.2, z * 2.2, 3)), (x, z, y, up) => { const i = clamp((sheet(x, z) - 0.12) * 2.4, 0, 1), b = (1 - i) * clamp((x - shore(z) + 0.28) * 7, 0, 1), r = (1 - i - b) * clamp((0.86 - up) * 5, 0, 1); return [1 - i - b - r, r, i, b]; }); },
     from(v) { T = v; deep = T - 0.55 * (v > T0); yr = 0; hist = [[0, T]]; clock = 1; },
     start() { const e = settle(p.co2, p.bright, p.gases); T = p.gases && p.co2 === 420 && p.bright === 30 ? 15 : e; deep = T - 0.55; yr = 0; hist = [[0, T]]; clock = 1; },
     update(dt) {
       // Energy balance: six years pass every second. The upper ocean warms first and hands heat on to the deep sea.
       const take = SUN * (1 - p.bright / 100), step = (dt * 6) / 4; let out = 0;
       for (let i = 0; i < 4; i++) { out = heatOut(T, p.co2, p.gases); const down = 0.67 * (T - deep); T += ((take - out - down) / 8.2) * step; deep += (down / 109) * step; }
-      yr += dt * 6;
+      yr += dt * 6; if (stale) this.snow();
       const nC = p.gases ? Math.round(p.co2 / 10) : 0, nW = p.gases ? Math.round(clamp(16 * Math.exp(0.065 * (T - 14)), 4, NW)) : 0;
       M.forEach((m, i) => {
         if (m.wet ? i - NC >= nW : i >= nC) { core.hide(i); sides.hide(i * 2); sides.hide(i * 2 + 1); m.held = null; m.off = true; return; }
@@ -135,7 +138,7 @@ function air(s) {
       S.forEach((r, i) => {
         r.x += r.vx * dt; r.y += r.vy * dt;
         const floor = r.high ? 3.6 : 0.5;
-        if (r.vy < 0 && r.y < floor) { if (r.back) { r.vy = 2.6; if (!r.high) r.x = Math.min(r.x, -3.9 + snow.scale.x); } else sunny(r); } else if (r.y > 6.6 && r.vy > 0) sunny(r);
+        if (r.vy < 0 && r.y < floor) { if (r.back) { r.vy = 2.6; if (!r.high) r.x = Math.min(r.x, -3.9 + icy); } else sunny(r); } else if (r.y > 6.6 && r.vy > 0) sunny(r);
         if (Math.abs(r.x) < 4.4 && r.y < 6) rays.turn(i, r.x, r.y, r.z, 1, q.setFromUnitVectors(UP, v.set(r.vx, r.vy, 0).normalize())); else rays.hide(i);
       }); rays.done();
       I.forEach((r, i) => {
@@ -164,45 +167,35 @@ function air(s) {
 
 function parked(s) {
   const { p, THREE } = s, root = s.add(s.group()), rand = s.rng(12), paint = 'teal';
-  root.add(s.box(8.4, 0.1, 4.6, 'concrete', { at: [0, 0.03, 0] }));
-  // Front and rear are solid; the near door is left away so that we look inside.
-  root.add(s.extrude([[1.5, 0.45], [2.85, 0.45], [2.98, 0.8], [2.85, 1.12], [1.45, 1.36]], 2.2, paint, { bevel: 0.06 }), s.extrude([[-2.9, 0.5], [-2, 0.45], [-1.95, 1.4], [-2.8, 1.36], [-2.98, 1.1]], 2.2, paint, { bevel: 0.06 }));
-  root.add(s.box(3.6, 0.12, 2.2, 'iron', { at: [-0.25, 0.48, 0] }), s.box(3.5, 0.9, 0.09, paint, { at: [-0.25, 0.94, -1.1] }), s.box(3.5, 0.16, 0.09, paint, { at: [-0.25, 0.5, 1.1] }));
-  const post = (a, b, r = 0.05) => root.add(s.tube([a, a.map((v, i) => (v + b[i]) / 2), b], r, paint));
-  for (const z of [-1.05, 1.05]) { post([1.5, 1.38, z], [0.55, 2.36, z * 0.92]); post([-0.6, 1.38, z], [-0.6, 2.38, z * 0.92], 0.04); post([-2, 1.4, z], [-1.6, 2.36, z * 0.92]); }
-  root.add(s.box(2.25, 0.09, 2.05, paint, { r: 0.04, at: [-0.52, 2.4, 0] }));
-  const pane = (pts, o = 0.2) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([0, 1, 2, 0, 2, 3].flatMap((i) => pts[i])), 3)); g.computeVertexNormals(); const m = s.mesh(g, 'glass', { opacity: o, side: 'double', rough: 0.1 }); root.add(m); return m; };
-  pane([[1.5, 1.36, -1.05], [1.5, 1.36, 1.05], [0.55, 2.36, 0.97], [0.55, 2.36, -0.97]], 0.3); pane([[-2, 1.4, -1.05], [-2, 1.4, 1.05], [-1.6, 2.36, 0.97], [-1.6, 2.36, -0.97]], 0.3);
-  // Side windows slide down with "Windows open".
-  const slide = [-1, 1].flatMap((k) => [[[1.45, 1.38], [-0.55, 1.38], [-0.55, 2.35], [0.52, 2.35]], [[-0.65, 1.38], [-1.95, 1.4], [-1.6, 2.35], [-0.65, 2.35]]].map((q) => ({ q, k, m: pane(q.map(([x, y]) => [x, y, k * (1.05 - (y > 2 ? 0.08 : 0))]), 0.2) })));
-  const wheel = (x, z) => { root.add(s.cyl(0.46, 0.3, 'black', { at: [x, 0.52, z], rot: [Math.PI / 2, 0, 0] }), s.cyl(0.25, 0.32, 'steel', { at: [x, 0.52, z], rot: [Math.PI / 2, 0, 0], seg: 8 })); }; for (const x of [1.95, -2.2]) for (const z of [-1.05, 1.05]) wheel(x, z);
-  for (const z of [-0.75, 0.75]) root.add(s.ball(0.14, 'yellow', { at: [2.93, 0.95, z], glow: 0.2 }));
-  const own = (m) => { m.material = m.material.clone(); return m; };
-  const dash = own(s.box(0.5, 0.3, 2, 'black', { r: 0.1, at: [1.28, 1.36, 0] })), seats = []; root.add(dash);
-  for (const [x, w] of [[-0.05, 0.75], [-1.35, 0.75]]) for (const z of [-0.5, 0.5]) { const a = own(s.box(w, 0.24, 0.8, 'iron', { r: 0.1, at: [x, 0.8, z] })), b = own(s.box(0.2, 0.95, 0.78, 'iron', { r: 0.08, at: [x - 0.42, 1.28, z], rot: [0, 0, 0.16] })); seats.push(a, b); root.add(a, b); }
-  root.add(s.ring(0.24, 0.035, 'black', { at: [0.92, 1.5, -0.5], rot: [0, Math.PI / 2 - 0.35, 0] }));
+  // A car park: asphalt with white bays, a kerb and a strip of grass.
+  root.add(s.box(8.8, 0.1, 4.7, '#6b6e72', { at: [0, 0.03, 0], rough: 0.9, tex: 'concrete', texSize: 1.3 }), s.box(8.8, 0.16, 0.14, 'concrete', { at: [0, 0.08, -2.4] }), s.box(8.8, 0.14, 1, 'grass', { at: [0, 0.07, -2.97] })); for (const z of [-1.95, 1.95]) root.add(s.box(7.4, 0.012, 0.09, '#efece2', { at: [-0.2, 0.084, z], rough: 0.8, cast: false })); root.add(s.box(0.09, 0.012, 3.99, '#efece2', { at: [3.55, 0.084, 0], rough: 0.8, cast: false }));
+  // The near doors are left away so that we look inside; the side windows slide down with "Windows open".
+  const own = (m) => { m.material = m.material.clone(); return m; }, shell = openCar(s, paint); root.add(shell, s.box(4, 0.08, 1.9, '#3a3d42', { at: [-0.25, 0.66, 0], tex: 'fabric', texSize: 0.6 }));
+  const dash = own(s.extrude([[0.99, 1.22], [0.95, 1.46], [1.02, 1.58], [1.3, 1.62], [1.44, 1.48], [1.4, 0.8], [1.2, 0.75]], 1.9, 'black', { bevel: 0.04, rough: 0.75 })), seats = []; root.add(dash);
+  for (const x of [-0.05, -1.42]) for (const z of [-0.47, 0.47]) { const o = seat(s, 0.82, '#5d6470'); o.position.set(x, 0.7, z); o.cloth.forEach((m) => seats.push(own(m))); root.add(o); }
+  root.add(s.ring(0.25, 0.032, 'black', { at: [0.84, 1.52, -0.47], rot: [0, Math.PI / 2, 0.38] }), s.cyl(0.075, 0.05, 'black', { at: [0.86, 1.52, -0.47], rot: [0, 0, Math.PI / 2 + 0.38] }), s.cyl(0.03, 0.4, 'iron', { at: [1.03, 1.45, -0.47], rot: [0, 0, Math.PI / 2 + 0.38] })); for (const a of [0.5, 2.64, 4.71]) root.add(s.box(0.022, 0.23, 0.045, 'black', { at: [0.84 - Math.sin(a) * 0.045, 1.52 + Math.sin(a) * 0.125, -0.47 + Math.cos(a) * 0.125], rot: [Math.PI / 2 - a, 0, 0.38] }));
   const star = sun(s, { r: 0.42 }); star.position.set(3.4, 5, -1.4); root.add(star);
-  const shadeTree = s.group(s.cyl(0.14, 2.6, 'darkwood', { at: [0, 1.3, 0] }), s.blob(1.75, 'leaf', { at: [0, 3.9, 0], squash: [1.5, 0.62, 1], bump: 0.25, seed: 3 })); shadeTree.position.set(0.9, 0.05, -1.9); root.add(shadeTree);
+  const shadeTree = tree(s, { h: 5.4, seed: 3 }); shadeTree.position.set(0.7, 0.1, -2.75); shadeTree.rotation.y = 0.8; root.add(shadeTree);
   // Sunlight aims at the dashboard and the seats; every ray that arrives leaves a red one that stays inside.
   const dart = new THREE.CapsuleGeometry(0.03, 0.22, 3, 8), NR = 30, rays = s.many(dart, NR, 'sun', { cast: false, plain: true }), infra = s.many(dart, NR, 'hot', { cast: false, plain: true }); root.add(rays.mesh, infra.mesh);
   const dir = new THREE.Vector3(-0.55, -0.83, 0.16).normalize(), UP = new THREE.Vector3(0, 1, 0), qs = new THREE.Quaternion().setFromUnitVectors(UP, dir), q = new THREE.Quaternion(), v = new THREE.Vector3();
-  const goals = [[1.28, 1.5], [1.15, 1.5], [0.05, 0.94], [0.2, 0.94], [-0.1, 0.94], [-1.2, 0.94]], R = Array.from({ length: NR }, (_, i) => ({ g: goals[i % goals.length], z: rand.range(-0.85, 0.85), u: rand() * 1.8, a: rand() * 6.28 }));
+  const goals = [[1.24, 1.68], [1.1, 1.67], [0.1, 0.98], [0.25, 0.99], [-0.05, 0.97], [-1.3, 0.97]], R = Array.from({ length: NR }, (_, i) => ({ g: goals[i % goals.length], z: rand.range(-0.85, 0.85), u: rand() * 1.8, a: rand() * 6.28 }));
   // Air inside: grains that heat up, rise and go round; an open window lets some of them out.
   const NA = 130, air = s.many('ball', NA, 'sky', { r: 0.045, cast: false }); root.add(air.mesh);
   const A = Array.from({ length: NA }, () => ({ x: rand.range(-1.8, 1.2), y: rand.range(1, 2.25), z: rand.range(-0.9, 0.9), k: rand.range(0.6, 1.3), s: rand() * 6.3, out: 0 }));
-  const cool = s.tone('water'), warm = s.tone('orange'), hot = s.tone('red'), dark = s.tone('black'), cloth = s.tone('iron'), mix = new THREE.Color(), shadeOf = (T) => (T < 40 ? mix.lerpColors(cool, warm, clamp((T - 15) / 25, 0, 1)) : mix.lerpColors(warm, hot, clamp((T - 40) / 25, 0, 1)));
+  const cool = s.tone('water'), warm = s.tone('orange'), hot = s.tone('red'), dark = s.tone('black'), cloth = s.tone('#5d6470'), mix = new THREE.Color(), shadeOf = (T) => (T < 40 ? mix.lerpColors(cool, warm, clamp((T - 15) / 25, 0, 1)) : mix.lerpColors(warm, hot, clamp((T - 40) / 25, 0, 1)));
   const therm = thermometer(s, { h: 1.5 }), outer = thermometer(s, { h: 1.5, name: 'cold' }); therm.scale.setScalar(0.75); therm.position.set(-0.62, 1.14, 1.0); outer.position.set(-3.7, 0.08, 1.5); root.add(therm, outer);
-  let clock = 1, T = 28;
+  let clock = 1, T = 28, low = -1;
   const on = (f) => () => root.visible && f();
-  const lIn = s.label('', on(() => [-0.62, 2.55, 0.9]), { side: 'top', tone: 'hot', priority: 3 }), lOut = s.label('', on(() => [-3.7, 1.62, 1.5]), { side: 'top', tone: 'cold' }), lDash = s.label('', on(() => [1.45, 1.55, 0.7]), { side: 'right', tone: 'hot' });
-  s.anchor('dash', on(() => [1.25, 1.5, 0.6])); s.anchor('glass', on(() => [0.95, 1.95, 0.7])); s.anchor('air', on(() => [-0.9, 2.05, 0.6])); s.anchor('seat', on(() => [-0.05, 0.95, 0.75])); s.anchor('gap', on(() => p.open > 0 && [-0.1, 2.36 - (p.open / 100) * 0.4, 1])); s.anchor('rays', on(() => !p.shade && [1.95, 2.55, 0.1]));
+  const lIn = s.label('', on(() => [-0.62, 2.62, 0.9]), { side: 'top', tone: 'hot', priority: 3 }), lOut = s.label('', on(() => [-3.7, 1.62, 1.5]), { side: 'top', tone: 'cold' }), lDash = s.label('', on(() => [1.5, 1.78, 0.75]), { side: 'right', tone: 'hot' });
+  s.anchor('dash', on(() => [1.18, 1.65, 0.05])); s.anchor('glass', on(() => [0.9, 2.05, 0.6])); s.anchor('air', on(() => [-0.9, 2.05, 0.6])); s.anchor('seat', on(() => [-0.05, 1.0, 0.75])); s.anchor('gap', on(() => p.open > 0 && [0.2, 2.24 - (p.open / 100) * 0.4, 1])); s.anchor('rays', on(() => !p.shade && [1.95, 2.55, 0.1]));
   const surface = () => T + (p.shade ? 4 : 23) * (1 - Math.exp(-p.minutes / 12));
   return {
     root,
     update(dt, t) {
       T = cabin(p.minutes, p.outside, p.open, p.shade); const top = surface(), wind = p.open / 100;
       shadeTree.visible = p.shade;
-      slide.forEach(({ m, q: c, k }) => { const pos = m.geometry.attributes.position, order = [0, 1, 2, 0, 2, 3]; order.forEach((j, i) => { const low = c[j][1] < 2 ? c[j] : null, y = low ? c[j][1] : 2.35 - 0.93 * wind, twin = c[j === 2 ? 1 : 0], x = low ? c[j][0] : c[j][0] + (twin[0] - c[j][0]) * wind; pos.setXYZ(i, x, y, k * (1.05 - (low ? 0 : 0.08 * (1 - wind)))); }); pos.needsUpdate = true; });
+      if (wind !== low) shell.open(low = wind);
       R.forEach((r, i) => {
         r.u += dt * 0.75; if (r.u > 2) { r.u -= 2; r.z = rand.range(-0.85, 0.85); r.a = rand() * 6.28; }
         if (p.shade) { rays.hide(i); infra.hide(i); return; }
@@ -210,7 +203,7 @@ function parked(s) {
         if (r.u < 1) rays.turn(i, r.g[0] - dir.x * back, r.g[1] - dir.y * back, r.z - dir.z * back, 1, qs); else rays.hide(i);
         // Infrared light runs from the hot surface to the glass or the roof and is taken up there.
         const w = clamp(r.u - 1, 0, 1) * 1.15; v.set(Math.cos(r.a) * 0.75, 0.9, Math.sin(r.a) * 0.5).normalize();
-        const y = r.g[1] + v.y * w; if (r.u >= 1 && y < 2.28 && p.minutes > 1) infra.turn(i, clamp(r.g[0] + v.x * w, -1.7, 1.2), y, clamp(r.z + v.z * w, -0.9, 0.9), 1, q.setFromUnitVectors(UP, v)); else infra.hide(i);
+        const y = r.g[1] + v.y * w; if (r.u >= 1 && y < 2.28 && p.minutes > 1) infra.turn(i, clamp(r.g[0] + v.x * w, -1.7, Math.min(1.2, 1.2 - (y - 1.75) * 1.5)), y, clamp(r.z + v.z * w, -0.9, 0.9), 1, q.setFromUnitVectors(UP, v)); else infra.hide(i);
       }); rays.done(); infra.done();
       const c = shadeOf(T).clone();
       A.forEach((a, i) => {
@@ -242,14 +235,24 @@ function parked(s) {
 function origin(s) {
   const { p, THREE } = s, root = s.add(s.group()), rand = s.rng(31), G = {};
   // Four possible makers on the left, one shown at a time.
-  const stage = () => { const g = s.group(s.box(2.6, 0.3, 2.6, 'soil', { at: [0, 0.15, 0] })); g.position.set(-3.35, 0, 0); root.add(g); return g; };
-  { const g = (G.fossil = stage()); g.add(s.box(2.6, 0.08, 2.6, 'grass', { at: [0, 0.33, 0] }), s.box(2.62, 0.12, 2.62, 'black', { at: [0, 0.12, 0] }), s.box(1.3, 0.75, 1, 'brick', { at: [-0.3, 0.74, 0] }), s.cyl(0.17, 2.1, 'concrete', { top: 0.12, at: [0.7, 1.4, 0] }), s.cyl(0.125, 0.16, 'red', { at: [0.7, 2.2, 0] }), s.box(0.5, 0.35, 1.02, 'iron', { at: [-0.55, 1.28, 0] })); g.mouth = [0.7, 2.5, 0]; }
-  { const g = (G.volcano = stage()); g.add(s.box(2.6, 0.08, 2.6, 'grass', { at: [0, 0.33, 0] }), s.lathe([[1.2, 0], [0.75, 0.55], [0.42, 1.2], [0.27, 1.75], [0.16, 1.6], [0, 1.55]], 'rock', { at: [0, 0.35, 0], seg: 28 }), s.disc(0.19, 'lava', { at: [0, 1.96, 0], glow: 0.9 })); g.mouth = [0, 2.15, 0]; }
-  { const g = (G.ocean = stage()); const w = s.surface(26, 26, 2.6, 2.6, 'water', { opacity: 0.9, rough: 0.25 }); g.add(w, s.box(2.58, 0.9, 2.58, 'water', { opacity: 0.7, at: [0, 0.75, 0], cast: false })); w.position.y = 1.22; g.sea = w; g.mouth = [0, 1.35, 0]; }
-  { const g = (G.wood = stage()); g.add(s.box(2.6, 0.08, 2.6, 'grass', { at: [0, 0.33, 0] })); [[-0.8, -0.7], [0.1, -0.8], [0.9, -0.5], [-0.9, 0.3], [0.85, 0.5]].forEach(([x, z], i) => { const o = tree(s, { h: 1.2, kind: i % 2 ? 'pine' : 'round', seed: i + 2 }); o.position.set(x, 0.36, z); g.add(o); }); [[-0.2, 0.35], [0.1, 0.55], [-0.05, 0.2]].forEach(([x, z], i) => g.add(s.cyl(0.08, 0.8, 'darkwood', { at: [x, 0.47 + i * 0.05, z], rot: [Math.PI / 2 - 0.15, 0, i * 1.1] }))); g.fire = s.group(s.cone(0.26, 0.6, 'orange', { at: [0, 0.85, 0.35], glow: 0.8 }), s.cone(0.14, 0.4, 'yellow', { at: [0.05, 0.8, 0.45], glow: 1 })); g.add(g.fire); g.mouth = [0, 1.3, 0.35]; }
+  const hill = hills(s.rng(4)), stage = (height = () => 0, kinds, seam = '#8f887d') => { const g = s.group(), up = (x, z) => 0.35 + 0.04 * (hill(x * 1.4, z * 1.4, 3) - 0.5) + height(x, z), n = s.low ? 40 : 84; g.position.set(-3.35, 0, 0); root.add(g); g.at = up; g.land = land(s, { w: 2.6, d: 2.6, nx: n, nz: n, grounds: [['grass', 0.6, 0.8, 'grass'], ['soil', 0.6, 0.8, '#8a7a66'], ['rock', 0.9, 1.3, '#6d6259']], layers: [[0.05, '#54402e'], [0.13, '#8a6b4c'], [0.18, '#8f887d'], [0.27, seam], [9, '#79726a']] }).set(up, kinds || ((x, z) => { const k = clamp((hill(x * 2, z * 2, 3) - 0.62) * 8, 0, 0.7); return [1 - k, k, 0]; })); g.add(g.land); return g; };
+  { // A coal power station: boiler house, turbine hall, cooling tower, chimney, and a heap of coal on its belt.
+    const g = (G.fossil = stage(undefined, (x, z) => { const y = clamp((1.15 - Math.max(Math.abs(x), Math.abs(z)) + 0.15 * hill(x * 3, z * 3)) * 8, 0, 1); return [1 - y, y, 0]; }, '#1f1d1c')), y = 0.36, wall = { texSize: 0.5 };
+    g.add(s.box(0.62, 1.12, 0.7, 'bricks', { at: [-0.05, y + 0.56, -0.25], ...wall }), s.box(0.66, 0.05, 0.74, 'concrete', { at: [-0.05, y + 1.14, -0.25] }), s.box(0.2, 0.16, 0.24, 'steel', { at: [-0.15, y + 1.24, -0.3] }), s.box(0.95, 0.5, 0.62, 'bricks', { at: [-0.05, y + 0.25, 0.42], ...wall }));
+    const roof = s.extrude([[-0.36, 0], [0.36, 0], [0, 0.17]], 0.99, 'zinc', { bevel: 0.01, rough: 0.6 }); roof.rotation.y = Math.PI / 2; roof.position.set(-0.05, y + 0.51, 0.42); g.add(roof);
+    for (let i = 0; i < 5; i++) g.add(s.box(0.1, 0.24, 0.02, '#ffd98a', { at: [-0.42 + i * 0.185, y + 0.28, 0.735], glow: 0.25 })); for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) g.add(s.box(0.1, 0.16, 0.02, '#4e6470', { at: [-0.24 + i * 0.19, y + 0.62 + j * 0.2 - (j ? 0 : 0.0), 0.107], rough: 0.2 }));
+    g.add(s.cyl(0.15, 1.95, 'concrete', { top: 0.1, at: [0.7, y + 0.97, 0] }), ...[0, 1].map((i) => s.cyl(0.118 - i * 0.008, 0.13, 'red', { top: 0.115 - i * 0.008, at: [0.7, y + 1.5 + i * 0.27, 0] })), s.cyl(0.19, 0.1, 'concrete', { at: [0.7, y + 0.05, 0] }), s.tube([[0.26, y + 0.8, -0.2], [0.45, y + 0.82, -0.12], [0.62, y + 0.7, -0.03]], 0.06, 'zinc'));
+    g.add(s.lathe([[0.36, 0], [0.31, 0.2], [0.25, 0.55], [0.225, 0.8], [0.24, 1.0], [0.225, 1.0], [0.21, 0.8], [0.235, 0.55], [0.3, 0.2]], 'concrete', { at: [-0.86, y, -0.72], seg: 40 }), s.blob(0.34, 'black', { at: [0.72, y + 0.05, 0.82], squash: [1.2, 0.62, 0.95], bump: 0.2, seed: 4, tex: 'stone', texSize: 0.35 }), s.box(0.86, 0.035, 0.1, 'iron', { at: [0.42, y + 0.62, -0.62], rot: [0, 0.0, -0.75] }), s.cyl(0.015, 0.5, 'iron', { at: [0.55, y + 0.25, -0.62] }));
+    g.mouth = [0.7, 2.4, 0]; }
+  { // A volcano with gullies and an open crater.
+    const cone = (x, z) => { const r = Math.hypot(x, z), a = Math.atan2(z, x), f = clamp(1.72 - r * 1.75 + 0.42 * r * r, 0, 1.3); return r < 0.19 ? 1.2 : f * (1 + 0.1 * Math.min(1, r) * (Math.sin(a * 9 + 2 * hill(x * 2, z * 2)) + (hill(x * 4, z * 4, 3, true) - 0.6) * 2)) * 1.12; }, g = (G.volcano = stage(cone, (x, z, y, up) => { const h = y - 0.4, r = clamp(h * 4 - 0.6 + hill(x * 4, z * 4, 2), 0, 1); return [1 - r, r * 0.35, r * 0.65]; }));
+    g.add(s.disc(0.21, 'lava', { at: [0, 1.66, 0], glow: 0.9 })); const stream = []; for (let i = 0; i < 8; i++) { const r = 0.22 + i * 0.1, a = 1.15 + 0.12 * Math.sin(i), x = r * Math.cos(a), z = r * Math.sin(a); stream.push([x, g.at(x, z) + 0.005, z]); } g.add(s.tube(stream, 0.03, 'lava', { glow: 0.7 })); g.mouth = [0, 1.9, 0]; }
+  { const g = s.group(s.box(2.6, 0.32, 2.6, 'sand', { at: [0, 0.16, 0], tex: 'sand', texSize: 0.8 })), w = water(s, { w: 2.58, d: 2.58, h: 0.9, nx: 26, nz: 26, opacity: 0.6 }); g.position.set(-3.35, 0, 0); root.add(g); G.ocean = g; w.position.y = 1.24; g.add(w); g.sea = w; for (const [x, z, r] of [[-0.7, 0.8, 0.16], [0.5, 0.9, 0.2], [0.8, 0.4, 0.12], [-0.2, 1.0, 0.1]]) g.add(s.blob(r, 'stone', { at: [x, 0.36, z], squash: [1.2, 0.7, 1], seed: x * 9, seg: 3, tex: 'stone', texSize: 0.5 })); g.mouth = [0, 1.35, 0]; }
+  { const g = (G.wood = stage()); [[-0.8, -0.7], [0.1, -0.8], [0.9, -0.5], [-0.9, 0.3], [0.85, 0.5], [-0.35, -1.05], [0.5, -1.05]].forEach(([x, z], i) => { const o = tree(s, { h: 1.2, kind: i % 2 ? 'pine' : 'round', seed: i + 2 }); o.position.set(x, 0.34, z); g.add(o); });
+    [[-0.12, 0.45, 0.2, 0], [0.12, 0.45, -0.25, 0], [0, 0.4, 0.1, 0.13], [0.02, 0.5, 1.5, 0.08]].forEach(([x, z, a, y]) => g.add(s.cyl(0.065, 0.8, 'bark', { at: [x, 0.42 + y, z], rot: [Math.PI / 2, 0, a], texSize: 0.5 }), s.cyl(0.055, 0.806, '#d9b98a', { at: [x, 0.42 + y, z], rot: [Math.PI / 2, 0, a] }))); g.fires = [[0, 0.45, 0.8], [-0.17, 0.55, 0.5], [0.18, 0.5, 0.6]].map(([x, z, size]) => { const f = flame(s, { size }); f.position.set(x, 0.42, z); g.add(f); return f; }); g.add(s.disc(0.42, '#2b2723', { at: [0, 0.376, 0.45] })); g.mouth = [0, 1.3, 0.35]; }
   // A glass box with a sample of the air: one molecule for 4 ppm.
   const B = [0.05, 1.9, 0], W = 2.5, H = 2.9, D = 1.9; root.add(s.box(W, H, D, 'sky', { opacity: 0.16, at: B, cast: false }), edges(s, W, H, D, 'muted', B), s.box(W + 0.2, 0.12, D + 0.2, 'wood', { at: [B[0], 0.38, 0] }), s.box(W - 0.3, 0.32, D - 0.3, 'darkwood', { at: [B[0], 0.16, 0] }));
-  const N = 110, core = s.many('ball', N, 'ink', { r: 0.075, cast: false, seg: 2 }), sides = s.many('ball', N * 2, 'red', { r: 0.058, cast: false, seg: 2 }); root.add(core.mesh, sides.mesh);
+  const N = 110, core = s.many('ball', N, 'black', { r: 0.075, cast: false, seg: 2 }), sides = s.many('ball', N * 2, 'red', { r: 0.058, cast: false, seg: 2 }); root.add(core.mesh, sides.mesh);
   const M = Array.from({ length: N }, () => ({ x: rand.range(-1.1, 1.1), y: rand.range(-1.3, 1.3), z: rand.range(-0.8, 0.8), v: [rand.gauss() * 0.16, rand.gauss() * 0.16, rand.gauss() * 0.16], a: rand() * 6.3, b: rand() * 3 }));
   for (let i = 72; i < N; i++) core.tint(i, 'orange');
   const F = 26, fumes = s.many('ball', F, 'orange', { r: 0.07, cast: false }), flow = Array.from({ length: F }, (_, i) => [i / F, rand.range(-0.25, 0.25), rand.range(-0.4, 0.4)]); root.add(fumes.mesh);
@@ -279,7 +282,7 @@ function origin(s) {
       }); core.done(); sides.done();
       const g = G[p.origin], more = clamp((look(CO2, Math.min(2025, p.year + 3)) - look(CO2, p.year - 5)) / 15, 0.12, 1);
       flow.forEach((k, i) => { k[0] = (k[0] + dt * 0.16) % 1; if (i > F * more) { fumes.hide(i); return; } const u = k[0], x0 = g.mouth[0] - 3.35, y0 = g.mouth[1]; fumes.at(i, x0 + (B[0] - 1.1 - x0) * u * u + k[1] * u, y0 + (3 - y0) * Math.sin(u * 1.57) + 0.12 * Math.sin(u * 9 + i), g.mouth[2] * (1 - u) + k[2] * u, 0.6 + 0.8 * u * (1 - u) * 2); }); fumes.done();
-      if (g.sea) g.sea.set((x, z) => 0.05 * Math.sin(x * 3 + t * 1.4) + 0.04 * Math.sin(z * 3.4 - t)); if (g.fire) g.fire.scale.set(1, 1 + 0.12 * Math.sin(t * 5), 1);
+      if (g.sea) g.sea.set((x, z) => 0.05 * Math.sin(x * 3 + t * 1.4) + 0.04 * Math.sin(z * 3.4 - t)); g.fires?.forEach((f, i) => f.flicker(t + i * 1.7));
       if ((clock += dt) < 0.12) return; clock = 0;
       ppm.set(`${fmt(c, 0)} ppm CO₂`);
       const fit = aim.map((v, i) => Math.abs(scale(i, v) - scale(i, real[i])) < 0.07), count = fit.filter(Boolean).length;
@@ -296,6 +299,69 @@ function origin(s) {
 }
 
 // ---------- helpers ----------
+
+/**
+ * The shared car, 6.2 long, without the doors on the near side (+z) and with clear glass, so that one can look inside.
+ * .windows: panes of the doors [{ mesh, side }], .open(0–1) lets them down.
+ */
+function openCar(s, paint, opacity = 1) {
+  const { THREE } = s, g = car(s, { l: 6.2, name: paint }), body = [...g.body.children], dark = s.tone('glass').lerp(s.tone('night'), 0.85), coat = s.tone(paint), panes = new Set(), key = (x, y, z) => `${Math.round(x * 150)},${Math.round(y * 150)},${Math.round(z * 150)}`;
+  const parts = body.map((m) => { const q = m.geometry.toNonIndexed(), P = q.attributes.position.array, C = q.attributes.color?.array, own = m.material.color; return { m, q, P, n: P.length / 9, is: (i, c) => { const j = i * 9; return C ? Math.abs(C[j] - c.r) + Math.abs(C[j + 1] - c.g) + Math.abs(C[j + 2] - c.b) < 0.02 : own.equals(c); }, mid: (i) => [0, 1, 2].map((k) => (P[i * 9 + k] + P[i * 9 + 3 + k] + P[i * 9 + 6 + k]) / 3) }; });
+  const upright = (P, i) => { const j = i * 9, a = [0, 1, 2].map((k) => P[j + 3 + k] - P[j + k]), b = [0, 1, 2].map((k) => P[j + 6 + k] - P[j + k]), n = [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; return Math.abs(n[2]) > 0.6 * Math.hypot(...n); };
+  const pick = (q, list) => { const out = new THREE.BufferGeometry(); for (const [name, a] of Object.entries(q.attributes)) { const n = a.itemSize * 3, b = new Float32Array(list.length * n); list.forEach((v, j) => { for (let k = 0; k < n; k++) b[j * n + k] = a.array[v * n + k]; }); out.setAttribute(name, new THREE.BufferAttribute(b, a.itemSize)); } return out; };
+  for (const k of parts) for (let i = 0; i < k.n; i++) if (k.is(i, dark)) { const c = k.mid(i); for (const a of [-0.0033, 0.0033]) for (const b of [-0.0033, 0.0033]) for (const d of [-0.0033, 0.0033]) panes.add(key(c[0] + a, c[1] + b, c[2] + d)); }
+  // Paint lies under every pane: take it away there, as well as the doors between the sill, the wheels and the middle post.
+  const door = (c) => c[2] > 0.26 && c[2] < 0.43 && c[1] > 0.185 && c[1] < 0.73 && ((c[0] > -0.6 && c[0] < -0.13) || (c[0] > -0.05 && c[0] < 0.362));
+  g.windows = [];
+  for (const { m, q, P, n, is, mid } of parts) {
+    const keep = [], glass = { 1: [], '-1': [], 0: [] }; let painted = false;
+    for (let i = 0; i < n; i++) { const c = mid(i); painted ||= is(i, coat); if (is(i, dark)) glass[upright(P, i) ? Math.sign(c[2]) : 0].push(i); else if (!panes.has(key(...c)) && !(door(c) && (c[1] < 0.6 || upright(P, i)))) keep.push(i); }
+    for (const side of [1, -1, 0]) if (glass[side].length) { const mesh = s.mesh(pick(q, glass[side]), 'glass', { opacity: 0.2, side: 'double', cast: false }); g.body.add(mesh); if (side) g.windows.push({ mesh, side, all: mesh.geometry.attributes.position.array.slice() }); }
+    m.geometry = pick(q, keep); m.material = m.material.clone(); m.material.side = THREE.DoubleSide; if (painted && opacity < 1) { m.material.transparent = true; m.material.opacity = opacity; m.castShadow = false; }
+  }
+  g.open = (u) => g.windows.forEach(({ mesh, all }) => { const a = mesh.geometry.attributes.position, foot = 0.545; for (let i = 0; i < a.count; i++) { const y = all[i * 3 + 1]; a.setY(i, y > foot ? foot + (y - foot) * (1 - 0.92 * u) : y); } a.needsUpdate = true; });
+  return g;
+}
+
+/** A seat for w wide that faces +x: cushion, leaning back and headrests; .cloth are its cushions. */
+function seat(s, w, name) {
+  const cloth = { bevel: 0.05, tex: 'fabric', texSize: 0.4, rough: 0.95 }, heads = w > 1.2 ? [-w / 4, w / 4] : [0];
+  const soft = [s.extrude([[-0.42, 0.08], [0.34, 0.1], [0.4, 0.2], [0.34, 0.28], [0, 0.24], [-0.36, 0.2]], w - 0.1, name, cloth), s.extrude([[-0.5, 0.16], [-0.34, 0.16], [-0.38, 0.5], [-0.46, 0.96], [-0.58, 0.94], [-0.6, 0.6]], w - 0.1, name, cloth), ...heads.map((z) => s.box(0.12, 0.2, 0.36, name, { r: 0.05, tex: 'fabric', texSize: 0.4, at: [-0.54, 1.16, z], rot: [0, 0, 0.12] }))];
+  const g = s.group(...soft, ...heads.flatMap((z) => [-0.07, 0.07].map((d) => s.cyl(0.012, 0.14, 'steel', { at: [-0.53, 1.03, z + d] }))), s.box(0.5, 0.1, w * 0.8, 'iron', { at: [-0.05, 0.02, 0] })); g.cloth = soft; return g;
+}
+
+/** Smooth hills from a table of random numbers, 0…1; rough adds smaller and smaller ones, sharp turns the hollows into crests. */
+function hills(rand) {
+  const G = Array.from({ length: 1024 }, () => rand()), q = (a, b) => G[((a & 31) << 5) + (b & 31)];
+  const one = (x, y) => { const i = Math.floor(x), j = Math.floor(y), u = x - i, v = y - j, a = u * u * (3 - 2 * u), b = v * v * (3 - 2 * v); return (q(i, j) * (1 - a) + q(i + 1, j) * a) * (1 - b) + (q(i, j + 1) * (1 - a) + q(i + 1, j + 1) * a) * b; };
+  return (x, y, rough = 1, sharp = false) => { let h = 0, k = 0.5, all = 0; for (let i = 0; i < rough; i++) { const v = one(x + i * 7.3, y - i * 3.1); h += k * (sharp ? 1 - Math.abs(2 * v - 1) : v); all += k; k *= 0.5; [x, y] = [x * 1.62 + y * 1.18, y * 1.62 - x * 1.18]; } return h / all; };
+}
+
+/**
+ * Land cut out as a block of w × d: a skin with several grounds over cut faces that show the layers below.
+ * grounds: up to four [scan, size of a tile, relief, colour]; layers: [[lower edge below the skin, colour], …] from the top down.
+ * .set((x, z) => height, (x, z, height, level) => [weight of each ground])
+ */
+function land(s, { w, d, nx, nz, base = 0, grounds, layers, tex = 'rock', size = 1.6 }) {
+  const { THREE } = s, g = s.group(), top = s.surface(nx, nz, w, d, 'white', { paint: true, rough: 0.96 }), { position: P, normal: N, color: C } = top.geometry.attributes, K = new THREE.BufferAttribute(new Float32Array(P.count * 4), 4), hue = grounds.map((q) => s.tone(q[3])), L = layers.length;
+  top.geometry.setAttribute('kinds', K); top.material = top.material.clone(); top.material.side = THREE.FrontSide; g.add(top);
+  const rock = new THREE.MeshStandardNodeMaterial({ color: '#ffffff', vertexColors: true, roughness: 0.96 });
+  if (!s.low) { dressLand(top.material, grounds.map(([scan, tile, bump], i) => ({ tex: scan, size: tile, bump, where: (y, up, T) => T.attribute('kinds', 'vec4')['xyzw'[i]] }))); dress(rock, { tex, size, bump: 0.9, shade: 0.8 }); }
+  const walls = [[nx, 0, 1], [nz, 1, 0], [nx, 0, -1], [nz, -1, 0]].map(([n, ax, az]) => {
+    const m = n + 1, p = new Float32Array(m * L * 6), q = new Float32Array(m * L * 6), c = new Float32Array(m * L * 6), idx = [];
+    layers.forEach(([, colour], k) => { const t = s.tone(colour); for (let i = 0; i < m; i++) for (const e of [0, 1]) { const o = ((k * m + i) * 2 + e) * 3, u = i / n - 0.5; p[o] = ax ? (ax * w) / 2 : az * u * w; p[o + 2] = az ? (az * d) / 2 : -ax * u * d; q[o] = ax; q[o + 2] = az; t.toArray(c, o); if (!e && i < n) { const a = (k * m + i) * 2; idx.push(a, a + 2, a + 3, a, a + 3, a + 1); } } });
+    const b = new THREE.BufferGeometry(); b.setAttribute('position', new THREE.BufferAttribute(p, 3)); b.setAttribute('normal', new THREE.BufferAttribute(q, 3)); b.setAttribute('color', new THREE.BufferAttribute(c, 3)); b.setIndex(idx);
+    const o = new THREE.Mesh(b, rock); o.castShadow = o.receiveShadow = true; o.frustumCulled = false; g.add(o); return { m, p, b };
+  });
+  g.set = (height, kinds) => {
+    top.set(height);
+    for (let i = 0; i < P.count; i++) { const k = kinds(P.getX(i), P.getZ(i), P.getY(i), N.getY(i)); let r = 0, a = 0, b = 0, all = 1e-4; for (let j = 0; j < hue.length; j++) { const v = Math.max(0, k[j] || 0); K.array[i * 4 + j] = v; r += v * hue[j].r; a += v * hue[j].g; b += v * hue[j].b; all += v; } C.setXYZ(i, r / all, a / all, b / all); }
+    K.needsUpdate = C.needsUpdate = true;
+    for (const { m, p, b } of walls) { for (let i = 0; i < m; i++) { const x = p[i * 6], z = p[i * 6 + 2], h = height(x, z); let hi = h; layers.forEach(([deep], k) => { const lo = k === L - 1 ? base : Math.min(hi, Math.max(base, h - (typeof deep === 'function' ? deep(x, z) : deep))), o = (k * m + i) * 6; p[o + 1] = lo; p[o + 4] = hi; hi = lo; }); } b.attributes.position.needsUpdate = true; }
+    return g;
+  };
+  return g;
+}
 
 /** The twelve edges of a box round a centre. */
 function edges(s, w, h, d, name, at = [0, 0, 0]) {

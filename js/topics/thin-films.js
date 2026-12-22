@@ -50,7 +50,7 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>A soap film sends back at most about 8 % of the light. In “Soap bubble” the colours are shown some twelve times brighter, against a dark wall and under an evenly white sky. The way the film flows is a simple pattern and not a simulation of the water. The thickness and the colour that belongs to it are calculated. Light that bounces off the far side of the bubble is left out.</p>',
+        '<p>A soap film sends back at most about 8 % of the light. In “Soap bubble” the colours are shown some twelve times brighter, against a dark curtain and under an evenly white sky. The way the film flows is a simple pattern and not a simulation of the water. The thickness and the colour that belongs to it are calculated. Light that bounces off the far side of the bubble is left out.</p>',
         '<p>“Inside the film” shows one slanted ray of one pure colour. The two reflections are drawn as strong as the light that comes in, though each holds only about 2 % of it, and they are moved apart so that you can tell them from each other.</p>',
         '<p>“Butterfly” and “Shelves on the wing” treat the shelves as eight even layers. Real shelves are narrow and uneven. That spreads the light, so the wing looks blue from many directions and not only from one, unlike a bubble.</p>',
       ].join(''),

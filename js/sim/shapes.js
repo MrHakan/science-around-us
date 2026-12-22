@@ -1,11 +1,13 @@
 // Building blocks every simulation gets on its `s` object: materials by name, simple shapes with
 // shadows, instanced crowds, thick lines, arrows, height fields, glows and GPU particles.
 import * as THREE from '../vendor/three.js';
+import { SCANS, SURFACES, dress, rimmed } from './surfaces.js';
+import { loftGeometry, sculpted } from './sculpt.js';
 
 // Everyday materials, [light theme, dark theme]. Theme names (accent, hot, cold, good, bad, warn,
 // ink, muted, faint, rule, paper, panel, physics, chemistry, biology, earth) work too, and any CSS colour.
 export const PALETTE = {
-  white: ['#fbfaf6', '#e9e5da'], bone: ['#efe6d2', '#d8ccb2'], black: ['#2b2a28', '#111110'], stone: ['#a9a297', '#8b857b'],
+  white: ['#fbfaf6', '#e9e5da'], bone: ['#efe6d2', '#d8ccb2'], black: ['#2b2a28', '#403f3c'], stone: ['#a9a297', '#8b857b'],
   steel: ['#9aa5ae', '#a9b5be'], iron: ['#6b7076', '#7b8188'], copper: ['#c57848', '#d98a57'], gold: ['#d9a93a', '#e3b64a'], zinc: ['#b9c4c9', '#bcc7cc'],
   wood: ['#b98a5a', '#a87b4e'], darkwood: ['#7d5a3c', '#75553a'], brick: ['#b5593f', '#b0573e'], concrete: ['#bdb8ad', '#8f8b82'], glass: ['#bcd8dd', '#a9cbd2'],
   water: ['#4d97b8', '#4b93b5'], deep: ['#1f5f84', '#1d587b'], ice: ['#cfe6ee', '#bcdbe6'], foam: ['#f3f9f9', '#dfeaea'], sky: ['#a9cfe6', '#5f8db0'],
@@ -13,6 +15,7 @@ export const PALETTE = {
   skin: ['#e0ab86', '#d29c77'], blood: ['#b8352f', '#cc4a42'], muscle: ['#c4574e', '#c75f56'], fat: ['#f0d48a', '#e0c479'], nerve: ['#e6c65a', '#e6c65a'],
   red: ['#c9402c', '#e0604a'], orange: ['#e08a2e', '#ec9a45'], yellow: ['#ecc23f', '#f0ca52'], green: ['#4c9a5b', '#68b777'], teal: ['#2f8f8b', '#4aada8'],
   blue: ['#2f6fb3', '#6aa5e2'], violet: ['#7450a8', '#a888d6'], pink: ['#d9708c', '#e58ba3'], brown: ['#80573a', '#8f6646'], grey: ['#8d8a84', '#9b9890'],
+  bark: ['#8a6a4d', '#7e6147'], planks: ['#b98a5a', '#a87b4e'], bricks: ['#b5644a', '#ad5f47'], tiles: ['#b5593f', '#b0573e'], plaster: ['#f2ede1', '#ded8c9'],
   sun: ['#ffc94d', '#ffd166'], night: ['#1d2742', '#1d2742'],
 };
 
@@ -25,16 +28,29 @@ export function attachShapes(s) {
   s.tone = tone;
 
   const cache = new Map();
-  /** Matte material by name. opts: opacity, rough, metal, glow (0–1), flat, side: 'double', plain (no lighting). */
-  s.mat = (name = 'stone', opts = {}) => {
+  const fine = !s.low; // scans, soft edges and rounder balls; left out on slow machines and in most tests
+  /**
+   * Material by name. A name brings its surface along (js/sim/surfaces.js): 'wood' has a grain, 'steel'
+   * shines. opts: opacity, rough, metal, glow (0–1), flat, side: 'double', plain (no lighting),
+   * tex: a scan for any colour ('fabric', 'plaster', …) or false for none.
+   */
+  s.mat = (name = 'stone', opts = {}, grain = 'y') => {
     if (name?.isMaterial) return name;
-    const key = `${name?.isColor ? name.getHexString() : name}|${JSON.stringify(opts)}`;
+    const own = (typeof name === 'string' && SURFACES[name]) || {};
+    const look = opts.tex === false ? { ...own, tex: null } : typeof opts.tex === 'string' ? { ...(SCANS[opts.tex] || SURFACES[opts.tex] || { tex: opts.tex }), ...(opts.texSize ? { size: opts.texSize } : {}) } : own;
+    const way = look.grain ? grain : '';
+    const key = `${name?.isColor ? name.getHexString() : name}|${JSON.stringify(opts)}|${way}`;
     if (cache.has(key)) return cache.get(key);
-    const { opacity = 1, rough = 0.78, metal = 0, glow = 0, flat = false, side, plain = false, vertexColors = false } = opts;
+    const { opacity = 1, rough = look.rough ?? 0.72, metal = look.metal ?? 0, glow = 0, flat = false, side, plain = false, vertexColors = false } = opts;
     const color = name?.isColor ? name.clone() : tone(name);
     const M = plain ? THREE.MeshBasicNodeMaterial : THREE.MeshStandardNodeMaterial;
     const m = new M({ color, transparent: opacity < 1, opacity, depthWrite: opacity >= 0.95, side: side === 'double' ? THREE.DoubleSide : side === 'back' ? THREE.BackSide : THREE.FrontSide, vertexColors });
-    if (!plain) { m.roughness = rough; m.metalness = metal; m.flatShading = flat; if (glow) { m.emissive = color.clone(); m.emissiveIntensity = glow; } }
+    if (!plain) {
+      m.roughness = rough; m.metalness = s.low ? metal * 0.25 : metal; m.flatShading = flat;
+      if (glow) { m.emissive = color.clone(); m.emissiveIntensity = glow; }
+      if (fine && look.tex && opacity >= 0.95 && !flat && !vertexColors) dress(m, look, way || 'y');
+      else if (fine && look.rim && opacity < 0.95) rimmed(m, look.rim);
+    }
     cache.set(key, m);
     return m;
   };
@@ -43,7 +59,7 @@ export function attachShapes(s) {
   /** Mesh from any geometry. opts: at, rot, cast, receive + material options. */
   s.mesh = (geometry, name, opts) => {
     const o = split(opts);
-    const m = new THREE.Mesh(geometry, s.mat(name, o.mat));
+    const m = new THREE.Mesh(geometry, s.mat(name, o.mat, grainOf(geometry, name, o.mat)));
     m.castShadow = o.cast && !(o.mat.opacity < 0.6) && !o.mat.plain;
     m.receiveShadow = o.receive && !o.mat.plain;
     if (o.at) m.position.set(...o.at);
@@ -54,9 +70,16 @@ export function attachShapes(s) {
   s.add = (obj, x, y, z, parent = s.root) => { if (x !== undefined) obj.position.set(x, y ?? 0, z ?? 0); parent.add(obj); return obj; };
   s.group = (...children) => { const g = new THREE.Group(); if (children.length) g.add(...children); return g; };
 
-  s.ball = (r, name, opts = {}) => s.mesh(new THREE.SphereGeometry(r, opts.seg || 32, Math.round((opts.seg || 32) / 2)), name, drop(opts, 'seg'));
-  s.box = (w, h, d, name, opts = {}) => s.mesh(opts.r ? roundedBox(w, h, d, opts.r) : new THREE.BoxGeometry(w, h, d), name, drop(opts, 'r'));
-  s.cyl = (r, h, name, opts = {}) => s.mesh(new THREE.CylinderGeometry(opts.top ?? r, r, h, opts.seg || 40, 1, Boolean(opts.open), 0, opts.arc ?? Math.PI * 2), name, drop(opts, 'top', 'seg', 'open', 'arc'));
+  s.ball = (r, name, opts = {}) => { const n = opts.seg || (fine ? 48 : 32); return s.mesh(new THREE.SphereGeometry(r, n, Math.round(n / 2)), name, drop(opts, 'seg')); };
+  // Real edges are never perfectly sharp: a tiny bevel catches the light. r: a larger radius, r: 0 for none.
+  const softEdge = (small, opts) => (fine && opts.r === undefined && !(opts.opacity < 0.95) && !opts.plain && small > 0.03 ? Math.min(0.022, small * 0.08) : opts.r || 0);
+  s.box = (w, h, d, name, opts = {}) => { const r = softEdge(Math.min(w, h, d), opts); return s.mesh(r ? roundedBox(w, h, d, r) : new THREE.BoxGeometry(w, h, d), name, drop(opts, 'r')); };
+  s.cyl = (r, h, name, opts = {}) => {
+    const top = opts.top ?? r, e = opts.open || opts.arc ? 0 : softEdge(Math.min(top * 2, r * 2, h), opts), n = opts.seg || (fine ? 56 : 40);
+    const rest = drop(opts, 'top', 'seg', 'open', 'arc', 'r');
+    if (!e) return s.mesh(new THREE.CylinderGeometry(top, r, h, n, 1, Boolean(opts.open), 0, opts.arc ?? Math.PI * 2), name, rest);
+    return s.mesh(softCylinder(top, r, h, n, e), name, rest);
+  };
   s.cone = (r, h, name, opts = {}) => s.mesh(new THREE.ConeGeometry(r, h, opts.seg || 32), name, drop(opts, 'seg'));
   s.capsule = (r, h, name, opts = {}) => s.mesh(new THREE.CapsuleGeometry(r, h, 6, opts.seg || 18), name, drop(opts, 'seg'));
   s.ring = (r, tube, name, opts = {}) => s.mesh(new THREE.TorusGeometry(r, tube, 14, opts.seg || 72, opts.arc ?? Math.PI * 2), name, drop(opts, 'seg', 'arc'));
@@ -89,14 +112,23 @@ export function attachShapes(s) {
     return s.mesh(m, name, opts);
   };
 
+  /** Smooth living shape out of balls and limbs that melt together: see js/sim/sculpt.js. */
+  s.sculpt = (parts, name, { cell = 0.05, melt = 0.08, ...opts } = {}) => {
+    const mixed = parts.some((p) => p.name && p.name !== name);
+    const g = sculpted(parts, { cell: s.low ? cell * 1.5 : cell, melt, name }, mixed ? (n) => tone(n || name) : null, c.dark);
+    return s.mesh(g, mixed ? '#ffffff' : name, mixed ? { rough: SURFACES[name]?.rough, ...opts, vertexColors: true } : opts);
+  };
+  /** Skin over rings [{ at: [x, y, z], r: 0.2 | [rx, ry], turn }]: hulls, horns, trunks, vessels. */
+  s.loft = (rings, name, { seg, steps, closed, power, ...opts } = {}) => s.mesh(loftGeometry(rings, { seg, steps, closed, power }), name, opts);
+
   /**
    * Many copies of one shape (particles, molecules, trees…): .at(i, x, y, z, scale), .turn(i, x, y, z,
    * scale, quaternion), .tint(i, colour), then .done() once per change. shape: 'ball' | a geometry.
    */
   s.many = (shape, count, name, { r = 0.1, seg, ...opts } = {}) => {
-    const g = shape === 'ball' ? new THREE.IcosahedronGeometry(r, seg ?? (count > 1500 ? 1 : count > 400 ? 2 : 3)) : shape;
+    const g = shape === 'ball' ? new THREE.IcosahedronGeometry(r, fine ? Math.max(seg ?? 0, count > 3000 ? 1 : count > 1500 ? 2 : count > 500 ? 3 : count > 150 ? 5 : 7) : seg ?? (count > 1500 ? 1 : count > 400 ? 2 : 3)) : shape;
     const o = split(opts);
-    const mesh = new THREE.InstancedMesh(g, s.mat('#ffffff', { ...o.mat, key: name }), count);
+    const mesh = new THREE.InstancedMesh(g, s.mat('#ffffff', { rough: SURFACES[name]?.rough, metal: SURFACES[name]?.metal, ...o.mat, key: name }), count);
     const base = tone(name);
     const col = new Float32Array(count * 3);
     for (let i = 0; i < count; i++) base.toArray(col, i * 3);
@@ -284,6 +316,23 @@ export function attachShapes(s) {
 }
 
 // ---------- helpers ----------
+
+/** The longest side of a shape: the way the grain of its wood runs. */
+function grainOf(g, name, mat) {
+  if (!(SURFACES[name]?.grain || ['wood', 'darkwood', 'planks', 'bark'].includes(mat.tex)) || !g.attributes?.position) return 'y';
+  g.computeBoundingBox();
+  const { min, max } = g.boundingBox, x = max.x - min.x, y = max.y - min.y, z = max.z - min.z;
+  return y >= x && y >= z ? 'y' : x >= z ? 'x' : 'z';
+}
+
+/** Cylinder with a small rounded edge at both ends, centred like THREE.CylinderGeometry. */
+function softCylinder(top, base, h, seg, e) {
+  const pts = [[0, -h / 2]], k = 4;
+  for (let i = 0; i <= k; i++) { const a = (i / k) * Math.PI / 2; pts.push([base - e + Math.sin(a) * e, -h / 2 + e - Math.cos(a) * e]); }
+  for (let i = 0; i <= k; i++) { const a = (i / k) * Math.PI / 2; pts.push([top - e + Math.cos(a) * e, h / 2 - e + Math.sin(a) * e]); }
+  pts.push([0, h / 2]);
+  return new THREE.LatheGeometry(pts.map(([x, y]) => new THREE.Vector2(Math.max(0, x), y)), seg);
+}
 
 export const vec = (v) => (v.isVector3 ? v : new THREE.Vector3(v[0], v[1], v[2]));
 const into = (out, v) => (v.isVector3 ? out.copy(v) : v.isObject3D ? v.getWorldPosition(out) : out.set(v[0], v[1], v[2]));

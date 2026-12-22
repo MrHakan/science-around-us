@@ -1,7 +1,7 @@
 // Hydrogen ions change hands. Red cabbage juice as a pH scale; a pan of red cabbage with its dye molecule;
 // a stomach with an antacid tablet; and a piece of sea that takes up carbon dioxide.
 import { fmt, clamp, lerp, plot, label } from '../kit.js';
-import { ATOM, vessel } from '../sim/props.js';
+import { ATOM, fish, table, vessel } from '../sim/props.js';
 
 const sup = (n) => String(n).replace(/./g, (c) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[c] ?? '⁻'), sm = (u) => u * u * (3 - 2 * u);
 const JUICE = [[1, '#d2203c'], [3, '#dd4a78'], [5, '#b0589d'], [6.5, '#84529f'], [7.5, '#5a5cb0'], [8.5, '#2f74b5'], [10, '#2f9488'], [11.5, '#5ba348'], [13, '#dcc540']];
@@ -55,7 +55,6 @@ export default {
 
   build(s) {
     const { p } = s;
-    s.ground(-0.01);
     const stops = JUICE.map(([v, c]) => [v, s.tone(c)]), mixed = new s.THREE.Color();
     s.juice = (v) => { let i = 1; while (i < stops.length - 1 && v > stops[i][0]) i++; const [a, A] = stops[i - 1], [b, B] = stops[i]; return mixed.lerpColors(A, B, clamp((v - a) / (b - a), 0, 1)); };
     const scenes = { scale: scale(s), pan: pan(s), stomach: stomach(s), sea: sea(s) };
@@ -76,12 +75,15 @@ function atomFilm(s, root, at, size, els, frames, loose, pause = 1.6) {
   return g;
 }
 
+const floor = (s, root, y) => s.add(s.ground(y), undefined, undefined, undefined, root);
+
 // ---------- 1. the scale ----------
 
 function scale(s) {
   const { p } = s, root = s.add(s.group()), rand = s.rng(3), tubes = [];
+  floor(s, root, -1.86); root.add(table(s, { w: 9.8, d: 5.6, h: 0.16, name: 'planks', legs: 1.7 }));
   const Y = 1.5; root.add(s.box(8.6, 0.14, 1.3, 'darkwood', { r: 0.04, at: [0, Y - 0.08, -1.5] }), ...[-3.6, 3.6].map((x) => s.box(0.16, Y - 0.15, 1.1, 'darkwood', { r: 0.03, at: [x, (Y - 0.15) / 2, -1.5] })), s.box(8, 0.12, 0.7, 'wood', { r: 0.03, at: [0, Y + 0.42, -1.5] }), s.box(8, 0.1, 0.9, 'wood', { r: 0.03, at: [0, Y + 0.05, -1.5] }), ...[-3.9, 3.9].map((x) => s.box(0.12, 0.8, 0.8, 'wood', { r: 0.02, at: [x, Y + 0.42, -1.5] })));
-  for (let i = 1; i <= 13; i++) { const t = vessel(s, { kind: 'tube', r: 0.2, h: 1.7, level: 0.75, liquid: JUICE[0][1] }); t.liquid.material.color.copy(s.juice(i)); t.liquid.material.opacity = 0.85; t.position.set((i - 7) * 0.58, Y + 0.12, -1.5); root.add(t); tubes.push(t); s.label(String(i), () => root.visible && [(i - 7) * 0.58, Y + 0.06, -0.85], { side: 'bottom', plain: true }); }
+  for (let i = 1; i <= 13; i++) { const t = vessel(s, { kind: 'tube', r: 0.2, h: 1.7, level: 0.75, liquid: JUICE[0][1] }); t.liquid.material.color.copy(s.juice(i)); t.liquid.material.opacity = 0.85; t.position.set((i - 7) * 0.58, Y + 0.12, -1.5); root.add(t); tubes.push(t); s.label(String(i), () => root.visible && [(i - 7) * 0.58, Y + 0.04, -0.85], { side: 'bottom' }); }
   const glass = vessel(s, { kind: 'glass', r: 0.95, h: 1.9, level: 0.78, liquid: JUICE[0][1] }); glass.position.set(-1.9, 0, 1); glass.liquid.material.opacity = 0.85; root.add(glass);
   const tag = s.label('', () => root.visible && [-1.9, 0, 2], { side: 'bottom' });
   const W = 1.7, C = [1.75, 0.95, 1], cube = s.box(W, W, W, 'ice', { opacity: 0.16, cast: false, at: C }); cube.renderOrder = 4; root.add(cube); for (let a = 0; a < 3; a++) for (const i of [-1, 1]) for (const j of [-1, 1]) { const at = [...C], q = [(a + 1) % 3, (a + 2) % 3]; at[q[0]] += (i * W) / 2; at[q[1]] += (j * W) / 2; root.add(s.cyl(0.013, W, 'muted', { at, rot: a === 0 ? [0, 0, Math.PI / 2] : a === 2 ? [Math.PI / 2, 0, 0] : [0, 0, 0], cast: false })); }
@@ -111,21 +113,26 @@ function scale(s) {
 
 function pan(s) {
   const { p, THREE } = s, root = s.add(s.group()), rand = s.rng(14), X = -2, R = 1.75, AIM = { acid: 3.2, none: 6.5, soda: 8.4 };
-  root.add(s.box(4.3, 0.18, 3.8, 'black', { r: 0.06, at: [X, 0.09, 0] }), s.ring(1.1, 0.06, 'hot', { at: [X, 0.2, 0], rot: [Math.PI / 2, 0, 0], glow: 0.5 }));
-  root.add(s.lathe([[0, 0.24], [R * 0.86, 0.24], [R, 1.05], [R + 0.05, 1.05], [R * 0.9, 0.18], [0, 0.18]], 'steel', { rough: 0.35, metal: 0.15, at: [X, 0, 0] }), s.capsule(0.11, 1.5, 'darkwood', { rot: [0, 0.5, Math.PI / 2], at: [X - R - 0.65, 1, 0.45] }));
+  floor(s, root, -1.96); root.add(table(s, { w: 10, d: 5.6, h: 0.16, name: 'planks', legs: 1.8 }));
+  // Table hob: enamelled body, glass plate, two knobs; then the pan with its riveted handle.
+  root.add(s.box(4.3, 0.13, 3.9, '#d6d2c8', { r: 0.05, at: [X, 0.08, 0], rough: 0.4 }), s.box(4.1, 0.04, 3.4, 'black', { r: 0.015, rough: 0.12, at: [X, 0.15, -0.16] }), ...[0.5, 0.75, 1.0, 1.25].map((r) => s.ring(r, 0.03, 'hot', { at: [X, 0.165, 0], rot: [Math.PI / 2, 0, 0], glow: 0.5, cast: false })));
+  for (const x of [-1.5, -1.05]) root.add(s.cyl(0.14, 0.08, 'black', { at: [X + x, 0.18, 1.73] }), s.box(0.035, 0.03, 0.2, 'white', { at: [X + x, 0.23, 1.73], rot: [0, x * 2, 0] }));
+  root.add(s.lathe([[0.001, 0.18], [R * 0.84, 0.18], [R * 0.92, 0.24], [R * 0.97, 0.5], [R + 0.06, 1.02], [R + 0.12, 1.07], [R + 0.1, 1.1], [R + 0.02, 1.08], [R * 0.94, 0.52], [R * 0.88, 0.3], [R * 0.8, 0.24], [0.001, 0.24]], 'steel', { rough: 0.28, at: [X, 0, 0], seg: 80 }));
+  root.add(s.loft([{ at: [X - R + 0.02, 0.8, 0.16], r: [0.18, 0.045] }, { at: [X - R - 0.18, 0.9, 0.24], r: [0.11, 0.045] }, { at: [X - R - 0.5, 0.97, 0.4], r: [0.07, 0.055] }], 'steel'), s.loft([{ at: [X - R - 0.42, 0.96, 0.36], r: 0.08 }, { at: [X - R - 0.6, 0.99, 0.45], r: 0.105 }, { at: [X - R - 1.1, 1.03, 0.68], r: 0.095 }, { at: [X - R - 1.6, 1.08, 0.92], r: 0.12 }, { at: [X - R - 1.75, 1.09, 0.99], r: 0.07 }], 'darkwood'));
+  halfCabbage(s, root);
   const broth = s.disc(R * 0.95, 'violet', { at: [X, 0.62, 0], rough: 0.25 }); broth.material = broth.material.clone(); root.add(broth);
   const strips = s.many(new THREE.TorusGeometry(0.27, 0.036, 6, 16, 3.6), 190, 'white', { rough: 0.55 }), Q = Array.from({ length: 190 }, () => { const a = rand() * 6.283, r = Math.sqrt(rand()) * R * 0.82; return [X + Math.cos(a) * r, 0.62 + rand() * 0.26 * (1.2 - r / R), Math.sin(a) * r, new THREE.Quaternion().setFromEuler(new THREE.Euler(1.57 + rand.gauss() * 0.45, rand.gauss() * 0.45, rand() * 6.283)), rand.range(0.6, 1.15), rand.range(-0.1, 0.12)]; }); root.add(strips.mesh); Q.forEach((q, i) => strips.turn(i, q[0], q[1], q[2], q[4], q[3])); strips.done();
   // What is poured in: a bottle of vinegar or a spoon of baking soda.
-  const bottle = s.group(s.lathe([[0, 0], [0.24, 0], [0.25, 0.05], [0.25, 0.6], [0.09, 0.85], [0.09, 1.05]], 'glass', { opacity: 0.55 }), s.cyl(0.21, 0.5, 'yellow', { at: [0, 0.28, 0], opacity: 0.7 })), spoon = s.group(s.capsule(0.035, 1.2, 'steel', { rot: [0, 0, Math.PI / 2], at: [0.75, 0, 0] }), s.ball(0.2, 'steel', {}), s.ball(0.17, 'white', { at: [0, 0.07, 0] })); spoon.children[1].scale.y = 0.45; root.add(bottle, spoon);
+  const bottle = vessel(s, { kind: 'bottle', r: 0.27, h: 1.05, liquid: 'yellow', level: 0.55 }), spoon = s.group(s.sculpt([{ ball: [0, 0, 0], r: [0.25, 0.085, 0.18] }, { ball: [0, 0.075, 0], r: [0.22, 0.085, 0.15], cut: true, melt: 0.015 }, { limb: [[0.22, 0.02, 0], [0.38, 0.06, 0], [0.9, 0.07, 0], [1.35, 0.04, 0]], r: [0.04, 0.03, 0.032, 0.055], flat: [1, 0.45, 1] }], 'steel', { cell: 0.028, melt: 0.05, rough: 0.22 }), s.blob(0.16, 'white', { squash: [1.15, 0.5, 0.82], bump: 0.12, seed: 4, tex: 'snow' })); spoon.children[1].position.y = 0.04; bottle.add(s.cyl(0.276, 0.32, '#f2e8d2', { open: true, r: 0, side: 'double', at: [0, 0.36, 0], rough: 0.9 })); root.add(bottle, spoon);
   const drops = s.many('ball', 40, 'white', { r: 0.045 }), DR = Array.from({ length: 40 }, () => [rand.gauss() * 0.12, rand() * 1.2, rand.gauss() * 0.12]); root.add(drops.mesh);
   // The dye molecule: cyanidin, C15 H11 O6 with one positive charge. Coordinates in bond lengths.
   const H3 = 0.866, G = s.group(), K = 0.4, M = [2.15, 1.75, 0], at = [['C', 0, 1], ['C', -H3, 0.5], ['C', -H3, -0.5], ['C', 0, -1], ['C', H3, -0.5], ['C', H3, 0.5], ['O', 2 * H3, 1], ['C', 3 * H3, 0.5], ['C', 3 * H3, -0.5], ['C', 2 * H3, -1], ['C', 4 * H3, 1], ['C', 4 * H3, 2], ['C', 5 * H3, 2.5], ['C', 6 * H3, 2], ['C', 6 * H3, 1], ['C', 5 * H3, 0.5], ['O', -2 * H3, 1], ['O', 0, -2], ['O', 4 * H3, -1], ['O', 5 * H3, 3.5], ['O', 7 * H3, 2.5], ['H', 0, 1.75], ['H', -1.52, -0.87], ['H', 2 * H3, -1.75], ['H', 2.82, 2.37], ['H', 5.85, 0.63], ['H', 5 * H3, -0.25], ['H', -2.35, 0.62], ['H', 0.62, -2.35], ['H', 4.12, -0.7], ['H', 3.7, 3.85], ['H', 6.7, 2.15]].map(([e, x, y]) => [e, (x - 2.2) * K, (y - 0.7) * K]);
   const near = (a, b) => { const d = Math.hypot(a[1] - b[1], a[2] - b[2]) / K; return d < 1.05 && d > 0.5 && !(a[0] === 'H' && b[0] === 'H'); }; for (let i = 0; i < at.length; i++) for (let j = i + 1; j < at.length; j++) if (near(at[i], at[j]) && j < 27) { const a = at[i], b = at[j], L = Math.hypot(a[1] - b[1], a[2] - b[2]); G.add(s.cyl(0.04, L, 'grey', { at: [(a[1] + b[1]) / 2, (a[2] + b[2]) / 2, 0], rot: [0, 0, Math.atan2(b[2] - a[2], b[1] - a[1]) - Math.PI / 2] })); }
   const balls = at.map(([e, x, y]) => { const b = s.ball(ATOM[e][1] * 0.42, ATOM[e][0], { at: [x, y, 0], rough: 0.5, seg: 20 }); G.add(b); return b; }); G.position.set(...M); root.add(G);
   const halo = s.extrude(Array.from({ length: 48 }, (_, i) => { const a = (i / 48) * 6.2832, k = (v) => Math.sign(v) * Math.abs(v) ** 0.72; return [k(Math.cos(a)) * 2.15 + 0.1, k(Math.sin(a)) * 1.62 + 0.12]; }), 0.06, 'violet', { opacity: 0.42, bevel: 0.03, cast: false }); halo.material = halo.material.clone(); halo.position.set(M[0], M[1], -0.3); root.add(halo);
-  s.label('one dye molecule', () => root.visible && [M[0] - 0.4, 0.12, 0], { side: 'bottom', plain: true });
+  s.label('one dye molecule', () => root.visible && [M[0] - 0.4, 0.12, 0], { side: 'bottom' });
   const LOOSE = [31, 27, 30], free = s.many('ball', 40, 'orange', { r: 0.075, rough: 0.5 }), FR = Array.from({ length: 40 }, () => [rand.range(0.1, 4.2), rand.range(0.25, 3.7), rand.range(0.25, 0.9), rand() * 6]); root.add(free.mesh);
-  const steam = s.many('ball', 14, 'foam', { r: 0.16, opacity: 0.3, cast: false }); root.add(steam.mesh);
+  const steam = s.many('ball', 14, 'foam', { r: 0.2, opacity: 0.3, cast: false }); root.add(steam.mesh); { const T = s.TSL, m = steam.mesh.material = steam.mesh.material.clone(); m.depthWrite = false; m.opacityNode = T.pow(T.abs(T.normalView.z), 2.2).mul(0.36); }
   let v = 6.5, pourT = 9, clock = 1; const kept = [1, 1, 1], skinH = balls[21].material, gone = skinH.clone(); gone.color.copy(s.tone('orange')); const now = new THREE.Color(), pale = s.tone('white'), dark = s.tone('black');
   s.anchor('pan', () => root.visible && [X + 0.6, 0.95, 0.8]); s.anchor('strips', () => root.visible && [X + 0.2, 0.85, 1]); s.anchor('dye', () => root.visible && [M[0] - 0.7, M[1] - 0.2, 0.15]); s.anchor('lost', () => { const b = balls[31].position; return root.visible && [M[0] + b.x, M[1] + b.y, 0.1]; });
   return {
@@ -148,6 +155,18 @@ function pan(s) {
   };
 }
 
+/** Half a red cabbage on a board, its cut side up: tight wavy leaves around a white stalk; and the knife. */
+function halfCabbage(s, root) {
+  const { THREE } = s, cut = s.paint(256, 256, (ctx) => {
+    ctx.fillStyle = '#5e2a68'; ctx.fillRect(0, 0, 256, 256); const ring = (r, k) => { ctx.beginPath(); for (let i = 0; i <= 120; i++) { const a = (i / 120) * 6.2832, q = r * (1 + 0.045 * Math.sin(a * 5 + k) + 0.03 * Math.sin(a * 9 - k * 2) + 0.018 * Math.sin(a * 17 + k * 3)); ctx.lineTo(128 + Math.cos(a) * q, 128 + Math.sin(a) * q); } ctx.closePath(); };
+    for (let r = 119, k = 0; r > 10; r -= 8.5, k++) { ring(r, k * 1.3); ctx.fillStyle = k % 2 ? '#7d3f88' : '#6b3177'; ctx.fill(); ctx.lineWidth = 2.6; ctx.strokeStyle = '#eadcea'; ctx.stroke(); }
+    ctx.fillStyle = '#f3ecdf'; ctx.beginPath(); ctx.moveTo(110, 250); ctx.quadraticCurveTo(118, 170, 126, 110); ctx.quadraticCurveTo(140, 170, 148, 250); ctx.fill(); ctx.strokeStyle = '#f3ecdf'; ctx.lineWidth = 5; for (const [x, y] of [[70, 150], [186, 146], [84, 104], [172, 100]]) { ctx.beginPath(); ctx.moveTo(128, 196); ctx.quadraticCurveTo((128 + x) / 2, 178, x, y); ctx.stroke(); }
+  });
+  const dome = new THREE.SphereGeometry(0.52, 56, 24, 0, Math.PI * 2, 0, Math.PI / 2), P = dome.attributes.position; for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i), z = P.getZ(i), a = Math.atan2(z, x), k = 1 + 0.025 * Math.sin(a * 7 + y * 6) * Math.min(1, y * 4); P.setXYZ(i, x * k, y * 0.92, z * k); } dome.computeVertexNormals();
+  const face = s.textured(new THREE.CircleGeometry(0.52, 56), cut, { rough: 0.6 }); face.rotation.x = Math.PI / 2; const half = s.group(s.mesh(dome, '#6a3a7c', { rough: 0.42 }), face); half.rotation.set(Math.PI + 0.72, 0, 0.12); half.position.set(1.0, 0.5, 2.05); root.add(half);
+  root.add(s.box(2.1, 0.07, 1.1, 'wood', { r: 0.03, at: [1.35, 0.035, 2.02] }), s.extrude([[0, 0], [0.92, 0], [0.86, 0.08], [0.7, 0.15], [0, 0.17]], 0.012, 'steel', { at: [1.62, 0.085, 1.95], rot: [-Math.PI / 2, 0, 0.35], rough: 0.2 }), s.box(0.5, 0.05, 0.12, 'black', { r: 0.02, at: [1.4, 0.1, 1.93], rot: [0, 0.35, 0] }));
+}
+
 // ---------- 3. the stomach ----------
 
 function stomach(s) {
@@ -155,12 +174,21 @@ function stomach(s) {
   // Outline of a stomach cut open from the front: gullet at the top, way out at the lower left.
   const O = [[0.1, 4.7], [0.1, 3.75], [0.35, 3.8], [0.85, 4.0], [1.45, 3.75], [1.7, 3.05], [1.55, 2.15], [1.1, 1.35], [0.35, 0.85], [-0.55, 0.75], [-1.3, 1], [-1.95, 1.05], [-1.95, 1.4], [-1.35, 1.45], [-0.75, 1.5], [-0.25, 1.85], [-0.12, 2.5], [-0.2, 3.1], [-0.32, 3.55], [-0.32, 4.7]].map(([x, y]) => [x + X, y]);
   const curve = new THREE.CatmullRomCurve3(O.map(([x, y]) => new THREE.Vector3(x, y, 0)), false, 'centripetal').getPoints(110).map((v) => [v.x, v.y]);
-  root.add(s.extrude(curve, 0.12, 'pink', { at: [0, 0, -0.42], cast: false }), s.tube(curve.map(([x, y]) => [x, y, 0]), 0.17, 'muscle', { seg: 200 }), s.tube(curve.map(([x, y]) => [x, y, -0.24]), 0.17, 'muscle', { seg: 200 }));
-  const LEVEL = 2.45, wet = curve.map(([x, y]) => [x, Math.min(y, LEVEL)]).filter(([x, y], i, a) => !(y === LEVEL && i && a[i - 1][1] === LEVEL && a[i + 1]?.[1] === LEVEL)); const juice = s.extrude(wet, 0.42, 'yellow', { opacity: 0.32, cast: false, at: [0, 0, -0.12] }); juice.renderOrder = 3; root.add(juice);
+  // The body itself, sculpted along its middle line and cut open at the front: a muscle wall, then the folded pink lining.
+  const LINE = [[0.62, 3.28], [0.76, 2.95], [0.74, 2.45], [0.53, 1.86], [0.1, 1.33], [-0.55, 1.13], [-1.25, 1.22], [-2.6, 1.22]].map(([x, y]) => [x + X, y]), HALF = [0.72, 0.92, 0.86, 0.75, 0.61, 0.38, 0.22, 0.19], bag = (d, z = 0) => ({ limb: LINE.map(([x, y]) => [x, y, z]), r: HALF.map((q) => q + d) }), pipe = (r, y) => ({ limb: [[X - 0.11, 5.4, 0], [X - 0.11, 3.7, 0], [X + 0.25, y, 0]], r: [r, r, r + 0.05] });
+  const ends = [{ ball: [X, 24.75, 0], r: 20, cut: true, melt: 0 }, { ball: [X - 22.05, 1.22, 0], r: 20, cut: true, melt: 0 }], front = (z) => ({ ball: [X, 2.5, 60 + z], r: 60, cut: true, melt: 0.07 }), fine = { cell: 0.066, melt: 0.1 };
+  const folds = [-0.5, -0.24, 0.02, 0.28, 0.52].map((k) => ({ limb: LINE.slice(0, 6).map(([x, y], i) => { const r = HALF[i] - 0.13, n = [0.1, -0.05, -0.2, -0.75, -1.15, -1.45][i], w = k * r * 1.35 + 0.03 * Math.sin(i * 2.4 + k * 9); return [x + Math.cos(n) * w, y + Math.sin(n) * w, -Math.sqrt(Math.max(0.01, r * r - w * w)) + 0.01]; }), r: [0.05, 0.07, 0.075, 0.07, 0.06, 0.03], melt: 0.07 }));
+  root.add(s.sculpt([bag(0.17), { ...pipe(0.36, 3.4), melt: 0.25 }, { ...bag(-0.08), cut: true, melt: 0.02 }, { ...pipe(0.2, 3.3), cut: true, melt: 0.02 }, ...ends, front(0.06)], 'muscle', { ...fine, rough: 0.42 }), s.sculpt([bag(0.04), { ...pipe(0.29, 3.3), melt: 0.1 }, { ...bag(-0.13), cut: true, melt: 0.02 }, { ...pipe(0.17, 3.3), cut: true, melt: 0.04 }, ...folds, ...ends, front(0.115)], 'pink', { ...fine, rough: 0.35 }));
+  // A smooth lip along the outer edge of the cut, on both sides from the gullet to the way out.
+  const lip = curve.map(([x, y], i) => { const [a, b] = [curve[Math.max(0, i - 1)], curve[Math.min(curve.length - 1, i + 1)]], u = b[0] - a[0], v = b[1] - a[1], l = Math.hypot(u, v) || 1; return [x - (v / l) * 0.075, y + (u / l) * 0.075, 0.025]; }), far = lip.map(([x]) => x > X - 1.75), m = far.indexOf(false), n = far.lastIndexOf(false);
+  for (const side of [[...lip.slice(0, m), [X - 2.04, lip[m - 1][1], 0.025]], [[X - 2.04, lip[n + 1][1], 0.025], ...lip.slice(n + 1)]]) root.add(s.tube(side, 0.105, 'muscle', { seg: 150, rough: 0.42 }));
+  // On a stand, like a model in a school collection.
+  floor(s, root, -0.01); root.add(s.lathe([[0.001, 0.14], [0.8, 0.14], [0.86, 0.11], [0.88, 0.05], [0.95, 0], [0.001, 0]], 'darkwood', { at: [X - 0.05, 0, -0.35] }), s.cyl(0.05, 0.75, 'steel', { at: [X - 0.05, 0.45, -0.35] }));
+  const LEVEL = 2.45, wet = curve.map(([x, y]) => [x, Math.min(y, LEVEL)]).filter(([x, y], i, a) => !(y === LEVEL && i && a[i - 1][1] === LEVEL && a[i + 1]?.[1] === LEVEL)); const juice = s.sculpt([bag(-0.11), { ball: [X, LEVEL + 40, 0], r: 40, cut: true, melt: 0 }, ends[1], front(0.09)], 'yellow', { cell: 0.09, opacity: 0.32, cast: false, rough: 0.15 }); juice.renderOrder = 3; root.add(juice);
   const inside = (x, y, pad = 0) => { if (y > LEVEL - 0.05) return false; let c = false, d = 9; for (let i = 0, j = wet.length - 1; i < wet.length; j = i++) { const [a, b] = wet[i], [e, f] = wet[j]; if (b > y !== f > y && x < ((e - a) * (y - b)) / (f - b) + a) c = !c; d = Math.min(d, (a - x) ** 2 + (b - y) ** 2); } return c && d > pad * pad; };
   const ring = [-1, 1].map((k) => { const b = s.ball(0.21, 'red', { at: [X - 0.1 + k * 0.33, 3.62, 0.02] }); root.add(b); return b; });
   const N = 170, ions = s.many('ball', N, 'orange', { r: 0.06, seg: 2 }), P = []; root.add(ions.mesh); while (P.length < N) { const x = rand.range(-3, 1), y = rand.range(0.8, LEVEL); if (inside(x, y, 0.27)) P.push({ x, y, z: rand.range(-0.2, 0.16), a: rand() * 6.283, up: 0 }); }
-  const pill = s.cyl(0.24, 0.13, 'white', { rough: 0.6 }); root.add(pill); const bub = s.many('ball', 40, 'foam', { r: 0.075, opacity: 0.75, cast: false }), B = Array.from({ length: 40 }, () => ({ on: 0 })); root.add(bub.mesh);
+  const pill = s.group(s.lathe([[0.001, -0.075], [0.2, -0.065], [0.24, -0.04], [0.24, 0.04], [0.2, 0.065], [0.001, 0.075]], 'white', { rough: 0.7 }), s.box(0.36, 0.012, 0.02, 'grey', { at: [0, 0.072, 0], r: 0, cast: false })); root.add(pill); const bub = s.many('ball', 40, 'foam', { r: 0.075, opacity: 0.75, cast: false }), B = Array.from({ length: 40 }, () => ({ on: 0 })); root.add(bub.mesh);
   // The reaction, enlarged: CaCO3 + 2 H⁺ → Ca²⁺ + H2O + CO2.
   const film = atomFilm(s, root, [3, 2.05, 0], 0.62, ['Ca', 'C', 'O', 'O', 'O', 'H', 'H'], [[0, [[-0.95, -0.2], [0.1, 0], [-0.32, 0.36], [-0.3, -0.38], [0.66, 0], [1.9, 1.35], [2, -1.3]]], [1.2, [[-0.95, -0.2], [0.1, 0], [-0.32, 0.36], [-0.3, -0.38], [0.66, 0], [1.9, 1.35], [2, -1.3]]], [2.6, [[-1.1, -0.25], [0.1, 0], [-0.34, 0.36], [-0.32, -0.38], [0.66, 0], [0.98, 0.34], [0.98, -0.34]]], [3.6, [[-1.2, -0.3], [0.05, 0], [-0.36, 0.38], [-0.34, -0.4], [0.72, 0], [1.04, 0.32], [1.04, -0.32]]], [5.4, [[-1.6, -0.9], [-0.35, 0.9], [-0.35, 1.46], [-0.35, 0.34], [1.3, -0.5], [1.6, -0.2], [1.6, -0.8]]], [6.6, [[-1.4, -0.9], [-0.35, 1.05], [-0.35, 1.61], [-0.35, 0.49], [1.2, -0.6], [1.5, -0.3], [1.5, -0.9]]]], (i, t) => t < 2.5);
   const lens = s.group(film); root.add(lens); lens.add(s.ring(1.42, 0.035, 'muted', { at: [3, 2.05, -0.35] }), s.cyl(1.42, 0.05, 'foam', { at: [3, 2.05, -0.42], rot: [Math.PI / 2, 0, 0], cast: false }), s.tube([[X + 0.45, 1.2, 0.35], [1.62, 1.7, 0]], 0.012, 'muted', { cast: false }));
@@ -171,7 +199,7 @@ function stomach(s) {
   return {
     root, again() { film.t = 0; lens.visible = true; }, swallow() { fall = 0; film.t = 0; lens.visible = true; },
     update(dt, t) {
-      open += ((p.valve ? 0 : 1) - open) * Math.min(1, dt * 3); ring.forEach((b, i) => { b.position.x = X - 0.1 + (i ? 1 : -1) * (0.17 + 0.16 * open); }); film.run(dt);
+      open += ((p.valve ? 0 : 1) - open) * Math.min(1, dt * 3); ring.forEach((b, i) => { b.position.x = X - 0.1 + (i ? 1 : -1) * (0.17 + 0.11 * open); b.scale.setScalar(1 - 0.38 * open); }); film.run(dt);
       const h = dt / 30; time += dt * 2; if (fall >= 0) { const was = fall; fall += dt; if (was < 1.6 && fall >= 1.6) base += 10; } // half a gram of chalk binds ten millimoles
       const eat = Math.min(base, acid * Math.min(1, dt * 2.5)); base -= eat; acid -= eat; acid += (FULL - acid) * h * 0.7; const low = base > 0.05 ? Math.max(acid, 0.0008) : acid; acid = low;
       if (!hist.length || time - hist[hist.length - 1][0] > 1) { hist.push([time, pH()]); while (time - hist[0][0] > 120) hist.shift(); }
@@ -189,13 +217,33 @@ function stomach(s) {
 
 // ---------- 4. the sea ----------
 
+/** Block of rippled sand. */
+function seabed(s, w, d) {
+  const { THREE } = s, g = new THREE.BoxGeometry(w, 0.34, d, 90, 1, 36), P = g.attributes.position; for (let i = 0; i < P.count; i++) if (P.getY(i) > 0) { const x = P.getX(i), z = P.getZ(i); P.setY(i, 0.15 + 0.022 * Math.sin(z * 11 + Math.sin(x * 1.7) * 1.6 + x * 1.2) + 0.03 * Math.sin(x * 0.9 + 1) * Math.cos(z * 1.4)); } g.computeVertexNormals();
+  return s.mesh(g, 'sand', { at: [0, 0.17, 0], tex: 'sand' });
+}
+/** One valve of a mussel: a long drop with growth lines, pointed at one end. */
+function shell(s) {
+  const { THREE } = s, P = [], C = [], I = [], n = 16, m = 24, a = s.tone('#1f2a48'), b = s.tone('#5f74a6'), c = new THREE.Color();
+  for (let i = 0; i <= n; i++) for (let j = 0; j <= m; j++) { const u = i / n, q = (j / m) * Math.PI * 2, x = Math.cos(q), y = Math.sin(q), wide = 0.13 + 0.035 * x, R = [0.3 * x * u + (1 - u) * 0.2, y * wide * u * (x > 0.6 ? 1 - (x - 0.6) * 1.1 : 1), 0.1 * Math.sqrt(Math.max(0, 1 - u * u))]; P.push(R[0], 0.12 + R[1], R[2]); c.lerpColors(a, b, 0.5 + 0.5 * Math.sin(u * 26)).lerp(a, 0.45).toArray(C, C.length); if (i < n && j < m) { const k = i * (m + 1) + j; I.push(k, k + m + 1, k + 1, k + 1, k + m + 1, k + m + 2); } }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); g.setIndex(I); g.computeVertexNormals(); return g;
+}
+/** What else lives there: rocks with a round coral, and swaying sea grass at the back. */
+function reefLife(s, root) {
+  const { THREE } = s, r = s.rng(9); for (const [x, z, k, name] of [[-2.7, -0.5, 0.42, 'rock'], [-0.2, -0.85, 0.34, 'rock'], [2.5, -0.7, 0.45, 'rock'], [0.35, 0.05, 0.22, 'rock']]) root.add(s.blob(k, name, { seg: 4, seed: x * 5, bump: 0.25, squash: [1.25, 0.75, 1], at: [x, 0.34 + k * 0.35, z] }));
+  const dome = new THREE.SphereGeometry(0.4, 90, 45, 0, Math.PI * 2, 0, Math.PI * 0.6), P = dome.attributes.position; for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i), z = P.getZ(i), k = 1 + 0.05 * Math.sin(16 * x + 5 * Math.sin(9 * z)) * Math.cos(12 * y + 4 * Math.sin(8 * x)); P.setXYZ(i, x * k, y * k * 0.85, z * k); } dome.computeVertexNormals(); root.add(s.mesh(dome, '#9fb06a', { at: [0.55, 0.4, -0.5], rough: 0.8 }));
+  const blade = new THREE.PlaneGeometry(0.05, 1, 1, 8).translate(0, 0.5, 0), B = blade.attributes.position; for (let i = 0; i < B.count; i++) { const y = B.getY(i); B.setX(i, B.getX(i) * (1 - y * 0.7) + 0.16 * Math.sin(y * 2.6)); } blade.computeVertexNormals();
+  const m = s.many(blade, 70, 'leaf', { side: 'double', cast: false }), q = new THREE.Quaternion(), Y = new THREE.Vector3(0, 1, 0), c = s.tone('leaf'); root.add(m.mesh); for (let i = 0; i < 70; i++) { const x = i < 40 ? 1.3 + r() * 1.7 : -0.9 + r() * 0.5; m.turn(i, x, 0.33, -0.95 + r.range(-0.22, 0.25), [1, r.range(0.4, 1.0), 1], q.setFromAxisAngle(Y, r() * 6.3)).tint(i, c.clone().multiplyScalar(r.range(0.75, 1.2))); } m.done();
+}
+
 function sea(s) {
   const { p } = s, root = s.add(s.group()), rand = s.rng(71), W = 6.6, D = 2.7, H = 2.35, BASE = seaWater(280);
-  root.add(s.box(W, 0.34, D, 'sand', { r: 0.05, at: [0, 0.17, 0] })); const water = s.box(W, H, D, 'water', { opacity: 0.24, at: [0, 0.34 + H / 2, 0], cast: false }); water.renderOrder = 4; root.add(water); const top = s.disc(1, 'water', { opacity: 0.35 }); top.geometry = new s.THREE.PlaneGeometry(W, D); top.position.y = 0.345 + H; top.renderOrder = 5; root.add(top);
+  floor(s, root, -0.17); root.add(s.box(W + 0.5, 0.16, D + 0.5, 'darkwood', { r: 0.04, at: [0, -0.08, 0] }), seabed(s, W, D)); const water = s.box(W, H, D, 'water', { opacity: 0.24, at: [0, 0.34 + H / 2, 0], cast: false }); water.renderOrder = 4; root.add(water); const top = s.disc(1, 'water', { opacity: 0.35 }); top.geometry = new s.THREE.PlaneGeometry(W, D); top.position.y = 0.345 + H; top.renderOrder = 5; root.add(top);
   // Coral: branching tubes; mussels: two halves each.
-  const tips = []; const grow = (x, y, z, a, b, r, n) => { const L = 0.3 + n * 0.09, q = [x + Math.sin(a) * L * 0.8, y + L, z + Math.sin(b) * L * 0.6]; root.add(s.tube([[x, y, z], [(x + q[0]) / 2 + 0.03, (y + q[1]) / 2, (z + q[2]) / 2], q], r, 'pink', { rough: 0.8 }), s.ball(r * 1.05, 'pink', { at: q })); if (n) { grow(...q, a + rand.range(0.3, 0.8), b + rand.range(-0.6, 0.6), r * 0.8, n - 1); grow(...q, a - rand.range(0.3, 0.8), b + rand.range(-0.6, 0.6), r * 0.8, n - 1); } else tips.push(q); };
-  for (const [x, z] of [[-1.5, 0.1], [-0.85, 0.35], [-2.1, 0.45]]) grow(x, 0.3, z, rand.range(-0.2, 0.2), 0, 0.11, 3);
-  for (const [x, z, r] of [[0.7, 0.8, 0.4], [1.25, 0.5, -0.5], [1.7, 0.95, 1]]) { const g = s.group(); for (const k of [-1, 1]) { const b = s.ball(0.26, 'night', { rough: 0.35 }); b.scale.set(1, 0.5, 0.3); b.position.set(0, 0.12, k * 0.05); b.rotation.x = k * 0.25; g.add(b); } g.position.set(x, 0.34, z); g.rotation.y = r; root.add(g); }
+  const tips = []; let limbs = []; const grow = (x, y, z, a, b, r, n) => { const L = 0.3 + n * 0.09, q = [x + Math.sin(a) * L * 0.8, y + L, z + Math.sin(b) * L * 0.6]; limbs.push({ limb: [[x, y, z], [(x + q[0]) / 2 + 0.03, (y + q[1]) / 2, (z + q[2]) / 2], q], r: [r, r * 0.9, r * 0.86] }); if (!n) limbs.push({ ball: q, r: r * 1.12 }); if (n) { grow(...q, a + rand.range(0.3, 0.8), b + rand.range(-0.6, 0.6), r * 0.8, n - 1); grow(...q, a - rand.range(0.3, 0.8), b + rand.range(-0.6, 0.6), r * 0.8, n - 1); } else tips.push(q); };
+  for (const [x, z, name] of [[-1.5, 0.1, 'pink'], [-0.85, 0.35, '#e08a5e'], [-2.1, 0.45, '#c46fa8']]) { limbs = [{ ball: [x, 0.33, z], r: [0.26, 0.1, 0.22] }]; grow(x, 0.3, z, rand.range(-0.2, 0.2), 0, 0.12, 3); root.add(s.sculpt(limbs, name, { cell: 0.045, melt: 0.06, rough: 0.85, tex: 'sand', texSize: 0.5 })); }
+  reefLife(s, root); const swimmers = [['orange', 0.62, 1.7, -0.75, 0.32], ['#e7c84a', 0.45, 2.15, -0.5, -0.26]].map(([name, size, y, z, v], i) => { const f = fish(s, { size, name }); root.add(f); f.go = (t) => { const u = Math.sin(t * Math.abs(v) + i * 2), c = Math.cos(t * Math.abs(v) + i * 2); f.position.set(u * 2.4, y + Math.sin(t * 0.7 + i) * 0.08, z); f.rotation.y += ((c > 0 ? 0 : Math.PI) - f.rotation.y) * 0.08; f.swim(t * 1.4 + i); }; return f; });
+  const mussel = shell(s); for (const [x, z, r] of [[0.7, 0.8, 0.4], [1.25, 0.5, -0.5], [1.7, 0.95, 1]]) { const g = s.group(); for (const k of [-1, 1]) { const b = s.mesh(mussel, '#ffffff', { rough: 0.3, vertexColors: true, side: 'double' }); b.scale.z = k; b.rotation.x = k * 0.16; g.add(b); } g.add(s.ball(0.17, '#e08a4a', { at: [-0.02, 0.1, 0], seg: 20 })); g.children[2].scale.set(1, 0.35, 0.25); g.position.set(x, 0.38, z); g.rotation.y = r; root.add(g); }
   const air = s.many('ball', 50 * 3, 'grey', { r: 1, seg: 2, rough: 0.5 }), A = Array.from({ length: 50 }, () => ({ x: rand.range(-3.1, 3.1), y: rand.range(3.05, 4.3), z: rand.range(-1.1, 1.1), vx: rand.gauss() * 0.3, vy: rand.gauss() * 0.3, a: rand() * 6 })), cC = s.tone(ATOM.C[0]), cO = s.tone(ATOM.O[0]); root.add(air.mesh);
   const co3 = s.many('ball', 46 * 4, 'grey', { r: 1, seg: 2, rough: 0.5 }), Q = Array.from({ length: 46 }, () => ({ x: rand.range(-3, 3), y: rand.range(0.8, 2.5), z: rand.range(-1.1, 1.15), a: rand() * 6, w: rand.range(0.2, 0.6) })); root.add(co3.mesh); for (let i = 0; i < 46; i++) { co3.tint(i * 4, cC); for (let k = 1; k < 4; k++) co3.tint(i * 4 + k, cO); }
   const hi = s.many('ball', 70, 'orange', { r: 0.07, rough: 0.5 }), HI = Array.from({ length: 70 }, () => ({ x: rand.range(-3, 3), y: rand.range(0.7, 2.55), z: rand.range(-1.1, 1.2), a: rand() * 6 })); root.add(hi.mesh);
@@ -205,12 +253,12 @@ function sea(s) {
   const film = atomFilm(s, root, [2.15, 1.85, 1.75], 0.4, ['C', 'O', 'O', 'O', 'H', 'H', 'C', 'O', 'O', 'O'], [[0, seaFrame([-1, 1.35], 0, [0.75, 0.95], [1.02, 0.6], [1.2, 1.25])], [1.8, seaFrame([-0.75, 0.75], 0.6, [0.25, 0.85], [0.6, 0.55], [0.55, 1.2])], [3, seaFrame([-0.6, 0.7], 1, [-0.05, 0.75], [0.3, 0.42], [0.22, 1.1])], [4.4, seaFrame([-0.6, 0.7], 1, [-0.05, 0.75], [1.35, 0.35], [0.22, 1.1])], [5.6, seaFrame([-0.6, 0.7], 1, [-0.05, 0.75], [1.3, 0.1], [0.22, 1.1])], [6.8, seaFrame([-0.6, 0.7], 1, [-0.05, 0.75], [1.02, -0.62], [0.22, 1.1])], [8, seaFrame([-0.6, 0.7], 1, [-0.05, 0.75], [1.02, -0.62], [0.22, 1.1])]], (i, t) => i === 5 && t > 3.3 && t < 6.7);
   const disc = s.cyl(0.98, 0.04, 'foam', { at: [2.15, 1.85, 1.45], rot: [Math.PI / 2, 0, 0], cast: false }); root.add(disc, s.ring(0.98, 0.03, 'muted', { at: [2.15, 1.85, 1.48] }));
   s.label('hydrogen ion', () => root.visible && film.t > 3.6 && film.t < 5.8 && film.atom(5, 0.3), { side: 'top', plain: true }); s.label('carbonate', () => root.visible && film.t > 0.3 && film.t < 6.4 && film.atom(6, -0.75), { side: 'bottom', plain: true });
-  s.anchor('air', () => root.visible && [-2.1, 3.7, 0.3]); s.anchor('coral', () => root.visible && [-1.5, 0.95, 0.35]); s.anchor('hion', () => root.visible && film.t > 3.4 && film.atom(5)); s.anchor('carbonate', () => root.visible && [Q[0].x, Q[0].y, Q[0].z]); s.anchor('dots', () => root.visible && [HI[0].x, HI[0].y, HI[0].z + 0.05]); HI[0].x = 0.55; HI[0].y = 1.5; HI[0].z = 1.2; s.anchor('shell', () => root.visible && [1.25, 0.55, 0.65]); Q[0].x = 0.1; Q[0].y = 1.7; Q[0].z = 0.9;
+  s.anchor('air', () => root.visible && [-2.1, 3.7, 0.3]); s.anchor('coral', () => root.visible && [-1.5, 0.95, 0.35]); s.anchor('hion', () => root.visible && film.t > 3.4 && film.atom(5)); s.anchor('carbonate', () => root.visible && [Q[0].x, Q[0].y, Q[0].z]); s.anchor('dots', () => root.visible && [HI[0].x, HI[0].y, HI[0].z + 0.05]); HI[0].x = 0.55; HI[0].y = 1.5; HI[0].z = 1.2; s.anchor('shell', () => root.visible && [1.25, 0.6, 0.62]); Q[0].x = 0.1; Q[0].y = 1.7; Q[0].z = 0.9;
   let clock = 1, now = seaWater(425), ppm = 425; const rate = () => clamp((now.over - 1) / (BASE.over - 1), 0, 1.2);
   return {
     root, again() { film.t = 0; },
     update(dt, t) {
-      ppm += (p.co2 - ppm) * Math.min(1, dt * 4); now = seaWater(ppm); film.run(dt); const na = Math.round(ppm / 20), nc = Math.round(now.co3 / 5), nh = Math.round((now.h / BASE.h) * 20);
+      swimmers.forEach((f) => f.go(t)); ppm += (p.co2 - ppm) * Math.min(1, dt * 4); now = seaWater(ppm); film.run(dt); const na = Math.round(ppm / 20), nc = Math.round(now.co3 / 5), nh = Math.round((now.h / BASE.h) * 20);
       A.forEach((o, i) => { if (i >= na) { for (let k = 0; k < 3; k++) air.hide(i * 3 + k); return; } o.x += o.vx * dt; o.y += o.vy * dt; o.a += dt * 0.6; if (Math.abs(o.x) > 3.15) o.vx = -Math.sign(o.x) * Math.abs(o.vx); if (o.y < 2.95) o.vy = Math.abs(o.vy); if (o.y > 4.4) o.vy = -Math.abs(o.vy); const u = Math.cos(o.a) * 0.13, v = Math.sin(o.a) * 0.13; air.at(i * 3, o.x, o.y, o.z, 0.1).at(i * 3 + 1, o.x + u, o.y + v, o.z, 0.092).at(i * 3 + 2, o.x - u, o.y - v, o.z, 0.092); air.tint(i * 3, cC).tint(i * 3 + 1, cO).tint(i * 3 + 2, cO); }); air.done();
       const ion = (m, i, x, y, z, a, k) => { m.at(i * 4, x, y, z, 0.075 * k); for (let j = 0; j < 3; j++) { const b = a + j * 2.094; m.at(i * 4 + 1 + j, x + Math.cos(b) * 0.115 * k, y + Math.sin(b) * 0.115 * k, z, 0.07 * k); } };
       Q.forEach((o, i) => { if (i >= nc) { for (let k = 0; k < 4; k++) co3.hide(i * 4 + k); return; } o.a += dt * o.w; ion(co3, i, o.x + Math.sin(t * o.w + i) * 0.12, o.y + Math.cos(t * o.w * 0.8 + i) * 0.1, o.z, o.a, 1); }); co3.done();

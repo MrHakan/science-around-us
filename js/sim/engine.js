@@ -7,6 +7,9 @@ import * as THREE from '../vendor/three.js';
 import { colors, clamp, fontFamily, prefersReducedMotion, rng } from '../kit.js';
 import { attachShapes } from './shapes.js';
 import { createOverlay } from './overlay.js';
+import { shadedPipeline, studioRoom } from './studio.js';
+import { onScan } from './surfaces.js';
+import { tidyText } from './tidy.js';
 
 export { THREE };
 export const TSL = THREE.TSL;
@@ -16,6 +19,7 @@ const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 // ---------- the shared renderer ----------
 
 let shared = null;
+let tooSlow = false; // this device could not keep up with the soft shade
 let pixelRatio = 0;
 // Switches for tests and slow machines, kept in the browser: around-us:quality = 'low',
 // around-us:renderer = 'webgl' (also ?renderer=webgl) or 'offscreen' (draw without showing).
@@ -230,6 +234,9 @@ export async function mountSim(lab, spec, { aspect = 16 / 10, minHeight = 300, m
   const aimMemo = (m) => { if (!anchors[m.at]) throw new Error(`${spec.id}: unknown anchor "${m.at}"`); return { ...m, target: anchors[m.at] }; };
 
   // ----- building and rebuilding (a theme change rebuilds with the current parameters) -----
+  // Soft shade in corners: not at low quality, not for space scenes, and the first thing a slow device drops.
+  let shaded = null, shadeOn = !lowQuality() && spec.shade !== 0 && spec.shadow !== 0 && !spec.heavy && !tooSlow;
+  const paintChart = () => { if (!chart) return; chart.clear(); if (live.chart) tidyText(chart.ctx, chart.w, chart.h, () => live.chart(chart.ctx, chart.w, chart.h, chartColors)); };
   let scene, s, anchors, picks, chartColors, elapsed = 0, speed = 1, dirty = true;
   const place = new THREE.Vector3();
   const resolve = (target, into = new THREE.Vector3()) => {
@@ -241,6 +248,7 @@ export async function mountSim(lab, spec, { aspect = 16 / 10, minHeight = 300, m
   };
   const dispose = () => {
     live?.dispose?.();
+    shaded?.dispose(); shaded = null;
     scene?.traverse((o) => {
       o.geometry?.dispose?.();
       for (const m of [].concat(o.material || [])) { m.map?.dispose?.(); m.dispose?.(); }
@@ -257,13 +265,16 @@ export async function mountSim(lab, spec, { aspect = 16 / 10, minHeight = 300, m
     chartColors = { ...colors(lab.field, stage), sans: fontFamily('ui') };
     backdrop(scene, spec.mood || 'paper', c);
     const night = spec.mood === 'night';
-    const hemi = new THREE.HemisphereLight('#ffffff', c.dark || night ? '#3a3f55' : '#c9b89a', night ? 0.5 : c.dark ? 1.25 : 1.75);
+    // A soft room shines on everything (reflections in metal and glass); the sky light gives way to it.
+    const soft = !lowQuality();
+    if (soft) { scene.environment = studioRoom(renderer); scene.environmentIntensity = night ? 0.16 : c.dark ? 0.4 : 0.5; }
+    const hemi = new THREE.HemisphereLight('#ffffff', c.dark || night ? '#3a3f55' : '#c9b89a', (night ? 0.5 : c.dark ? 1.25 : 1.75) * (soft ? 0.5 : 1));
     const key = new THREE.DirectionalLight(c.dark && !night ? '#ffe9cf' : '#fff6e8', night ? 2.8 : c.dark ? 1.9 : 2.1);
     const reach = spec.shadow ?? 6;
     key.position.set(0.55, 1, 0.65).normalize().multiplyScalar(reach * 3 || 10);
     if (reach) {
       key.castShadow = true;
-      key.shadow.mapSize.setScalar(lowQuality() ? 512 : 1024);
+      key.shadow.mapSize.setScalar(lowQuality() ? 512 : 2048);
       Object.assign(key.shadow.camera, { left: -reach, right: reach, top: reach, bottom: -reach, near: 0.1, far: reach * 6 });
       key.shadow.normalBias = reach * 0.004;
       key.shadow.radius = 3;
@@ -415,7 +426,8 @@ export async function mountSim(lab, spec, { aspect = 16 / 10, minHeight = 300, m
   const draw = (dt = 1 / 60) => {
     overlay.update({ camera, w: size.w, h: size.h, resolve, dt });
     renderer.setRenderTarget(offscreen);
-    renderer.render(scene, camera);
+    if (shadeOn && !offscreen) { shaded ??= shadedPipeline(renderer, scene, camera, { reach: (spec.shade ?? (spec.shadow || 6) * 0.07) }); shaded.render(); }
+    else renderer.render(scene, camera);
     frames += 1;
   };
   const step = (dt) => {
@@ -430,7 +442,7 @@ export async function mountSim(lab, spec, { aspect = 16 / 10, minHeight = 300, m
     live.update?.(sdt, elapsed);
     rig.update(dt);
     draw(dt);
-    if (chart && (frames % 3 === 0 || dirty)) { chart.clear(); live.chart?.(chart.ctx, chart.w, chart.h, chartColors); }
+    if (frames % 3 === 0 || dirty) paintChart();
     dirty = false;
   };
   // Device too slow for the current resolution? Lower it a notch.
@@ -442,6 +454,7 @@ export async function mountSim(lab, spec, { aspect = 16 / 10, minHeight = 300, m
     slow = gap > 90 ? slow + 4 : gap > 36 ? slow + 1 : Math.max(0, slow - 2); // very slow: react within a second
     if (slow <= 24) return;
     slow = 0;
+    if (shadeOn) { shadeOn = false; tooSlow = true; shaded?.dispose(); shaded = null; return; }
     if (pixelRatio > 0.75) pixelRatio = Math.max(0.75, pixelRatio - (gap > 90 ? 0.5 : 0.25));
     else if (spec.heavy && coarse > 0.5) coarse = Math.max(0.5, coarse - 0.2);
     else return;
@@ -461,6 +474,7 @@ export async function mountSim(lab, spec, { aspect = 16 / 10, minHeight = 300, m
     });
   }
   lab.onDispose(() => cancelAnimationFrame(raf));
+  lab.onDispose(onScan(invalidate)); // a material scan has arrived
 
   function view(name, seconds) {
     const v = typeof name === 'string' ? spec.views[name] : name;
@@ -508,7 +522,7 @@ export async function mountSim(lab, spec, { aspect = 16 / 10, minHeight = 300, m
       for (const [k, w] of tweens) { w.t = Math.min(1, w.t + dt / w.seconds); assign(k, w.from + (w.to - w.from) * ease(w.t)); if (w.t >= 1) tweens.delete(k); }
       elapsed += dt * speed; live.update?.(dt * speed, elapsed); rig.update(dt); overlay.update({ camera, w: size.w, h: size.h, resolve, dt });
     },
-    draw() { draw(0); if (chart) { chart.clear(); live.chart?.(chart.ctx, chart.w, chart.h, chartColors); } },
+    draw() { draw(0); paintChart(); },
     snapshot: (w, h) => snapshot(renderer, scene, camera, w, h),
     renderer,
     get scene() { return scene; },

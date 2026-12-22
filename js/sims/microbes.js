@@ -2,7 +2,8 @@
 // (with heat, cold and an antibiotic), milk protein that clumps into yoghurt as bacteria make acid,
 // and a count of the human and bacterial cells of one body.
 import { fmt, clamp, plot } from '../kit.js';
-import { person, bloodCell } from '../sim/props.js';
+import { person, bloodCell, bacterium, organ } from '../sim/props.js';
+import { rimmed } from '../sim/surfaces.js';
 
 export default {
   id: 'microbes',
@@ -15,7 +16,7 @@ export default {
     clump: { from: [2.6, 2.4, 5.6], at: [1.3, 1.5, 0] },
     jar: { from: [-2, 2.8, 6.6], at: [-2.6, 1.2, 0] },
     count: { from: [0.9, 2.9, 8.9], at: [0.65, 1.35, 0] },
-    gut: { from: [-1.6, 2.2, 5], at: [-2.2, 1.75, 0] },
+    gut: { from: [-1.75, 2.15, 3.5], at: [-2.15, 1.85, 0] },
     heaps: { from: [1.9, 2.4, 6], at: [1.6, 0.75, 0] },
   },
   params: {
@@ -52,6 +53,22 @@ export default {
   },
 };
 
+/** Turns a skin into tinted glass: clear where you look straight through it, denser towards its edges. */
+const clear = (m, rim, opacity) => { m.material = m.material.clone(); Object.assign(m.material, { side: 0, transparent: true, depthWrite: false, opacity }); rimmed(m.material, rim); m.castShadow = m.receiveShadow = false; return m; };
+/** Joins meshes (with their positions and turns) into one shape. */
+function joined(s, list) {
+  const P = [], N = [], I = [];
+  for (const m of list) { m.updateMatrix(); const g = m.geometry.clone().applyMatrix4(m.matrix), base = P.length / 3, n = g.attributes.position.count; for (const v of g.attributes.position.array) P.push(v); for (const v of g.attributes.normal.array) N.push(v); for (let i = 0, c = g.index ? g.index.count : n; i < c; i++) I.push(base + (g.index ? g.index.getX(i) : i)); }
+  const q = new s.THREE.BufferGeometry(); q.setAttribute('position', new s.THREE.Float32BufferAttribute(P, 3)); q.setAttribute('normal', new s.THREE.Float32BufferAttribute(N, 3)); q.setIndex(I);
+  return q;
+}
+/** A bacterium's coat of short hairs: `list` are its smooth parts along y, hairs stand between y0 and y1 (or all round a cap). */
+function hairy(s, body, r, n, cap) {
+  const T = s.THREE, up = new T.Vector3(0, 1, 0), list = [body]; if (s.low) return joined(s, list);
+  for (let i = 0; i < n; i++) { const a = i * 2.4, u = (i + 0.5) / n, lift = cap ? u * 1.5 : 0, d = new T.Vector3(Math.cos(a) * Math.cos(lift), Math.sin(lift) * (i % 2 ? 1 : -1), Math.sin(a) * Math.cos(lift)), m = s.mesh(new T.ConeGeometry(r * 0.045, r * 0.42, 4), 'white'); m.position.copy(d).multiplyScalar(r * 1.17); if (!cap) m.position.y = u - 0.5; m.quaternion.setFromUnitVectors(up, d); list.push(m); }
+  return joined(s, list);
+}
+
 // ---------- 1. bacteria on a dish ----------
 
 // Growth against temperature (Ratkowsky's curve for a gut bacterium): doublings per hour.
@@ -60,8 +77,11 @@ const MAX = 380, HOUR = 10; // cells the food can carry; seconds of film per hou
 
 function dish(s) {
   const { p } = s, root = s.add(s.group()), rand = s.rng(21), R = 0.11, EDGE = 3.05, T = s.THREE;
-  root.add(s.lathe([[0, 0], [3.45, 0], [3.5, 0.05], [3.5, 0.62], [3.42, 0.62], [3.4, 0.08], [0, 0.08]], 'glass', { opacity: 0.35, cast: false }), s.cyl(3.38, 0.26, s.tone('fat').lerp(s.tone('white'), 0.45), { at: [0, 0.2, 0], seg: 72 }));
-  const ends = s.many('ball', MAX * 2 + 40, 'teal', { r: R, seg: 2 }), rods = s.many(new T.CylinderGeometry(R, R, 1, 14, 1, true), MAX + 20, 'teal');
+  // A glass dish with a jelly of food on a lab bench; the wire loop beside it is for picking up bacteria.
+  root.add(s.box(10.4, 0.12, 9, 'wood', { at: [0, -0.07, 0] }), clear(s.lathe([[0, 0], [3.42, 0], [3.49, 0.02], [3.52, 0.08], [3.52, 0.68], [3.5, 0.72], [3.45, 0.72], [3.42, 0.68], [3.41, 0.1], [0, 0.08]], 'glass', { seg: 110, cast: false }), 0.8, 0.2));
+  root.add(s.lathe([[0, 0.33], [3.1, 0.33], [3.3, 0.335], [3.38, 0.37], [3.4, 0.37], [3.4, 0.08], [0, 0.08]], s.tone('fat').lerp(s.tone('white'), 0.4), { seg: 100, rough: 0.22, cast: false }));
+  root.add(s.tube([[-3.6, 0.06, 3.7], [-2.6, 0.05, 3.85], [-1.5, 0.04, 3.95]], 0.075, 'physics', { cast: true }), s.tube([[-1.5, 0.04, 3.95], [-0.9, 0.03, 4.0], [-0.55, 0.03, 4.02]], 0.016, 'steel'), s.ring(0.13, 0.014, 'steel', { rot: [Math.PI / 2, 0, 0], at: [-0.42, 0.03, 4.03], seg: 30 }));
+  const ends = s.many(hairy(s, s.ball(R, 'teal', { seg: 18 }), R, 22, true), MAX * 2 + 40, 'teal', { rough: 0.38 }), rods = s.many(hairy(s, s.mesh(new T.CylinderGeometry(R, R, 1, 18, 1, true), 'teal'), R, 26, false), MAX + 20, 'teal', { rough: 0.38 });
   root.add(ends.mesh, rods.mesh);
   const teal = s.tone('teal'), pink = s.tone('pink'), dead = s.tone('stone'), mix = new T.Color(), q = new T.Quaternion(), up = new T.Vector3(0, 1, 0), dir = new T.Vector3();
   let cells = [], hours = 0, drugAt = null, tick = 0, log = [];
@@ -140,15 +160,18 @@ function milk(s) {
   const { p } = s, root = s.add(s.group()), rand = s.rng(33), T = s.THREE;
   const N = 190, r = 0.155, B = [5.2, 2.9, 2.6], C = [1.55, 1.5, 0]; // the box is about 2.5 µm long
   root.add(s.box(...B, 'glass', { at: C, opacity: 0.08, cast: false, receive: false }));
-  for (const [sx, sy, sz, ax] of [[0, 1, 1, 'x'], [0, 1, -1, 'x'], [0, -1, 1, 'x'], [0, -1, -1, 'x'], [1, 0, 1, 'y'], [1, 0, -1, 'y'], [-1, 0, 1, 'y'], [-1, 0, -1, 'y'], [1, 1, 0, 'z'], [1, -1, 0, 'z'], [-1, 1, 0, 'z'], [-1, -1, 0, 'z']]) root.add(s.cyl(0.018, B['xyz'.indexOf(ax)], 'faint', { cast: false, seg: 8, at: [C[0] + (sx * B[0]) / 2, C[1] + (sy * B[1]) / 2, C[2] + (sz * B[2]) / 2], rot: ax === 'x' ? [0, 0, Math.PI / 2] : ax === 'z' ? [Math.PI / 2, 0, 0] : [0, 0, 0] }));
-  const balls = s.many('ball', N, s.c.dark ? 'white' : 'bone', { r, seg: 2 }), sugar = s.many('ball', 150, 'yellow', { r: 0.045, seg: 1, cast: false }); root.add(balls.mesh, sugar.mesh);
+  for (const [sx, sy, sz, ax] of [[0, 1, 1, 'x'], [0, 1, -1, 'x'], [0, -1, 1, 'x'], [0, -1, -1, 'x'], [1, 0, 1, 'y'], [1, 0, -1, 'y'], [-1, 0, 1, 'y'], [-1, 0, -1, 'y'], [1, 1, 0, 'z'], [1, -1, 0, 'z'], [-1, 1, 0, 'z'], [-1, -1, 0, 'z']]) root.add(s.cyl(0.018, B['xyz'.indexOf(ax)], 'steel', { cast: false, seg: 10, at: [C[0] + (sx * B[0]) / 2, C[1] + (sy * B[1]) / 2, C[2] + (sz * B[2]) / 2], rot: ax === 'x' ? [0, 0, Math.PI / 2] : ax === 'z' ? [Math.PI / 2, 0, 0] : [0, 0, 0] }));
+  // A ball of milk protein is itself a heap of thousands of small lumps.
+  const lumps = s.blob(r, 'bone', { bump: 0, seg: s.low ? 4 : 9 }).geometry, lp = lumps.attributes.position, lv = new T.Vector3(); for (let i = 0; i < lp.count; i++) { lv.fromBufferAttribute(lp, i).normalize(); let q = -1; for (let k = 0; k < 46; k++) { const y = 1 - (2 * (k + 0.5)) / 46, a = k * 2.4, w = Math.sqrt(1 - y * y); q = Math.max(q, lv.x * Math.cos(a) * w + lv.y * y + lv.z * Math.sin(a) * w); } const e = Math.acos(Math.min(1, q)) / 0.36; lv.multiplyScalar(r * (0.9 + 0.12 * Math.sqrt(Math.max(0, 1 - e * e)))); lp.setXYZ(i, lv.x, lv.y, lv.z); } lumps.computeVertexNormals();
+  const balls = s.many(lumps, N, s.c.dark ? 'white' : 'bone', { rough: 0.6 }), sugar = s.many('ball', 150, 'yellow', { r: 0.045, seg: 1, cast: false }); root.add(balls.mesh, sugar.mesh);
   const x = Array.from({ length: N }, () => [0, 1, 2].map((k) => rand.range(-0.5, 0.5) * (B[k] - 2 * r))), near = new Int8Array(N);
   const dots = Array.from({ length: 150 }, (_, i) => ({ x: [0, 1, 2].map((k) => rand.range(-0.49, 0.49) * B[k]), rank: i / 150 }));
   // Starter: rods (Lactobacillus) and chains of balls (Streptococcus), drawn too small beside the protein.
-  const bugs = Array.from({ length: 22 }, (_, i) => { const g = i % 2 ? s.group(...[0, 1, 2].map((k) => s.ball(0.13, 'violet', { at: [(k - 1) * 0.21, 0.03 * (k % 2), 0], seg: 16 }))) : s.capsule(0.1, 0.52, 'teal', { rot: [0, 0, Math.PI / 2] }); const h = s.group(g); h.position.set(C[0] + rand.range(-2.2, 2.2), C[1] + rand.range(-1.1, 1.1), rand.range(-0.9, 1)); h.rotation.set(0, rand() * 6, rand() * 2); h.home = h.position.clone(); root.add(h); return h; });
+  const chain = s.sculpt([[-0.33, 0.02], [-0.11, -0.02], [0.11, 0.025], [0.33, -0.01]].map(([x2, y]) => ({ ball: [x2, y, 0], r: [0.128, 0.122, 0.122] })), 'violet', { cell: 0.028, melt: 0.035, rough: 0.4 });
+  const bugs = Array.from({ length: 22 }, (_, i) => { const g = i % 2 ? chain.clone() : bacterium(s, { l: 0.72, name: 'teal', tail: false }); const h = s.group(g); h.position.set(C[0] + rand.range(-2.2, 2.2), C[1] + rand.range(-1.1, 1.1), rand.range(-0.9, 1)); h.rotation.set(0, rand() * 6, rand() * 2); h.home = h.position.clone(); root.add(h); return h; });
   bugs[0].position.set(C[0] - 0.5, C[1] + 0.35, 1.1); bugs[0].home.copy(bugs[0].position); bugs[0].rotation.set(0, 0.3, 0.2);
   // The jar rocks gently: a liquid keeps its surface level, a set yoghurt tilts along.
-  const jar = s.group(s.lathe([[0, 0], [0.8, 0], [0.86, 0.06], [0.86, 1.7], [0.74, 1.95], [0.74, 2.15]], 'glass', { opacity: 0.3, cast: false })); jar.position.set(-2.75, 0.1, 0.2); root.add(jar);
+  root.add(s.cyl(1.25, 0.09, 'wood', { at: [-2.75, 0.03, 0.2], seg: 72 })); const jar = s.group(clear(s.lathe(new T.CatmullRomCurve3([[0.001, 0.02], [0.6, 0], [0.8, 0.02], [0.87, 0.12], [0.87, 0.6], [0.87, 1.2], [0.86, 1.62], [0.8, 1.82], [0.72, 1.92], [0.72, 1.98], [0.77, 2.0], [0.77, 2.05], [0.73, 2.07], [0.73, 2.16], [0.76, 2.19], [0.73, 2.21], [0.69, 2.18]].map(([a, b]) => new T.Vector3(a, b, 0)), false, 'centripetal').getPoints(110).map((v) => [v.x, v.y]), 'glass', { cast: false, seg: 72 }), 0.85, 0.16)); jar.position.set(-2.75, 0.1, 0.2); root.add(jar);
   const geo = new T.CylinderGeometry(0.82, 0.78, 1.4, 48, 1), base = Float32Array.from(geo.attributes.position.array); jar.add(s.mesh(geo, 'white', { at: [0, 0.75, 0] }));
   s.label('enlarged about 50,000 times', () => root.visible && [C[0], B[1] + 0.08, 0], { side: 'top', plain: true });
   const now = () => (p.batch === 'warm' ? WARM : p.batch === 'cold' ? COLD : NONE)[clamp(Math.round(p.hours * 20), 0, 140)];
@@ -176,7 +199,7 @@ function milk(s) {
       dots.forEach((q, i) => { for (let a = 0; a < 3; a++) { q.x[a] += rand.gauss() * step * 1.6; const m = B[a] / 2; if (Math.abs(q.x[a]) > m) q.x[a] = Math.sign(q.x[a]) * (2 * m - Math.abs(q.x[a])); } sugar.at(i, C[0] + q.x[0], C[1] + q.x[1], q.x[2]).tint(i, q.rank < acid * 0.9 ? hot : sweet); }); sugar.done();
       const shown = p.batch === 'none' ? 0 : Math.round(clamp(3 + (B1 / 30) * 20, 3, 22));
       bugs.forEach((b, i) => { b.visible = i < shown; b.position.set(b.home.x + 0.06 * Math.sin(t * 0.8 + i), b.home.y + 0.06 * Math.sin(t * 1.1 + i * 2), b.home.z); });
-      const tilt = 0.2 * Math.sin(t * 1.1); jar.rotation.z = tilt; const a = geo.attributes.position, lag = Math.tan(-tilt) * (1 - clamp(stick * 1.15, 0, 1));
+      const tilt = 0.2 * Math.sin(t * 1.1); jar.rotation.z = tilt; jar.position.y = 0.08 + 0.72 * Math.abs(Math.sin(tilt)); const a = geo.attributes.position, lag = Math.tan(-tilt) * (1 - clamp(stick * 1.15, 0, 1));
       for (let i = 0; i < a.count; i++) if (base[i * 3 + 1] > 0) a.setY(i, 0.7 + base[i * 3] * lag); a.needsUpdate = true; geo.computeVertexNormals();
       if ((tick += dt) < 0.12) return; tick = 0;
       s.read('a', `${fmt(p.hours, 1)} h at ${p.batch === 'cold' ? '4' : '43'} °C`); s.read('b', p.batch === 'none' ? 'None were added' : `${fmt(B1, 0)} times as many as at the start`); s.read('c', `pH ${fmt(ph, 1)}: ${ph > 5.35 ? 'still liquid milk' : ph > 4.75 ? 'the protein is clumping' : 'set: this is yoghurt'}`);
@@ -197,22 +220,25 @@ function milk(s) {
 function bodyCount(s) {
   const { p } = s, root = s.add(s.group()), rand = s.rng(5), T = s.THREE;
   const who = person(s, { h: 3.1, shirt: 'glass', trousers: 'glass', skin: 'glass', hair: 'glass' }); who.position.set(-2.2, 0, 0); root.add(who);
-  who.traverse((o) => { if (o.isMesh) { o.material = o.material.clone(); o.material.color.copy(s.tone('skin')); o.material.transparent = true; o.material.opacity = 0.32; o.material.depthWrite = false; o.castShadow = false; o.renderOrder = 4; } });
-  const loop = [[0.17, -0.2], [0.2, 0.05], [0.18, 0.3], [0.05, 0.27], [-0.1, 0.3], [-0.2, 0.28], [-0.2, 0.05], [-0.17, -0.12], [-0.05, -0.2], [0, -0.32]].map(([x, y]) => new T.Vector3(-2.2 + x * 1.25, 1.95 + y, 0.02)), bend = new T.CatmullRomCurve3(loop);
-  root.add(s.tube(loop, 0.075, 'pink', { opacity: 0.55, cast: false, seg: 80 }));
-  const germs = s.many('ball', 420, 'teal', { r: 0.022, seg: 1, cast: false }); root.add(germs.mesh);
-  for (let i = 0; i < 420; i++) { const v = bend.getPoint(rand()); if (i < 385) germs.at(i, v.x + rand.gauss() * 0.028, v.y + rand.gauss() * 0.028, v.z + 0.02 + rand.gauss() * 0.03); else germs.at(i, -2.2 + rand.range(-0.33, 0.33), rand.range(0.2, 3), rand.range(-0.02, 0.2), 0.7); } germs.done();
+  who.traverse((o) => { if (o.isMesh) { o.material = o.material.clone(); o.material.color.copy(s.tone('skin')); o.material.transparent = true; o.material.opacity = 0.2; o.material.depthWrite = false; rimmed(o.material, 0.6); o.castShadow = false; o.renderOrder = 4; } });
+  root.add(s.box(7.7, 0.08, 2.6, 'planks', { at: [0.55, -0.05, 0] }));
+  // The large intestine is a scan; k turns its millimetres into this person's size. The line runs through its middle.
+  const k = 3.1 / 1706, at0 = (x, y, z) => new T.Vector3(-2.2 + x * k, (y + 70) * k, (z - 95) * k), bend = new T.CatmullRomCurve3([[-72, 893, 126], [-99, 932, 113], [-100, 962, 112], [-90, 1023, 115], [-82, 1044, 128], [-62, 1031, 150], [-27, 1019, 170], [18, 1017, 175], [60, 1030, 150], [84, 1046, 130], [96, 1042, 124], [84, 1014, 114], [90, 969, 109], [94, 926, 107], [88, 888, 113], [72, 868, 115], [50, 856, 110], [31, 849, 95], [14, 842, 80], [6, 836, 50], [12, 818, 40], [6, 790, 36], [0, 765, 31]].map((v) => at0(...v)));
+  const gut = organ(s, 'largeIntestine', { size: 307.4 * k, parts: { appendix: false } }); gut.position.copy(at0(-4.8, 911, 104)); for (const m of new Set(Object.values(gut.parts))) { m.material.color.set('#d8756b'); clear(m, 0.55, 0.62); m.renderOrder = 2; } root.add(gut);
+  const germs = s.many(new T.CapsuleGeometry(0.0085, 0.022, 3, 8), 900, 'teal', { cast: false }); root.add(germs.mesh);
+  const lie = new T.Quaternion(), turn = new T.Euler(); for (let i = 0; i < 900; i++) { const v = bend.getPointAt(rand()); lie.setFromEuler(turn.set(rand() * 6, rand() * 6, rand() * 6)); if (i < 860) germs.turn(i, v.x + rand.gauss() * 0.015, v.y + rand.gauss() * 0.015, v.z + rand.gauss() * 0.015, 1, lie); else germs.turn(i, -2.2 + rand.range(-0.25, 0.25), rand.range(0.2, 2.6), rand.range(0.02, 0.18), 1, lie); } germs.done();
   // Tokens dropped one by one: each comes to rest on those already lying there.
   const heap = (n, r, wide) => { const at = []; for (let i = 0; i < n; i++) { let best = null; for (let k = 0; k < 14; k++) { const a = rand() * 6.283, q = wide(i) * Math.sqrt(rand()), x = q * Math.cos(a), z = q * Math.sin(a); let y = r * 0.8; for (const b of at) { const d = Math.hypot(x - b[0], z - b[2]); if (d < 1.7 * r) y = Math.max(y, b[1] + Math.sqrt((1.7 * r) ** 2 - d * d) * 0.85); } if (!best || y < best[1]) best = [x, y, z]; } at.push(best); } return at; };
   const red = s.group(), other = s.group(), germ = s.group(); red.position.x = 0.05; other.position.x = 1.55; germ.position.x = 3.2; root.add(red, other, germ);
   for (const [x, y, z] of heap(25, 0.17, () => 0.5)) { const c = bloodCell(s, { r: 0.19 }); c.position.set(x, y, z); c.rotation.set(rand.range(-0.4, 0.4), 0, rand.range(-0.4, 0.4)); red.add(c); }
-  heap(5, 0.19, () => 0.34).forEach(([x, y, z], i) => other.add(s.blob(0.19, 'skin', { bump: 0.12, seed: i, seg: 3, at: [x, y, z] })));
-  const rod = new T.CapsuleGeometry(0.085, 0.2, 5, 12); rod.rotateZ(Math.PI / 2);
-  const bugs = s.many(rod, 100, 'teal'), q = new T.Quaternion(), e = new T.Euler(), tops = []; germ.add(bugs.mesh);
+  for (const x of [0.05, 1.55, 3.2]) root.add(s.cyl(0.71, 0.05, 'darkwood', { at: [x, 0.012, 0], seg: 64 }));
+  heap(5, 0.19, () => 0.34).forEach(([x, y, z], i) => { const c = clear(s.blob(0.2, '#e0a07f', { bump: 0.16, seed: i * 3 + 1, seg: 14, rough: 0.4 }), 0.6, 0.62), n = s.blob(0.085, 'violet', { bump: 0.1, seed: i, seg: 6, cast: false }), g = s.group(n, c); c.castShadow = true; n.position.set(0.03 * Math.sin(i * 2), 0.02, 0.05); g.position.set(x, y, z); other.add(g); });
+  const rod = joined(s, [s.mesh(new T.CapsuleGeometry(0.082, 0.2, 8, 20), 'teal'), ...(s.low ? [] : Array.from({ length: 34 }, (_, i) => { const a = i * 2.4, y = -0.15 + (0.3 * (i + 0.5)) / 34, m = s.mesh(new T.ConeGeometry(0.0045, 0.04, 4), 'teal'), d = new T.Vector3(Math.cos(a), 0, Math.sin(a)); m.position.copy(d).multiplyScalar(0.09); m.position.y = y; m.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), d); return m; }))]); rod.rotateZ(Math.PI / 2);
+  const bugs = s.many(rod, 100, 'teal', { rough: 0.4 }), q = new T.Quaternion(), e = new T.Euler(), tops = []; germ.add(bugs.mesh);
   heap(100, 0.13, (i) => 0.52 * Math.cbrt(Math.max(38, i) / 38)).forEach(([x, y, z], i) => { bugs.turn(i, x, y, z, 1, q.setFromEuler(e.set(0, rand() * 3, rand.range(-0.3, 0.3)))); tops.push(Math.max(y, tops.at(-1) || 0)); }); bugs.done();
   const now = { bug: 1, red: 1, other: 1, n: 38 };
   const human = s.label('', () => root.visible && [0.8, 0.2 + 0.95 * Math.max(now.red, now.other * 0.75), 0], { side: 'top' }), tag = s.label('', () => root.visible && [3.2, 0.2 + (tops[Math.round(now.n) - 1] + 0.15) * now.bug, 0], { side: 'top' });
-  s.anchor('gut', () => root.visible && [-1.96, 2.05, 0.1]); s.anchor('human', () => root.visible && [1.6, 0.42 * now.other, 0.25]); s.anchor('red', () => root.visible && [0.05, 0.5 * now.red, 0.3 * now.red]); s.anchor('bugs', () => root.visible && [3.2, tops[Math.round(now.n) - 1] * 0.7 * now.bug, 0.35 * now.bug]);
+  s.anchor('gut', () => root.visible && [-2.2 + 98 * k, (960 + 70) * k, 0.09]); s.anchor('human', () => root.visible && [1.6, 0.42 * now.other, 0.25]); s.anchor('red', () => root.visible && [0.05, 0.5 * now.red, 0.3 * now.red]); s.anchor('bugs', () => root.visible && [3.2, tops[Math.round(now.n) - 1] * 0.7 * now.bug, 0.35 * now.bug]);
   let tick = 0;
   return {
     root,

@@ -15,6 +15,21 @@ const pull = (g) => (g < 0.01 ? 'nothing you could feel' : g < 1 ? 'a gentle tug
 const DISHES = [['Chile', -23.02, -67.75], ['Mexico', 18.99, -97.31], ['Arizona', 32.7, -109.89], ['Hawaii', 19.82, -155.48], ['Spain', 37.07, -3.39], ['Greenland', 76.53, -68.69], ['France', 44.63, 5.91]];
 const DEC = (12.39 * Math.PI) / 180, WAVES = 12.742e6 / 1.3e-3, UAS = Math.PI / 180 / 3600e6; // Earth’s width in wavelengths; a millionth of an arcsecond
 
+/** Backpack, chest box, gloves and helmet with a golden visor, for a person who stands at the origin (in metres). */
+function spaceGear(s) {
+  const g = s.group(s.box(0.38, 0.54, 0.18, 'white', { r: 0.05, at: [0, 1.22, -0.22] }), s.box(0.3, 0.16, 0.14, '#c9ced8', { r: 0.04, at: [0, 1.54, -0.2] }), s.box(0.21, 0.13, 0.07, '#dfe3ea', { r: 0.025, at: [0, 1.23, 0.14] }), s.box(0.055, 0.035, 0.02, 'red', { r: 0.006, at: [-0.05, 1.24, 0.18] }), s.box(0.055, 0.035, 0.02, 'physics', { r: 0.006, at: [0.05, 1.24, 0.18] }));
+  for (const k of [-1, 1]) g.add(s.cyl(0.045, 0.32, '#c9ced8', { at: [k * 0.095, 1.11, -0.32], seg: 20 }), s.tube([[k * 0.15, 1.44, -0.16], [k * 0.2, 1.5, -0.02], [k * 0.14, 1.42, 0.12], [k * 0.09, 1.27, 0.14]], 0.017, '#5f6672', { seg: 24 }));
+  g.add(s.ring(0.145, 0.026, 'steel', { rot: [Math.PI / 2, 0, 0], at: [0, 1.5, 0], seg: 40 }), s.sculpt([{ ball: [0, 0, -0.012], r: [0.19, 0.2, 0.2] }, { ball: [0, 0.012, 0.19], r: [0.135, 0.105, 0.1], cut: true, melt: 0.02 }], 'white', { cell: 0.012, at: [0, 1.645, 0], rough: 0.4 }), s.mesh(new s.THREE.SphereGeometry(0.187, 40, 24), '#d9a441', { at: [0, 1.645, -0.004], rough: 0.12, metal: 0.55 }));
+  return g;
+}
+
+/** Radio telescope: a bowl of panels with ribs, a receiver on four legs, and a mount on the ground. .head turns, .cup changes colour. */
+function radioDish(s) {
+  const bowl = Array.from({ length: 9 }, (_, i) => { const r = (i / 8) * 0.17; return [r, r * r * 3.1]; }), cup = s.lathe(bowl, 'white', { seg: 48, rough: 0.5 }), head = s.group(cup, s.ring(0.17, 0.005, 'steel', { rot: [Math.PI / 2, 0, 0], at: [0, 0.0896, 0], seg: 48 }), s.cyl(0.05, 0.03, 'grey', { at: [0, -0.012, 0], top: 0.07, seg: 20 }), s.cyl(0.014, 0.03, '#c9ced8', { at: [0, 0.165, 0], seg: 16 }), s.ball(0.012, 'warn', { plain: true, at: [0, 0.148, 0], seg: 12 }));
+  if (!s.low) for (let i = 0; i < 4; i++) { const a = (i / 4) * Math.PI * 2 + 0.785; head.add(s.tube([[Math.cos(a) * 0.12, 0.045, Math.sin(a) * 0.12], [Math.cos(a) * 0.012, 0.162, Math.sin(a) * 0.012]], 0.0035, 'steel', { seg: 2 })); }
+  const stand = s.group(s.cyl(0.036, 0.1, 'white', { at: [0, -0.07, 0], top: 0.024, seg: 20 }), s.cyl(0.062, 0.025, 'concrete', { at: [0, -0.108, 0], seg: 24 })); return { cup, head, stand };
+}
+
 export default {
   id: 'black-holes',
   label: 'A black hole with a glowing disc of gas around it; the light from behind the hole is bent up and over it',
@@ -96,8 +111,8 @@ export default {
 
     // ----- falling in: x runs along a squeezed scale, the edge at XE -----
     const drop = rootOf(), XE = -1.35, HOLE_X = -2.75, FAR = 4.7, spot = (u) => (u < EDGE ? XE + (1 - u / EDGE) * (FAR - XE) : XE + ((u - EDGE) / (1 - EDGE)) * (HOLE_X - XE));
-    const doll = person(s, { h: 1.5, shirt: 'white', trousers: '#dfe3ea', skin: '#eef0f4', hair: 'white' }); doll.position.set(-0.75, 0, 0); doll.rotation.set(0, 0, -Math.PI / 2); doll.pose({ lArm: [0, 0, 0.9], rArm: [0, 0, -0.9], lLeg: [0, 0, 0.12], rLeg: [0, 0, -0.12] });
-    const pack = s.box(0.3, 0.42, 0.16, '#c9ced8', { r: 0.04, at: [0, 1.05, -0.17] }), helmet = s.ball(0.17, 'white', { at: [0, 1.42, 0] }), visor = s.ball(0.135, '#33507e', { rough: 0.2, at: [0, 1.42, 0.065] }); doll.add(pack, helmet, visor);
+    const doll = person(s, { h: 1.5, shirt: 'white', sleeves: 'long', trousers: '#dfe3ea', skin: '#cdd3de', hair: 'white', hairstyle: 'bald', shoes: '#c9ced8' }); doll.position.set(-0.75, 0, 0); doll.rotation.set(0, 0, -Math.PI / 2); doll.pose({ lArm: [0, 0, 0.9], rArm: [0, 0, -0.9], lLeg: [0, 0, 0.12], rLeg: [0, 0, -0.12] });
+    doll.add(spaceGear(s));
     const suit = s.group(doll); drop.add(suit); const skins = []; suit.traverse((m) => { if (m.isMesh) { m.material = m.material.clone(); skins.push([m.material, m.material.color.clone(), m.material.opacity]); m.material.transparent = true; } });
     const CR = 340, crumbs = s.many('ball', CR, 'white', { r: 0.05, seg: 8 }), bits = Array.from({ length: CR }, (_, i) => { const t = rand(); crumbs.tint(i, rand.pick(['#f4f4f4', '#dfe3ea', '#c9ced8', '#b7dcff', '#e9b98f'])); return { t, y: rand.range(-1, 1) * (t < 0.55 ? 0.14 : 0.2), z: rand.range(-0.12, 0.12), k: rand.range(0.6, 1.3) }; }); drop.add(crumbs.mesh);
     const forces = [s.arrow('violet', { r: 0.03, plain: true }), s.arrow('violet', { r: 0.03, plain: true })]; drop.add(...forces);
@@ -115,12 +130,12 @@ export default {
     };
 
     // ----- the Earth as a telescope: M87 lies in the direction M, 12.4 degrees north -----
-    const world = rootOf(), R = 1.75, earth = globe(s, { r: R }), M = V(0, Math.sin(DEC), Math.cos(DEC)), EX = V(1, 0, 0), EY = V().crossVectors(M, EX); world.add(earth);
-    const bowls = DISHES.map(([, la, lo]) => { const cup = s.lathe([[0, 0], [0.07, 0.012], [0.13, 0.045], [0.17, 0.09]], 'white'), stand = s.cyl(0.03, 0.12, 'steel', { at: [0, -0.05, 0] }), tip = s.ball(0.022, 'warn', { plain: true, at: [0, 0.14, 0] }), head = s.group(cup, tip), g = s.group(stand, head); cup.material = cup.material.clone(); const up = latLon(la, lo, 1); g.position.copy(up).multiplyScalar(R + 0.1); stand.quaternion.setFromUnitVectors(V(0, 1, 0), up); g.head = head; g.cup = cup; g.up = up; earth.add(g); return g; });
+    const world = rootOf(), R = 1.75, earth = globe(s, { r: R, real: true, light: s.key }), M = V(0, Math.sin(DEC), Math.cos(DEC)), EX = V(1, 0, 0), EY = V().crossVectors(M, EX); world.add(earth);
+    const bowls = DISHES.map(([, la, lo]) => { const { cup, head, stand } = radioDish(s), g = s.group(stand, head); cup.material = cup.material.clone(); const up = latLon(la, lo, 1); g.position.copy(up).multiplyScalar(R + 0.1); stand.quaternion.setFromUnitVectors(V(0, 1, 0), up); g.head = head; g.cup = cup; g.up = up; earth.add(g); return g; });
     DISHES.forEach(([name], i) => s.label(name, () => world.visible && i < p.scopes && sees[i] && bowls[i], { side: 'top', plain: true }));
     const arcs = s.many('ball', 21 * 26, 'violet', { r: 0.017, plain: true, seg: 6 }), rays = s.many('ball', 70, 'warn', { r: 0.022, plain: true, seg: 6 }); world.add(rays.mesh, arcs.mesh); let mid = null;
-    const N = 44, frame = document.createElement('canvas'); frame.width = frame.height = N; const pen = frame.getContext('2d'), dot = pen.createImageData(N, N), film = s.paint(352, 352, (c, w, h) => { c.fillStyle = '#000'; c.fillRect(0, 0, w, h); }), screen = s.mesh(new THREE.PlaneGeometry(2.7, 2.7), 'white', { plain: true }); screen.material = new THREE.MeshBasicNodeMaterial({ map: film }); const holder = s.group(s.box(2.82, 2.82, 0.05, '#2b3040', { at: [0, 0, -0.04] }), screen); holder.position.set(3.55, 0.1, 0); world.add(holder);
-    s.label('picture of M87’s black hole', () => world.visible && [3.55, -1.4, 0], { side: 'bottom', plain: true });
+    const N = 44, frame = document.createElement('canvas'); frame.width = frame.height = N; const pen = frame.getContext('2d'), dot = pen.createImageData(N, N), film = s.paint(352, 352, (c, w, h) => { c.fillStyle = '#000'; c.fillRect(0, 0, w, h); }), screen = s.mesh(new THREE.PlaneGeometry(2.7, 2.7), 'white', { plain: true }); screen.material = new THREE.MeshBasicNodeMaterial({ map: film }); const holder = s.group(s.box(2.98, 2.98, 0.12, '#2b3040', { r: 0.05, at: [0, 0, -0.075], rough: 0.5 }), s.box(2.8, 2.8, 0.02, 'black', { r: 0, at: [0, 0, -0.02] }), s.ball(0.02, 'good', { plain: true, at: [1.36, -1.445, -0.012] }), screen); holder.position.set(3.55, 0.1, 0); world.add(holder);
+    s.label('picture of M87’s black hole', () => world.visible && [3.55, -1.46, 0], { side: 'bottom', plain: true });
     const sees = DISHES.map(() => false), spin = (h) => -Math.PI / 2 + ((35 + 15 * h) * Math.PI) / 180 , q = V(), axis = V(0, 1, 0);
     const face = (la, lo, h) => latLon(la, lo, 1).applyAxisAngle(axis, spin(h)), J = (n, x) => { let a = 0; for (let k = 0; k < 24; k++) { const t = ((k + 0.5) / 24) * Math.PI; a += Math.cos(n * t - x * Math.sin(t)); } return a / 24; };
     // What a pair of telescopes measures for a ring 42 millionths of an arcsecond wide, brighter below.
@@ -158,7 +173,7 @@ export default {
     let auto = null;
     const tell = () => { if (!look()) return; s.read('a', 'Shadow: 2.6 times as wide as the hole'); s.read('b', p.bend > 0.97 ? 'Light bent as in reality' : p.bend < 0.03 ? 'Light runs straight (not real)' : 'Light bent too little (not real)'); s.read('c', 'Gas at the inner rim: half the speed of light'); s.read('d', 'From inside the edge: no light at all'); };
     const show = () => {
-      auto = null; const m = p.mode; drop.visible = m === 'fall'; world.visible = m === 'dishes'; uDisc.value = m === 'look' ? 1 : 0; uHole.value = m === 'dishes' ? 0 : 1; uBend.value = m === 'look' ? p.bend : m === 'fall' ? 1 : 0; uBeam.value = p.speed ? 1 : 0; uAt.value.set(m === 'fall' ? HOLE_X : 0, 0, 0); uSize.value = m === 'fall' ? 1.4 / 2.6 : S;
+      auto = null; const m = p.mode; drop.visible = m === 'fall'; world.visible = m === 'dishes'; s.hemi.intensity = m === 'dishes' ? 0.4 : 0.9; uDisc.value = m === 'look' ? 1 : 0; uHole.value = m === 'dishes' ? 0 : 1; uBend.value = m === 'look' ? p.bend : m === 'fall' ? 1 : 0; uBeam.value = p.speed ? 1 : 0; uAt.value.set(m === 'fall' ? HOLE_X : 0, 0, 0); uSize.value = m === 'fall' ? 1.4 / 2.6 : S;
       if (m === 'fall') sink(); if (m === 'dishes') { stale = true; point(); } tell(); s.lab.redraw();
     };
     return {

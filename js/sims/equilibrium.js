@@ -1,7 +1,7 @@
 // Balance that never stops. A brown gas whose molecules pair up and split again under a piston;
 // a bottle of soda; and the loop in which nitrogen from the air becomes ammonia for fertiliser.
 import { fmt, clamp, lerp, plot, label } from '../kit.js';
-import { ATOM } from '../sim/props.js';
+import { ATOM, meter, table, vessel } from '../sim/props.js';
 
 const R = 8.314;
 // N2O4 ⇌ 2 NO2: share of pairs that are split, at C °C and crowding c (1 = one atmosphere of pairs at 25 °C).
@@ -49,7 +49,6 @@ export default {
 
   build(s) {
     const { p } = s;
-    s.ground(-0.01);
     const scenes = { pairs: pairs(s), soda: soda(s), plant: plant(s) };
     const go = (m) => { if (p.mode !== m) s.set('mode', m); return scenes[m]; };
     return {
@@ -61,14 +60,24 @@ export default {
   },
 };
 
+const floor = (s, root, y) => s.add(s.ground(y), undefined, undefined, undefined, root);
+/** Smooth outline through [[radius, y], …] for a turned body. */
+const flow = (s, list, n = 48) => new s.THREE.CatmullRomCurve3(list.map(([x, y]) => new s.THREE.Vector3(x, y, 0)), false, 'centripetal').getPoints(n).map((v) => [Math.max(0.001, v.x), v.y]);
+
 // ---------- 1. pairing and splitting ----------
 
 function pairs(s) {
   const { p, THREE } = s, root = s.add(s.group()), rand = s.rng(19), RAD = 1.6, FULL = 3.5, Y0 = 0.22, MAX = 180;
-  root.add(s.cyl(RAD + 0.25, 0.2, 'ink', { at: [0, 0.1, 0] }));
-  const glass = s.cyl(RAD + 0.05, FULL + 0.5, 'glass', { opacity: 0.13, cast: false, open: true, at: [0, Y0 + (FULL + 0.5) / 2, 0] }); glass.renderOrder = 5; root.add(glass, s.ring(RAD + 0.06, 0.035, 'faint', { at: [0, Y0 + FULL + 0.5, 0], rot: [Math.PI / 2, 0, 0] }));
+  floor(s, root, -1.86); root.add(table(s, { w: 8.4, d: 5, h: 0.16, name: 'planks', legs: 1.7 }));
+  root.add(s.lathe([[0.001, 0], [RAD + 0.42, 0], [RAD + 0.44, 0.03], [RAD + 0.4, 0.1], [RAD + 0.22, 0.15], [RAD + 0.2, 0.3], [RAD + 0.07, 0.3], [RAD + 0.05, Y0], [0.001, Y0]], 'deep', { rough: 0.4, seg: 80 }), s.disc(RAD + 0.05, 'zinc', { at: [0, Y0 + 0.004, 0] }));
+  // Three tie rods hold a steel collar on the rim of the glass.
+  for (const a of [0.12, 3.02, 4.71]) { const x = Math.cos(a) * (RAD + 0.2), z = -Math.abs(Math.sin(a)) * (RAD + 0.2); root.add(s.cyl(0.045, FULL + 0.62, 'steel', { at: [x, Y0 + (FULL + 0.62) / 2, z] }), s.cyl(0.085, 0.09, 'steel', { seg: 6, at: [x, Y0 + FULL + 0.6, z] })); }
+  root.add(s.lathe([[RAD - 0.01, 0], [RAD + 0.28, 0], [RAD + 0.3, 0.03], [RAD + 0.28, 0.1], [RAD, 0.1], [RAD - 0.01, 0]], 'steel', { at: [0, Y0 + FULL + 0.47, 0], rough: 0.25, seg: 80 }));
+  // Pressure gauge, joined to the gas by a hose. Its scale ends at ten atmospheres.
+  const gauge = meter(s, { r: 0.55, red: null }); gauge.position.set(2.85, 0, 0.5); gauge.rotation.y = -0.12; root.add(gauge, s.tube([[RAD + 0.3, 0.13, 0.55], [2.25, 0.1, 0.5], [2.5, 0.2, 0.2], [2.8, 0.68, 0.32]], 0.05, 'black', { seg: 40 }), s.cyl(0.08, 0.2, 'gold', { at: [RAD + 0.36, 0.13, 0.52], rot: [0, 0, Math.PI / 2] }));
+  const glass = s.cyl(RAD + 0.05, FULL + 0.5, 'glass', { opacity: 0.13, cast: false, open: true, at: [0, Y0 + (FULL + 0.5) / 2, 0] }); glass.renderOrder = 5; root.add(glass);
   const haze = s.cyl(RAD, 1, 'brown', { opacity: 0.2, cast: false }); haze.material = haze.material.clone(); haze.renderOrder = 4; root.add(haze);
-  const piston = s.group(s.cyl(RAD, 0.16, 'steel', { at: [0, 0.08, 0], rough: 0.4 }), s.cyl(0.09, 0.9, 'steel', { at: [0, 0.6, 0] }), s.cyl(0.4, 0.1, 'accent', { at: [0, 1.08, 0] })); root.add(piston);
+  const piston = s.group(s.lathe([[0.001, 0], [RAD - 0.03, 0], [RAD - 0.01, 0.03], [RAD - 0.01, 0.2], [RAD - 0.08, 0.24], [0.5, 0.26], [0.3, 0.34], [0.12, 0.38], [0.001, 0.38]], 'steel', { rough: 0.3, seg: 80 }), ...[0.07, 0.15].map((y) => s.ring(RAD + 0.005, 0.022, 'black', { at: [0, y, 0], rot: [Math.PI / 2, 0, 0], rough: 0.7 })), s.cyl(0.085, 0.72, 'steel', { at: [0, 0.68, 0], rough: 0.2 }), s.lathe([[0.1, 0.98], [0.16, 1.02], [0.42, 1.04], [0.45, 1.09], [0.42, 1.15], [0.001, 1.17]], 'accent', { rough: 0.45 })); root.add(piston);
   const m = s.many('ball', MAX * 3, 'brown', { r: 1, seg: 2, rough: 0.5 }); root.add(m.mesh);
   const K = 0.155, rN = 0.085, rO = 0.08, brown = [s.tone('#a4531c'), s.tone('#c9702f')], pale = [s.tone('#8fa9bd'), s.tone('#bccfda')];
   const U = Array.from({ length: MAX }, () => ({ on: false, mate: -1, x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, q: new THREE.Quaternion(), w: new THREE.Vector3(), glow: 0 }));
@@ -109,7 +118,7 @@ function pairs(s) {
       haze.scale.y = top; haze.position.y = Y0 + top / 2; haze.material.opacity = clamp((one / 120) * (100 / p.room) * 0.55, 0.01, 0.6);
       time += dt; if (!hist.length || time - hist[hist.length - 1][0] > 0.3) { hist.push([time, one, two]); while (hist.length && time - hist[0][0] > 60) hist.shift(); }
       if ((clock += dt) < 0.2) return; clock = 0; const lean = (fwd - back) / Math.max(0.5, fwd + back);
-      s.read('a', `${one} singles, ${two} pairs`); s.read('b', `${fmt(fwd, 1)} pairs split, ${fmt(back, 1)} form each second`); s.read('c', Math.abs(lean) < 0.16 ? 'Balanced, but never at rest' : lean > 0 ? 'More pairs split than form' : 'More pairs form than split'); s.read('d', `Brown colour: ${one * (100 / p.room) < 22 ? 'pale' : one * (100 / p.room) < 60 ? 'medium' : 'deep'}`);
+      gauge.set(((one + two) / 60) * ((p.temp + 273) / 298) * (100 / p.room) / 10); s.read('a', `${one} singles, ${two} pairs`); s.read('b', `${fmt(fwd, 1)} pairs split, ${fmt(back, 1)} form each second`); s.read('c', Math.abs(lean) < 0.16 ? 'Balanced, but never at rest' : lean > 0 ? 'More pairs split than form' : 'More pairs form than split'); s.read('d', `Brown colour: ${one * (100 / p.room) < 22 ? 'pale' : one * (100 / p.room) < 60 ? 'medium' : 'deep'}`);
     },
     chart(ctx, w, h, c) {
       const t0 = Math.max(0, time - 60), hi = 100, { mx, my } = plot(ctx, { x: 40, y: 12, w: w - 120, h: h - 38, xmin: t0, xmax: t0 + 60, ymin: 0, ymax: hi, c, xlabel: 'the last minute', series: [{ data: hist.map((q) => [q[0], q[1]]), color: c.warn, width: 2.5 }, { data: hist.map((q) => [q[0], q[2]]), color: c.cold, width: 2.5 }] });
@@ -123,15 +132,23 @@ function pairs(s) {
 function soda(s) {
   const { p } = s, root = s.add(s.group()), rand = s.rng(52), LV = 2.95, RB = 1.12;
   const prof = [[0, 0.05], [0.95, 0.05], [RB, 0.22], [RB, 2.5], [0.95, 2.95], [0.52, 3.55], [0.4, 3.75], [0.4, 4.2]], wide = (y) => { for (let i = 2; i < prof.length; i++) if (y <= prof[i][1]) { const [a, b] = prof[i - 1], [c, d] = prof[i]; return a + ((c - a) * (y - b)) / (d - b || 1); } return 0.4; };
-  const liquid = s.lathe([[0, 0.08], [0.93, 0.08], [RB - 0.04, 0.24], [RB - 0.04, 2.5], [0.93, LV - 0.02], [0, LV]], 'yellow', { opacity: 0.22, rough: 0.2, cast: false }); liquid.renderOrder = 2; root.add(liquid);
-  const glass = s.lathe(prof, 'glass', { opacity: 0.2, rough: 0.1, cast: false }); glass.renderOrder = 4; root.add(glass); const film = s.disc(0.93, 'yellow', { opacity: 0.4, at: [0, LV, 0] }); film.renderOrder = 3; root.add(film);
-  const cap = s.group(s.cyl(0.46, 0.34, 'red', { at: [0, 0, 0] }), ...Array.from({ length: 18 }, (_, i) => s.box(0.03, 0.3, 0.03, 'red', { at: [Math.cos(i * 0.349) * 0.465, 0, Math.sin(i * 0.349) * 0.465] }))); root.add(cap);
+  floor(s, root, -1.96); root.add(table(s, { w: 8.6, d: 4.8, h: 0.16, name: 'planks', legs: 1.8 }));
+  // A plastic bottle: five feet, a waist to hold it by, the thread and collar of the neck.
+  const feet = (m) => { const P = m.geometry.attributes.position; for (let i = 0; i < P.count; i++) { const y = P.getY(i), x = P.getX(i), z = P.getZ(i), r = Math.hypot(x, z); if (y < 0.62 && r > 0.25) { const u = (1 - y / 0.62) ** 1.4, a = (1 + Math.cos(Math.atan2(z, x) * 5 + 0.6)) / 2; P.setXYZ(i, x * (1 - 0.16 * u * a), y + 0.13 * u * a, z * (1 - 0.16 * u * a)); } } m.geometry.computeVertexNormals(); return m; };
+  const outside = [[0.001, 0.2], [0.35, 0.16], [0.68, 0.03], [0.9, 0.02], [1.08, 0.16], [1.17, 0.5], [1.18, 0.9], [1.13, 1.12], [1.12, 1.35], [1.17, 1.58], [1.18, 2.3], [1.15, 2.6], [1.0, 2.96], [0.75, 3.3], [0.54, 3.58], [0.45, 3.8], [0.43, 3.92]];
+  const liquid = feet(s.lathe([...flow(s, outside.filter(([, y]) => y < 2.7).map(([r, y]) => [Math.max(0.001, r - 0.045), y + 0.03]), 60), [0.965, LV - 0.02], [0.93, LV], [0.001, LV]], 'yellow', { opacity: 0.2, rough: 0.2, cast: false, seg: 80 })); liquid.renderOrder = 2; root.add(liquid);
+  const glass = feet(s.lathe([...flow(s, outside, 90), [0.42, 4.25]], 'glass', { opacity: 0.22, rough: 0.08, cast: false, seg: 80 })); glass.renderOrder = 4; root.add(glass, s.lathe([[0.43, 3.84], [0.54, 3.86], [0.54, 3.92], [0.43, 3.94]], 'glass', { opacity: 0.75 }), s.lathe([[0.44, 3.96], [0.475, 3.97], [0.475, 4.03], [0.44, 4.04]], 'red', { rough: 0.45 }));
+  // On the table: a poured glass and a roll of mints.
+  const cup = vessel(s, { kind: 'glass', r: 0.56, h: 1.35, liquid: 'yellow', level: 0.66 }); cup.liquid.material.opacity = 0.32; cup.position.set(-2.75, 0.005, -0.25); root.add(cup); for (const [x, y, z, a] of [[-2.9, 0.86, -0.12, 0.4], [-2.55, 0.82, -0.3, 1.1], [-2.78, 0.78, -0.48, 0.2]]) root.add(s.box(0.27, 0.27, 0.27, 'ice', { r: 0.05, opacity: 0.55, at: [x, y, z], rot: [a, a * 2, 0.3], cast: false }));
+  root.add(s.cyl(0.18, 0.95, '#eef2ee', { at: [-1.75, 0.185, 1.35], rot: [0, 0.5, Math.PI / 2] }), s.cyl(0.183, 0.5, 'leaf', { at: [-1.7, 0.185, 1.32], rot: [0, 0.5, Math.PI / 2], r: 0 })); for (const [x, z] of [[-1.02, 1.42], [-0.72, 1.12]]) { const m = s.ball(0.17, 'white', { at: [x, 0.105, z], rough: 0.5 }); m.scale.y = 0.6; root.add(m); }
+  const film = s.disc(0.93, 'yellow', { opacity: 0.4, at: [0, LV, 0] }); film.renderOrder = 3; root.add(film);
+  const cap = s.group(s.lathe([[0.45, -0.16], [0.475, -0.15], [0.475, 0.12], [0.44, 0.165], [0.001, 0.17]], 'red', { rough: 0.4 })); { const ribs = s.many(new s.THREE.CylinderGeometry(0.014, 0.014, 0.26, 6), 48, 'red', { rough: 0.4 }); cap.add(ribs.mesh); for (let i = 0; i < 48; i++) ribs.at(i, Math.cos(i * 0.1309) * 0.476, -0.02, Math.sin(i * 0.1309) * 0.476); ribs.done(); } root.add(cap);
   const N = 200, gas = s.many('ball', N * 3, 'grey', { r: 1, seg: 2, rough: 0.5 }), dark = s.tone(ATOM.C[0]), red = s.tone(ATOM.O[0]); root.add(gas.mesh); for (let i = 0; i < N; i++) gas.tint(i * 3, dark).tint(i * 3 + 1, red).tint(i * 3 + 2, red);
   // where: 1 in the drink, 2 in the neck, 3 on its way out, 0 not there
   const M = Array.from({ length: N }, () => ({ where: 0, x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, a: rand() * 6.3, b: rand() * 6.3 }));
   const place = (o, w) => { const y = w === 1 ? rand.range(0.25, LV - 0.12) : rand.range(LV + 0.1, 4.05), a = rand() * 6.283, r = Math.sqrt(rand()) * (wide(y) - 0.14); Object.assign(o, { where: w, x: Math.cos(a) * r, y, z: Math.sin(a) * r, vx: rand.gauss() * 0.2, vy: rand.gauss() * 0.2, vz: rand.gauss() * 0.2 }); };
   const B = Array.from({ length: 46 }, () => ({ on: false })), bub = s.many('ball', 46, 'foam', { r: 1, seg: 2, opacity: 0.55, cast: false }); root.add(bub.mesh);
-  const spots = Array.from({ length: 7 }, (_, i) => { const a = i * 0.9 + 0.3, r = i % 2 ? RB - 0.09 : 0.55; return [Math.cos(a) * r, i % 2 ? 0.5 + i * 0.22 : 0.12, Math.sin(a) * r]; }); for (const q of spots) root.add(s.ball(0.03, 'faint', { at: q }));
+  const spots = Array.from({ length: 7 }, (_, i) => { const a = i * 0.9 + 0.3, r = i % 2 ? RB - 0.09 : 0.55; return [Math.cos(a) * r, i % 2 ? 0.5 + i * 0.22 : 0.12, Math.sin(a) * r]; }); for (const q of spots) root.add(s.ball(0.03, 'grey', { at: q }));
   const mint = s.ball(0.17, 'white', { rough: 0.5 }); mint.scale.y = 0.6; root.add(mint);
   const up = s.arrow('hot', { r: 0.05 }), dn = s.arrow('cold', { r: 0.05 }); root.add(up, dn); s.label('leaves', () => root.visible && [1.55, LV - 0.34, 0.3], { side: 'bottom', tone: 'hot' }); s.label('returns', () => root.visible && [2.2, LV - 0.34, 0.3], { side: 'bottom', tone: 'cold' });
   const foam = s.many('ball', 70, 'foam', { r: 0.13, seg: 2 }), F = Array.from({ length: 70 }, () => ({ on: 0 })); root.add(foam.mesh);
@@ -176,25 +193,50 @@ function soda(s) {
 
 // ---------- 3. fertiliser from air ----------
 
+/** Maize, about 1.3 high: bent leaves with a fold along the middle, a cob in its husk and the tassel. Returns a maker; all plants share their shapes. */
+function maize(s) {
+  const { THREE } = s, P = [], I = [], n = 12; for (let i = 0; i <= n; i++) { const u = i / n, w = 0.055 * Math.sin(Math.PI * Math.min(1, u * 0.94 + 0.06) ** 0.7), x = 0.62 * u - 0.12 * u ** 3, y = 0.62 * u - 0.72 * u * u; P.push(x, y + w * 0.35, -w, x, y, 0, x, y + w * 0.35, w); if (i < n) for (const k of [0, 1]) { const a = i * 3 + k; I.push(a, a + 1, a + 3, a + 1, a + 4, a + 3); } }
+  const blade = new THREE.BufferGeometry(); blade.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); blade.setIndex(I); blade.computeVertexNormals();
+  const spike = new THREE.CylinderGeometry(0.008, 0.012, 0.24, 5).translate(0, 0.12, 0), q = new THREE.Quaternion(), e = new THREE.Euler(0, 0, 0, 'YXZ'), green = s.tone('leaf');
+  return (seed) => {
+    const r = s.rng(seed + 5), g = s.group(s.loft([{ at: [0, -0.04, 0], r: 0.036 }, { at: [0.01, 0.5, 0], r: 0.03 }, { at: [0, 1.12, 0], r: 0.014 }], 'leaf', { seg: 10 })), L = s.many(blade, 9, 'leaf', { side: 'double' }), T = s.many(spike, 7, 'grass', {});
+    for (let k = 0; k < 9; k++) L.turn(k, 0, 0.14 + k * 0.1, 0, (1 - Math.abs(k - 4) * 0.09) * r.range(0.9, 1.1), q.setFromEuler(e.set(0, k * Math.PI + r.range(-0.5, 0.5), r.range(-0.05, 0.25)))).tint(k, green.clone().multiplyScalar(r.range(0.82, 1.2)));
+    for (let k = 0; k < 7; k++) T.turn(k, 0, 1.08, 0, 1, q.setFromEuler(e.set(0, k * 0.9, k ? 0.55 : 0)));
+    L.done(); T.done(); g.add(L.mesh, T.mesh); const cob = s.loft([{ at: [0.02, 0.5, 0], r: 0.03 }, { at: [0.07, 0.6, 0], r: 0.058 }, { at: [0.12, 0.72, 0], r: 0.05 }, { at: [0.15, 0.82, 0], r: 0.012 }], seed % 2 ? 'grass' : 'yellow', { seg: 12 }); cob.rotation.y = seed * 1.3; g.add(cob); return g;
+  };
+}
+
 function plant(s) {
   const { p, THREE } = s, root = s.add(s.group()), rand = s.rng(63), RX = -1.7, CX = 1.35;
-  const steel = { rough: 0.4, metal: 0.15 }, cut = { from: Math.PI * 0.32, arc: Math.PI * 1.36 };
+  const steel = { rough: 0.35 }, from = Math.PI * 0.32, arc = Math.PI * 1.36;
+  floor(s, root, -0.17); root.add(s.box(9.9, 0.16, 4, 'concrete', { at: [-0.05, -0.08, 0] }));
+  // Pressure vessel with domed ends and a thick wall, a piece cut out towards the reader. Both cut faces are closed.
+  const tower = (x, r, y0, y1, wall, hoops) => {
+    const half = (q) => { const out = []; for (let i = 0; i <= 10; i++) { const a = (i / 10) * Math.PI / 2; out.push([Math.max(0.12, Math.sin(a) * q), y0 + (r - q) + (1 - Math.cos(a)) * q * 0.62]); } for (let i = 0; i <= 10; i++) { const a = Math.PI / 2 - (i / 10) * Math.PI / 2; out.push([Math.max(0.12, Math.sin(a) * q), y1 - (r - q) - (1 - Math.cos(a)) * q * 0.62]); } return out; };
+    const loop = [...half(r), ...half(r - wall).reverse()], g = s.group(s.lathe([...loop, loop[0]], 'steel', { ...steel, from, arc, seg: 72 }), ...[from, from + arc].map((a) => s.extrude(loop, 0.006, 'zinc', { rot: [0, a - Math.PI / 2, 0] })));
+    for (const y of hoops) g.add(s.lathe([[r, -0.05], [r + 0.07, -0.05], [r + 0.07, 0.05], [r, 0.05]], 'iron', { from, arc, at: [0, y, 0], seg: 72 }));
+    for (const a of [0.6, 2.5, 4.1, 5.4]) { const c = Math.cos(a) * r * 0.88, d = Math.sin(a) * r * 0.88; g.add(s.cyl(0.055, y0 + 0.32, 'iron', { at: [c, (y0 + 0.32) / 2, d] }), s.box(0.24, 0.03, 0.24, 'iron', { at: [c, 0.015, d] })); }
+    g.position.x = x; root.add(g); return g;
+  };
   // Reactor (cut open) with its bed of iron grains.
-  root.add(s.lathe([[0.2, 0.55], [0.62, 0.7], [0.82, 1], [0.82, 3.2], [0.62, 3.5], [0.2, 3.65]], 'steel', { ...steel, ...cut, at: [RX, 0, 0] })); for (const a of [0.6, 2.5, 4.4]) root.add(s.cyl(0.07, 1, 'steel', { at: [RX + Math.cos(a) * 0.68, 0.45, Math.sin(a) * 0.68] }));
-  const bed = s.many(new THREE.IcosahedronGeometry(0.085, 1), 230, 'iron', { flat: true, rough: 0.7 }); bed.mesh.material = bed.mesh.material.clone(); root.add(bed.mesh); for (let i = 0; i < 230; i++) { const a = rand() * 6.283, r = Math.sqrt(rand()) * 0.72; bed.at(i, RX + Math.cos(a) * r, 1.25 + rand() * 1.45, Math.sin(a) * r * 0.9 - 0.12, rand.range(0.7, 1.2)); } bed.done();
+  tower(RX, 0.92, 0.55, 3.68, 0.11, [1.02, 1.2, 2.78, 3.2]); root.add(s.cyl(0.81, 0.04, 'iron', { at: [RX, 1.17, 0] }));
+  const bed = s.many(new THREE.IcosahedronGeometry(0.085, 1), 380, 'iron', { flat: true, rough: 0.7 }); bed.mesh.material = bed.mesh.material.clone(); root.add(bed.mesh); for (let i = 0; i < 380; i++) { const a = rand() * 6.283, r = Math.sqrt(rand()) * 0.72; bed.at(i, RX + Math.cos(a) * r, 1.26 + Math.floor(i / 38) * 0.15 + rand() * 0.06, Math.sin(a) * r * 0.9 - 0.12, rand.range(0.7, 1.2)); } bed.done();
   // Cooler (cut open) with a cold coil and a tank of liquid ammonia at its foot.
-  root.add(s.lathe([[0.02, 0.35], [0.72, 0.42], [0.82, 0.6], [0.82, 3], [0.6, 3.3], [0.2, 3.4]], 'steel', { ...steel, ...cut, at: [CX, 0, 0] })); for (const a of [0.6, 2.5, 4.4]) root.add(s.cyl(0.07, 0.6, 'steel', { at: [CX + Math.cos(a) * 0.68, 0.25, Math.sin(a) * 0.68] }));
+  tower(CX, 0.88, 0.3, 3.42, 0.06, [0.85, 3.0]);
   root.add(s.tube(Array.from({ length: 90 }, (_, i) => { const a = i * 0.42; return [CX + Math.cos(a) * 0.55, 1.4 + i * 0.0165, Math.sin(a) * 0.55 - 0.05]; }), 0.055, 'cold', { seg: 260 }));
-  const tank = s.cyl(0.74, 0.5, 'teal', { opacity: 0.5, at: [CX, 0.72, 0], cast: false }); tank.renderOrder = 2; root.add(tank);
+  const tank = s.lathe([[0.001, 0.37], [0.4, 0.42], [0.68, 0.56], [0.79, 0.76], [0.8, 0.98], [0.001, 0.98]], 'teal', { opacity: 0.5, at: [CX, 0, 0], cast: false, side: undefined, rough: 0.12 }); tank.renderOrder = 2; root.add(tank);
   const pipe = (pts) => root.add(s.tube(pts, 0.13, 'steel', { ...steel, opacity: 0.38, tension: 0.05, seg: 90, cast: false }));
   const FEED = [[-4.6, 2.2, 0], [-3.4, 2.2, 0], [-3.1, 2.5, 0], [-3.1, 3.7, 0], [-2.8, 4.05, 0], [RX - 0.3, 4.05, 0], [RX, 3.75, 0]], MID = [[RX, 0.75, 0], [RX + 0.25, 0.3, 0], [RX + 1.2, 0.3, 0], [RX + 1.45, 0.55, 0], [RX + 1.45, 3.4, 0], [RX + 1.75, 3.75, 0], [CX - 0.3, 3.75, 0], [CX, 3.4, 0]], LOOP = [[CX + 0.82, 2.7, 0], [CX + 1.2, 2.95, 0], [CX + 1.25, 4.4, 0], [CX + 0.9, 4.75, 0], [-2.7, 4.75, 0], [-3.1, 4.4, 0], [-3.1, 3.75, 0]];
-  pipe(FEED); pipe(MID); pipe(LOOP); root.add(s.cyl(0.3, 0.36, 'accent', { at: [-0.4, 4.75, 0], rot: [Math.PI / 2, 0, 0] }), s.cyl(0.12, 0.44, 'ink', { at: [-0.4, 4.75, 0], rot: [Math.PI / 2, 0, 0] })); // the pump
+  pipe(FEED); pipe(MID); pipe(LOOP); // The pump: a round casing with its bolts, the ribbed motor behind it, on a steel frame that also carries the pipes.
+  { const g = s.group(s.lathe([[0.001, 0.26], [0.1, 0.26], [0.12, 0.2], [0.3, 0.16], [0.36, 0.12], [0.37, -0.12], [0.001, -0.14]], 'accent', { rot: [Math.PI / 2, 0, 0], rough: 0.45 }), s.cyl(0.25, 0.62, 'deep', { at: [0, 0, -0.48], rot: [Math.PI / 2, 0, 0], rough: 0.45 }), s.lathe([[0.001, 0.3], [0.06, 0.3], [0.08, 0.26], [0.001, 0.25]], 'steel', { rot: [Math.PI / 2, 0, 0] })); for (let i = 0; i < 14; i++) { const a = (i / 14) * 6.283; g.add(s.box(0.05, 0.02, 0.56, 'deep', { at: [Math.cos(a) * 0.265, Math.sin(a) * 0.265, -0.48], rot: [0, 0, a], r: 0 })); if (i % 2) g.add(s.cyl(0.025, 0.05, 'steel', { seg: 6, at: [Math.cos(a) * 0.31, Math.sin(a) * 0.31, 0.16], rot: [Math.PI / 2, 0, 0] })); } g.position.set(-0.4, 4.75, 0); root.add(g); }
+  root.add(s.box(0.6, 0.06, 0.9, 'iron', { at: [-0.4, 4.4, -0.42] })); for (const [x, z] of [[-0.62, -0.75], [-0.18, -0.75]]) root.add(s.box(0.08, 4.4, 0.08, 'iron', { at: [x, 2.2, z] })); for (const y of [1.1, 2.2, 3.3]) root.add(s.box(0.44, 0.05, 0.05, 'iron', { at: [-0.4, y, -0.75] }));
+  for (const [x, y, flat] of [[-4.2, 2.2, 1], [-3.1, 3.1, 0], [RX + 1.45, 1.3, 0], [RX + 1.45, 2.9, 0], [CX + 1.25, 3.7, 0], [-1.6, 4.75, 1], [0.8, 4.75, 1]]) for (const k of [-0.03, 0.03]) root.add(s.cyl(0.21, 0.045, 'steel', { at: [x + (flat ? k : 0), y + (flat ? 0 : k), 0], rot: flat ? [0, 0, Math.PI / 2] : [0, 0, 0], seg: 28, ...steel }));
   // A strip of field with maize, and the white grains that feed it.
-  const F0 = 3.75; root.add(s.box(1.7, 0.34, 2.2, 'soil', { r: 0.08, at: [F0, 0.17, 0] })); const leaves = [];
-  for (let i = 0; i < 6; i++) { const g = s.group(s.cyl(0.035, 1, 'leaf', { at: [0, 0.5, 0] })), x = F0 - 0.5 + (i % 3) * 0.5, z = -0.55 + Math.floor(i / 3) * 1.1; for (let k = 0; k < 5; k++) { const b = s.ball(0.26, 'leaf', { at: [0.2 * (k % 2 ? 1 : -1), 0.3 + k * 0.15, 0] }); b.scale.set(1, 0.09, 0.22); b.rotation.z = (k % 2 ? 1 : -1) * 0.7; const h = s.group(b); h.rotation.y = k * 1.1; g.add(h); } g.position.set(x, 0.33, z); g.rotation.y = i; root.add(g); leaves.push(g); }
-  const grains = s.many('ball', 90, 'white', { r: 0.035, seg: 1 }); root.add(grains.mesh); for (let i = 0; i < 90; i++) grains.at(i, F0 + rand.range(-0.75, 0.75), 0.36, rand.range(-0.95, 0.95)); grains.done();
+  const F0 = 3.75; { const top = Array.from({ length: 41 }, (_, i) => { const x = (i / 40 - 0.5) * 1.8; return [x, 0.27 + 0.06 * Math.cos(x * 12.566)]; }); root.add(s.extrude([[-0.9, 0], ...top, [0.9, 0]], 2.3, 'soil', { bevel: 0.02, at: [F0, 0, 0] })); } const leaves = [], corn = maize(s);
+  for (let i = 0; i < 6; i++) { const g = corn(i), x = F0 - 0.5 + (i % 3) * 0.5, z = -0.55 + Math.floor(i / 3) * 1.1; g.position.set(x, 0.3, z); g.rotation.y = i; root.add(g); leaves.push(g); }
+  const grains = s.many('ball', 90, 'white', { r: 0.035, seg: 1 }); root.add(grains.mesh); for (let i = 0; i < 90; i++) { const x = rand.range(-0.8, 0.8); grains.at(i, F0 + x, 0.3 + 0.06 * Math.cos(x * 12.566), rand.range(-1, 1)); } grains.done();
   const flow = s.tube([[CX + 0.6, 0.6, 0.55], [CX + 1.1, 0.7, 0.75], [F0 - 0.6, 0.7, 0.75], [F0 - 0.4, 0.45, 0.7]], 0.05, 'teal', { cast: false }); root.add(flow);
-  s.label('nitrogen from air<br>+ hydrogen', () => root.visible && [-4.2, 1.95, 0.1], { side: 'bottom', plain: true }); s.label('hot, over iron', () => root.visible && [RX, 0.35, 0.8], { side: 'bottom', plain: true }); s.label('cooled', () => root.visible && [CX, 0.2, 0.8], { side: 'bottom', plain: true }); s.label('fertiliser', () => root.visible && [F0, 0.02, 1.1], { side: 'bottom', plain: true });
+  s.label('nitrogen from air<br>+ hydrogen', () => root.visible && [-4.2, 1.95, 0.1], { side: 'bottom' }); s.label('hot, over iron', () => root.visible && [RX, 0.3, 1], { side: 'bottom' }); s.label('cooled', () => root.visible && [CX, 0.2, 1], { side: 'bottom' }); s.label('fertiliser', () => root.visible && [F0, 0.02, 1.25], { side: 'bottom' });
   // Groups of one N2 and three H2, which come out as two NH3 or unchanged. Eight atoms before and after.
   const EL = ['N', 'N', 'H', 'H', 'H', 'H', 'H', 'H'], E = EL.map((e) => s.tone(ATOM[e][0])), k = 0.17, A = [[-0.05, 0, 0], [0.05, 0, 0], [-0.16, 0.12, 0], [-0.1, 0.13, 0], [0.12, 0.12, 0.04], [0.18, 0.13, 0.04], [-0.03, -0.14, 0.05], [0.04, -0.14, 0.05]], tri = [0, 2.094, 4.189].map((a) => [Math.cos(a) * 0.075, -0.045, Math.sin(a) * 0.075]);
   const Z = [[-0.12, 0.02, 0], [0.12, 0.02, 0], ...[0, 1, 2].flatMap((i) => [-0.12, 0.12].map((x) => [x + tri[i][0], tri[i][1], tri[i][2]]))].map((v) => v); const N = 42, m = s.many('ball', N * 8, 'white', { r: 1, seg: 2, rough: 0.5 }); root.add(m.mesh); for (let i = 0; i < N; i++) for (let j = 0; j < 8; j++) m.tint(i * 8 + j, E[j]);

@@ -2,7 +2,8 @@
 // rising air that grows and cools, starlight bent by drifting patches of warm and cold air, and an aircraft
 // cabin where a sealed crisp packet swells as the pressure round it falls.
 import { fmt, clamp, plot, label } from '../kit.js';
-import { person, cloud, plane, rocket, sun, thermometer, tree, house } from '../sim/props.js';
+import { person, cloud, plane, rocket, sun, tree, house } from '../sim/props.js';
+import { dress, dressLand } from '../sim/surfaces.js';
 
 // ---------- the standard atmosphere ----------
 const LAYERS = [[0, 288.15, -6.5], [11, 216.65, 0], [20, 216.65, 1], [32, 228.65, 2.8], [47, 270.65, 0]]; // km, K, K/km
@@ -88,13 +89,17 @@ const signed = (v, d = 0) => fmt(Math.abs(v) < 0.5 / 10 ** d ? 0 : v, d).replace
 
 function column(s) {
   const { p } = s, root = s.add(s.group()), rand = s.rng(8), K = 0.136, Y = (h) => 0.4 + h * K, W = 5, D = 2.2, hue = heat(s);
-  root.add(s.box(W + 0.3, 0.4, D + 0.3, 'soil', { at: [0, 0.18, 0] }), s.box(W + 0.3, 0.06, D + 0.3, 'grass', { at: [0, 0.38, 0] }));
+  // A coast with one very high mountain (8.8 km, drawn to the scale of the column) and the sea.
+  const hill = hills(s.rng(31)), high = (x, z) => { let f = 0; for (const [a, b, h, w] of [[-1.45, -0.1, 8.8, 0.36], [-2.05, 0.1, 6, 0.27], [-0.9, -0.35, 5.4, 0.26], [-1.75, -0.7, 4.8, 0.3], [-1.2, 0.5, 2.6, 0.24]]) f = Math.max(f, h * K * Math.exp(-((Math.hypot(x - a, z - b) / w) ** 1.25))); return f; };
+  const coast = (x, z) => { const f = high(x, z), shore = clamp((0.75 + 0.55 * Math.sin(z * 1.7 + 0.5) + 0.5 * (hill(x * 2, z * 2, 3) - 0.5) - x) * 0.28, -0.16, 0.06); return Y(0) - 0.04 + shore + f * (1 + 0.55 * (hill(x * 3.4, z * 3.4, 4, true) - 0.62) * clamp(1.6 - f * 1.3, 0, 1)) + 0.05 * hill(x * 2, z * 2 + 5, 2) * clamp(shore * 20, 0, 1); };
+  const ground = land(s, { w: W + 0.3, d: D + 0.3, nx: s.low ? 90 : 170, nz: s.low ? 44 : 82, grounds: [['grass', 0.7, 0.7, 'grass'], ['rock', 0.9, 1.2, 'rock'], ['snow', 0.8, 0.4, 'white'], ['sand', 0.8, 0.5, 'sand']], layers: [[0.05, '#5a4330'], [(x, z) => 0.14 + 0.05 * hill(x * 1.5, z * 1.5), '#96714d'], [9, '#8f887d']] });
+  ground.set(coast, (x, z, y, up) => { const h = (y - Y(0)) / K, w = clamp((h - 4 - 1.4 * (hill(x * 6, z * 6, 2) - 0.5)) * 1.6, 0, 1) * clamp((up - 0.3) * 6, 0.15, 1), r = clamp((h - 1.3) * 1.2 + (0.8 - up) * 2, 0, 1) * (1 - w), b = clamp((Y(0) + 0.015 - y) * 60, 0, 1); return [(1 - w - r) * (1 - b), r * (1 - b), w, b]; }); root.add(ground);
+  root.add(s.box(3.2, 0.26, D + 0.29, 'water', { r: 0, opacity: 0.82, at: [W / 2 + 0.145 - 1.6, Y(0) - 0.16, 0], cast: false }));
   const sky = s.paint(8, 256, (ctx, w, h) => { const g = ctx.createLinearGradient(0, h, 0, 0); g.addColorStop(0, '#a9cfe6'); g.addColorStop(0.24, '#6fa3cc'); g.addColorStop(0.5, '#33557f'); g.addColorStop(1, '#101c33'); ctx.fillStyle = g; ctx.fillRect(0, 0, w, h); });
   const back = s.textured(new s.THREE.PlaneGeometry(W, 50 * K), sky, { plain: true }); back.position.set(0, Y(25), -D / 2); root.add(back);
   // Temperature strip on the left edge.
   const band = s.paint(4, 256, (ctx, w, h) => { for (let i = 0; i < h; i++) { ctx.fillStyle = `#${hue(airT(((h - i) / h) * 50)).getHexString()}`; ctx.fillRect(0, i, w, 1); } });
-  const strip = s.textured(new s.THREE.BoxGeometry(0.28, 50 * K, 0.28), band); strip.position.set(-W / 2 - 0.35, Y(25), 0.6); root.add(strip);
-  const peak = s.group(); for (const [x, z, h, w] of [[0, 0, 8.8, 0.72], [-0.52, 0.12, 6.2, 0.5], [0.5, 0.1, 5.2, 0.48], [0.12, 0.42, 3.4, 0.42]]) { const g = new s.THREE.ConeGeometry(w, h * K, 9, 4).toNonIndexed(), q = g.attributes.position; for (let i = 0; i < q.count; i++) { const a = q.getX(i), b = q.getY(i), c = q.getZ(i), k = 1 + 0.16 * Math.sin(a * 13 + c * 9 + b * 8) * (b < h * K * 0.45); q.setXYZ(i, a * k, b, c * k); } g.computeVertexNormals(); peak.add(s.mesh(g, 'rock', { flat: true, at: [x, (h * K) / 2, z] })); if (h > 5) { const c = ((h - 4.6) / h) * w; peak.add(s.cone(c * 1.06, (h - 4.6) * K, 'white', { at: [x, (h + 4.75) * 0.5 * K, z], seg: 9, flat: true })); } } peak.position.set(-1.45, Y(0) - 0.01, -0.1); root.add(peak);
+  const strip = s.textured(new s.THREE.BoxGeometry(0.28, 50 * K, 0.28), band); strip.position.set(-W / 2 - 0.35, Y(25), 0.6); root.add(strip, s.box(0.46, 0.4, 0.46, 'wood', { at: [-W / 2 - 0.35, 0.2, 0.6] }), s.box(0.34, 0.06, 0.34, 'wood', { at: [-W / 2 - 0.35, Y(50) + 0.03, 0.6] }));
   for (const [x, z, h, z0] of [[0.3, 0.3, 2.4, 2], [1.6, -0.4, 3, 4], [0.9, 0.5, 1.5, 7]]) { const c = cloud(s, { size: 0.75, seed: z0 }); c.position.set(x, Y(h), z); root.add(c); }
   const jet = plane(s, { l: 0.95 }); jet.position.set(1.35, Y(11), 0.6); root.add(jet);
   // Air: every grain stands for the same weight of air, so they crowd at the bottom.
@@ -104,7 +109,7 @@ function column(s) {
   const NO = 70, oz = s.many('ball', NO, 'violet', { r: 0.05, cast: false, seg: 2 }); root.add(oz.mesh);
   const O = Array.from({ length: NO }, () => [rand.range(-W / 2 + 0.1, W / 2 - 0.1), Y(clamp(24 + rand.gauss() * 5.5, 13, 38)), rand.range(-D / 2 + 0.2, D / 2), rand() * 6.3]);
   // What the slider moves: a weather balloon, and above 35 km a small research rocket.
-  const bag = s.ball(1, 'white', { opacity: 0.8, rough: 0.4 }), box = s.box(0.12, 0.1, 0.1, 'orange'), line = s.cyl(0.008, 1, 'ink', { cast: false }), balloon = s.group(bag, box, line), shot = rocket(s, { h: 0.8 }); root.add(balloon, shot);
+  const bag = s.ball(1, 'white', { opacity: 0.8, rough: 0.4 }), box = s.box(0.12, 0.1, 0.1, 'orange'), line = s.cyl(0.008, 1, 'black', { cast: false }), balloon = s.group(bag, box, line), shot = rocket(s, { h: 0.8 }); root.add(balloon, shot);
   const on = (f) => () => root.visible && f(), X = -0.15, Z = 0.75;
   const lt = s.label('', on(() => [X + 0.42, Y(p.height) + 0.1, Z]), { side: 'right', tone: 'hot', priority: 3 });
   for (const h of [0, 10, 20, 30, 40, 50]) s.label(`${h} km`, on(() => [W / 2 + 0.12, Y(h), 0.6]), { side: 'right', plain: true });
@@ -138,18 +143,19 @@ function column(s) {
 
 function mountain(s) {
   const { p, THREE } = s, root = s.add(s.group()), rand = s.rng(21), KM = 1 / 1.9, Y0 = 0.4, hue = heat(s), TOP = 8.8 * KM, PX = 1.35, PZ = -0.35;
-  root.add(s.box(8.2, 0.4, 4.6, 'soil', { at: [0, 0.19, 0] }));
-  const land = (x, z) => {
-    const dx = x - PX, dz = z - PZ, r = Math.hypot(dx, dz * 1.05), a = Math.atan2(dz, dx), ridge = 1 + 0.16 * Math.cos(a * 3 + 0.6) + 0.09 * Math.cos(a * 7 + 2) * Math.min(1, r), side = 0.95 * Math.exp(-(((x + 0.6) ** 2 + (z + 1.2) ** 2) / 0.5)) + 1.5 * Math.exp(-(((x - 3.1) ** 2 + (z + 0.9) ** 2) / 0.45));
-    const rough = 0.09 * Math.sin(x * 7 + z * 3) * Math.sin(z * 8 - x * 2) * Math.min(1, r * 2), edge = clamp((4.1 - Math.abs(x)) * 2.2, 0, 1) * clamp((2.3 - Math.abs(z)) * 1.6, 0, 1);
-    return (Math.max(TOP * Math.exp(-((r / (1.42 * ridge)) ** 1.25)) * 1.0, side) + rough * (r < 2.4 ? 1 : 0.2)) * edge;
+  // A massif with ridges and gullies; a lower top stands behind it on each side.
+  const hill = hills(s.rng(17)), rise = (x, z, a, b, w) => Math.exp(-((Math.hypot(x - a, (z - b) * 1.05) / w) ** 1.3));
+  const terrain = (x, z) => {
+    const dx = x - PX, dz = z - PZ, a = Math.atan2(dz, dx), r = Math.hypot(dx, dz), bend = 1 + (0.16 * Math.cos(a * 3 + 0.6) + 0.1 * Math.cos(a * 5 + 2)) * Math.min(1, r);
+    const f = rise(x, z, PX, PZ, 1.5 * bend), g = 0.26 * rise(x, z, -0.75, -1.5, 0.75) + 0.36 * rise(x, z, 3.2, -1.25, 0.8), h = Math.max(f, g), steep = 4 * h * (1 - h);
+    return TOP * (h + 0.3 * steep * (hill(x * 1.15 + 3, z * 1.15, 5, true) - 0.66)) + 0.12 * hill(x * 1.2, z * 1.2 + 4, 2) * (1 - f);
   };
-  const green = s.tone('grass'), rock = s.tone('rock'), snow = s.tone('white'), mix = new THREE.Color();
-  const hill = s.surface(110, 66, 8.2, 4.6, 'grass', { paint: true, rough: 0.95, flat: true }); hill.set(land, (x, z, y) => (y < 1.6 ? mix.lerpColors(green, rock, clamp((y - 0.95) / 0.6, 0, 1)) : mix.lerpColors(rock, snow, clamp((y - 2.45 + 0.25 * Math.sin(x * 9 + z * 5)) / 0.3, 0, 1)))); hill.position.y = Y0; root.add(hill);
-  for (const [x, z, h] of [[-3.5, 1.5, 0.5], [-3.7, 1.1, 0.42], [-2.4, 1.95, 0.45], [-1.45, 2.0, 0.38]]) { const o = tree(s, { h, seed: x * 5, kind: 'pine' }); o.position.set(x, Y0, z); root.add(o); }
-  const home = house(s, { w: 0.42, h: 0.28, d: 0.32 }); home.position.set(-1.9, Y0 + 0.02, 1.75); root.add(home);
+  const block = land(s, { w: 8.2, d: 4.6, nx: s.low ? 110 : 200, nz: s.low ? 62 : 112, grounds: [['grass', 0.9, 0.8, 'grass'], ['rock', 1.7, 1.3, 'rock'], ['snow', 1.2, 0.5, 'white'], ['soil', 0.9, 0.9, '#7d7a4e']], layers: [[0.09, '#54402e'], [(x, z) => 0.24 + 0.1 * hill(x, z * 1.3, 2), '#96714d'], [(x, z) => 0.7 + 0.25 * hill(x * 0.6, z + 3, 2), '#a39a8c'], [(x, z) => 1.15 + 0.3 * hill(x * 0.6 + 5, z, 2), '#857e74'], [9, '#97907f']] });
+  block.set((x, z) => Y0 + terrain(x, z), (x, z, y, up) => { const h = y - Y0, n = hill(x * 2.6, z * 2.6, 3) - 0.5, w = clamp((h - 2.35 - 1.1 * n) * 2.2, 0, 1) * clamp((up - 0.24) * 5, 0.12, 1), r = clamp((h - 1.05 - 0.9 * n) * 1.5 + (0.72 - up) * 1.6, 0, 1) * (1 - w), m = clamp((h - 0.5 - n) * 1.4, 0, 0.75) * (1 - w - r); return [1 - w - r - m, r, w, m]; }); root.add(block);
+  for (const [x, z, h] of [[-3.5, 1.5, 0.5], [-3.7, 1.1, 0.42], [-2.4, 1.95, 0.45], [-1.45, 2.0, 0.38], [-3.8, -1.2, 0.5], [-3.3, -1.7, 0.42], [-2.7, -1.3, 0.46], [-2.2, -1.9, 0.4], [-2.0, -0.7, 0.36], [2.9, 1.9, 0.4], [3.4, 1.6, 0.46], [3.8, 1.95, 0.38], [0.2, 2.05, 0.34], [-0.4, 1.8, 0.36]]) { const o = tree(s, { h, seed: x * 5, kind: 'pine' }); o.position.set(x, Y0 + terrain(x, z) - 0.02, z); root.add(o); }
+  const home = house(s, { w: 0.42, h: 0.28, d: 0.32 }); home.position.set(-1.9, Y0 + terrain(-1.9, 1.75) - 0.01, 1.75); root.add(home);
   // The way up: along the left front ridge.
-  const path = []; { const A = [-1.1, 1.35]; for (let i = 0; i <= 200; i++) { const u = i / 200, x = A[0] + (PX - A[0]) * u, z = A[1] + (PZ - A[1]) * u; path.push([land(x, z), x, z]); } }
+  const path = []; { const A = [-1.1, 1.35]; for (let i = 0; i <= 200; i++) { const u = i / 200, x = A[0] + (PX - A[0]) * u, z = A[1] + (PZ - A[1]) * u; path.push([terrain(x, z), x, z]); } }
   const spot = (km) => path.find((q) => q[0] >= km * KM - 0.02) || path[path.length - 1];
   const walker = person(s, { h: 0.62, shirt: 'red' }); walker.rotation.y = 0.5; root.add(walker);
   // The bubble of air.
@@ -162,7 +168,7 @@ function mountain(s) {
   const star = sun(s, { r: 0.42 }); star.position.set(3.7, 6.1, -1.6); root.add(star);
   const dart = new THREE.CapsuleGeometry(0.028, 0.24, 3, 8), NR = 26, NI = 36, rays = s.many(dart, NR, 'sun', { cast: false, plain: true }), warm = s.many(dart, NI, 'hot', { cast: false, plain: true }); root.add(rays.mesh, warm.mesh);
   const dir = new THREE.Vector3(-0.42, -0.9, 0.12).normalize(), UP = new THREE.Vector3(0, 1, 0), qs = new THREE.Quaternion().setFromUnitVectors(UP, dir), qi = new THREE.Quaternion();
-  const ray = (r) => { r.gx = rand.range(-3.9, 3.8); r.gz = rand.range(-1.4, 1.8); r.gy = Y0 + land(r.gx, r.gz); r.u = (5.7 - r.gy) / -dir.y; return r; }, R = Array.from({ length: NR }, () => { const r = ray({}); r.u *= rand(); return r; }), I = Array.from({ length: NI }, () => ({ x: rand.range(-3.9, 0.4), z: rand.range(-0.4, 1.8), u: rand() }));
+  const ray = (r) => { r.gx = rand.range(-3.9, 3.8); r.gz = rand.range(-1.4, 1.8); r.gy = Y0 + terrain(r.gx, r.gz); r.u = (5.7 - r.gy) / -dir.y; return r; }, R = Array.from({ length: NR }, () => { const r = ray({}); r.u *= rand(); return r; }), I = Array.from({ length: NI }, () => ({ x: rand.range(-3.9, 0.4), z: rand.range(-0.4, 1.8), u: rand() }));
   const on = (f) => () => root.visible && f();
   let clock = 1, going = false, h1 = 0;
   const env = (h) => p.valley - 6.5 * h, me = () => spot(p.climb), by = () => Y0 + 0.62 + p.climb * KM;
@@ -181,7 +187,7 @@ function mountain(s) {
       high.position.set(boxAt, Math.max(Y0 + 0.6, y), 0.35); high.visible = h > 1.6; const part = (P / 1013.25) * ((p.valley + 273.15) / (env(h) + 273.15));
       Q.forEach((b, i) => { const upper = i >= NM, k = i % NM; if (upper ? !high.visible || k >= NM * part : false) { dots.hide(i); return; } const c = upper ? high.position : low.position; dots.at(i, c.x + b[0] + 0.03 * Math.sin(t * 2 + b[3]), c.y + b[1] + 0.03 * Math.cos(t * 1.7 + b[3]), c.z + b[2]); }); dots.done();
       R.forEach((k, i) => { k.u -= dt * 2.6; if (k.u < 0.12) ray(k); rays.turn(i, k.gx - dir.x * k.u, k.gy - dir.y * k.u, k.gz - dir.z * k.u, 1, qs); }); rays.done();
-      I.forEach((k, i) => { k.u += dt * 0.55; if (k.u > 1) { k.u = 0; k.x = rand.range(-3.9, 0.4); k.z = rand.range(-0.4, 1.8); } const g = Y0 + land(k.x, k.z); warm.turn(i, k.x, g + 0.1 + k.u * 0.75, k.z, 1 - k.u * 0.85, qi); }); warm.done();
+      I.forEach((k, i) => { k.u += dt * 0.55; if (k.u > 1) { k.u = 0; k.x = rand.range(-3.9, 0.4); k.z = rand.range(-0.4, 1.8); } const g = Y0 + terrain(k.x, k.z); warm.turn(i, k.x, g + 0.1 + k.u * 0.75, k.z, 1 - k.u * 0.85, qi); }); warm.done();
       if ((clock += dt) < 0.1) return; clock = 0;
       lw.set(`${signed(env(h))} °C`); lb.set(`${signed(Tb)} °C`); lq.set(`${fmt(part * 100)} % air`);
       s.read('a', `Air at ${fmt(h, 1)} km: ${signed(env(h))} °C`); s.read('b', `Bubble: ${fmt((r / 0.5) ** 3, 2)} × its size`); s.read('c', `Pressure: ${fmt((P / 1013.25) * 100)} % of sea level`);
@@ -207,14 +213,14 @@ function starlight(s) {
   let shift = 0;
   const field = (x, z, out) => { let S = 0, gx = 0, gz = 0, xx = 0, zz = 0, xz = 0; for (const w of waves) { const q = w.x * (x - shift) + w.z * z + w.f, c = w.a * Math.cos(q), n = w.a * Math.sin(q); S += c; gx -= w.x * n; gz -= w.z * n; xx -= w.x * w.x * c; zz -= w.z * w.z * c; xz -= w.x * w.z * c; } const k = p.restless / 50; out.S = S; out.dx = gx * k; out.dz = gz * k; out.I = clamp(1 / Math.max(0.12, Math.abs((1 + xx * k) * (1 + zz * k) - (xz * k) ** 2)), 0, 5); return out; };
   const o = {}, land = (X, Z) => { field(X, Z, o); field(X - o.dx, Z - o.dz, o); return o; }; // the light that arrives at X, Z
-  const lawn = s.surface(s.low ? 60 : 84, s.low ? 22 : 30, W, D, 'grass', { paint: true, rough: 1 }); lawn.position.y = YG; lawn.receiveShadow = false; root.add(lawn);
+  const lawn = s.surface(s.low ? 60 : 84, s.low ? 22 : 30, W, D, 'grass', { paint: true, rough: 1 }); lawn.position.y = YG; lawn.receiveShadow = false; root.add(lawn); if (!s.low) { lawn.material = lawn.material.clone(); dress(lawn.material, { tex: 'grass', size: 0.9, bump: 0.8 }); }
   const dark = s.tone('#3f5a45'), bright = s.tone('#fff1b8'), mix = new THREE.Color();
   // The patches of air.
   const NP = 190, puffs = s.many('ball', NP, 'water', { r: 0.15, cast: false, opacity: 0.55 }), PU = Array.from({ length: NP }, () => [rand.range(-W / 2, W / 2), rand.range(-0.3, 0.42), rand.range(-D / 2 + 0.1, D / 2 - 0.1), rand.range(0.6, 1.2)]); root.add(puffs.mesh); const blue = s.tone('physics'), warm = s.tone('orange'), none = s.tone('sky');
   const NL = 41, thin = lines(s, NL * 2, 'sand', 0.01), thick = lines(s, 40, 'yellow', 0.026); root.add(thin, thick);
   const star = s.group(s.ball(0.13, 'white', { plain: true, cast: false }), s.glow('sun', 1.1, { opacity: 0.9 })); star.position.set(0, 6.95, -1.1); root.add(star); const planet = s.ball(0.24, 'orange', { plain: true, cast: false, at: [0, 6.95, -1.1] }); root.add(planet);
   const viewer = person(s, { h: 1.25, shirt: 'teal' }); viewer.position.set(0, YG, 0); viewer.joints.head.rotation.x = -0.9; root.add(viewer); const EY = YG + 1.17;
-  const dish = s.group(s.lathe([[0, 0.05], [0.8, 0.12], [1.55, 0.32], [1.67, 0.32], [1.67, 0], [0, 0]], 'steel', { seg: 48, metal: 0.4, rough: 0.25 }), s.ring(1.62, 0.05, 'ink', { at: [0, 0.32, 0], rot: [Math.PI / 2, 0, 0] })); dish.position.set(0, YG + 0.05, 0); root.add(dish);
+  const dish = s.group(s.lathe([[0, 0.05], [0.8, 0.12], [1.55, 0.32], [1.67, 0.32], [1.67, 0], [0, 0]], 'steel', { seg: 48, metal: 0.4, rough: 0.25 }), s.ring(1.66, 0.05, 'black', { at: [0, 0.32, 0], rot: [Math.PI / 2, 0, 0] }), s.ring(1.7, 0.045, 'black', { at: [0, 2.05, 0], rot: [Math.PI / 2, 0, 0] }), s.ring(1.7, 0.045, 'black', { at: [0, 1.95, 0], rot: [Math.PI / 2, 0, 0] }), s.cyl(1.72, 0.28, '#3b414d', { at: [0, 0.14, 0], seg: 48, open: true, rough: 0.5 }), ...Array.from({ length: 16 }, (_, i) => { const a = ((i >> 1) * Math.PI) / 4, b = a + (i % 2 ? 1 : -1) * (Math.PI / 8); return s.tube([[1.68 * Math.cos(a), 0.3, 1.68 * Math.sin(a)], [1.7 * Math.cos(b), 1.95, 1.7 * Math.sin(b)]], 0.022, 'steel', { seg: 2 }); })); dish.position.set(0, YG + 0.05, 0); root.add(dish);
   // The view through the eye or the telescope.
   const SX = 3.25, SY = 2.35, SZ = 1.75; root.add(s.cyl(1, 0.1, '#0d1526', { at: [SX, SY, SZ - 0.06], rot: [Math.PI / 2, 0, 0], plain: true }), s.ring(1, 0.06, 'wood', { at: [SX, SY, SZ] }), s.cyl(0.06, 1.4, 'wood', { at: [SX, 0.7, SZ - 0.06] }));
   const ND = 36, spots = s.many('ball', ND, 'white', { r: 0.1, cast: false, plain: true }); root.add(spots.mesh); const disc = Array.from({ length: ND }, (_, i) => { const r = Math.sqrt((i + 0.5) / ND), a = i * 2.39996; return [r * Math.cos(a), r * Math.sin(a)]; });
@@ -259,10 +265,26 @@ function starlight(s) {
 function cabin(s) {
   const { p, THREE } = s, root = s.add(s.group()), rand = s.rng(14), R = 2.35, L = 6.6, CY = 2.85;
   const shell = (r, name) => { const m = s.mesh(new THREE.CylinderGeometry(r, r, L, 56, 1, true, 1.25, 3.75), name, { side: 'double' }); m.rotation.z = Math.PI / 2; m.position.y = CY; return m; };
-  root.add(shell(R, 'bone'), shell(R + 0.12, 'white'), s.box(L, 0.12, 3.6, 'steel', { at: [0, 1, -0.35] })); for (const x of [-2.3, -0.75, 0.8, 2.35]) root.add(s.box(0.52, 0.72, 0.06, 'steel', { r: 0.2, at: [x, 3.15, -R + 0.14] }), s.box(0.4, 0.6, 0.08, 'sky', { r: 0.17, at: [x, 3.15, -R + 0.16], glow: 0.35 }));
-  const seat = (x) => root.add(s.box(0.85, 0.24, 1, 'physics', { r: 0.1, at: [x, 1.62, -0.55] }), s.box(0.24, 1.35, 1, 'physics', { r: 0.1, at: [x - 0.46, 2.25, -0.55], rot: [0, 0, 0.14] }), s.box(0.6, 0.5, 0.7, 'iron', { at: [x, 1.3, -0.55] })); seat(-1.9); seat(2.5);
-  const guest = person(s, { h: 1.95, shirt: 'orange' }); guest.rotation.y = Math.PI / 2; guest.position.set(-1.85, 0.78, -0.55); guest.pose({ lLeg: [-1.5, 0, 0], rLeg: [-1.5, 0, 0], lShin: [1.45, 0, 0], rShin: [1.45, 0, 0], lArm: [-0.75, 0, 0.1], rArm: [-0.75, 0, -0.1], lFore: [-0.6, 0, 0], rFore: [-0.6, 0, 0] }); root.add(guest);
-  root.add(s.box(2.7, 0.08, 1.3, 'panel', { r: 0.03, at: [0.62, 1.72, 0.05] }), s.box(0.08, 0.7, 0.9, 'steel', { at: [1.9, 1.4, 0] }));
+  root.add(shell(R, '#efe9dc'), shell(R + 0.14, 'white'), s.box(L, 0.1, 3.6, 'steel', { at: [0, 0.96, -0.35] }), s.box(L - 0.02, 0.05, 3.56, '#4c5a74', { at: [0, 1.03, -0.35], tex: 'fabric', texSize: 0.7, rough: 1 }));
+  // The cut edges show the wall: skin outside, insulation, lining inside; ribs of the hull stand in between.
+  for (const x of [-L / 2, L / 2]) root.add(s.mesh(new THREE.RingGeometry(R, R + 0.14, 60, 1, Math.PI - 5, 3.75), '#d9b45a', { side: 'double', tex: 'fabric', texSize: 0.4, at: [x, CY, 0], rot: [0, Math.PI / 2, 0], cast: false }));
+  // Windows: a rounded frame, a deep reveal, the pane with the sky behind, and a blind that is half down in one of them.
+  const round = (w, h) => Array.from({ length: 40 }, (_, i) => { const a = (i / 40) * 6.2832, c = Math.cos(a), n = Math.sin(a); return [(Math.sign(c) * Math.abs(c) ** 0.6 * w) / 2, (Math.sign(n) * Math.abs(n) ** 0.6 * h) / 2]; });
+  const skyPic = s.paint(8, 128, (ctx, w, h) => { const g = ctx.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#1d4f91'); g.addColorStop(0.55, '#7fb4dd'); g.addColorStop(0.72, '#eaf3f7'); g.addColorStop(1, '#c9dbe6'); ctx.fillStyle = g; ctx.fillRect(0, 0, w, h); });
+  for (const x of [-2.3, -0.75, 0.8, 2.35]) { const z = -R + 0.1; root.add(s.extrude(round(0.66, 0.86), 0.05, 'white', { bevel: 0.03, at: [x, 3.15, z], rough: 0.5 }), s.extrude(round(0.5, 0.7), 0.05, '#c4bfb2', { bevel: 0.01, at: [x, 3.15, z + 0.035], rough: 0.6 })); const pane = s.textured(new THREE.ShapeGeometry(new THREE.Shape(round(0.44, 0.64).map(([a, b]) => new THREE.Vector2(a, b)))), skyPic, { plain: true }); { const u = pane.geometry.attributes.uv, q = pane.geometry.attributes.position; for (let i = 0; i < u.count; i++) u.setXY(i, q.getX(i) + 0.5, q.getY(i) / 0.64 + 0.5); } pane.position.set(x, 3.15, z + 0.075); root.add(pane); if (x > 2) root.add(s.box(0.42, 0.24, 0.012, '#e9e4d6', { at: [x, 3.32, z + 0.083], r: 0.004 })); }
+  // Lockers for the bags along the ceiling, with their doors, and a strip of light below.
+  const locker = s.extrude([[2.02, 4.06], [1.35, 4.12], [1.22, 4.3], [1.3, 4.68], [1.62, 4.72]], L - 0.04, '#f4f0e6', { bevel: 0.03, rough: 0.45 }); locker.rotation.y = Math.PI / 2; root.add(locker, s.box(L - 0.3, 0.02, 0.12, '#fff4d6', { at: [0, 4.03, -1.78], glow: 0.7, cast: false })); for (const x of [-1.65, 0, 1.65]) root.add(s.box(0.014, 0.42, 0.02, '#a9a496', { at: [x, 4.46, -1.24], rot: [-0.2, 0, 0], cast: false })); for (const x of [-2.45, -0.8, 0.8, 2.45]) root.add(s.box(0.2, 0.035, 0.03, 'steel', { at: [x, 4.33, -1.19] }));
+  // The wall below the windows is a panel of its own.
+  root.add(s.box(L - 0.04, 0.05, 0.05, '#c4bfb2', { at: [0, 2.35, -2.27], cast: false }));
+  // Aircraft seats: shell, cushions with a seam, headrest, armrests, belt and legs on a rail.
+  const cloth = { tex: 'fabric', texSize: 0.35, rough: 0.95 }, seat = (x) => { const g = s.group(
+    s.extrude([[-0.45, 1.52], [0.36, 1.5], [0.45, 1.58], [0.42, 1.7], [0.3, 1.75], [-0.1, 1.7], [-0.42, 1.68]], 0.86, 'physics', { bevel: 0.045, ...cloth }), s.extrude([[-0.42, 1.66], [-0.3, 1.7], [-0.36, 2.0], [-0.42, 2.35], [-0.5, 2.62], [-0.62, 2.6], [-0.6, 2.2], [-0.55, 1.8]], 0.82, 'physics', { bevel: 0.05, ...cloth }),
+    s.box(0.13, 0.3, 0.6, '#5f8fd0', { r: 0.06, at: [-0.5, 2.78, 0], rot: [0, 0, 0.12], ...cloth }), s.box(0.016, 0.26, 0.5, 'white', { r: 0.006, at: [-0.436, 2.8, 0], rot: [0, 0, 0.12], tex: 'fabric', texSize: 0.2 }),
+    s.extrude([[-0.52, 1.5], [-0.47, 1.62], [-0.64, 2.3], [-0.68, 2.94], [-0.74, 2.94], [-0.72, 2.2], [-0.6, 1.46]], 0.96, '#d6d2c6', { bevel: 0.02, rough: 0.5 }),
+    ...[-0.53, 0.53].flatMap((z) => [s.box(0.62, 0.07, 0.1, '#3b3f47', { r: 0.03, at: [-0.12, 1.98, z] }), s.box(0.08, 0.42, 0.06, '#8d9299', { r: 0.02, at: [-0.4, 1.78, z] })]),
+    s.box(0.03, 0.02, 0.7, '#2f3238', { at: [0.02, 1.76, 0], rot: [0, 0.18, 0] }), s.box(0.07, 0.03, 0.09, 'steel', { at: [0.02, 1.77, 0.02], rot: [0, 0.18, 0] }), ...[-0.3, 0.3].flatMap((z) => [s.tube([[0.26, 1.48, z], [0.2, 1.3, z], [0.3, 1.06, z]], 0.03, 'steel', { seg: 12 }), s.tube([[-0.36, 1.48, z], [-0.3, 1.3, z], [-0.42, 1.06, z]], 0.03, 'steel', { seg: 12 }), s.box(0.9, 0.03, 0.06, 'steel', { at: [-0.06, 1.07, z] })])); g.position.set(x, 0, -0.55); root.add(g); }; seat(-1.9); seat(2.5);
+  const guest = person(s, { h: 1.95, shirt: 'orange' }); guest.rotation.y = Math.PI / 2; guest.position.set(-1.88, 0.8, -0.55); guest.pose({ lLeg: [-1.5, 0, 0], rLeg: [-1.5, 0, 0], lShin: [1.45, 0, 0], rShin: [1.45, 0, 0], lArm: [-0.75, 0, 0.1], rArm: [-0.75, 0, -0.1], lFore: [-0.6, 0, 0], rFore: [-0.6, 0, 0] }); root.add(guest);
+  root.add(s.box(2.7, 0.07, 1.3, '#f1ede2', { r: 0.03, at: [0.62, 1.725, 0.05], rough: 0.4 }), s.box(2.74, 0.03, 1.34, 'steel', { r: 0.012, at: [0.62, 1.685, 0.05] }), ...[-0.35, 0.45].map((z) => s.tube([[1.88, 1.68, z], [1.8, 1.4, z], [1.88, 1.08, z]], 0.035, 'steel')), s.box(0.12, 0.04, 1.1, 'steel', { at: [1.88, 1.07, 0.05] }));
   // The packet: a pillow whose thickness follows from the volume of the gas inside.
   const packet = (hues) => {
     const nu = 26, nv = 30, g = new THREE.BufferGeometry(), n = (nu + 1) * (nv + 1), pos = new Float32Array(n * 6), col = new Float32Array(n * 6), idx = [];
@@ -276,7 +298,7 @@ function cabin(s) {
     }; return m;
   };
   const hues = [s.tone('red'), s.tone('bone'), s.tone('yellow')], bag = packet(hues), PX = 0.35, PY = 2.63, PZ = 0.1, hold = s.group(bag); hold.position.set(PX, PY, PZ); hold.rotation.y = 1.2; root.add(hold);
-  const twin = packet(hues).fill(1), stand = s.group(twin, s.cyl(0.62, 0.5, 'wood', { at: [0, -1.12, 0] })); stand.position.set(-2.55, 1.37, 2.35); stand.rotation.y = 1.2; root.add(stand);
+  const twin = packet(hues).fill(1), stand = s.group(twin, s.cyl(0.62, 0.07, 'wood', { at: [0, -0.9, 0] }), s.cyl(0.07, 0.4, 'darkwood', { at: [0, -1.12, 0] }), s.cyl(0.4, 0.06, 'wood', { at: [0, -1.33, 0] })); stand.position.set(-2.55, 1.37, 2.35); stand.rotation.y = 1.2; root.add(stand);
   const crisp = (parent, seed) => { const q = s.rng(seed); for (let i = 0; i < 7; i++) parent.add(s.mesh(new THREE.SphereGeometry(0.19, 14, 6, 0, 6.3, 0, 0.8), 'yellow', { side: 'double', at: [q.range(-0.3, 0.3), q.range(-0.62, -0.25), q.range(-0.05, 0.05)], rot: [q.range(1, 2), q.range(0, 3), q.range(0, 3)] })); }; crisp(hold, 3); crisp(stand, 3);
   const NG = 34, gas = s.many('ball', NG, 'physics', { r: 0.04, cast: false }), GP = Array.from({ length: NG }, () => ({ u: rand.range(-0.75, 0.75), v: rand.range(-0.72, 0.8), w: rand.range(-0.8, 0.8), f: rand() * 6.3 })); root.add(gas.mesh);
   // Air in the cabin and outside, at the same scale: 3 balls for each cubic unit at sea level.
@@ -289,7 +311,7 @@ function cabin(s) {
   const outP = [s.arrow('cold', { r: 0.05 }), s.arrow('cold', { r: 0.05 })], inP = [s.arrow('ink', { r: 0.045 }), s.arrow('ink', { r: 0.045 })]; root.add(...outP, ...inP);
   const on = (f) => () => root.visible && f(), axis = new THREE.Vector3(Math.sin(1.2), 0, Math.cos(1.2));
   const lp = s.label('', on(() => [PX, PY + 0.92, PZ]), { side: 'top', tone: 'hot', priority: 3 }), lo = s.label('', on(() => [1.9, 5.75, 0.3]), { side: 'right', tone: 'cold' }), lc = s.label('', on(() => [-0.7, 4.55, 0.2]), { side: 'top', tone: 'cold' }); s.label('at home', on(() => [-2.55, 0.22, 2.97]), { side: 'center' });
-  s.anchor('packet', on(() => [PX + 0.1, PY + 0.45, PZ + 0.35])); s.anchor('window', on(() => [0.8, 3.15, -R + 0.24])); s.anchor('push', on(() => [PX + axis.x * (bag.T + 0.3), PY, PZ + axis.z * (bag.T + 0.3)])); s.anchor('gas', on(() => [PX, PY + 0.1, PZ + 0.2])); s.anchor('bottle', on(() => [1.62, 2.35, 0.3])); s.anchor('cabinAir', on(() => [-0.7, 4.1, 0.2])); s.anchor('home', on(() => [-2.45, 1.7, 2.6]));
+  s.anchor('packet', on(() => [PX + 0.1, PY + 0.45, PZ + 0.35])); s.anchor('window', on(() => [0.8, 3.15, -R + 0.24])); s.anchor('push', on(() => [PX + axis.x * (bag.T + 0.3), PY, PZ + axis.z * (bag.T + 0.3)])); s.anchor('gas', on(() => [PX, PY + 0.1, PZ + 0.2])); s.anchor('bottle', on(() => [1.62, 2.35, 0.3])); s.anchor('cabinAir', on(() => [-1.05, 3.72, 0.4])); s.anchor('home', on(() => [-2.45, 1.7, 2.6]));
   let clock = 1, going = 0, h1 = 0;
   return {
     root,
@@ -319,6 +341,39 @@ function cabin(s) {
 }
 
 // ---------- helpers ----------
+
+/** Smooth hills from a table of random numbers, 0…1; rough adds smaller and smaller ones, sharp turns the hollows into crests. */
+function hills(rand) {
+  const G = Array.from({ length: 1024 }, () => rand()), q = (a, b) => G[((a & 31) << 5) + (b & 31)];
+  const one = (x, y) => { const i = Math.floor(x), j = Math.floor(y), u = x - i, v = y - j, a = u * u * (3 - 2 * u), b = v * v * (3 - 2 * v); return (q(i, j) * (1 - a) + q(i + 1, j) * a) * (1 - b) + (q(i, j + 1) * (1 - a) + q(i + 1, j + 1) * a) * b; };
+  return (x, y, rough = 1, sharp = false) => { let h = 0, k = 0.5, all = 0; for (let i = 0; i < rough; i++) { const v = one(x + i * 7.3, y - i * 3.1); h += k * (sharp ? 1 - Math.abs(2 * v - 1) : v); all += k; k *= 0.5; [x, y] = [x * 1.62 + y * 1.18, y * 1.62 - x * 1.18]; } return h / all; };
+}
+
+/**
+ * Land cut out as a block of w × d: a skin with several grounds over cut faces that show the layers below.
+ * grounds: up to four [scan, size of a tile, relief, colour]; layers: [[lower edge below the skin, colour], …] from the top down.
+ * .set((x, z) => height, (x, z, height, level) => [weight of each ground])
+ */
+function land(s, { w, d, nx, nz, base = 0, grounds, layers, tex = 'rock', size = 1.6 }) {
+  const { THREE } = s, g = s.group(), top = s.surface(nx, nz, w, d, 'white', { paint: true, rough: 0.96 }), { position: P, normal: N, color: C } = top.geometry.attributes, K = new THREE.BufferAttribute(new Float32Array(P.count * 4), 4), hue = grounds.map((q) => s.tone(q[3])), L = layers.length;
+  top.geometry.setAttribute('kinds', K); top.material = top.material.clone(); top.material.side = THREE.FrontSide; g.add(top);
+  const rock = new THREE.MeshStandardNodeMaterial({ color: '#ffffff', vertexColors: true, roughness: 0.96 });
+  if (!s.low) { dressLand(top.material, grounds.map(([scan, tile, bump], i) => ({ tex: scan, size: tile, bump, where: (y, up, T) => T.attribute('kinds', 'vec4')['xyzw'[i]] }))); dress(rock, { tex, size, bump: 0.9, shade: 0.8 }); }
+  const walls = [[nx, 0, 1], [nz, 1, 0], [nx, 0, -1], [nz, -1, 0]].map(([n, ax, az]) => {
+    const m = n + 1, p = new Float32Array(m * L * 6), q = new Float32Array(m * L * 6), c = new Float32Array(m * L * 6), idx = [];
+    layers.forEach(([, colour], k) => { const t = s.tone(colour); for (let i = 0; i < m; i++) for (const e of [0, 1]) { const o = ((k * m + i) * 2 + e) * 3, u = i / n - 0.5; p[o] = ax ? (ax * w) / 2 : az * u * w; p[o + 2] = az ? (az * d) / 2 : -ax * u * d; q[o] = ax; q[o + 2] = az; t.toArray(c, o); if (!e && i < n) { const a = (k * m + i) * 2; idx.push(a, a + 2, a + 3, a, a + 3, a + 1); } } });
+    const b = new THREE.BufferGeometry(); b.setAttribute('position', new THREE.BufferAttribute(p, 3)); b.setAttribute('normal', new THREE.BufferAttribute(q, 3)); b.setAttribute('color', new THREE.BufferAttribute(c, 3)); b.setIndex(idx);
+    const o = new THREE.Mesh(b, rock); o.castShadow = o.receiveShadow = true; o.frustumCulled = false; g.add(o); return { m, p, b };
+  });
+  g.set = (height, kinds) => {
+    top.set(height);
+    for (let i = 0; i < P.count; i++) { const k = kinds(P.getX(i), P.getZ(i), P.getY(i), N.getY(i)); let r = 0, a = 0, b = 0, all = 1e-4; for (let j = 0; j < hue.length; j++) { const v = Math.max(0, k[j] || 0); K.array[i * 4 + j] = v; r += v * hue[j].r; a += v * hue[j].g; b += v * hue[j].b; all += v; } C.setXYZ(i, r / all, a / all, b / all); }
+    K.needsUpdate = C.needsUpdate = true;
+    for (const { m, p, b } of walls) { for (let i = 0; i < m; i++) { const x = p[i * 6], z = p[i * 6 + 2], h = height(x, z); let hi = h; layers.forEach(([deep], k) => { const lo = k === L - 1 ? base : Math.min(hi, Math.max(base, h - (typeof deep === 'function' ? deep(x, z) : deep))), o = (k * m + i) * 6; p[o + 1] = lo; p[o + 4] = hi; hi = lo; }); } b.attributes.position.needsUpdate = true; }
+    return g;
+  };
+  return g;
+}
 
 /** The twelve edges of a cube round the origin. */
 function edges(s, a, name) {

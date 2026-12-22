@@ -52,7 +52,7 @@ export default {
       body: [
         '<p>In “The first week” the lab stops at 128 cells and cuts the hollow ball open so that you can look inside. A real embryo has about 200 cells when it settles. “Until birth” is a simple sculpture. It is always drawn at the same size, so read the true length below the picture. The number of weeks counts from fertilisation.</p>',
         '<p>“A signal in the hand” gives each finger one fixed limit. In reality it also matters how long a cell receives the signal, and a second, Turing-like process sets the places where fingers form. Without any signal, a mouse grows a single finger, while the lab still draws five.</p>',
-        '<p>“Zebra stripes” really calculates how two substances spread and react on a grid of 160 by 80 points, and then wraps the result around the animal. The direction of the stripes is put in by hand: the starter spreads a little more easily around the body than along it. Why real stripes run this way is still being studied.</p>',
+        '<p>“Zebra stripes” really calculates how two substances spread and react on a grid of 160 by 80 points, and then wraps the result around the animal. The direction of the stripes, and how they turn at the hip, the neck and the legs, is put in by hand: the starter spreads a little more easily around the body than along it. Why real stripes run this way is still being studied.</p>',
       ].join(''),
     },
   ],

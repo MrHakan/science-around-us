@@ -1,0 +1,60 @@
+export default [
+  {
+    slug: 'how-do-you-get-iron-out-of-a-stone',
+    q: 'How do you get iron out of a stone?',
+    path: ['metals', 'redox', 'rocks'],
+    answer: 'Iron ore is iron that is bound to oxygen, much like rust. In a blast furnace, carbon burns to carbon monoxide. This gas pulls the oxygen out of the ore, and the heat melts the iron, which runs down and collects at the bottom.',
+    steps: [
+      { title: 'A tower fed from the top', text: 'This blast furnace is cut in half. A belt carries iron ore, coke and some limestone to the top. Coke is almost pure carbon, made from coal. The ore is red-brown for the same reason as rust: its iron atoms are bound to oxygen.', view: 'home', set: { mode: 'iron', blast: 85, coke: true }, memos: [{ at: 'layers', title: 'Layers', text: 'Ore and coke in turn. The pile sinks for several hours.' }] },
+      { title: 'A storm of hot air', text: 'Near the bottom, pipes blow hot air into the coke. It burns so fiercely that the furnace reaches about 2,000 °C here. Burning carbon with little air makes carbon monoxide, a gas that wants more oxygen.', view: 'blast', memos: [{ at: 'fire', title: 'Where the air comes in', text: 'The hottest place in the furnace.' }] },
+      { title: 'The gas robs the ore', text: 'The gas rises between the lumps. Look into one grain of ore. A molecule of carbon monoxide takes an oxygen atom and leaves as carbon dioxide. The iron atoms stay behind. Higher up in the furnace, the ore is still whole.', view: 'shaft', memos: [{ at: 'gasAt', title: 'Oxygen is leaving', text: 'Orange: iron. Red: oxygen. Dark: carbon.' }] },
+      { title: 'Rain of iron', text: 'Further down it is hot enough to melt. Drops of iron run between the pieces of coke and gather in a pool. Limestone has joined with the leftover rock to form slag. It is lighter than iron and floats on top.', view: 'blast', memos: [{ at: 'pool', title: 'Liquid iron', text: 'About 1,500 °C hot.' }, { at: 'slagAt', title: 'Slag', text: 'Molten rock. It is used for cement and roads.' }] },
+      { title: 'Open the tap', text: 'Workers drill a hole through the wall, and the iron flows out into a ladle. The price is high: every tonne of iron sends about one and a half tonnes of carbon dioxide into the air.', view: 'tap', act: 'tap', speed: 0.5, memos: [{ at: 'ladle', title: 'On the way to steel', text: 'It still holds about 4 percent carbon. Most of that is removed next.' }] },
+      { title: 'With a weak wind', text: 'Early smiths had only hand-pumped bellows. Turn the air down to 20 percent. The ore still loses its oxygen, but the iron never melts. It clumps together as a spongy lump, and people hammered the slag out of it. For two thousand years iron was made this way.', view: 'blast', set: { blast: 20 }, ease: 2.5, hold: 15, memos: [{ at: 'bloomAt', title: 'Solid iron', text: 'Hot enough for the gas to work, too cool to melt.' }] },
+    ],
+    sources: [
+      { title: 'Chemistry 2e, section 19.1: Occurrence, Preparation, and Properties of Transition Metals and Their Compounds', by: 'OpenStax', year: 2019, url: 'https://openstax.org/books/chemistry-2e/pages/19-1-occurrence-preparation-and-properties-of-transition-metals-and-their-compounds' },
+      { title: 'Raw materials', by: 'World Steel Association', url: 'https://worldsteel.org/about-steel/raw-materials/' },
+      { title: 'Archaeometallurgical Explorations of Bloomery Iron Smelting at Mutoti 2, an Early Iron Age Site in Venda, Northern South Africa', by: 'E. N. Maṱhoho et al.', year: 2023, url: 'https://doi.org/10.3390/met13020269' },
+    ],
+  },
+  {
+    slug: 'why-is-bronze-harder-than-copper',
+    q: 'Why is bronze harder than the two soft metals it is made of?',
+    path: ['metals', 'materials', 'crystals'],
+    answer: 'A metal bends when layers of its atoms slide over each other. In pure copper the layers glide easily. Tin atoms are bigger. Mixed in between, they push their neighbours out of line, and the layers get stuck. So it takes more force to bend bronze.',
+    steps: [
+      { title: 'Three metals, one test', text: 'A steel ball presses into each block with the same weight. On the left is pure copper, in the middle pure tin. On the right is bronze: the same copper with one tenth of tin melted into it.', view: 'bronze', set: { mode: 'bronze', tin: 10, load: 700 }, act: 'press', speed: 0.6, memos: [{ at: 'tinBlock', title: 'Tin', text: 'So soft that the ball sinks in almost halfway.' }] },
+      { title: 'Read the dents', text: 'The balls are lifted again. Engineers measure hardness in just this way. The dent in the copper is clearly wider than the one in the bronze. Bronze is about twice as hard as copper, although tin is so soft.', view: 'dents', act: 'press', speed: 1.2, memos: [{ at: 'dentC', title: 'Copper', text: 'A wide dent.' }, { at: 'dentB', title: 'Bronze', text: 'Same weight, smaller dent.' }] },
+      { title: 'Copper: layers glide', text: 'Look at the atoms below the ball. They lie in straight rows. Under the load, the upper rows slide over the lower ones. The dark atoms formed one line at the start. Now that line is broken in the middle.', view: 'slip', act: 'press', speed: 0.45, memos: [{ at: 'slipAt', title: 'Here the layers slid', text: 'By three atoms. Then they hold together again as before.' }] },
+      { title: 'Bronze: the layers get stuck', text: 'The pale atoms are tin. They are bigger than copper atoms and push their neighbours aside. The rows are no longer straight. A layer that starts to slide soon runs into such a bump and stops.', view: 'lock', act: 'press', speed: 0.45, memos: [{ at: 'lockAt', title: 'A tin atom', text: 'About one atom in twenty is tin. That is enough.' }] },
+      { title: 'Leave the tin out', text: 'Set the tin to zero, and the block on the right is copper as well. Its dent is now just as wide as the one on the left. The strength came from the mixture, not from either metal alone.', view: 'dents', set: { tin: 0 }, act: 'press', ease: 0.5, memos: [{ at: 'dentB', title: 'Without tin', text: 'No bumps, no resistance.' }] },
+      { title: 'An age named after it', text: 'About 5,000 years ago people learned to melt the two together. Bronze axes and swords kept their edge longer, and bronze melts at a lower temperature than copper, so it is easier to cast. With much more than a tenth of tin it becomes brittle and cracks.', view: 'bronze', set: { tin: 10 }, act: 'press', hold: 15, memos: [{ at: 'axe', title: 'A bronze axe', text: 'Cast in a mould, then hammered. Hammering makes it harder still.' }] },
+    ],
+    sources: [
+      { title: 'Properties of copper and copper alloys at cryogenic temperatures', by: 'N. J. Simon et al.', year: 1992, url: 'https://doi.org/10.6028/NIST.MONO.177' },
+      { title: 'Debunking Deterministic Narratives of Technological Development Through Experimentation: A Critical Review of the Prehistory of Tin Bronze Alloying', by: 'M. Montes-Landa et al.', year: 2024, url: 'https://doi.org/10.1007/s10816-024-09661-w' },
+      { title: 'Length scales and scale-free dynamics of dislocations in dense solid solutions', by: 'G. Péterffy et al.', year: 2020, url: 'https://arxiv.org/abs/2010.00393' },
+    ],
+  },
+  {
+    slug: 'why-is-recycling-aluminium-worth-it',
+    q: 'Why is a drinks can worth recycling for ever?',
+    path: ['metals', 'electrolysis', 'energy'],
+    answer: 'Aluminium holds on to oxygen so tightly that it takes a huge amount of electricity to free it from its ore. An old can only has to be melted. That needs about 5 percent of the energy, and the metal is as good as new.',
+    steps: [
+      { title: 'New metal from red rock', text: 'Aluminium comes from bauxite, a red earth. Carbon cannot pull its oxygen away as it does with iron. So the oxide is dissolved in a glowing bath of molten salt, and a strong electric current splits it.', view: 'pot', set: { mode: 'can', share: 75, rounds: 0 }, memos: [{ at: 'potAt', title: 'Electrolysis at 960 °C', text: 'White: aluminium sinks to the bottom. Red: oxygen goes to the carbon blocks.' }] },
+      { title: 'A tower of energy', text: 'Each yellow block is one megajoule, about the energy in a small sip of petrol. From the mine to the finished bar, one kilogram of new aluminium takes 186 of them. A kilogram is enough for about 75 cans.', view: 'can', memos: [{ at: 'blocksNew', title: '186 megajoules', text: 'For one kilogram of new metal.' }] },
+      { title: 'Old cans only need melting', text: 'In a used can the hard work is already done. Its atoms gave up their oxygen long ago. The furnace has to reach only about 700 °C, and the metal runs together again.', view: 'melt', memos: [{ at: 'meltAt', title: 'Liquid aluminium', text: 'It melts at 660 °C, much earlier than iron.' }, { at: 'blocksOld', title: '8 megajoules', text: 'All it takes for one kilogram of old cans.' }] },
+      { title: 'As good as new', text: 'Paper fibres get shorter each time, and many plastics get weaker. Metal atoms do not wear out. A bar from old cans is the same metal as a bar from the mine. Today, three out of four cans in the world come back.', view: 'can', memos: [{ at: 'blocksMix', title: 'Three quarters old cans', text: 'The energy for this mix: 53 blocks instead of 186.' }] },
+      { title: 'For ever? Count the cans', text: 'Here are a hundred cans. After every round, a quarter of them end up in the rubbish. After five rounds only 24 are left. The metal could go round for ever, but only if we bring it back.', view: 'crate', set: { rounds: 5 }, ease: 5, memos: [{ at: 'crateAt', title: '24 of 100', text: 'The others had to be replaced with new metal.' }] },
+      { title: 'Bring back more', text: 'In Germany and Finland you pay a deposit for each can, and more than 90 of 100 return. With 95 of 100, there are still 77 cans left after five rounds.', set: { share: 95 }, ease: 3, memos: [{ at: 'crateAt', title: '77 of 100', text: 'A small coin on every can makes the difference.' }] },
+    ],
+    sources: [
+      { title: 'Aluminium recycling saves 95% of the energy needed for primary aluminium production', by: 'International Aluminium Institute', url: 'https://international-aluminium.org/landing/aluminium-recycling-saves-95-of-the-energy-needed-for-primary-aluminium-production/' },
+      { title: 'Global Aluminium Can Recycling Reaches 75%, Marking Major Step Toward Circular Economy', by: 'International Aluminium Institute', url: 'https://international-aluminium.org/global-aluminium-can-recycling-reaches-75-marking-major-step-toward-circular-economy' },
+      { title: 'Germany, Belgium, South Korea, Sweden, Finland And Norway Stand Out In Global Recycling League', by: 'International Aluminium Institute', url: 'https://international-aluminium.org/resources/germany-belgium-south-korea-sweden-finland-and-norway-stand-out-in-global-recycling-league/' },
+      { title: 'Chemistry 2e, section 18.2: Occurrence and Preparation of the Representative Metals', by: 'OpenStax', year: 2019, url: 'https://openstax.org/books/chemistry-2e/pages/18-2-occurrence-and-preparation-of-the-representative-metals' },
+    ],
+  },
+];

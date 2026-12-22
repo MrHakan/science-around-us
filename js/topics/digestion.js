@@ -51,7 +51,7 @@ export default {
       title: 'What the lab leaves out', deeper: true,
       body: [
         '<p>One chain in the lab stands for one gram of food, and eight links stand for thousands. The clock is squeezed: about thirty hours pass in under a minute, and the stomach and large intestine are hurried along most. Times differ a lot from meal to meal and from person to person.</p>',
-        '<p>Real digestion also takes in vitamins, minerals and several litres of water. Most digested fat goes into the lymph vessels first and joins the blood later, not through the liver as drawn. The small intestine is really several metres long, with villi on folds and still finer hairs on every villus, so its surface gain is far larger than the lab’s.</p>',
+        '<p>Real digestion also takes in vitamins, minerals and several litres of water. Most digested fat goes into the lymph vessels first and joins the blood later, not through the liver as drawn. The left part of the liver is cut away here, because it would cover the stomach. The small intestine is really several metres long, with villi on folds and still finer hairs on every villus, so its surface gain is far larger than the lab’s.</p>',
         '<p>The stomach wall is not to scale: real acid particles are far smaller and far more numerous, and the pH readings are estimated from how many reach the cells.</p>',
       ].join(''),
     },
