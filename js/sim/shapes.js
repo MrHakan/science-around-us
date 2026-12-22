@@ -203,6 +203,7 @@ export function attachShapes(s) {
 
   /** Soft round light (sun halo, flame, spark). .tone(colour), .scale, .material.opacity work as usual. */
   s.glow = (name, size = 1, { opacity = 0.8, add = true } = {}) => {
+    if (!Number.isFinite(size)) throw new Error(`glow(colour, size): size is ${size}`);
     const { uv, float, smoothstep, length } = THREE.TSL;
     const m = new THREE.SpriteNodeMaterial({ transparent: true, depthWrite: false, blending: add && (c.dark || s.spec.mood === 'night') ? THREE.AdditiveBlending : THREE.NormalBlending });
     m.color = tone(name);

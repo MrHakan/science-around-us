@@ -71,7 +71,7 @@ function box(s) {
   const plate = s.group(), atoms = s.many('ball', 23 * 15, 'zinc', { r: 0.115, rough: 0.35, metal: 0.25 }); plate.add(atoms.mesh); root.add(plate);
   for (let i = 0; i < 23; i++) for (let j = 0; j < 15; j++) atoms.at(i * 15 + j, (i - 11) * 0.2, 0.2, (j - 7) * 0.2); atoms.done();
   const m = s.many('ball', N * 2, 'blue', { r: R, rough: 0.45 }); root.add(m.mesh);
-  const flashes = Array.from({ length: 6 }, () => { const g = s.glow(0.9, 'yellow'); root.add(g); g.on = 0; return g; }); let nf = 0;
+  const flashes = Array.from({ length: 6 }, () => { const g = s.glow('yellow', 0.9); root.add(g); g.on = 0; return g; }); let nf = 0;
   const M = Array.from({ length: N * 2 }, () => ({ x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, on: false, mate: -1, stuck: 0, cool: 0 })), blue = s.tone('blue'), gold = s.tone('yellow');
   let T = 300, made = 0, hits = 0, time = 0, hist = [], old = [], last = null, clock = 1, rate = 0; const V0 = 1.5;
   const speed = (q) => { const v = V0 * Math.sqrt(T / 300); q.vx = rand.gauss() * v; q.vy = rand.gauss() * v; q.vz = rand.gauss() * v; };
