@@ -38,6 +38,7 @@ export default {
   id: 'my-idea',
   label: 'What is on screen, for screen readers (25–160 characters)',
   mood: 'paper',        // paper | sky | sea | night | warm | body  (backdrop; default paper)
+  heavy: true,          // only for models with a costly shader on every pixel: slow devices then draw them coarser
   shadow: 6,            // half-size of the area with shadows; 0 = none (space scenes)
   camera: { under: false, zoom: [0.45, 2.2] },   // under: may look from below the ground
   views: {              // named camera positions; home is required

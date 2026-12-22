@@ -20,6 +20,7 @@ export default {
   label: 'A black hole with a glowing disc of gas around it; the light from behind the hole is bent up and over it',
   mood: 'night',
   shadow: 0,
+  heavy: true, // each pixel follows a ray of light
   camera: { under: true, zoom: [0.45, 1.6] },
   views: {
     home: { from: [0, 2.1, 12.4], at: [0, 0, 0] },

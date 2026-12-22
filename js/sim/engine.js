@@ -390,13 +390,16 @@ export async function mountSim(lab, spec, { aspect = 16 / 10, minHeight = 300, m
 
   // ----- size -----
   const size = { w: 0, h: 0 };
+  // Models that compute every pixel (spec.heavy) may go coarser than the others on slow devices.
+  let coarse = spec.heavy && lowQuality() ? 0.6 : 1;
+  const ratio = () => pixelRatio * coarse;
   const fit = () => {
     const w = Math.max(240, frame.clientWidth || stage.clientWidth || 600);
     const h = Math.round(clamp(w / (typeof aspect === 'function' ? aspect(w) : aspect), minHeight, maxHeight));
     if (w === size.w && h === size.h) return;
     Object.assign(size, { w, h });
     frame.style.height = `${h}px`;
-    renderer.setPixelRatio(pixelRatio);
+    renderer.setPixelRatio(ratio());
     renderer.setSize(w, h, false);
     rig.aspect = w / h;
     rig.apply();
@@ -435,9 +438,14 @@ export async function mountSim(lab, spec, { aspect = 16 / 10, minHeight = 300, m
     const now = performance.now();
     const gap = now - lastNow;
     lastNow = now;
-    if (gap > 400) return;
+    if (gap > 1500) return; // the tab was asleep
     slow = gap > 90 ? slow + 4 : gap > 36 ? slow + 1 : Math.max(0, slow - 2); // very slow: react within a second
-    if (slow > 24 && pixelRatio > 0.75) { slow = 0; pixelRatio = Math.max(0.75, pixelRatio - (gap > 90 ? 0.5 : 0.25)); size.w = 0; fit(); }
+    if (slow <= 24) return;
+    slow = 0;
+    if (pixelRatio > 0.75) pixelRatio = Math.max(0.75, pixelRatio - (gap > 90 ? 0.5 : 0.25));
+    else if (spec.heavy && coarse > 0.5) coarse = Math.max(0.5, coarse - 0.2);
+    else return;
+    size.w = 0; fit();
   };
   let raf = 0;
   /** Draw soon even while the lab is paused (camera moves, control changes). */
