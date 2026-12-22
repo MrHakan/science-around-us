@@ -67,7 +67,7 @@ const liftWords = (s, p) => { const L = liftOf(p), W = WING.mass * 9.81, n = L /
 
 function flying(s) {
   const { p } = s, root = s.add(s.group()), rand = s.rng(5), jet = airliner(s, { l: 4.4 }); root.add(jet); const N = s.low ? 700 : 1200, X0 = -7, X1 = 5; root.add(s.ground(-0.6));
-  const clouds = Array.from({ length: 5 }, (_, i) => { const c = cloud(s, { size: 1.5 + rand() * 0.8, seed: i * 7 + 2, opacity: 0.9 }); root.add(c); return [c, rand.range(X0, X1), rand.range(0.1, 4.6), rand.range(-6, -3.4)]; }), dots = s.many('ball', N, 'sky', { r: 0.035, seg: 8, cast: false }); root.add(dots.mesh); const Q = Array.from({ length: N }, () => [rand.range(X0, X1), rand.range(-0.4, 4.6), rand.range(-2.3, 2.3), 0]); const still = s.tone('sky'), moved = s.tone('accent');
+  const clouds = Array.from({ length: 5 }, (_, i) => { const c = cloud(s, { size: 1.5 + rand() * 0.8, seed: i * 7 + 2, opacity: 0.9 }); root.add(c); return [c, rand.range(X0, X1), rand.range(0.1, 4.6), rand.range(-6, -3.4)]; }), dots = s.many('ball', N, 'sky', { r: 0.035, cast: false }); root.add(dots.mesh); const Q = Array.from({ length: N }, () => [rand.range(X0, X1), rand.range(-0.4, 4.6), rand.range(-2.3, 2.3), 0]); const still = s.tone('sky'), moved = s.tone('accent');
   const up = s.arrow('good', { r: 0.09 }), down = s.arrow('hot', { r: 0.09 }), wash = [-1.2, 0, 1.2].map((z) => { const a = s.arrow('accent', { r: 0.05 }); root.add(a); return [a, z]; }); root.add(up, down); let y = 2.6, vy = 0, clock = 0, clock0 = 0; const mix = new s.THREE.Color();
   s.anchor('up', () => root.visible && [0, y + 1.25, 0]); s.anchor('down', () => root.visible && [0, y - 0.9, 0.1]); s.anchor('wash', () => root.visible && [-3.1, y - 0.75, 0.9]);
   return {
@@ -86,7 +86,7 @@ function flying(s) {
 
 /** Rows of smoke puffs, let out in columns at the left. flow(x, y) → [u, v] with 1 = speed of the free stream. */
 function smoke(s, root, { x0, x1, y0, y1, rows, every, flow, place, r = 0.052 }) {
-  const cols = Math.ceil((x1 - x0) / every) + 6, N = rows * cols, m = s.many('ball', N, 'sky', { r, seg: 8, cast: false }); root.add(m.mesh); const X = new Float32Array(N).fill(99), Y = new Float32Array(N), low = s.tone('blue'), high = s.tone('orange'), mid = s.tone('grey'), mix = new s.THREE.Color(); let next = 0, left = 0;
+  const cols = Math.ceil((x1 - x0) / every) + 6, N = rows * cols, m = s.many('ball', N, 'sky', { r, cast: false }); root.add(m.mesh); const X = new Float32Array(N).fill(99), Y = new Float32Array(N), low = s.tone('blue'), high = s.tone('orange'), mid = s.tone('grey'), mix = new s.THREE.Color(); let next = 0, left = 0;
   const birth = (x) => { for (let j = 0; j < rows; j++) { X[next * rows + j] = x; Y[next * rows + j] = lerp(y0, y1, (j + 0.5) / rows); } next = (next + 1) % cols; };
   return {
     fill() { X.fill(99); next = 0; left = 0; for (let i = 0; i < ((x1 - x0) / every) * 1.3; i++) { birth(x0); for (let k = 0; k < 6; k++) for (let q = 0; q < N; q++) if (X[q] < 90) { const [u, v] = flow(X[q], Y[q]); X[q] += (u * every) / 6; Y[q] += (v * every) / 6; } } },

@@ -113,12 +113,12 @@ export default {
     // The ground is flat where the beam lands and at the horizon, so that the Sun rises and sets where the numbers say.
     const land = (x, z) => 0.012 - 0.03 * Math.min(1, Math.max(0, Math.hypot(x + 0.2, z - 0.2) - 1)) * (0.6 + 0.5 * wobble(x * 0.9, 1, z * 0.9)); sky.add(meadow(s, D + 0.28, land));
     // Trees and a fence of the right height for the person: their shadows tell how high the Sun is.
-    for (const [x, z, h, kind, seed] of [[1.75, -1.95, 1.25, 'round', 1], [2.35, -1.35, 0.95, 'round', 2], [-2.05, -1.75, 1.35, 'pine', 1], [-1.55, -2.35, 1.05, 'pine', 2], [2.6, 1.15, 0.8, 'round', 3]]) { const t = tree(s, { h, kind, seed }); t.position.set(x, land(x, z) - 0.02, z); sky.add(t); }
+    for (const [x, z, h, kind, seed] of [[1.75, -1.95, 1.25, 'round', 1], [2.35, -1.35, 0.95, 'round', 2], [-2.05, -1.75, 1.35, 'pine', 1], [-1.55, -2.35, 1.05, 'pine', 2]]) { const t = tree(s, { h, kind, seed }); t.position.set(x, land(x, z) - 0.02, z); sky.add(t); }
     const posts = [-0.95, -0.5, -0.05, 0.4, 0.85].map((x) => [x, -2.3 - 0.12 * Math.abs(x)]); posts.forEach(([x, z], i) => { sky.add(s.cyl(0.024, 0.32, 'bark', { at: [x, 0.13, z], top: 0.02, seg: 10 })); const n = posts[i + 1]; if (n) for (const y of [0.13, 0.23]) sky.add(s.tube([[x - 0.03, y, z + 0.02], [(x + n[0]) / 2, y - 0.006, (z + n[1]) / 2 + 0.02], [n[0] + 0.03, y, n[1] + 0.02]], 0.011, 'wood', { seg: 8 })); });
     { // tufts of longer grass
-      const rand = s.rng(6), blade = new THREE.BufferGeometry(), P = [], N = s.low ? 160 : 620; for (let i = 0; i < 6; i++) { const a = i * 1.05, b = a + 1.6, l = 0.05 + 0.02 * (i % 3), out = 0.03; P.push(Math.cos(b) * 0.006, 0, Math.sin(b) * 0.006, -Math.cos(b) * 0.006, 0, -Math.sin(b) * 0.006, Math.cos(a) * out, l, Math.sin(a) * out); }
-      blade.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); blade.setAttribute('normal', new THREE.Float32BufferAttribute(P.map((_, i) => (i % 3 === 1 ? 1 : 0)), 3)); const tufts = s.many(blade, N, 'grass', { side: 'double', tex: false, cast: false }), shade = s.tone('leaf');
-      for (let i = 0; i < N; i++) { const a = rand() * 6.283, r = D * Math.sqrt(rand.range(0.02, 1)), x = Math.cos(a) * r, z = Math.sin(a) * r, k = Math.hypot(x + 0.2, z - 0.2) < 0.75 ? 0 : rand.range(0.6, 1.3); tufts.at(i, x, land(x, z) - 0.004, z, k).tint(i, s.tone('grass').lerp(shade, rand() * 0.7)); } tufts.done(); sky.add(tufts.mesh);
+      const rand = s.rng(6), blade = new THREE.BufferGeometry(), P = [], N = s.low ? 160 : 620; for (let i = 0; i < 6; i++) { const a = i * 1.05, b = a + 1.6, l = 0.045 + 0.016 * (i % 3), out = 0.03, c = [Math.cos(b) * 0.006, 0, Math.sin(b) * 0.006], d = [-c[0], 0, -c[2]], e = [Math.cos(a) * out, l, Math.sin(a) * out]; P.push(...c, ...d, ...e, ...d, ...c, ...e); }
+      blade.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); blade.setAttribute('normal', new THREE.Float32BufferAttribute(P.map((_, i) => (i % 3 === 1 ? 1 : 0)), 3)); const tufts = s.many(blade, N, 'grass', { tex: false, cast: false }), pale = s.tone('grass').lerp(s.tone('yellow'), 0.3), shade = s.tone('leaf');
+      for (let i = 0; i < N; i++) { const a = rand() * 6.283, r = D * Math.sqrt(rand.range(0.02, 1)), x = Math.cos(a) * r, z = Math.sin(a) * r, k = Math.hypot(x + 0.2, z - 0.2) < 0.75 ? 0 : rand.range(0.6, 1.3); tufts.at(i, x, land(x, z) - 0.004, z, k).tint(i, pale.clone().lerp(shade, rand() * 0.6)); } tufts.done(); sky.add(tufts.mesh);
     }
     sky.add(s.mesh(new THREE.SphereGeometry(D, 48, 20, 0, Math.PI * 2, 0, Math.PI / 2), 'sky', { opacity: 0.1, side: 'back', plain: true }));
     sky.add(s.ring(D, 0.012, 'white', { rot: [Math.PI / 2, 0, 0], at: [0, 0.03, 0], plain: true }));
@@ -156,8 +156,8 @@ export default {
     const show = () => {
       const m = p.mode; year.visible = lamp.visible = m === 'orbit'; beams.visible = m === 'globe'; sky.visible = m === 'sky'; stars.visible = true; frame.visible = m !== 'sky'; shiner.position.set(m === 'orbit' ? 0 : 100, 0, 0);
       frame.scale.setScalar(m === 'globe' ? 2.2 : 0.62); band.visible = you.visible = equator.visible = m === 'globe';
-      s.key.castShadow = m === 'sky'; s.hemi.intensity = m === 'sky' ? 0.9 : m === 'orbit' ? 0.16 : 0.12; if (m !== 'sky') day.value = 0;
-      s.key.visible = m !== 'orbit'; s.key.intensity = 3.6; s.key.position.set(10, 0, 0);
+      s.key.castShadow = m === 'sky'; s.hemi.intensity = m === 'sky' ? 0.9 : 0.1; s.scene.environmentIntensity = m === 'sky' ? 0.3 : 0.04; // in space nothing lights the night side if (m !== 'sky') day.value = 0;
+      s.key.visible = m !== 'orbit'; s.key.intensity = 4.2; s.key.position.set(10, 0, 0);
       calendar();
     };
     const tip = V();

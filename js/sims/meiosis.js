@@ -78,7 +78,7 @@ function rod(s, { waist, r = 0.1, seed = 1, fine = 1 }) {
   }
   const g = new s.THREE.BufferGeometry(); for (const [k, A] of [['position', P], ['normal', N], ['color', C]]) g.setAttribute(k, new s.THREE.BufferAttribute(A, 3).setUsage(s.THREE.DynamicDrawUsage)); g.setIndex(I);
   const mesh = s.mesh(g, '#ffffff', { vertexColors: true, rough: 0.55 }); mesh.frustumCulled = false;
-  const L = Array.from({ length: NU + 1 }, () => [0, 0, 0]);
+  const L = Array.from({ length: NU + 1 }, () => [0, 0, 0]), COS = Float64Array.from({ length: NV }, (_, j) => Math.cos((j / NV) * TAU)), SIN = Float64Array.from({ length: NV }, (_, j) => Math.sin((j / NV) * TAU));
   return {
     mesh,
     set(line) {
@@ -87,7 +87,7 @@ function rod(s, { waist, r = 0.1, seed = 1, fine = 1 }) {
         const a = L[Math.max(0, i - 1)], b = L[Math.min(NU, i + 1)], o = L[i]; let tx = b[0] - a[0], ty = b[1] - a[1], tz = b[2] - a[2]; const l = Math.sqrt(tx * tx + ty * ty + tz * tz) || 1e-6; tx /= l; ty /= l; tz /= l;
         let xx = -ty, xy = tx; const k = Math.sqrt(xx * xx + xy * xy) || 1e-6; xx /= k; xy /= k; const zx = -tz * xy, zy = tz * xx, zz = tx * xy - ty * xx; // two directions across the thread
         for (let j = 0; j < NV; j++) {
-          const q = i * NV + j, ca = Math.cos((j / NV) * TAU), sa = Math.sin((j / NV) * TAU), nx = xx * ca + zx * sa, ny = xy * ca + zy * sa, nz = zz * sa, rr = R[q], slope = i && i < NU ? (R[q + NV] - R[q - NV]) / l : i ? -3 : 3;
+          const q = i * NV + j, ca = COS[j], sa = SIN[j], nx = xx * ca + zx * sa, ny = xy * ca + zy * sa, nz = zz * sa, rr = R[q], slope = i && i < NU ? (R[q + NV] - R[q - NV]) / l : i ? -3 : 3;
           P[q * 3] = o[0] + nx * rr; P[q * 3 + 1] = o[1] + ny * rr; P[q * 3 + 2] = o[2] + nz * rr;
           const mx = nx - tx * slope, my = ny - ty * slope, mz = nz - tz * slope, m = Math.sqrt(mx * mx + my * my + mz * mz); N[q * 3] = mx / m; N[q * 3 + 1] = my / m; N[q * 3 + 2] = mz / m;
         }
@@ -108,9 +108,9 @@ function dealing(s) {
   const knots = s.many('ball', 12, 'ink', { r: 0.085, seg: 3 }), hooks = s.many('ball', 6, 'gold', { r: 0.075, seg: 3 }), hubs = s.many('ball', 6, 'gold', { r: 0.07, seg: 3 }), threads = s.many(new T.CylinderGeometry(0.011, 0.011, 1, 6), 60, 'gold', { cast: false }); for (const m of [knots, hooks, hubs, threads]) root.add(m.mesh);
   const halo = Array.from({ length: 4 }, () => { const m = s.ring(0.27, 0.018, 'warn', { cast: false, plain: true }); root.add(m); return m; });
   // Three skins: the first cell, and the two that come out of it. Each is a Cassini oval, which pinches in two by itself.
-  const NU = 40, NV = 40, skins = [0, 1, 2].map((i) => { const g = new T.BufferGeometry(), I = []; for (const side of [0, 1]) for (let a = 0; a < NU; a++) for (let b = 0; b < NV; b++) { const q = (side * (NU + 1) + a) * (NV + 1) + b; I.push(q, q + 1, q + NV + 1, q + 1, q + NV + 2, q + NV + 1); } g.setAttribute('position', new T.BufferAttribute(new Float32Array(2 * (NU + 1) * (NV + 1) * 3), 3)); g.setIndex(I); const m = s.mesh(g, 'teal', { opacity: 0.16, cast: false, receive: false, side: 'double', rough: 0.3 }); m.renderOrder = 6; m.key = ''; if (i) { m.rotation.z = Math.PI / 2; } root.add(m); return m; });
+  const NU = 40, NV = 40, ROUND = Array.from({ length: NV + 1 }, (_, b) => [Math.cos((b / NV) * TAU), Math.sin((b / NV) * TAU)]), skins = [0, 1, 2].map((i) => { const g = new T.BufferGeometry(), I = []; for (const side of [0, 1]) for (let a = 0; a < NU; a++) for (let b = 0; b < NV; b++) { const q = (side * (NU + 1) + a) * (NV + 1) + b; I.push(q, q + 1, q + NV + 1, q + 1, q + NV + 2, q + NV + 1); } g.setAttribute('position', new T.BufferAttribute(new Float32Array(2 * (NU + 1) * (NV + 1) * 3), 3)); g.setIndex(I); const m = s.mesh(g, 'teal', { opacity: 0.16, cast: false, receive: false, side: 'double', rough: 0.3 }); m.renderOrder = 6; m.key = ''; if (i) { m.rotation.z = Math.PI / 2; } root.add(m); return m; });
   const pinch = (m, q, E, M) => { const key = `${q.toFixed(3)}${E.toFixed(2)}`; if (m.key === key) return; m.key = key; const A = m.geometry.attributes.position.array, e = Math.sqrt(1 + q * q), top = q * q >= 0.5 ? 1 / (2 * q) : Math.sqrt(1 - q * q), x0 = q > 1 ? Math.sqrt(q * q - 1) : 0; let i = 0;
-    for (const side of [1, -1]) for (let a = 0; a <= NU; a++) { const x = q > 1 ? x0 + (e - x0) * (0.5 - 0.5 * Math.cos((a / NU) * Math.PI)) : e * Math.sin((a / NU) * Math.PI / 2), r = Math.sqrt(Math.max(0, -(x * x + q * q) + Math.sqrt(4 * q * q * x * x + 1))) * (M / top); for (let b = 0; b <= NV; b++) { const w = (b / NV) * TAU; A[i++] = Math.cos(w) * r; A[i++] = side * x * (E / e); A[i++] = Math.sin(w) * r; } }
+    for (const side of [1, -1]) for (let a = 0; a <= NU; a++) { const x = q > 1 ? x0 + (e - x0) * (0.5 - 0.5 * Math.cos((a / NU) * Math.PI)) : e * Math.sin((a / NU) * Math.PI / 2), r = Math.sqrt(Math.max(0, -(x * x + q * q) + Math.sqrt(4 * q * q * x * x + 1))) * (M / top); for (let b = 0; b <= NV; b++) { A[i++] = ROUND[b][0] * r; A[i++] = side * x * (E / e); A[i++] = ROUND[b][1] * r; } }
     m.geometry.attributes.position.needsUpdate = true; m.geometry.computeVertexNormals(); };
   const nucleus = s.ball(1.62, 'violet', { opacity: 0.1, cast: false, receive: false, at: [0, Y, 0], seg: 48 }); nucleus.material = nucleus.material.clone(); nucleus.renderOrder = 5; root.add(nucleus);
 

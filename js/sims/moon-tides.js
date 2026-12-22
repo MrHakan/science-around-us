@@ -71,7 +71,7 @@ export default {
     const tag = s.label('', () => big.visible && [big.position.x, big.position.y - 1, big.position.z], { side: 'bottom', plain: true });
 
     // ----- the sea, stretched -----
-    const seaGeo = new THREE.SphereGeometry(1, 72, 36), unit = seaGeo.attributes.position.array.slice();
+    const seaGeo = new THREE.SphereGeometry(1, 56, 28), unit = seaGeo.attributes.position.array.slice();
     const sea = s.mesh(seaGeo, 'water', { opacity: 0.42, rough: 0.3 }); s.add(sea);
     if (!s.low) { sea.material = sea.material.clone(); const edge = TSL.float(1).sub(TSL.abs(TSL.dot(TSL.normalView, TSL.positionViewDirection))); sea.material.opacityNode = TSL.mix(0.2, 0.86, edge.pow(1.7)); } // clear in the middle, deeper towards the rim
     const RE = 1.4, LEVEL = 1.63, RISE = 0.24;
@@ -80,7 +80,7 @@ export default {
     const post = s.group(...Array.from({ length: 7 }, (_, i) => s.cyl(0.04, 0.1, i % 2 ? 'white' : 'red', { at: [0, i * 0.1 - 0.34, 0], r: 0, seg: 20, glow: 0.25 })), s.cyl(0.075, 0.025, 'steel', { at: [0, 0.32, 0], seg: 24 }), s.cyl(0.045, 0.07, 'sun', { at: [0, 0.365, 0], glow: 0.9, seg: 20 }), s.cone(0.068, 0.06, 'red', { at: [0, 0.43, 0], glow: 0.25 }));
     const boat = sailboat(s, { l: 0.5 }); boat.trim(0.35); harbour.add(post, boat); post.rotation.z = -Math.PI / 2; boat.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(V(0, 0, 1), V(1, 0, 0), V(0, 1, 0))); // its mast points away from the Earth
     const pulls = [1, 0, -1].map((k) => { const a = s.arrow('orange', { r: 0.045, plain: true }); return { a, k }; });
-    const pullTag = s.label('the Moon’s pull', () => pulls[1].a.visible && [0, 2.15, 0], { side: 'top', plain: true });
+    const pullTag = s.label('the Moon’s pull', () => { const e = ang(p.age), k = -RE * 1.05 - 0.45; return pulls[1].a.visible && [Math.cos(e) * k, 1.95, -Math.sin(e) * k]; }, { side: 'center', plain: true }); // behind the smallest arrow
 
     let phi = 0.9, theta = 0.9, om = 1, clock = 0, log = [], since = 0, ownStep = false;
     const N = 0.72; // orbit, radians per second of model time
@@ -109,7 +109,7 @@ export default {
       const m2 = p.mode, t = m2 === 'tides', turn = m2 === 'turn';
       earth.scale.setScalar(t ? RE : 0.8); luna.scale.setScalar(t ? 0.38 : turn ? 0.62 : 0.36); if (turn) luna.scale.z = 0.72; // stretched towards Earth
       orbit.scale.setScalar(t ? 3.9 / D : 1); sea.visible = harbour.visible = t; for (const x of [earth.clouds, earth.air]) if (x) x.visible = !t; big.visible = halo.visible = !t; flag.visible = dot.visible = turn;
-      lamp.value = turn ? 1 : 0; s.hemi.intensity = turn ? 0.9 : t ? 0.7 : 0.14; beams.visible = !turn; line.visible = !t;
+      lamp.value = turn ? 1 : 0; s.hemi.intensity = turn ? 0.9 : t ? 0.7 : 0.1; s.scene.environmentIntensity = turn || t ? 0.16 : 0.04; beams.visible = !turn; line.visible = !t;
       for (const { a } of pulls) a.visible = t && p.pull; pullTag.show(t && p.pull); if (turn) { log = []; since = 0; }
       draw();
     };

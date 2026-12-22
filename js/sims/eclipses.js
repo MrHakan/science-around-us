@@ -154,7 +154,10 @@ export default {
     const world = globe(s, { r: r3, real: true, light: [1000, 0, 0] }); world.position.x = x3; world.rotation.y = -20 * RAD; lunar.add(world);
     // All sunrises and sunsets at once: the ring of air between day and night, where sunlight just passes through.
     const rim = s.ball(r3 * 1.045, '#ff7a3c', { plain: true, opacity: 0.9, seg: 80 }); rim.position.x = x3; lunar.add(rim); rim.material = rim.material.clone();
-    { const x = TSL.positionGeometry.x.div(r3), edge = TSL.float(1).sub(TSL.abs(TSL.dot(TSL.normalView, TSL.positionViewDirection))); rim.material.colorNode = TSL.mix(TSL.color('#ff4a1c'), TSL.color('#ffb35c'), TSL.smoothstep(-0.12, 0.1, x)); rim.material.opacityNode = TSL.exp(x.add(0.02).div(0.1).pow(2).negate()).mul(TSL.mix(0.6, 1, edge.pow(2))); }
+    { const x = TSL.positionGeometry.x.div(r3), edge = TSL.float(1).sub(TSL.abs(TSL.dot(TSL.normalView, TSL.positionViewDirection))); rim.material.colorNode = TSL.mix(TSL.color('#ff4a1c'), TSL.color('#ffb35c'), TSL.smoothstep(-0.12, 0.1, x)); rim.material.opacityNode = TSL.exp(x.add(0.02).div(0.075).pow(2).negate()).mul(TSL.mix(0.38, 1, edge.pow(2))); }
+    const dawn = s.ball(r3 * 1.075, '#ff7a3c', { plain: true, opacity: 0.9, side: 'back', seg: 90 }); dawn.position.x = x3; lunar.add(dawn); dawn.material = dawn.material.clone(); // the same air as somebody on the Moon sees it: a thin burning ring
+    { const deep = TSL.clamp(TSL.abs(TSL.dot(TSL.normalView, TSL.positionViewDirection)).div(Math.sqrt(1 - 1 / 1.075 ** 2)), 0, 1); dawn.material.colorNode = TSL.mix(TSL.color('#f0301a'), TSL.color('#ffc27a'), TSL.smoothstep(0.35, 1, deep)); dawn.material.opacityNode = deep.pow(1.4); }
+
     const blaze = s.glow('#ff6a2c', 5.4, { opacity: 0.6 }); blaze.position.x = x3 + 1.4; lunar.add(blaze);
     const back = s.ball(1.35, 'sun', { plain: true }); back.position.x = 18; lunar.add(back);
     const cone = veil(r3 * 0.99, 0.67 * r3, 6.2, '#6f8fd8', 0.13); cone.position.x = x3; cone.rotation.z = Math.PI; lunar.add(cone); const veils = [world.air, world.clouds].filter(Boolean);
@@ -176,7 +179,7 @@ export default {
     };
     const shadowed = () => {
       const z = (p.hour * 3680 * r3) / 6371, gap = Math.hypot(z, OFF); small.position.set(xL, OFF, z); place3.value.set(z, OFF); small.rotation.y = Math.PI / 2;
-      const k = p.air ? 1 - 0.85 * p.dust : 0; tint.value.set(0.004 + 0.78 * k, 0.004 + 0.2 * k * k, 0.005 + 0.07 * k * k); rim.visible = p.air; for (const m of veils) m.visible = p.air;
+      const k = p.air ? 1 - 0.85 * p.dust : 0; tint.value.set(0.004 + 0.78 * k, 0.004 + 0.2 * k * k, 0.005 + 0.07 * k * k); rim.visible = p.air; for (const m of veils) m.visible = p.air && !(m === world.air && close());
       const inside = gap < U - rL, touch = gap < U + rL; s.read('a', p.hour === 0 ? 'Middle of the eclipse' : `${hours(p.hour)} the middle`); s.read('b', inside ? 'Deep in Earth’s shadow' : touch ? 'Partly in the shadow' : 'Beside the dark shadow');
       s.read('c', inside ? (p.air ? (p.dust > 0.6 ? 'Total, and very dark' : 'Total, and the Moon is red') : 'Total, and the Moon is black') : touch ? 'Partial' : 'Not yet, or already over'); s.read('d', 'Moonlight ' + (inside ? (p.air ? 'many thousand times weaker' : 'gone') : touch ? 'weaker than usual' : 'nearly normal'));
     };
@@ -190,7 +193,7 @@ export default {
 
     const show = () => {
       const m = p.mode; year.visible = m === 'year'; solar.visible = m === 'solar'; lunar.visible = m === 'lunar'; beams.visible = m !== 'year'; lamp.visible = m === 'year'; cry.show(false);
-      s.key.intensity = m === 'year' ? 0 : 3; s.hemi.intensity = m === 'year' ? 0.35 : 0.2; for (const [a, z] of rays) { const x = m === 'solar' ? 4.1 : 4; a.set([x, 0, z], [x - 1, 0, z]); }
+      s.key.intensity = m === 'year' ? 0 : 3; s.hemi.intensity = m === 'year' ? 0.35 : 0.08; s.scene.environmentIntensity = m === 'year' ? 0.16 : 0.05; for (const [a, z] of rays) { const x = m === 'solar' ? 4.1 : 4; a.set([x, 0, z], [x - 1, 0, z]); }
       all(); if (m === 'year') tally();
     };
     const all = () => (p.mode === 'year' ? yearly() : p.mode === 'solar' ? eclipse() : shadowed());
@@ -205,7 +208,7 @@ export default {
       update(dt) {
         if (p.run) { if (p.mode === 'year') s.set('day', (p.day + dt * (hit ? 1.1 : 4.5)) % 366); else s.set('hour', p.hour > 2.95 ? -3 : p.hour + dt * 0.22); }
         if (p.mode === 'solar') pic.lookAt(s.camera.position);
-        if (p.mode === 'lunar') { big.lookAt(s.camera.position); travel(dt); const c = close(); blaze.visible = p.air && c; small.visible = cone.visible = !c; big.visible = wideShot(); }
+        if (p.mode === 'lunar') { big.lookAt(s.camera.position); travel(dt); const c = close(); blaze.visible = dawn.visible = p.air && c; if (world.air) world.air.visible = p.air && !c; small.visible = cone.visible = !c; big.visible = wideShot(); }
         if ((clock += dt) > 0.12) { clock = 0; s.lab.redraw(); }
       },
       chart(ctx, w, h, c) {

@@ -120,14 +120,14 @@ export default {
 
 /** Swallowed light (curve), light left over (strip) and the colour they make (patch). take, left: functions of nm, 0–1. */
 function spectrum(ctx, w, h, c, { take, left, colour, marks = [], key, ghost, text }) {
-  const wide = w > 520, x = wide ? 74 : 14, W = w - x - (wide ? 132 : 74), top = 16, H = h - 66, A = 250, B = 750, nm = (i, n) => A + ((B - A) * i) / n, curve = (f) => Array.from({ length: 126 }, (_, i) => [nm(i, 125), f(nm(i, 125))]);
+  const wide = w > 520, x = wide ? 74 : 14, W = w - x - (wide ? 132 : 92), top = 16, H = h - 66, A = 250, B = 750, nm = (i, n) => A + ((B - A) * i) / n, curve = (f) => Array.from({ length: 126 }, (_, i) => [nm(i, 125), f(nm(i, 125))]);
   const { mx, my } = plot(ctx, { x, y: top, w: W, h: H, xmin: A, xmax: B, ymin: 0, ymax: 1.12, grid: 2, c, series: [...(ghost ? [{ data: curve(ghost), color: c.muted, width: 1.4, dash: [4, 4] }] : []), { data: curve(take), color: c.ink, width: 2.6 }] });
   for (const [at, name, on] of marks) { ctx.fillStyle = on ? c.accent : c.muted; ctx.beginPath(); ctx.arc(mx(at), my(0), on ? 5 : 3.2, 0, 7); ctx.fill(); label(ctx, name, mx(at), top - 5, { color: on ? c.accent : c.muted, size: 11, align: 'center', weight: on ? 700 : 500 }); }
   // The strip: each wavelength in its own colour, as bright as the share that is left over.
-  const y = top + H + 8, n = 150; for (let i = 0; i < n; i++) { const l = nm(i + 0.5, n), k = clamp(left(l), 0, 1); ctx.globalAlpha = 1; ctx.fillStyle = '#15130f'; ctx.fillRect(x + (W * i) / n, y, W / n + 0.7, 15); if (l < 390) { ctx.globalAlpha = 0.75 * k; ctx.fillStyle = '#b9b4c6'; } else { ctx.globalAlpha = k; ctx.fillStyle = wavelengthToRGB(l); } ctx.fillRect(x + (W * i) / n, y, W / n + 0.7, 15); }
+  const y = top + H + 8, n = 150; ctx.fillStyle = '#15130f'; ctx.fillRect(x, y, W, 15); for (let i = 0; i < n; i++) { const l = nm(i + 0.5, n), a = Math.round(x + (W * i) / n), b = Math.round(x + (W * (i + 1)) / n); ctx.globalAlpha = clamp(left(l), 0, 1) * (l < 390 ? 0.75 : 1); ctx.fillStyle = l < 390 ? '#b9b4c6' : wavelengthToRGB(l); ctx.fillRect(a, y, b - a, 15); }
   ctx.globalAlpha = 1; label(ctx, 'ultraviolet', mx(316), y + 28, { color: c.muted, size: 11, align: 'center' }); for (const l of [400, 500, 600, 700]) label(ctx, `${l}${l === 700 && wide ? ' nm' : ''}`, mx(l), y + 28, { color: c.muted, size: 11, align: 'center' });
   if (wide) { label(ctx, 'swallowed', x - 8, top + 14, { color: c.ink, size: 11, align: 'right' }); label(ctx, 'left over', x - 8, y + 12, { color: c.muted, size: 11, align: 'right' }); if (key) label(ctx, key, x - 8, top - 5, { color: c.muted, size: 11, align: 'right' }); }
-  const q = wide ? 62 : 44, px = w - (wide ? 66 : 32) - q / 2, py = top + 4; ctx.fillStyle = `rgb(${colour.map((v) => Math.round(255 * (v <= 0.0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - 0.055))).join(',')})`; ctx.beginPath(); ctx.roundRect(px, py, q, q * 0.8, 6); ctx.fill(); ctx.strokeStyle = c.rule; ctx.lineWidth = 1; ctx.stroke();
+  const q = wide ? 62 : 44, px = w - (wide ? 66 : 42) - q / 2, py = top + 4; ctx.fillStyle = `rgb(${colour.map((v) => Math.round(255 * (v <= 0.0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - 0.055))).join(',')})`; ctx.beginPath(); ctx.roundRect(px, py, q, q * 0.8, 6); ctx.fill(); ctx.strokeStyle = c.rule; ctx.lineWidth = 1; ctx.stroke();
   label(ctx, text || named(colour), px + q / 2, py + q * 0.8 + 16, { color: c.ink, size: wide ? 12 : 11, align: 'center' });
 }
 
@@ -236,7 +236,7 @@ function carrotScene(s) {
           if (o.u < hit) { y = lerp(YM + 2.5, YM, o.u / hit); dir.set(0, 1, 0); }
           else if (o.stop) { if (o.u < hit + 0.03) { if (Math.abs(o.x) < 0.75) { if (pulse < 0.5) last = [x, YM + 0.05, 0.1]; pulse = 1; } } size = 1 - seg(o.u, hit, hit + 0.06); y = YM; dir.set(0, 1, 0); }
           else if (o.u < floor) { y = lerp(YM, yb, (o.u - hit) / (floor - hit)); z = lerp(o.z, 0.3, seg(o.u, hit, floor)); dir.set(0, 1, 0); }
-          else { const w = (o.u - floor) / (1 - floor); y = yb + w * 1.5; z = 0.35 + w * 1.6; dir.set(o.way * 0.7, 1.5, 1.2).normalize(); size = 1 - seg(w, 0.55, 1); if (nm > 560 && i === 0) out = [x + o.way * w * 0.7, y, z]; }
+          else { const w = (o.u - floor) / (1 - floor); y = yb + w * 1.5; z = 0.35 + w * 1.6; dir.set(o.way * 0.7, 1.5, 1.2).normalize(); size = 1 - seg(w, 0.55, 1); if (nm > 560 && w > 0.1 && w < 0.7 && Math.abs(x) < 1.3) out = [x + o.way * w * 0.7, y, z]; }
           v.set(o.u > floor ? x + o.way * ((o.u - floor) / (1 - floor)) * 0.7 : x, y, z); q.setFromUnitVectors(up, dir); m.turn(i, v.x, v.y, v.z, Math.max(0.0001, size), q);
         }); m.done();
       }
@@ -340,7 +340,7 @@ function vatScene(s) {
         if (!p.agent) { const row = i % 5, col = i < 5 ? 0 : 1; x = -0.35 + col * 0.95 + 0.04 * Math.sin(t * 2 + i) + 0.12 * Math.sin(t * 0.6); yy = 0.25 + row * 0.17 + 0.05 * Math.sin(t * 0.8); a = col ? 0.5 : -0.5; o.ox = 1; }
         else if (isDock) { x = lerp(fx, o.dock[0], k); yy = lerp(1.3 + 0.2 * (i % 2), o.dock[1], k); a = lerp(Math.sin(fa), o.dock[2], k); on1 = old ? 1 : inVat || k > 0.9 ? 1 : 0; const mine = old ? 1 : clamp(ox * (have - was + 1.2) - (i - was), 0, 1); o.ox = sm(mine); }
         else { x = fx; yy = fy; a = fa; o.ox = 0; on1 = inVat && i >= 7 ? 1 : 0; }
-        on1 *= seg(L - 0.52 - Math.hypot(x, yy) * 0.98, -0.1, 0.12); o.size = (o.size ?? 0) + (on1 - (o.size ?? 0)) * Math.min(1, dt * 5 + (dt ? 0 : 1)); o.x = x; o.y = yy; const z = 0.3 + 0.05 * (i % 4), c = Math.cos(a), n1 = Math.sin(a), flat = p.agent ? 1 : 0.34, at = (q) => { const ux = A[q][1] * S, uy = A[q][2] * S * flat; return a3.set(x + ux * c - uy * n1, yy + ux * n1 + uy * c, z + (p.agent ? 0 : A[q][2] * S * 0.5)); };
+        on1 *= seg(L - 0.52 - Math.hypot(x, yy) * 0.98, -0.1, 0.12); o.size = (o.size ?? 0) + (on1 - (o.size ?? 0)) * Math.min(1, dt * 5 + (dt ? 0 : 1)); o.x = x; o.y = yy; const z = 0.3 + 0.05 * (i % 4), c = Math.cos(a), n1 = Math.sin(a), flat = p.agent ? 1 : 0.34, at = (q) => { const ux = A[q][1] * S * o.size, uy = A[q][2] * S * flat * o.size; return a3.set(x + ux * c - uy * n1, yy + ux * n1 + uy * c, z + (p.agent ? 0 : A[q][2] * S * 0.5)); };
         tone.lerpColors(yellow, blue, o.ox); const v = o.size;
         A.forEach(([el], q2) => { const w = i * A.length + q2, u = at(q2); atoms.at(w, u.x, u.y, u.z, v < 0.02 ? 0.0001 : v * (el === 'C' ? 0.058 : 0.068)).tint(w, el === 'O' ? red : el === 'N' ? viol : tone); });
         B.forEach(([f, g], q2) => { const w = i * B.length + q2; b3.copy(at(f)); at(g); d3.subVectors(a3, b3); const len = d3.length(); b3.addScaledVector(d3, 0.5); rods.turn(w, b3.x, b3.y, b3.z, v < 0.02 ? 0.0001 : [0.024 * v, len, 0.024 * v], turn.setFromUnitVectors(up, d3.normalize())).tint(w, tone); });

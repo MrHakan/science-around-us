@@ -212,7 +212,7 @@ function molecules(s) {
 function size(s) {
   const { p, THREE } = s, root = s.add(s.group()), L = 5.2; root.visible = false;
   const line = s.rope(150, 'accent', { r: 0.07 }); root.add(line.bodies.mesh, line.joints.mesh); line.joints.mesh.material = line.bodies.mesh.material = line.bodies.mesh.material.clone(); line.bodies.mesh.material.color.set('#ffffff');
-  const mark = s.group(s.cyl(0.025, L, 'ink', { rot: [0, 0, Math.PI / 2], cast: false }), s.box(0.03, 0.34, 0.03, 'ink', { at: [-L / 2, 0, 0], cast: false }), s.box(0.03, 0.34, 0.03, 'ink', { at: [L / 2, 0, 0], cast: false })); mark.position.set(0, 2.75, 0); root.add(mark); for (const m of [line.bodies.mesh, line.joints.mesh, ...mark.children]) { if (m.parent === mark) m.material = m.material.clone(); m.material.depthTest = false; m.renderOrder = 5; } // the wave stays in sight in front of big things
+  const mark = s.group(s.cyl(0.025, L, 'ink', { rot: [0, 0, Math.PI / 2], cast: false }), s.box(0.03, 0.34, 0.03, 'ink', { at: [-L / 2, 0, 0], cast: false }), s.box(0.03, 0.34, 0.03, 'ink', { at: [L / 2, 0, 0], cast: false })); mark.position.set(0, 2.75, 0); root.add(mark); for (const m of [line.bodies.mesh, line.joints.mesh, ...mark.children]) { if (m.parent === mark) m.material = m.material.clone(); m.material.depthTest = false; m.renderOrder = 5; } line.joints.mesh.visible = false; // the wave stays in sight in front of big things
   const DEPTH = -1.85, holder = (len, obj, name) => { const g = s.group(obj); g.position.y = DEPTH; root.add(g); return { len, g, name }; };
   const fit = (o, l, y = 0) => { o.scale.multiplyScalar(1 / l); o.position.y = y; return s.group(o); };
   // An ant in side view: three bodies, a bent feeler, six jointed legs.

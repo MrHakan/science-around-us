@@ -62,7 +62,7 @@ export default {
 function trial(s) {
   const { p } = s, root = s.add(s.group()), { THREE } = s, MAX = 200, W = 3.5;
   // Small figures in pyjamas and rolling hospital beds, each drawn many times. A figure stands on its feet at the origin, 0.53 high.
-  const clay = (list) => s.sculpt(list, 'white', { cell: 0.014, melt: 0.03 }).geometry, both = (fn) => [1, -1].flatMap(fn);
+  const clay = (list) => s.sculpt(list, 'white', { cell: 0.017, melt: 0.03 }).geometry, both = (fn) => [1, -1].flatMap(fn);
   const cloth = clay([{ limb: [[0, 0.24, 0], [0, 0.37, 0]], r: [0.062, 0.066], flat: [1.15, 1, 0.85] }, ...both((k) => [{ limb: [[k * 0.034, 0.23, 0], [k * 0.04, 0.045, 0]], r: [0.04, 0.032] }, { limb: [[k * 0.082, 0.372, 0], [k * 0.105, 0.24, 0.012]], r: [0.028, 0.023], melt: 0.02 }])]);
   const flesh = clay([{ ball: [0, 0.462, 0], r: [0.058, 0.066, 0.06] }, { limb: [[0, 0.39, 0], [0, 0.42, 0]], r: 0.026 }, { ball: [0, 0.455, 0.06], r: 0.011, melt: 0.01 }, ...both((k) => [{ ball: [k * 0.108, 0.218, 0.016], r: [0.019, 0.026, 0.021] }, { ball: [k * 0.041, 0.016, 0.018], r: [0.028, 0.018, 0.046] }])]);
   const mop = clay([{ ball: [0, 0.482, -0.012], r: [0.064, 0.06, 0.063] }, { ball: [0, 0.445, 0.05], r: [0.056, 0.05, 0.05], cut: true, melt: 0.01 }]);
@@ -98,6 +98,7 @@ function trial(s) {
     });
     rate = [0, 1].map((g) => who.filter((w) => w.g === g && w.ok).length / n);
     T = 0; grown = [0, 0];
+    for (const m of [bodies, heads, hair, mattress, pillow, tiles, pills]) m.show(2 * n); ends.show(4 * n); wheels.show(8 * n);
   }
   s.anchor('someone', () => root.visible && who[0] && first() && [first().x, 0.35 * k, first().z + 0.2 * k]);
   const first = () => { const d = (w) => Math.hypot(w.x + 2.2, w.z - 1.3); return who.filter((w) => w.g === 0 && w.ok).sort((a, b) => d(a) - d(b))[0] || who[0]; };

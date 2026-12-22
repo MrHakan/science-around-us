@@ -67,7 +67,7 @@ export default {
         scare() { s.set('mode', 'fright'); scenes.fright.scare(); }, calm() { s.set('mode', 'fright'); scenes.fright.start(); }, years() { s.set('mode', 'grow'); s.set('age', 6); scenes.grow.play(); },
         reset() { for (const [k, v] of Object.entries({ fear: 80, block: false, mail: 'adrenaline', age: 10, who: 'girl', sex: true })) s.set(k, v); scenes[p.mode].start?.(); },
       },
-      update(dt, t) { scenes[p.mode].update(Math.min(dt, 0.05), t); },
+      update(dt, t) { scenes[p.mode].update(Math.min(dt, 0.16), t); },
       chart(ctx, w, h, c) { scenes[p.mode].chart(ctx, w, h, c); },
     };
   },
@@ -106,7 +106,7 @@ function fright(s) {
     scare() { this.start(); on = true; jump = 0; },
     update(dt, t) {
       const T = dt * 12; jump += dt; if (on) time += T; const f = p.fear / 100, t0 = time; // one second here is twelve real ones
-      nerves = on ? f * Math.exp(-Math.max(0, t0 - 25) / 35) : 0; const give = on ? 0.011 * f * smooth(t0, 3, 12) * (1 - smooth(t0, 60, 150)) : 0; A += (give - (A - 0.06) * (Math.LN2 / 120)) * T; cort += ((on ? 0.62 * f * smooth(t0, 240, 1100) : 0) + 0.12 - cort) * T * 0.0025;
+      nerves = on ? f * Math.exp(-Math.max(0, t0 - 25) / 35) : 0; const give = on ? 0.011 * f * smooth(t0, 3, 12) * (1 - smooth(t0, 60, 150)) : 0; A += (give - (A - 0.06) * (Math.LN2 / 120)) * T; cort += ((on ? 0.75 * f * smooth(t0, 150, 800) : 0) + 0.12 - cort) * T * 0.004;
       const act = 1 - Math.exp(-(nerves * 0.9 + (A - 0.06) * 1.7)), hAct = p.block ? act * 0.12 : act; hr += (68 + 72 * hAct - hr) * Math.min(1, T / 9); sug += ((5 + 2.1 * (1 - Math.exp(-(A - 0.06) * 2))) - sug) * Math.min(1, T / 60);
       beat += (hr / 60) * dt; const b = beat % 1, sq = Math.exp(-(((b - 0.12) / 0.07) ** 2)) * (0.07 + 0.07 * hAct); heart.scale.setScalar(1 + 0.05 * hAct - sq); pup += (act - pup) * Math.min(1, dt * 3); wideM += (act - wideM) * Math.min(1, dt * 2); wideG += (act - wideG) * Math.min(1, dt * 2);
       pupil.scale.setScalar(lerp(0.13, 0.32, pup)); for (const [w, r] of [[musc, lerp(0.3, 0.52, wideM)], [gut, lerp(0.46, 0.2, wideG)]]) { w.wall.scale.set(r, r, 0.6); w.blood.scale.setScalar(r); for (let i = 0; i < 9; i++) { const a = i * 2.4, q = Math.sqrt((i + 0.4) / 9) * r * 0.75; if (i / 9 > (r / 0.52) ** 2 * 1.05) { w.cells.hide(i); continue; } w.cells.turn(i, Math.cos(a + t * 0.4) * q, Math.sin(a + t * 0.4) * q, 0.02, 1, q0.setFromEuler(e0.set(1.3 + 0.3 * Math.sin(i), 0, i))); } w.cells.done(); }

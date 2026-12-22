@@ -1,8 +1,7 @@
 // The Solar System, three scenes: the planets with their real periods and tilts (distances squeezed by a
 // square root), a spinning cloud of grains that collides itself flat and grows planets, and one jump on four worlds.
 import { fmt, clamp } from '../kit.js';
-import { person, planet, starfield, sun } from '../sim/props.js';
-import { PLANETS as REAL } from '../sim/props.js';
+import { PLANETS as REAL, person, planet, starfield, sun } from '../sim/props.js';
 
 const RAD = Math.PI / 180, TAU = Math.PI * 2;
 // name, distance (Earth = 1), period (years), longitude in 2000, tilt of the path, node, drawn radius, colour
@@ -124,16 +123,19 @@ export default {
       if (!born && p.bump && thick < 0.07 && alive > 60 && age > 5) { born = true; const r = P.filter((g) => g.on).map((g) => Math.hypot(g.x, g.z)).sort((a, b) => a - b); kids.forEach((c, i) => { c.r = Math.max(r[Math.floor(r.length * [0.08, 0.28, 0.5, 0.72, 0.93][i])], 0.5 + i * 0.16); c.a = i * 2.4; c.b.visible = true; }); }
       if (born) for (const c of kids) { c.a += (Math.sqrt(GM / c.r) / c.r) * dt; c.b.position.set(c.r * Math.cos(c.a), 0, -c.r * Math.sin(c.a)); c.b.scale.setScalar(0.035 + 0.024 * Math.cbrt(c.m)); }
     };
-    const paintCloud = () => { P.forEach((g, i) => { if (!g.on) { grains.hide(i); gas.hide(i); return; } const against = g.vx * g.z - g.vz * g.x > 0 ? 0 : 1; grains.at(i, g.x, g.y, g.z, 1).tint(i, against ? '#6aa5e2' : '#f0a24a'); gas.put(i, g.x, g.y, g.z, 0.62, ...HUE[against], 0.085); }); grains.done(); gas.done(); heart.scale.setScalar(0.4 + 0.6 * Math.cbrt(total / N)); };
+    const paintCloud = () => { const wide = 0.4 + 0.85 * Math.min(1, thick * 1.4); P.forEach((g, i) => { if (!g.on) { grains.hide(i); gas.hide(i); return; } const against = g.vx * g.z - g.vz * g.x > 0 ? 0 : 1; grains.at(i, g.x, g.y, g.z, 1).tint(i, against ? '#6aa5e2' : '#f0a24a'); const h = HUE[against]; gas.put(i, g.x, g.y, g.z, wide, h[0], h[1], h[2], 0.05); }); grains.done(); gas.done(); heart.scale.setScalar(0.4 + 0.6 * Math.cbrt(total / N)); };
 
     // ----- 3. the same jump on four worlds -----
     const field = s.add(s.group()); const men = WORLDS.map(([name, g, lon, back], i) => {
       const x = -3.3 + i * 2.2, root = s.group(); root.position.x = x; field.add(root); const globe = planet(s, name.toLowerCase(), { r: BALL }), tip = s.group(globe); if (name !== 'Moon') globe.rotation.y = -Math.PI / 2 - lon * RAD; tip.rotation.x = -back * RAD; tip.position.y = -BALL * (REAL[name.toLowerCase()].flat || 1); root.add(tip); // each stands on a small globe of the world
       const rule = s.group(s.cyl(0.02, 0.4, 'steel', { at: [0, -0.2, 0], seg: 16 })); for (let k = 0; k < 7; k++) rule.add(s.cyl(0.028, 0.5 * M, k % 2 ? 'white' : 'red', { at: [0, (k + 0.5) * 0.5 * M, 0], r: 0, seg: 20, glow: 0.12 })); rule.position.set(-0.6, 0, -0.1); root.add(rule); // a surveyor’s rod: each band is half a metre
-      const man = person(s, { h: 1.75 * M, shirt: ['violet', 'orange', 'physics', 'teal'][i] }); root.add(man); const pack = backpack(s); man.joints.body.add(pack);
+      const man = person(s, { h: 1.75 * M, sleeves: 'long', shirt: ['violet', 'orange', 'physics', 'teal'][i] }); root.add(man); const pack = backpack(s); man.joints.body.add(pack);
+      // Cloth and hands turn white with the space suit.
+      const cloth = ['shirt', 'trousers', 'skin'].map((k) => { const m = man.looks[k], own = m.clone(), parts = []; own.colorNode = m.colorNode; own.normalNode = m.normalNode; own.roughnessNode = m.roughnessNode; man.traverse((o) => { if (o.isMesh && o.material === m && (k !== 'skin' || !o.isSkinnedMesh)) parts.push(o); }); for (const o of parts) o.material = own; return [own, own.color.clone()]; });
+      const dress = (suit) => { for (const [m, c] of cloth) m.color.set(suit ? '#e6e8ec' : c); pack.visible = suit; };
       const mark = s.box(0.95, 0.025, 0.03, 'sun', { plain: true }); mark.position.set(0, 0, -0.12); root.add(mark);
-      const tag = s.label('', () => field.visible && [x, -1.42, BALL * 0.6], { side: 'bottom', plain: true }), top = s.label('', () => field.visible && [x + 0.42, mark.position.y, 0], { side: 'right', tone: 'warn' });
-      return { name, g, man, pack, mark, tag, top, best: 0 };
+      const tag = s.label('', () => field.visible && [x, -0.86, BALL], { side: 'center', plain: true }), top = s.label('', () => field.visible && [x + 0.42, mark.position.y, 0], { side: 'right', tone: 'warn' });
+      return { name, g, man, dress, mark, tag, top, best: 0 };
     });
     let tick = 9, again = false; // seconds since the crouch began; keep jumping?
     const speed = () => Math.sqrt((2 * 9.81 * (p.lift / 100) * BODY) / (BODY + p.suit)); // the legs always give the same energy
@@ -144,7 +146,7 @@ export default {
       pose(m, t < 0 ? Math.sin(clamp(tick / PUSH, 0, 1) * Math.PI) * 0.9 : fly ? 0.12 : 0.7 * Math.max(0, 1 - Math.abs(t - T - 0.18) / 0.25)); m.man.joints.lArm.rotation.x = m.man.joints.rArm.rotation.x = fly ? -2.4 * Math.min(1, t * 6) * Math.min(1, (T - t) * 6) : 0;
       m.mark.position.y = m.best * M; m.mark.visible = m.best > 0.02; m.top.set(`${fmt(m.best, m.best < 1 ? 2 : 1)} m`); m.top.show(m.best > 0.02);
     });
-    const weigh = () => { men.forEach((m) => { m.best = 0; m.tag.set(`${m.name}<br>${fmt((BODY + p.suit) * (m.g / 9.81), 0)} kg`); m.pack.visible = p.suit > 0; }); jumpAt(); };
+    const weigh = () => { men.forEach((m) => { m.best = 0; m.tag.set(`${m.name}<br>${fmt((BODY + p.suit) * (m.g / 9.81), 0)} kg`); m.dress(p.suit > 0); }); jumpAt(); };
 
     const on = (g, f) => () => g.visible && f(), front = (i) => on(field, () => [men[i].man.getWorldPosition(V()).x + 0.1, men[i].man.position.y + 0.95 * M, 0.15]);
     s.anchor('order', on(now, () => orbs[2].g.position)); s.anchor('edge', on(now, () => orbs[7].g.position)); s.anchor('jupiter', on(now, () => orbs[4].g.position)); s.anchor('comet', on(now, () => p.comet && comet.position)); s.anchor('star', on(now, () => [0, 0.2, 0]));
