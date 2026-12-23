@@ -229,12 +229,12 @@ function evening(s) {
   const wires = take(s.many('ball', NX * 4, 'violet', { r: 0.062 })); for (let i = 0; i < NX; i++) take(s.loft([{ at: [XS[i] - 0.05, FLOOR - 1.5, ROWS[0] + 0.12], r: 0.05 }, { at: [XS[i], FLOOR - 1.72, ROWS[0] + 0.5], r: 0.055 }, { at: [XS[i] * 0.9, FLOOR - 1.95, ROWS[0] + 1.0], r: 0.055 }], 'nerve', { steps: 3, seg: 9, rough: 0.5 }));
   const sparks = take(s.many('ball', 22, 'hot', { r: 0.06, cast: false }));
   s.label('sensing cells', () => root.visible && [-3.75, FLOOR + 0.2, ROWS[0]], { side: 'left', plain: true }); s.label('helpers', () => root.visible && [-3.7, FLOOR + 0.55, -1.0], { side: 'left', plain: true });
-  let dead = 0, tired = 0, lost = 0, playing = 0, left = 0, clock = 0, goal = harm(65, 3, 1), done = 1; const q0 = new THREE.Quaternion(), e0 = new THREE.Euler(), deadSpot = { at: null };
+  let dead = 0, tired = 0, lost = 0, playing = 0, left = 0, clock = 0, goal = harm(65, 3, 1), done = 1, rested = false; const q0 = new THREE.Quaternion(), e0 = new THREE.Euler(), deadSpot = { at: null };
   const loud = () => p.level - (p.plugs ? 20 : 0);
   s.anchor('cilia', () => root.visible && [XS[7], FLOOR + 0.62, ROWS[0]]); s.anchor('dead', () => root.visible && deadSpot.at); s.anchor('contacts', () => root.visible && [XS[6], FLOOR - 1.34, ROWS[0] + 0.2]); 
   return {
-    root, start() { dead = tired = lost = 0; done = 0; playing = 0; left = 0; goal = harm(loud(), p.hours, p.nights); }, change() { goal = harm(loud(), p.hours, p.nights); if (root.visible) { done = 0; left = 0; playing = 0; dead = tired = lost = 0; } },
-    party() { dead = tired = lost = 0; done = 0; playing = 7; }, rest() { if (!done) { dead = goal.cells; lost = goal.nerves; tired = goal.tired; } left = 4; playing = 0; done = 1; },
+    root, start() { rested = false; dead = tired = lost = 0; done = 0; playing = 0; left = 0; goal = harm(loud(), p.hours, p.nights); }, change() { rested = false; goal = harm(loud(), p.hours, p.nights); if (root.visible) { done = 0; left = 0; playing = 0; dead = tired = lost = 0; } },
+    party() { rested = false; dead = tired = lost = 0; done = 0; playing = 7; }, rest() { rested = true; if (!done) { dead = goal.cells; lost = goal.nerves; tired = goal.tired; } left = 4; playing = 0; done = 1; },
     update(dt, t) {
       if (playing > 0) { playing -= dt; done = clamp(1 - playing / 7, 0, 1); dead = goal.cells * done ** 1.5; lost = goal.nerves * done; tired = goal.tired * smooth(done, 0, 0.7); } if (left > 0) { left -= dt; tired *= Math.exp(-dt * 1.4); }
       const L = loud(), on = playing > 0 || (done === 0 && playing === 0 && left <= 0) ? 1 : 0, power = clamp((L - 30) / 90, 0, 1.1), a = on * 0.42 * power ** 1.6; deadSpot.at = null;
@@ -247,7 +247,7 @@ function evening(s) {
       for (let i = 0; i < NX; i++) for (let k = 0; k < 4; k++) { const n = i * 4 + k; if (nerveRank[n] < lost || dead > rank[i] * 0.98 + 0.02) wires.hide(n); else wires.at(n, XS[i] + (k - 1.5) * 0.09, FLOOR - 1.36 + 0.05 * Math.abs(k - 1.5), ROWS[0] + 0.13); } wires.done();
       const live = Math.round(clamp(power, 0.05, 1) * 21 * (1 - lost) * on); for (let i = 0; i < 22; i++) { if (i >= live) { sparks.hide(i); continue; } const u = (t * 0.9 + i * 0.382) % 1, x = XS[(i * 5) % NX]; sparks.at(i, x * (1 - 0.1 * u), FLOOR - 1.5 - 0.45 * u, ROWS[0] + 0.2 + 0.85 * u); } sparks.done();
       if ((clock += dt) < 0.12) return; clock = 0; const safe = goal.safe, time = safe > 24 ? 'all day' : safe >= 1 ? `${fmt(safe, safe < 3 ? 1 : 0)} hours` : safe * 60 >= 1 ? `${fmt(safe * 60)} minutes` : `${fmt(safe * 3600)} seconds`;
-      s.read('a', `${fmt(L)} dB at the ear, ${named(LOUD, L)}`); s.read('b', `Safe for ${time} a day; you stay ${fmt(p.hours, 1)} hours`); s.read('c', `${fmt((1 - dead) * N)} of ${N} hair cells alive, ${fmt((1 - lost) * 100)} % of the nerve contacts`); s.read('d', done === 0 && !playing ? 'Press “Start the evening”' : dead > 0.02 ? 'What is gone does not grow back' : tired > 0.15 ? 'Everything sounds dull: the tufts are limp' : lost > 0.04 ? 'You hear as before, but nerve contacts are missing' : 'No lasting harm');
+      s.read('a', rested ? 'Two days of quiet later' : `${fmt(L)} dB at the ear, ${named(LOUD, L)}`); s.read('b', `Safe ${time === 'all day' ? time : `for ${time} a day`}; you stay ${fmt(p.hours, 1)} hours`); s.read('c', `${fmt((1 - dead) * N)} of ${N} hair cells alive, ${fmt((1 - lost) * 100)} % of the nerve contacts`); s.read('d', done === 0 && !playing ? 'Press “Start the evening”' : dead > 0.02 ? 'What is gone does not grow back' : tired > 0.15 ? 'Everything sounds dull: the tufts are limp' : lost > 0.04 ? 'You hear as before, but nerve contacts are missing' : 'No lasting harm');
     },
     chart(ctx, w, h, c) {
       // A hearing test: the softest tone that is still heard, and how the damage shifts it. Worst near 4,000 Hz.

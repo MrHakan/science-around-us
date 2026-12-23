@@ -120,8 +120,8 @@ export default {
     },
   ],
   sources: [
-    { title: 'OpenStax Biology 2e, ch. 18 — Evolution and the Origin of Species', url: 'https://openstax.org/books/biology-2e/pages/18-introduction' },
-    { title: 'OpenStax Biology 2e, ch. 19 — The Evolution of Populations', url: 'https://openstax.org/books/biology-2e/pages/19-introduction' },
-    { title: 'OpenStax Biology 2e, ch. 22 — Prokaryotes: Bacteria and Archaea', url: 'https://openstax.org/books/biology-2e/pages/22-introduction' },
+    { title: 'Biology 2e, section 18.1: Understanding Evolution', by: 'OpenStax', url: 'https://openstax.org/books/biology-2e/pages/18-1-understanding-evolution' },
+    { title: 'Biology 2e, section 19.3: Adaptive Evolution', by: 'OpenStax', url: 'https://openstax.org/books/biology-2e/pages/19-3-adaptive-evolution' },
+    { title: 'Biology 2e, section 22.4: Bacterial Diseases in Humans', by: 'OpenStax', url: 'https://openstax.org/books/biology-2e/pages/22-4-bacterial-diseases-in-humans' },
   ],
 };

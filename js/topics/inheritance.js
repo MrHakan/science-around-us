@@ -126,8 +126,8 @@ export default {
     },
   ],
   sources: [
-    { title: 'OpenStax Biology 2e, ch. 12 — Mendel’s Experiments and Heredity', url: 'https://openstax.org/books/biology-2e/pages/12-introduction' },
-    { title: 'OpenStax Biology 2e, ch. 10 — Cell Reproduction', url: 'https://openstax.org/books/biology-2e/pages/10-introduction' },
-    { title: 'OpenStax Biology 2e, ch. 14 — DNA Structure and Function', url: 'https://openstax.org/books/biology-2e/pages/14-introduction' },
+    { title: 'Biology 2e, section 12.3: Laws of Inheritance', by: 'OpenStax', url: 'https://openstax.org/books/biology-2e/pages/12-3-laws-of-inheritance' },
+    { title: 'Biology 2e, section 11.1: The Process of Meiosis', by: 'OpenStax', url: 'https://openstax.org/books/biology-2e/pages/11-1-the-process-of-meiosis' },
+    { title: 'Biology 2e, section 14.2: DNA Structure and Sequencing', by: 'OpenStax', url: 'https://openstax.org/books/biology-2e/pages/14-2-dna-structure-and-sequencing' },
   ],
 };

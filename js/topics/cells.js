@@ -111,10 +111,10 @@ export default {
     },
   ],
   sources: [
-    { title: 'OpenStax Biology 2e, ch. 4 — Cell Structure', url: 'https://openstax.org/books/biology-2e/pages/4-introduction' },
-    { title: 'OpenStax Biology 2e, ch. 22 — Prokaryotes: Bacteria and Archaea', url: 'https://openstax.org/books/biology-2e/pages/22-introduction' },
+    { title: 'Biology 2e, section 4.3: Eukaryotic Cells', by: 'OpenStax', url: 'https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells' },
+    { title: 'Biology 2e, section 22.2: Structure of Prokaryotes: Bacteria and Archaea', by: 'OpenStax', url: 'https://openstax.org/books/biology-2e/pages/22-2-structure-of-prokaryotes-bacteria-and-archaea' },
     { title: 'Revised Estimates for the Number of Human and Bacteria Cells in the Body', by: 'R. Sender, S. Fuchs, R. Milo', year: 2016, url: 'https://doi.org/10.1371/journal.pbio.1002533' },
-    { title: 'OpenStax Biology 2e, ch. 5 — Structure and Function of Plasma Membranes', url: 'https://openstax.org/books/biology-2e/pages/5-introduction' },
+    { title: 'Biology 2e, section 5.1: Components and Structure', by: 'OpenStax', url: 'https://openstax.org/books/biology-2e/pages/5-1-components-and-structure' },
     { title: 'Will the real Robert Hooke please stand up?', by: 'W. S. Peters', year: 2024, url: 'https://doi.org/10.1093/plcell/koae244' },
   ],
 };

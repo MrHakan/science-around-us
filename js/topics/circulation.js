@@ -114,8 +114,8 @@ export default {
     },
   ],
   sources: [
-    { title: 'OpenStax Biology 2e, ch. 40 — The Circulatory System', url: 'https://openstax.org/books/biology-2e/pages/40-introduction' },
-    { title: 'OpenStax Biology 2e, ch. 39 — The Respiratory System', url: 'https://openstax.org/books/biology-2e/pages/39-introduction' },
+    { title: 'Biology 2e, section 40.3: Mammalian Heart and Blood Vessels', by: 'OpenStax', url: 'https://openstax.org/books/biology-2e/pages/40-3-mammalian-heart-and-blood-vessels' },
+    { title: 'Biology 2e, section 39.2: Gas Exchange across Respiratory Surfaces', by: 'OpenStax', url: 'https://openstax.org/books/biology-2e/pages/39-2-gas-exchange-across-respiratory-surfaces' },
     { title: 'NHLBI — How the Heart Works', url: 'https://www.nhlbi.nih.gov/health/heart' },
     { title: 'What makes a good lung?', by: 'E. R. Weibel', year: 2009, url: 'https://doi.org/10.4414/smw.2009.12270' },
     { title: 'Anatomy and Physiology 2e, section 22.6: Modifications in Respiratory Functions', by: 'OpenStax', year: 2022, url: 'https://openstax.org/books/anatomy-and-physiology-2e/pages/22-6-modifications-in-respiratory-functions' },

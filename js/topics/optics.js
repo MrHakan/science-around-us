@@ -119,8 +119,8 @@ export default {
     },
   ],
   sources: [
-    { title: 'OpenStax University Physics Vol. 3, ch. 1 — The Nature of Light', url: 'https://openstax.org/books/university-physics-volume-3/pages/1-introduction' },
-    { title: 'OpenStax University Physics Vol. 3, ch. 2 — Geometric Optics and Image Formation', url: 'https://openstax.org/books/university-physics-volume-3/pages/2-introduction' },
+    { title: 'University Physics Volume 3, section 1.3: Refraction', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-3/pages/1-3-refraction' },
+    { title: 'University Physics Volume 3, section 2.4: Thin Lenses', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-3/pages/2-4-thin-lenses' },
     { title: 'National Eye Institute — How the Eyes Work', url: 'https://www.nei.nih.gov/learn-about-eye-health/healthy-vision/how-eyes-work' },
   ],
 };

@@ -113,7 +113,7 @@ export default {
     },
   ],
   sources: [
-    { title: 'OpenStax University Physics Vol. 1, ch. 13 — Gravitation', url: 'https://openstax.org/books/university-physics-volume-1/pages/13-introduction' },
+    { title: 'University Physics Volume 1, section 13.1: Newton’s Law of Universal Gravitation', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-1/pages/13-1-newtons-law-of-universal-gravitation' },
     { title: 'University Physics Volume 1, section 13.6: Tidal Forces', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-1/pages/13-6-tidal-forces' },
     { title: 'University Physics Volume 1, section 13.4: Satellite Orbits and Energy', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-1/pages/13-4-satellite-orbits-and-energy' },
   ],

@@ -113,8 +113,7 @@ export default {
     },
   ],
   sources: [
-    { title: 'OpenStax Biology 2e, ch. 20 — Phylogenies and the History of Life', url: 'https://openstax.org/books/biology-2e/pages/20-introduction' },
-    { title: 'OpenStax Biology 2e, 20.2 — Determining Evolutionary Relationships', url: 'https://openstax.org/books/biology-2e/pages/20-2-determining-evolutionary-relationships' },
+        { title: 'OpenStax Biology 2e, 20.2 — Determining Evolutionary Relationships', url: 'https://openstax.org/books/biology-2e/pages/20-2-determining-evolutionary-relationships' },
     { title: 'OneZoom Tree of Life Explorer', url: 'https://www.onezoom.org/' },
   ],
 };

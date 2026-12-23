@@ -73,7 +73,7 @@ export default {
     'Choose “Blood sugar” and press “Eat a meal”. Sugar climbs past 7, violet insulin follows, and within two hours the level is back near 5.',
     'Set “Body” to “Type 2 diabetes” and eat again. The peak is about twice as high and comes down much more slowly.',
     'Set “Body” to “Type 1 diabetes” and eat. The doors stay almost shut. Then press “Inject insulin” and watch them open.',
-    'Choose “Body heat” and press “Step into the cold”. The vessels under the skin narrow first, then the muscles begin to shiver.',
+    'Choose “Body heat” and press “Step into the cold”. The vessels under the skin narrow, and the muscles begin to shiver.',
     'Switch off “Muscles may shiver” at 0 °C and watch the core thermometer sink. Then put on the “Winter coat”.',
   ],
   predict: {
@@ -120,7 +120,7 @@ export default {
     },
   ],
   sources: [
-    { title: 'OpenStax Biology 2e, ch. 33 — The Animal Body: Basic Form and Function', url: 'https://openstax.org/books/biology-2e/pages/33-introduction' },
-    { title: 'OpenStax Biology 2e, ch. 41 — Osmotic Regulation and Excretion', url: 'https://openstax.org/books/biology-2e/pages/41-introduction' },
+    { title: 'Biology 2e, section 33.3: Homeostasis', by: 'OpenStax', url: 'https://openstax.org/books/biology-2e/pages/33-3-homeostasis' },
+    { title: 'Biology 2e, section 41.5: Hormonal Control of Osmoregulatory Functions', by: 'OpenStax', url: 'https://openstax.org/books/biology-2e/pages/41-5-hormonal-control-of-osmoregulatory-functions' },
   ],
 };

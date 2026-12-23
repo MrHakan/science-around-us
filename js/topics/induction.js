@@ -114,8 +114,8 @@ export default {
     },
   ],
   sources: [
-    { title: 'OpenStax University Physics Vol. 2, ch. 13 — Electromagnetic Induction', url: 'https://openstax.org/books/university-physics-volume-2/pages/13-introduction' },
-    { title: 'OpenStax University Physics Vol. 2, ch. 11 — Magnetic Forces and Fields', url: 'https://openstax.org/books/university-physics-volume-2/pages/11-introduction' },
+    { title: 'University Physics Volume 2, section 13.1: Faraday’s Law', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-2/pages/13-1-faradays-law' },
+    { title: 'University Physics Volume 2, section 13.6: Electric Generators and Back Emf', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-2/pages/13-6-electric-generators-and-back-emf' },
     { title: 'World (Ember electricity data)', by: 'Ember', year: 2026, url: 'https://ember-energy.org/countries-and-regions/world/' },
   ],
 };

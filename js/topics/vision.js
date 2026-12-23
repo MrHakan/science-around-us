@@ -11,7 +11,7 @@ export default {
     {
       title: 'A carpet of cells that catch light',
       body: [
-        '<p>Light enters your eye through the pupil, the black hole in the middle. A lens bends it so that a small, sharp, upside-down picture falls on the back wall. That wall is covered by the <span class="term" data-def="The thin layer at the back of the eye that catches light and turns it into nerve signals.">retina</span>.</p>',
+        '<p>Light enters your eye through the pupil, the black hole in the middle. The clear front of the eye and a lens behind the pupil bend it so that a small, sharp, upside-down picture falls on the back wall. That wall is covered by the <span class="term" data-def="The thin layer at the back of the eye that catches light and turns it into nerve signals.">retina</span>.</p>',
         '<p>About a hundred million cells there wait for light. When light hits one, a molecule inside it changes shape, and the cell changes its signal. Other cells in the retina compare their neighbours and pass on what matters: edges, movement, differences. The result travels to the brain along the optic nerve.</p>',
       ].join(''),
     },
@@ -56,7 +56,7 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>“Day and night” shows a flat patch with about 270 cells. Light falls on them from above here. In a real eye it first passes through thin layers of nerve cells. How fast eyes get used to the dark follows a typical curve, and the picture you see is an estimate.</p>',
+        '<p>“Day and night” shows a flat patch with about 270 cells. Light falls on them from above here. In a real eye it first passes through thin layers of nerve cells. How fast eyes get used to the dark follows a typical curve, and the picture you see is an estimate. By the light of a full moon, people in a test could still pick out reds, which the lab does not show.</p>',
         '<p>“Screen colours” uses the standard curves of an average eye from 1931. Your own eyes differ a little. The colours of the lamp can only be shown as well as your own screen allows, and it cannot make the purest ones.</p>',
         '<p>In “Blind spot” all angles are right, but the eye is drawn far too large next to the card.</p>',
       ].join(''),
@@ -92,10 +92,10 @@ export default {
   },
   quiz: [
     {
-      q: 'Why does everything look grey in moonlight?',
-      options: ['Moonlight contains no colours', 'Only the rods work, and they are all of one kind', 'The pupil lets only grey light through'],
+      q: 'Why does the world look almost grey in moonlight?',
+      options: ['Moonlight contains no colours', 'Almost only the rods work, and they are all of one kind', 'The pupil lets only grey light through'],
       answer: 1,
-      why: 'Moonlight is reflected sunlight and holds all colours. But it is too weak for the cones. The rods that still work can only tell light from dark.',
+      why: 'Moonlight is reflected sunlight and holds all colours. But it is almost too weak for the cones. The rods that still work can only tell light from dark.',
     },
     {
       q: 'A banana on a screen looks yellow. What light does the screen send?',
@@ -114,6 +114,7 @@ export default {
     { title: 'Evolution of the vertebrate eye: opsins, photoreceptors, retina and eye cup (T. D. Lamb, S. P. Collin, E. N. Pugh, 2007)', url: 'https://doi.org/10.1038/nrn2283' },
     { title: 'Organization of the Human Trichromatic Cone Mosaic (H. Hofer et al., 2005)', url: 'https://doi.org/10.1523/JNEUROSCI.2414-05.2005' },
     { title: 'Energy, Quanta, and Vision (S. Hecht, S. Shlaer, M. H. Pirenne, 1942)', url: 'https://doi.org/10.1085/jgp.25.6.819' },
+    { title: 'The color of night: Surface color perception under dim illuminations', by: 'J. Pokorny et al.', year: 2006, url: 'https://doi.org/10.1017/S0952523806233492' },
     { title: 'OpenStax Biology 2e, section 36.5: Vision', url: 'https://openstax.org/books/biology-2e/pages/36-5-vision' },
   ],
 };

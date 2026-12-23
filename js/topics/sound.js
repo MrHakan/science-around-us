@@ -120,7 +120,7 @@ export default {
     },
   ],
   sources: [
-    { title: 'OpenStax University Physics Vol. 1, ch. 17 — Sound', url: 'https://openstax.org/books/university-physics-volume-1/pages/17-introduction' },
+    { title: 'University Physics Volume 1, section 17.2: Speed of Sound', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-1/pages/17-2-speed-of-sound' },
     { title: 'NIDCD — How Do We Hear?', url: 'https://www.nidcd.nih.gov/health/how-do-we-hear' },
     { title: 'NIDCD — Noise-Induced Hearing Loss', url: 'https://www.nidcd.nih.gov/health/noise-induced-hearing-loss' },
   ],

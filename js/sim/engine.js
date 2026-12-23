@@ -184,7 +184,11 @@ export async function mountSim(lab, spec, { aspect = 16 / 10, minHeight = 300, m
   const widgets = {};
   const tweens = new Map();
   let live = null; // what build() returned
-  const syncVisible = () => { for (const [k, d] of Object.entries(defs)) if (d.when && widgets[k]) widgets[k].el.hidden = !d.when(p); };
+  let out = null; // the readouts under the scene
+  const syncVisible = () => {
+    for (const [k, d] of Object.entries(defs)) if (d.when && widgets[k]) widgets[k].el.hidden = !d.when(p);
+    if (out) for (const [k, l] of Object.entries(spec.readouts)) if (typeof l !== 'string') out.name(k, labelOf(l));
+  };
   const assign = (k, v) => {
     if (!(k in defs)) throw new Error(`${spec.id}: unknown parameter "${k}"`);
     if (kindOf(defs[k]) === 'range') v = clamp(Number(v), defs[k].min, defs[k].max);
@@ -218,7 +222,9 @@ export async function mountSim(lab, spec, { aspect = 16 / 10, minHeight = 300, m
   };
   const press = (name) => { const before = { ...p }; act(name); Object.keys(defs).filter((k) => defs[k].options && p[k] !== before[k]).forEach(lookAt); };
   if (actions.length) lab.buttons(actions.map(([name, a]) => ({ label: a.label ?? a, kind: a.primary ? 'primary' : undefined, onClick: () => press(name) })));
-  const out = spec.readouts ? lab.readouts(Object.entries(spec.readouts).map(([key, label]) => ({ key, label }))) : null;
+  // A label is a text, or one text for each value of `mode`: { loop: 'Heart', skin: 'Vein' }.
+  const labelOf = (label) => (typeof label === 'string' ? label : label[p.mode]);
+  out = spec.readouts ? lab.readouts(Object.entries(spec.readouts).map(([key, label]) => ({ key, label: labelOf(label) }))) : null;
 
   // ----- optional 2D chart strip under the scene -----
   let chart = null;

@@ -122,7 +122,7 @@ export default {
   ],
   sources: [
     { title: 'OpenStax Biology 2e, section 43.7 — Organogenesis and Vertebrate Axis Formation', url: 'https://openstax.org/books/biology-2e/pages/43-7-organogenesis-and-vertebrate-formation' },
-    { title: 'OpenStax Anatomy and Physiology 2e, ch. 28 — Development and Inheritance', url: 'https://openstax.org/books/anatomy-and-physiology-2e/pages/28-introduction' },
+    { title: 'Anatomy and Physiology 2e, section 28.2: Embryonic Development', by: 'OpenStax', url: 'https://openstax.org/books/anatomy-and-physiology-2e/pages/28-2-embryonic-development' },
     { title: 'Nobel Prize in Physiology or Medicine 1995', url: 'https://www.nobelprize.org/prizes/medicine/1995/summary/' },
     { title: 'The chemical basis of morphogenesis', by: 'A. M. Turing', year: 1952, url: 'https://doi.org/10.1098/rstb.1952.0012' },
   ],

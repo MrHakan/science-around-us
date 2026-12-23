@@ -119,8 +119,8 @@ export default {
     },
   ],
   sources: [
-    { title: 'OpenStax University Physics Vol. 2, ch. 11 — Magnetic Forces and Fields', url: 'https://openstax.org/books/university-physics-volume-2/pages/11-introduction' },
-    { title: 'OpenStax University Physics Vol. 2, ch. 12 — Sources of Magnetic Fields', url: 'https://openstax.org/books/university-physics-volume-2/pages/12-introduction' },
+    { title: 'University Physics Volume 2, section 11.2: Magnetic Fields and Lines', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-2/pages/11-2-magnetic-fields-and-lines' },
+    { title: 'University Physics Volume 2, section 12.7: Magnetism in Matter', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-2/pages/12-7-magnetism-in-matter' },
     { title: 'British Geological Survey — Earth’s magnetic field', url: 'https://geomag.bgs.ac.uk/education/earthmag.html' },
     { title: 'NOAA NCEI — Wandering of the Geomagnetic Poles', url: 'https://www.ncei.noaa.gov/products/wandering-geomagnetic-poles' },
     { title: 'NOAA SWPC — Aurora Tutorial', url: 'https://www.swpc.noaa.gov/content/aurora-tutorial' },

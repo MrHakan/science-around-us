@@ -125,6 +125,6 @@ export default {
     { title: 'What are genome editing and CRISPR-Cas9?', by: 'MedlinePlus Genetics', url: 'https://medlineplus.gov/genetics/understanding/genomicresearch/genomeediting/' },
     { title: 'CRISPR/Cas9 in Genome Editing and Beyond', by: 'H. Wang, M. La Russa, L. S. Qi', year: 2016, url: 'https://doi.org/10.1146/annurev-biochem-060815-014607' },
     { title: 'Structures of Cas9 Endonucleases Reveal RNA-Mediated Conformational Activation', by: 'M. Jinek et al.', year: 2014, url: 'https://doi.org/10.1126/science.1247997' },
-    { title: 'OpenStax Biology 2e, ch. 17 — Biotechnology and Genomics', url: 'https://openstax.org/books/biology-2e/pages/17-introduction' },
+    { title: 'Biology 2e, section 17.1: Biotechnology', by: 'OpenStax', url: 'https://openstax.org/books/biology-2e/pages/17-1-biotechnology' },
   ],
 };

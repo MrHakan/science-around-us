@@ -122,8 +122,8 @@ export default {
     },
   ],
   sources: [
-    { title: 'OpenStax University Physics Vol. 3, ch. 6 — Photons and Matter Waves', url: 'https://openstax.org/books/university-physics-volume-3/pages/6-introduction' },
-    { title: 'OpenStax University Physics Vol. 3, ch. 8 — Atomic Structure', url: 'https://openstax.org/books/university-physics-volume-3/pages/8-introduction' },
+    { title: 'University Physics Volume 3, section 6.4: Bohr’s Model of the Hydrogen Atom', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-3/pages/6-4-bohrs-model-of-the-hydrogen-atom' },
+    { title: 'University Physics Volume 3, section 8.5: Atomic Spectra and X-rays', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-3/pages/8-5-atomic-spectra-and-x-rays' },
     { title: 'College Physics 2e, section 30.5: Applications of Atomic Excitations and De-Excitations', by: 'OpenStax', url: 'https://openstax.org/books/college-physics-2e/pages/30-5-applications-of-atomic-excitations-and-de-excitations' },
     { title: 'NIST Atomic Spectra Database', url: 'https://physics.nist.gov/PhysRefData/ASD/lines_form.html' },
     { title: 'Helium discovered', by: 'Physics Today', year: 2016, url: 'https://physicstoday.aip.org/news/helium-discovered' },

@@ -20,7 +20,7 @@ export default {
       title: 'A tube that sorts by pitch',
       body: [
         '<p>The inner ear looks like a snail shell and is called the <span class="term" data-def="The coiled, fluid-filled tube of the inner ear where sound is turned into nerve signals; its name is Latin for snail.">cochlea</span>. Unrolled it would be 35 millimetres long. A membrane runs through it, narrow and stiff at the entrance and wide and soft at the tip.</p>',
-        '<p>A tone sends a wave along the membrane. A high tone makes the stiff start swing, and the wave ends there. A low tone runs almost to the tip. The brain knows which nerve fibre comes from which place. That tells it the pitch.</p>',
+        '<p>A tone sends a wave along the membrane. A high tone makes the stiff start swing, and the wave ends there. A low tone runs almost to the tip. The brain knows which nerve fibre comes from which place. That tells it the pitch. For low and middle tones it also uses the rhythm of the signals.</p>',
         '<p>On the membrane sit about 15,000 <span class="term" data-def="Sensor cells with a tuft of fine stiff hairs; when the tuft bends, the cell sends a signal.">hair cells</span>. When their tufts bend, tiny gates open and the cell sends a signal. This works within a few hundred-thousandths of a second, a thousand times faster than in the eye.</p>',
       ].join(''),
     },

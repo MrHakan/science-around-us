@@ -123,8 +123,8 @@ export default {
     },
   ],
   sources: [
-    { title: 'OpenStax University Physics Vol. 3, ch. 1 — The Nature of Light', url: 'https://openstax.org/books/university-physics-volume-3/pages/1-introduction' },
-    { title: 'OpenStax University Physics Vol. 2, ch. 16 — Electromagnetic Waves', url: 'https://openstax.org/books/university-physics-volume-2/pages/16-introduction' },
+    { title: 'University Physics Volume 3, section 1.5: Dispersion', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-3/pages/1-5-dispersion' },
+    { title: 'University Physics Volume 2, section 16.5: The Electromagnetic Spectrum', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-2/pages/16-5-the-electromagnetic-spectrum' },
     { title: 'NASA Science — The Sun', url: 'https://science.nasa.gov/sun/' },
   ],
 };

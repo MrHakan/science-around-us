@@ -54,7 +54,7 @@ export default {
     mint: { label: 'Mint', min: 0, max: 100, step: 5, value: 0, unit: '%', when: (p) => p.mode === 'hot' },
   },
   actions: { chilliBite: { label: 'Bite a chilli', primary: true }, mintBite: 'Take a mint sweet', drink: 'Sip iced water', reset: 'Reset' },
-  readouts: { a: 'Now', b: 'Tongue', c: 'Nose or nerve', d: 'What you notice' },
+  readouts: { a: 'Now', b: { eat: 'Tongue', sensor: 'Tongue', tongue: 'Tongue', hot: 'Gates' }, c: { eat: 'Nose', sensor: 'Nose', tongue: 'Where', hot: 'Nerve' }, d: 'What you notice' },
   notes: {
     patch: { title: 'Smell sensors', text: 'A patch as small as a stamp at the very top of the nose, with millions of nerve cells.' },
     back: { title: 'The back door', text: 'Mouth and nose are joined behind the palate. With every breath out, scent from the mouth goes up here.' },

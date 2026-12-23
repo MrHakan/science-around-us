@@ -127,7 +127,7 @@ export default {
     },
   ],
   sources: [
-    { title: 'OpenStax University Physics Vol. 3, ch. 5 — Relativity', url: 'https://openstax.org/books/university-physics-volume-3/pages/5-introduction' },
+    { title: 'University Physics Volume 3, section 5.3: Time Dilation', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-3/pages/5-3-time-dilation' },
     { title: 'Cosmic Rays (Review of Particle Physics)', by: 'Particle Data Group', year: 2020, url: 'https://pdg.lbl.gov/2020/reviews/rpp2020-rev-cosmic-rays.pdf' },
     { title: 'Richard Pogge (Ohio State) — Real-World Relativity: The GPS Navigation System', url: 'https://www.astronomy.ohio-state.edu/pogge.1/Ast162/Unit5/gps.html' },
     { title: 'Inside the box: GPS and relativity', by: 'P. Misra, GPS World', year: 2023, url: 'https://www.gpsworld.com/inside-the-box-gps-and-relativity/' },

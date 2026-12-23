@@ -125,8 +125,8 @@ export default {
     },
   ],
   sources: [
-    { title: 'OpenStax University Physics Vol. 1, ch. 8 — Potential Energy and Conservation of Energy', url: 'https://openstax.org/books/university-physics-volume-1/pages/8-introduction' },
-    { title: 'OpenStax University Physics Vol. 1, ch. 7 — Work and Kinetic Energy', url: 'https://openstax.org/books/university-physics-volume-1/pages/7-introduction' },
+    { title: 'University Physics Volume 1, section 8.3: Conservation of Energy', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-1/pages/8-3-conservation-of-energy' },
+    { title: 'University Physics Volume 1, section 7.3: Work-Energy Theorem', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-1/pages/7-3-work-energy-theorem' },
     { title: 'Feynman Lectures on Physics, Vol. I, ch. 4 — Conservation of Energy', url: 'https://www.feynmanlectures.caltech.edu/I_04.html' },
   ],
 };

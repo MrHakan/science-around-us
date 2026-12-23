@@ -52,7 +52,8 @@ export default {
     arrows: { label: 'Show forces', value: true },
   },
   actions: { drop: { label: 'Drop it', primary: true }, reset: 'Reset' },   // buttons
-  readouts: { v: 'Speed', e: 'Energy' },                                    // live numbers: s.read('v', '3 m/s')
+  readouts: { v: 'Speed', e: { a: 'Energy', b: 'Heat' } },                  // live numbers: s.read('v', '3 m/s'). A label must fit
+                                                                            // every view: give one text for each value of `mode` where it does not
   notes: {              // the "i" markers in the lab; the key is an anchor name
     ball: { title: 'The ball', text: 'At most 32 words.' },
   },

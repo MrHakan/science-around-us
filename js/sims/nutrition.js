@@ -38,7 +38,7 @@ export default {
     day: { label: 'Day of the trial', min: 0, max: 14, step: 0.5, value: 0, digits: 0, when: (p) => p.mode === 'trial' },
   },
   actions: { burn: { label: 'Burn it all', primary: true }, orange: 'Eat an orange a day', reset: 'Reset' },
-  readouts: { a: 'Scene', b: 'Amount', c: 'Detail', d: 'In other words' },
+  readouts: { a: { plate: 'Food', fat: 'Atoms', rope: 'Food', trial: 'Now' }, b: { plate: 'Energy', fat: 'Burned', rope: 'Vitamin C', trial: 'Food' }, c: { plate: 'Weight', fat: 'Energy', rope: 'Collagen', trial: 'Extra' }, d: 'In other words' },
   notes: {
     weight: { title: 'Where the weight comes from', text: 'Most fresh food is mainly water. Water weighs a lot and gives no energy.' },
     energy: { title: 'Where the energy comes from', text: 'The same portion, sorted by energy. A gram of fat counts more than twice as much as a gram of starch.' },
@@ -212,7 +212,7 @@ function burnFat(s) {
       for (let i = 0; i < 39; i++) { const gone = i < 10 ? i >= 10 * (1 - b) : i - 10 >= 29 * (1 - b); kg.at(i, ...spot(X + (i < 10 ? -2.6 : -0.9), i < 10 ? i : i - 10), gone ? 0.3 : 1); const made = i < 28 ? i < 28 * b : i - 28 < 11 * b; if (made) kg.at(39 + i, ...spot(X + (i < 28 ? 1.1 : 2.8), i < 28 ? i : i - 28)); else kg.hide(39 + i); }
       kg.done(); who.joints.body.scale.setScalar(1 + 0.018 * Math.sin(t * 1.6));
       if ((clock += dt) < 0.15) return; clock = 0;
-      s.read('a', `${atoms.nC} C, ${atoms.nH} H and 6 O atoms of fat, 156 O atoms of air`); s.read('b', `${fmt(b * 10, 1)} of 10 kg of fat burned`); s.read('c', `${fmt(b * 94)} thousand kcal set free`); s.read('d', `${fmt(b * 8.4, 1)} kg breathed out, ${fmt(b * 1.6, 1)} kg became water`);
+      s.read('a', `${atoms.nC} C, ${atoms.nH} H and 6 O atoms of fat, 156 O atoms of air`); s.read('b', `${fmt(b * 10, 1)} of 10 kg of fat`); s.read('c', `${fmt(b * 94)} thousand kcal set free`); s.read('d', `${fmt(b * 8.4, 1)} kg breathed out, ${fmt(b * 1.6, 1)} kg became water`);
     },
   };
 }
@@ -254,7 +254,7 @@ function collagen(s) {
       });
       cells.done();
       if ((clock += dt) < 0.15) return; clock = 0;
-      s.read('a', p.weeks < 0.5 ? 'Fresh fruit or vegetables every day' : `${fmt(p.weeks, 1)} weeks on biscuit and salted meat`); s.read('b', `Vitamin C left in the body: ${fmt(pool)} mg`); s.read('c', pool > 520 ? 'Collagen is sound' : pool > 300 ? 'New collagen is getting weak' : 'Collagen falls apart'); s.read('d', pool > 520 ? 'No symptoms' : pool > 300 ? 'Tired, bruises easily' : 'Scurvy: bleeding gums, old wounds open');
+      s.read('a', p.weeks < 0.5 ? 'Fresh fruit or vegetables every day' : `${fmt(p.weeks, 1)} weeks on biscuit and salted meat`); s.read('b', `${fmt(pool)} mg left in the body`); s.read('c', pool > 520 ? 'Sound' : pool > 300 ? 'New ropes are getting weak' : 'New ropes fall apart'); s.read('d', pool > 520 ? 'No symptoms' : pool > 300 ? 'Tired, bruises easily' : 'Scurvy: bleeding gums, old wounds open');
     },
   };
 }
@@ -309,7 +309,7 @@ function trial(s) {
         J.lArm.rotation.x = 0.35 * sit - (w.power === 1 ? (1 - sit) * 0.3 : 0); J.rArm.rotation.x = 0.35 * sit; if (w.power === 1 && u > 0.95) { J.rArm.rotation.x = -2.6 + Math.sin(t * 5 + w.seed) * 0.25; w.m.position.y = Math.abs(Math.sin(t * 2.5 + w.seed)) * 0.05; }
       });
       if ((clock += dt) < 0.15) return; clock = 0;
-      s.read('a', `Day ${fmt(p.day)}: twelve sick sailors, six pairs`); s.read('b', 'All eat the same food'); s.read('c', 'Each pair gets one extra remedy'); s.read('d', p.day < 4 ? 'No difference yet' : p.day < 6 ? 'One pair is getting up' : 'Oranges and lemons: nearly well');
+      s.read('a', `Day ${fmt(p.day)}: twelve sick sailors, six pairs`); s.read('b', 'The same for all'); s.read('c', 'One remedy for each pair'); s.read('d', p.day < 4 ? 'No difference yet' : p.day < 6 ? 'One pair is getting up' : 'Oranges and lemons: nearly well');
     },
   };
 }

@@ -120,8 +120,8 @@ export default {
     },
   ],
   sources: [
-    { title: 'OpenStax Biology 2e, ch. 6 — Metabolism', url: 'https://openstax.org/books/biology-2e/pages/6-introduction' },
-    { title: 'OpenStax Chemistry 2e, ch. 12 — Kinetics', url: 'https://openstax.org/books/chemistry-2e/pages/12-introduction' },
+    { title: 'Biology 2e, section 6.5: Enzymes', by: 'OpenStax', url: 'https://openstax.org/books/biology-2e/pages/6-5-enzymes' },
+    { title: 'Chemistry 2e, section 12.7: Catalysis', by: 'OpenStax', url: 'https://openstax.org/books/chemistry-2e/pages/12-7-catalysis' },
     { title: 'Nobel Prize in Chemistry 1962 — Max Perutz and John Kendrew', url: 'https://www.nobelprize.org/prizes/chemistry/1962/summary/' },
   ],
 };

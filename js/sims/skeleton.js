@@ -46,7 +46,7 @@ export default {
     pull: { label: 'Pull on the finger', min: 0, max: 150, step: 1, value: 20, unit: 'N', when: (p) => p.mode === 'crack' },
   },
   actions: { heal: 'Watch it heal', crack: { label: 'Crack the knuckle', primary: true }, wait: 'Wait 20 minutes', reset: 'Reset' },
-  readouts: { a: 'Now', b: 'Measured', c: 'Strength', d: 'What it means' },
+  readouts: { a: 'Now', b: 'Measured', c: { heal: 'Strength', inside: 'Bone here', bend: 'Limits', crack: 'Pull' }, d: 'What it means' },
   notes: {
     callus: { title: 'Callus', text: 'A lump of new tissue that bridges the gap. It starts soft like gristle and hardens as lime salts are built in.' },
     marrow: { title: 'Marrow', text: 'Long bones are tubes. In their hollow lies soft marrow; in some bones it makes blood cells.' },
@@ -186,7 +186,7 @@ function inside(s) {
       free.forEach((e, i) => { const a = put(P[e.i]), b = put(P[e.j]), L = e.L * U, rr = 0.0385 * Math.sqrt(Math.max(0, e.A - 0.012)), hide = rr < 0.0075; dir.set((b[0] - a[0]) / L, (b[1] - a[1]) / L, 0); q0.setFromUnitVectors(UP, dir); for (let k = 0; k < 2; k++) { const j = i * 2 + k; if (hide) bars.hide(j); else bars.turn(j, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, Z[i][k] * 0.9, [rr * (k ? 1 : 0.85), L * 1.02, rr * (k ? 1 : 0.85)], q0); if (p.signs) { mix.lerpColors(BONE, e.S < 0 ? PUSH : PULL, clamp((Math.abs(e.S) / SET) * 0.9, 0, 1)); bars.tint(j, mix); } else bars.tint(j, k ? BONE : mix.copy(BONE).multiplyScalar(0.82)); } }); bars.done();
       const a = (p.lean * Math.PI) / 180, tip = put([33 - Math.sin(a) * 25.5, -24 + Math.cos(a) * 25.5], 0), len = 0.36 * p.load; joint.start = [tip[0] - Math.sin(a) * len, tip[1] + Math.cos(a) * len, 0]; if (p.load > 0.05) joint.set(joint.start, tip); else joint.visible = false; const k = put([88, -40], 0.42); if (p.load > 0.05) muscle.set(k, [k[0] - 0.36 * len * 0.85, k[1] + 0.93 * len * 0.85, 0.42]); else muscle.visible = false;
       if ((clock += dt) < 0.12) return; clock = 0; const now = mass() / first; lj.set(`${fmt(p.load * 70)} kg`);
-      s.read('a', `${fmt(months / 12, 1)} years under this load`); s.read('b', `${fmt(p.load * 690)} N press on the hip`); s.read('c', `${fmt(now * 100)} % of the usual spongy bone`); s.read('d', p.load < 0.4 ? 'No load: the struts fade, as in bed or in space' : now > 1.12 ? 'More load, thicker struts' : now < 0.88 ? 'Less load, thinner struts' : 'Struts line up with the push and the pull');
+      s.read('a', `${fmt(months / 12, 1)} years under this load`); s.read('b', `${fmt(p.load * 690)} N press on the hip`); s.read('c', `${fmt(now * 100)} % of the usual spongy bone`); s.read('d', p.load < 0.4 ? 'No load: the struts fade, as in bed or in space' : now > 1.12 ? 'More load, thicker struts' : now < 0.88 ? (p.load < 2 ? 'Less load, thinner struts' : 'New direction: old struts fade first, new ones follow') : 'Struts line up with the push and the pull');
     },
     chart(ctx, w, h, c) {
       // How much strut runs in which direction, as a fan of bars.
@@ -225,7 +225,7 @@ function bend(s) {
       }
       const t = beams[0]; arrow.visible = false; void t;
       if ((clock += dt) < 0.12) return; clock = 0; const kg = AREA * 400 * 1.9e-6;
-      s.read('a', `All three weigh ${fmt(kg * 1000)} g`); s.read('b', beams.map((b) => `${b.name} ${b.over ? (b.rho > 5 ? 'bent' : 'broken') : `${fmt(b.sag, 1)} mm`}`).join(', ')); s.read('c', `Limit: tube ${fmt(beams[0].limit)} kg, rod ${fmt(beams[1].limit)} kg, steel ${fmt(beams[2].limit)} kg`); s.read('d', beams[0].over ? 'Even the tube gives way' : beams[1].over ? 'Same bone, same weight: only the tube holds' : beams[2].over ? 'The steel rod is thin and folds first' : 'All three hold, but they sag differently');
+      s.read('a', `All three weigh ${fmt(kg * 1000)} g`); s.read('b', beams.map((b) => `${b.name} ${b.over ? (b.rho > 5 ? 'bent' : 'broken') : `${fmt(b.sag, 1)} mm`}`).join(', ')); s.read('c', `Tube ${fmt(beams[0].limit)} kg, rod ${fmt(beams[1].limit)} kg, steel ${fmt(beams[2].limit)} kg`); s.read('d', beams[0].over ? 'Even the tube gives way' : beams[1].over ? 'Same bone, same weight: only the tube holds' : beams[2].over ? 'The steel rod is thin and folds first' : 'All three hold, but they sag differently');
     },
     chart(ctx, w, h, c) {
       const X = 92, W = w - X - 90, top = 420, H = (h - 26) / 3; beams.forEach((b, i) => { const y = 8 + i * H, L = Math.min(top, b.limit); label(ctx, b.name, X - 10, y + H * 0.55, { color: c.ink, size: 12, align: 'right' }); ctx.fillStyle = c.rule; ctx.fillRect(X, y + 4, W, H - 12); ctx.fillStyle = b.over ? c.bad : [c.accent, c.warn, c.muted][i]; ctx.fillRect(X, y + 4, (W * L) / top, H - 12); label(ctx, `${fmt(b.limit)} kg`, X + W + 8, y + H * 0.55, { color: c.muted, size: 12 }); });
@@ -271,7 +271,7 @@ function crack(s) {
     update(dt, t) {
       if (ramp) { ramp += dt; s.set('pull', Math.round(clamp(ramp * 26, 0, 125))); if (ramp > 7.5) { ramp = 0; } } F += (p.pull - F) * Math.min(1, dt * 8);
       if (fast > 0) { fast -= dt / 4; tired = Math.max(0, tired - dt / 4); }
-      const torn = tired > 0.05; if (!torn && F >= CRACK) { tired = 1; sound = 0; s.announce('Crack!'); }
+      const torn = tired > 0.05; if (!torn && F >= CRACK) { tired = 1; sound = 0; s.announce('Crack!'); } else if (torn && F < 30 && sound > 1.2) sound = -1; // let go: the next pull is a new try
       // Before the crack the gap opens a little and springs back; once torn, the capsule alone holds, and it is slack.
       const want = tired > 0.05 ? 1.25 + 1.45 * clamp(F / 60, 0, 1) ** 0.7 * (0.35 + 0.65 * tired) + 0.35 * tired : 1 + 0.55 * (F / CRACK) ** 1.6; gap += (want - gap) * Math.min(1, dt * (sound >= 0 && sound < 0.6 ? 14 : 4));
       if (sound >= 0) sound += dt; bubbleV += ((tired > 0.05 ? clamp((gap - 1.1) / 1.4, 0.12, 1) * tired : 0) - bubbleV) * Math.min(1, dt * (sound < 0.5 && sound >= 0 ? 12 : 3)); right.position.x = shift(); finger.scale.x = 1 + shift() / 9;
@@ -284,7 +284,7 @@ function crack(s) {
       flash = F; if (F > 1) { pull.set([4.35 + shift(), Y, 0], [4.4 + shift() + flash * 0.011, Y, 0]); hold.set([-2.2, Y, 0], [-2.25 - flash * 0.011, Y, 0]); } else pull.visible = hold.visible = false; tag.set(`${fmt(F)} N`);
       press.set(tired > 0.05 ? (sound >= 0 && sound < 1.2 ? 'crack!' : 'gas-filled hollow') : F < 12 ? 'fluid at rest' : F < 60 ? 'pressure falls' : 'very low pressure');
       if ((clock += dt) < 0.06) return; clock = 0; hist.push([F, gap]); if (hist.length > 500) hist.shift();
-      s.read('a', tired > 0.05 ? (tired > 0.98 ? 'Cracked' : `The gas dissolves again: ${fmt((1 - tired) * 20)} of 20 minutes`) : F > 60 ? 'The fluid is being pulled apart' : 'At rest'); s.read('b', `Gap between the caps ${fmt(gap, 1)} mm`); s.read('c', `Pull ${fmt(F)} N, like lifting ${fmt(F / 9.81, 1)} kg`); s.read('d', tired > 0.05 ? (F > 60 && sound > 3 ? 'No second crack: the hollow is already there' : 'A hollow filled with gas has opened') : 'No crack yet');
+      s.read('a', tired > 0.05 ? (tired > 0.98 ? 'Cracked' : `The gas dissolves again: ${fmt((1 - tired) * 20)} of 20 minutes`) : F > 60 ? 'The fluid is being pulled apart' : 'At rest'); s.read('b', `Gap between the caps ${fmt(gap, 1)} mm`); s.read('c', `${fmt(F)} N, like lifting ${fmt(F / 9.81, 1)} kg`); s.read('d', tired > 0.05 ? (F > 60 && sound < 0 ? 'No second crack: the hollow is already there' : 'A hollow filled with gas has opened') : 'No crack yet');
     },
     chart(ctx, w, h, c) {
       const m = plot(ctx, { x: 58, y: 10, w: w - 74, h: h - 34, series: [{ data: [[CRACK, 1], [CRACK, 3.2]], color: c.muted, width: 1, dash: [4, 4] }, { data: hist, color: c.accent, width: 2.5 }], xmin: 0, xmax: 150, ymin: 0.8, ymax: 3.3, c, grid: 2 }), q = hist.at(-1); if (q) { ctx.fillStyle = c.accent; ctx.beginPath(); ctx.arc(m.mx(q[0]), m.my(q[1]), 5, 0, 7); ctx.fill(); }

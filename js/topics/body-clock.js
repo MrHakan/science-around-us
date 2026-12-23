@@ -57,7 +57,7 @@ export default {
     },
   ],
   everyday: [
-    'On an ordinary week you wake a few minutes before the alarm. The clock has learned the hour.',
+    'In an ordinary week you may wake a few minutes before the alarm. The clock has learned the hour.',
     'Hunger arrives at your usual lunchtime, even in a country where lunch is served two hours later.',
     'A bright screen late at night pushes the clock later, so the next morning feels earlier than it is.',
     'A strong coffee at four in the afternoon still has half its caffeine in you at nine in the evening.',
@@ -75,7 +75,7 @@ export default {
     'Press “A week there”, then “One more day”, and count the days on the graph until the two dials agree again.',
     'Switch “Daylight at the helpful hour” off, press “Start again”, then fly east and wait a week. Indoors the clock hardly moves.',
     'Fly west with the same number of zones. The gap closes about half as fast again.',
-    'Choose “A whole day awake” and drag “Time of day” from morning to midnight. The tube fills, slowly at first and then more slowly still.',
+    'Choose “A whole day awake” and drag “Time of day” from morning to midnight. The tube fills quickly at first and then more and more slowly.',
     'Set “Coffee” to “Three hours before bed” and switch on “Large cup (200 mg)”. A white lid appears below the beads: that is the pressure you no longer feel.',
   ],
   predict: {

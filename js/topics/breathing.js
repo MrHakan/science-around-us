@@ -110,7 +110,7 @@ export default {
     },
   ],
   sources: [
-    { title: 'Anatomy and Physiology 2e, ch. 22: Introduction (the respiratory system)', by: 'OpenStax', year: 2022, url: 'https://openstax.org/books/anatomy-and-physiology-2e/pages/22-introduction' },
+    { title: 'Anatomy and Physiology 2e, section 22.3: The Process of Breathing', by: 'OpenStax', url: 'https://openstax.org/books/anatomy-and-physiology-2e/pages/22-3-the-process-of-breathing' },
     { title: 'The Number of Alveoli in the Human Lung', by: 'M. Ochs et al.', year: 2004, url: 'https://doi.org/10.1164/rccm.200308-1107OC' },
     { title: 'Neural Control of Breathing and CO2 Homeostasis', by: 'P. G. Guyenet, D. A. Bayliss', year: 2015, url: 'https://doi.org/10.1016/j.neuron.2015.08.001' },
     { title: 'Arterial Blood Gases and Oxygen Content in Climbers on Mount Everest', by: 'M. P. W. Grocott et al.', year: 2009, url: 'https://doi.org/10.1056/NEJMoa0801581' },

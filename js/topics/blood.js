@@ -79,7 +79,7 @@ export default {
     options: ['Any bag, because O fits everyone', 'Only a bag of group O', 'Only a bag of group AB'],
     answer: 1,
     check: 'Choose “Blood groups”, set the patient to O and try the four bags one after another.',
-    explain: 'O cells have no marks, so they can be given to all. But a patient with O has antibodies against both A and B and can take only O.',
+    explain: 'O cells carry neither A nor B, so nearly everyone can take them if the rhesus factor fits too. But a patient with O has antibodies against both A and B and can take only O.',
   },
   quiz: [
     {

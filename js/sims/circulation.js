@@ -30,7 +30,7 @@ export default {
     card: { label: 'Cover the skin beside it', value: false, when: (p) => p.mode === 'skin' },
   },
   actions: { rest: 'Rest', run: { label: 'Run', primary: true }, reset: 'Reset' },
-  readouts: { a: 'Heart', b: 'Blood flow', c: 'Oxygen', d: 'What you notice' },
+  readouts: { a: { loop: 'Heart', sac: 'Place', skin: 'Vein' }, b: { loop: 'Blood flow', sac: 'Breath', skin: 'Red light back' }, c: { loop: 'Oxygen', sac: 'Blood', skin: 'Blue light back' }, d: { loop: 'What you notice', sac: 'In the air here', skin: 'What you notice' } },
   notes: {
     heart: { title: 'Two pumps in one', text: 'The right half sends blood to the lungs, the left half sends it round the body. Both squeeze together.' },
     muscle: { title: 'A working muscle', text: 'Cells give up their oxygen here and turn darker. The harder it works, the more it takes.' },
@@ -178,7 +178,7 @@ function airSac(s) {
       }
       dots.done(); cells.done(); carried.done(); last = ox;
       if ((clock += dt) < 0.2) return; clock = 0;
-      s.read('a', 'Air sac: a fifth of a millimetre wide'); s.read('b', p.breathe ? 'Breathing' : 'Holding the breath'); s.read('c', `Blood leaves ${fmt(full)} % full`); s.read('d', `${last} oxygen, ${G.filter((g) => !g.off && g.kind === 2).length} carbon dioxide molecules in the air here`);
+      s.read('a', 'Air sac: a fifth of a millimetre wide'); s.read('b', p.breathe ? 'Breathing' : 'Holding the breath'); s.read('c', `Leaves ${fmt(full)} % full of oxygen`); s.read('d', `${last} oxygen, ${G.filter((g) => !g.off && g.kind === 2).length} carbon dioxide molecules`);
     },
   };
 }
@@ -243,7 +243,7 @@ function skin(s) {
       });
       ends.done();
       if ((clock += dt) < 0.2) return; clock = 0; paint();
-      const pct = (c, x) => fmt(get(c, x) * 100); s.read('a', `Vein ${fmt(p.depth, 1)} mm under the skin`); s.read('b', `Red light back: ${pct(0, 3)} % beside, ${pct(0, 0)} % above the vein`); s.read('c', `Blue light back: ${pct(2, 3)} % beside, ${pct(2, 0)} % above the vein`); s.read('d', p.card ? 'On its own the stripe is a dull greyish pink' : get(0, 0) < get(0, 3) * 0.9 ? 'The vein shows as a bluish stripe' : 'The vein is hard to see');
+      const pct = (c, x) => fmt(get(c, x) * 100); s.read('a', `${fmt(p.depth, 1)} mm under the skin`); s.read('b', `${pct(0, 3)} % beside, ${pct(0, 0)} % above the vein`); s.read('c', `${pct(2, 3)} % beside, ${pct(2, 0)} % above the vein`); s.read('d', p.card ? 'On its own the stripe is a dull greyish pink' : get(0, 0) < get(0, 3) * 0.9 ? 'The vein shows as a bluish stripe' : 'The vein is hard to see');
     },
   };
 }

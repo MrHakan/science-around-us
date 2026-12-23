@@ -389,11 +389,12 @@ export function createLab({ stage, controls, field }) {
       return els;
     },
 
-    /** Read-only values. items: [{ key, label }]. Returns set(key, text). */
+    /** Read-only values. items: [{ key, label }]. Returns set(key, text) and name(key, label). */
     readouts(items, { host = controls } = {}) {
       const dl = document.createElement('dl');
       dl.className = 'readouts';
       const map = {};
+      const names = {};
       for (const item of items) {
         const row = document.createElement('div');
         const dt = document.createElement('dt');
@@ -403,10 +404,11 @@ export function createLab({ stage, controls, field }) {
         row.append(dt, dd);
         dl.append(row);
         map[item.key] = dd;
+        names[item.key] = dt;
       }
       host.append(dl);
       readoutLists.push(dl);
-      return { el: dl, set(key, text) { if (map[key] && map[key].textContent !== text) map[key].textContent = text; } };
+      return { el: dl, set(key, text) { if (map[key] && map[key].textContent !== text) map[key].textContent = text; }, name(key, label) { if (names[key].textContent !== label) names[key].textContent = label; } };
     },
 
     /** A short caption under the stage, e.g. a legend or a live status line. */

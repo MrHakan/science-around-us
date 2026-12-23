@@ -19,6 +19,11 @@ Which facts and numbers of the 20 ideas about the body were checked, against wha
 | Knuckle: pressure of −2.5 bar in the fluid | [Unsworth 1971](https://doi.org/10.1136/ard.30.4.348) rejects this older estimate (pull divided by area): other tissue carries part of the pull, and the pressure differs from place to place | removed; lab and story now say only that the pressure falls very low |
 | Knuckle: 20 minutes, a third of a second | [Kawchuk 2015](https://doi.org/10.1371/journal.pone.0119470) | ok |
 | Cracking does not wear the joint | [deWeber 2011](https://doi.org/10.3122/jabfm.2011.02.100156) | ok |
+| A tube against a rod: one sheet of paper, rolled wide or tight | calculated: about 60 times as stiff | corrected: a plastic straw and a wooden stick of the same weight are nearly equal (0.018 and 0.016 N m²) |
+| Bones do not touch in a healthy joint | textbook: in worn joints they do | corrected: said “never” |
+| Bridge of cartilage after three weeks | read step by step in the lab | corrected: the lab said “hard bridge” at this step |
+| First crack, second try | read step by step in the lab | corrected: the lab showed the two messages the wrong way round |
+| New direction of load | read step by step in the lab | corrected: the lab said “less load” although the load was the same |
 
 ## Blood (`blood`)
 
@@ -36,6 +41,8 @@ Which facts and numbers of the 20 ideas about the body were checked, against wha
 | Half a litre given in ten minutes | [NHS Blood and Transplant: 470 ml, 5–10 minutes](https://www.blood.co.uk/the-donation-process/what-happens-on-the-day/) | source added |
 | Landsteiner 1900, Nobel Prize 1930 | [Schwarz & Dorner 2003](https://doi.org/10.1046/j.1365-2141.2003.04295.x) | ok |
 | Where the red dye harms the kidneys | [Sakthirajan 2018: dye clogs and injures the tubes](https://doi.org/10.1093/ckj/sfx121) | corrected: was “the fine sieves”; source added |
+| O without the rhesus factor can be given to nearly everybody in an emergency | [Anatomy and Physiology 2e, 18.6](https://openstax.org/books/anatomy-and-physiology-2e/pages/18-6-blood-typing) | corrected: left out the rhesus factor |
+| Wrong blood “can kill within hours” | [18.6](https://openstax.org/books/anatomy-and-physiology-2e/pages/18-6-blood-typing): death sometimes followed | corrected: the lab said it is deadly |
 
 ## Skin and touch (`skin`)
 
@@ -53,6 +60,9 @@ Which facts and numbers of the 20 ideas about the body were checked, against wha
 | Fur: 60 against 300 W/m²; a cat saves almost half | calculated: 35 / (0.02/0.042 + 0.11) = 60; fur depth 9 and 20 mm chosen | model value, now said on the page |
 | 0.042 W/(m·K) in the formula for heat loss | [OpenStax: wool 0.04, air 0.023](https://openstax.org/books/college-physics-2e/pages/14-5-conduction); no open measurement of cat fur found | corrected: was called “still air”; now hair with air trapped in it |
 | Soles several times thicker when barefoot | [Holowka 2019: thicker and harder](https://doi.org/10.1038/s41586-019-1345-6) | corrected: was “several times thicker” |
+| The outer layer renews itself about once a month | [Anatomy and Physiology 2e, 5.1](https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin): about four weeks | corrected: said the skin |
+| Hardly anybody can raise the hairs at will | [Heathers 2018](https://doi.org/10.7717/peerj.5292): a few people can | corrected: said “you cannot” |
+| The tan grows over more than a week | read step by step in the lab: the holiday started again in the middle of the step | corrected; 20 minutes a day, so that the skin does not burn |
 
 ## Hormones (`hormones`)
 
@@ -85,6 +95,9 @@ Which facts and numbers of the 20 ideas about the body were checked, against wha
 | Nobody has antibodies against a new coat | [Morens 2010: in 2009 many people, mostly over 55, were already protected](https://doi.org/10.1128/mBio.00211-10) | corrected: now “few people”; the lab no longer says “nobody” or “all blocks differ” |
 | Laboratories in over 100 countries | [WHO: 136 member states](https://www.who.int/initiatives/global-influenza-surveillance-and-response-system) | source added |
 | 8 % of our DNA from viruses | textbook | ok |
+| Spikes fit only some cells: “one reason” why flu settles in throat and lungs | textbook: enzymes of the airways that cut the spike matter as well | now “one reason” |
+| Most flu vaccines hold killed viruses or pieces of them | textbook | corrected: said “killed or weakened parts” |
+| One course of measles vaccine lasts for life | textbook: a few people do not respond or lose it | now “for most people” |
 
 ## Germs and immunity (`immunity`)
 
@@ -98,6 +111,9 @@ Which facts and numbers of the 20 ideas about the body were checked, against wha
 | More than 200 cold viruses | [OpenStax Microbiology](https://openstax.org/books/microbiology/pages/22-3-viral-infections-of-the-respiratory-tract) | source added |
 | Six to eight colds a year in small children, two or three in adults | textbook; reviews give 5 to 10 for children | ok |
 | Jenner 1796, Kermack 1927, smallpox 1980 | textbook | ok |
+| Innate defence recognises general signs of germs, not one particular germ | [Anatomy and Physiology 2e, 21.2](https://openstax.org/books/anatomy-and-physiology-2e/pages/21-2-barrier-defenses-and-the-innate-immune-response): pattern recognition receptors | corrected: said it answers every threat the same way |
+| Memory stops a germ “often” before you feel ill | the story on colds says itself that protection fades | now “often” |
+| Page sources | three chapter opening pages replaced by Biology 2e, 21.3, 22.4 and 42.2 | sources replaced |
 
 ## Breathing (`breathing`)
 
@@ -112,6 +128,7 @@ Which facts and numbers of the 20 ideas about the body were checked, against wha
 | Airway closed: the pressure falls seven times as far | recomputed with the equations of the lab: −165 against −1,148 Pa | corrected: was “ten times”; holds for 12 breaths a minute |
 | Urge to breathe after about a minute | textbook: carbon dioxide rises 3 to 6 mmHg a minute | model value, said on the page |
 | Half a tennis court; wall hundreds of times thinner than paper | [Weibel 2009: 130 m²](https://doi.org/10.4414/smw.2009.12270), a court has 261 m²; about 0.6 against 100 µm | source added |
+| Bad altitude sickness: going down is “the best cure” | textbook: oxygen and medicine help as well | corrected: said “the only safe cure” |
 
 ## Heart, lungs and blood (`circulation`)
 
@@ -129,6 +146,7 @@ Which facts and numbers of the 20 ideas about the body were checked, against wha
 | What makes you breathe harder when you run | [OpenStax: not carbon dioxide; not fully understood](https://openstax.org/books/anatomy-and-physiology-2e/pages/22-6-modifications-in-respiratory-functions), [Haouzi 2013](https://doi.org/10.1113/jphysiol.2013.261396) | corrected: was “rising carbon dioxide”; source added |
 | Blue light stays in the top half millimetre; a third of the red is missing | counted by the light model; coefficients of the right order ([Lister 2012](https://doi.org/10.1117/1.JBO.17.9.090901)) | model value, said on the page |
 | Harvey 1628, Malpighi thirty years later | textbook: 1661 | ok |
+| Running: the heart speeds up while each drop gives more oxygen | read step by step in the lab: 168 beats already in step two | corrected: the text put one after the other |
 
 ## Kidneys (`kidneys`)
 
@@ -143,6 +161,7 @@ Which facts and numbers of the 20 ideas about the body were checked, against wha
 | More than three litres of sweat at 33 °C | simple rule | model value, said on the page |
 | Urine “dark amber” at 33 °C and 1.8 litres of drink | recomputed: dye 1.6 times as strong as on a normal day | the lab said “golden”; its limit is now 1.4 (was 1.7), and stronger urine looks denser |
 | Agre 1992 and the water gates | [Nobel Prize 2003](https://www.nobelprize.org/prizes/chemistry/2003/popular-information/), [Nielsen 2002: ADH works on aquaporin-2](https://doi.org/10.1152/physrev.00024.2001) | corrected: Agre found the first one, not the one ADH opens; source added |
+| “Many” unknown poisons leave with the urine | textbook: what is bound to protein or soluble in fat mostly stays | corrected: said “any” |
 
 ## Digestion (`digestion`)
 
@@ -155,6 +174,7 @@ Which facts and numbers of the 20 ideas about the body were checked, against wha
 | Villi under a millimetre, millions of them | textbook | ok |
 | Stomach surface renewed every few days | textbook: 3 to 7 days | ok |
 | Beaumont 1820s and 1830s, Atwater about 1900 | textbook | ok |
+| Protein crosses the gut wall as single amino acids or two or three together | [Anatomy and Physiology 2e, 23.7](https://openstax.org/books/anatomy-and-physiology-2e/pages/23-7-chemical-digestion-and-absorption-a-closer-look) | corrected: said single ones only |
 
 ## Nutrition (`nutrition`)
 
@@ -167,6 +187,7 @@ Which facts and numbers of the 20 ideas about the body were checked, against wha
 | Vitamin C: 1.5 g, 3 % a day, signs after one to three months | calculated: 16 % left after 60 days | model value, said on the page |
 | Lind 1747, navy 1795 | [Tröhler 2005](https://doi.org/10.1177/014107680509801120) | ok |
 | Extra energy counts the same from fat, sugar or protein | [Horton 1995: 90–95 % of a fat surplus is stored against 75–85 % of a carbohydrate one](https://doi.org/10.1093/ajcn/62.1.19) (abstract only, the paper is not open) | corrected: was “makes no difference”, now “makes little difference” |
+| Vinegar, acid and sea water “cured nobody” | Lind’s own report gives small relief for some | now exact |
 
 ## Muscles (`muscles`)
 
@@ -180,6 +201,7 @@ Which facts and numbers of the 20 ideas about the body were checked, against wha
 | Step 5 to 10 nm, a few piconewtons | [Finer 1994](https://doi.org/10.1038/368113a0) | ok |
 | Soreness peaks after one to three days; lactate gone in an hour or two | textbook; [Mizumura 2016](https://doi.org/10.1007/s12576-015-0397-0) | ok |
 | Two teams in Nature in 1954 | textbook | ok |
+| Elbow bent past upright: the triceps holds the weight back | calculated | corrected: the lab said that the weight rests over the elbow |
 
 ## Homeostasis (`homeostasis`)
 
@@ -192,6 +214,9 @@ Which facts and numbers of the 20 ideas about the body were checked, against wha
 | Bernard 1865 on free, independent life | the sentence is in [Leçons sur les phénomènes de la vie, 1878](https://archive.org/details/leconssurlesphen01bern): “La fixité du milieu intérieur est la condition de la vie libre, indépendante”; the 1865 Introduction ([Gutenberg 16234](https://www.gutenberg.org/files/16234/16234-8.txt)) uses “milieu intérieur” 39 times but has neither “fixité” nor “vie libre” | corrected: now 1878, and that he had used the term for years |
 | Cannon 1926, insulin 1921 | textbook | ok |
 | Feeling shaky after skipping lunch | [OpenStax A&P 17.9](https://openstax.org/books/anatomy-and-physiology-2e/pages/17-9-the-endocrine-pancreas): glucagon answers a dip and the liver releases glucose; recomputed with the lab's own balance, which sits at 5.0 mmol/l for twelve hours without a meal | corrected: the plain words now say thirst after salty food, and “everyday” says blood sugar hardly falls |
+| First the vessels narrow, then the muscles shiver | read step by step in the lab: the lab shivered from the first second | corrected: 10 °C and still muscles first, then freezing air with shivering |
+| With a coat the shivering “dies down” | read step by step in the lab: from 2.6 to 1.8 times the heat of rest | corrected: said it stops |
+| Shivering “up to” ten bursts a second | textbook | now “up to” |
 
 ## Body clock (`body-clock`)
 
@@ -209,6 +234,8 @@ Which facts and numbers of the 20 ideas about the body were checked, against wha
 | Morning light after flying east | [Eastman 2009](https://doi.org/10.1016/j.jsmc.2009.02.006): light before the temperature minimum delays the clock, light after it advances it, and the minimum lies about 3 h before waking; “antidromic re-entrainment is common following eastward travel, especially when 8 or more time zones are crossed”; calculated: waking at 07:00 in London puts the minimum at noon in Tokyo | corrected: page and story now say light from about midday for the first days, a little earlier each day |
 | Eight hours apart on the first morning | the story played “One more day” before this step, so the lab had already closed an hour (02:00 against 09:00) | corrected: the action removed; the dials show 01:00 and 09:00, and the picture was checked |
 | “A week there” until the dials agree | sim: 8 h − 7 days × 1 h a day leaves 1 h | corrected: “Try this” and the predict check now add “One more day” |
+| In the morning the tube is at its lowest | read step by step in the lab: 29 percent | corrected: said “nearly empty” |
+| Adenosine rises quickly at first, then more slowly | the model’s curve | corrected: said “slowly at first” |
 
 ## Nerve cells (`neurons`)
 
@@ -223,6 +250,7 @@ Which facts and numbers of the 20 ideas about the body were checked, against wha
 | Hand stays three times as long without the reflex | typical delays | model value, said on the page |
 | Hodgkin and Huxley 1952, Nobel Prize 1963 | textbook | ok |
 | Equations reproduced the spike “from first principles” | [Hodgkin & Huxley 1952](https://doi.org/10.1113/jphysiol.1952.sp004764) call them “an empirical description of the time-course of the changes in permeability”, p. 541 (read in papers quoting it: the paper itself would not open from here) | corrected: now “fitted to those measured currents” |
+| Heat warnings run at about 15 metres a second | as in the story; 100 is for the fastest nerves | corrected: the page and a quiz answer gave 100 |
 
 ## Brain (`brain`)
 
@@ -239,6 +267,7 @@ Which facts and numbers of the 20 ideas about the body were checked, against wha
 | Scanners show blood flow in the working brain | [Fox & Raichle 1984](https://doi.org/10.1152/jn.1984.51.5.1109), [Petersen 1988](https://doi.org/10.1038/331585a0), both with PET | corrected: was “since the 1990s”, now 1980s |
 | Walking and talking at once | [Guertin 2013: the rhythm comes largely from the spinal cord](https://doi.org/10.3389/fneur.2012.00183) | corrected: was “the small brain runs the walking” |
 | Five hours of sleep cost mainly dream sleep | calculated from the night in the lab: 76 of 128 minutes of dream sleep, 100 of 228 of light sleep, no deep sleep | corrected in the quiz: now the largest share, was “mostly dreams” |
+| Broca’s patient “seemed to understand what was said to him” | [Dronkers 2007](https://doi.org/10.1093/brain/awm042), abstract; no test of everything | corrected: said “could understand everything” |
 
 ## Learning (`learning`)
 
@@ -250,6 +279,7 @@ Which facts and numbers of the 20 ideas about the body were checked, against wha
 | 6 against 27 words after five weeks | [Cepeda 2006: 317 experiments, gain varies](https://doi.org/10.1037/0033-2909.132.3.354) | model value; now said that the lab shows a large gain |
 | Hundreds of studies agree | [Cepeda 2006](https://doi.org/10.1037/0033-2909.132.3.354) | ok |
 | Hebb 1949, Bliss and Lømo 1973, Kandel 2000 | textbook | ok |
+| A link that gets signals while the lower cell stays quiet loses landing sites | read step by step in the lab | corrected: the lab called this “in use” |
 
 ## Seeing (`vision`)
 
@@ -264,6 +294,8 @@ Which facts and numbers of the 20 ideas about the body were checked, against wha
 | Screen matches a pure yellow of 580 nm | calculated: lamp 60, 51, 0, screen 59, 51, 7; the pure colour lies outside the reach of a screen | corrected: was “the same colour”, now “almost” (story, page and readout) |
 | One look at a phone starts it all again | a short look bleaches little | corrected: now “undoes part of it” |
 | Eyes used to the dark after half an hour | textbook | ok |
+| The clear front of the eye and the lens bend the light | textbook: the front does about two thirds | corrected: named only the lens |
+| Moonlight is “almost” too weak for the cones | [Pokorny 2006](https://doi.org/10.1017/S0952523806233492): reds were still named right at 0.1 to 0.01 lux; a full moon gives about 0.1 to 0.3 | corrected: said only the rods work |
 
 ## Hearing and balance (`hearing`)
 
@@ -279,6 +311,8 @@ Which facts and numbers of the 20 ideas about the body were checked, against wha
 | How many cells and contacts are lost | no measured human curve used; constants chosen | model value; page said “averages from many studies”, now “a rough estimate” |
 | The name cochlea | [Merriam-Webster: Latin for snail, from Greek](https://www.merriam-webster.com/dictionary/cochlea) | corrected: was “Greek” |
 | Békésy 1961, Kemp 1978 | textbook | ok |
+| For low and middle tones the rhythm of the signals tells the pitch as well | [Psychology 2e, 5.4](https://openstax.org/books/psychology-2e/pages/5-4-hearing): up to about 4,000 Hz | corrected: named only the place |
+| Two days of quiet | read step by step in the lab | corrected: the lab still showed 100 decibels at the ear |
 
 ## Smell and taste (`smell-taste`)
 
