@@ -43,7 +43,7 @@ export default {
       title: 'How we found out', deeper: true,
       body: [
         '<p>In 1858 Charles Darwin and Alfred Russel Wallace presented independent papers laying out natural selection, followed by Darwin’s <em>On the Origin of Species</em> in 1859. During the 19th-century Industrial Revolution in Britain, coal soot blackened birch trunks and killed pale lichen, shifting the peppered moth (<em>Biston betularia</em>) from mostly speckled white to mostly dark within decades — a shift that reversed after clean-air laws reduced soot in the late 20th century.</p>',
-        '<p>Since Darwin and Wallace, independent lines of evidence have converged on <span class="term" data-def="The shared family tree linking all living species back to earlier ancestors.">common ancestry</span>: dated fossils showing transitional forms, shared bone patterns across vertebrate limbs, similarities in early embryos, the geographic distribution of island species, and DNA comparisons revealing that every living organism shares the same genetic code.</p>',
+        '<p>Since Darwin and Wallace, independent lines of evidence have converged on <span class="term" data-def="The shared family tree linking all living species back to earlier ancestors.">common ancestry</span>: dated fossils showing transitional forms, shared bone patterns across vertebrate limbs, similarities in early embryos, the geographic distribution of island species, and DNA comparisons revealing that all living things share the same genetic code, with only tiny variations.</p>',
       ].join(''),
     },
     {

@@ -48,7 +48,7 @@ export default {
     time: { label: 'Time', min: 0, max: 1, step: 0.01, value: 0, format: (v) => (v < 0.25 ? 'about 2 billion years ago' : v < 0.95 ? 'over millions of years' : 'today'), when: (p) => p.mode === 'guest' },
   },
   actions: { next: 'Next part', power: 'Find the power plants', reset: 'Reset' },
-  readouts: { a: 'You see', b: 'Real size', c: 'What it does' },
+  readouts: { a: 'You see', b: 'Real size', c: { cell: 'What it does', grow: 'Oxygen', guest: 'Its genes' } },
   notes: {
     middle: { title: 'The middle', text: 'In a complex cell this is the nucleus. When a cell grows, the middle is also the hardest place to supply.' },
     skin: { title: 'The skin of the cell', text: 'Everything a cell eats, and all its waste, has to pass through this thin, oily layer.' },
@@ -286,10 +286,10 @@ function growScene(s) {
     const um = thread.visible ? p.width / 4 : p.width / Math.cbrt(n); tag.set(`${fmt(um, 0)} µm`);
     live = count ? Math.min(N, Math.round(count * clamp(48 * Math.PI * (R * R - core0 * core0) * (1 - 0.5 * Math.min(1, (R / lim) ** 2)), 6, 260))) : 0;
     for (let i = 0; i < live; i++) if (!dot[i] || dot[i].c >= count || Math.hypot(dot[i].x, dot[i].y) > R) dot[i] = start(i);
-    const hungry = core0 ? (core0 / R) ** 3 : 0, area = thread.visible ? 4 / um : 6 / um;
+    const hungry = core0 && !thread.visible ? (core0 / R) ** 3 : 0, area = thread.visible ? 4 / um : 6 / um;
     s.read('a', thread.visible ? 'One cell drawn out into a thread' : count === 1 ? 'One ball-shaped cell, cut in half' : `${count} cells, cut in half`);
     s.read('b', `${fmt(um, 0)} µm wide: ${um < 40 ? 'a normal body cell' : um < 90 ? 'as wide as a hair' : um < 160 ? 'like a human egg cell' : 'far bigger than normal cells'}`);
-    s.read('c', `${hungry > 0.001 ? `${fmt(hungry * 100, 0)} % of the inside gets no oxygen` : 'Oxygen reaches everything'} (${fmt(area * 1000, 0)} mm² of skin per mm³)`);
+    s.read('c', `${hungry > 0.001 ? `${fmt(hungry * 100, 0)} % of the inside gets none` : 'It reaches everything'} (${fmt(area * 1000, 0)} mm² of skin per mm³)`);
   }
   const start = (i) => { const a = rand() * 6.283, r = R * Math.sqrt(rand()), c = i % Math.max(1, count); return level(r) > rand() ? { c, x: Math.cos(a) * r, y: Math.sin(a) * r } : { c, x: Math.cos(a) * R * 0.99, y: Math.sin(a) * R * 0.99 }; };
   return {

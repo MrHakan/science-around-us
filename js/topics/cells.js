@@ -80,7 +80,7 @@ export default {
   },
   quiz: [
     {
-      q: 'A sore throat is caused by bacteria. How are those bacterial cells different from your own cells?',
+      q: 'Some sore throats are caused by bacteria. How are these cells different from your own cells?',
       options: [
         'They are much bigger than human cells',
         'Their DNA sits loose, with no nucleus',

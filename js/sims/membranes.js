@@ -37,7 +37,7 @@ export default {
     days: { label: 'Days in a warm kitchen', min: 0, max: 4, step: 0.1, value: 1, unit: 'days', digits: 1, when: (p) => p.mode === 'food' },
   },
   actions: { fresh: 'Fresh water (0 %)', match: 'Like blood (0.9 %)', sea: { label: 'Seawater (3.5 %)', primary: true } },
-  readouts: { a: 'Salt', b: 'Water', c: 'Result' },
+  readouts: { a: { tank: 'Salt', cell: 'Salt', drink: 'Salt', finger: 'Nerve', food: 'Salt' }, b: 'Water', c: 'Result' },
   notes: {
     wall: { title: 'A choosy wall', text: 'The gaps let water through but hold back the salt, much like the skin of a living cell.' },
     level: { title: 'The salty side rises', text: 'More water wanders in than out, until the higher water pushes back hard enough.' },
@@ -181,7 +181,7 @@ function drink(s) {
       C.forEach((c, i) => { const y = (c.f + 0.02 * Math.sin(t + c.w)) * 0.86 + 0.07, x = c.r * Math.cos(c.a + t * 0.15), z = c.r * Math.sin(c.a + t * 0.15); q.setFromEuler(new s.THREE.Euler(c.w + t * 0.3, c.w * 2, t * 0.2)); if (i < n) { cubes.turn(i, -2.35 + x, 0.06 + y * K, z, 1, q); if (need > 0.05) cubes.turn(35 + i, 2.35 + x, 0.06 + y * need * K, z, 1, q); else cubes.hide(35 + i); } else { cubes.hide(i); cubes.hide(35 + i); } }); cubes.done();
       who.joints.body.scale.z = 1 + 0.015 * Math.sin(t * 1.6);
     },
-    read() { const g = goal(), net = 1 - g; s.read('a', `${fmt(p.drink * 10, 0)} grams in the litre you drink`); s.read('b', `${g < 0.05 ? 'Hardly any' : `About ${fmt(g, 1)} litres of`} urine to carry it out`); s.read('c', Math.abs(net) < 0.04 ? 'You gain nothing' : net > 0 ? `You keep up to ${fmt(net, 1)} litres` : `Your body loses ${fmt(-net, 1)} litres`); },
+    read() { const g = goal(), net = 1 - g; s.read('a', `${fmt(p.drink * 10, 0)} ${Math.round(p.drink * 10) === 1 ? 'gram' : 'grams'} in the litre you drink`); s.read('b', `${g < 0.05 ? 'Hardly any' : `About ${fmt(g, 1)} litres of`} urine to carry it out`); s.read('c', Math.abs(net) < 0.04 ? 'You gain nothing' : net > 0 ? `You keep up to ${fmt(net, 1)} litres` : `Your body loses ${fmt(-net, 1)} litres`); },
   };
 }
 
@@ -240,7 +240,7 @@ function finger(s) {
       nerve.visible = p.nerve; stump.visible = loose.visible = !p.nerve; const f = (t * 0.55) % 1; spark.visible = p.nerve && p.mins > 2; spark.position.set(X0 + 0.95 - f * 0.95, CY + 0.13, 0.7); plate.visible = down > 0.02; bath.visible = down < 0.3 && p.mins > 0;
       for (let i = 0; i < 40; i++) { const k = i % 7, u = ((i * 0.37 + t * 0.12) % 1), x = 0.7 - 2.3 * u; if (down > 0.95 && w > 0.4 && k > 0 && k < 6) { const a = LINES[k] * 1.25 + swerve(k, x), [z, y] = plan(x, a, w); beads.at(i, x, y + 0.05, z, 1.1); } else beads.hide(i); } beads.done();
     },
-    read() { s.read('a', p.nerve ? 'Not the cause: it works in fresh water too' : 'Nerve cut: no orders reach the vessels'); s.read('b', p.press ? (w > 0.4 ? 'Squeezed into the folds and away' : 'Caught as a thin film: slippery') : `${fmt(p.mins, 0)} minutes in warm water`); s.read('c', w < 0.05 ? 'Vessels wide open, skin smooth' : w < 0.7 ? 'Vessels tighten, first folds' : 'Vessels narrow, skin deeply wrinkled'); },
+    read() { s.read('a', p.nerve ? 'At work: it can tighten the vessels' : 'Cut: no orders reach the vessels'); s.read('b', p.press ? (w > 0.4 ? 'Squeezed into the folds and away' : 'Caught as a thin film: slippery') : `${fmt(p.mins, 0)} minutes in warm water`); s.read('c', w < 0.05 ? 'Vessels wide open, skin smooth' : w < 0.7 ? 'Vessels tighten, first folds' : 'Vessels narrow, skin deeply wrinkled'); },
   };
 }
 

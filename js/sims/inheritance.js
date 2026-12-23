@@ -34,7 +34,7 @@ export default {
     pigment: { label: 'Brown pigment in the iris', min: 0, max: 100, step: 1, value: 85, unit: '%', when: (p) => p.mode === 'eye' },
   },
   actions: { one: '1 more', ten: '10 more', hundred: { label: '100 more', primary: true }, again: 'Start again' },
-  readouts: { a: 'Parents', b: 'Expected', c: 'Result' },
+  readouts: { a: { tray: 'Parents', family: 'Parents', eye: 'Genes' }, b: { tray: 'Expected', family: 'The draw', eye: 'Pigment' }, c: 'Result' },
   notes: {
     give: { title: 'What a parent can give', text: 'Two versions of the gene. Each egg, sperm or pollen grain gets only one of them, by chance.' },
     ringAt: { title: 'The black ring', text: 'It marks the share you would expect. Small families often miss it, large numbers come close.' },
@@ -97,7 +97,7 @@ function tray(s) {
       for (let k = 0; k < 4; k++) for (let u = Math.min(CAP, used[k]); u < CAP; u++) { balls.hide(k * CAP + u); iris.hide(k * CAP + u); pupil.hide(k * CAP + u); } balls.done(); iris.done(); pupil.done();
       tubes.forEach((g, i) => { if (!g.visible) return; const goal = n ? (count[names[i]] || 0) / n : 0; shown[i] += (goal - shown[i]) * Math.min(1, dt * 5); const h = Math.max(0.004, shown[i] * H * 0.98); g.f.scale.y = h; g.f.position.y = 0.08 + h / 2; }); this.count = count;
     },
-    read() { const [A, B] = T0.parents[p.who], n = Math.round(p.n), c = this.count || {}; s.read('a', `${A} and ${B}`); s.read('b', names.map((k) => [k, cells.filter((x) => x.kind === k).length]).filter((x) => x[1]).map(([k, m]) => `${k} ${m} in 4`).join(', ')); s.read('c', n ? names.filter((k) => c[k]).map((k) => `${c[k]} ${k.toLowerCase().length < 3 ? `type ${k}` : k.toLowerCase()}`).join(', ') : 'No offspring yet'); },
+    read() { const [A, B] = T0.parents[p.who], n = Math.round(p.n), c = this.count || {}; s.read('a', `${A} and ${B}`); s.read('b', names.map((k) => [k, cells.filter((x) => x.kind === k).length]).filter((x) => x[1]).map(([k, m]) => `${k} ${m} in 4`).join(', ')); s.read('c', n ? names.filter((k) => c[k]).map((k) => `${c[k]} ${k.toLowerCase().length < 3 ? `type ${k}` : k.toLowerCase().replace(/ eyes$/, '-eyed')}`).join(', ') : 'No offspring yet'); },
   };
 }
 

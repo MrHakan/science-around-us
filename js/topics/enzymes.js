@@ -13,7 +13,7 @@ export default {
       body: [
         '<p>Chew a piece of plain bread for thirty seconds and it begins to taste faintly sweet. Inside your mouth, proteins called <span class="term" data-def="A folded protein that speeds up a specific chemical reaction in living things (inside cells or, like digestive enzymes, outside them) without being used up.">enzymes</span> are already splitting starch into smaller sugars.</p>',
         '<p>At body temperature, most chemical reactions inside a cell would crawl far too slowly to keep you alive. Enzymes act as biological <span class="term" data-def="A substance that speeds up a chemical reaction without being consumed by it.">catalysts</span>. They speed reactions up by a million times or more without being used up.</p>',
-        '<p>Every reaction has an energy hurdle called its <span class="term" data-def="The minimum energy colliding molecules need before chemical bonds can break and reform.">activation energy</span>. Colliding molecules must clear that hurdle before bonds can break and reform. An enzyme opens a lower-energy route, letting thousands of reactions happen every second at gentle temperatures.</p>',
+        '<p>Every reaction has an energy hurdle called its <span class="term" data-def="The minimum energy colliding molecules need before chemical bonds can break and reform.">activation energy</span>. Colliding molecules must clear that hurdle before bonds can break and reform. An enzyme opens a lower-energy route. A typical one then handles about ten molecules a second at gentle temperatures, and the fastest more than a million.</p>',
       ].join(''),
     },
     {

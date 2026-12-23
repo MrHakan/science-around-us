@@ -13,7 +13,7 @@ export default {
       body: [
         '<p>Look at a cat’s paw, a bird’s wing and your own hand. Beneath the skin, all three are built from the same basic set of arm and finger bones, reshaped for different lives.</p>',
         '<p>Biologists have found that every living thing on Earth descends from a single <span class="term" data-def="An ancient species from which two or more later species evolved.">common ancestor</span> that lived more than 3.5 billion years ago. Over vast stretches of time, populations split into separate branches, each adapting to its own way of life.</p>',
-        '<p>About 2 million <span class="term" data-def="A group of closely related living things that share key traits and usually breed with one another.">species</span> have been named so far, and millions more remain undiscovered. Every living species sits on the outer edge of the tree today — no living creature is the ancestor of another.</p>',
+        '<p>About 2 million <span class="term" data-def="A group of closely related living things that share key traits and usually breed with one another.">species</span> have been named so far, and millions more remain undiscovered. Every living species sits on the outer edge of the tree today — no living species is the ancestor of another.</p>',
       ].join(''),
     },
     {

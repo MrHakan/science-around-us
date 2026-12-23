@@ -27,7 +27,7 @@ export default {
     by: { label: 'Compare by', value: 'number', options: [{ value: 'number', label: 'Number' }, { value: 'weight', label: 'Weight' }, { value: 'old', label: 'The old claim' }], when: (p) => p.mode === 'count' },
   },
   actions: { fridge: 'Fridge (4 °C)', drug: { label: 'Add antibiotic', primary: true }, reset: 'Start again' },
-  readouts: { a: 'Time', b: 'Bacteria', c: 'What is happening' },
+  readouts: { a: { grow: 'Time', milk: 'Time', count: 'Who' }, b: 'Bacteria', c: { grow: 'What is happening', milk: 'What is happening', count: 'Compared' } },
   chart: { height: 130, label: 'Number of bacteria, or acidity of the milk, against time' },
   notes: {
     one: { title: 'A bacterium', text: 'A complete living thing in a single cell. When it has grown to twice its length, it splits in two.' },
@@ -202,7 +202,7 @@ function milk(s) {
       const tilt = 0.2 * Math.sin(t * 1.1); jar.rotation.z = tilt; jar.position.y = 0.08 + 0.72 * Math.abs(Math.sin(tilt)); const a = geo.attributes.position, lag = Math.tan(-tilt) * (1 - clamp(stick * 1.15, 0, 1));
       for (let i = 0; i < a.count; i++) if (base[i * 3 + 1] > 0) a.setY(i, 0.7 + base[i * 3] * lag); a.needsUpdate = true; geo.computeVertexNormals();
       if ((tick += dt) < 0.12) return; tick = 0;
-      s.read('a', `${fmt(p.hours, 1)} h at ${p.batch === 'cold' ? '4' : '43'} °C`); s.read('b', p.batch === 'none' ? 'None were added' : `${fmt(B1, 0)} times as many as at the start`); s.read('c', `pH ${fmt(ph, 1)}: ${ph > 5.35 ? 'still liquid milk' : ph > 4.75 ? 'the protein is clumping' : 'set: this is yoghurt'}`);
+      s.read('a', `${fmt(p.hours, 1)} h at ${p.batch === 'cold' ? '4' : '43'} °C`); s.read('b', p.batch === 'none' ? 'None were added' : B1 < 1.5 ? 'As many as at the start' : `${fmt(B1, 0)} times as many as at the start`); s.read('c', `pH ${fmt(ph, 1)}: ${ph > 5.35 ? 'still liquid milk' : ph > 4.75 ? 'the protein is clumping' : 'set: this is yoghurt'}`);
     },
     chart(ctx, w, h, c) {
       const line = p.batch === 'warm' ? WARM : p.batch === 'cold' ? COLD : NONE, box = { x: 46, y: 10, w: w - 62, h: h - 40 };

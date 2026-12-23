@@ -100,7 +100,7 @@ function gene(s) {
     read() {
       const d = done(), slot = Math.min(Math.floor(d), list.length - 1), c = code.replace(/T/g, 'U').slice(slot * 3, slot * 3 + 3), n = list.filter((w) => w !== 'STOP').length;
       s.read('a', p.part < 43 ? 'Copying the gene into a message' : d < list.length ? 'Reading the message' : 'Finished'); s.read('b', p.part < 43 ? `${fmt(copied(), 0)} of ${code.length} copied` : `${c} means ${list[slot] === 'STOP' ? 'stop' : FULL[list[slot]]}`);
-      s.read('c', { none: `A chain of ${n} building blocks`, silent: 'GCC also means alanine: same chain', swap: 'One building block is different', stop: `Cut short after ${n} building blocks`, lost: 'Every block after the first is wrong' }[p.typo]);
+      s.read('c', p.part < 43 ? 'No chain yet' : d < list.length ? `${Math.min(n, Math.floor(d))} of ${n} building blocks hooked on` : { none: `A chain of ${n} building blocks`, silent: 'GCC also means alanine: same chain', swap: 'One building block is different', stop: `Cut short after ${n} building blocks`, lost: 'Every block after the first is wrong' }[p.typo]);
     },
   };
 }
@@ -148,7 +148,7 @@ function cells(s) {
   return {
     root, pick() { own = lit(); glow = 0; },
     update(dt, t) { glow = Math.min(1, glow + dt * 1.6); for (const k of kinds) { M[k].visible = k === p.cell; M[k].scale.setScalar(0.7 + 0.3 * ease(glow)); } nerve.rotation.y = 0.15 * Math.sin(t * 0.4); roles.forEach((r, i) => { const on = r === 'all' || r === p.cell; lamps.at(i, ...at(i), on ? 1.15 : 0.8).tint(i, r === 'all' ? green : on ? warm : grey); }); lamps.done(); for (let i = 0; i < 26; i++) { const f = (i / 26 + t * 0.16) % 1, [x, y] = at(own[i % own.length]), e = ease(f); flow.at(i, lerp(x, 1.5, e), lerp(y, 1.5, e) + 0.35 * Math.sin(f * Math.PI), 0.35 * Math.sin(f * Math.PI) + 0.25, Math.sin(f * Math.PI) * 1.1 + 0.01); } flow.done(); },
-    read() { s.read('a', { nerve: 'Nerve cell: carries signals', muscle: 'Muscle cell: pulls', skin: 'Skin cell: makes a tough cover' }[p.cell]); s.read('b', 'The same 3.1 billion in all three'); s.read('c', 'About half of the genes are on, a different half in each'); },
+    read() { s.read('a', { nerve: 'Nerve cell: carries signals', muscle: 'Muscle cell: pulls', skin: 'Skin cell: makes a tough cover' }[p.cell]); s.read('b', 'The same 3.1 billion in all three'); s.read('c', 'About half of the genes are on: most of them everywhere, some only here'); },
   };
 }
 

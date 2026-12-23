@@ -44,7 +44,7 @@ export default {
     size: { label: 'Size of the skin at the start', min: 1, max: 3, step: 0.1, value: 2, digits: 1, when: (p) => p.mode === 'zebra' },
   },
   actions: { play: { label: 'Play', primary: true }, start: 'Start again', other: 'Another zebra' },
-  readouts: { a: 'Now', b: 'Size', c: 'Detail' },
+  readouts: { a: 'Now', b: { start: 'Size', body: 'Size', hand: 'Result', zebra: 'Size' }, c: 'Detail' },
   notes: {
     shell: { title: 'A clear shell', text: 'It protects the egg on its way to the womb. Inside it the cells divide, but the whole does not grow.' },
     heart: { title: 'The heart', text: 'It starts to beat about three weeks after fertilisation, when it is still a simple tube.' },
@@ -89,7 +89,7 @@ function first(s) {
       shell.visible = hatch < 0.95; shell.position.set(0.25 * hatch, y0 + 1.1 * hatch, -0.4 * hatch); shell.scale.setScalar(1 + 0.12 * hatch); shell.material.opacity = 0.2 * (1 - hatch); wall.position.y = lerp(-1.1, 0.12, ramp(d, 5.6, 6.3)); wall.visible = d > 5.6;
       swim.forEach((q, i) => { const on = i ? 1 - ramp(d, 0.3, 0.7) : 1 - ramp(d, 0.15, 0.45); q.head.visible = on > 0.05; q.tail.show(on > 0.05); if (on <= 0.05) return; const rr = q.r + (i ? 0.05 * Math.sin(t * 2 + i) : 0) + 0.6 * (1 - on) * (i ? 1 : -0.2), c = Math.cos(q.a + 2.2), e = Math.sin(q.a + 2.2), pt = (u, o) => [c * (rr + u) - e * o, 1.9 + e * (rr + u) + c * o, q.z + 0.3]; q.head.position.set(...pt(0, 0)); q.head.rotation.z = Math.atan2(e, c); q.tail.set(Array.from({ length: 10 }, (_, j) => pt(0.06 + j * 0.05, 0.05 * (j / 6) * Math.sin(t * 9 + i - j * 0.9)))); });
     },
-    read() { const d = p.day; s.read('a', d < 0.15 ? 'A sperm reaches the egg' : d < 1 ? 'One fertilised cell' : d < 3.3 ? `${count} cells` : d < 4.5 ? `${count} cells, a solid ball` : d < 5.6 ? 'A hollow ball of cells' : d < 6.2 ? 'It slips out of its shell' : 'It settles in the wall of the womb'); s.read('b', d < 5.4 ? 'About 0.1 mm, a speck you can barely see' : 'About 0.2 mm'); s.read('c', d < 4.5 ? 'The cells get smaller with each division' : 'Two kinds of cells: outside and inside'); },
+    read() { const d = p.day; s.read('a', d < 0.15 ? 'A sperm reaches the egg' : d < 1 ? 'One fertilised cell' : d < 3.3 ? `${count} cells` : d < 4.5 ? `${count} cells, a solid ball` : d < 5.6 ? 'A hollow ball of cells' : d < 6.2 ? 'It slips out of its shell' : 'It settles in the wall of the womb'); s.read('b', d < 5.4 ? 'About 0.1 mm, a speck you can barely see' : 'About 0.2 mm'); s.read('c', d < 1 ? 'Not divided yet' : d < 4.5 ? 'The cells get smaller with each division' : 'Two kinds of cells: outside and inside'); },
   };
 }
 

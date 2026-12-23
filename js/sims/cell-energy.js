@@ -42,7 +42,7 @@ export default {
     age: { label: 'Billion years ago', min: 0, max: 4, step: 0.05, value: 0, digits: 1, when: (p) => p.mode === 'planet' },
   },
   actions: { night: 'Night', even: 'Just break even', day: { label: 'Sunny day', primary: true } },
-  readouts: { a: 'Made by plants', b: 'Used up', c: 'Result' },
+  readouts: { a: { pond: 'Made by plants', leaf: 'Caught', room: 'Made by plants', planet: 'Made by plants' }, b: { pond: 'Used up', leaf: 'Not caught', room: 'Used up', planet: 'Used up' }, c: 'Result' },
   chart: { height: 140, label: 'Oxygen made against light, light swallowed by colour, or the air over time' },
   notes: {
     weed: { title: 'Pondweed', text: 'It makes sugar from light, water and carbon dioxide. The bubbles are oxygen, the waste it does not need.' },
@@ -251,7 +251,7 @@ function room(s) {
       const pace = 1.4 + Math.min(3, c) * 1.2; who.joints.body.scale.z = 1 + 0.06 * Math.sin(t * pace); who.joints.head.rotation.x = Math.min(0.35, c * 0.09);
       if ((tick += dt) < 0.12) return; tick = 0;
       const made = p.plants * (p.lit ? 0.12 * (c / (c + 0.02)) : 0);
-      s.read('a', `${fmt(made, 0)} litres of oxygen an hour`); s.read('b', `24 litres an hour by the person${p.plants ? `, ${fmt(p.plants * 0.012, 0)} by the plants` : ''}`); s.read('c', `Oxygen ${fmt(o, 1)} %, carbon dioxide ${fmt(c, c < 0.1 ? 2 : 1)} %: ${c < 0.12 ? 'fresh air' : c < 1 ? 'stuffy' : c < 2.5 ? 'heavy air, drowsy' : 'headache, fast breathing: get out'}`);
+      s.read('a', `${fmt(made, made > 0 && made < 10 ? 1 : 0)} litres of oxygen an hour`); s.read('b', `24 litres an hour by the person${p.plants ? `, ${fmt(p.plants * 0.012, 0)} by the plants` : ''}`); s.read('c', `Oxygen ${fmt(o, 1)} %, carbon dioxide ${fmt(c, c < 0.1 ? 2 : 1)} %: ${c < 0.12 ? 'fresh air' : c < 1 ? 'stuffy' : c < 2.5 ? 'heavy air, drowsy' : 'headache, fast breathing: get out'}`);
     },
     chart(ctx, box, c) {
       const m = plot(ctx, { ...box, xmin: 0, xmax: 72, ymin: 0, ymax: 5, xlabel: 'hours', ylabel: '% of the air: carbon dioxide (dark), oxygen lost (red)', c, grid: 5, series: [{ data: air.map(([h, , x]) => [h, x]), color: c.ink }, { data: air.map(([h, o]) => [h, clamp(20.9 - o, 0, 5)]), color: c.bad }] });
