@@ -128,7 +128,7 @@ export default {
     },
   ],
   sources: [
-    { title: 'OpenStax University Physics Vol. 1, ch. 5 — Newton’s Laws of Motion', url: 'https://openstax.org/books/university-physics-volume-1/pages/5-introduction' },
+    { title: 'University Physics Volume 1, section 5.2: Newton’s First Law', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-1/pages/5-2-newtons-first-law' },
     { title: 'University Physics Volume 1, section 6.2: Friction', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-1/pages/6-2-friction' },
     { title: 'Two New Sciences, pp. 160–243 (balls on ramps, the pendulum and the nail)', by: 'Galileo Galilei', year: 1638, url: 'https://galileoandeinstein.phys.virginia.edu/tns_draft/tns_160to243.html' },
     { title: 'Voyager 1 Fires Up Thrusters After 37 Years', by: 'NASA', year: 2017, url: 'https://science.nasa.gov/missions/voyager-program/voyager-1-fires-up-thrusters-after-37-years' },

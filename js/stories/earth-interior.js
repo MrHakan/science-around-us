@@ -17,7 +17,7 @@ export default [
       { title: 'Inge Lehmann’s paper: “P’” (1936)', by: 'M. Kölbl-Ebert', year: 2001, url: 'https://doi.org/10.18814/epiiugs/2001/v24i4/007' },
       { title: 'Revisiting Seismological Discoveries of the Inner Core', by: 'A. T. Ringler et al.', year: 2025, url: 'https://doi.org/10.1785/0220250069' },
       { title: 'Seismic Shadow Zone: Basic Introduction', by: 'IRIS / EarthScope Consortium', url: 'https://www.iris.edu/hq/inclass/animation/seismic_shadow_zone_basic_introduction' },
-      { title: 'University Physics Volume 1, chapter 16: Waves', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-1/pages/16-introduction' },
+      { title: 'University Physics Volume 1, section 16.1: Traveling Waves', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-1/pages/16-1-traveling-waves' },
     ],
   },
   {

@@ -26,7 +26,7 @@ export default {
     day: { label: 'Days since learning', min: 0, max: 35, step: 0.5, value: 0, when: (p) => p.mode === 'forget' },
   },
   actions: { once: 'Try once', more: { label: 'Practise 50 times', primary: true }, sleep: 'Sleep on it', use: 'Use the connection', weeks: 'Play five weeks', reset: 'Start again' },
-  readouts: { a: 'Now', b: 'Result', c: 'Connections', d: 'What it means' },
+  readouts: { a: 'Now', b: 'Result', c: { practice: 'Connections', synapse: 'Connection', forget: 'Practice' }, d: 'What it means' },
   chart: { height: 135, label: 'Progress over tries or days' },
   notes: {
     cell: { title: 'Nerve cell', text: 'It adds up what arrives. If it is enough, it sends a pulse on. In a real brain many have thousands of partners.' },
@@ -105,7 +105,7 @@ function practice(s) {
       lamps.forEach((m, i) => { const k = on && i === now && (u < 0.9 || !slow) ? 1 : 0; m.material.emissive.copy(s.tone(tones[i])).multiplyScalar(k * 0.8); m.scale.setScalar(1 + k * 0.15); }); keys.forEach((k, i) => { const w = on && i === choice && (u > 0.66 || !slow) ? 1 : 0; k.rotation.z += (-0.1 * w - k.rotation.z) * Math.min(1, dt * 18); fing[i].position.y += (1.86 - 0.2 * w - fing[i].position.y) * Math.min(1, dt * 18); });
       const judge = p.ear && on && (u > 0.7 || !slow); light.material.color.copy(judge ? (ok ? good : redC) : grey); light.material.emissive.copy(light.material.color).multiplyScalar(judge ? 0.6 : 0);
       if ((clock += dt) < 0.12) return; clock = 0; const sk = hist[hist.length - 1][1], strong = W2.flat().filter((w) => w > 0.35).length;
-      s.read('a', night > 0 ? 'Asleep: the day’s paths light up again' : tries ? `${tries} tries so far` : 'Before the first try'); s.read('b', `Right key ${fmt(sk * 100)} % of the time`); s.read('c', `${strong} strong connections to the fingers`); s.read('d', sk < 0.4 ? 'Mostly guessing' : sk < 0.7 ? 'Getting there' : sk < 0.92 ? 'Good, with slips' : 'It runs by itself');
+      s.read('a', night > 0 ? 'Asleep: the day’s paths light up again' : tries ? `${tries} ${tries === 1 ? 'try' : 'tries'} so far` : 'Before the first try'); s.read('b', `Right key ${fmt(sk * 100)} % of the time`); s.read('c', `${strong} strong connections to the fingers`); s.read('d', sk < 0.4 ? 'Mostly guessing' : sk < 0.7 ? 'Getting there' : sk < 0.92 ? 'Good, with slips' : 'It runs by itself');
     },
     chart(ctx, w, h, c) { const x = 46, W = w - 62, hi = Math.max(150, tries); plot(ctx, { x, y: 10, w: W, h: h - 34, xmin: 0, xmax: hi, ymin: 0, ymax: 1.08, c, grid: 2, series: [{ data: [[0, 0.25], [hi, 0.25]], color: c.muted, width: 1, dash: [4, 4] }, { data: hist, color: c.hot, width: 2.2 }] }); label(ctx, 'right keys', x + 6, 24, { color: c.hot, size: 12 }); label(ctx, 'guessing', x + W - 4, 10 + (h - 34) * (1 - 0.25 / 1.08) - 5, { color: c.muted, size: 11, align: 'right' }); label(ctx, '100 %', x - 5, 18, { color: c.muted, size: 11, align: 'right' }); label(ctx, `${hi} tries`, x + W, h - 5, { color: c.muted, size: 11, align: 'right' }); },
   };
@@ -136,7 +136,7 @@ function synapse(s) {
       SP.forEach((q, i) => store.at(i, q[0], q[1] + 0.02 * Math.sin(t * 2 + i) - (u > 0.4 && u < 0.6 && i % 3 === 0 ? 0.16 : 0), q[2])); store.done();
       M.forEach((m, i) => { if (m.u < 0) { mess.hide(i); return; } m.u += dt / 0.55; const y = 2.12 - Math.min(1, m.u) * 0.28, f = m.u > 1 ? 1 - (m.u - 1) : 1; if (m.u > 2) m.u = -1; mess.at(i, m.x + m.d * Math.min(2, m.u), y, m.z + m.e * Math.min(2, m.u), Math.max(0, f)); }); mess.done(); IO.forEach((m, i) => { if (m.u < 0) { ions.hide(i); return; } m.u += dt / 0.7; ions.at(i, m.x * (1 - m.u * 0.5), top - m.u * 1.1, m.z * (1 - m.u * 0.5), 1); if (m.u > 1) m.u = -1; }); ions.done();
       if (u >= 0 && u < 0.45) { const a = path.getPoint(u / 0.45); pulse.at(0, a.x, a.y, a.z); } else pulse.hide(0); const go = u > 0.8 && (fire || S > 0.6), w = clamp((u - 0.8) / 0.2, 0, 1); if (go) pulse.at(1, 0.4 + w * 4, 0.52, 0.42 - w * 0.4, 1.1); else pulse.hide(1); pulse.done();
-      if ((clock += dt) < 0.12) return; clock = 0; s.read('a', burst > 0 || u >= 0 ? 'In use' : n ? 'Quiet' : 'A weak connection'); s.read('b', `Used ${n} times`); s.read('c', `${Math.round(S * NR)} landing sites`); s.read('d', S > 0.75 ? 'Strong: one signal is enough' : S > 0.45 ? 'Growing stronger' : S < 0.2 ? 'Fading' : 'Weak: the message often gets lost');
+      if ((clock += dt) < 0.12) return; clock = 0; s.read('a', burst > 0 || u >= 0 ? (fire || S > 0.6 ? 'In use together' : 'A signal, but the lower cell stays quiet') : n ? 'Quiet' : 'A weak connection'); s.read('b', `Used ${n} times`); s.read('c', `${Math.round(S * NR)} landing sites`); s.read('d', S > 0.75 ? 'Strong: one signal is enough' : S > 0.45 ? 'Growing stronger' : S < 0.2 ? 'Fading' : 'Weak: the message often gets lost');
     },
     chart(ctx, w, h, c) { const x = 20, W = w - 36, hi = Math.max(60, n); plot(ctx, { x, y: 10, w: W, h: h - 34, xmin: 0, xmax: hi, ymin: 0, ymax: 1.1, c, grid: 2, series: [{ data: hist, color: c.hot, width: 2.2 }] }); label(ctx, 'strength of the connection', x + 6, 24, { color: c.hot, size: 12 }); label(ctx, `${hi} uses`, x + W, h - 5, { color: c.muted, size: 11, align: 'right' }); },
   };

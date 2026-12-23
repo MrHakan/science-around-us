@@ -40,7 +40,7 @@ export default {
     mucus: { label: 'Mucus layer', min: 0, max: 100, step: 1, value: 100, unit: '%', when: (p) => p.mode === 'wall' },
   },
   actions: { bread: { label: 'Eat a slice of bread', primary: true }, beans: 'Eat beans', chips: 'Eat chips', reset: 'Start again' },
-  readouts: { a: 'Where', b: 'Energy in the meal', c: 'Passed into the blood', d: 'Now' },
+  readouts: { a: { gut: 'Where', villi: 'Where', wall: 'Stomach juice' }, b: { gut: 'Energy in the meal', villi: 'Surface', wall: 'At the cells' }, c: { gut: 'Passed into the blood', villi: 'Passed into the blood', wall: 'Harm' }, d: { gut: 'Now', villi: 'Now', wall: 'What it means' } },
   notes: {
     stomach: { title: 'Stomach', text: 'A stretchy bag of muscle. It mixes the food with acid and lets it out a spoonful at a time.' },
     small: { title: 'Small intestine', text: 'About as wide as a thumb and several metres long. Nearly everything useful crosses into the blood here.' },
@@ -264,7 +264,7 @@ function villi(s) {
       sugar.done(); if (seen) last = seen; caught += got; if (dt > 0) rate += (got / dt - rate) * Math.min(1, dt * 0.6);
       if ((clock += dt) < 0.2) return; clock = 0;
       const area = 1 + (spots.length * 2 * Math.PI * R * (p.villi > 1 ? h : 0)) / (W * D);
-      s.read('a', 'Wall of the small intestine'); s.read('b', `Surface: ${fmt(area, 1)} × a flat wall`); s.read('c', `${caught} sugar molecules`); s.read('d', `${fmt(rate)} per second`);
+      s.read('a', 'Wall of the small intestine'); s.read('b', `${fmt(area, 1)} × a flat wall`); s.read('c', `${caught} sugar molecules`); s.read('d', `${fmt(rate)} per second`);
     },
   };
 }
@@ -328,7 +328,7 @@ function stomachWall(s) {
       cells.done(); core.done(); store.done();
       ph += (clamp(7 - 0.6 * (dt > 0 ? hits / dt : 0), -4, 7) - ph) * Math.min(1, dt * 0.7);
       if ((clock += dt) < 0.25) return; clock = 0;
-      s.read('a', 'Stomach juice: about pH 2'); s.read('b', `At the cells: about pH ${fmt(clamp(ph, 2, 7), 0)}`); s.read('c', `${bad} of ${cellCount} cells damaged`); s.read('d', ph < 4.5 ? 'Acid is burning the cells' : bad > 2 ? 'New cells are healing the wall' : 'The wall is safe');
+      s.read('a', 'About pH 2'); s.read('b', `About pH ${fmt(clamp(ph, 2, 7), 0)}`); s.read('c', `${bad} of ${cellCount} cells damaged`); s.read('d', ph < 4.5 ? 'Acid is burning the cells' : bad > 2 ? 'New cells are healing the wall' : 'The wall is safe');
     },
   };
 }

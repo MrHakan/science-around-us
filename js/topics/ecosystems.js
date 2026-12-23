@@ -115,8 +115,8 @@ export default {
     },
   ],
   sources: [
-    { title: 'OpenStax Biology 2e, ch. 46 — Ecosystems', url: 'https://openstax.org/books/biology-2e/pages/46-introduction' },
-    { title: 'OpenStax Biology 2e, ch. 45 — Population and Community Ecology', url: 'https://openstax.org/books/biology-2e/pages/45-introduction' },
+    { title: 'Biology 2e, section 46.2: Energy Flow through Ecosystems', by: 'OpenStax', url: 'https://openstax.org/books/biology-2e/pages/46-2-energy-flow-through-ecosystems' },
+    { title: 'Biology 2e, section 45.6: Community Ecology', by: 'OpenStax', url: 'https://openstax.org/books/biology-2e/pages/45-6-community-ecology' },
     { title: 'Do trophic cascades affect the storage and flux of atmospheric carbon? An analysis of sea otters and kelp forests (Wilmers et al., 2012)', url: 'https://doi.org/10.1890/110176' },
     { title: 'Energy and protein feed-to-food conversion efficiencies in the US and potential food security gains from dietary changes (Shepon et al., 2016)', url: 'https://doi.org/10.1088/1748-9326/11/10/105002' },
     { title: 'The strength of the Yellowstone trophic cascade after wolf reintroduction (Ripple et al., 2025)', url: 'https://doi.org/10.1016/j.gecco.2025.e03428' },

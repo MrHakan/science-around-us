@@ -30,7 +30,7 @@ export default {
       body: [
         '<p>If every spike has the same height, how does your brain tell a feather touch from a firm grip? By timing. A stronger steady push makes the neuron fire more spikes per second — a higher <span class="term" data-def="How many electrical spikes a neuron fires each second.">firing rate</span> — rather than bigger spikes.</p>',
         '<p>Speed matters too. Many vertebrate axons are wrapped in fatty insulating sleeves called <span class="term" data-def="A fatty insulating sleeve wrapped around many axons that lets electrical signals travel much faster.">myelin</span>, separated by tiny bare gaps. Instead of recharging every millimetre of membrane, the electrical current leaps from gap to gap.</p>',
-        '<p>That jump makes a huge difference. A bare axon carries signals at about 1 metre per second, roughly a slow walking pace. A large myelinated nerve fibre carries impulses up to about 100 metres per second — the length of a football pitch in one second. That is fast enough to pull your hand off a hot pan before you consciously register pain.</p>',
+        '<p>That jump makes a huge difference. A bare axon carries signals at about 1 metre per second, roughly a slow walking pace. A large myelinated nerve fibre carries impulses up to about 100 metres per second — the length of a football pitch in one second. The thinner fibres that warn of heat manage about 15. That is still fast enough to pull your hand off a hot pan before you feel pain.</p>',
         '<p>At the far end of the axon, the spike reaches the synapse. There it triggers tiny packets to release chemical <span class="term" data-def="Chemical messengers released across a synapse to pass a signal from one neuron to the next cell.">neurotransmitters</span> across the narrow gap to the next cell.</p>',
       ].join(''),
     },
@@ -106,7 +106,7 @@ export default {
         'Your muscles react with no nerve signal',
       ],
       answer: 0,
-      why: 'Fatty myelin sleeves let the signal leap from gap to gap, at up to about 100 metres per second. That is fast for a body, yet light is millions of times faster.',
+      why: 'Fatty myelin sleeves let the signal leap from gap to gap. Heat warnings run at about 15 metres per second, the fastest nerves reach 100. Light is still millions of times faster.',
     },
     {
       q: 'A neuron is resting and not sending any signal. Which statement about it is true?',
@@ -120,7 +120,7 @@ export default {
     },
   ],
   sources: [
-    { title: 'OpenStax Biology 2e, ch. 35 — The Nervous System', url: 'https://openstax.org/books/biology-2e/pages/35-introduction' },
+    { title: 'Biology 2e, section 35.2: How Neurons Communicate', by: 'OpenStax', url: 'https://openstax.org/books/biology-2e/pages/35-2-how-neurons-communicate' },
     { title: 'Nobel Prize in Physiology or Medicine 1963 — Eccles, Hodgkin and Huxley', url: 'https://www.nobelprize.org/prizes/medicine/1963/summary/' },
   ],
 };

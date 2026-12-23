@@ -44,7 +44,7 @@ export default {
     over: { label: 'Pant for a minute first', value: false, when: (p) => p.mode === 'hold' },
   },
   actions: { hold: { label: 'Hold your breath', primary: true }, breathe: 'Breathe again', reset: 'Reset' },
-  readouts: { a: 'Air', b: 'Pressure', c: 'Flow', d: 'What it means' },
+  readouts: { a: { chest: 'Air', jar: 'Air', high: 'Outside', hold: 'Now' }, b: { chest: 'Pressure', jar: 'Pressure', high: 'In the air sacs', hold: 'In the air sacs' }, c: { chest: 'Flow', jar: 'Tube', high: 'Blood', hold: 'Blood' }, d: 'What it means' },
   notes: {
     dome: { title: 'Diaphragm', text: 'A thin dome of muscle under the lungs. When it tightens it flattens, and the room above it grows.' },
     lung: { title: 'Lung', text: 'It has no muscle to fill itself. It clings to the chest wall and is pulled wide with it.' },
@@ -223,7 +223,7 @@ function jar(s) {
       plug.visible = !p.open; const f = clamp(Math.abs(speed) * 4, 0, 0.8); if (p.open && f > 0.04) flow.set([0.32, speed > 0 ? 6.1 : 5.3, 0], [0.32, speed > 0 ? 6.1 - f : 5.3 + f, 0]); else flow.visible = false;
       if (dp > 2) tug.set([-0.35, 1.1 - y, 0.3], [-0.35, 1.1 - y - dp * 0.022, 0.3]); else tug.visible = false;
       if ((clock += dt) < 0.1) return; clock = 0;
-      s.read('a', `${fmt((Vb - 0.06) * 1000)} ml of air drawn into the balloons`); s.read('b', `${dp > 0.5 ? '−' : ''}${fmt(dp)} hPa in the bottle against outside`); s.read('c', p.open ? 'The tube is open' : 'The tube is plugged'); s.read('d', p.open ? 'More room, lower pressure: air is pushed in' : 'More room, but no air can follow');
+      s.read('a', `${fmt((Vb - 0.06) * 1000)} ml of air drawn into the balloons`); s.read('b', `${dp > 0.5 ? '−' : ''}${fmt(dp)} hPa in the bottle against outside`); s.read('c', p.open ? 'Open' : 'Plugged'); s.read('d', p.open ? 'More room, lower pressure: air is pushed in' : 'More room, but no air can follow');
     },
     chart(ctx, w, h, c) {
       const V = [], line = (open) => { const out = []; for (let q = 0; q <= 100; q += 4) { const v = (q / 100) * 0.42, d = solve(v, open); out.push([q, open ? 15 * d : 60 * (1013 / (1013 - d) - 1)]); } return out; };
@@ -283,7 +283,7 @@ function high(s) {
       const rate = clamp(now.PA / 100, 0.15, 1); for (let i = 0; i < 16; i++) { const u = (t * 0.45 + i / 16) % 1, a = 3.75 + ((i * 0.618) % 1) * 1.9, out = i % 3 === 0, r = lerp(0.62, 1.12, out ? 1 - u : u); if (i / 16 > rate && !out) { swap.hide(i); continue; } swap.at(i, C[0] + Math.cos(a) * r, C[1] + 0.12 + Math.sin(a) * r, 0.1); swap.tint(i, out ? waste : oxygen); } swap.done();
       if ((clock += dt) < 0.1) return; clock = 0; const S100 = Math.round(now.S * 100);
       tag.set(`${S100} of 100 seats taken`);
-      s.read('a', `Air pressure ${fmt(now.PB * 1.333)} hPa, ${fmt((now.PB / 759.6) * 100)} % of the sea’s`); s.read('b', `Oxygen in the air sacs: ${fmt(now.PA * 1.333)} hPa (at the sea 133)`); s.read('c', `Blood leaves ${S100} % full`);
+      s.read('a', `Air pressure ${fmt(now.PB * 1.333)} hPa, ${fmt((now.PB / 759.6) * 100)} % of the sea’s`); s.read('b', `Oxygen ${fmt(now.PA * 1.333)} hPa (at the sea 133)`); s.read('c', `Leaves the lung ${S100} % full`);
       s.read('d', now.S > 0.92 ? 'You feel nothing' : now.S > 0.82 ? 'Out of breath on the stairs' : now.S > 0.62 ? 'Headache, short breath, poor sleep' : now.S > 0.48 ? 'Every step takes several breaths' : 'You would faint within minutes');
     },
     chart(ctx, w, h, c) {
@@ -337,7 +337,7 @@ function hold(s) {
       cell.material.emissiveIntensity = clamp(fire, 0, 1) * (0.5 + 0.35 * Math.sin(t * (4 + 6 * fire)));
       if ((clock += dt) < 0.08) return; clock = 0; const ph = 6.1 + Math.log10(24 / (0.0307 * PC));
       pH.set(`pH ${fmt(ph, 2)}`); secs.set(state === 'hold' ? `${fmt(time)} s` : ''); secs.show(state === 'hold');
-      s.read('a', state === 'hold' ? `Held for ${fmt(time)} seconds` : stop ? `Held for ${fmt(hist.at(-1)?.[0] || 0)} seconds` : 'Breathing quietly'); s.read('b', `Carbon dioxide ${fmt(PC * 1.333)} hPa, oxygen ${fmt(PO * 1.333)} hPa`); s.read('c', `Acidity of the blood: pH ${fmt(ph, 2)}`);
+      s.read('a', state === 'hold' ? `Held for ${fmt(time)} seconds` : stop ? `Held for ${fmt(hist.at(-1)?.[0] || 0)} seconds` : 'Breathing quietly'); s.read('b', `Carbon dioxide ${fmt(PC * 1.333)} hPa, oxygen ${fmt(PO * 1.333)} hPa`); s.read('c', `Acidity: pH ${fmt(ph, 2)}`);
       s.read('d', state === 'hold' ? (urge < 0.45 ? 'No urge yet' : urge < 0.72 ? 'You want to breathe' : 'The diaphragm jerks by itself') : stop === 'faint' ? 'Out of oxygen before the alarm: you would faint' : stop === 'gasp' ? 'The brain stem took over: you gasp' : 'Press “Hold your breath”');
     },
     chart(ctx, w, h, c) {

@@ -26,7 +26,7 @@ export default {
     sit: { label: 'Sit on the leg', value: false, when: (p) => p.mode === 'foot' },
   },
   actions: { pulse: { label: 'Send a pulse', primary: true }, weak: 'Weak pulse', touch: 'Touch the hot pan', stand: 'Stand up', reset: 'Reset' },
-  readouts: { a: 'Now', b: 'Signal', c: 'Brain', d: 'Time' },
+  readouts: { a: 'Now', b: 'Signal', c: { axon: 'Speed', reflex: 'Brain', foot: 'Brain' }, d: 'Time' },
   chart: { height: 130, label: 'What the nerve does over time' },
   notes: {
     channels: { title: 'Gates in the wall', text: 'When the voltage passes a tipping point, sodium gates snap open here. Positive ions rush in and set off the next stretch.' },

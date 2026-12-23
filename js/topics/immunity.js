@@ -21,9 +21,9 @@ export default {
       title: 'Two layers of defence',
       body: [
         '<p>A scraped knee gets red and warm within minutes, while a cold takes days to clear. That is because your immune system fights infections in two overlapping layers.</p>',
-        '<p>The <span class="term" data-def="Your body’s fast, built-in first line of defence, including skin, mucus, fever and patrolling white blood cells.">innate immune system</span> acts within minutes. Skin and mucus block germs from entering, fever slows some pathogens, and white blood cells swallow intruders on sight. It responds the same way to every threat.</p>',
+        '<p>The <span class="term" data-def="Your body’s fast, built-in first line of defence, including skin, mucus, fever and patrolling white blood cells.">innate immune system</span> acts within minutes. Skin and mucus block germs from entering, fever slows some pathogens, and white blood cells swallow intruders on sight. It knows only the general signs of germs and answers with the same few tools each time.</p>',
         '<p>If a germ gets past those walls, the <span class="term" data-def="The slower, custom-built branch of your immune system that targets a specific germ and remembers it afterward.">adaptive immune system</span> builds a custom response over several days. B cells make Y-shaped proteins called <span class="term" data-def="Y-shaped proteins made by B cells that latch onto a specific germ and flag it for destruction.">antibodies</span>. Antibodies latch onto specific shapes on the microbe and flag it for destruction. Meanwhile, T cells hunt down body cells already hijacked by viruses.</p>',
-        '<p>Once the infection clears, long-lived <span class="term" data-def="Long-lived immune cells left behind after an infection or vaccine, ready to respond fast if the germ returns.">memory cells</span> remain behind. If the same germ returns years later, your body recognises it right away. It mounts a faster, stronger defence before you feel ill.</p>',
+        '<p>Once the infection clears, long-lived <span class="term" data-def="Long-lived immune cells left behind after an infection or vaccine, ready to respond fast if the germ returns.">memory cells</span> remain behind. If the same germ returns years later, your body recognises it right away. It mounts a faster, stronger defence, often before you feel ill.</p>',
       ].join(''),
     },
     {
@@ -109,7 +109,7 @@ export default {
         'Your skin now stops that germ getting in',
       ],
       answer: 0,
-      why: 'Long-lived memory cells stay behind after an infection. When the same germ returns, they recognise it and mount a fast, strong defence before you feel ill.',
+      why: 'Long-lived memory cells stay behind after an infection. When the same germ returns, they recognise it and mount a fast, strong defence, often before you feel ill.',
     },
     {
       q: 'Measles spreads far more easily than a mild infection. How much of a town must be immune to stop measles outbreaks?',
@@ -123,9 +123,9 @@ export default {
     },
   ],
   sources: [
-    { title: 'OpenStax Biology 2e, ch. 42 — The Immune System', url: 'https://openstax.org/books/biology-2e/pages/42-introduction' },
-    { title: 'OpenStax Biology 2e, ch. 21 — Viruses', url: 'https://openstax.org/books/biology-2e/pages/21-introduction' },
-    { title: 'OpenStax Biology 2e, ch. 22 — Prokaryotes: Bacteria and Archaea', url: 'https://openstax.org/books/biology-2e/pages/22-introduction' },
+    { title: 'Biology 2e, section 42.2: Adaptive Immune Response', by: 'OpenStax', url: 'https://openstax.org/books/biology-2e/pages/42-2-adaptive-immune-response' },
+    { title: 'Biology 2e, section 21.3: Prevention and Treatment of Viral Infections', by: 'OpenStax', url: 'https://openstax.org/books/biology-2e/pages/21-3-prevention-and-treatment-of-viral-infections' },
+    { title: 'Biology 2e, section 22.4: Bacterial Diseases in Humans', by: 'OpenStax', url: 'https://openstax.org/books/biology-2e/pages/22-4-bacterial-diseases-in-humans' },
     { title: 'World Health Organization — Herd immunity, lockdowns and COVID-19', url: 'https://www.who.int/news-room/questions-and-answers/item/herd-immunity-lockdowns-and-covid-19' },
   ],
 };

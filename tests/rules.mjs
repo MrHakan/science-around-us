@@ -26,6 +26,7 @@ const sourceRules = (need, where, sources, min) => {
   if (!need(Array.isArray(sources) && sources.length >= min, `${where}: at least ${min} sources`)) return;
   for (const x of sources) {
     need(x.title && /^https:\/\/[^\s]+$/.test(x.url || ''), `${where}: source "${x.title}" needs a title and an https address`);
+    need(!/\/pages\/([0-9]+-)?introduction/.test(x.url || ''), `${where}: "${x.title}" is the opening page of a chapter; name the section that says it`);
     need(x.year === undefined || (Number.isInteger(x.year) && x.year > 1600 && x.year < 2100), `${where}: source "${x.title}": year must be a number`);
   }
   need(new Set(sources.map((x) => x.url)).size === sources.length, `${where}: the same source twice`);
@@ -109,6 +110,7 @@ export function checkSim(id, spec) {
   need(spec.label?.length >= 25 && spec.label.length <= 160, 'label: say in 25–160 characters what is on screen');
   need(spec.views?.home, 'views.home is missing');
   for (const [k, v] of Object.entries(spec.views || {})) need([v.from, v.at].every((q) => Array.isArray(q) && q.length === 3 && q.every(Number.isFinite)), `view "${k}" needs from: [x,y,z] and at: [x,y,z]`);
+  for (const [k, l] of Object.entries(spec.readouts || {})) need(typeof l === 'string' || (spec.params?.mode?.options || []).every((o) => l[o.value ?? o]), `readout "${k}" needs a label, or one for every value of mode`);
   need(!spec.mood || ['paper', 'page', 'sky', 'sea', 'night', 'warm', 'body'].includes(spec.mood), `unknown mood "${spec.mood}"`);
   for (const [k, d] of Object.entries(spec.params || {})) {
     need(d.label, `param "${k}" needs a label`);

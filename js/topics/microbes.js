@@ -121,10 +121,10 @@ export default {
     },
   ],
   sources: [
-    { title: 'OpenStax Microbiology, ch. 1 — An Invisible World', url: 'https://openstax.org/books/microbiology/pages/1-introduction' },
-    { title: 'OpenStax Biology 2e, ch. 22 — Prokaryotes: Bacteria and Archaea', url: 'https://openstax.org/books/biology-2e/pages/22-introduction' },
+    { title: 'Microbiology, section 1.3: Types of Microorganisms', by: 'OpenStax', url: 'https://openstax.org/books/microbiology/pages/1-3-types-of-microorganisms' },
+    { title: 'Biology 2e, section 22.5: Beneficial Prokaryotes', by: 'OpenStax', url: 'https://openstax.org/books/biology-2e/pages/22-5-beneficial-prokaryotes' },
     { title: 'Revised Estimates for the Number of Human and Bacteria Cells in the Body', by: 'R. Sender, S. Fuchs, R. Milo', year: 2016, url: 'https://doi.org/10.1371/journal.pbio.1002533' },
-    { title: 'OpenStax Biology 2e, ch. 21 — Viruses', url: 'https://openstax.org/books/biology-2e/pages/21-introduction' },
+    { title: 'Biology 2e, section 21.1: Viral Evolution, Morphology, and Classification', by: 'OpenStax', url: 'https://openstax.org/books/biology-2e/pages/21-1-viral-evolution-morphology-and-classification' },
     { title: 'World Health Organization — Antimicrobial resistance', url: 'https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance' },
   ],
 };

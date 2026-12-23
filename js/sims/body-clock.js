@@ -45,7 +45,7 @@ export default {
     hour: { label: 'Time of day', min: 7, max: 31, step: 0.25, value: 7, format: hhmm, when: (p) => p.mode !== 'clock' },
   },
   actions: { east: 'Fly east', west: 'Fly west', day: { label: 'One more day', primary: true }, week: 'A week there', coffee: 'Drink a coffee', reset: 'Start again' },
-  readouts: { a: 'Where and when', b: 'The two clocks', c: 'Out of step', d: 'What that feels like' },
+  readouts: { a: { clock: 'Where and when', pressure: 'When', docks: 'When' }, b: { clock: 'The two clocks', pressure: 'Sleep pressure', docks: 'Adenosine' }, c: { clock: 'Out of step', pressure: 'Caffeine', docks: 'Caffeine' }, d: 'What that feels like' },
   chart: { height: 140, label: 'Hours out of step, or the day’s sleep pressure' },
   notes: {
     city: { title: 'You are here', text: 'The globe turns once a day. Where you stand, the local clock follows the Sun, however your own clock is set.' },
@@ -193,7 +193,7 @@ function desk(s) {
       if ((clock += dt) < 0.12) return; clock = 0;
       const C = caffeine(shown, p), base = night({ ...p, cup: 'none' }).onset, late = res.onset - base;
       s.read('a', asleep ? `Asleep since ${hhmm(res.onset)}` : `${hhmm(shown)}, awake for ${fmt(shown - WAKE, 1)} h`);
-      s.read('b', `Sleep pressure ${fmt(S * 100)} %${C > 1 ? `, felt as ${fmt(eff * 100)} %` : ''}`);
+      s.read('b', `${fmt(S * 100)} %${C > 1 ? `, felt as ${fmt(eff * 100)} %` : ''}`);
       s.read('c', C > 1 ? `${fmt(C)} mg of caffeine still in you` : 'No caffeine in you');
       s.read('d', late > 0.08 ? `You fall asleep about ${fmt(late * 60)} minutes later than usual` : asleep ? 'Asleep: the pressure is falling again' : S < 0.45 ? 'Fresh' : S < 0.62 ? 'The day is telling' : 'Nearly ready for bed');
     },
@@ -254,8 +254,8 @@ function docks(s) {
       for (let i = 0; i < 4; i++) { const u = (run + i * 0.25) % 1; pulses.at(i, -5.6 + u * 11.2, 2.5 + Math.sin(u * Math.PI) * 0.62, -3.7, u < 0.98 ? 1 : 0); } pulses.done();
       if ((clock += dt) < 0.12) return; clock = 0;
       s.read('a', `${hhmm(shown)}, sleep pressure ${fmt(S * 100)} %`);
-      s.read('b', `Adenosine on ${nA} of ${ND} docking sites`);
-      s.read('c', nC ? `Caffeine on ${nC} of them` : 'No caffeine here');
+      s.read('b', `On ${nA} of ${ND} docking sites`);
+      s.read('c', nC ? `On ${nC} of them` : 'No caffeine here');
       s.read('d', held > 11 ? 'The cell has gone quiet: you feel sleepy' : held > 6 ? 'The cell is slowing down' : 'The cell still fires briskly: you feel awake');
     },
     chart(ctx, w, h, c) { dayChart(ctx, w, h, c, res, shown, p); },

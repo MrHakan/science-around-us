@@ -122,8 +122,8 @@ export default {
   ],
   sources: [
     { title: 'Feynman Lectures on Physics, Vol. I, ch. 1 — Atoms in Motion', url: 'https://www.feynmanlectures.caltech.edu/I_01.html' },
-    { title: 'OpenStax Chemistry 2e, ch. 10 — Liquids and Solids', url: 'https://openstax.org/books/chemistry-2e/pages/10-introduction' },
-    { title: 'OpenStax University Physics Vol. 2, ch. 2 — The Kinetic Theory of Gases', url: 'https://openstax.org/books/university-physics-volume-2/pages/2-introduction' },
+    { title: 'Chemistry 2e, section 10.1: Intermolecular Forces', by: 'OpenStax', url: 'https://openstax.org/books/chemistry-2e/pages/10-1-intermolecular-forces' },
+    { title: 'University Physics Volume 2, section 2.1: Molecular Model of an Ideal Gas', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-2/pages/2-1-molecular-model-of-an-ideal-gas' },
     { title: 'What Brown saw and you can too', by: 'P. Pearle et al.', year: 2010, url: 'https://arxiv.org/abs/1008.0039' },
     { title: 'Nobel Prize in Physics 1926 — Jean Baptiste Perrin', url: 'https://www.nobelprize.org/prizes/physics/1926/perrin/facts/' },
   ],

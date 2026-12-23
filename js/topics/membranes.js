@@ -128,8 +128,8 @@ export default {
     },
   ],
   sources: [
-    { title: 'OpenStax Biology 2e, ch. 5 — Structure and Function of Plasma Membranes', url: 'https://openstax.org/books/biology-2e/pages/5-introduction' },
-    { title: 'OpenStax Biology 2e, ch. 41 — Osmotic Regulation and Excretion', url: 'https://openstax.org/books/biology-2e/pages/41-introduction' },
-    { title: 'OpenStax Chemistry 2e, ch. 11 — Solutions and Colloids', url: 'https://openstax.org/books/chemistry-2e/pages/11-introduction' },
+    { title: 'Biology 2e, section 5.2: Passive Transport', by: 'OpenStax', url: 'https://openstax.org/books/biology-2e/pages/5-2-passive-transport' },
+    { title: 'Biology 2e, section 41.1: Osmoregulation and Osmotic Balance', by: 'OpenStax', url: 'https://openstax.org/books/biology-2e/pages/41-1-osmoregulation-and-osmotic-balance' },
+    { title: 'Chemistry 2e, section 11.4: Colligative Properties', by: 'OpenStax', url: 'https://openstax.org/books/chemistry-2e/pages/11-4-colligative-properties' },
   ],
 };

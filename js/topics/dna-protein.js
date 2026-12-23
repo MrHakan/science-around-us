@@ -124,8 +124,8 @@ export default {
     },
   ],
   sources: [
-    { title: 'OpenStax Biology 2e, ch. 14 — DNA Structure and Function', url: 'https://openstax.org/books/biology-2e/pages/14-introduction' },
-    { title: 'OpenStax Biology 2e, ch. 15 — Genes and Proteins', url: 'https://openstax.org/books/biology-2e/pages/15-introduction' },
+    { title: 'Biology 2e, section 14.2: DNA Structure and Sequencing', by: 'OpenStax', url: 'https://openstax.org/books/biology-2e/pages/14-2-dna-structure-and-sequencing' },
+    { title: 'Biology 2e, section 15.5: Ribosomes and Protein Synthesis', by: 'OpenStax', url: 'https://openstax.org/books/biology-2e/pages/15-5-ribosomes-and-protein-synthesis' },
     { title: 'NHGRI Talking Glossary of Genetic Terms — Codon', url: 'https://www.genome.gov/genetics-glossary/Codon' },
   ],
 };

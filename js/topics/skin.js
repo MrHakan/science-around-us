@@ -3,7 +3,7 @@ export default {
   title: 'Skin and touch',
   field: 'biology',
   simple: [
-    'Skin is your largest organ. It keeps water in and germs out, and it renews itself about once a month.',
+    'Skin is your largest organ. It keeps water in and germs out, and its outer layer renews itself about once a month.',
     'Different sensors in it report touch, pressure, trembling, warmth, cold and pain, each along its own nerve.',
     'Its colour comes from melanin, brown grains that shield the living cells from ultraviolet light.',
   ],
@@ -109,7 +109,7 @@ export default {
     },
   ],
   sources: [
-    { title: 'Anatomy and Physiology 2e, ch. 5: Introduction (the integumentary system)', by: 'OpenStax', year: 2022, url: 'https://openstax.org/books/anatomy-and-physiology-2e/pages/5-introduction' },
+    { title: 'Anatomy and Physiology 2e, section 5.1: Layers of the Skin', by: 'OpenStax', url: 'https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin' },
     { title: 'The Sensory Neurons of Touch', by: 'V. E. Abraira, D. D. Ginty', year: 2013, url: 'https://doi.org/10.1016/j.neuron.2013.07.051' },
     { title: 'UV Radiation and the Skin', by: 'J. D’Orazio et al.', year: 2013, url: 'https://doi.org/10.3390/ijms140612222' },
     { title: 'Piezo1 and Piezo2 Are Essential Components of Distinct Mechanically Activated Cation Channels', by: 'B. Coste et al.', year: 2010, url: 'https://doi.org/10.1126/science.1193270' },

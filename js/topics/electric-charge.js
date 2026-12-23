@@ -122,8 +122,8 @@ export default {
     },
   ],
   sources: [
-    { title: 'OpenStax University Physics Vol. 2, ch. 5 — Electric Charges and Fields', url: 'https://openstax.org/books/university-physics-volume-2/pages/5-introduction' },
-    { title: 'OpenStax University Physics Vol. 2, ch. 9 — Current and Resistance', url: 'https://openstax.org/books/university-physics-volume-2/pages/9-introduction' },
+    { title: 'University Physics Volume 2, section 5.3: Coulomb’s Law', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-2/pages/5-3-coulombs-law' },
+    { title: 'University Physics Volume 2, section 9.1: Electrical Current', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-2/pages/9-1-electrical-current' },
     { title: 'University Physics Volume 3, section 9.1: Types of Molecular Bonds', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-3/pages/9-1-types-of-molecular-bonds' },
     { title: 'Feynman Lectures on Physics, Vol. I, ch. 1 — Atoms in Motion', url: 'https://www.feynmanlectures.caltech.edu/I_01.html' },
   ],

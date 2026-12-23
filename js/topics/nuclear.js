@@ -121,8 +121,8 @@ export default {
     },
   ],
   sources: [
-    { title: 'OpenStax University Physics Vol. 3, ch. 10 — Nuclear Physics', url: 'https://openstax.org/books/university-physics-volume-3/pages/10-introduction' },
-    { title: 'OpenStax Chemistry 2e, ch. 21 — Nuclear Chemistry', url: 'https://openstax.org/books/chemistry-2e/pages/21-introduction' },
+    { title: 'University Physics Volume 3, section 10.2: Nuclear Binding Energy', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-3/pages/10-2-nuclear-binding-energy' },
+    { title: 'Chemistry 2e, section 21.3: Radioactive Decay', by: 'OpenStax', url: 'https://openstax.org/books/chemistry-2e/pages/21-3-radioactive-decay' },
     { title: 'Astronomy 2e, section 16.2: Mass, Energy, and the Theory of Relativity', by: 'OpenStax', url: 'https://openstax.org/books/astronomy-2e/pages/16-2-mass-energy-and-the-theory-of-relativity' },
     { title: 'Decay radiation results: carbon-14 (NuDat 3)', by: 'National Nuclear Data Center', url: 'https://www.nndc.bnl.gov/nudat3/decaysearchdirect.jsp?nuc=14C&unc=NDS' },
   ],

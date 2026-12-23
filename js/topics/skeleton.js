@@ -18,7 +18,7 @@ export default {
     {
       title: 'Strong where it needs to be',
       body: [
-        '<p>Snap a drinking straw and a wooden skewer of the same weight: a tube can take more bending. When something bends, one side is stretched and the other is squeezed, while the middle has almost nothing to do. Your long bones are therefore tubes, and their hollow is filled with <span class="term" data-def="Soft tissue inside bones; the red kind makes blood cells, the yellow kind stores fat.">marrow</span>.</p>',
+        '<p>Roll one sheet of paper into a wide tube and another into a thin, tight stick: the tube takes far more bending. When something bends, one side is stretched and the other is squeezed, while the middle has almost nothing to do. Your long bones are therefore tubes, and their hollow is filled with <span class="term" data-def="Soft tissue inside bones; the red kind makes blood cells, the yellow kind stores fat.">marrow</span>.</p>',
         '<p>Near the joints the tube widens, and a web of thin struts fills it. This is <span class="term" data-def="The light, open web of fine struts inside the ends of bones.">spongy bone</span>. The struts run along the lines of force, like the bars of a crane.</p>',
         '<p>Nobody drew a plan for this. Cells in the bone feel how much it is strained. Where the strain is high they add bone, and where it is low they let it go. The racket arm of a tennis player has thicker bones than the other arm.</p>',
       ].join(''),
@@ -33,7 +33,7 @@ export default {
       title: 'Where bones meet',
       body: [
         '<p>Shoulders and hips are balls in a socket and turn in every direction. Knees and fingers work like hinges. The first two bones of the neck turn on a peg when you shake your head. The plates of the skull are locked together and do not move at all.</p>',
-        '<p>In a moving <span class="term" data-def="The place where two bones meet, usually able to move.">joint</span> the bones never touch. Smooth cartilage covers their ends, and a slippery fluid lies between. Tough bands, the ligaments, keep the bones from sliding off. Cartilage has no blood vessels, and that is why it hardly heals.</p>',
+        '<p>In a moving <span class="term" data-def="The place where two bones meet, usually able to move.">joint</span> the bones do not touch as long as it is healthy. Smooth cartilage covers their ends, and a slippery fluid lies between. Tough bands, the ligaments, keep the bones from sliding off. Cartilage has no blood vessels, and that is one reason why it hardly heals.</p>',
       ].join(''),
     },
     {
@@ -109,7 +109,7 @@ export default {
     },
   ],
   sources: [
-    { title: 'Anatomy and Physiology 2e, ch. 6: Introduction (bone tissue and the skeletal system)', by: 'OpenStax', year: 2022, url: 'https://openstax.org/books/anatomy-and-physiology-2e/pages/6-introduction' },
+    { title: 'Anatomy and Physiology 2e, section 6.3: Bone Structure', by: 'OpenStax', url: 'https://openstax.org/books/anatomy-and-physiology-2e/pages/6-3-bone-structure' },
     { title: 'Biology 2e, ch. 38.3: Joints and Skeletal Movement', by: 'OpenStax', year: 2018, url: 'https://openstax.org/books/biology-2e/pages/38-3-joints-and-skeletal-movement' },
     { title: 'Biomechanics and Mechanobiology of Trabecular Bone: A Review', by: 'R. Oftadeh et al.', year: 2015, url: 'https://doi.org/10.1115/1.4029176' },
     { title: 'Fracture healing: mechanisms and interventions', by: 'T. A. Einhorn, L. C. Gerstenfeld', year: 2015, url: 'https://doi.org/10.1038/nrrheum.2014.164' },

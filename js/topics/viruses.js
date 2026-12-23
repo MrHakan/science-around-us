@@ -15,7 +15,7 @@ export default {
       body: [
         '<p>A bacterium is a complete living cell. It eats, grows and divides. A virus is something else: a few genes, a shell of protein, and in many cases a skin of fat with spikes. A flu virus is about 100 millionths of a millimetre wide. Between 500 and 1,000 of them side by side would span a hair.</p>',
         `<p>It has no way to make energy and no ${term('ribosomes', 'The protein factories of a cell. They read genetic messages and build proteins from them.')}, the factories in which cells build protein. So it cannot make a copy of itself. It needs a cell that does the work.</p>`,
-        `<p>The spikes are the key. They fit certain molecules on the skin of certain cells. That is why a flu virus settles in your throat and lungs and not in your skin. The living thing in which a virus multiplies is called its ${term('host', 'The living thing in or on which a virus or parasite lives and multiplies.')}.</p>`,
+        `<p>The spikes are the key. They fit certain molecules on the skin of certain cells. That is one reason why a flu virus settles in your throat and lungs and not in your skin. The living thing in which a virus multiplies is called its ${term('host', 'The living thing in or on which a virus or parasite lives and multiplies.')}.</p>`,
       ].join(''),
     },
     {
@@ -37,7 +37,7 @@ export default {
       title: 'Why the flu comes back',
       body: [
         `<p>After an illness or a vaccine your body keeps ${term('antibodies', 'Proteins made by your body that stick to one particular shape, for example on a virus, and mark or block it.')}. They fit the spikes of that virus and block them. If the same virus comes again, it hardly gets anywhere.</p>`,
-        '<p>But the flu virus makes a mistake in almost every copy. Most of these changes do harm or nothing. Now and then a small change in the spikes makes the old antibodies fit less well. That virus spreads, and so the coat drifts a little further every year. Measles viruses make mistakes as well, but their spikes cannot change without failing. So one course of vaccine lasts for life.</p>',
+        '<p>But the flu virus makes a mistake in almost every copy. Most of these changes do harm or nothing. Now and then a small change in the spikes makes the old antibodies fit less well. That virus spreads, and so the coat drifts a little further every year. Measles viruses make mistakes as well, but their spikes cannot change without failing. So for most people one course of vaccine lasts for life.</p>',
       ].join(''),
     },
     {

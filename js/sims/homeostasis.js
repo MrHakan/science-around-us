@@ -25,7 +25,7 @@ export default {
     body: { label: 'Body', value: 'healthy', options: [{ value: 'healthy', label: 'Healthy' }, { value: 'type1', label: 'Type 1 diabetes' }, { value: 'type2', label: 'Type 2 diabetes' }], when: (p) => p.mode === 'sugar' },
   },
   actions: { cold: 'Step into the cold', meal: { label: 'Eat a meal', primary: true }, dose: 'Inject insulin', walk: 'Go for a walk', reset: 'Start again' },
-  readouts: { a: 'Now', b: 'Going in', c: 'Going out', d: 'The body’s answer' },
+  readouts: { a: 'Now', b: { warm: 'Heat made', sugar: 'Going in' }, c: { warm: 'Heat lost', sugar: 'Going out' }, d: 'The body’s answer' },
   chart: { height: 140, label: 'The controlled value over the last hours, with its safe band' },
   notes: {
     thermostat: { title: 'The thermostat', text: 'A pea-sized patch deep in the brain compares the temperature of blood and skin with about 37 °C.' },
@@ -142,7 +142,7 @@ function warmth(s) {
       const snow = clamp((3 - p.air) / 5, 0, 1); F.forEach((q, i) => { q[1] -= dt * q[3]; if (q[1] < 0) q[1] = 5.4; if (i / 70 < snow) flakes.at(i, q[0] + Math.sin(t + i) * 0.15, q[1], q[2]); else flakes.hide(i); }); flakes.done(); lay += (snow - lay) * Math.min(1, dt * 0.7); drift.visible = lay > 0.02; drift.scale.y = Math.max(0.01, lay);
       therm.set((Tc - 33) / 6); air.set((p.air + 10) / 50);
       if ((clock += dt) < 0.15) return; clock = 0;
-      s.read('a', `Core ${fmt(Tc, 1)} °C, skin ${fmt(Ts, 0)} °C`); s.read('b', `${fmt(f.made)} watts of heat made`); s.read('c', `${fmt(f.lost + f.sweat)} watts of heat lost`);
+      s.read('a', `Core ${fmt(Tc, 1)} °C, skin ${fmt(Ts, 0)} °C`); s.read('b', `${fmt(f.made)} watts`); s.read('c', `${fmt(f.lost + f.sweat)} watts`);
       s.read('d', Tc < 35 ? 'Dangerously cold: call for help' : f.shake > 25 ? `Shivering: ${fmt(f.made / 105, 1)} × the heat of rest` : f.sweat > 25 ? 'Sweating, skin vessels wide open' : Ts < 31 && p.vessels ? 'Skin vessels closed' : 'Nothing to do');
     },
     chart(ctx, w, h, c) { const t0 = Math.max(0, hour - 3); strip(ctx, w, h, c, { data: hist.map(([a, b]) => [a - t0, b]), hours: 3, lo: 33, hi: 39, band: [36.5, 37.5], name: 'core temperature', unit: '°' }); },

@@ -45,7 +45,7 @@ export default {
     sex: { label: 'Sex hormones start', value: true, when: (p) => p.mode === 'grow' },
   },
   actions: { scare: { label: 'Woof!', primary: true }, calm: 'Calm again', years: 'Let the years pass', reset: 'Reset' },
-  readouts: { a: 'Now', b: 'In the blood', c: 'Body', d: 'What it means' },
+  readouts: { a: 'Now', b: 'In the blood', c: { fright: 'Body', keys: 'Cells', grow: 'Body' }, d: 'What it means' },
   notes: {
     adrenal: { title: 'Adrenal glands', text: 'Two small caps on the kidneys. In a fright they pour adrenaline into the blood within seconds.' },
     heartNote: { title: 'Heart', text: 'Its cells carry locks for adrenaline. When the hormone docks, it beats faster and harder.' },

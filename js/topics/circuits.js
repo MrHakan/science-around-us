@@ -112,7 +112,7 @@ export default {
     },
   ],
   sources: [
-    { title: 'OpenStax University Physics Vol. 2, ch. 9 — Current and Resistance', url: 'https://openstax.org/books/university-physics-volume-2/pages/9-introduction' },
-    { title: 'OpenStax University Physics Vol. 2, ch. 10 — Direct-Current Circuits', url: 'https://openstax.org/books/university-physics-volume-2/pages/10-introduction' },
+    { title: 'University Physics Volume 2, section 9.4: Ohm’s Law', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-2/pages/9-4-ohms-law' },
+    { title: 'University Physics Volume 2, section 10.2: Resistors in Series and Parallel', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-2/pages/10-2-resistors-in-series-and-parallel' },
   ],
 };

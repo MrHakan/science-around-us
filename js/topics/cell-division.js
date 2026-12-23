@@ -112,8 +112,8 @@ export default {
     },
   ],
   sources: [
-    { title: 'OpenStax Biology 2e, ch. 10 — Cell Reproduction', url: 'https://openstax.org/books/biology-2e/pages/10-introduction' },
-    { title: 'OpenStax Biology 2e, ch. 11 — Meiosis and Sexual Reproduction', url: 'https://openstax.org/books/biology-2e/pages/11-introduction' },
+    { title: 'Biology 2e, section 10.2: The Cell Cycle', by: 'OpenStax', url: 'https://openstax.org/books/biology-2e/pages/10-2-the-cell-cycle' },
+    { title: 'Biology 2e, section 11.1: The Process of Meiosis', by: 'OpenStax', url: 'https://openstax.org/books/biology-2e/pages/11-1-the-process-of-meiosis' },
     { title: 'Nobel Prize in Physiology or Medicine 2001 — Cell Cycle Regulators', url: 'https://www.nobelprize.org/prizes/medicine/2001/summary/' },
     { title: 'National Cancer Institute — What Is Cancer?', url: 'https://www.cancer.gov/about-cancer/understanding/what-is-cancer' },
   ],

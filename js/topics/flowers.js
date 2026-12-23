@@ -106,7 +106,7 @@ export default {
     },
   ],
   sources: [
-    { title: 'Biology 2e, chapter 32: Plant Reproduction, introduction', by: 'OpenStax', url: 'https://openstax.org/books/biology-2e/pages/32-introduction' },
+    { title: 'Biology 2e, section 32.2: Pollination and Fertilization', by: 'OpenStax', url: 'https://openstax.org/books/biology-2e/pages/32-2-pollination-and-fertilization' },
     { title: 'Bee pollination improves crop quality, shelf life and commercial value', by: 'B. K. Klatt et al.', year: 2014, url: 'https://doi.org/10.1098/rspb.2013.2440' },
     { title: 'Components of Pollination of Commercial Strawberries in Michigan', by: 'L. J. Connor, E. C. Martin', year: 1973, url: 'https://doi.org/10.21273/hortsci.8.4.304' },
     { title: 'Importance of pollinators in changing landscapes for world crops', by: 'A.-M. Klein et al.', year: 2007, url: 'https://doi.org/10.1098/rspb.2006.3721' },

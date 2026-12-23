@@ -125,9 +125,9 @@ export default {
     },
   ],
   sources: [
-    { title: 'OpenStax University Physics Vol. 1, ch. 16 — Waves', url: 'https://openstax.org/books/university-physics-volume-1/pages/16-introduction' },
-    { title: 'OpenStax University Physics Vol. 1, ch. 17 — Sound', url: 'https://openstax.org/books/university-physics-volume-1/pages/17-introduction' },
-    { title: 'OpenStax University Physics Vol. 2, ch. 16 — Electromagnetic Waves', url: 'https://openstax.org/books/university-physics-volume-2/pages/16-introduction' },
+    { title: 'University Physics Volume 1, section 16.1: Traveling Waves', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-1/pages/16-1-traveling-waves' },
+    { title: 'University Physics Volume 1, section 17.1: Sound Waves', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-1/pages/17-1-sound-waves' },
+    { title: 'University Physics Volume 2, section 16.1: Maxwell’s Equations and Electromagnetic Waves', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-2/pages/16-1-maxwells-equations-and-electromagnetic-waves' },
     { title: 'Experiments and calculations relative to physical optics (Bakerian Lecture)', by: 'T. Young', year: 1804, url: 'https://doi.org/10.1098/rstl.1804.0001' },
   ],
 };

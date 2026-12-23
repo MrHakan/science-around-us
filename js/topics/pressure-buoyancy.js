@@ -119,8 +119,7 @@ export default {
     },
   ],
   sources: [
-    { title: 'OpenStax University Physics Vol. 1, ch. 14 — Fluid Mechanics', url: 'https://openstax.org/books/university-physics-volume-1/pages/14-introduction' },
-    { title: 'University Physics Volume 1, section 14.1: Fluids, Density, and Pressure', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-1/pages/14-1-fluids-density-and-pressure' },
+        { title: 'University Physics Volume 1, section 14.1: Fluids, Density, and Pressure', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-1/pages/14-1-fluids-density-and-pressure' },
     { title: 'University Physics Volume 1, section 14.4: Archimedes’ Principle and Buoyancy', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-1/pages/14-4-archimedes-principle-and-buoyancy' },
     { title: 'Apparatus for showing the hydrostatic paradox', by: 'Museo Galileo', url: 'https://catalogue.museogalileo.it/object/ApparatusForShowingHydrostaticParadox.html' },
   ],

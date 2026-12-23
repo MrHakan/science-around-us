@@ -41,7 +41,7 @@ export default {
     swap: { label: 'Coat swapped with a bird virus', value: false, when: (p) => p.mode === 'coat' },
   },
   actions: { play: { label: 'Play', primary: true }, update: 'New vaccine', start: 'Start again' },
-  readouts: { a: 'Now', b: 'Counted', c: 'Result' },
+  readouts: { a: 'Now', b: { life: 'Counted', test: 'Compared', coat: 'Counted' }, c: 'Result' },
   notes: {
     guest: { title: 'The virus', text: 'A shell with spikes, and eight strands of genes inside. It cannot move by itself: it is carried until it bumps into something.' },
     nucleus: { title: 'The nucleus', text: 'Here the cell keeps its own instructions. The flu virus has its genes copied in here.' },

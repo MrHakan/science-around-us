@@ -120,8 +120,8 @@ export default {
     },
   ],
   sources: [
-    { title: 'OpenStax Biology 2e, ch. 8 — Photosynthesis', url: 'https://openstax.org/books/biology-2e/pages/8-introduction' },
-    { title: 'OpenStax Biology 2e, ch. 7 — Cellular Respiration', url: 'https://openstax.org/books/biology-2e/pages/7-introduction' },
-    { title: 'OpenStax Biology 2e, ch. 6 — Metabolism', url: 'https://openstax.org/books/biology-2e/pages/6-introduction' },
+    { title: 'Biology 2e, section 8.1: Overview of Photosynthesis', by: 'OpenStax', url: 'https://openstax.org/books/biology-2e/pages/8-1-overview-of-photosynthesis' },
+    { title: 'Biology 2e, section 7.4: Oxidative Phosphorylation', by: 'OpenStax', url: 'https://openstax.org/books/biology-2e/pages/7-4-oxidative-phosphorylation' },
+    { title: 'Biology 2e, section 6.4: ATP: Adenosine Triphosphate', by: 'OpenStax', url: 'https://openstax.org/books/biology-2e/pages/6-4-atp-adenosine-triphosphate' },
   ],
 };

@@ -16,6 +16,7 @@
     "build": "node scripts/site.mjs",
     "index": "node scripts/index.mjs",
     "look": "node scripts/look.mjs",
+    "steps": "node scripts/steps.mjs",
     "props": "node scripts/props.mjs",
     "og": "node scripts/og.mjs",
     "share": "node scripts/share.mjs",

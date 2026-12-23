@@ -42,7 +42,7 @@ export default {
     {
       title: 'How we found out', deeper: true,
       body: [
-        '<p>In 1861 Paul Broca examined the brain of a man who could understand everything but say only “tan”. A place in the left forehead lobe was destroyed. In the 1930s the surgeon Wilder Penfield touched the brains of awake patients with a weak current during operations. A finger twitched or a cheek tingled, and he drew the map of the two strips.</p>',
+        '<p>In 1861 Paul Broca examined the brain of a man who seemed to understand what was said to him but could say only “tan”. A place in the left forehead lobe was destroyed. In the 1930s the surgeon Wilder Penfield touched the brains of awake patients with a weak current during operations. A finger twitched or a cheek tingled, and he drew the map of the two strips.</p>',
         '<p>In 1953 Henry Molaison lost large parts of both hippocampi in an operation against epilepsy. From then on he could not keep new facts or events for more than a few minutes, although his hands could still learn new skills. In the same year Eugene Aserinsky and Nathaniel Kleitman described the rapid eye movements of dream sleep. Since the 1980s scanners show the blood flow in the working brain.</p>',
       ].join(''),
     },

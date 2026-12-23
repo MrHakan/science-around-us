@@ -27,7 +27,7 @@ export default {
     {
       title: 'The small intestine does the main work',
       body: [
-        '<p>Most chemical digestion and nearly all absorption happen in the long, coiled small intestine. As food arrives, juices from the pancreas and the intestine wall finish cutting starch into single sugars and proteins into single amino acids.</p>',
+        '<p>Most chemical digestion and nearly all absorption happen in the long, coiled small intestine. As food arrives, juices from the pancreas and the intestine wall finish cutting starch into single sugars and proteins into amino acids, single or two or three together.</p>',
         '<p>Fats do not dissolve in water, so they clump into large oily drops. The liver makes a greenish fluid called <span class="term" data-def="A fluid made by the liver that breaks big globs of fat into tiny droplets so enzymes can digest them.">bile</span> that breaks those globs into tiny droplets. Enzymes can then snip the droplets into fatty acids.</p>',
         '<p>The inside of the small intestine is lined with millions of tiny finger-like folds called <span class="term" data-def="Millions of tiny finger-like folds lining the small intestine that create a huge surface for absorbing nutrients.">villi</span>. They give the gut a huge surface area where small sugars, amino acids and fatty acids cross into the blood. That nutrient-rich blood travels straight to the liver to be sorted and shared with the rest of your body.</p>',
       ].join(''),
@@ -121,7 +121,7 @@ export default {
     },
   ],
   sources: [
-    { title: 'OpenStax Biology 2e, ch. 34 — Animal Nutrition and the Digestive System', url: 'https://openstax.org/books/biology-2e/pages/34-introduction' },
+    { title: 'Biology 2e, section 34.3: Digestive System Processes', by: 'OpenStax', url: 'https://openstax.org/books/biology-2e/pages/34-3-digestive-system-processes' },
     { title: 'NIDDK — Your Digestive System & How It Works', url: 'https://www.niddk.nih.gov/health-information/digestive-diseases/digestive-system-how-it-works' },
     { title: 'Absorption patterns of meals containing complex carbohydrates in type 1 diabetes', by: 'D. Elleri et al.', year: 2013, url: 'https://doi.org/10.1007/s00125-013-2852-x' },
   ],

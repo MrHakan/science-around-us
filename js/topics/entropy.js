@@ -118,8 +118,8 @@ export default {
     },
   ],
   sources: [
-    { title: 'OpenStax University Physics Vol. 2, ch. 4 — The Second Law of Thermodynamics', url: 'https://openstax.org/books/university-physics-volume-2/pages/4-introduction' },
-    { title: 'OpenStax Chemistry 2e, ch. 16 — Thermodynamics', url: 'https://openstax.org/books/chemistry-2e/pages/16-introduction' },
+    { title: 'University Physics Volume 2, section 4.7: Entropy on a Microscopic Scale', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-2/pages/4-7-entropy-on-a-microscopic-scale' },
+    { title: 'Chemistry 2e, section 16.2: Entropy', by: 'OpenStax', url: 'https://openstax.org/books/chemistry-2e/pages/16-2-entropy' },
     { title: 'Feynman Lectures on Physics, Vol. I, ch. 44 — The Laws of Thermodynamics', url: 'https://www.feynmanlectures.caltech.edu/I_44.html' },
     { title: 'Experimental Demonstration of Violations of the Second Law of Thermodynamics for Small Systems and Short Time Scales', by: 'G. M. Wang et al.', year: 2002, url: 'https://doi.org/10.1103/PhysRevLett.89.050601' },
   ],

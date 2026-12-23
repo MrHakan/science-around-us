@@ -37,7 +37,7 @@ export default {
     drink: { label: 'Drinks in a day', min: 0, max: 8, step: 0.1, value: 1.8, unit: 'litres', digits: 1, when: (p) => p.mode === 'water' },
   },
   actions: { restart: 'Start the day again', glass: 'Drink a litre now', reset: 'Reset' },
-  readouts: { a: 'Out of the blood', b: 'Taken back', c: 'Urine', d: 'What it means' },
+  readouts: { a: { tube: 'Out of the blood', day: 'Out of the blood', water: 'Now' }, b: { tube: 'Taken back', day: 'Taken back', water: 'Water gates' }, c: 'Urine', d: 'What it means' },
   notes: {
     tuft: { title: 'The sieve', text: 'A knot of tiny vessels. The pressure of the blood squeezes water and small things through their walls.' },
     loop: { title: 'The loop', text: 'It dips deep into the kidney and makes the tissue there salty. That salt pulls water out of the last tube.' },
@@ -230,7 +230,7 @@ function water(s) {
       E.forEach(([x, y, z], i) => { const u = (y + t * 0.08) % 1; dye.at(i, C[0] + x * 0.45, C[1] + half - u * 2 * half, z + 0.05); }); dye.done();
       conc = dyeOut > 0.02 ? (dyeOut * 1.5) / Math.max(0.05, total) : 0.8; jug.level(clamp(total / 3.2, 0.02, 0.97)); shade(conc, jug.liquid.material.color); jug.liquid.material.opacity = clamp(0.45 + 0.3 * conc, 0.5, 0.94); // more dye lets less light through
       if ((clock += dt) < 0.12) return; clock = 0;
-      s.read('a', `${String(Math.floor(hour) % 24).padStart(2, '0')}:00, ${fmt(sweatOf(p.heat) + 0.9, 1)} litres a day lost as sweat and breath`); s.read('b', `${fmt(share * 100)} % of the water gates open`); s.read('c', `${fmt(flow, 1)} litres a day, ${conc > 1.4 ? 'dark amber' : conc > 0.95 ? 'golden' : conc > 0.4 ? 'pale yellow' : 'nearly clear'}`);
+      s.read('a', `${String(Math.floor(hour) % 24).padStart(2, '0')}:00, ${fmt(sweatOf(p.heat) + 0.9, 1)} litres a day lost as sweat and breath`); s.read('b', `${fmt(share * 100)} % open`); s.read('c', `${fmt(flow, 1)} litres a day, ${conc > 1.4 ? 'dark amber' : conc > 0.95 ? 'golden' : conc > 0.4 ? 'pale yellow' : 'nearly clear'}`);
       s.read('d', D > 2.6 ? `${fmt(D, 1)} litres short: headache, dizzy` : D > 0.75 ? `${fmt(D, 1)} litres short: thirsty` : D < -0.4 ? 'More water than you need: it goes out again' : 'In balance');
     },
     chart(ctx, w, h, c) {
