@@ -247,6 +247,7 @@ npm run look -- my-idea views       # contact sheet of all views  → test-resul
 npm run look -- my-idea story       # one picture per story step (story:2 = the second story only)
 npm run look -- my-idea set:mode=b,speed=20 view:pump wait:3     # one hand-made shot, 3 s into the run
 npm run look -- my-idea story:1 phone      # also: dark, webgpu
+npm run steps -- my-idea            # the lab’s live numbers in every story step, next to its text: do they agree?
 npm run props -- "person(s, { shirt: 'red' })" "s.box(1, 1, 1, 'wood')" out:mine     # any models side by side → test-results/mine.png
 ```
 
