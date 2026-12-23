@@ -39,7 +39,7 @@ export default {
     lines: { label: 'Show the electric field', value: true, when: (p) => p.mode === 'touch' },
     joule: { label: 'Energy stored for the shock', min: 10, max: 200, step: 10, value: 150, unit: 'J', when: (p) => p.mode === 'defib' },
   },
-  actions: { charge: 'Charge', empty: 'Empty it through the lamp', chaos: 'Heart loses its beat', shock: 'Give the shock', reset: 'Reset' },
+  actions: { charge: 'Charge', empty: 'Empty it through the lamp', chaos: 'Heart loses its beat', fill: 'Charge the box', shock: 'Give the shock', reset: 'Reset' },
   readouts: { a: 'Capacitance', b: 'Voltage', c: 'Charge', d: 'Energy', e: 'What happens' },
   notes: {
     plus: { title: 'Positive plate', text: 'The supply has pulled electrons off this plate. What is left behind is a surplus of positive charge.' },
@@ -64,7 +64,7 @@ export default {
       },
       act: {
         charge() { s.set('mode', 'curve'); scenes.curve.go(1); }, empty() { s.set('mode', 'curve'); scenes.curve.go(-1); },
-        chaos() { s.set('mode', 'defib'); scenes.defib.chaos(); }, shock() { s.set('mode', 'defib'); scenes.defib.shock(); },
+        chaos() { s.set('mode', 'defib'); scenes.defib.chaos(); }, shock() { s.set('mode', 'defib'); scenes.defib.shock(); }, fill() { s.set('mode', 'defib'); scenes.defib.chaos(); scenes.defib.fill(); },
         reset() { if (p.mode === 'plates') { s.set('link', true); s.set('volts', 100); s.set('gap', 2); s.set('fill', 'air'); } if (p.mode === 'touch') { s.set('fx', 0.35); s.set('high', 0); s.set('tip', 'finger'); } if (p.mode === 'defib') s.set('joule', 150); scenes[p.mode].start?.(); },
       },
       update(dt, t) { scenes[p.mode].update(dt, t); },
@@ -340,7 +340,7 @@ function defib(s) {
   const quiet = () => { u.fill(0); v.fill(0); beat = 1.25; wait = -1; };
   const strength = () => Math.sqrt((2 * p.joule) / CAP) / CHEST; // amperes at the start of the shock
   return {
-    root, start() { quiet(); wild = false; calm = 0; zap = 0; ready = 1; log = []; fails = false; },
+    root, start() { quiet(); wild = false; calm = 0; zap = 0; ready = 1; log = []; fails = false; }, fill() { ready = 0; },
     chaos() { wild = true; calm = 0; fails = false; zap = 0; ready = 1; for (let i = RING + 1; i < NT; i++) for (let j = 0; j < NP; j++) { const k = i * NP + j, q = Math.sin(i * 0.21 + 1) * Math.cos(j * 0.17) + Math.sin(j * 0.31 + i * 0.13); u[k] = q > 0.45 ? 1 : 0; v[k] = Math.sin(i * 0.17 + 2) * Math.sin(j * 0.21 + 0.6) > 0 ? 0.7 : 0; } s.announce('The heart has lost its beat.'); },
     shock() {
       if (ready < 0.98) return; zap = 0.55; ready = 0; const I0 = strength(); let left = 0;

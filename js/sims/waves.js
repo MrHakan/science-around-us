@@ -29,7 +29,7 @@ export default {
     who: { label: 'Where do you listen?', value: 'road', options: [{ value: 'road', label: 'At the roadside' }, { value: 'inside', label: 'In the ambulance' }], when: (p) => p.mode === 'siren' },
   },
   actions: { again: 'Start again', come: 'Ambulance comes', go: 'Ambulance leaves' },
-  readouts: { a: 'Now', b: 'Wavelength', c: 'Strength or pitch', d: 'In short' },
+  readouts: { a: 'Now', b: 'Wavelength', c: { tank: 'The corks', cancel: 'At the ear', siren: 'Pitch' }, d: 'In short' },
   notes: {
     cork: { title: 'A cork on the ripples', text: 'It bobs up and down beside its post. The crests run on without it.' },
     chip: { title: 'Microphone', text: 'It hears the noise a moment before your ear does. That is the time the electronics have.' },

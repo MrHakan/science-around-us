@@ -29,7 +29,7 @@ export default {
     load: { label: 'Current in the wire', min: 0, max: 400, step: 10, value: 100, unit: 'amperes', when: (p) => p.mode === 'bird' },
   },
   actions: { flip: 'Open or close the switch' },
-  readouts: { a: 'Now', b: 'Numbers', c: 'Result' },
+  readouts: { a: 'Now', b: { loop: 'Power', house: 'Voltage', bird: 'Voltage' }, c: { loop: 'Result', house: 'Result', bird: 'Current' } },
   notes: {
     cell: { title: 'Battery', text: 'It pushes electrons out at the minus end and takes them back at the plus end.' },
     bulbB: { title: 'Bulb B', text: 'As many electrons leave it as enter it. What stays here is energy.' },

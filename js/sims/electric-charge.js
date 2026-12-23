@@ -33,7 +33,7 @@ export default {
     key: { label: 'Hold a key', value: false, when: (p) => p.mode === 'spark' },
   },
   actions: { release: 'Release the test charge', rub: 'Rub the balloon', reach: { label: 'Reach for the handle', primary: true } },
-  readouts: { a: 'Now', b: 'Numbers', c: 'Result' },
+  readouts: { a: 'Now', b: { field: 'Force', balloon: 'Electrons', touch: 'How many', walk: 'Extra electrons', spark: 'Reach' }, c: 'Result' },
   notes: {
     plus: { title: 'Positive charge', text: 'Field lines start here. They show which way a positive charge would be pushed.' },
     balloonnote: { title: 'Rubber', text: 'It holds on to electrons better than hair does. Blue dots are extra electrons.' },
@@ -76,7 +76,7 @@ function field(s) {
     update(dt, t) {
       E(pos, e); if (free) { const n = 6; for (let i = 0; i < n; i++) { E(pos, e); v.addScaledVector(e, (p.test * 7 * dt) / n).multiplyScalar(1 - (1.8 * dt) / n); pos.addScaledVector(v, dt / n); for (const c of [-H, H]) if (Math.hypot(pos.x - c, pos.y, pos.z) < 0.42) { free = false; v.set(0, 0, 0); } } if (pos.length() > 6) free = false; if (!path.length || pos.distanceTo(new THREE.Vector3(...path[path.length - 1])) > 0.08) { path.push(pos.toArray()); if (path.length > 80) path.shift(); } }
       trail.show(path.length > 1); if (path.length > 1) trail.set(path); T.position.copy(pos); ring.position.copy(pos); ring.quaternion.copy(s.camera.quaternion); const N = K * 1e-12 * Math.abs(p.test) * e.length() / 0.01, L = p.test === 0 ? 0 : 0.35 + 0.75 * Math.sqrt(Math.min(N, 6)); F.visible = L > 0; if (L) F.dir(pos.toArray(), e.clone().multiplyScalar(Math.sign(p.test)).normalize(), L);
-      if (Math.floor(t * 8) !== Math.floor((t - dt) * 8)) { s.read('a', p.pair === 'opposite' ? 'One positive, one negative charge' : 'Two positive charges'); s.read('b', `Force on the test charge: ${fmt(N, 2)} newtons`); s.read('c', p.test === 0 ? 'No charge, no force' : p.test > 0 ? 'Pushed along the field lines' : 'Pushed against the field lines'); }
+      if (Math.floor(t * 8) !== Math.floor((t - dt) * 8)) { s.read('a', p.pair === 'opposite' ? 'One positive, one negative charge' : 'Two positive charges'); s.read('b', `${fmt(N, 2)} newtons on the test charge`); s.read('c', p.test === 0 ? 'No charge, no force' : p.test > 0 ? 'Pushed along the field lines' : 'Pushed against the field lines'); }
     },
   };
 }
@@ -102,7 +102,7 @@ function balloon(s) {
     for (let it = 0; it < 4; it++) for (let i = 0; i < N; i++) for (let k = 0; k < M - 1; k++) { const a = (i * M + k) * 3, b = a + 3, x = X[b] - X[a], y = X[b + 1] - X[a + 1], z = X[b + 2] - X[a + 2], l = Math.hypot(x, y, z) || 1e-6, e = (l - SEG) / l, w = k ? 0.5 : 0; X[a] += x * e * w; X[a + 1] += y * e * w; X[a + 2] += z * e * w; X[b] -= x * e * (1 - w); X[b + 1] -= y * e * (1 - w); X[b + 2] -= z * e * (1 - w); if (k > M - 3) continue; const g = b + 3, u = X[g] - X[a], v = X[g + 1] - X[a + 1], o = X[g + 2] - X[a + 2], L = Math.hypot(u, v, o) || 1e-6; if (L < SEG * 1.9) { const j = ((L - SEG * 1.9) / L) * 0.35; X[a] += u * j * w * 2; X[a + 1] += v * j * w * 2; X[a + 2] += o * j * w * 2; X[g] -= u * j; X[g + 1] -= v * j; X[g + 2] -= o * j; } }
     for (let i = 0; i < N; i++) for (let k = 1; k < M; k++) { const a = (i * M + k) * 3, x = X[a] / (HR[0] + 0.03), y = (X[a + 1] - HC.y) / (HR[1] + 0.03), z = X[a + 2] / (HR[2] + 0.03), r = Math.hypot(x, y, z); if (r < 1) { X[a] /= r; X[a + 1] = HC.y + (X[a + 1] - HC.y) / r; X[a + 2] /= r; } const u = X[a] - bx, v = (X[a + 1] - yb) / 1.12, w = X[a + 2], g = Math.hypot(u, v, w); if (g < 0.74) { X[a] = bx + (u * 0.74) / g; X[a + 1] = yb + (v * 0.74 * 1.12) / g; X[a + 2] = (w * 0.74) / g; } }
   };
-  const read = () => { const n = 2.2 * Q; s.read('a', Q < 0.04 ? 'Hardly any charge' : 'Balloon negative, hair positive'); s.read('b', `About ${fmt(n, 1)} million million electrons moved`); s.read('c', Q < 0.12 ? 'The hair hangs down' : p.away < 40 ? 'The hair reaches for the balloon' : Q > 0.45 ? 'The hairs push each other apart' : 'The hair lifts a little'); };
+  const read = () => { const n = 2.2 * Q; s.read('a', Q < 0.04 ? 'Hardly any charge' : 'Balloon negative, hair positive'); s.read('b', `About ${fmt(n, 1)} million million have moved`); s.read('c', Q < 0.12 ? 'The hair hangs down' : p.away < 40 ? 'The hair reaches for the balloon' : Q > 0.45 ? 'The hairs push each other apart' : 'The hair lifts a little'); };
   return {
     root, rub() { clock = 0; Q = 0; if (p.rubs < 12) s.set('rubs', 15); s.set('away', 14); }, refresh(first) { if (first) { clock = 99; Q = target(); by = HC.y + HR[1] + 0.82 + p.away / 40; for (let i = 0; i < 90; i++) { bal.position.set(0, by, 0); step(0.016); } } if (clock > 6) Q = target(); read(); },
     update(dt, t) {
@@ -149,7 +149,7 @@ function walk(s) {
     update(dt, t) {
       const x = X0 + Math.min(d, X1 - X0); if (x < X1) { d += dt * 0.95; who.walk(d * 2.9, 0.55); } else { still += dt; who.pose({ lLeg: [0, 0, 0], rLeg: [0, 0, 0], lShin: [0, 0, 0], rShin: [0, 0, 0], lArm: [0, 0, 0.12], lFore: [0, 0, 0], rArm: [-Math.min(0.95, still), 0, -0.12], rFore: [-Math.min(0.3, still), 0, 0] }); if (still > 9) { d = 0; still = 0; } }
       who.position.set(x, 0.08, 0); const V = kv(), n = Math.min(NE, Math.round(V * 6)); E.forEach((q, i) => { if (i < n) el.at(i, x + q[0] + 0.02 * Math.sin(t * 5 + i), q[1], q[2] + 0.02 * Math.cos(t * 4 + i)); else el.hide(i); }); el.done(); G.forEach(([gx, gz], i) => { if (gx < x && i % Math.max(1, Math.round(9 / max())) === 0) left.at(i, gx, 0.11, gz); else left.hide(i); }); left.done(); body.set(x + 0.1, 2.3, 0.35);
-      if (Math.floor(t * 6) !== Math.floor((t - dt) * 6)) { s.read('a', `${fmt(V * 1000, 0)} volts on the body`); s.read('b', `${fmt((V * 1000 * C_BODY) / E0 / 1e12, 1)} million million extra electrons`); s.read('c', V > 3 ? `Enough for a spark of ${fmt(reach(V), 1)} mm` : 'Too little to feel'); }
+      if (Math.floor(t * 6) !== Math.floor((t - dt) * 6)) { s.read('a', `${fmt(V * 1000, 0)} volts on the body`); s.read('b', `${fmt((V * 1000 * C_BODY) / E0 / 1e12, 1)} million million`); s.read('c', V > 3 ? `Enough for a spark of ${fmt(reach(V), 1)} mm` : 'Too little to feel'); }
     },
   };
 }

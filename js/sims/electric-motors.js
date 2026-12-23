@@ -39,7 +39,7 @@ export default {
     km: { label: 'Length of the line', min: 10, max: 200, step: 5, value: 50, unit: 'km', when: (p) => p.mode === 'line' },
   },
   actions: { push: 'Give the coil a push', reset: 'Reset' },
-  readouts: { a: 'Voltage', b: 'Current', c: 'Force or loss', d: 'Speed or power', e: 'What happens' },
+  readouts: { a: 'Voltage', b: 'Current', c: { motor: 'Push', speaker: 'Push', trafo: 'Loss', line: 'Loss' }, d: { motor: 'Speed', speaker: 'Movement', trafo: 'Power', line: 'Power' }, e: 'What happens' },
   notes: {
     side: { title: 'One side of the coil', text: 'Current flows along here, across the field from red to blue. The wire is pushed at right angles to both.' },
     ring: { title: 'Commutator', text: 'A copper ring with two gaps. Every half turn it swaps the ends of the coil, so the push never turns against itself.' },
@@ -211,7 +211,7 @@ function speakerScene(s) {
       const F = BL * i, L = clamp(F / 9, -1, 1) * 1.05; push.forEach((a, j) => { const y = SY + (j ? -0.3 : 0.3); a.set([CX + Math.sign(L) * 0.1, y, 0.42], [CX + Math.sign(L) * 0.1 + L, y, 0.42]); if (Math.abs(L) < 0.06) a.visible = false; });
       mag.forEach((a, j) => { const an = 0.5 + j * 0.75, r1 = SR * 0.13, r2 = SR * 0.27, yy = Math.cos(an - PI / 2 + 0.2), zz = Math.sin(an - PI / 2 + 0.2); a.set([CX, SY + yy * r1, Math.abs(zz) * r1 + 0.02], [CX, SY + yy * r2, Math.abs(zz) * r2 + 0.02]); });
       if ((clock += dt) < 0.05) return; clock = 0; log.push([i / 1.5, x === 0 ? 0 : (x / Math.max(amp, 1e-9)) * big]); if (log.length > 150) log.shift();
-      s.read('a', `${fmt(p.loud * 8, 1)} V at the peak`); s.read('b', `${fmt(p.loud, 2)} A, to and fro ${fmt(f, 0)} times a second`); s.read('c', `${fmt(BL * p.loud, 1)} N on the coil`); s.read('d', `cone moves ${amp > 1e-4 ? `${fmt(amp * 1000, amp > 1e-3 ? 1 : 2)} mm` : `${fmt(amp * 1e6, amp < 1e-6 ? 1 : 0)} thousandths of a mm`} each way`); s.read('e', f < 110 ? 'A deep note' : f < 900 ? 'A middle note' : 'A high note');
+      s.read('a', `${fmt(p.loud * 8, 1)} V at the peak`); s.read('b', `${fmt(p.loud, 2)} A, to and fro ${fmt(f, 0)} times a second`); s.read('c', `${fmt(BL * p.loud, 1)} N on the coil`); s.read('d', `the cone moves ${amp > 1e-4 ? `${fmt(amp * 1000, amp > 1e-3 ? 1 : 2)} mm` : `${fmt(amp * 1e6, amp < 1e-6 ? 1 : 0)} thousandths of a mm`} each way`); s.read('e', f < 110 ? 'A deep note' : f < 900 ? 'A middle note' : 'A high note');
     },
     chart(ctx, w, h, c) {
       const X = (q) => 14 + (q / 150) * (w - 28), Y = (v) => h * 0.56 - v * h * 0.36; ctx.font = `12px ${c.sans}`; ctx.strokeStyle = c.rule; ctx.beginPath(); ctx.moveTo(X(0), Y(0)); ctx.lineTo(X(150), Y(0)); ctx.stroke();
@@ -250,7 +250,7 @@ function trafoScene(s) {
       const lens = [y1 - y0, hx * 2, y1 - y0, hx * 2], all = 2 * (lens[0] + lens[1]);
       for (let i = 0; i < M; i++) { let d = (((i / M + 0.004) % 1) + 1) % 1 * all, q = 0; while (d > lens[q]) { d -= lens[q]; q++; } const at = [[-hx, y0 + d, 0], [-hx + d, y1, -PI / 2], [hx, y1 - d, PI], [hx - d, y0, PI / 2]][q], front = q % 2 ? zf : H * 0.24 + 0.17; cones.turn(i, at[0], at[1], front, Math.max(0.001, Math.abs(flux)), qz(at[2] + (flux < 0 ? PI : 0))); } cones.done();
       if ((clock += dt) < 0.05) return; clock = 0; log.push([u1, u2]); if (log.length > 150) log.shift();
-      const top = 12 * k; s.read('a', ac ? `12 V in, ${fmt(top, 1)} V out` : '12 V in, 0 V out'); s.read('b', ac ? `${fmt((top / 24) * k, 2)} A in, ${fmt(top / 24, 2)} A out` : 'nothing arrives on the right'); s.read('c', 'almost no loss'); s.read('d', ac ? `${fmt((top * top) / 24, 1)} W on both sides` : '0 W on the right'); s.read('e', !ac ? 'A steady field makes no voltage' : k > 1 ? 'Voltage up, current down' : k < 1 ? 'Voltage down, current up' : 'Same voltage on both sides');
+      const top = 12 * k; s.read('a', ac ? `12 V in, ${fmt(top, 1)} V out` : '12 V in, 0 V out'); s.read('b', ac ? `${fmt((top / 24) * k, 2)} A in, ${fmt(top / 24, 2)} A out` : 'nothing arrives on the right'); s.read('c', ac ? 'almost none' : 'all of it: the coil only gets warm'); s.read('d', ac ? `${fmt((top * top) / 24, 1)} W on both sides` : '0 W on the right'); s.read('e', !ac ? 'A steady field makes no voltage' : k > 1 ? 'Voltage up, current down' : k < 1 ? 'Voltage down, current up' : 'Same voltage on both sides');
     },
     chart(ctx, w, h, c) {
       const X = (q) => 14 + (q / 150) * (w - 28), big = Math.max(15, (13 * p.n2) / p.n1), Y = (v) => h * 0.56 - (v / big) * h * 0.38; ctx.font = `12px ${c.sans}`; ctx.strokeStyle = c.rule; ctx.beginPath(); ctx.moveTo(X(0), Y(0)); ctx.lineTo(X(150), Y(0)); ctx.stroke();
@@ -299,7 +299,7 @@ function lineScene(s) {
       } pack.done();
       wire.emissive.copy(hot); wire.emissiveIntensity = clamp(now * 1.2, 0, 0.9); haze.forEach((g) => { g.material.opacity = now * 0.28; }); homes.forEach((g) => { g.material.opacity = (1 - now) * 0.75; }); street.light(1 - now);
       if ((clock += dt) < 0.12) return; clock = 0; const I = POWER / (Math.sqrt(3) * p.kv * 1000);
-      s.read('a', p.kv < 1 ? '400 V' : `${p.kv},000 V`); s.read('b', f > 1 ? 'more than the wires can carry' : `${fmt(I, 0)} A in each wire`); s.read('c', f >= 1 ? 'everything is lost' : `${fmt(f * 100, f < 0.01 ? 2 : f < 0.095 ? 1 : 0)} % lost on the way`); s.read('d', `10 MW sent, ${fmt(10 * (1 - share), share < 0.01 ? 2 : 1)} MW arrive`); s.read('e', f >= 1 ? 'The town stays dark' : f > 0.2 ? 'A great waste' : f > 0.02 ? 'A small loss' : 'Almost everything arrives');
+      s.read('a', p.kv < 1 ? '400 V' : `${p.kv},000 V`); s.read('b', f > 1 ? 'more than the wires can carry' : `${fmt(I, 0)} A in each wire`); s.read('c', f >= 1 ? 'everything' : `${fmt(f * 100, f < 0.01 ? 2 : f < 0.095 ? 1 : 0)} % on the way`); s.read('d', `10 MW sent, ${fmt(10 * (1 - share), share < 0.01 ? 2 : 1)} MW arrive`); s.read('e', f >= 1 ? 'The town stays dark' : f > 0.2 ? 'A great waste' : f > 0.02 ? 'A small loss' : 'Almost everything arrives');
     },
     chart(ctx, w, h, c) {
       const X = (kv) => 52 + (Math.log(kv / 0.3) / Math.log(600 / 0.3)) * (w - 66), Y = (q) => h - 26 - Math.min(1, q) * (h - 48);

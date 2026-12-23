@@ -48,7 +48,7 @@ export default {
     coat: { label: 'Around the glass', value: 'air', options: Object.entries(COAT).map(([value, q]) => ({ value, label: q.label })), when: (p) => p.mode === 'fibre' },
   },
   actions: { fit: 'Find the right glasses', reset: 'Reset' },
-  readouts: { a: 'Going in', b: 'Coming out', c: 'Size or strength', d: 'Bending', e: 'What happens' },
+  readouts: { a: { bench: 'The figure', eye: 'Light', scope: 'Without it', fibre: 'Light goes in' }, b: { bench: 'The image', eye: 'The rays meet', scope: 'With it', fibre: 'Light comes out' }, c: { bench: 'Size', eye: 'The eye', scope: 'The gain', fibre: 'On the way' }, d: { bench: 'Strength', eye: 'The eye lens', scope: 'Detail', fibre: 'The limit' }, e: 'What happens' },
   notes: {
     lens: { title: 'Lens', text: 'Light that arrives parallel to the axis leaves through one point, the focus. The more the glass bulges, the closer that point.' },
     image: { title: 'Image', text: 'All light from the head of the figure meets again here. Put a screen in this place, and you see the figure on it.' },
@@ -151,7 +151,7 @@ function bench(s) {
     update(dt, t) {
       rays.forEach((r) => r.run(t));
       if ((clock += dt) < 0.12) return; clock = 0; const far = Math.abs(i) > 400;
-      s.read('a', `figure at ${fmt(p.o, 0)} cm`); s.read('b', far ? 'the rays never meet' : i > 0 ? `image at ${fmt(i, 1)} cm` : `seems to stand at ${fmt(-i, 1)} cm`); s.read('c', far ? '—' : `${fmt(Math.abs(m), 2)} times as large, ${m < 0 ? 'upside down' : 'upright'}`); s.read('d', `${f > 0 ? '+' : '−'}${fmt(100 / Math.abs(f), 1)} dioptres`); s.read('e', far ? 'Figure exactly in the focus' : i > 0 ? (Math.abs(m) > 1.02 ? 'Like a projector' : Math.abs(m) < 0.98 ? 'Like a camera' : 'Image as large as the figure') : p.kind === 'concave' ? 'Smaller, upright, only seen through the lens' : p.kind === 'mirror' ? 'Like a make-up mirror' : 'Like a magnifying glass');
+      s.read('a', `at ${fmt(p.o, 0)} cm`); s.read('b', far ? 'none: the rays never meet' : i > 0 ? `at ${fmt(i, 1)} cm` : `seems to stand at ${fmt(-i, 1)} cm`); s.read('c', far ? 'no image' : `${fmt(Math.abs(m), 2)} times as large, ${m < 0 ? 'upside down' : 'upright'}`); s.read('d', `${f > 0 ? '+' : '−'}${fmt(100 / Math.abs(f), 1)} dioptres`); s.read('e', far ? 'Figure exactly in the focus' : i > 0 ? (Math.abs(m) > 1.02 ? 'Like a projector' : Math.abs(m) < 0.98 ? 'Like a camera' : 'Image as large as the figure') : p.kind === 'concave' ? 'Smaller, upright, only seen through the lens' : p.kind === 'mirror' ? 'Like a make-up mirror' : 'Like a magnifying glass');
     },
     chart(ctx, w, h, c) {
       const X = (o) => 46 + (o / 52) * (w - 60), top = 62, Y2 = (v) => h - 26 - ((clamp(v, -top * 0.6, top) + top * 0.6) / (top * 1.6)) * (h - 48);
@@ -206,7 +206,7 @@ function eyeScene(s) {
     update(dt, t) {
       rays.forEach((r) => r.run(t, 1.4)); bulgeNow += (q.help - bulgeNow) * Math.min(1, dt * 5); soft.position.set(-0.76, 0, 0); soft.scale.set(0.2 + bulgeNow * 0.016, 0.52 - bulgeNow * 0.012, 0.5);
       if ((clock += dt) < 0.12) return; clock = 0;
-      s.read('a', p.at === 'far' ? 'parallel light from far away' : 'light from a book at 25 cm'); s.read('b', `rays meet ${fmt(q.v, 1)} mm behind the front`); s.read('c', `eye ${fmt(q.L, 1)} mm long`); s.read('d', `eye lens helps with ${fmt(q.help, 1)} dioptres`); s.read('e', Math.abs(q.left) < 0.3 ? (p.at === 'far' && q.help > 0.6 ? 'Sharp, but the eye has to strain' : 'Sharp') : q.left > 0 ? 'Blurred: the rays meet too early' : 'Blurred: the rays would meet too late');
+      s.read('a', p.at === 'far' ? 'from far away, so the rays are parallel' : 'from a book at 25 cm'); s.read('b', `${fmt(q.v, 1)} mm behind the front`); s.read('c', `${fmt(q.L, 1)} mm long`); s.read('d', `helps with ${fmt(q.help, 1)} dioptres`); s.read('e', Math.abs(q.left) < 0.3 ? (p.at === 'far' && q.help > 0.6 ? 'Sharp, but the eye has to strain' : 'Sharp') : q.left > 0 ? 'Blurred: the rays meet too early' : 'Blurred: the rays would meet too late');
     },
     chart(ctx, w, h, c) {
       const X = (g) => 46 + ((g + 6) / 12) * (w - 60), Y2 = (b) => h - 26 - (Math.min(b, 8) / 8) * (h - 48), pts = []; axes(ctx, c, X(-6), Y2(8), X(6), Y2(0), 'blur', 'glasses (dioptres)', [-4, -2, 0, 2].map((v) => [X(v), v < 0 ? `−${-v}` : v]));
@@ -250,7 +250,7 @@ function scope(s) {
     },
     update(dt, t2) {
       rays.forEach((r) => r.run(t2, 1.8)); if ((clock += dt) < 0.12) return; clock = 0;
-      s.read('a', 'the Moon, half a degree wide'); s.read('b', `${fmt(0.52 * M, 0)} degrees wide`); s.read('c', `${fmt(M, 0)} times larger, ${fmt((p.wide / 7) ** 2, 0)} times more light`); s.read('d', `craters from ${fmt(Math.max(138 / p.wide, 60 / M) * 1.86, 0)} km across are visible`); s.read('e', M > p.wide * 2 ? 'Too much: larger, but not sharper' : 0.52 * M > 50 ? 'Only a part of the Moon fits in' : 'The Moon fills more of your view');
+      s.read('a', 'the Moon, half a degree wide'); s.read('b', `${fmt(0.52 * M, 0)} degrees wide`); s.read('c', `${fmt(M, 0)} times larger, ${fmt((p.wide / 7) ** 2, 0)} times more light`); s.read('d', `craters from ${fmt(Math.max(138 / p.wide, 60 / M) * 1.86, 0)} km across`); s.read('e', M > p.wide * 2 ? 'Too much: larger, but not sharper' : 0.52 * M > 50 ? 'Only a part of the Moon fits in' : 'The Moon fills more of your view');
     },
     chart(ctx, w, h, c) {
       const X = (f) => 46 + (f / 42) * (w - 60), Y2 = (v) => h - 26 - (Math.min(v, 200) / 200) * (h - 48), pts = []; axes(ctx, c, X(0), Y2(200), X(42), Y2(0), 'magnification', 'focal length of the eyepiece (mm)', [10, 20, 30].map((v) => [X(v), v])); ctx.fillStyle = c.muted; for (const v of [100, 200]) ctx.fillText(v, 18, Y2(v) + 4);
@@ -304,7 +304,7 @@ function fibre(s) {
       for (let k = 0; k < 30; k++) { const d = ((t * 2.1 + k * 0.55) % 16.5), bit = BITS[(k + 60 - Math.floor((t * 2.1 + k * 0.55) / 16.5)) % 10]; if (!bit || d > all) { pulse.hide(k); if (bit && d > all && d < all + 0.35) lit = 1; continue; } let i = 1; while (i < cum.length - 1 && cum[i] < d) i++; const u = (d - cum[i - 1]) / Math.max(1e-6, cum[i] - cum[i - 1]); pulse.at(k, P[i - 1][0] + (P[i][0] - P[i - 1][0]) * u, P[i - 1][1] + (P[i][1] - P[i - 1][1]) * u, 0.02); } pulse.done();
       sign.light(lit * rest); card.material.opacity = 0.75 * rest;
       if ((clock += dt) < 0.12) return; clock = 0; const crit = (Math.asin(COAT[p.coat].n / CORE) * 180) / PI, most = Math.asin(Math.min(1, Math.sqrt(CORE ** 2 - COAT[p.coat].n ** 2))) * 180 / PI;
-      s.read('a', `light enters at ${fmt(p.into, 0)}°`); s.read('b', `${fmt(rest * 100, 0)} % arrives`); s.read('c', `${out[1].pts.length - 2} bounces on the way`); s.read('d', `thrown back if it hits at more than ${fmt(crit, 0)}°`); s.read('e', rest > 0.98 ? 'Nothing gets out through the walls' : rest > 0.02 ? 'Some light escapes at the bends' : most < p.into ? 'Too steep: the light leaves at once' : 'The bend is too sharp');
+      s.read('a', `at ${fmt(p.into, 0)}°`); s.read('b', `${fmt(rest * 100, 0)} % of it`); s.read('c', `${out[1].pts.length - 2} bounces`); s.read('d', `thrown back if it hits at more than ${fmt(crit, 0)}°`); s.read('e', rest > 0.98 ? 'Nothing gets out through the walls' : rest > 0.5 ? 'Some light escapes at the bends' : rest > 0.02 ? 'Most of the light escapes at the bends' : most < p.into ? 'Too steep: the light leaves at once' : 'The bend is too sharp');
     },
     chart(ctx, w, h, c) {
       const far = 11.5, X = (d) => 46 + (d / far) * (w - 60), Y2 = (v) => h - 26 - v * (h - 50); axes(ctx, c, X(0), Y2(1), X(far), Y2(0), 'light left in the glass', 'way along the ray'); ctx.fillStyle = c.muted; ctx.fillText('100 %', 6, Y2(1) + 4); ctx.fillText('0', 32, Y2(0) + 4);

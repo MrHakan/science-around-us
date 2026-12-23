@@ -69,6 +69,8 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | 12 V on wet skin: “muscles lock: you cannot let go” | [Fish and Geddes 2009](https://pmc.ncbi.nlm.nih.gov/articles/PMC2763825/): nearly all such cases involve alternating current; with direct current one feels a shock only when the circuit is made or broken, and below 300 mA the hand is not clamped. Felt from about 2 mA on (IEC 60479-1, read only in a search excerpt) | corrected in the readout and the scale of the lab for both batteries; said on the page |
 | A magnet under a warm disc “hangs 58 mm below” it | the model let it fall to 60 mm, below the table. Calculated with the model: it hangs 8 mm below at 77 K and lets go near 90 K | corrected: it now falls into the dish and the lab says so; the story says “comes close to 92 kelvin” |
 | From 1 to 2 to 4 volts the current climbs “in equal steps” | calculated: 0.064, 0.128, 0.256 A | corrected: it doubles each time |
+| Hard bone takes out almost three times as many X-rays per centimetre as flesh | 0.60 and 0.22 per centimetre at 60 keV; read step by step in the lab: 1.7 for a whole bone, spongy inside included | corrected: text and lab seemed to disagree; both now say which bone they mean |
+| Without a magnet there is no MRI signal | read step by step in the lab | corrected: the lab still showed signals and “0 MHz” |
 
 ## medical-imaging
 
@@ -87,6 +89,7 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | Röntgen 1895, Cormack 1960s, Lauterbur and Mansfield 1970s | textbook | ok |
 | The child in the ultrasound lab: 20 weeks, as long as a banana | scale of the lab (1 unit = 3 cm): 5.3 cm from head to rump, skull 2.3 cm; [table of crown-rump length](https://en.wikipedia.org/wiki/Crown-rump_length): 50 mm at 11 weeks and 5 days | corrected: now "12 weeks", counted as doctors do, and "your thumb"; the length, not only the head, tells the age |
 | "It hears nothing" | the tone of 4 million Hz is 200 times above the limit, but [Fatemi et al. 2001](https://acoustics.org/pressroom/httpdocs/142nd/Fatemi2.html): the pulses, a few thousand a second, tap on the head and can be heard; [measured](https://doi.org/10.7863/jum.2001.20.8.883) as more movement at 25 to 40 weeks | corrected: now "too high to hear", with the tapping later in pregnancy; source added |
+| At 150 million degrees one or two of a thousand pairs join | read step by step in the lab: 8 of 7,108 | ok; the lab now counts anew when the heat changes, before it counted cold pairs too |
 
 ## nuclear-energy
 
@@ -134,6 +137,7 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | Behind the house 8 dB quieter, a hum only 1 | computed by the lab (wave equation) | model value |
 | “Bone carries deep tones best”; shares of air and bone in the chart | [Reinfeldt et al. 2010](https://doi.org/10.1121/1.3458855): bone dominates between 1 and 2 kHz for most sounds; the same paper on Pörschmann 2000: between 0.7 and 1.2 kHz, air below and above. [Toya et al. 2020](https://doi.org/10.1044/2020_JSLHR-20-00097): the bone of the temple weakens tones above 1 kHz | corrected: now “low and middle tones”; the curve for bone has its largest share at 1,000 Hz; rounded model value, said on the page; source added |
 | To a sound wave this house “is small” | calculated: 4.5 m against waves of 1.32 m | corrected: now “about three waves wide” |
+| A string plucked in the middle lacks every second overtone | read step by step in the lab | corrected: the lab said that number 2 is missing |
 
 ## musical-sounds
 
@@ -163,6 +167,7 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | Swing of 2.24 m: 3.0 s | calculated | ok |
 | "Around 1600, Galileo noticed that a hanging lamp …" | [The Galileo Project](http://galileo.rice.edu/sci/instruments/pendulum.html): letter on the pendulum in 1602; the lamp only in the biography by Viviani, set in the student years | corrected: now "around 1602", the lamp as a tale |
 | In a flute "the air column picks out one note from the hiss" | [Wolfe, Flute acoustics](https://newt.phys.unsw.edu.au/jw/fluteacoustics.html): the sound in the tube moves the jet of air in and out of the hole "in just the right phase to reinforce the sound" | corrected |
+| Behind two concrete walls the phone gets about one five-hundredth of the power | read step by step in the lab: −74 instead of −47 dBm, 27 dB | corrected: said a thousandth; some of the wave comes round through the doorways |
 
 ## signals
 
@@ -181,6 +186,8 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | "Higher frequencies can carry more data" | Shannon’s limit holds the width of the channel, not its frequency; the higher bands have room for wider channels | corrected: now says so |
 | Speed of light for all waves | textbook: in empty space, almost the same in air | corrected: now said |
 | Turning plate: "the outside is hot, the inside still cold" | the model run for 240 s: the axis of the plate lay in the strongest spot, so the very middle reached 84 to 100 °C | model corrected: pattern shifted by 3 cm; half-way up the meal now 15 °C in the middle, 27 to 36 around it, 96 at the rim |
+| A glass of water takes away about 3 % of the red light | read step by step in the lab: 97 % is left after 10 cm | corrected: the lab showed 51 %, for 2 m of water |
+| Two thirds of the red light are gone after three metres | read step by step in the lab: 36 % left | ok; the step now stands at 3 m |
 
 ## light-color
 
@@ -207,6 +214,7 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | Total reflection carries signals "for thousands of kilometres" | [Nobel Prize 2009](https://www.nobelprize.org/prizes/physics/2009/popular-information/): 95 % left after 1 km, optical amplifiers; calculated: 0.6 % after 100 km | corrected: amplifiers named |
 | "Glass lenses" focus light in eyes | textbook: cornea and a soft living lens | corrected |
 | Past 42° "only a stump" of the bow is left | picture of the lab at 45°: a low arc on the near drops in front of the ground; the bow itself lies below the horizon | corrected: both are now said |
+| In a very sharp bend hardly any light gets through the rod | read step by step in the lab: 3 % | corrected: text and lab said that “some” or “part” of it escapes |
 
 ## lenses
 
@@ -227,6 +235,7 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | Doctors look into the stomach through bundles of fibres | [Sivak 2006](https://pmc.ncbi.nlm.nih.gov/articles/PMC1856274): the camera chip has fully replaced the fibre picture | corrected: now “for decades”, today a tiny camera |
 | Galileo saw four moons of Jupiter in 1609 | [NASA](https://science.nasa.gov/jupiter/jupiter-moons/): 1610 | corrected |
 | The image can be watched while the figure moves to 14 cm | calculated: the image then stands at 84 cm, the bench ends before; at 16 cm it stands at 48 | corrected: now 16 cm |
+| 40 photons show no stripes yet | read step by step in the lab | corrected: the lab said “stripes begin to show” after 30 |
 
 ## wave-optics
 
@@ -243,6 +252,7 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | The filter passes light that swings "along its fine lines" | [College Physics 2e, 27.8](https://openstax.org/books/college-physics-2e/pages/27-8-polarization): the part of the light parallel to the long molecules is absorbed, the part across them passes | corrected in the note and the story; the lines on the filter turned by 90° |
 | Straight down the filter "does not help at all" | calculated: it halves the glare and the light of the fish alike; the lab shows "50 % of the glare removed" | corrected: now "it only darkens everything" |
 | "The judge Siméon Poisson" | [Arago spot](https://en.wikipedia.org/wiki/Arago_spot): member of the committee for a competition of the French Academy | corrected: the competition is now named |
+| When the bubble has burst there is no film and no colour | read step by step in the lab | corrected: the lab went on speaking of colours |
 
 ## thin-films
 
@@ -274,6 +284,7 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | The test charge “runs along the field lines” | calculated with the constants of the lab: it strays up to 4.4 cm from the line through its start | corrected |
 | The field “tears electrons out of the air” | calculated: 0.001 eV across a molecule, about 12 eV are needed; textbook: free electrons are speeded up and knock out others, an avalanche | corrected in the story |
 | Cling film sticks and hair stands up because “opposite charges” stay behind | the hairs carry the same charge (as told in the balloon story); for cling film the sources disagree, a sticky additive matters too | corrected: only the hair is left |
+| The box needs some seconds to collect 150 joules | read step by step in the lab | the step now begins with an empty box; before it was full from the start |
 
 ## capacitors
 
@@ -349,6 +360,7 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | A transistor has "nothing to wear out" | [IEEE Spectrum](https://spectrum.ieee.org/transistor-aging): transistors do wear, slowly | corrected |
 | Cell of 16 × 16 cm with 22 % | calculated from the readouts: 9.7 A × 0.55 V = 5.3 W of 25.6 W | corrected: now "about 21 %" |
 | Slice drawn "thousands of times" too thick | calculated: 6.2 cm for 0.17 mm, about 360 times; upper layer 1.4 cm for less than 0.001 mm | corrected: several hundred, and more than ten thousand times |
+| Behind glass the short ultraviolet waves do no harm | read step by step in the lab: 1 of 1 photon in 16 seconds | corrected: the lab still counted the damage from before the glass came |
 
 ## photons
 
@@ -385,6 +397,7 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | The flame test speaks of strontium, the lab shows barium | the step sets barium: a green flame, bands from 500 to 560 nm | corrected: the text now follows the picture |
 | "No dark lines fit: helium hides" | the red helium line at 667.8 nm stood under a weak iron line at the same place | iron line taken off the board |
 | 486 nm: "blue" in the lab, "blue-green" on the page | the quantum lab draws the limit at 475 nm | corrected: same limit now |
+| With too little power the laser beam dies | read step by step in the lab | corrected: the lab said “the light is building up” while it died down |
 
 ## quantum
 
@@ -401,6 +414,7 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | Fluorescent tubes owe their colour directly to the mercury atoms | [College Physics 2e, 30.5](https://openstax.org/books/college-physics-2e/pages/30-5-applications-of-atomic-excitations-and-de-excitations): the coating of the glass gives off the visible light | corrected; source added |
 | Schrödinger and Heisenberg both used wavefunctions | [Heisenberg](https://www.nobelprize.org/prizes/physics/1932/heisenberg/facts/): 1925, matrices; [Schrödinger](https://www.nobelprize.org/prizes/physics/1933/schrodinger/facts/): 1926, a wave equation | corrected |
 | Drop to step 1 “more than five times bigger” than to step 2 | calculated: 6.4, 5.0, 4.6 and 4.4 times from steps 3 to 6 | corrected: now “four to six times” |
+| 61 of 100 muons arrive | read step by step in the lab: 44 of 66, 68 of 112 | ok; the lab now counts only muons whose flight has ended, before it showed 9 of 33 |
 
 ## particles
 

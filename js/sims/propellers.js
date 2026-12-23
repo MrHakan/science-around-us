@@ -44,7 +44,7 @@ export default {
     order: { label: 'Order from the bridge', value: 'none', options: [{ value: 'none', label: 'Keep going' }, { value: 'coast', label: 'Stop the engine' }, { value: 'astern', label: 'Full astern' }, { value: 'turn', label: 'Rudder hard over' }], when: (p) => p.mode === 'stop' },
   },
   actions: { again: { label: 'Start again', primary: true } },
-  readouts: { a: 'Now', b: 'Force', c: 'Water', d: 'Result' },
+  readouts: { a: 'Now', b: { push: 'Force', boil: 'Force', drop: 'The jet', stop: 'Force' }, c: { push: 'Water', boil: 'Pressure', drop: 'Pressure', stop: 'Mass' }, d: { push: 'Result', boil: 'Result', drop: 'The metal', stop: 'Result' } },
   notes: {
     blade: { title: 'A twisted wing', text: 'Near the hub the blade moves slowly and stands steep. At the tip it is fast and lies flat.' },
     jet: { title: 'Water thrown back', text: 'The stream gets faster and thinner behind the propeller. The ship is pushed the other way.' },
@@ -188,7 +188,7 @@ function stern(s) {
       if (p.mode === 'push') {
         const slip = now.n > 0 ? 1 - now.va / (now.n * PITCH) : 0, eff = now.va > 0.05 && now.T > 0 ? 2 / (1 + Math.sqrt(1 + now.T / (0.5 * RHO * DISC * now.va * now.va))) : 0;
         s.read('a', `${fmt(p.turns)} turns a minute at ${fmt(p.knots, 1)} knots`); s.read('b', cut ? `The water meets the blade at ${fmt(now.angle, 1)}°` : Math.abs(p.helm) > 2 ? `Forward ${fmt(now.T / 1e6, 1)} MN, sideways ${fmt(Math.abs(now.side || 0), 1)} MN` : now.T >= 0 ? `Thrust ${fmt(now.T / 1e6, 1)} MN` : `The propeller holds back with ${fmt(-now.T / 1e6, 1)} MN`); s.read('c', `${fmt(now.mass / 1000)} t each second, ${now.w >= 0 ? `${fmt(now.w, 1)} m/s faster` : `${fmt(-now.w, 1)} m/s slower`}`); s.read('d', now.T <= 0 ? 'No push' : `Slip ${fmt(slip * 100)} %; ${eff ? `at best ${fmt(eff * 100)} % of the power moves the ship` : 'the ship is held at the quay'}`);
-      } else { s.read('a', `${fmt(p.turns)} turns a minute, tips at ${fmt(2 * PI * now.n * (DIA / 2) * 3.6)} km/h`); s.read('b', `Thrust ${fmt(now.T / 1e6, 1)} MN`); s.read('c', `Pressure around the propeller ${fmt(SKY + (RHO * G * p.deep) / 1000)} kPa`); s.read('d', now.part > 0.02 ? `Boils on up to ${fmt(now.part * 100)} % of a blade’s width` : `No bubbles: at least ${fmt(Math.max(0, now.low))} kPa everywhere`); }
+      } else { s.read('a', `${fmt(p.turns)} turns a minute, tips at ${fmt(2 * PI * now.n * (DIA / 2) * 3.6)} km/h`); s.read('b', `Thrust ${fmt(now.T / 1e6, 1)} MN`); s.read('c', `Around the propeller ${fmt(SKY + (RHO * G * p.deep) / 1000)} kPa`); s.read('d', now.part > 0.02 ? `Boils on up to ${fmt(now.part * 100)} % of a blade’s width` : `No bubbles: at least ${fmt(Math.max(0, now.low))} kPa everywhere`); }
     },
     chart(ctx, w, h, c) {
       const small = { size: 11 }, L = 62, Rr = 14, B = 26; if (!now.n && now.n !== 0) return;
@@ -254,7 +254,7 @@ function collapse(s) {
       const e = Math.min(1, a / 0.9); wave.visible = wave2.visible = a < 0.9; wave.position.set(0, Math.max(0.05, zc), 0); wave2.position.set(0, Math.max(0.05, zc), 0); wave.scale.setScalar(0.1 + e * 2.6); wave2.scale.setScalar(0.1 + e * 2.6); wave.material.opacity = wave2.material.opacity = 0.7 * (1 - e); flash.position.set(0, Math.max(0.1, zc), 0.1); flash.material.opacity = a < 0.25 ? 0.8 * (1 - a / 0.25) : 0;
       if (stage > 3.2) start();
       if ((tick += dt) < 0.1) return; tick = 0; const us = lasts() * 1e6;
-      s.read('a', f < 1 ? `${fmt(f * us)} of ${fmt(us)} millionths of a second` : 'Collapsed'); s.read('b', p.near < 2.1 ? `Jet of about ${fmt(Math.round(jet() / 10) * 10)} m/s towards the metal` : 'The jet ends far from the metal'); s.read('c', `${fmt(p.press)} kPa outside, almost nothing inside`); s.read('d', p.worn < 15 ? 'The metal is still smooth' : p.worn < 55 ? 'The surface becomes rough' : 'Deep holes, like a sponge');
+      s.read('a', f < 1 ? `${fmt(f * us)} of ${fmt(us)} millionths of a second` : 'Collapsed'); s.read('b', p.near < 2.1 ? `About ${fmt(Math.round(jet() / 10) * 10)} m/s towards the metal` : 'It ends far from the metal'); s.read('c', `${fmt(p.press)} kPa outside, almost nothing inside`); s.read('d', p.worn < 15 ? 'Still smooth' : p.worn < 55 ? 'The surface becomes rough' : 'Deep holes, like a sponge');
     },
     chart(ctx, w, h, c) {
       const L = 62, Rr = 16, T0 = 14, B = 26, us = lasts() * 1e6, top = 160, mx = (v) => L + (v / top) * (w - L - Rr), my = (v) => T0 + (1 - v / 1.05) * (h - T0 - B), small = { size: 11 };

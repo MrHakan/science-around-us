@@ -31,7 +31,7 @@ export default {
     gas: { label: 'What flows in as the oil goes out', value: 'air', options: [{ value: 'air', label: 'Air' }, { value: 'inert', label: 'Inert gas' }], when: (p) => p.mode === 'tank' },
   },
   actions: { repair: 'Repair the ship', spark: { label: 'Make a spark', primary: true }, vent: 'Blow in fresh air' },
-  readouts: { a: 'Now', b: 'Measured', c: 'Limit', d: 'Result' },
+  readouts: { a: { load: 'Load', marks: 'Load', tank: 'The tank' }, b: { load: 'Bending', marks: 'Freeboard', tank: 'The gas in it' }, c: { load: 'Limit', marks: 'Limit', tank: 'What burns' }, d: 'Result' },
   notes: {
     deck: { title: 'Bends like a ruler', text: 'The bending is drawn 40 times too large. A real hull of this size bends by some tens of centimetres.' },
     keel: { title: 'The push of the water', text: 'Green arrows: how much each part of the hull is lifted. They depend on its shape under water, not on the cargo.' },
@@ -308,7 +308,7 @@ function loadLines(s) {
       const back = p.salt < 1012, y = back ? MARKS.F : MARKS[p.zone]; glow.scale.x = 0.27; glow.position.set(back ? V - 0.115 : V + 0.115, y - 0.0125, 0.002);
       free[0].set([-0.42, level + 0.3, 0.12], [-0.42, SMALL.deck - 0.03, 0.12]); free[1].set([-0.42, level + 0.4, 0.12], [-0.42, level + 0.02, 0.12]);
       if ((clock += dt) < 0.1) return; clock = 0; tag.set(SEAS[p.zone]);
-      s.read('a', `${fmt(p.cargo)} t of cargo, draught ${fmt(now.d, 2)} m`); s.read('b', `Freeboard ${fmt(SMALL.t + SMALL.deck - now.d, 2)} m`); s.read('c', `In this water up to ${fmt(now.may, 2)} m`);
+      s.read('a', `${fmt(p.cargo)} t of cargo, draught ${fmt(now.d, 2)} m`); s.read('b', `${fmt(SMALL.t + SMALL.deck - now.d, 2)} m`); s.read('c', `${fmt(now.may, 2)} m of draught in this water`);
       s.read('d', now.spare > 6 ? `Room for ${fmt(Math.round(now.spare / 10) * 10)} t more` : now.spare > -6 ? 'Loaded exactly to the line' : `Overloaded by ${fmt(Math.round(-now.spare / 10) * 10)} t`);
     },
     chart(ctx, w, h, c) {
@@ -417,7 +417,7 @@ function atmosphere(s) {
       const bright = burnt && fireT > 0.15 && fireT < 2 ? Math.sin((Math.PI * (fireT - 0.15)) / 1.85) : 0; flash.forEach((g) => { g.material.opacity = 0.75 * bright; }); star.position.set(...(from || [0, 0, 0])); star.material.opacity = fireT >= 0 && fireT < 0.7 ? 1 - fireT / 0.7 : 0;
       const going = d < -1e-6 || Boolean(phase); flows.forEach((a, i) => { const y = top - 0.5 - (((t * 0.5 + i / 3) % 1) * 0.7); if (going) a.set([-2.3 + (i - 1) * 0.22, y, -0.6], [-2.3 + (i - 1) * 0.3, y - 0.4, -0.55]); else a.visible = false; }); if (d < -1e-6) out.set([3.05, dy + 0.42, 0.6], [3.75, dy + 0.42, 0.6]); else out.visible = false;
       if ((clock += dt) < 0.1) return; clock = 0; const g = share(), can = h.filter((v, j) => burns(v, o[j])).length / h.length, poor = g.o < NOSE[1];
-      s.read('a', `Tank ${fmt(full * 100)} % full of oil`); s.read('b', `${fmt(g.h * 100, 1)} % vapour, ${fmt(g.o * 100, 1)} % oxygen`); s.read('c', 'Burns with 1 to 10 % vapour and over 11 % oxygen');
+      s.read('a', `${fmt(full * 100)} % full of oil`); s.read('b', `${fmt(g.h * 100, 1)} % vapour, ${fmt(g.o * 100, 1)} % oxygen`); s.read('c', '1 to 10 % vapour with over 11 % oxygen');
       s.read('d', burnt && fireT > 0.3 ? 'Explosion' : fireT > 0.3 ? 'The spark dies out' : can > 0.04 ? `${fmt(can * 100)} % of the gas can burn` : poor ? 'Cannot burn: too little oxygen' : g.h > 0.05 ? 'Cannot burn: too much vapour' : 'Cannot burn: no vapour left');
     },
     chart(ctx, w, H0, c) {
