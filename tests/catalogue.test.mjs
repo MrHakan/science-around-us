@@ -6,6 +6,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { FIELDS, TOPICS, START_PATH, SEA_PATH, GROUPS, groupsIn, topicById, topicsIn } from '../js/topics.js';
 import { TEXTBOOKS } from '../js/textbooks.js';
 import { QUESTIONS } from '../js/questions.js';
+import { findPages } from '../js/find.js';
 import { indexes } from '../scripts/index.mjs';
 import { checkIdea, checkSim, load } from './rules.mjs';
 
@@ -63,6 +64,13 @@ test('no code hides behind a line comment', () => {
       assert.ok(!note || !code.test(note), `js/${dir}/${f}:${i + 1}: this looks like code that never runs: ${note?.slice(0, 80)}`);
     });
   }
+});
+
+test('the search finds every idea by its name, and a question by its words', () => {
+  for (const t of TOPICS) assert.equal(findPages(t.id.replaceAll('-', ' '), TOPICS, QUESTIONS).find((x) => !x.q)?.id, t.id, `searching for “${t.id}”`);
+  assert.equal(findPages('steel ship', TOPICS, QUESTIONS)[0].slug, 'why-does-a-steel-ship-float');
+  assert.equal(findPages('water', TOPICS, QUESTIONS)[0].id, 'water');
+  assert.deepEqual(findPages('  ', TOPICS, QUESTIONS), []);
 });
 
 test('question and source indexes are up to date (npm run index)', async () => {

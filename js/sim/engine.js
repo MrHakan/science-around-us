@@ -295,6 +295,7 @@ export async function mountSim(lab, spec, { aspect = 16 / 10, minHeight = 300, m
       },
       /** A text tag that follows a 3D point. */
       label: (text, target, opts) => overlay.label(text, target, opts),
+      keepClear: (a, b) => overlay.keepClear(a, b),
       /** A tag that is a link to another page of the site. */
       pin: (text, url, target, opts) => overlay.pin(text, url, target, opts),
       read: (key2, text) => out?.set(key2, text),

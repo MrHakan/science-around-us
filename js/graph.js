@@ -29,6 +29,7 @@ const SHORT = {
   eclipses: 'Eclipses', navigation: 'Navigation', atmosphere: 'Air', storms: 'Hurricanes', lightning: 'Lightning',
   'sea-waves': 'Sea waves', ocean: 'Currents', 'ice-ages': 'Ice ages', aurora: 'Aurora', rocks: 'Rocks', 'black-holes': 'Black holes',
   galaxies: 'Galaxies',
+  'ship-loading': 'Cargo', 'ship-speed': 'Ship speed', propellers: 'Propellers', anchoring: 'Anchors', canals: 'Canals', 'radar-sonar': 'Radar & sonar', 'sea-fog': 'Sea fog',
   'motion-graphs': 'Speed', projectiles: 'Throws', 'circular-motion': 'Curves', springs: 'Springs', drag: 'Air drag', bridges: 'Bridges', 'gas-laws': 'Gases', 'fluid-flow': 'Flow',
   'thermal-expansion': 'Expansion', resistance: 'Volts & amps', capacitors: 'Capacitors', 'electric-motors': 'Motors', 'musical-sounds': 'Music', lenses: 'Lenses', 'wave-optics': 'Light waves',
   spectra: 'Spectra', photons: 'Photons', 'medical-imaging': 'X-rays & MRI', 'nuclear-energy': 'Reactors', particles: 'Quarks',

@@ -6,6 +6,7 @@
 // Old links of the form #/<route> are moved to the new address on load.
 import { FIELDS, TOPICS, START_PATH, SEA_PATH, isBasic, topicById, topicsIn, groupsIn, indexInField } from './topics.js';
 import { QUESTIONS } from './questions.js';
+import { findPages } from './find.js';
 import { createLab } from './kit.js';
 import { mountConceptMap } from './graph.js';
 import { ROOT, href, currentRoute, go } from './nav.js';
@@ -181,7 +182,7 @@ ${review}
       <section class="section" aria-labelledby="sea-title">
         <div class="section-head">
           <h2 id="sea-title">Science at sea</h2>
-          <p>Why ships float and stay upright, what drives tides, waves and currents, and how a ship finds its way: ${SEA_PATH.length} ideas for anyone who works on or loves the sea.</p>
+          <p>Why ships float, how they are loaded, driven, stopped and moored, what drives tides, waves and fog, and how a ship finds its way: ${SEA_PATH.length} ideas for anyone who works on or loves the sea.</p>
         </div>
         <ol class="sea-path">${sea}</ol>
       </section>
@@ -609,14 +610,6 @@ function setupSearch() {
   const list = document.getElementById('search-results');
   let results = [];
   let active = -1;
-  const score = (t, q) => {
-    const title = t.title.toLowerCase();
-    if (title.startsWith(q)) return 4;
-    if (title.includes(q)) return 3;
-    if (t.keywords.includes(q)) return 2;
-    if (t.short.toLowerCase().includes(q)) return 1;
-    return 0;
-  };
   const close = () => { list.hidden = true; input.setAttribute('aria-expanded', 'false'); active = -1; };
   const paint = () => {
     list.innerHTML = results.length
@@ -627,15 +620,7 @@ function setupSearch() {
   input.addEventListener('input', () => {
     const q = input.value.trim().toLowerCase();
     if (!q) { close(); return; }
-    const words = q.split(/\s+/);
-    results = TOPICS
-      .map((t) => ({ t, s: words.reduce((sum, w) => sum + score(t, w), 0) }))
-      .filter((r) => r.s > 0)
-      .sort((a, b) => b.s - a.s)
-      .slice(0, 6)
-      .map((r) => r.t);
-    const asked = QUESTIONS.filter((x) => words.every((w) => x.q.toLowerCase().includes(w))).slice(0, 5).map((x) => ({ ...x, id: `questions/${x.slug}` }));
-    results = [...results.slice(0, 9 - asked.length), ...asked];
+    results = findPages(q, TOPICS, QUESTIONS).map((x) => (x.q ? { ...x, id: `questions/${x.slug}` } : x));
     active = results.length ? 0 : -1;
     list.hidden = false;
     input.setAttribute('aria-expanded', 'true');

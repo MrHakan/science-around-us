@@ -150,7 +150,11 @@ three.js's TSL (`s.TSL`); see `galaxies.js`. Call `.step(dt)` in `update`. Use t
 `s.drag(object, { plane: 'xy'|'xz'|'yz'|'view', onMove(vector3), onEnd() })` (always offer the same change through a slider or button for keyboard
 users), `s.onClick(object, fn)`.
 
-**Ground:** `s.ground(y)` catches shadows on paper; `s.ground(y, { name: 'grass', r: 6 })` is a coloured disc.
+**Keep a part in sight:** `s.keepClear(corner, opposite)` with two targets (point or function): memos avoid the area between them, e.g. a screen that the
+reader has to look at.
+
+**Ground:** `s.ground(y)` catches shadows on paper (in a lab with several scenes put it into its own group: `root.add(s.ground(0))`, or it covers water
+below y in the others); `s.ground(y, { name: 'grass', r: 6 })` is a coloured disc.
 
 **Textures** painted in code: `s.paint(w, h, (ctx, w, h) => …)` with `s.textured(geometry, texture)`.
 
