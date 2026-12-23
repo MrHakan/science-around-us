@@ -57,7 +57,7 @@ export default {
     hours: { label: 'Hours of watching', min: 0, max: 10, step: 0.1, value: 0, unit: 'h', digits: 1, when: (p) => p.mode === 'dishes' },
   },
   actions: { drop: { label: 'Let go', primary: true }, watch: 'Watch for one night', reset: 'Reset' },
-  readouts: { a: 'Distance or size', b: 'Pull or sharpness', c: 'Clock or light', d: 'Inside or result' },
+  readouts: { a: { look: 'Shadow', fall: 'To the centre', dishes: 'Ring in the sky' }, b: { look: 'Light', fall: 'Feet against head', dishes: 'Finest detail' }, c: { look: 'Gas at the inner rim', fall: 'Your watch', dishes: 'Radio waves' }, d: { look: 'From inside the edge', fall: 'From edge to centre', dishes: 'Measured' } },
   notes: {
     shadow: { title: 'The shadow', text: 'Every ray from here would have to come out of the hole. None can. With the real bending, the dark area is 2.6 times as wide as the hole itself.' },
     behind: { title: 'The far side of the disc', text: 'This gas is behind the hole. Its light goes up, is bent over the top and comes down to you.' },
@@ -126,7 +126,7 @@ export default {
       const f = p.eyes === 'far' ? redness : 1; for (const [m, c, o] of skins) { redder(m.color, c, f); m.opacity = o * clamp(f * 5, 0.12, 1); }
       const span = 1.4 + clamp(Math.log10(Math.max(g, 100) / 100) / 3, 0, 1) * 2.6, thin = 0.8 / (1 + (span - 1.4) * 0.9); bits.forEach((b, i) => { const q = x + b.t * span; if (!torn || (p.eyes === 'far' && q < XE) || q < HOLE_X) { crumbs.hide(i); return; } crumbs.at(i, q, b.y * thin, b.z * thin, b.k * (0.5 + 0.5 * thin)); crumbs.tint(i, p.eyes === 'far' ? redder(dye, b.c, 1 - Math.sqrt(1 / where(EDGE * (1 - (q - XE) / (FAR - XE))))) : b.c); }); crumbs.done();
       const size = clamp(Math.log10(Math.max(g, 0.02) / 0.02) / 4, 0, 1) * 0.9, l = 0.75 * long2; for (const m of forces) m.visible = !torn && size > 0.12; if (!torn && size > 0.12) { forces[0].set([suit.position.x - l - 0.05, 0.42, 0], [suit.position.x - l - 0.05 - size, 0.42, 0]); forces[1].set([suit.position.x + l + 0.05, 0.42, 0], [suit.position.x + l + 0.05 + size, 0.42, 0]); }
-      s.read('a', u >= EDGE + 0.004 ? 'Behind the edge' : `${km((r * h.rs) / 1000)} from the centre`); s.read('b', torn ? 'Feet and head: torn apart' : `Feet against head: ${pull(g)}`); s.read('c', p.eyes === 'far' ? `Friend sees your watch run at ${fmt(redness * 100, redness < 0.1 ? 1 : 0)} %` : 'For you, your watch runs as always'); s.read('d', `From the edge to the centre: ${long(h.inside)}`);
+      const up = (x) => x[0].toUpperCase() + x.slice(1); s.read('a', u >= EDGE + 0.004 ? 'Behind the edge' : km((r * h.rs) / 1000)); s.read('b', torn ? 'Torn apart' : up(pull(g))); s.read('c', p.eyes === 'far' ? `Your friend sees it run at ${fmt(redness * 100, redness < 0.1 ? 1 : 0)} % speed` : 'For you it runs as always'); s.read('d', long(h.inside));
     };
 
     // ----- the Earth as a telescope: M87 lies in the direction M, 12.4 degrees north -----
@@ -161,7 +161,7 @@ export default {
         const a = bowls[i].getWorldPosition(V()).normalize(), b = bowls[j].getWorldPosition(V()).normalize(), w = Math.max(a.angleTo(b), 1e-3); for (let k = 0; k < 26; k++) { const f = (k + 0.5) / 26, l = (R + 0.1 + 0.32 * w * f * (1 - f) * 2) / Math.sin(w); q.set(0, 0, 0).addScaledVector(a, Math.sin((1 - f) * w) * l).addScaledVector(b, Math.sin(f * w) * l); arcs.at(n * 26 + k, q.x, q.y, q.z, 1); if (k === 13 && (!mid || q.z > mid.z)) mid = q.clone(); } n++; }
       for (let k = n * 26; k < 21 * 26; k++) arcs.hide(k); arcs.done();
       let far = 0; for (const o of track) far = Math.max(far, Math.hypot(o[0], o[1])); const sharp = far ? 1 / far / UAS : 0;
-      s.read('a', 'Ring in the sky: 42 millionths of an arcsecond'); s.read('b', sharp ? `Finest detail: ${fmt(sharp, 0)} millionths` : p.scopes < 2 ? 'One telescope: only a blur' : 'No pair yet'); s.read('c', 'Radio waves 1.3 mm long'); s.read('d', `${n} ${n === 1 ? 'pair' : 'pairs'} now, ${track.length} measurements in total`);
+      s.read('a', '42 millionths of an arcsecond'); s.read('b', sharp ? `${fmt(sharp, 0)} millionths of an arcsecond` : p.scopes < 2 ? 'One telescope: only a blur' : 'No pair yet'); s.read('c', '1.3 mm long'); s.read('d', `${n} ${n === 1 ? 'pair' : 'pairs'} now, ${track.length} measurements so far`);
     };
 
     const look = () => p.mode === 'look', S = 0.62;
@@ -171,7 +171,7 @@ export default {
     s.anchor('you', () => drop.visible && (state.torn ? [state.x + 0.8, 0.1, 0.15] : [suit.position.x + 0.05, 0.05, 0.15])); s.anchor('feet', () => drop.visible && [state.x + 0.03, 0, 0.1]); s.anchor('edge', () => drop.visible && [HOLE_X + 1.4 * Math.cos(0.75), 1.4 * Math.sin(0.75), 0]); s.anchor('centre', () => drop.visible && [HOLE_X, 0, 0.05]);
     s.anchor('dish', () => { if (!world.visible) return false; const i = [0, 1, 4, 3, 2].find((k) => k < p.scopes && sees[k]); return i !== undefined && bowls[i].getWorldPosition(V()); }); s.anchor('pair', () => world.visible && mid); s.anchor('screen', () => world.visible && [3.55 + 0.9, 1, 0.02]); s.anchor('ring', () => world.visible && [3.95, 1.28, 0.02]);
     let auto = null;
-    const tell = () => { if (!look()) return; s.read('a', p.bend < 0.03 ? 'Shadow: as wide as the hole' : `Shadow: ${fmt(p.bend > 2 / 3 ? 1.5 * Math.sqrt(3) * p.bend : 1 / Math.sqrt(1 - p.bend), 1)} times as wide as the hole`); s.read('b', p.bend > 0.97 ? 'Light bent as in reality' : p.bend < 0.03 ? 'Light runs straight (not real)' : 'Light bent too little (not real)'); s.read('c', 'Gas at the inner rim: half the speed of light'); s.read('d', 'From inside the edge: no light at all'); };
+    const tell = () => { if (!look()) return; s.read('a', p.bend < 0.03 ? 'As wide as the hole' : `${fmt(p.bend > 2 / 3 ? 1.5 * Math.sqrt(3) * p.bend : 1 / Math.sqrt(1 - p.bend), 1)} times as wide as the hole`); s.read('b', p.bend > 0.97 ? 'Bent as in reality' : p.bend < 0.03 ? 'Runs straight (not real)' : 'Bent too little (not real)'); s.read('c', 'Half the speed of light'); s.read('d', 'No light at all'); };
     const show = () => {
       auto = null; const m = p.mode; drop.visible = m === 'fall'; world.visible = m === 'dishes'; s.hemi.intensity = m === 'dishes' ? 0.4 : 0.9; uDisc.value = m === 'look' ? 1 : 0; uHole.value = m === 'dishes' ? 0 : 1; uBend.value = m === 'look' ? p.bend : m === 'fall' ? 1 : 0; uBeam.value = p.speed ? 1 : 0; uAt.value.set(m === 'fall' ? HOLE_X : 0, 0, 0); uSize.value = m === 'fall' ? 1.4 / 2.6 : S;
       if (m === 'fall') sink(); if (m === 'dishes') { stale = true; point(); } tell(); s.lab.redraw();

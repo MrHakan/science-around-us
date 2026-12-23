@@ -36,7 +36,7 @@ export default {
     run: { label: 'Let time run', value: true },
   },
   actions: { fresh: 'New Moon', half: 'Half Moon', full: 'Full Moon', fast: 'Spin the Moon up', still: 'Stop its spin', reset: 'Reset' },
-  readouts: { a: 'Phase', b: 'Lit part you can see', c: 'Tides now', d: 'The Moon’s spin' },
+  readouts: { a: { phases: 'Phase', tides: 'Phase', turn: 'The Moon turns' }, b: { phases: 'Lit part you can see', tides: 'Lit part you can see', turn: 'In step' }, c: { phases: 'Tides now', tides: 'Tides now', turn: 'From Earth we see' }, d: { phases: 'The Moon’s spin', tides: 'The Moon’s spin', turn: 'Two weeks later' } },
   notes: {
     moon: { title: 'The Moon', text: 'Half of it is always lit: the half that faces the Sun. Nothing covers the rest; it is night there.' },
     seen: { title: 'What you see', text: 'The Moon as it looks from the northern half of the Earth. From the southern half it is upside down.' },
@@ -139,9 +139,9 @@ export default {
         draw();
         if ((clock += dt) < 0.12 && dt > 0) return; clock = 0;
         const e = ang(p.age), turn = p.mode === 'turn', b = tide(ang(p.age), p.age, p.sun) - tide(ang(p.age) + Math.PI / 2, p.age, p.sun);
-        s.read('a', turn ? '—' : phaseName(p.age)); s.read('b', turn ? '—' : `${fmt(50 - 50 * Math.cos(e), 0)} %`);
-        s.read('c', turn ? '—' : !p.sun ? 'Moon only: always the same' : b > 1.9 ? 'Spring tide: a large range' : b < 1.1 ? 'Neap tide: a small range' : 'In between');
-        s.read('d', turn ? `${fmt(om, 1)} turns per orbit` : '1 turn per orbit'); tag.set(turn ? 'the side you see' : phaseName(p.age));
+        s.read('a', turn ? `${fmt(om, 1)} times per orbit` : phaseName(p.age)); s.read('b', turn ? (Math.abs(om - 1) < 0.15 ? 'Yes: one turn for one orbit' : om < 1 ? 'No: too slow' : 'No: too fast') : `${fmt(50 - 50 * Math.cos(e), 0)} %`);
+        s.read('c', turn ? (Math.abs(om - 1) < 0.15 ? 'Always the same side' : 'One side after the other') : !p.sun ? 'Moon only: always the same' : b > 1.9 ? 'Spring tide: a large range' : b < 1.1 ? 'Neap tide: a small range' : 'In between');
+        s.read('d', turn ? (Math.abs(om - 1) < 0.15 ? 'The flag still points at us' : 'The flag points elsewhere') : '1 turn per orbit'); tag.set(turn ? 'the side you see' : phaseName(p.age));
       },
       chart(ctx, w, h, c) {
         ctx.font = '12px Inter, system-ui, sans-serif'; ctx.fillStyle = c.muted; ctx.strokeStyle = c.rule; ctx.lineWidth = 1;

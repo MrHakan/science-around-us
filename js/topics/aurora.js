@@ -82,7 +82,7 @@ export default {
       'Ten Earth radii, as before',
     ],
     answer: 1,
-    check: 'Choose “Earth’s magnetic shield” and set “Strength of Earth’s magnetic field” to 10 %. Read “Colours or shield”.',
+    check: 'Choose “Earth’s magnetic shield” and set “Strength of Earth’s magnetic field” to 10 %. Read “Shield”.',
     explain: 'The field gets stronger very quickly as you come closer to the Earth. So even a weak field soon finds a place where it can stop the wind. A tenth of the strength still gives almost half the distance.',
   },
   quiz: [

@@ -55,7 +55,7 @@ export default {
     run: { label: 'Let time run', value: true },
   },
   actions: { next: 'Next eclipse', middle: 'Middle of the eclipse', reset: 'Reset' },
-  readouts: { a: 'Now', b: 'Position of the Moon', c: 'Eclipse', d: 'In numbers' },
+  readouts: { a: { year: 'Date', solar: 'Time', lunar: 'Time' }, b: { year: 'The Moon is', solar: 'The Moon is', lunar: 'The Moon is' }, c: 'Eclipse', d: { year: 'In this year', solar: 'Dark spot', lunar: 'Moonlight' } },
   notes: {
     path: { title: 'The Moon’s path', text: 'Half of it lies above the plane of Earth’s orbit (yellow), half below (blue). The tilt is drawn 4 times too steep.' },
     shade: { title: 'The Moon’s shadow', text: 'It always points away from the Sun. Only if it hits the Earth does somebody see an eclipse of the Sun.' },
@@ -100,10 +100,10 @@ export default {
       home.rotation.y = d * 2; point(shadeM, luna.position, luna.position.clone().normalize()); point(shadeE, home.position, home.position.clone().normalize());
       const near = EVENTS.reduce((a, b) => (Math.abs(a.d - d) < Math.abs(b.d - d) ? a : b)), b = off(near.d, p.tilt), ok = Math.abs(b) < (near.full ? FULL : NEW), close = Math.abs(near.d - d) < 1.3;
       hit = ok && close ? near : null; cry.show(close); cry.set(ok ? (near.full ? 'eclipse of the Moon' : 'eclipse of the Sun') : near.full ? 'full Moon, no eclipse' : 'new Moon, no eclipse');
-      s.read('a', `${dateText(d)} 2028`); const now = off(d, p.tilt); s.read('b', Math.abs(now) < 0.1 ? 'level with Earth’s orbit' : `${fmt(Math.abs(now), 1)}° ${now > 0 ? 'above' : 'below'} the plane`);
+      s.read('a', `${dateText(d)} 2028`); const now = off(d, p.tilt); s.read('b', Math.abs(now) < 0.1 ? 'Level with Earth’s orbit' : `${fmt(Math.abs(now), 1)}° ${now > 0 ? 'above' : 'below'} the plane`);
       s.read('c', close ? (ok ? (near.full ? 'Yes: the Moon is in Earth’s shadow' : 'Yes: the Moon’s shadow hits the Earth') : `No: the shadow passes ${(b > 0) === near.full ? 'below' : 'above'}`) : 'Not today');
     };
-    const tally = () => { count = [0, 0]; for (const e of EVENTS) if (Math.abs(off(e.d, p.tilt)) < (e.full ? FULL : NEW)) count[e.full ? 1 : 0]++; s.read('d', `${count[0]} of the Sun, ${count[1]} of the Moon in 2028`); };
+    const tally = () => { count = [0, 0]; for (const e of EVENTS) if (Math.abs(off(e.d, p.tilt)) < (e.full ? FULL : NEW)) count[e.full ? 1 : 0]++; s.read('d', `${count[0]} of the Sun, ${count[1]} of the Moon`); };
 
     const close = () => { const c = s.camera.position; return p.mode === 'lunar' && c.x < -1 && Math.hypot(c.y, c.z) < 1.2; }; // the reader stands on the Moon
     const wideShot = () => s.camera.position.distanceTo(world.position) > 8.6; // the picture from Earth needs room
@@ -145,7 +145,7 @@ export default {
       cover.scale.setScalar(size); cover.position.set(dx * 0.6, dy * 0.6, 0.01); cover.visible = gap < 1 + size;
       const full = gap < size - 1, ring = size < 1 && gap < 1 - size, seen = gap < 1 + size; crown.visible = full; warm.visible = !full;
       const cut = seen ? (gap <= Math.abs(size - 1) ? Math.min(size * size, 1) : (() => { const a = Math.acos(clamp((gap * gap + 1 - size * size) / (2 * gap), -1, 1)), b = Math.acos(clamp((gap * gap + size * size - 1) / (2 * gap * size), -1, 1)); return (a - Math.sin(2 * a) / 2 + size * size * (b - Math.sin(2 * b) / 2)) / Math.PI; })()) : 0;
-      s.read('a', p.hour === 0 ? 'Middle of the eclipse' : `${hours(p.hour)} the middle`); s.read('b', `${fmt(p.dist, 0)},000 km away`); s.read('c', full ? 'Total: the Sun is covered' : ring ? 'A ring of Sun is left' : seen ? `${fmt(cut * 100, 0)} % of the Sun is covered` : 'None at the pin'); s.read('d', total ? `Dark spot ${fmt(2 * u, 0)} km wide` : 'No place with full cover');
+      s.read('a', p.hour === 0 ? 'Middle of the eclipse' : `${hours(p.hour)} the middle`); s.read('b', `${fmt(p.dist, 0)},000 km away`); s.read('c', full ? 'Total: the Sun is covered' : ring ? 'A ring of Sun is left' : seen ? `${fmt(cut * 100, 0)} % of the Sun is covered` : 'None at the pin'); s.read('d', total ? `${fmt(2 * u, 0)} km wide` : 'None: no place with full cover');
     };
 
     // ----- 3. the Moon in Earth’s shadow -----
@@ -181,7 +181,7 @@ export default {
       const z = (p.hour * 3680 * r3) / 6371, gap = Math.hypot(z, OFF); small.position.set(xL, OFF, z); place3.value.set(z, OFF); small.rotation.y = Math.PI / 2;
       const k = p.air ? 1 - 0.85 * p.dust : 0; tint.value.set(0.004 + 0.78 * k, 0.004 + 0.2 * k * k, 0.005 + 0.07 * k * k); rim.visible = p.air; for (const m of veils) m.visible = p.air && !(m === world.air && close());
       const inside = gap < U - rL, touch = gap < U + rL; s.read('a', p.hour === 0 ? 'Middle of the eclipse' : `${hours(p.hour)} the middle`); s.read('b', inside ? 'Deep in Earth’s shadow' : touch ? 'Partly in the shadow' : 'Beside the dark shadow');
-      s.read('c', inside ? (p.air ? (p.dust > 0.6 ? 'Total, and very dark' : 'Total, and the Moon is red') : 'Total, and the Moon is black') : touch ? 'Partial' : 'Not yet, or already over'); s.read('d', 'Moonlight ' + (inside ? (p.air ? 'many thousand times weaker' : 'gone') : touch ? 'weaker than usual' : 'nearly normal'));
+      s.read('c', inside ? (p.air ? (p.dust > 0.6 ? 'Total, and very dark' : 'Total, and the Moon is red') : 'Total, and the Moon is black') : touch ? 'Partial' : 'Not yet, or already over'); s.read('d', inside ? (p.air ? 'Many thousand times weaker' : 'Gone') : touch ? 'Weaker than usual' : 'Nearly normal');
     };
 
     const at = (m, f) => () => p.mode === m && f();

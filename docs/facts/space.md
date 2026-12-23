@@ -18,6 +18,7 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | 21,000 people in Tromsø sleep equally long in summer and winter | [Sivertsen 2020](https://hdl.handle.net/11250/2755604), abstract: n = 21,083, aged 40 and older, no seasonal effect on sleep duration; the artificial light of the town "may contribute" | corrected: was "curtains, lamps and fixed working hours do much of the work", now the age and only the lamps, as a suggestion of the authors |
 | Noon shadow short in June, long in December | calculated with the page's formula: true north of the tropics only; in Sydney the noon Sun stands at 33° in June and 79° in December | corrected: now "in Europe or North America" and "in London" |
 | Greeks measured the tilt in the third century BC | textbook (ascribed to Eratosthenes) | ok |
+| The Moon’s spin: in step with its orbit or not | read step by step in the lab | corrected: three of the four live numbers were empty in this view |
 
 ## moon-tides
 
@@ -48,6 +49,8 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | Saros: 18 years and 11 days, known in Babylon | [NASA, Eclipses and the Saros](https://eclipse.gsfc.nasa.gov/SEsaros/SEsaros.html) | source added |
 | Tilt drawn 4 times, dark spot 3 times too large | model | model value, said on the page |
 | Strip in the lab: "inside the band: eclipse" | recalculated with the lab's code: a new Moon counts within 1.5°, a full Moon within 1.02°. At a tilt of 5.1° no full Moon lies between the two, at 1.5° six do | corrected: there is now an inner band for full Moons |
+| Collisions leave a flat disc | read step by step in the lab: 19 % as thick as wide when the step ends | corrected: the lab still called it “a cloud” |
+| Most of the cloud ends up in the Sun | textbook: more than 99 %; read step by step in the lab: 19 % of the grains | the memo now says “in reality” |
 
 ## solar-system
 
@@ -90,6 +93,7 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | Lab: time for one round | calculated from Kepler's third law: 92.4 min, 11.97 h, 23.93 h; at 400 km and 10.5 km/s 34 hours | corrected: was 93 min and 24.1 hours, and launches just below escape speed (10.12 to 10.85 km/s at 400 km) were called a crash |
 | Thin air and the space station | calculated: 7.67 km/s at 400 km, 7.79 at 200 km, so what sinks gets faster | corrected: was "slows it", now "brings it lower" and "makes it sink" |
 | Pace of the model against reality | calculated from the lab's clock | corrected: "hundreds of times faster, for the two higher orbits even thousands of times" |
+| Three minutes after the impact a peak stands in the crater | read step by step in the lab | corrected: the lab only named a depth of 5 km |
 
 ## comets
 
@@ -133,6 +137,7 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | Rings weigh two fifths of Mimas | [Iess 2019](https://doi.org/10.1126/science.aat2965): 0.41 ± 0.13 | source added |
 | Age of the rings | [Iess 2019](https://doi.org/10.1126/science.aat2965): 10 to 100 million years; [Crida 2019](https://doi.org/10.1038/s41550-019-0876-y): may be as old as the Solar System, no consensus | corrected: was "from 100 million", now "from some ten million"; sources added |
 | Why Mars lost its air | [Jakosky 2017](https://doi.org/10.1126/science.aai7721): most of it went into space; [Gunell 2018](https://doi.org/10.1051/0004-6361/201832934): a magnetic field need not protect | corrected: was "it lost its magnetic shield, and the solar wind carried the air away"; now says that the part of the shield is debated (as on the aurora page), in the story and in the text |
+| Clock of the receiver without an error | read step by step in the lab | corrected: said “off by 0.0 ms” |
 
 ## navigation
 
@@ -165,6 +170,9 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | A tenth of the field, almost half the reach | calculated: 0.1^(1⁄3) = 0.46 | ok |
 | Weak field 41,000 years ago | [Laschamps studies](https://doi.org/10.1029/2025ja034820) | ok |
 | March 1989, Quebec without power for hours | A2e 15.4: up to 9 hours | ok |
+| Four hydrogen nuclei become helium | read step by step in the lab | corrected: during the step no helium was made; now two light nuclei are led together every few seconds |
+| The core runs empty at ten billion years | read step by step in the lab: the picture shows 12.1 billion years | the step now says so |
+| Surface of the hot core 90,000 °C | read step by step in the lab | corrected: said 89727 °C, far more exact than the model |
 
 ## stars
 
@@ -182,6 +190,8 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | At least 8 solar masses to explode | [A2e 23.2](https://openstax.org/books/astronomy-2e/pages/23-2-evolution-of-massive-stars-an-explosive-finish), for a core that collapses. White dwarfs with a partner explode too and make about 60 % of the iron (Kobayashi 2020) | corrected: now "to explode on its own" |
 | Star of ten solar masses in "Other stars" | the lab gave 17,200 K, 6 Suns wide, 32 million years. [Table of measured stars](https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt): 24,500 K and 5.0 at 9.9 solar masses; A2e Table 22.1: 54,000 K at 40; detailed models 20 to 25 million years | corrected (model value): now the rules of star-distances (width M^0.57 above one Sun): 24,400 K, 3.7, 23 million years; 55,200 K at 40. The note says "roughly right", the maths gives both powers |
 | Life of the smallest stars (0.1 Suns: 6,000 billion years in the lab) | Laughlin, Bodenheimer & Adams 1997: more than 6,000 billion | corrected: was 570 billion, because the model let them burn only a tenth of their hydrogen |
+| 20,000 K gives 144 times the light of the Sun’s surface | calculated: 144; read step by step in the lab: 143, because the slider moves in steps | now “140 times” |
+| Betelgeuse in its true size: 87,000 Suns, 760 times as wide | calculated from 3,600 K and the light, as in the lab | corrected: the lab showed the numbers of a new star of one Sun mass |
 
 ## star-distances
 
@@ -243,6 +253,7 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | Gravitational waves picked up hundreds of times | [GWTC-4.0](https://doi.org/10.3847/2041-8213/ae2c74): 128 new candidates on top of 90 | source added |
 | Millions of black holes in the Milky Way | [NASA](https://science.nasa.gov/universe/black-holes/types/): perhaps 100 million | ok |
 | Penrose 1965; 4 million Suns in the centre | [Nobel press release 2020](https://www.nobelprize.org/prizes/physics/2020/press-release/) | source added (it replaces the summary page) |
+| Two galaxies: speed, and stars that crash | read step by step in the lab: they meet at up to 280 km/s | corrected: both numbers were empty in this view |
 
 ## galaxies
 
@@ -275,6 +286,9 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | Expansion history | the model uses 67.7 km/s per megaparsec and 31 % matter, as [Planck 2018](https://arxiv.org/abs/1807.06209) | ok |
 | First galaxies | [MoM-z14](https://arxiv.org/abs/2505.11263): 280 million years after the start; [Carniani 2024](https://arxiv.org/abs/2405.18485): bright galaxies by 300 million | corrected: was "in the first hundreds of millions of years there was only gas", now "the first hundred million years or so" |
 | Early times on the slider | A2e 29.4: the gas turned clear after 380,000 years at 3,000 K. Calculated from the model's expansion: the glow is at 247 K after 20 million years and 34 K after 400 million | corrected: the lab said "hot, dense gas, no galaxies yet" and glowed orange up to 400 million years; now hot only at the very start, then "dark, cooling gas", galaxies from 250 million years on. The page says that the glow is drawn too late |
+| The Moon forms on 5 January | calculated: 57 million years at 12.5 a day = day 4.6 | corrected: the lab stood on 7 January |
+| First sure traces of life at the end of March | calculated: 3.48 billion years = 28 March | corrected: the lab stood on 1 April |
+| The first people on the Moon, half a second before midnight | read step by step in the lab | corrected: said “0 years ago” |
 
 ## deep-time
 

@@ -93,7 +93,7 @@ export default {
       'About as long as the Sun',
     ],
     answer: 1,
-    check: 'Press “10 Suns” and read “Time or end”. Then press “The Sun” to compare.',
+    check: 'Press “10 Suns” and read “It shines for”. Then press “The Sun” to compare.',
     explain: 'The heavy star has more fuel but shines thousands of times brighter, so it uses it up far faster. It lasts tens of millions of years instead of about 10 billion.',
   },
   quiz: [
