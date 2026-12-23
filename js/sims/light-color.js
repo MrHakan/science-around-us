@@ -278,7 +278,7 @@ function seaScene(s) {
       const bright = Math.exp(p.depth * (p.algae ? 0.09 : 0.055)), see = (f) => new THREE.Color().setRGB(...rgb(NM.map((l) => f(l) * share(l, 2 * p.depth))).map((v) => clamp(v * bright, 0, 1)));
       plate.material.color.copy(see(() => 0.92)); skin.color.copy(see((l) => 0.03 + 0.85 / (1 + Math.exp(-(l - 610) / 9))));
       const y = -p.depth * M; plate.position.set(0.75, y, 0.55); red.position.set(1.62, y, 0.6); line.scale.y = -y + 0.1; line.position.set(0.95, y / 2 + 0.05, 0.55);
-      s.read('a', `${fmt(p.depth, 1)} m deep`); s.read('b', `${fmt(100 * share(450, p.depth), 0)} %`); s.read('c', `${fmt(100 * share(650, p.depth), p.depth > 9 ? 1 : 0)} %`); const lit = share(650, p.depth); s.read('d', lit > 0.3 ? 'Still looks red' : lit > 0.06 ? 'Looks brownish' : 'Looks nearly black');
+      s.read('a', `${fmt(p.depth, 1)} m deep`); s.read('b', `${fmt(100 * share(450, p.depth), 0)} %`); s.read('c', `${fmt(100 * share(650, p.depth), p.depth > 9 ? 1 : 0)} %`); const lit = share(650, p.depth); s.read('d', lit > 0.6 ? 'Still looks red' : lit > 0.06 ? 'Looks dull and brownish' : 'Looks nearly black');
     },
     update(dt, t) {
       sea.set((x, z) => 0.045 * Math.sin(x * 1.5 + t * 1.3) + 0.03 * Math.sin(z * 2.4 - t * 1.1 + x));
