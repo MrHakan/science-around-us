@@ -245,7 +245,7 @@ Which numbers and claims of the 31 chemistry ideas were checked, on what basis, 
 | How a snowflake starts | [Libbrecht](https://arxiv.org/abs/1910.06389), figure 1.5: a cloud droplet formed on dust freezes, then the crystal grows from vapour | corrected: was "straight from water vapour" |
 | A frozen raindrop is an ice pellet | [National Weather Service](https://forecast.weather.gov/glossary.php?word=Sleet): "sleet" means ice pellets in the United States; in Britain it is a [mix of rain and snow](https://en.wikipedia.org/wiki/Rain_and_snow_mixed) | corrected: the word "sleet" removed |
 | Glass is a jumble, many plastics are partly crystalline | [Organic Chemistry 31.7](https://openstax.org/books/organic-chemistry/pages/31-7-polymer-structure-and-physical-properties): polyethylene and nylon partly crystalline, polystyrene not | corrected: was "most plastics" in a jumble |
-| A nappy with fluff only | read step by step in the lab | ok: 256 of 300 mL run out |
+| A nappy with fluff only | read step by step in the lab: 256 of 300 mL run out | corrected: the lab said that its grain took up 47 times its weight, though it has none |
 
 ## polymers
 
