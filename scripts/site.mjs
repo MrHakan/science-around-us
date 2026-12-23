@@ -177,7 +177,7 @@ export async function renderRoute(route) {
     `<meta property="og:image" content="${shareImage(route)}">`,
     '<meta property="og:image:width" content="1200">',
     '<meta property="og:image:height" content="630">',
-    `<meta property="og:image:alt" content="${c.article ? `${esc(c.title.replace(/ — Around Us$/, ''))} Beside it, a picture of the 3D model.` : 'Around Us — the science behind everything you see'}">`,
+    `<meta property="og:image:alt" content="${c.article ? `${esc(c.title.replace(/ — Around Us$/, '').replace(/([^?.!])$/, '$1.'))} Beside it, a picture of the 3D model.` : 'Around Us — the science behind everything you see'}">`,
     '<meta name="twitter:card" content="summary_large_image">',
     c.jsonld ? `<script type="application/ld+json">${JSON.stringify(c.jsonld).replace(/</g, '\\u003c')}</script>` : '',
   ].filter(Boolean).join('\n  ');
