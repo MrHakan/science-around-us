@@ -15,6 +15,8 @@ What the numbers on these pages rest on, checked in December 2026. Trivial numbe
 | Teisserenc de Bort: more than 200 balloons, 1902; Torricelli 1643; Puy de Dôme 8 cm | encyclopedias; 3 French inches 1.5 lines = 8.5 cm | ok |
 | Climber at 4.8 km: −6 °C, 60 % as much air | calculated: 25 − 31; 0.61 | ok |
 | Bending of starlight, twinkling | said on the page: drawn far too strong and slow | model value, said on the page |
+| At night with a clear sky “almost nothing” comes back to the grass | textbook: a clear sky sends back a good part of what the ground gives off | corrected: “much less comes back” |
+| Labels under the drop and the lawn | read step by step in the lab | corrected: they were those of the mountain (“On the peak: Grass 8.6 °C”) |
 
 ## water-cycle
 
@@ -30,6 +32,7 @@ What the numbers on these pages rest on, checked in December 2026. Trivial numbe
 | Droplet sinks 1 cm/s, 2 mm drop 7 m/s | calculated: 0.012 and 6.96 m/s | ok |
 | Dew of the model: 0.3–0.4 mm in a clear night | [Li et al. 2021](https://doi.org/10.5194/hess-25-2617-2021): 0.17–0.54 mm | ok |
 | 5.5 °C per km in cloud, everything rains out | author's choice | model value, said on the page |
+| Pressure with the same warmth on both sides | read step by step in the lab | corrected: said “lower over the sea by 0.0 hPa” |
 
 ## winds
 
@@ -46,6 +49,7 @@ What the numbers on these pages rest on, checked in December 2026. Trivial numbe
 | Rain curve 1991–2020 | GPCP 2.3 (cited) | ok |
 | Rain belt 10° north in August | GPCP; textbook | ok |
 | Halley 1686, Hadley 1735, Ferrel 1856 | textbook | ok |
+| Water at the hole turns “about once a second” | read step by step in the lab: 1.8 to 2 seconds when the step ends | corrected: once in two seconds, then faster |
 
 ## storms
 
@@ -58,7 +62,7 @@ What the numbers on these pages rest on, checked in December 2026. Trivial numbe
 | Tornadoes a few hundred metres wide | [NSSL](https://www.nssl.noaa.gov/education/svrwx101/tornadoes/faq/): often about 100 yards | corrected: now “most are some tens to hundreds of metres” |
 | Air misses the middle because the ground is faster at the equator | [Persson 1998](https://doi.org/10.1175/1520-0477(1998)079%3C1373:HDWUTC%3E2.0.CO;2): a common mistake, explains only half of the effect, and nothing for air from the east or west | corrected: the ground turns under the air, so every stream drifts to the right; source added to the story |
 | 400 km/h without friction from 500 to 50 km; ground speed 1,670 km/h | calculated: 402 km/h at 18°; 1,674 | ok |
-| Swirl from the tap a thousand times the turning of the Earth; 36 hours a turn in Boston | calculated: 1,058; 35.5 h | ok |
+| Swirl from the tap a thousand times the turning of the Earth; 36 hours a turn in Boston | calculated for 42.36° north: 1,058; 35.5 h | ok; the lab used 42.4° and showed 35 |
 | Strongest wind: 70 % of the Atlantic limit (DeMaria & Kaplan 1994) | author's choice | model value, said on the page |
 
 ## lightning
@@ -71,6 +75,8 @@ What the numbers on these pages rest on, checked in December 2026. Trivial numbe
 | 9 s for 3 km, 17 s for 6 km, three seconds a kilometre | calculated: 8.7 s, 17.5 s, 2.9 s | ok |
 | 30,000 A, channel as thin as a thumb, 3–4 strokes | textbook (Dwyer & Uman, cited) | ok |
 | Franklin 1750, Marly 1752, Faraday 1836 | textbook | ok |
+| Breaking waves set the limit | read step by step in the lab: with 26 m/s over 1,000 km the lab named too little open water as the limit | the step now blows 22 m/s, and the sea there is full grown |
+| Labels under the beach and the tsunami | read step by step in the lab | corrected: they were those of the open sea |
 
 ## sea-waves
 
@@ -97,6 +103,7 @@ What the numbers on these pages rest on, checked in December 2026. Trivial numbe
 | Bath toys: 10 January 1992, 12 containers, Sitka after ten months | [Ebbesmeyer & Ingraham 1994](https://doi.org/10.1029/94EO01056) | ok |
 | Way of the toys to Alaska | [Ebbesmeyer 2007](https://doi.org/10.1029/2007EO010001): 4,000 km. Calculated: 3,460 km is the shortest way; 13 km a day in 311 days | corrected: was 3,200 km and ten a day, less than the shortest way |
 | Salt stays 80 million years | sodium about 50–80, chloride longer | model value, said on the page |
+| Six million years ago nothing was carried away yet | read step by step in the lab | corrected: the lab showed −4 km³ and a canyon 0.0 km wide |
 
 ## rivers
 
@@ -110,6 +117,8 @@ What the numbers on these pages rest on, checked in December 2026. Trivial numbe
 | Thickness of the rock layers | NPS, within the known ranges | ok |
 | Banks move up to 7 m a year | author's choice, within the range of real rivers on loose ground | model value |
 | Plants slow the bends ten times | [Ielpi & Lapôtre 2020](https://doi.org/10.1038/s41561-019-0491-7) | ok |
+| Greenland alone: a little more than seven metres | read step by step in the lab: 7.4 m | corrected: the step also melted all small glaciers |
+| The ice “never flows uphill” | ice sheets do push over rising ground | corrected: “never flows back up the valley” |
 
 ## glaciers
 
@@ -123,6 +132,7 @@ What the numbers on these pages rest on, checked in December 2026. Trivial numbe
 | Softness 20 times larger at 0 than at −20 °C | Cuffey & Paterson 2010 | ok |
 | Hugi's hut moved about 100 m in three years | [Tyndall 1872, § 148](https://www.gutenberg.org/ebooks/63803): 330 feet | ok |
 | Up to 1 mm of rock a year | the model: at most 1.0–1.2 mm. [Cook 2020](https://doi.org/10.1038/s41467-020-14583-8), 38 glaciers: over five orders of magnitude, more than 10 mm nearly only in Alaska | corrected: the memo now says that 1 mm is the limit here, not in nature; source added |
+| The gap is about one watt per m² | [Forster 2025](https://doi.org/10.5194/essd-17-2641-2025): 0.99 W/m² for 2012 to 2024; read step by step in the lab: 0.5 to 0.6 | the step now says that the simple model shows half; source added |
 
 ## greenhouse
 
@@ -140,12 +150,13 @@ What the numbers on these pages rest on, checked in December 2026. Trivial numbe
 | Car: +8 °C in 10 min, +24 in an hour; 45 °C at 22 °C outside | [Grundstein 2010](https://doi.org/10.1175/2010BAMS2912.1): 7 and 26; [McLaren 2005](https://doi.org/10.1542/peds.2004-2368): 47 °C | source added |
 | −18 °C without the gases | calculated: −18.6 | ok |
 | Keeling 315 ppm in 1958; Foote, Tyndall, Arrhenius | textbook | ok |
+| Snow stayed 116,000 years ago; the step shows 110,000 | read step by step in the lab | the step now says so |
 
 ## ice-ages
 
 | Claim | Basis | Result |
 |---|---|---|
-| Sea 120 m lower 21,000 years ago | [IPCC ch. 2](https://doi.org/10.1017/9781009157896.004): 125 to 134 m | corrected: 130 m in page, story and model |
+| Sea 120 m lower 21,000 years ago | [IPCC ch. 2](https://doi.org/10.1017/9781009157896.004): 125 to 134 m | corrected in page, story and model; the model is made for 130 m at its deepest and shows 124 m at 21,000 years, so the texts say “more than 120 metres” |
 | Earth 5 or 6 °C colder | [Tierney 2020](https://doi.org/10.1038/s41586-020-2617-x): 6.1 °C; [IPCC ch. 2](https://doi.org/10.1017/9781009157896.004): 5 to 7 °C | now “about 6”; the model showed 5.2 and now shows 6.0. “5 or 6” stays in the key relation: it is what its rounded numbers give |
 | In Antarctica snow never melts | [Johnson 2022](https://doi.org/10.1017/jog.2021.112): melting on about 11 % of the ice sheet each year, near the coast | corrected: “in the middle of Antarctica” |
 | Longest ice record 800,000 years | still the longest finished one; [Beyond EPICA 2025](https://www.ku.dk/nbi/en/about-the-department/news/historic-drilling-campaign-reaches-more-than-12-million-year-old-ice-1): 1.2 million years, being studied | corrected; source added |
@@ -153,6 +164,9 @@ What the numbers on these pages rest on, checked in December 2026. Trivial numbe
 | June sunlight at 65° north a tenth weaker | calculated: 441 against 478 W/m² | ok |
 | 50,000 years to the next weak summers | Ganopolski 2016 (cited) | ok |
 | Curves of ice, carbon dioxide and temperature | data of Lisiecki & Raymo, Bereiter, Jouzel (cited); the ice model is fitted | model value, said on the page |
+| Braking harder catches less | read step by step in the lab: 4.3 MW, then 3.9 MW | corrected: the step also cut the wind from 9 to 5 m/s, so nearly all of the loss came from that |
+| From 5 to 10 m/s: eight times the power | read step by step in the lab: 0.7 MW, then 5.8 MW | the step now runs from 5 to 10 itself |
+| At one o’clock the Sun gives twice what the town needs | read step by step in the lab: 32 of 14 MW | corrected: more than twice; more than half is wasted |
 
 ## clean-power
 
@@ -165,7 +179,7 @@ What the numbers on these pages rest on, checked in December 2026. Trivial numbe
 | Four fifths come back from a pumped lake | [review 2023](https://doi.org/10.3390/en16114516): 70–85 %; model 79 % | ok |
 | 80 % of the theoretical limit | author's choice | model value, said on the page |
 | One home uses 400 W on average | [ODYSSEE](https://www.odyssee-mure.eu/publications/efficiency-by-sector/households/electricity-consumption-dwelling.html): 3.7 MWh a year for a home in the EU, 420 W | ok |
-
+| Without mud the shell lies in the open | read step by step in the lab | corrected: the lab said “under mud and the sea” |
 
 ## rocks
 
@@ -193,6 +207,7 @@ What the numbers on these pages rest on, checked in December 2026. Trivial numbe
 | Slope: friction 33°, cohesion 2 kPa, roots up to 5 kPa | chosen; usual for thin soils, roots at the low end of [Schmidt 2001](https://doi.org/10.1139/t01-031) (7–94 kPa, less than 10 after cutting) | values now named on the page |
 | Slides at under a fifth of the pores without trees; 18° holds when full | calculated: safety 1 at 17 %; 1.19 | ok |
 | Pores and water of sand, loam and clay | Rawls 1982 (cited) | ok |
+| The crack holds until “The jump” | read step by step in the lab: 2.9 m stored when the step ends, then magnitude 7.5 | corrected: the earthquake came one step too early |
 
 ## plate-tectonics
 
@@ -210,6 +225,7 @@ What the numbers on these pages rest on, checked in December 2026. Trivial numbe
 | Reptiles on the globe about a million times too large | calculated: 0.49 units = 1,150 km, the animal about 1 m | corrected: was “thousands of times” |
 | South Atlantic 3 cm a year, 15 m since 1492, open since 130 million years | [DeMets 2010](https://doi.org/10.1111/j.1365-246X.2009.04491.x), table of GPS motions: 0.263° per million years, calculated 2.9 cm a year and 15.5 m; Heine 2013, Seton 2020 (cited) | ok; source added |
 | South Atlantic today in the model | DeMets 2010: 0.295° per million years over the last 3 million, calculated 3.3 cm; slower since 7 to 6 million years ago ([DeMets & Merkouriev 2019](https://doi.org/10.1093/gji/ggz087)) | corrected: the lab showed 3.6 cm a year, the mean of 10 million years; now 3.2 |
+| The P wave through the inner core is weak | textbook: weak in the shadow, strong again beyond about 143° | corrected: the lab called it weak at 150° too |
 
 ## earth-interior
 

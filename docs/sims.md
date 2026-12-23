@@ -151,6 +151,9 @@ three.js's TSL (`s.TSL`); see `galaxies.js`. Call `.step(dt)` in `update`. Use t
 `s.drag(object, { plane: 'xy'|'xz'|'yz'|'view', onMove(vector3), onEnd() })` (always offer the same change through a slider or button for keyboard
 users), `s.onClick(object, fn)`.
 
+**Live numbers per view:** the engine keeps what each view (value of `mode`) read last and shows it again when the reader comes back. Numbers read by the
+handler of a control that is hidden now (`when`) go to the views that show this control, so no scene writes under another.
+
 **Keep a part in sight:** `s.keepClear(corner, opposite)` with two targets (point or function): memos avoid the area between them, e.g. a screen that the
 reader has to look at.
 

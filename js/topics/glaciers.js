@@ -12,7 +12,7 @@ export default {
       title: 'From snowflakes to a river of ice',
       body: [
         '<p>High in the mountains some snow is left over every summer. Next winter’s snow falls on top. After some decades the lower layers have been pressed into blue ice. When this ice is about as thick as a 15-storey house is high, it begins to move. Now it is a <span class="term" data-def="A large body of ice on land that lasts for many years and moves under its own weight.">glacier</span>.</p>',
-        '<p>A glacier gains snow at the top and loses ice at the bottom end, where it melts. The ice in between is always on its way down. If more melts than falls, the end of the glacier moves back up the valley. The ice itself never flows uphill.</p>',
+        '<p>A glacier gains snow at the top and loses ice at the bottom end, where it melts. The ice in between is always on its way down. If more melts than falls, the end of the glacier moves back up the valley. The ice itself never flows back up the valley.</p>',
       ].join(''),
     },
     {

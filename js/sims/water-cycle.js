@@ -55,7 +55,7 @@ export default {
     cloudy: { label: 'Cloudy night', value: false, when: (p) => p.mode === 'lawn' },
   },
   actions: { reset: 'Reset' },
-  readouts: { a: 'Cloud base', b: 'On the peak', c: 'Far side', d: 'Vapour rained out' },
+  readouts: { a: { mountain: 'Cloud base', cloud: 'Falling speed', lawn: 'Dew point' }, b: { mountain: 'On the peak', cloud: 'In this air', lawn: 'Grass' }, c: { mountain: 'Far side', cloud: 'Water in 1 m³', lawn: 'Dew so far' }, d: { mountain: 'Vapour rained out', cloud: 'Air in 1 m³', lawn: 'Under the table' } },
   notes: {
     base: { title: 'The flat underside', text: 'Below this height the water is an invisible gas. Above it the air is too cold to hold it all, and droplets appear.' },
     parcel: { title: 'One balloonful of air', text: 'Follow it: it swells and cools on the way up, and is squeezed and warmed on the way down.' },
@@ -240,7 +240,7 @@ function inside(s) {
       if ((clock += dt) < 0.12) return; clock = 0;
       const speed = (v) => (v < 0.1 ? `${fmt(v * 100, 1)} cm/s` : `${fmt(v, 1)} m/s`);
       lUp.set(`air rises ${speed(w)}`); lDown.set(`drop falls ${speed(vt)}`);
-      s.read('a', p.collide ? 'Drops of many sizes' : `Falls ${speed(vt)} in still air`); s.read('b', lone ? (w > vt ? `Carried up at ${speed(w - vt)}` : `Sinks at ${speed(vt - w)}`) : 'Big drops catch small ones'); s.read('c', 'Water in 1 m³: about 0.5 g'); s.read('d', 'Air in 1 m³: about 1,000 g');
+      s.read('a', p.collide ? 'Drops of many sizes' : `${speed(vt)} in still air`); s.read('b', lone ? (w > vt ? `Carried up at ${speed(w - vt)}` : `Sinks at ${speed(vt - w)}`) : 'Big drops catch small ones'); s.read('c', 'About 0.5 g'); s.read('d', 'About 1,000 g');
     },
   };
 }
@@ -309,7 +309,7 @@ function lawn(s) {
       airT.set((open.Ta + 2) / 22); leafT.set((open.Tg + 2) / 22);
       if ((clock += dt) < 0.12) return; clock = 0;
       la.set(`air ${fmt(open.Ta, 0)} °C`); lg.set(`grass ${fmt(open.Tg, 0)} °C`);
-      s.read('a', `Dew point: ${fmt(dewPoint(15, p.damp), 1)} °C`); s.read('b', `Grass: ${fmt(open.Tg, 1)} °C`); s.read('c', open.dew > 0.003 ? `Dew so far: ${fmt(open.dew, 2)} mm` : 'No dew'); s.read('d', roof.dew > 0.003 ? `Under the table: ${fmt(roof.dew, 2)} mm` : 'Under the table: dry');
+      s.read('a', `${fmt(dewPoint(15, p.damp), 1)} °C`); s.read('b', `${fmt(open.Tg, 1)} °C`); s.read('c', open.dew >= 0.005 ? `${fmt(open.dew, 2)} mm` : 'None'); s.read('d', roof.dew >= 0.005 ? `${fmt(roof.dew, 2)} mm` : 'Dry');
     },
   };
 }

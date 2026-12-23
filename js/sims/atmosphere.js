@@ -52,7 +52,7 @@ export default {
     pumped: { label: 'Pump air into the cabin', value: true, when: (p) => p.mode === 'plane' },
   },
   actions: { launch: 'Send it up', land: 'Close the bottle and land', reset: 'Reset' },
-  readouts: { a: 'First', b: 'Second', c: 'Third' },
+  readouts: { a: { up: 'Temperature', mountain: 'Air up here', star: 'Brightness now', plane: 'Packet' }, b: { up: 'Pressure', mountain: 'Bubble', star: 'It swings by', plane: 'Cabin pressure' }, c: { up: 'Air below you', mountain: 'Pressure', star: 'Way of the light', plane: 'Bottle' } },
   notes: {
     probe: { title: 'Weather balloon', text: 'It is filled only a little at the start. The air round it gets thinner, so the balloon swells, until it bursts at about 35 km.' },
     ozone: { title: 'Ozone', text: 'Between about 15 and 35 km there is a little ozone gas. It takes up ultraviolet light from the Sun, and that heats the air up here.' },
@@ -129,7 +129,7 @@ function column(s) {
       if (balloon.visible) { const r = 0.12 * (((1013.25 / P) * (T + 273.15)) / 288.15) ** (1 / 3); balloon.position.set(X, y, Z); bag.scale.set(r, r * 1.08, r); bag.position.y = 0.22 + r; line.scale.y = 0.18; line.position.y = 0.13; } else shot.position.set(X, y - 0.3, Z);
       if ((clock += dt) < 0.1) return; clock = 0;
       lt.set(`${signed(T)} °C`);
-      s.read('a', `Temperature: ${signed(T)} °C`); s.read('b', `Pressure: ${fmt((P / 1013.25) * 100, P < 50 ? 1 : 0)} % of sea level`); s.read('c', `Air below you: ${fmt((1 - P / 1013.25) * 100, P < 50 ? 1 : 0)} %`);
+      s.read('a', `${signed(T)} °C`); s.read('b', `${fmt((P / 1013.25) * 100, P < 50 ? 1 : 0)} % of sea level`); s.read('c', `${fmt((1 - P / 1013.25) * 100, P < 50 ? 1 : 0)} %`);
     },
     chart(ctx, w, h, c) {
       const line2 = Array.from({ length: 101 }, (_, i) => [i / 2, airT(i / 2)]), { mx, my } = plot(ctx, { x: 48, y: 12, w: w - 150, h: h - 36, xmax: 50, ymin: -70, ymax: 25, c, xlabel: 'height in km', series: [{ data: [[0, 0], [50, 0]], color: c.muted, dash: [4, 4] }, { data: line2, color: c.hot }] });
@@ -190,7 +190,7 @@ function mountain(s) {
       I.forEach((k, i) => { k.u += dt * 0.55; if (k.u > 1) { k.u = 0; k.x = rand.range(-3.9, 0.4); k.z = rand.range(-0.4, 1.8); } const g = Y0 + terrain(k.x, k.z); warm.turn(i, k.x, g + 0.1 + k.u * 0.75, k.z, 1 - k.u * 0.85, qi); }); warm.done();
       if ((clock += dt) < 0.1) return; clock = 0;
       lw.set(`${signed(env(h))} °C`); lb.set(`${signed(Tb)} °C`); lq.set(`${fmt(part * 100)} % air`);
-      s.read('a', `Air at ${fmt(h, 1)} km: ${signed(env(h))} °C`); s.read('b', `Bubble: ${fmt((r / 0.5) ** 3, 2)} × its size`); s.read('c', `Pressure: ${fmt((P / 1013.25) * 100)} % of sea level`);
+      s.read('a', `${signed(env(h))} °C at ${fmt(h, 1)} km`); s.read('b', `${fmt((r / 0.5) ** 3, 2)} × its size in the valley`); s.read('c', `${fmt((P / 1013.25) * 100)} % of sea level`);
     },
     chart(ctx, w, h, c) {
       const e = [[0, env(0)], [8.8, env(8.8)]], b = Array.from({ length: 45 }, (_, i) => [i * 0.2, bubble(p.valley, i * 0.2)]), lo = env(8.8) - 6, hi = p.valley + 6, { mx, my } = plot(ctx, { x: 48, y: 12, w: w - 150, h: h - 36, xmax: 8.8, ymin: lo, ymax: hi, c, xlabel: 'height in km', series: [{ data: e, color: c.cold }, { data: b, color: c.hot, dash: [5, 3] }] });
@@ -251,7 +251,7 @@ function starlight(s) {
       hist.push([T, level]); while (hist.length && hist[0][0] < T - 12) hist.shift();
       ls.set(p.restless ? (scope ? (wide ? 'blurred' : 'steady but blurred') : wide ? 'calm' : 'twinkling') : 'perfectly calm');
       const m = hist.reduce((a, b) => a + b[1], 0) / hist.length, sd = Math.sqrt(hist.reduce((a, b) => a + (b[1] - m) ** 2, 0) / hist.length);
-      s.read('a', `Brightness now: ${fmt(level * 100)} %`); s.read('b', `Swings by about ±${fmt(sd * 100)} %`); s.read('c', scope ? 'Collects many patches at once' : wide ? 'Light comes through many patches' : 'Light comes through one patch');
+      s.read('a', `${fmt(level * 100)} %`); s.read('b', `About ±${fmt(sd * 100)} %`); s.read('c', scope ? 'Collects many patches at once' : wide ? 'Through many patches' : 'Through one patch');
     },
     chart(ctx, w, h, c) {
       const { my } = plot(ctx, { x: 48, y: 12, w: w - 150, h: h - 36, xmin: T - 12, xmax: T, ymin: 0, ymax: 3, c, xlabel: 'time, slowed down', series: [{ data: [[T - 12, 1], [T, 1]], color: c.muted, dash: [4, 4] }, { data: hist.map(([a, b]) => [a, Math.min(3, b)]), color: c.warn }] });
@@ -328,8 +328,8 @@ function cabin(s) {
       crush(sealed === null || P <= sealed ? 0 : 1 - sealed / P); cap.position.set(sealed === null ? -0.35 : 0, sealed === null ? 0.05 : 1.32, sealed === null ? 0.45 : 0);
       if ((clock += dt) < 0.1) return; clock = 0;
       lp.set(free > PACK ? 'about to burst' : vol < 1.01 ? 'as sealed' : `+${fmt((vol - 1) * 100)} %`); lo.set(`outside ${fmt((O / P0) * 100)} %`); lc.set(`cabin ${fmt((P / P0) * 100)} %`);
-      s.read('a', `Packet: ${fmt(vol * 100)} % of its first volume`); s.read('b', `Cabin pressure: ${fmt((P / P0) * 100)} % of sea level`);
-      s.read('c', sealed === null ? 'Bottle: open' : P > sealed ? `Bottle: air squeezed to ${fmt((sealed / P) * 100)} %` : 'Bottle: closed');
+      s.read('a', `${fmt(vol * 100)} % of its first volume`); s.read('b', `${fmt((P / P0) * 100)} % of sea level`);
+      s.read('c', sealed === null ? 'Open' : P > sealed ? `Its air is squeezed to ${fmt((sealed / P) * 100)} %` : 'Closed');
     },
     chart(ctx, w, h, c) {
       const a = Array.from({ length: 61 }, (_, i) => [i / 5, (airP(i / 5) / 1013.25) * 100]), b = a.map(([x]) => [x, (cabinP(x, p.pumped) / 1013.25) * 100]), { mx, my } = plot(ctx, { x: 48, y: 12, w: w - 150, h: h - 36, xmax: 12, ymax: 110, c, xlabel: 'height of the plane in km', series: [{ data: a, color: c.cold }, { data: b, color: c.hot, dash: p.pumped ? undefined : [5, 4] }] });

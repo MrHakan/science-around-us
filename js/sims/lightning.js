@@ -33,7 +33,7 @@ export default {
     field: { label: 'Show the electric push', value: false, when: (p) => p.mode === 'car' },
   },
   actions: { strike: { label: 'Lightning!', primary: true }, reset: 'Reset' },
-  readouts: { a: 'First', b: 'Second', c: 'Third' },
+  readouts: { a: { cloud: 'Minus below', far: 'Since the flash', car: 'Push outside' }, b: { cloud: 'The air', far: 'Thunder', car: 'Push inside' }, c: { cloud: 'Charged crystals', far: 'Speed of sound', car: 'The current' } },
   notes: {
     crystal: { title: 'Ice crystal', text: 'Tiny and light, so the rising air carries it to the top of the cloud. Orange means that it has become positive.' },
     hail: { title: 'Soft hail', text: 'Lumps of ice as big as a pea. They are heavy and stay lower down. Blue means that they have become negative.' },
@@ -131,7 +131,7 @@ function thundercloud(s) {
       } else { trace = Math.max(0, trace - dt * 0.035); bang.draw(paths, 1, 0, trace); up.draw(joined, 1, 0, trace); halo.material.opacity = puffs.flash.value = 0; }
       if ((clock += dt) < 0.12) return; clock = 0; hist.push([T, Q]); while (hist.length && hist[0][0] < T - 40) hist.shift(); while (marks.length && marks[0] < T - 40) marks.shift();
       lp.show(C.filter((c) => c.q && c.y > 4.6).length > 14); lm.show(Q > 5);
-      s.read('a', `Negative charge low in the cloud: ${fmt(Q)} coulombs`); s.read('b', flash >= 0 ? 'The air breaks down' : p.wind < 10 ? 'Air too weak: the hail falls out' : `${fmt(clamp((Q / LIMIT) * 100, 0, 100))} % of the way to a flash`); s.read('c', `Charged crystals: ${C.filter((c) => c.q).length}`);
+      s.read('a', `${fmt(Q)} coulombs`); s.read('b', flash >= 0 ? 'Breaks down' : p.wind < 10 ? 'Rises too slowly: the hail falls out' : `${fmt(clamp((Q / LIMIT) * 100, 0, 100))} % of the way to a flash`); s.read('c', `${C.filter((c) => c.q).length}`);
     },
     chart(ctx, w, h, c) {
       const { mx, my } = plot(ctx, { x: 48, y: 12, w: w - 172, h: h - 36, xmin: T - 40, xmax: T, ymax: 32, c, xlabel: 'time', series: [{ data: [[T - 40, LIMIT], [T, LIMIT]], color: c.muted, dash: [4, 4] }, { data: hist, color: c.cold }] });
@@ -166,7 +166,7 @@ function distant(s) {
       for (const q of src) for (let k = 0; k < ND; k++, i++) { const a = (k / ND) * 6.2832, x = bx() + q[0] + R * Math.cos(a), y = q[1] + R * Math.sin(a); if (R < 0.12 || y < 0.36 || y > 5.4 || x < -4.65 || x > 4.65 || src.some((o) => o !== q && Math.hypot(x - bx() - o[0], y - o[1]) < R - 0.03)) dots.hide(i); else dots.at(i, x, y, q[2], 1).tint(i, mix.lerpColors(pale, fade, clamp(R / 11, 0, 0.7))); }
       for (let k = 0; k < NG; k++, i++) { const a = (k / NG) * 6.2832, x = bx() + R * Math.cos(a), z = 0.35 + R * Math.sin(a); if (R < 0.3 || Math.abs(x) > 4.65 || Math.abs(z) > 1.65) dots.hide(i); else dots.at(i, x, 0.38, z, 1).tint(i, pale); } dots.done();
       const f = first(); if (!came && R >= f) { came = true; last = t0; s.announce(`Thunder after ${fmt(t0, 1)} seconds`); } { const k = came ? clamp((t0 - last) * 3, 0, 1) * clamp((last + 4 - t0) * 2, 0, 1) : 0; you.pose({ lArm: [-1.7 * k, 0, 0.12 + 0.4 * k], rArm: [-1.7 * k, 0, -0.12 - 0.4 * k], lFore: [-2.3 * k, 0, 0], rFore: [-2.3 * k, 0, 0] }); } if (R > f + 7) { rest += dt; if (rest > 2) go(); }
-      s.read('a', `Time since the flash: ${fmt(t0, 1)} s`); s.read('b', came ? `Thunder after ${fmt(f / c(), 1)} s: ${fmt(f / c() / 3, 1)} km by the rule` : 'You hear nothing yet'); s.read('c', `Speed of sound: ${fmt(c() * 1000)} m/s`); lt.set(came ? `thunder: ${fmt(f / c(), 1)} s` : `${Math.floor(t0)} s …`);
+      s.read('a', `${fmt(t0, 1)} s`); s.read('b', came ? `After ${fmt(f / c(), 1)} s: ${fmt(f / c() / 3, 1)} km by the rule` : 'You hear nothing yet'); s.read('c', `${fmt(c() * 1000)} m/s`); lt.set(came ? `thunder: ${fmt(f / c(), 1)} s` : `${Math.floor(t0)} s …`);
     },
     chart(ctx, w, h, col) {
       const { mx, my } = plot(ctx, { x: 48, y: 12, w: w - 160, h: h - 36, xmax: 30, ymin: -1, ymax: 1, c: col, grid: 0, xlabel: 'seconds after the flash', series: [{ data: [[0, 0], [30, 0]], color: col.muted }] }), top = Math.max(3.2, ...sound);
@@ -217,7 +217,7 @@ function caged(s) {
       if (after > 0 && (flash < 0 || flash > 0.6)) after = Math.max(0, after - dt); const W = ways[p.body];
       SP.forEach((k, i) => { if (after <= 0 || (flash >= 0 && flash < 0.6)) { sparks.hide(i); return; } const r = W[i % W.length]; k.d = (k.d + (dt * 2.4) / r.L) % 1; const a = along(r, k.d * r.L); sparks.at(i, a[0] + k.o, a[1] + k.o * 0.5, a[2] + k.o, (k.d > 0.85 ? (1 - k.d) / 0.15 : 1) * Math.min(1, after / 2)); }); sparks.done();
       if ((clock += dt) < 0.12) return; clock = 0; const [ix, iy] = push(0.6, 1.9); ok.show(isMetal()); bad.show(!isMetal());
-      s.read('a', 'Push outside: 10 kilovolts per metre'); s.read('b', `Push inside: ${isMetal() ? '0' : fmt(10 * Math.hypot(ix, iy))} kilovolts per metre`); s.read('c', isMetal() ? 'The current stays in the metal skin' : 'The current can go through the driver');
+      s.read('a', '10 kilovolts per metre'); s.read('b', `${isMetal() ? '0' : fmt(10 * Math.hypot(ix, iy))} kilovolts per metre`); s.read('c', isMetal() ? 'Stays in the metal skin' : 'Can go through the driver');
     },
     chart(ctx, w, h, c) {
       const data = Array.from({ length: 105 }, (_, i) => { const x = -4.2 + i * 0.0808, [a, b] = push(x, 1.9); return [x, Math.hypot(a, b) * 10]; }), { mx, my } = plot(ctx, { x: 58, y: 12, w: w - 170, h: h - 36, xmin: -4.2, xmax: 4.2, ymax: 32, c, xlabel: 'from the rear to the front, at the height of the head', series: [{ data, color: c.cold }] });
