@@ -14,7 +14,8 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | Metal lets electrons pass several hundred million times more easily | calculated: 10,000 Ω against 15 µΩ | ok (10,000 Ω for the bird is chosen) |
 | 10,000 V between wires, 5,800 V to the ground | calculated: divided by √3 | ok |
 | Voltage at the left foot of the bird | calculated: 5,774 V against the ground; 10,000 V lie only between two wires | corrected: was "10,000 volts" in the memo and the label of the lab, now 5,800 |
-| Volta 1800, Ohm 1827, Kirchhoff two decades later | textbook (1845) | ok |
+| Volta 1800, Kirchhoff two decades after Ohm | textbook (1845) | ok |
+| Ohm "published careful measurements" in 1827 | [Deutsche Biographie](https://www.deutsche-biographie.de/pnd118736116.html): law found and printed in 1826 (Journal für Chemie und Physik 46); [MacTutor](https://mathshistory.st-andrews.ac.uk/Biographies/Ohm/): first paper 1825, two in 1826, the book of 1827 holds the full theory | corrected: measurements 1825 and 1826, book 1827 |
 
 ## home-electricity
 
@@ -29,6 +30,9 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | RCD trips at about 30 mA | [BEAMA RCD Handbook](https://www.beama.org.uk/static/dd77ff1b-da20-440a-bc338a083127ca46/RCD_GUIDE.pdf) | ok |
 | Fuse wire at almost 70 °C with the kettle on, melting at 29 A | calculated by the model for a copper wire: 9.6 A, steady at 68 °C; three appliances: melts after about 8 s | corrected: was "about 40 degrees, no more than a warm bath"; model value, said on the page |
 | Mains current: 50 swings a second, in North America 60 | textbook: 50 full cycles, two changes of direction in each | corrected: was "reverses 50 times a second"; now it changes direction 100 times |
+| The fuse wire is "the warmest place in the circuit" | the element of the boiling kettle is in the same circuit and above 100 °C, the fuse wire at 68 °C | corrected: now the warmest place in the wiring |
+| "Homes also have an RCD" | [Electrical Safety First](https://www.electricalsafetyfirst.org.uk/guidance/safety-around-the-home/rcds-explained/): "Older units may not have an RCD"; [Residual-current device](https://en.wikipedia.org/wiki/Residual-current_device): no protection when the current flows through a person from one wire to the other | corrected: now "modern homes", and the limit is said |
+| 26 A in the text, almost 29 A in the lab | calculated: 6,000 and 6,600 W at 230 V; in "Sockets and fuse" the kettle has 2,200 and the iron 2,400 W | ok; the powers are now under "What the lab leaves out" |
 
 ## relativity
 
@@ -43,6 +47,10 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | 100,000 V: 55 %; 1 million V: 94 %; half a centimetre behind at 15 million V | calculated: 54.8 %, 94.1 %, 4.6 mm | ok |
 | CERN: 15 times the energy, under a thousandth of a percent more speed | calculated: 450 GeV to 6.8 TeV, 0.0002 % | ok |
 | No shift at 3,200 km height | calculated: 3,186 km | ok |
+| Without the correction the map would put you kilometres away | [Misra 2023](https://www.gpsworld.com/inside-the-box-gps-and-relativity/): all distances are wrong by the same amount, it is lumped with the error of the phone’s own clock, and “the position estimate would be unaffected”; the time from GPS would be wrong. [Ashby 2003](https://doi.org/10.12942/lrr-2003-1): this clock error is why four satellites are needed. Calculated with seven satellites, all 38.6 µs fast: distances 11.6 km wrong, position less than 1 m | corrected everywhere: now the measured distances are wrong by 11 km a day, and the pin shows the error of one distance; source added |
+| In 1905 Einstein “took that stubborn fact seriously” (Michelson and Morley) | [van Dongen 2009](https://arxiv.org/abs/0908.1545): late in life he denied that it had a considerable influence, in Chicago in 1921 he hinted at one; the author trusts the earlier words more | corrected: now “still debated”; source added |
+| *E* = *mc*² came “out of the energy needed to accelerate a massive object” | [Ohanian 2008](https://arxiv.org/abs/0805.1400): in 1905 Einstein looked at a body that sends out two pulses of light in opposite directions | corrected |
+| Clocks tick faster “where gravity is weaker” | textbook: the height in the pull of the Earth counts, not the strength of gravity at the place; at the centre of the Earth there is no weight, yet clocks run slowest ([Uggerhøj et al. 2016](https://arxiv.org/abs/1604.05507)); calculated: 26,571 / 6,371 km = 4.2 | corrected: now “the higher”, and the memo gives four times the distance from the centre |
 
 ## resistance
 
@@ -58,6 +66,9 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | YBCO 92 K (1987), nitrogen −196 °C | textbook | ok |
 | Trains in Japan at 603 km/h | same OpenStax section, already cited | ok |
 | 150 mA is "less than a small lamp needs" | calculated at 230 V: LED lamp of 8 W 35 mA, bulb of 40 W 174 mA | corrected: now "less than an old 40-watt bulb needs" |
+| 12 V on wet skin: “muscles lock: you cannot let go” | [Fish and Geddes 2009](https://pmc.ncbi.nlm.nih.gov/articles/PMC2763825/): nearly all such cases involve alternating current; with direct current one feels a shock only when the circuit is made or broken, and below 300 mA the hand is not clamped. Felt from about 2 mA on (IEC 60479-1, read only in a search excerpt) | corrected in the readout and the scale of the lab for both batteries; said on the page |
+| A magnet under a warm disc “hangs 58 mm below” it | the model let it fall to 60 mm, below the table. Calculated with the model: it hangs 8 mm below at 77 K and lets go near 90 K | corrected: it now falls into the dish and the lab says so; the story says “comes close to 92 kelvin” |
+| From 1 to 2 to 4 volts the current climbs “in equal steps” | calculated: 0.064, 0.128, 0.256 A | corrected: it doubles each time |
 
 ## medical-imaging
 
@@ -74,6 +85,8 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | A few in a million more nuclei point along the field | calculated: 5 in a million at 1.5 T and 37 °C | ok |
 | 64 million turns a second; 30,000 times the Earth's field | calculated for 1.5 T | ok |
 | Röntgen 1895, Cormack 1960s, Lauterbur and Mansfield 1970s | textbook | ok |
+| The child in the ultrasound lab: 20 weeks, as long as a banana | scale of the lab (1 unit = 3 cm): 5.3 cm from head to rump, skull 2.3 cm; [table of crown-rump length](https://en.wikipedia.org/wiki/Crown-rump_length): 50 mm at 11 weeks and 5 days | corrected: now "12 weeks", counted as doctors do, and "your thumb"; the length, not only the head, tells the age |
+| "It hears nothing" | the tone of 4 million Hz is 200 times above the limit, but [Fatemi et al. 2001](https://acoustics.org/pressroom/httpdocs/142nd/Fatemi2.html): the pulses, a few thousand a second, tap on the head and can be heard; [measured](https://doi.org/10.7863/jum.2001.20.8.883) as more movement at 25 to 40 weeks | corrected: now "too high to hear", with the tapping later in pregnancy; source added |
 
 ## nuclear-energy
 
@@ -88,8 +101,12 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | The lasers used a hundred times more | about 300 MJ, widely reported; not in the cited paper | ok |
 | 1 g uranium-235: almost 3 t of coal; 1 g fusion fuel: about 10 t | calculated at 29.3 MJ per kg: 2.8 and 11.5 t; [Chemistry 2e, 21.4](https://openstax.org/books/chemistry-2e/pages/21-4-transmutation-and-nuclear-energy): 2.5 million times | ok |
 | 3 kg of uranium-235 a day | calculated: 3.2 kg for 3,000 MW of heat | ok |
-| Heat after the shutdown: 6 %, then 1 % after some hours | Way and Wigner formula; [World Nuclear Association](https://world-nuclear.org/information-library/safety-and-security/safety-of-plants/fukushima-daiichi-accident): 1.5 % after an hour | ok |
+| Heat after the shutdown: 6 %, then 1 % "after some hours" | Way and Wigner formula of the lab: 1.01 % after 1 hour, 0.85 after 2, 0.65 after 6; [World Nuclear Association](https://world-nuclear.org/information-library/safety-and-security/safety-of-plants/fukushima-daiichi-accident): 1.5 % after an hour | corrected: now "after an hour or two" |
 | First reactor in Chicago, 1942 | textbook: in a court under the stands of a stadium | corrected: was "under a sports ground" |
+| "If the water boils away, the chain stops by itself" | true where water slows the neutrons; [World Nuclear Association](https://world-nuclear.org/information-library/safety-and-security/safety-of-plants/chernobyl-accident): in Chernobyl graphite did it, and the power "could increase if cooling water were lost or turned to steam" | corrected: the other type is now named in the text, the misconception and the story; source added |
+| ITER "loses its heat within about a second" | [Wurzel and Hsu 2022](https://arxiv.org/abs/2105.10954), table of tokamaks: 0.8 s at most so far, 3.7 s planned for ITER with ten times the heat put in; the lab gives 1.0 times at 1 s and 7 times at 4 s | corrected: one second now belongs to the machines so far, about four to the plan for ITER |
+| "The gas is electrically charged" | textbook: a plasma as a whole is neutral, its particles are charged | corrected |
+| 1,000 MW for 1.6 million homes | see electric-motors: about 400 W for a home | corrected: now 2.5 million, as in the clean-power lab |
 
 ## waves
 
@@ -101,6 +118,9 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | Siren: 700 Hz becomes 735 and about 670 | calculated: 736 and 668 | ok |
 | Young: stripes in the shadow of a strip of card, 1803; two small openings, 1807 | [Young 1804](https://doi.org/10.1098/rstl.1804.0001), read on 24 November 1803: "a slip of card" in "the sunbeam"; the stripes vanish when one side is blocked. The openings stand in his printed lectures. OpenStax tells it as two pinholes in 1801 | corrected: was two slits in 1801; source added |
 | Huygens 1678, Chladni 1787, Doppler 1842, Buys Ballot 1845 | textbook | ok |
+| "Each air molecule wobbles around its own spot" | molecules fly about at 470 m/s on average (calculated for nitrogen at 20 °C); the sway of the air in a sound of 60 dB and 1,000 Hz is 11 nm (calculated) | corrected: now "each small portion of air" |
+| Light and radio named as waves that shake a material | [University Physics 1, 16.1](https://openstax.org/books/university-physics-volume-1/pages/16-1-traveling-waves): electric and magnetic fields swing, no medium needed | corrected in "In plain words" and two sections |
+| 1.7 cm "for a high whistle" | calculated: 1.7 cm belongs to 20,000 Hz; a whistle of 2,000 to 4,000 Hz has 9 to 17 cm | corrected: now "the highest tones that young ears can hear" |
 
 ## sound
 
@@ -112,7 +132,8 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | Water 1,480 m/s, steel 5,000 to 6,000 | [College Physics 2e, 17.2](https://openstax.org/books/college-physics-2e/pages/17-2-speed-of-sound-frequency-and-wavelength) | ok |
 | Light waves two million times shorter than those of a call | calculated: 1.3 m against 0.55 µm | ok |
 | Behind the house 8 dB quieter, a hum only 1 | computed by the lab (wave equation) | model value |
-| Shares of air and bone in your own voice | rounded curves in the model | model value |
+| “Bone carries deep tones best”; shares of air and bone in the chart | [Reinfeldt et al. 2010](https://doi.org/10.1121/1.3458855): bone dominates between 1 and 2 kHz for most sounds; the same paper on Pörschmann 2000: between 0.7 and 1.2 kHz, air below and above. [Toya et al. 2020](https://doi.org/10.1044/2020_JSLHR-20-00097): the bone of the temple weakens tones above 1 kHz | corrected: now “low and middle tones”; the curve for bone has its largest share at 1,000 Hz; rounded model value, said on the page; source added |
+| To a sound wave this house “is small” | calculated: 4.5 m against waves of 1.32 m | corrected: now “about three waves wide” |
 
 ## musical-sounds
 
@@ -125,6 +146,9 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | Length that swings for A, 440 Hz: string and pipe | calculated: 48.7 cm for the high E string of the lab (70 N, 0.381 g per metre), its fifth fret; pipe 39.0 cm | corrected: was "string 32 cm", now 49; pipe ok |
 | Mersenne around 1636, Chladni around 1787, Helmholtz 1860s | textbook | ok |
 | Mix of overtones of guitar and flute | rounded values | model value, said on the page |
+| Overtones are “quieter” by definition | [Wolfe, UNSW](https://newt.phys.unsw.edu.au/jw/double-reed-acoustics.html): with oboe and bassoon the lowest tone is often weaker than some higher ones, above all in low notes | corrected in the text, the definition and the story; source added |
+| Plucked at 20 percent of its length the string swings in “all” patterns | calculated: sin(5π · 0.2) = 0, the fifth is missing | corrected: the lab and the stories now pluck at 22 percent |
+| A pipe with one end shut sounds “an octave lower” | calculated: 147, 440, 734 Hz against 294 Hz | corrected: the lab says so only for soft blowing |
 
 ## resonance
 
@@ -137,6 +161,8 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | The ball is 5.5 m wide | same paper: 6 m; other descriptions 5.5 m | ok, "about" |
 | The ball takes away about a third of the motion | [Study of tuned mass dampers 2017](https://doi.org/10.1007/s40091-017-0174-9): up to 40 % | ok |
 | Swing of 2.24 m: 3.0 s | calculated | ok |
+| "Around 1600, Galileo noticed that a hanging lamp …" | [The Galileo Project](http://galileo.rice.edu/sci/instruments/pendulum.html): letter on the pendulum in 1602; the lamp only in the biography by Viviani, set in the student years | corrected: now "around 1602", the lamp as a tale |
+| In a flute "the air column picks out one note from the hiss" | [Wolfe, Flute acoustics](https://newt.phys.unsw.edu.au/jw/fluteacoustics.html): the sound in the tube moves the jet of air in and out of the hole "in just the right phase to reinforce the sound" | corrected |
 
 ## signals
 
@@ -149,6 +175,12 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | Microwaves fade within 2 to 3 cm | textbook; [Vollmer 2004](https://doi.org/10.1088/0031-9120/39/1/006) is cited, not reopened | ok |
 | Which waves can break molecules | [review of ozone, 2007](https://doi.org/10.1039/b701020f): ozone splits in visible light and even in the near infrared, up to 1,100 nm | corrected: was "cannot" for all waves up to visible light; now only for radio waves and microwaves |
 | Phone and router send and receive, a car radio only receives | textbook | corrected: was "all send and receive" |
+| "Not ionising, so it cannot break molecules" | calculated: ultraviolet of 300 nm has 4.1 eV, is not ionising by the limit of the page and still damages DNA; Wi-Fi has 10⁻⁵ eV, more than a hundred thousand times less than a bond of about 3.6 eV | corrected: the reason is now the size of the packets (section, quiz, misconception); the lab says of ultraviolet "not ionising, but can harm the skin" |
+| Strong radio waves "can only warm things" | [ICNIRP 2020](https://www.icnirp.org/cms/upload/publications/ICNIRPrfgdl2020.pdf): also nerve stimulation, below 10 MHz | corrected: now "mainly" |
+| Wi-Fi makes "millions" of waves for each wiggle | calculated: a symbol lasts 3.2 µs plus a pause, in Wi-Fi 6 12.8 µs ([Wi-Fi 6](https://en.wikipedia.org/wiki/Wi-Fi_6)): 10,000 to 75,000 waves | corrected: now "about ten thousand or more for each of its shapes" |
+| "Higher frequencies can carry more data" | Shannon’s limit holds the width of the channel, not its frequency; the higher bands have room for wider channels | corrected: now says so |
+| Speed of light for all waves | textbook: in empty space, almost the same in air | corrected: now said |
+| Turning plate: "the outside is hot, the inside still cold" | the model run for 240 s: the axis of the plate lay in the strongest spot, so the very middle reached 84 to 100 °C | model corrected: pattern shifted by 3 cm; half-way up the meal now 15 °C in the middle, 27 to 36 around it, 96 at the rim |
 
 ## light-color
 
@@ -161,6 +193,7 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | At sunset 2 % of the blue and almost 40 % of the red are left | calculated for a path of 20 | ok, model value |
 | Sea: a third of the red left after 3 m, four fifths of the blue after 14 m | Pope and Fry values for pure water plus a little algae: 0.36 and 0.80 | ok |
 | Newton 1666, Herschel 1800, Maxwell 1865, Rayleigh 1871, Hertz 1887 | textbook | ok |
+| The sunset path grows "roughly as 1 / sin(elevation)" | calculated: endless at the horizon, 57 instead of 26 at 1°, 5.8 instead of 5.6 at 10° | formula removed; the page gives 38 times |
 
 ## optics
 
@@ -171,6 +204,9 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | "Most of" the light leaves the drop near 42° | calculated with Fresnel's formulas for n = 1.331: 88 % goes straight through, 4 % comes out after one bounce, and 36 % of that lies between 40 and 42.4° | corrected in the answer and the note: now "a small part", "brightest" near 42° |
 | Straw really nearly twice as deep as it looks at this slant | calculated: 1.8 times | ok |
 | The cornea does about two thirds of the bending | textbook; [University Physics 3, 2.5](https://openstax.org/books/university-physics-volume-3/pages/2-5-the-eye): "most" | ok |
+| Total reflection carries signals "for thousands of kilometres" | [Nobel Prize 2009](https://www.nobelprize.org/prizes/physics/2009/popular-information/): 95 % left after 1 km, optical amplifiers; calculated: 0.6 % after 100 km | corrected: amplifiers named |
+| "Glass lenses" focus light in eyes | textbook: cornea and a soft living lens | corrected |
+| Past 42° "only a stump" of the bow is left | picture of the lab at 45°: a low arc on the near drops in front of the ground; the bow itself lies below the horizon | corrected: both are now said |
 
 ## lenses
 
@@ -185,7 +221,12 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | The eye lens stiffens "from about 45 on" | [Heys et al. 2004](http://www.molvis.org/molvis/v10/a114/): stiffness rises between 14 and 78 years, most between 20 and 60; [Harvard Health](https://www.health.harvard.edu/staying-healthy/presbyopia-a-to-z): from early in life | corrected: now from youth on, noticed from about 45 |
 | A glass fibre is "thinner than a hair" | [Nobel Prize 2009](https://www.nobelprize.org/prizes/physics/2009/popular-information/): fibre 125 µm, only its core of 10 µm is thinner | corrected: now "about as thin as a hair" |
 | Phone cameras with five to eight lenses | common knowledge, no source opened | ok |
-| Glasses before 1300, telescope 1608, Galileo 1609, Newton 1668 | textbook | ok |
+| Glasses before 1300, telescope 1608, Newton 1668 | textbook | ok |
+| Narrow front lens: “soft and dark” | the line of the model that sets the brightness stood behind a comment and never ran. Calculated: the light that enters the eye differs a hundredfold between 15 and 150 mm at 100 times | corrected in the lab; the difference is drawn much weaker, said on the page |
+| “Craters from 2 km across” with 150 mm at only 5 times | textbook: the eye separates about 60″; calculated: 60″ / 5 = 12″, 22 km on the Moon | corrected: the lab takes the coarser of the two limits |
+| Doctors look into the stomach through bundles of fibres | [Sivak 2006](https://pmc.ncbi.nlm.nih.gov/articles/PMC1856274): the camera chip has fully replaced the fibre picture | corrected: now “for decades”, today a tiny camera |
+| Galileo saw four moons of Jupiter in 1609 | [NASA](https://science.nasa.gov/jupiter/jupiter-moons/): 1610 | corrected |
+| The image can be watched while the figure moves to 14 cm | calculated: the image then stands at 84 cm, the bench ends before; at 16 cm it stands at 48 | corrected: now 16 cm |
 
 ## wave-optics
 
@@ -199,6 +240,9 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | 3D cinemas: each eye gets "its own direction of swing" | [RealD 3D](https://en.wikipedia.org/wiki/RealD_3D), a widespread system, uses circular polarisation | corrected: now "its own kind of polarised light" |
 | Length of the tank | model: 5 units of 2 µm = 0.01 mm | value ok; "ten thousandths" was easy to misread, now "a hundredth of a millimetre" |
 | Malus 1808, Fresnel 1818, Taylor 1909 with three months of exposure | textbook | ok |
+| The filter passes light that swings "along its fine lines" | [College Physics 2e, 27.8](https://openstax.org/books/college-physics-2e/pages/27-8-polarization): the part of the light parallel to the long molecules is absorbed, the part across them passes | corrected in the note and the story; the lines on the filter turned by 90° |
+| Straight down the filter "does not help at all" | calculated: it halves the glare and the light of the fish alike; the lab shows "50 % of the glare removed" | corrected: now "it only darkens everything" |
+| "The judge Siméon Poisson" | [Arago spot](https://en.wikipedia.org/wiki/Arago_spot): member of the committee for a competition of the French Academy | corrected: the competition is now named |
 
 ## thin-films
 
@@ -210,6 +254,8 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | Morpho shelves about 200 nm apart, eight or ten of them | [paper on two butterflies, 2014](https://doi.org/10.1038/srep05591): layers of 60 and 140 nm | ok; the lab uses eight even layers, said on the page |
 | Structure seen in the 1940s with the electron microscope | textbook | ok |
 | "You can tell dye and structure apart by tilting" | [Parnell et al. 2015](https://doi.org/10.1038/srep18317): the blue of the jay is structural and looks alike from various angles | corrected: tilting is now "a first test", the jay is named; the quiz asks for crushing instead; source added |
+| Blue: down to the next shelf and back "is one whole wave longer" | calculated: 2 × 195 = 390 nm, with the slower light in the shelves 454 nm, a blue wave has 460 | now says that the waves are shorter there; the readout says "in air" |
+| From 0 to 1000 nm the bubble ends "pale green" | colours of the model: after the first pink, green and pink take turns; pale pink at 1000 | corrected |
 
 ## electric-charge
 
@@ -222,6 +268,12 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | Coulomb 1785, electron 1897 | textbook | ok |
 | Static shocks "from a few microcoulombs" | calculated for the body of 120 pF in the lab: 0.4 µC at 3,000 V, 1.0 at 8,000 V, 1.8 at 15,000 V | corrected: now "only about one microcoulomb" |
 | The electric push alone holds you up | [University Physics 3, 9.1](https://openstax.org/books/university-physics-volume-3/pages/9-1-types-of-molecular-bonds): electron clouds that overlap also repel because of the exclusion principle | completed: quantum rule added in the text and the quiz; source added |
+| The electric push holds you up, a quantum rule only “helps” | same section 9.1: the push at short distance comes from the exclusion principle, the electric term attracts. It also has to agree with the page on the structure of the atom | corrected in the text, the quiz, “In plain words” and the everyday line: both causes, the quantum rule “above all” |
+| Socket electricity flows “steadily round a loop”; static sits “on an insulator” | textbook: alternating current swings to and fro; calculated: 1 A in 1.5 mm² of copper, less than a thousandth of a millimetre. In the story of the door handle the charge sits on the body, which conducts | corrected in the quiz and the misconception |
+| A “steady pushing of charge” powers the nerves of the brain | textbook: ions cross the cell skin in short pulses (page on neurons) | corrected: nerves removed |
+| The test charge “runs along the field lines” | calculated with the constants of the lab: it strays up to 4.4 cm from the line through its start | corrected |
+| The field “tears electrons out of the air” | calculated: 0.001 eV across a molecule, about 12 eV are needed; textbook: free electrons are speeded up and knock out others, an avalanche | corrected in the story |
+| Cling film sticks and hair stands up because “opposite charges” stay behind | the hairs carry the same charge (as told in the balloon story); for cling film the sources disagree, a sticky additive matters too | corrected: only the hair is left |
 
 ## capacitors
 
@@ -233,6 +285,10 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | A finger takes about a quarter of the charge | [touch panel study, 2020](https://doi.org/10.3390/s20143986): about 30 % under a cover | ok |
 | Glass 6, plastic 2.3 | textbook, typical values | ok |
 | Layers of a touchscreen "thinner than a sheet of paper together" | [Corning data sheet](https://www.corning.com/microsites/csm/gorillaglass/PI_Sheets/Corning_Gorilla_Glass_7i_PI%20Sheet.pdf): cover glass 0.50 to 0.70 mm, paper has 0.1 mm | corrected: now only the strips are thinner than paper, the glass "a little over half a millimetre" |
+| Leiden jar: "the jar and the hand" were the two plates | [Leyden jar](https://en.wikipedia.org/wiki/Leyden_jar): the charge sat in the water and in the hand, the glass between them | corrected: now the water and the hand |
+| A public defibrillator "only shocks if it finds fibrillation" | [Pollack et al. 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC5953778/): ventricular tachycardia is shocked as well | corrected: now "a rhythm that a shock can stop" |
+| "A small shock reaches only some of the cells", shown at 30 J | the lab's rule run on its heart: 30 J reach no cell, 60 J 41 %, and the waves come back in all of ten tries; at 80 J 72 %, and the waves die out in all of ten | corrected: the step now uses 60 J; if the waves die out after a weak shock, the beat now returns, where the lab said "waves have survived" over a silent heart |
+| Glass at 1 mm: "six times the value for air" | calculated: 334 dots needed, the lab draws at most 170 | the task now goes back to 2 mm first; the limit is said on the page |
 
 ## magnetism
 
@@ -246,6 +302,8 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | Last flip about 780,000 years ago | textbook (773,000 to 780,000) | ok |
 | "The magnetic pole lies in the far north of Canada" | same NOAA page: that is the pole of the idealised magnet; the real one was at 85.8° N, 139.3° E in 2025; calculated: 470 km from the North Pole | corrected: the story now gives both |
 | An iron core makes the field of the coil "hundreds of times stronger" | calculated for a core as large as the coil in the lab (8.8 by 3.5 cm, demagnetising factor 0.135): 7 times | corrected: now "several times", for a coil as short as this |
+| The field funnels particles from the Sun to the poles, where they light up auroras | [NOAA](https://www.swpc.noaa.gov/content/aurora-tutorial): “technically not the solar wind electrons”; the electrons come from the tail of the magnetosphere | corrected; source added |
+| A doorbell chime pushes “coils and magnets against each other” | common knowledge: the coil pulls in an iron plunger, a spring pushes it back | corrected: now “coils that turn magnetic” |
 
 ## electric-motors
 
@@ -254,10 +312,12 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | Grid losses: "most countries between 5 and 10 percent" | [World Bank](https://data.worldbank.org/indicator/EG.ELC.LOSS.ZS), data for 2022: world 6.8 %, only 51 of 149 countries in that range, 73 above it | corrected: now about 7 percent worldwide, under 5 in some countries, over 15 in others; source added |
 | 10 MW over 50 km: half lost at 10 kV, 0.4 % at 110 kV, 3 kW at 400 kV | calculated: 50 %, 0.41 %, 3.1 kW | ok |
 | 600 A at 10 kV, 14 A at 400 kV | calculated for three-phase current | ok |
-| Enough for ten thousand homes | calculated: 1 kW each; more homes in Europe | ok, "about" |
+| 10 MW: "enough for about ten thousand homes" | [ODYSSEE](https://www.odyssee-mure.eu/publications/efficiency-by-sector/households/electricity-consumption-dwelling.html): 3.7 MWh a year for a home in the EU, 420 W; the clean-power lab also counts 400 W | corrected: now twenty-five thousand, and "a town" instead of "a small town" |
 | Large transformers pass on 99 % | [University Physics 2, 15.6](https://openstax.org/books/university-physics-volume-2/pages/15-6-transformers): losses as low as 1 % | ok |
 | Model motor: 0.48 N on each side | calculated | ok |
 | Mains current "changes its direction 50 or 60 times a second" | [College Physics 2e, 20.5](https://openstax.org/books/college-physics-2e/pages/20-5-alternating-current-versus-direct-current): at 60 Hz the power peaks 120 times a second, twice each cycle | corrected on the page and in the story: now "runs to and fro 50 or 60 times" |
+| Misconception "high-voltage lines carry very large currents" | the largest do: [NPTEL](https://archive.nptel.ac.in/content/storage2/courses/108101040/module%202/html/l3_s1.htm): up to 1,400 A in a line of 400 kV; calculated: 1,000 MW are 1,440 A | corrected: the wrong idea is now "the higher the voltage, the larger the current" |
+| Direction of the current in the motor | calculated from the model: field to the right, push upwards on the right-hand side, so the current must come towards the viewer there; the dots ran the other way, and the red cord ended at the minus pole | corrected: dots and cords turned round; the battery turns when the voltage is below zero |
 
 ## induction
 
@@ -267,6 +327,10 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | Wireless charger: more than 100,000 swings a second | [Lu et al. 2015](https://doi.org/10.1109/COMST.2015.2499783): 110 to 205 kHz | ok |
 | About three quarters of the energy arrives | same: 75 % at best in a Qi charger for medical implants, 70 % between portable devices at 2 mm, 72 % in a 5 W system | ok for the best position; estimated in the lab, said on the page |
 | Generators make "almost all" electricity | [Ember, World](https://ember-energy.org/countries-and-regions/world/): solar cells had 8.7 % in 2025 | corrected: now "about nine tenths", solar cells named; source added |
+| The field passes "through the phone as if it were air" | [TDK](https://www.tdk-electronics.tdk.com/en/373562/tech-library/articles/applications-cases/applications-cases/thin-and-efficient-power-transmission/980554): a magnetic sheet behind the coil keeps the field off the battery case, where it would make heat | corrected: only through the back; the shield is under "What the lab leaves out" |
+| "Every" electric motor needs a coil in a magnetic field | [Ultrasonic motor](https://en.wikipedia.org/wiki/Ultrasonic_motor): driven by piezoelectric material, used in camera lenses | corrected: now "nearly every" |
+| "Only change makes electricity" | batteries and solar cells need no change | corrected: now "a magnet makes electricity only while something changes" |
+| Phone far off centre | the model: 1 % at 26 mm, then up to 26 % again, because the field returns through the coil the other way; the phone charges only above 40 % | now said on the page |
 
 ## semiconductors
 
@@ -277,6 +341,14 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | LED 8 W instead of 60; bulb 3 W of light; very good LEDs half as much | [LED lighting efficacy 2017](https://doi.org/10.1016/j.crhy.2017.10.013): lamps 15 and 100 lumens per watt; [Nobel Prize 2014](https://www.nobelprize.org/prizes/physics/2014/popular-information/): record 300 | ok |
 | Braun 1874, Ohl 1940, transistor 1947, solar cell 1954 with 6 %, Kilby 1958, red LED 1962 | textbook | ok |
 | Thousands of adders on the tip of a hair | calculated: about 0.2 µm² each | ok |
+| Solar cell: the border "lets electrons pass in one direction only", they "cannot come back down" | [PVEducation](https://www.pveducation.org/pvcdrom/solar-cell-operation/the-photovoltaic-effect): with no load a current the other way balances the one made by light, and that sets the voltage | corrected: few come back, more when it gets crowded |
+| "The built-in push sorts them" | [Würfel et al. 2015](https://doi.org/10.1109/jphotov.2014.2363550) (abstract): not the electric field but the different conductivities of the two regions select the charges | corrected: the two layers sort them |
+| Heat rays "pass right through" | calculated: true only beyond 1,107 nm; 44 % of the packets of sunlight that silicon can use (black body of 5,772 K) lie between 750 and 1,107 nm | corrected: near infrared works, "long heat rays" pass (1,400 nm in the lab) |
+| "An LED skips the heat" | the lab itself: 8 W in, 2.5 W of light, the rest heat | corrected in the text and the title of the section |
+| One-way effect explained "around 1930" | [Computer History Museum](https://www.computerhistory.org/siliconengine/the-theory-of-electronic-semi-conductors-is-published/): theory of electrons in crystals 1931, "satisfactory explanations" by Davydov, Mott and Schottky in 1938 | corrected |
+| A transistor has "nothing to wear out" | [IEEE Spectrum](https://spectrum.ieee.org/transistor-aging): transistors do wear, slowly | corrected |
+| Cell of 16 × 16 cm with 22 % | calculated from the readouts: 9.7 A × 0.55 V = 5.3 W of 25.6 W | corrected: now "about 21 %" |
+| Slice drawn "thousands of times" too thick | calculated: 6.2 cm for 0.17 mm, about 360 times; upper layer 1.4 cm for less than 0.001 mm | corrected: several hundred, and more than ten thousand times |
 
 ## photons
 
@@ -293,6 +365,10 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | Violet nearly twice as much as red | calculated: 700 / 400 nm = 1.75 | ok |
 | Red photons are "too weak to change a molecule" | they do change the retinal of the eye (page on vision) | corrected: now "to damage the DNA" |
 | Camera story: "a thousand photons, give or take thirty" | calculated: the step shows 10^3.2 = 1,585, √ = 40 | corrected: now "about 1,600, give or take forty" |
+| “Any light burns the skin if it is only bright enough” given as wrong | [SLAC laser safety](https://www.slac.stanford.edu/esh/eshmanual/references/laserReqGeneral.pdf): severe skin burns from strong lasers of any colour | corrected: now “gives you sunburn”, in the text, the quiz, the question of the story and the lab; burns by heat are named |
+| Photoelectric effect: “one electron for each photon” | [Pedersoli et al. 2012](https://arxiv.org/abs/1201.3046): copper frees at most 4 electrons for 10,000 photons | corrected: each freed electron has taken up one photon; the higher share in the lab is said on the page |
+| “Average 0.46 electronvolts at the peak” | calculated: 1,240 / 2,634 nm = 0.47; the average photon has 0.26 | corrected: the lab now gives the energy at the peak only |
+| Orange stars have about 3,500 kelvin | [Astronomy 2e, 17.2](https://openstax.org/books/astronomy-2e/pages/17-2-colors-of-stars): orange 4,000, red 3,000 | corrected: now 4,000, in the text, the story and the readout |
 
 ## spectra
 
@@ -303,8 +379,12 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | Fraunhofer more than 500 lines, 1814; helium 1868 and 1895; Payne 1925 | textbook | ok |
 | About 70 elements found in the Sun by dark lines | [Bergemann et al. 2025](https://arxiv.org/abs/2503.05402): around 60, four more in sunspots | corrected: now "more than 60"; source added |
 | The dark lines tell the share of helium | same: helium cannot be measured in this light, its share comes from the oscillations of the Sun | corrected: now said on the page; source added |
-| The board shows "about seventy" lines | counted in the model: 61 | corrected: now "about sixty" |
+| The board shows "about seventy" lines | counted in the model: 61, since the third round 60 | corrected: now "about sixty" |
 | Depth and width of the dark lines | simplified in the model | model value, said on the page |
+| Yellow street lamps show "only a few thin lines", which depend on the gas "and on nothing else" | [Sodium-vapor lamp](https://en.wikipedia.org/wiki/Sodium-vapor_lamp): high pressure spreads the line into a broad spectrum | corrected: now the neon sign, and the blurred lines of dense gas |
+| The flame test speaks of strontium, the lab shows barium | the step sets barium: a green flame, bands from 500 to 560 nm | corrected: the text now follows the picture |
+| "No dark lines fit: helium hides" | the red helium line at 667.8 nm stood under a weak iron line at the same place | iron line taken off the board |
+| 486 nm: "blue" in the lab, "blue-green" on the page | the quantum lab draws the limit at 475 nm | corrected: same limit now |
 
 ## quantum
 
@@ -312,12 +392,15 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 |---|---|---|
 | Janssen and Lockyer saw the helium line during an eclipse | [Physics Today](https://physicstoday.aip.org/news/helium-discovered): Janssen in August 1868 during one, Lockyer two months later without | corrected; source added |
 | Lines of hydrogen, sodium, mercury, neon | textbook (NIST values) | ok |
-| Drop to step 1 more than five times bigger than from 3 to 2 | calculated: 12.1 against 1.9 eV | ok |
 | Depth of the traps in a glow star | typical values | model value, said on the page |
 | Balmer 1885, Bohr 1913 and 1922, Einstein 1917 | textbook | ok |
 | White light through cool hydrogen has dark lines at the four visible places | [Astronomy 2e, 17.3](https://openstax.org/books/astronomy-2e/pages/17-3-the-spectra-of-stars-and-brown-dwarfs): cool hydrogen takes light only from its lowest state; the visible lines are strongest at about 10,000 K | corrected: the guess is now about sodium. In the lab a cool gas takes out only lines that start from the lowest step (sodium 589.0 and 589.6 nm); the other gases lose no visible colour. Said on the page |
 | Firework colours come from the "atoms" of the metals | [Küblböck 2020](https://doi.org/10.5282/edoc.26496): atoms for sodium; strontium, barium and copper chloride for red, green and blue | corrected on the page and in the quiz |
 | "In most real lasers the exit mirror lets out only a few hundredths" | [Helium-neon lasers](https://www.rp-photonics.com/helium_neon_lasers.html): losses below 1 % per round trip; [simple laser diodes](https://www.rp-photonics.com/fabry_perot_laser_diodes.html): the bare end of the crystal is the mirror; calculated for a refractive index of 3.3 to 3.5: 70 % goes out | corrected: now one hundredth for helium-neon, "can be more than half" for tiny lasers |
+| An atom takes in a photon “only if” it matches a gap | [Astronomy 2e, 5.5](https://openstax.org/books/astronomy-2e/pages/5-5-formation-of-spectral-lines): with enough energy the electron is removed; calculated for hydrogen: every photon above 13.6 eV, shorter than 91 nm | corrected: the condition holds for a step, and for visible light in the guess |
+| Fluorescent tubes owe their colour directly to the mercury atoms | [College Physics 2e, 30.5](https://openstax.org/books/college-physics-2e/pages/30-5-applications-of-atomic-excitations-and-de-excitations): the coating of the glass gives off the visible light | corrected; source added |
+| Schrödinger and Heisenberg both used wavefunctions | [Heisenberg](https://www.nobelprize.org/prizes/physics/1932/heisenberg/facts/): 1925, matrices; [Schrödinger](https://www.nobelprize.org/prizes/physics/1933/schrodinger/facts/): 1926, a wave equation | corrected |
+| Drop to step 1 “more than five times bigger” than to step 2 | calculated: 6.4, 5.0, 4.6 and 4.4 times from steps 3 to 6 | corrected: now “four to six times” |
 
 ## particles
 
@@ -333,6 +416,8 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | Sixty billion neutrinos per cm² and second | textbook: 6.5 · 10¹⁰ | ok |
 | "In your whole life perhaps one" neutrino hits an atom of yours | [Borexino 2017](https://arxiv.org/abs/1707.09279): 185 hits on electrons a day in 100 t; calculated for a body of 70 kg: one in 8 days. Hits on nuclei come on top | corrected: now "about once a week", on an electron; source added |
 | W and Z "let particles change into each other" | [CERN](https://home.cern/science/physics/w-boson-sunshine-and-stardust): the W does; the Z has no charge and leaves the kind as it is | corrected: now only the W |
+| What flies out "is often heavier than the protons themselves" | [ALICE 2015](https://arxiv.org/abs/1504.00024): 4.49 pions, 0.57 kaons and 0.25 protons for each unit of rapidity, so 85 % are pions with a seventh of the mass of a proton | corrected: now light pieces, but together far heavier than the two protons |
+| Bananas "send out a few antimatter particles a day" | calculated: 13 decays a second, 0.001 % of them with a [positron](https://en.wikipedia.org/wiki/Potassium-40): 11 a day; positrons of at most 0.5 MeV stop within about 2 mm | corrected: now "about a dozen", and they do not get out |
 
 ## nuclear
 
@@ -346,4 +431,9 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | A day in Britain 7 µSv or 70 bananas; flight 800 | [UK government](https://www.gov.uk/government/publications/ionising-radiation-dose-comparisons/ionising-radiation-dose-comparisons): 2.6 mSv a year, 0.08 mSv | ok |
 | Ten million bananas at once to fall ill | calculated: 1 Sv | ok |
 | 67 percent left: 3,300 years | calculated: 3,311 | ok |
-| Nucleus a hundred-thousandth of the atom's width; a pea in a football stadium | [Chemistry 2e, 2.3](https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism): about 100,000 times, a blueberry in a stadium; calculated for carbon to iron in 250 m: 4 to 12 mm | ok |
+| Nucleus a hundred-thousandth of the atom's width; a pea in a football stadium | [Chemistry 2e, 2.3](https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism): about 100,000 times, a blueberry in a stadium; calculated for carbon to iron in 250 m: 4 to 12 mm, so the pea fits 1 in 30,000, not 1 in 100,000. Calculated from measured radii: carbon 24,000 to 53,000 times, iron 26,000, gold 21,000 | corrected: now "tens of thousands of times narrower"; the pea stays |
+| "Empty space filled by electrons" | [Chemistry 2e, 2.3](https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism): "electrons occupy almost all of an atom’s volume" | corrected in the text and the quiz |
+| Gold foil: "one in several thousand bounced sharply back" | [Geiger and Marsden 1909](https://www.chemteam.info/Chem-History/GM-1909.html): 1 in 8,000 from thick platinum (see atomic-structure in the chemistry record) | corrected: gold foil and platinum plate are told apart |
+| Uranium-238 in "A crowd of atoms" turns into thorium-234 | textbook: thorium-234 has a half-life of 24 days, the chain ends as lead-206, as the page says | corrected in the readout; "One nucleus" keeps thorium-234 |
+| Method ends "up to 50,000" years | the lab says so only past 50,000 | corrected: now "past 50,000" |
+| Chest X-ray 14 µSv | [UK government](https://www.gov.uk/government/publications/ionising-radiation-dose-comparisons/ionising-radiation-dose-comparisons): 0.014 mSv, two average days | ok |

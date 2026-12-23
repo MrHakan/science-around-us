@@ -59,7 +59,7 @@ export default {
     ribbon: { title: 'Heating wire', text: 'Six metres of thin nichrome ribbon. The whole current squeezes through a tenth of a square millimetre.' },
     cord: { title: 'Cable', text: 'Two thick bundles of copper wire. The same current passes, but hardly anything holds it back.' },
     heart: { title: 'The heart', text: 'It keeps time with tiny currents of its own. A strong current from outside can throw it out of step.' },
-    gauge: { title: 'How much current?', text: 'Each step up this scale is ten times more current. The limits are for about one second.' },
+    gauge: { title: 'How much current?', text: 'Each step up this scale is ten times more current. The limits are for about one second of current from a wall socket.' },
     disc: { title: 'Superconductor', text: 'A ceramic of yttrium, barium, copper and oxygen. Below 92 kelvin (−181 °C) its resistance is exactly zero.' },
   },
   anchors: ['ammeter', 'voltmeter', 'electron', 'lever', 'breaker', 'pieceHot', 'pieceCool', 'hand', 'feet', 'supply', 'mark', 'magnet', 'ring', 'nitro'],
@@ -360,8 +360,9 @@ function shock(s) {
   // Scale of currents: every segment is ten times the one below.
   const zones = [['muted', 0.95], ['good', 0.95], ['warn', 0.6], ['bad', 1.4]], post = s.group(s.box(0.8, 0.12, 0.8, 'darkwood', { at: [TX, 0.06, 0] })); let y0 = 0.14;
   for (const [c, h] of zones) { post.add(s.cyl(0.16, h, c, { r: 0, at: [TX, y0 + h / 2, 0] })); y0 += h; } post.add(s.ball(0.16, 'bad', { at: [TX, y0, 0] })); root.add(post);
+  const steady = () => p.source === 'cell' || p.source === 'car'; // a battery's direct current does not lock the muscles
   const Yof = (ma) => 0.14 + clamp((Math.log10(Math.max(ma, 1e-9)) + 2) * 0.78, 0, 3.95); // 0.01 mA at the foot
-  for (const [ma, text] of [[0.05, 'not felt'], [2, 'tingling, pain'], [16, 'muscles lock'], [130, 'heart in danger']]) tag(text, () => [TX + 0.2, Yof(ma), 0], { side: 'right', plain: true });
+  for (const [ma, text] of [[0.05, 'not felt'], [2, 'tingling, pain'], [16, 'muscles lock'], [130, 'heart in danger']]) tag(text, () => (ma !== 16 || !steady()) && [TX + 0.2, Yof(ma), 0], { side: 'right', plain: true });
   const mark = s.cone(0.16, 0.42, 'ink', { rot: [0, 0, -PI / 2] }), rung = s.many(new THREE.BoxGeometry(0.44, 0.018, 0.02), 5, 'ink', { cast: false }); for (let i = 0; i < 5; i++) rung.at(i, TX, Yof(10 ** (i - 1)), 0.16); rung.done(); root.add(mark, rung.mesh);
   const mTag = tag('', () => mark.position && [TX - 0.55, mark.position.y, 0], { side: 'left', tone: 'ink' });
   const flash = s.glow('#cfe0ff', 1.3, { opacity: 0 }); flash.position.set(KX, KY, 0.12); root.add(flash);
@@ -388,7 +389,7 @@ function shock(s) {
       flash.material.opacity = p.source === 'spark' && run ? 0.9 * (1 - held / 0.5) : 0;
       if ((clock += dt) < 0.1) return; clock = 0;
       s.read('a', `${q.u.toLocaleString('en')} V`); s.read('b', `${milli(q.ma)}${p.source === 'spark' ? ' at the peak' : ''}`); s.read('c', p.source === 'spark' ? 'about 1,500 Ω (body only)' : `about ${(Math.round(q.r / 100) * 100).toLocaleString('en')} Ω`); s.read('d', q.time < 1e-3 ? 'only for a millionth of a second' : `${fmt((q.u * q.ma) / 1000, digits((q.u * q.ma) / 1000))} W${q.time < 1 ? ', cut off after 0.03 s' : ' for as long as you hold on'}`);
-      s.read('e', p.source === 'spark' ? 'A prick, nothing more' : q.time < 1 ? 'A nasty jolt, the heart keeps beating' : q.ma < 0.5 ? 'You feel nothing' : q.ma < 10 ? 'Tingling or pain' : q.ma < 50 ? 'Muscles lock: you cannot let go' : 'The heart can lose its beat: deadly');
+      s.read('e', p.source === 'spark' ? 'A prick, nothing more' : q.time < 1 ? 'A nasty jolt, the heart keeps beating' : steady() ? (q.ma < 2 ? 'You feel nothing' : 'A jolt when you touch and when you let go') : q.ma < 0.5 ? 'You feel nothing' : q.ma < 10 ? 'Tingling or pain' : q.ma < 50 ? 'Muscles lock: you cannot let go' : 'The heart can lose its beat: deadly');
     },
     chart(ctx, w, h, c) {
       const X = (ma) => 74 + ((Math.log10(ma) + 2) / 6) * (w - 90), Y = (sec) => h - 26 - ((Math.log10(sec) + 6) / 7) * (h - 46), q = calc();
@@ -443,9 +444,9 @@ function float(s) {
     update(dt, t) {
       const was = cold; cold = p.kelvin < TC; if (cold && !was) z0 = z; // the field that passes now is frozen in
       rise += clamp((p.turn ? 1 : 0) - rise, -dt * 0.9, dt * 0.9); const goal = p.turn && rise > 0.55 ? PI : 0; ang += clamp(goal - ang, -dt * 2, dt * 2);
-      const g = Math.cos(ang);
+      const g = Math.cos(ang), low = g < 0 ? (top + rise * 2.35 - 0.53) * 10 : 60; // a magnet that falls off ends in the dish
       // Real trembling is too quick for the eye (27 times a second): shown eight times slower.
-      if (p.block && !p.turn) { z = LIFT + HALF; v = 0; } else for (let i = 0, h = dt / 8 / 10; i < 10; i++) { const F = push(Math.max(z, HALF) / 1000) - MASS * 9.81 * g; v += (F / MASS) * 1000 * h - v * 9 * h; z += v * h; if (z < HALF) { z = HALF; v = Math.max(0, -v * 0.2); } if (z > 60) { z = 60; v = 0; } vo += (-1500 * Math.min(1, power()) * off - 7 * vo) * h * 3; off += vo * h * 3 * (cold ? 1 : 0); }
+      if (p.block && !p.turn) { z = LIFT + HALF; v = 0; } else for (let i = 0, h = dt / 8 / 10; i < 10; i++) { const F = push(Math.max(z, HALF) / 1000) - MASS * 9.81 * g; v += (F / MASS) * 1000 * h - v * 9 * h; z += v * h; if (z < HALF) { z = HALF; v = Math.max(0, -v * 0.2); } if (z > low) { z = low; v = 0; } vo += (-1500 * Math.min(1, power()) * off - 7 * vo) * h * 3; off += vo * h * 3 * (cold ? 1 : 0); }
       off = clamp(off, -8, 8);
       rig.position.set(0, top + rise * 2.35, 0); rig.rotation.x = ang; collar.position.set(3.75, rig.position.y, -0.9); block.visible = p.block && !p.turn; block.position.y = LIFT / 20; mag.position.set(off / 10, z / 10, 0); spin *= Math.exp(-dt * 0.35); mag.rotation.y += spin * dt; mag.rotation.z = -off * 0.02;
       seg.mesh.position.x = off / 10; seg.mesh.visible = p.field; if (Math.abs(z - drawn) > 0.12 || clock === 0) { drawn = z; lines(); }
@@ -453,7 +454,7 @@ function float(s) {
       const turnOn = cold ? Math.min(1, power()) : 0; rings.forEach((m) => { m.visible = turnOn > 0.02; }); for (let i = 0; i < N; i++) { const k = i % 3, r = [0.42, 0.8, 1.2][k], a = (i / N) * PI * 2 * 3 + t * (1.5 / r); if (turnOn > 0.02) ring.at(i, Math.cos(a) * r + (off / 10) * 0.6, 0.03, Math.sin(a) * r, 0.75 + 0.5 * turnOn); else ring.hide(i); } ring.done();
       const mist = clamp((170 - p.kelvin) / 70, 0, 1); for (const f of fog) { f.u = (f.u + dt * 0.11) % 1; const r = 1.3 + f.u * 3, y = r < 2.7 ? 1.15 + 0.25 * Math.sin(f.u * 9) : Math.max(0.2, 1.2 - (r - 2.7) * 0.9); f.q.position.set(Math.cos(f.a + t * 0.05) * r, y, Math.sin(f.a + t * 0.05) * r * 0.85); f.q.scale.setScalar(1.3 + f.u * 1.8); f.q.material.opacity = mist * 0.6 * Math.sin(f.u * PI); }
       if ((clock += dt) < 0.1) return; clock = 0;
-      s.read('a', cold ? 'None is needed' : 'Needed to keep a current going'); s.read('b', cold ? 'Circles in the disc for ever' : 'Dies out at once'); s.read('c', cold ? 'Exactly zero' : 'As in a poor metal'); s.read('d', cold ? '0 W' : 'Any current warms the disc'); s.read('e', p.block && !p.turn ? 'The block holds the magnet' : z > HALF + 1.5 ? `${p.turn ? 'Hangs' : 'Floats'} ${fmt(z - HALF, 0)} mm ${p.turn ? 'below' : 'above'} the disc` : 'The magnet lies on the disc');
+      s.read('a', cold ? 'None is needed' : 'Needed to keep a current going'); s.read('b', cold ? 'Circles in the disc for ever' : 'Dies out at once'); s.read('c', cold ? 'Exactly zero' : 'As in a poor metal'); s.read('d', cold ? '0 W' : 'Any current warms the disc'); s.read('e', p.block && !p.turn ? 'The block holds the magnet' : g < 0 && (z > 15 || !cold) ? 'The magnet has fallen off the disc' : z > HALF + 1.5 ? `${p.turn ? 'Hangs' : 'Floats'} ${fmt(z - HALF, 0)} mm ${p.turn ? 'below' : 'above'} the disc` : 'The magnet lies on the disc');
     },
     chart(ctx, w, h, c) {
       const X = (T) => 46 + ((T - 60) / 240) * (w - 60), Y = (r) => h - 26 - r * (h - 50), disc2 = (T) => (T < TC ? 0 : 0.3 + (0.7 * (T - TC)) / (300 - TC)), cu = (T) => Math.max(0.03, 0.125 + (0.875 * (T - 77)) / 223);

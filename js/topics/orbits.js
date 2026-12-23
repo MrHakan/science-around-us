@@ -54,7 +54,7 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>In “A satellite” the pull is that of a perfect ball, and there is no air. In reality the very thin air at 400 kilometres slows the space station, and it has to be pushed up again from time to time. The satellite is drawn about 100,000 times too big. The model runs hundreds of times faster than reality, for the two higher orbits even thousands of times.</p>',
+        '<p>In “A satellite” the pull is that of a perfect ball, and there is no air. In reality the very thin air at 400 kilometres makes the space station sink slowly, and it has to be pushed up again from time to time. The satellite is drawn about 100,000 times too big. The model runs hundreds of times faster than reality, for the two higher orbits even thousands of times.</p>',
         '<p>In “The Earth’s year” the shape of the path is true, but Sun and Earth are drawn far too big, and the Earth turns too slowly. The dates of the seasons move with the calendar by a day or so.</p>',
         '<p>In “Flight to Mars” both planets move on circles in one plane. The real path of Mars is stretched and slightly tilted, so real flights take between six and ten months. The pull of the planets on the spacecraft is left out, and so are the small corrections on the way: the model counts a pass within four and a half million kilometres as an arrival.</p>',
       ].join(''),
@@ -101,7 +101,7 @@ export default {
         'It stops at once and is left behind',
       ],
       answer: 1,
-      why: 'The tool already moves as fast as the station. It keeps falling round the Earth beside it. Only the thin air slows it a little over the following months.',
+      why: 'The tool already moves as fast as the station. It keeps falling round the Earth beside it. Only the thin air brings it lower, little by little, over the following months.',
     },
     {
       q: 'Why does a television dish on a balcony not have to follow its satellite across the sky?',

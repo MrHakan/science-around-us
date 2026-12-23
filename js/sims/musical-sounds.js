@@ -33,7 +33,7 @@ export default {
     fret: { label: 'Press the string at fret', min: 0, max: 12, step: 1, value: 0, format: (v) => (v ? String(v) : 'none'), when: (p) => p.mode === 'string' },
     pull: { label: 'Tension', min: 40, max: 100, step: 1, value: 70, unit: 'N', when: (p) => p.mode === 'string' },
     kind: { label: 'String', value: 'low', options: Object.entries(STRING).map(([value, q]) => ({ value, label: q.label })), when: (p) => p.mode === 'string' },
-    place: { label: 'Pluck it at', min: 0.05, max: 0.5, step: 0.01, value: 0.2, format: (v) => (v > 0.495 ? 'the middle' : `${Math.round(v * 100)} % from the bridge`), when: (p) => p.mode === 'string' },
+    place: { label: 'Pluck it at', min: 0.05, max: 0.5, step: 0.01, value: 0.22, format: (v) => (v > 0.495 ? 'the middle' : `${Math.round(v * 100)} % from the bridge`), when: (p) => p.mode === 'string' },
     holes: { label: 'Open holes', min: 0, max: 6, step: 1, value: 0, when: (p) => p.mode === 'pipe' },
     blow: { label: 'Blow', value: 1, options: [{ value: 1, label: 'Gently' }, { value: 2, label: 'Harder' }, { value: 3, label: 'Very hard' }], when: (p) => p.mode === 'pipe' },
     stop: { label: 'Close the far end', value: false, when: (p) => p.mode === 'pipe' },
@@ -70,7 +70,7 @@ export default {
         guitar() { const m = p.mode === 'both' ? { f: 440, mix: scenes.both.mix('guitar') } : scenes.string.sound(); if (p.mode === 'both' || p.mode === 'string') scenes[p.mode].pluck(); speaker.play(m.f, m.mix, true); },
         flute() { const m = p.mode === 'pipe' ? scenes.pipe.sound() : { f: 440, mix: scenes.both.mix('flute') }; speaker.play(m.f, m.mix, false); },
         scatter() { s.set('mode', 'drum'); scenes.drum.scatter(); },
-        reset() { const back = { string: { fret: 0, pull: 70, kind: 'low', place: 0.2 }, pipe: { holes: 0, blow: 1, stop: false }, both: { over: 100 }, drum: { shape: 'c', sand: true } }[p.mode]; for (const [k, v] of Object.entries(back)) s.set(k, v); scenes[p.mode].start?.(); },
+        reset() { const back = { string: { fret: 0, pull: 70, kind: 'low', place: 0.22 }, pipe: { holes: 0, blow: 1, stop: false }, both: { over: 100 }, drum: { shape: 'c', sand: true } }[p.mode]; for (const [k, v] of Object.entries(back)) s.set(k, v); scenes[p.mode].start?.(); },
       },
       update(dt, t) { scenes[p.mode].update(dt, t); },
       chart(ctx, w, h, c) { scenes[p.mode].chart(ctx, w, h, c); },
@@ -214,7 +214,7 @@ function pipeScene(s) {
       // The breath strikes the far edge of the mouth hole and slips in and out by turns.
       for (let i = 0; i < 15; i++) { const u = (i / 15 + ph * 0.32 * p.blow * 0.5) % 1, dip = C > 0 ? -1 : 1; jet.at(i, X0 - 0.75 + u * 1.15, Y + R + 0.62 - u * 0.42 + (u > 0.62 ? dip * (u - 0.62) * 0.55 : 0), 0.02 * Math.sin(i * 7)); } jet.done();
       if ((clock += dt) < 0.12) return; clock = 0;
-      s.read('a', `${fmt(f, 0)} Hz (swings per second)`); s.read('b', noteOf(f)); s.read('c', `${fmt((end - X0) * 10, 1)} cm of air`); s.read('d', closed ? 'only 3, 5, 7 times as fast' : '2, 3, 4 times as fast'); s.read('e', closed ? 'One end shut: an octave lower' : p.blow > 1 ? `Blown harder: it jumps to pattern ${p.blow}` : p.holes ? 'Shorter pipe, higher note' : 'All holes closed: the lowest note');
+      s.read('a', `${fmt(f, 0)} Hz (swings per second)`); s.read('b', noteOf(f)); s.read('c', `${fmt((end - X0) * 10, 1)} cm of air`); s.read('d', closed ? 'only 3, 5, 7 times as fast' : '2, 3, 4 times as fast'); s.read('e', closed ? (n > 1 ? `Shut and blown harder: ${n} times its lowest note` : 'One end shut: an octave lower') : p.blow > 1 ? `Blown harder: it jumps to pattern ${p.blow}` : p.holes ? 'Shorter pipe, higher note' : 'All holes closed: the lowest note');
     },
     chart(ctx, w, h, c) { spectrum(ctx, w, h, c, f, this.sound().mix, 2200); },
   };

@@ -5,14 +5,14 @@ export default {
   simple: [
     'The Sun blows a stream of tiny charged particles into space. Earth’s magnetic field makes most of them flow around us.',
     'Some of the energy still gets in. It hurls electrons down along the magnetic field, towards the poles.',
-    'High up in the air the electrons hit oxygen and nitrogen, and these glow green, red and violet.',
+    'High up in the air the electrons hit oxygen and nitrogen, and these glow green, red and purple.',
   ],
   sections: [
     {
       title: 'A wind from the Sun',
       body: [
         '<p>The outer layer of the Sun is so hot that part of it escapes. Electrons and protons stream out in all directions, at about 400 kilometres per second. This is the <span class="term" data-def="A thin stream of charged particles, mostly electrons and protons, that flows out from the Sun all the time.">solar wind</span>. It is extremely thin: near the Earth, a space the size of a sugar cube holds only a few particles.</p>',
-        '<p>Sometimes the Sun throws out a whole cloud at once, with billions of tonnes of gas. If such a cloud hits us, we get a magnetic storm, and with it the best northern lights.</p>',
+        '<p>Sometimes the Sun throws out a whole cloud at once, with billions of tonnes of gas and a magnetic field of its own. If such a cloud hits us, and its field points the right way, we get a magnetic storm, and with it the best northern lights.</p>',
       ].join(''),
     },
     {
@@ -33,7 +33,7 @@ export default {
       title: 'Reading the colours',
       body: [
         '<p>Green is the most common colour. It comes from oxygen, mostly 100 to 150 kilometres up. Oxygen can also glow red. But for that, the atom has to hold on to its energy for about two minutes. In thicker air another particle bumps into it first, and the energy is lost. So red appears only high up, above about 200 kilometres.</p>',
-        '<p>Very fast electrons get down to 100 kilometres and less. There they make nitrogen glow violet and blue. That is the coloured hem which you can see on bright nights.</p>',
+        '<p>Very fast electrons get down to 100 kilometres and less. There they make nitrogen glow pink to purple. That is the coloured hem which you can see on bright nights. Higher up, nitrogen can also glow blue.</p>',
       ].join(''),
     },
     {
@@ -68,10 +68,10 @@ export default {
     meaning: 'How far the shield reaches towards the Sun, in Earth radii. B is the strength of the field and p the pressure of the solar wind, both compared with today. The small power of one sixth makes the shield tough.',
   },
   tryThis: [
-    'In “Night sky”, drag “Electrons get down to” from 220 to 90 km. The sky changes from red to green, and a violet hem appears.',
+    'In “Night sky”, drag “Electrons get down to” from 220 to 90 km. The sky changes from red to green, and a purple hem appears.',
     'Choose “One spot in the air” and set “Height above the ground” to 100, then to 280 km. Compare the bars below.',
     'Choose “Earth’s magnetic shield” and press “Solar storm”. The shield shrinks, and the ring of lights grows.',
-    'Set “Pressure of the solar wind” to 12 times. TV satellites now lie outside the shield.',
+    'Set “Pressure of the solar wind” to 15 times. TV satellites now lie outside the shield.',
     'Press “Field off” and watch where the solar wind goes now.',
   ],
   predict: {

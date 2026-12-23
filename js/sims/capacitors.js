@@ -352,6 +352,8 @@ function defib(s) {
       calm = Math.max(0, calm - dt); zap = Math.max(0, zap - dt); ready = Math.min(1, ready + dt / 5);
       if (!wild) { beat += dt; if (beat > 1.5) { beat = 0; spot(Math.round(NT * 0.16), Math.round(NP * 0.47), 2); wait = 0.42; } if (wait > 0 && (wait -= dt) <= 0) { spot(NT - 3, Math.round(NP * 0.1), 3); squeeze = 1; } }
       const n = Math.min(12, Math.round(dt * 420)); cells(n);
+      // After a weak shock the last waves can also die out by themselves: then the pacemaker takes over here too.
+      if (wild && fails && zap <= 0 && !u.some((q, i) => q > 0.3 && i >= (RING + 1) * NP)) { wild = fails = false; calm = 0.8; beat = -0.6; wait = -1; }
       let ax = 0; for (let i = RING + 1; i < NT - 1; i += 2) for (let j = 0; j < NP; j += 2) { const k = i * NP + j; ax += (u[k + NP] - u[k - NP]) * 0.6 + (u[i * NP + ((j + 2) % NP)] - u[k]) * P[k * 3]; }
       for (let i = 0; i < N; i++) { mix.copy(rest).lerp(tired, clamp(v[i] * 1.15, 0, 1)).lerp(redc, clamp(u[i] * 1.2 - v[i] * 0.7, 0, 1)); if (Math.floor(i / NP) === RING) mix.copy(s.tone('fat')); col[i * 3] = mix.r; col[i * 3 + 1] = mix.g; col[i * 3 + 2] = mix.b; } g.attributes.color.needsUpdate = true;
       squeeze = Math.max(0, squeeze - dt * 1.5); const k = wild ? 1 + 0.012 * Math.sin(t * 34) + 0.01 * Math.sin(t * 27) : 1 - 0.1 * Math.sin(Math.PI * squeeze) ** 2; heart.scale.set(k, 1 - (1 - k) * 0.5, k);

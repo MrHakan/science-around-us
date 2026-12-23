@@ -83,7 +83,7 @@ export default {
       'It floats right on top of the water',
     ],
     answer: 1,
-    check: 'Click “Steel”, then switch on “Hollow hull (same mass)” and compare “Average density” and “Under water” below the lab.',
+    check: 'Click “Steel”, then switch on “Hollow hull (same mass)” and compare “Average density or depth” and “Under water” below the lab.',
     explain: 'The hull holds the same 7850 kg of steel but encloses 12 m³, so its average density is about 654 kg/m³. That is less than water, so it floats about 65 % submerged.',
   },
   quiz: [

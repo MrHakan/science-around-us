@@ -1,6 +1,7 @@
 // Earth and Moon, three scenes: sunlight on the Moon as it goes round (phases), the sea stretched by
 // the Moon and the Sun (tides), and how Earth’s pull brought the Moon’s spin into step with its orbit.
-// Sizes are roughly right between Earth and Moon, distances are not; the tide is hugely exaggerated.
+// The Moon has its true size beside the Earth in the tides only (elsewhere it is drawn larger), distances are
+// far too small, and the tide is about three million times too high.
 import { fmt, clamp } from '../kit.js';
 import { globe, moon, sailboat, starfield } from '../sim/props.js';
 

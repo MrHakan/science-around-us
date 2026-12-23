@@ -244,11 +244,13 @@ function scope(s) {
       rays.forEach((r, i) => { const k = i < 3 ? 1 : -1, h = (i % 3 - 1) * a * 0.92, tilt = SLOPE * 1.35 * k, yi = yF * k, slope = (yi - h) / Lo, hE = yi + slope * Le, s2 = -yi / Le, x2 = 4.1; r.set([[XO - 1.6, Y + h + tilt * 1.6, Z], [XO, Y + h, Z], [xF, Y + yi, Z], [xE, Y + hE, Z], [Math.min(x2, xE + Math.abs((0.02 - hE) / (s2 || 1)) + 1.0), Y + hE + s2 * (Math.min(x2, xE + Math.abs((0.02 - hE) / (s2 || 1)) + 1.0) - xE), Z]]); });
       little.at(0, xF, Y + yF, Z).at(1, xF, Y - yF, Z).done(); bar.position.set(xF, Y, Z); bar.scale.y = Math.abs(yF) * 2;
       // A usual eyepiece shows a field about 50 degrees wide; the Moon is half a degree wide without a telescope.
-      size.value = (0.52 * M) / 50; const sharp = 138 / p.wide; soft.value = Math.max(0, Math.log2((3 * sharp) / 2.6)); // blur shown three times too strong: this disc is far smaller than the view of a real eye bright.value = clamp(((p.wide / M) / 2.2) ** 2, 0.4, 1.5); eye.position.x = 4.35;
+      size.value = (0.52 * M) / 50; const sharp = 138 / p.wide; soft.value = Math.max(0, Math.log2((3 * sharp) / 2.6)); // blur shown three times too strong: this disc is far smaller than the view of a real eye
+      // Brightness goes with the square of the light beam that enters the eye (at most 7 mm wide); squeezed here, so that a hundredfold difference still fits on a screen.
+      bright.value = Math.min(1.2, 0.35 + 0.4 * Math.log10(1 + 40 * (Math.min(7, p.wide / M) / 2.2) ** 2));
     },
     update(dt, t2) {
       rays.forEach((r) => r.run(t2, 1.8)); if ((clock += dt) < 0.12) return; clock = 0;
-      s.read('a', 'the Moon, half a degree wide'); s.read('b', `${fmt(0.52 * M, 0)} degrees wide`); s.read('c', `${fmt(M, 0)} times larger, ${fmt((p.wide / 7) ** 2, 0)} times more light`); s.read('d', `craters from ${fmt((138 / p.wide) * 1.86, 0)} km across are visible`); s.read('e', M > p.wide * 2 ? 'Too much: larger, but not sharper' : 0.52 * M > 50 ? 'Only a part of the Moon fits in' : 'The Moon fills more of your view');
+      s.read('a', 'the Moon, half a degree wide'); s.read('b', `${fmt(0.52 * M, 0)} degrees wide`); s.read('c', `${fmt(M, 0)} times larger, ${fmt((p.wide / 7) ** 2, 0)} times more light`); s.read('d', `craters from ${fmt(Math.max(138 / p.wide, 60 / M) * 1.86, 0)} km across are visible`); s.read('e', M > p.wide * 2 ? 'Too much: larger, but not sharper' : 0.52 * M > 50 ? 'Only a part of the Moon fits in' : 'The Moon fills more of your view');
     },
     chart(ctx, w, h, c) {
       const X = (f) => 46 + (f / 42) * (w - 60), Y2 = (v) => h - 26 - (Math.min(v, 200) / 200) * (h - 48), pts = []; axes(ctx, c, X(0), Y2(200), X(42), Y2(0), 'magnification', 'focal length of the eyepiece (mm)', [10, 20, 30].map((v) => [X(v), v])); ctx.fillStyle = c.muted; for (const v of [100, 200]) ctx.fillText(v, 18, Y2(v) + 4);

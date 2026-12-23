@@ -71,7 +71,7 @@ export default {
     meaning: 'A soap film of thickness d looks brightest for the wavelength λ that fits this rule, seen straight on. n is 1.33 for water and m is 0, 1, 2 and so on. The ½ is there because the front reflection turns the wave upside down.',
   },
   tryThis: [
-    'Slide “Thickness of the film” slowly from 0 to 1000. The bubble goes from black to silver, then through brown, blue, yellow and pink to pale green.',
+    'Slide “Thickness of the film” slowly from 0 to 1000. The bubble goes from black to silver, then through brown, blue, yellow and pink. After that, green and pink take turns and get paler.',
     'Press “Let it drain and burst”. The bands slide down, and the top turns black before the bubble bursts.',
     'Choose “Inside the film” and set the thickness to 460 with “Green”. The two green waves cancel. Now switch to “Blue”: they do not.',
     'Choose “Shelves on the wing” and compare “Blue” and “Red”. Only the blue crests line up.',

@@ -19,7 +19,7 @@ export default {
     {
       title: 'How the spark finds its way',
       body: [
-        '<p>Air is an <span class="term" data-def="A material that hardly lets electric current pass, such as rubber, glass or dry air.">insulator</span>, but only up to a point. When the electric push gets too strong, it tears tiny charged pieces out of the air. Then the air conducts.</p>',
+        '<p>Air is an <span class="term" data-def="A material that hardly lets electric current pass, such as rubber, glass or dry air.">insulator</span>, but only up to a point. When the electric push gets too strong, it makes the few loose electrons in the air so fast that they knock out more and more others. Then the air conducts.</p>',
         '<p>First a dim channel grows out of the cloud, called the <span class="term" data-def="The dim, branching channel that grows through the air in jumps and prepares the way for the bright flash.">leader</span>. It moves in jumps and branches again and again. Near the ground, sparks from trees and roofs reach up to it. The first one that touches it closes the way. Now the charge pours through, and the whole channel lights up from the bottom to the top.</p>',
         '<p>Often the same channel lights up three or four times. That is why lightning seems to tremble. About three out of four flashes never leave the clouds.</p>',
       ].join(''),

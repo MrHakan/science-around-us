@@ -64,7 +64,7 @@ export default {
   ],
   misconception: {
     wrong: 'Dark matter is dark gas, dust or burnt-out stars that telescopes have missed.',
-    right: 'Dust and gas block light or glow in some colour, so we can measure them, and there is far too little. Dark matter does neither. It shows itself only by its pull.',
+    right: 'Dust and gas block light or glow in some colour, so we can measure them, and there is far too little. Burnt-out stars would bend the light of stars behind them and make them flare up. Astronomers have watched millions of stars for this, and it happens far too rarely. Dark matter shows itself only by its pull.',
   },
   relation: {
     formula: '<i>v</i>² = <i>G M</i>(<i>r</i>) / <i>r</i>',

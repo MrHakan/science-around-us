@@ -19,7 +19,7 @@ export default {
     {
       title: 'One note is many tones',
       body: [
-        '<p>A plucked string swings in all these patterns at the same time. The slowest one gives the note that we name. The faster ones are quieter and are called <span class="term" data-def="Quieter, higher tones that sound together with the main note of an instrument.">overtones</span>. You do not hear them one by one. Your ear blends them into a single sound with its own colour.</p>',
+        '<p>A plucked string swings in all these patterns at the same time. The slowest one gives the note that we name. The faster ones are called <span class="term" data-def="Higher tones that sound together with the lowest tone of a note.">overtones</span>. Most are quieter, but in low notes of a bassoon some are even stronger than the slowest one. You do not hear them one by one. Your ear blends them into a single sound with its own colour.</p>',
         '<p>Each instrument has its own mixture. A plucked string has many strong overtones and sounds bright. A softly blown flute has few and sounds round. Even one guitar can change its colour. Plucked near the bridge it sounds sharp, plucked over the hole it sounds warm.</p>',
         '<p>The mixture is not everything. How a sound begins and ends tells us just as much. A piano recording played backwards is hard to recognise, although all its tones are still there.</p>',
       ].join(''),
@@ -129,6 +129,7 @@ export default {
     { title: 'University Physics Volume 1, section 17.5: Sources of Musical Sound', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-1/pages/17-5-sources-of-musical-sound' },
     { title: 'University Physics Volume 1, section 16.6: Standing Waves and Resonance', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-1/pages/16-6-standing-waves-and-resonance' },
     { title: 'Strings, standing waves and harmonics', by: 'J. Wolfe, University of New South Wales', url: 'https://newt.phys.unsw.edu.au/jw/strings.html' },
+    { title: 'Double reed acoustics: oboe, bassoon and others', by: 'J. Wolfe, University of New South Wales', url: 'https://newt.phys.unsw.edu.au/jw/double-reed-acoustics.html' },
     { title: 'Teaching Fourier Analysis and Wave Physics with the Bass Guitar', by: 'M. Courtney, N. Althausen', year: 2006, url: 'https://arxiv.org/abs/physics/0605154' },
   ],
 };

@@ -79,7 +79,7 @@ export default {
       // A light wave on its way: it is stretched with the space it travels through.
       const on = p.wave && a > 0.12; ribbon.show(on); if (on) { const l = 0.3 * a, L = 3.4, pts = Array.from({ length: 181 }, (_, i) => { const x = -L + (i / 180) * (L - 0.32); return [x, Math.sin((x / l) * Math.PI * 2) * 0.16 - 0.9 * (x / L) * -0.35, 1.1 * (x / -L)]; }); ribbon.set(pts); const u = clamp((a - 0.35) / 1.1, 0, 1); waveColour.setHSL(0.72 * (1 - u), 0.85, 0.62); ribbon.bodies.mesh.material.color.copy(waveColour); }
       ringMark.visible = a > 0.1; s.read('a', p.age < 0.07 ? 'The beginning: hot, dense gas everywhere' : p.age < 0.25 ? 'Dark, cooling gas, no galaxies known yet' : `${fmt(p.age, 1)} billion years after the start`); s.read('b', `${fmt(a * 100, a < 0.1 ? 1 : 0)} % of today’s distances`);
-      s.read('c', `${fmt(rate(a) / 3.262, 0)} km/s for each million light-years`); s.read('d', p.wave ? `Light wave: ${fmt(a * 550, 0)} nm if today 550` : p.age < 0.25 ? `The gas of ${n - 1} later galaxies` : `${n - 1} galaxies in this part of space`);
+      s.read('c', `${fmt(rate(a) / 3.262, 0)} km/s for each million light-years`); s.read('d', p.wave ? `Light wave: ${fmt((a / size(NOW)) * 550, 0)} nm if today 550` : p.age < 0.25 ? `The gas of ${n - 1} later galaxies` : `${n - 1} galaxies in this part of space`);
     };
     const settle = (v) => { here.set(...HOMES[v]); custom = null; place(); };
     s.onClick(discs.mesh, (pt) => { const q = pt?.point ?? pt; if (!q?.isVector3) return; space.worldToLocal(q); const o = shown.reduce((x, y) => (Math.hypot(x[2] - q.x, x[3] - q.y, x[4] - q.z) < Math.hypot(y[2] - q.x, y[3] - q.y, y[4] - q.z) ? x : y)); custom = o[0]; here.copy(spots[custom].x); place(); s.lab.redraw(); });

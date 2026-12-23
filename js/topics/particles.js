@@ -60,11 +60,11 @@ export default {
     'Hospitals use antimatter: in a PET scan, positrons meet electrons and send out light that shows where sugar is burned.',
     'Muons have been used to look through the Great Pyramid, and they showed an unknown empty space.',
     'The World Wide Web was invented at CERN so that particle physicists could share their results.',
-    'Bananas send out a few antimatter particles a day, because they contain a little radioactive potassium.',
+    'About a dozen antimatter particles are born in a banana every day, from a little radioactive potassium. They vanish before they get out.',
   ],
   misconception: {
     wrong: 'Protons are smashed to break them open and look at the pieces inside.',
-    right: 'Most of what flies out was not there before. It is made from the energy of the collision and is often heavier than the protons themselves.',
+    right: 'Most of what flies out was not there before. It is made from the energy of the collision. Most pieces are light, but together they are far heavier than the two protons.',
   },
   relation: {
     formula: '<i>m</i><sup>2</sup><i>c</i><sup>4</sup> = <i>E</i><sup>2</sup> − <i>p</i><sup>2</sup><i>c</i><sup>2</sup>',
@@ -92,7 +92,7 @@ export default {
       why: 'Two thirds minus one third minus one third is zero. That is why the neutron is neutral, although its parts are charged.',
     },
     {
-      q: 'Muons live two millionths of a second, enough for 700 metres. How can they reach us from a height of 15 kilometres?',
+      q: 'Muons live two millionths of a second, enough for about 660 metres. How can they reach us from a height of 15 kilometres?',
       options: ['They fly faster than light', 'The air pushes them down', 'At their speed, time runs slower for them'],
       answer: 2,
       why: 'Fast clocks run slow. Seen from the ground, a muon at nearly the speed of light lives dozens of times longer than one at rest.',

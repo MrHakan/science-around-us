@@ -12,7 +12,7 @@ export default {
       title: 'Light you cannot see',
       body: [
         '<p>Your phone and your Wi-Fi router send and receive invisible waves, and a car radio picks them up. These are not a strange new kind of thing. They are the same kind of wave as light: an <span class="term" data-def="A ripple of electric and magnetic fields that travels through space at the speed of light. Light and radio are both examples.">electromagnetic wave</span>.</p>',
-        '<p>All electromagnetic waves travel at the speed of light, about 300 000 kilometres per second. That is fast enough to circle the Earth seven times in one second. They differ in one thing only: how long each wave is.</p>',
+        '<p>In empty space, and almost exactly so in air, all electromagnetic waves travel at the same speed, about 300 000 kilometres per second. That is fast enough to circle the Earth seven times in one second. They differ in one thing only: how long each wave is.</p>',
         '<p>The distance from one crest to the next is the <span class="term" data-def="The distance from one crest of a wave to the next, like the gap between two ocean swells.">wavelength</span>. The number of waves passing each second is the <span class="term" data-def="How many waves pass a point each second, measured in hertz (Hz). One megahertz (MHz) is a million waves a second.">frequency</span>. Short waves come with a high frequency, and long waves with a low one.</p>',
       ].join(''),
     },
@@ -29,15 +29,15 @@ export default {
       body: [
         '<p>A plain, steady wave carries no news. To send sound or data, the transmitter changes the wave in a pattern, and the receiver reads that pattern back. Changing a wave to carry a message is called <span class="term" data-def="Changing a steady wave, its height or its timing, in a pattern that carries a message.">modulation</span>.</p>',
         '<p>In AM radio, the height of the wave rises and falls with the sound. In FM radio, the height stays fixed, and the waves bunch up and spread out with the sound. FM is less bothered by crackle, because electrical noise mostly changes the height of a wave.</p>',
-        '<p>Phones and Wi-Fi send digital data. The wave switches between a few set shapes, and each shape stands for a pattern of 0s and 1s. Higher frequencies can carry more data each second. But they pass less easily through walls and around hills.</p>',
+        '<p>Phones and Wi-Fi send digital data. The wave switches between a few set shapes, and each shape stands for a pattern of 0s and 1s. At higher frequencies there is more room. A sender can use a wider strip of frequencies there, and so send more data each second. But these waves pass less easily through walls and around hills.</p>',
       ].join(''),
     },
     {
       title: 'Is this radiation dangerous?',
       body: [
         '<p>The word radiation sounds scary, but it covers all of these waves, including the light from a lamp. What matters is whether the radiation is <span class="term" data-def="Able to knock electrons off atoms, which can break molecules such as DNA.">ionising</span>.</p>',
-        '<p>Radio waves, microwaves, infrared and visible light are not ionising. Radio waves and microwaves cannot break molecules apart. Infrared and visible light can split only a few loosely bound ones, such as ozone. But all these waves can warm things if they are strong, which is how a microwave oven heats food. Phone and Wi-Fi signals are far weaker than an oven.</p>',
-        '<p>Ultraviolet, X-rays and gamma rays have much shorter waves, and each bit of them carries more energy. X-rays and gamma rays are ionising, and so is the highest-frequency ultraviolet. Even the gentler ultraviolet in sunlight can damage skin cells. That damage is what sunburn is.</p>',
+        '<p>Radio waves, microwaves, infrared and visible light are not ionising. Radio waves and microwaves cannot break molecules apart, because their energy comes in packets that are far too small. Infrared and visible light can split only a few loosely bound ones, such as ozone. But all these waves can warm things if they are strong, which is how a microwave oven heats food. Phone and Wi-Fi signals are far weaker than an oven.</p>',
+        '<p>Ultraviolet, X-rays and gamma rays have much shorter waves, and each of their packets carries more energy. X-rays and gamma rays are ionising, and so is the highest-frequency ultraviolet. Even the gentler ultraviolet in sunlight, which is not ionising, can damage skin cells. That damage is what sunburn is.</p>',
       ].join(''),
     },
     {
@@ -59,7 +59,7 @@ export default {
       body: [
         '<p>In “Wi-Fi at home” the waves are drawn about eight times too long, and their height shows the signal on a compressed scale, or you would see nothing behind the first wall. The lab follows the straight line from the router and the way round through the doorways. In a real room the waves also bounce off walls, floor and furniture, so the signal changes from one hand’s width to the next. The loss in each wall comes from an international table for typical materials; your own wall may differ a lot.</p>',
         '<p>The pattern of hot spots in “Microwave oven” is a simplified one. In a real oven it depends on the shape of the oven and of the food. The meal keeps its water and never boils dry, and it is shown twelve times faster than real time. In “Water molecules” there is far too much room between the molecules, and the field changes billions of times too slowly.</p>',
-        '<p>The edges between the bands of the spectrum are conventions: in nature they blur and overlap. In “Sending a message” the wave is far too slow: a real AM station makes about a thousand waves for each wiggle of a sound, and Wi-Fi millions. Real digital radio changes both the height and the timing of the wave to pack several bits into each shape, and adds checks to fix errors.</p>',
+        '<p>The edges between the bands of the spectrum are conventions: in nature they blur and overlap. In “Sending a message” the wave is far too slow: a real AM station makes about a thousand waves for each wiggle of a sound, and Wi-Fi about ten thousand or more for each of its shapes. Real digital radio changes both the height and the timing of the wave to pack several bits into each shape, and adds checks to fix errors.</p>',
       ].join(''),
     },
   ],
@@ -71,7 +71,7 @@ export default {
   ],
   misconception: {
     wrong: 'Wi-Fi and phone signals are a different kind of thing from light, and all radiation is dangerous.',
-    right: 'They are the same kind of wave as light, with much longer waves. Radio waves are not ionising: they cannot break molecules, and strong ones can only warm things.',
+    right: 'They are the same kind of wave as light, with much longer waves. Their energy comes in packets far too small to break molecules. Strong ones mainly warm things.',
   },
   relation: {
     formula: '<i>c</i> = <i>f</i> × <i>λ</i>',
@@ -109,12 +109,12 @@ export default {
     {
       q: 'A friend worries that Wi-Fi breaks the DNA in our cells, the way X-rays can. What is the best reply?',
       options: [
-        'Wi-Fi is not ionising, so it cannot break molecules',
+        'Wi-Fi energy comes in packets far too small to break DNA',
         'Wi-Fi is safe only because walls block most of it',
         'Wi-Fi is not a wave at all, so it is harmless',
       ],
       answer: 0,
-      why: 'Wi-Fi is the same kind of wave as light, with much longer waves. It is not ionising: it cannot knock electrons off atoms, so it cannot break DNA the way X-rays can.',
+      why: 'To break a molecule, a single packet of energy must be big enough. The packets of X-rays are, and even those of the ultraviolet in sunlight. A packet of Wi-Fi carries more than a hundred thousand times too little.',
     },
     {
       q: 'Why does FM radio usually sound cleaner than AM radio during a thunderstorm?',

@@ -69,8 +69,8 @@ export default {
     'Earphones are loudspeakers with a coil thinner than a pencil.',
   ],
   misconception: {
-    wrong: 'High-voltage lines carry very large currents.',
-    right: 'The voltage is high so that the current can be small. For the same power, forty times the voltage needs only a fortieth of the current.',
+    wrong: 'The higher the voltage of a power line, the larger the current in it.',
+    right: 'For the same power it is the other way round: forty times the voltage needs only a fortieth of the current. The largest lines still carry more than a thousand amperes, because they feed whole cities.',
   },
   relation: {
     formula: '<i>F</i> = <i>B</i> · <i>I</i> · <i>L</i> &nbsp; and &nbsp; <i>U</i><sub>2</sub> / <i>U</i><sub>1</sub> = <i>N</i><sub>2</sub> / <i>N</i><sub>1</sub>',

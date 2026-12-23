@@ -12,14 +12,14 @@ export default {
       title: 'A year instead of billions',
       body: [
         '<p>4.57 billion is too large a number to feel anything. So squeeze the whole history of the Earth into one calendar year. Then one day stands for 12.5 million years, and one second for 145 years.</p>',
-        '<p>The Earth forms on 1 January. At the end of March there are traces of <span class="term" data-def="Living things so small that you need a microscope to see them, such as bacteria.">microbes</span>. They have the planet to themselves for more than seven months. Oxygen collects in the air in late June. Animals with shells and legs appear on 18 November, dinosaurs on 13 December. On 26 December their time is over.</p>',
+        '<p>The Earth forms on 1 January. At the end of March there are traces of <span class="term" data-def="Living things so small that you need a microscope to see them, such as bacteria.">microbes</span>. They have the planet almost to themselves for more than seven months. Oxygen collects in the air in late June. Animals with shells and legs appear on 18 November, dinosaurs on 13 December. On 26 December their time is over.</p>',
         '<p>People like us arrive at 23:25 on New Year’s Eve. The pyramids are built half a minute before midnight. A human life lasts about half a second.</p>',
       ].join(''),
     },
     {
       title: 'Layers: what came first',
       body: [
-        '<p>In quarries and cliffs you can see that rock lies in layers. Mud, sand and shells sank to the ground and were pressed into stone. The lowest layer settled first, so it is the oldest.</p>',
+        '<p>In quarries and cliffs you can see that rock lies in layers. Mud, sand and shells sank to the ground and were pressed into stone. The lowest layer settled first, so it is the oldest, as long as no later folding has turned the pile over.</p>',
         '<p>Many layers hold <span class="term" data-def="Remains or traces of living things from the distant past, mostly turned to stone.">fossils</span>. Their order is the same everywhere: trilobites below, then fish, then ferns and coal, then dinosaurs, and people only at the very top. With them you can match layers from different continents. But this tells only the order, not the number of years.</p>',
       ].join(''),
     },
@@ -40,7 +40,7 @@ export default {
     {
       title: 'How we found out', deeper: true,
       body: [
-        '<p>In 1788 James Hutton stood at Siccar Point in Scotland, where flat layers rest on older, upright ones. He saw that this needed an immense time, with “no vestige of a beginning”. In the 19th century William Thomson, Lord Kelvin, worked out from the heat of the Earth that it could hardly be older than some tens of millions of years. He did not know about radioactivity, and he thought that the mantle does not move.</p>',
+        '<p>In 1785 James Hutton told scientists in Edinburgh that the Earth must be immensely old. The printed paper of 1788 found “no vestige of a beginning”. In the same year he saw a clear proof at Siccar Point in Scotland, where flat layers rest on older, upright ones. In the 19th century William Thomson, Lord Kelvin, worked out from the heat of the Earth that it could hardly be older than some tens of millions of years. He did not know about radioactivity, and he thought that the mantle does not move.</p>',
         '<p>From 1905 Ernest Rutherford and Bertram Boltwood used radioactive decay as a clock. In 1956 Clair Patterson measured lead in meteorites and found 4.55 billion years, very close to today’s value. To do this he had to build a laboratory without dust. That is how he noticed how much lead from petrol was in the air, and he fought for years to have it banned.</p>',
       ].join(''),
     },
@@ -87,7 +87,7 @@ export default {
   },
   quiz: [
     {
-      q: 'In a cliff you find a trilobite in one layer and an ammonite in the layer above it. What can you say for certain?',
+      q: 'In a cliff with undisturbed layers you find a trilobite in one layer and an ammonite in the layer above it. What can you say for certain?',
       options: [
         'The trilobite lived earlier than the ammonite',
         'Both lived at the same time',

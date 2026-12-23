@@ -7,10 +7,10 @@ export default [
     steps: [
       { title: 'Cold iron, hot iron', text: 'A smith pulls a bar out of the fire. At 700 °C its end glows dark red. The cooler part shines too, but in infrared light that our eyes cannot see. You would feel it as warmth on your face.', view: 'bar', set: { mode: 'glow', thing: 'bar', kelvin: 975, old: false }, hold: 13, memos: [{ at: 'bar', title: 'Dark red', text: 'Around 975 kelvin.' }, { at: 'coals', title: 'Coals', text: 'Hotter, and so more orange.' }] },
       { title: 'Turn up the heat', text: 'Now it warms to 1,400 °C. Red turns to orange and then to yellow. Smiths have judged the heat by this colour for thousands of years. It does not matter what the thing is made of. Iron, stone and clay glow alike.', set: { kelvin: 1670 }, ease: 8, hold: 15, memos: [{ at: 'bar', title: 'Only heat counts', text: 'Not the material.' }] },
-      { title: 'A hill that wanders', text: 'The curve shows how much light of each wavelength is given off. For the wire in a lamp at 2,400 °C, the hill lies in the infrared, and only its edge reaches into the visible colours: much red, less green, little blue.', view: 'wire', set: { thing: 'wire', kelvin: 2700 }, ease: 3, hold: 15, memos: [{ at: 'wire', title: 'Warm white', text: 'Only 7 percent of the energy becomes visible light.' }] },
+      { title: 'A hill that wanders', text: 'The curve shows how much light of each wavelength is given off. For the wire in a lamp at 2,400 °C, the hill lies in the infrared, and only its edge reaches into the visible colours: much red, less green, little blue.', view: 'wire', set: { thing: 'wire', kelvin: 2700 }, ease: 3, hold: 15, memos: [{ at: 'wire', title: 'Warm white', text: 'Only 7 percent of what the wire radiates is visible light.' }] },
       { title: 'What the older laws say', text: 'Taken strictly, the laws known before Planck say that short waves should carry more and more energy, without end. Even a warm oven would blind you with ultraviolet light. That is the dashed curve. It is plainly wrong.', view: 'home', set: { old: true }, ease: 0, hold: 14, memos: [{ at: 'wire', title: 'No such flash', text: 'Real light stops at short waves.' }] },
       { title: 'Planck’s way out', text: 'In 1900 Max Planck found the right curve. He had to assume that light energy is exchanged only in portions, and that the portions of short waves are large. A cool thing can seldom afford a large portion. So blue is missing until it gets very hot.', set: { old: false }, ease: 0, hold: 16, memos: [{ at: 'bar', title: 'Small change only', text: 'A blue portion costs about one and a half times as much as a red one.' }] },
-      { title: 'Reading the stars', text: 'The same rule works in the sky. A star of 3,500 kelvin looks orange, our Sun with 5,772 is white, and one of 11,000 is bluish. So the colour tells us how hot a star is, without a thermometer.', view: 'star', set: { thing: 'star', kelvin: 11000 }, ease: 8, hold: 15, memos: [{ at: 'star', title: 'From orange to blue', text: 'Blue is hotter than red, unlike on water taps.' }] },
+      { title: 'Reading the stars', text: 'The same rule works in the sky. A star of 4,000 kelvin looks orange, our Sun with 5,772 is white, and one of 11,000 is bluish. So the colour tells us how hot a star is, without a thermometer.', view: 'star', set: { thing: 'star', kelvin: 11000 }, ease: 8, hold: 15, memos: [{ at: 'star', title: 'From orange to blue', text: 'Blue is hotter than red, unlike on water taps.' }] },
     ],
     sources: [
       { title: 'University Physics Volume 3, section 6.1: Blackbody Radiation', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-3/pages/6-1-blackbody-radiation' },
@@ -20,7 +20,7 @@ export default [
   },
   {
     slug: 'why-can-you-not-get-sunburn-through-glass',
-    q: 'Why does ultraviolet burn your skin when bright red light cannot?',
+    q: 'Why does ultraviolet light give you sunburn when bright red light cannot?',
     path: ['photons', 'ozone', 'skin'],
     answer: 'Light arrives in portions, and one portion must do the damage alone. A portion of ultraviolet light has enough energy to break or weld bonds in the DNA of your skin cells. A portion of red light has less than half of it. However many arrive, none is strong enough.',
     steps: [

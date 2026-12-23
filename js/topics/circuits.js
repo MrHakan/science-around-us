@@ -18,7 +18,7 @@ export default {
     {
       title: 'Voltage, current and resistance',
       body: [
-        '<p>Three numbers describe what happens in any circuit. <span class="term" data-def="The electrical push from a battery or supply, measured in volts — the energy given to each unit of charge.">Voltage</span>, measured in volts, is the push from the battery or wall supply. An AA battery supplies 1.5 volts, a USB phone charger gives 5 volts, and wall sockets deliver 230 volts in Europe and Turkey or 120 volts in North America.</p>',
+        '<p>Three numbers describe what happens in any circuit. <span class="term" data-def="The electrical push from a battery or supply, measured in volts — the energy given to each unit of charge.">Voltage</span>, measured in volts, is the push from the battery or wall supply. An AA battery supplies 1.5 volts, a USB phone charger gives 5 volts, and wall sockets deliver 230 volts in Europe and Türkiye or 120 volts in North America.</p>',
         '<p><span class="term" data-def="The rate at which electric charge flows past a point in a wire, measured in amperes (amps).">Current</span>, measured in amperes, counts how much charge flows past a point every second. <span class="term" data-def="How strongly a wire or device opposes the flow of electric current, measured in ohms.">Resistance</span>, measured in ohms, is how hard a bulb or wire pushes back against that flow. Double the voltage and the current doubles. Double the resistance and the current drops in half.</p>',
         '<p>Together, voltage and current set the <span class="term" data-def="The rate at which electrical energy turns into light, heat or motion, measured in watts.">power</span> delivered to a device, measured in watts. An LED bulb uses about 5 to 10 watts, while an electric kettle draws about 2 000 to 3 000 watts to boil water fast.</p>',
       ].join(''),
@@ -34,7 +34,7 @@ export default {
     {
       title: 'How we found out', deeper: true,
       body: [
-        '<p>In 1800, Alessandro Volta stacked discs of zinc, copper and brine-soaked cloth to build the first battery, giving scientists a steady electric current for the first time. In 1827, Georg Simon Ohm published careful measurements of wires of different lengths and metals, establishing the simple rule linking voltage, current and resistance.</p>',
+        '<p>In 1800, Alessandro Volta stacked discs of zinc, copper and brine-soaked cloth to build the first battery, giving scientists a steady electric current for the first time. In 1825 and 1826, Georg Simon Ohm published careful measurements of wires of different lengths and metals. They led him to the simple rule linking voltage, current and resistance, which he explained in full in a book of 1827.</p>',
         '<p>Two decades later, Gustav Kirchhoff stated the two conservation rules behind every circuit diagram: total current entering any junction equals the current leaving it, and voltage gains equal voltage drops around every closed loop. Those rules reflect conservation of electric charge and conservation of energy.</p>',
       ].join(''),
     },

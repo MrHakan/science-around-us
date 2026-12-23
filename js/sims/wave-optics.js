@@ -50,7 +50,7 @@ export default {
     rainbow: { title: 'Rainbow', text: 'There is no dye on the disc. Its fine tracks send every colour off at an angle of its own.' },
     pits: { title: 'Tracks', text: 'Rows of tiny pits hold the data. On a CD the rows lie 1.6 thousandths of a millimetre apart.' },
     level: { title: 'Thrown back by the water', text: 'The arrows show how the light swings. After the water, most of it swings level with the surface.' },
-    glass: { title: 'Polarising filter', text: 'Lets through only light that swings along its fine lines, here drawn far too large.' },
+    glass: { title: 'Polarising filter', text: 'The lines stand for its long molecules, drawn far too large. They swallow light that swings along them. Light that swings across them passes.' },
   },
   anchors: ['middle', 'dark', 'source', 'detector', 'fan', 'white', 'seen', 'bounce', 'eye'],
   chart: { height: 150, label: 'Brightness along the screen, angle of each colour, or share of light thrown back by water' },
@@ -213,7 +213,7 @@ function glare(s) {
   // Swings of the light, drawn as double arrows across the ray: level with the water, and upright to that.
   const bars = Array.from({ length: 11 }, () => ({ s: [s.arrow('hot', { r: 0.024 }), s.arrow('hot', { r: 0.024 })], p: [s.arrow('physics', { r: 0.024 }), s.arrow('physics', { r: 0.024 })] })); bars.forEach((b) => [...b.s, ...b.p].forEach((a) => root.add(a)));
   const eye = s.group(s.ball(0.36, 'white', { rough: 0.35 }), s.ball(0.21, 'physics', { at: [0, 0, 0.2] }), s.ball(0.115, 'black', { at: [0, 0, 0.32] })); root.add(eye);
-  const pane = s.group(), spin = s.group(); pane.add(spin, s.ring(0.82, 0.06, 'black')); spin.add(s.disc(0.8, 'night', { rot: [0, 0, 0], opacity: 0.35, side: 'double', cast: false })); for (let i = -6; i <= 6; i++) { const l = 2 * Math.sqrt(0.78 ** 2 - (i * 0.12) ** 2); spin.add(s.box(0.016, l, 0.016, 'black', { r: 0, at: [i * 0.12, 0, 0], cast: false })); } root.add(pane);
+  const pane = s.group(), spin = s.group(); pane.add(spin, s.ring(0.82, 0.06, 'black')); spin.add(s.disc(0.8, 'night', { rot: [0, 0, 0], opacity: 0.35, side: 'double', cast: false })); for (let i = -6; i <= 6; i++) { const l = 2 * Math.sqrt(0.78 ** 2 - (i * 0.12) ** 2); spin.add(s.box(l, 0.016, 0.016, 'black', { r: 0, at: [0, i * 0.12, 0], cast: false })); } root.add(pane);
   // What the eye sees, painted: fish and stones, with the glare lying over them.
   const W = 400, HH = 300; let paint = null; const seen = s.paint(W, HH, (c) => { paint = c; }), board = s.group(s.box(3.0, 2.3, 0.12, 'darkwood', { r: 0.04 })), pic = s.textured(new THREE.PlaneGeometry(2.76, 2.07), seen, { plain: true }); pic.position.z = 0.066; board.add(pic); board.position.set(-4.75, 3.35, -1.7); board.rotation.y = 0.42; root.add(board, s.box(0.14, 2.3, 0.14, 'darkwood', { at: [-4.78, 1.1, -1.8] }), s.box(1.1, 0.1, 0.6, 'darkwood', { at: [-4.78, 0, -1.8] }));
   const draw = (g) => { const c = paint, q = c.createLinearGradient(0, 0, 0, HH); q.addColorStop(0, '#2f7d95'); q.addColorStop(1, '#1f5a64'); c.globalAlpha = 1; c.fillStyle = q; c.fillRect(0, 0, W, HH); const r = s.rng(6); for (let i = 0; i < 26; i++) { c.fillStyle = ['#8c857b', '#a99c80', '#6f7f74'][i % 3]; c.beginPath(); c.ellipse(r() * W, 190 + r() * 110, 12 + r() * 24, 7 + r() * 11, 0, 0, 7); c.fill(); }

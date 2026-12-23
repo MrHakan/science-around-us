@@ -35,7 +35,7 @@ export default {
     {
       title: 'Light on a leash',
       body: [
-        '<p>Light that travels inside glass and meets the wall at a flat angle cannot get out. All of it is thrown back. This is called <span class="term" data-def="The complete reflection of light at the border of a clear material when it hits the border at a flat angle from inside.">total reflection</span>. It happens in cut diamonds, which sparkle for this reason, and in glass fibres. A fibre leads light round every gentle bend, over thousands of kilometres. Doctors use bundles of them to look into the stomach.</p>',
+        '<p>Light that travels inside glass and meets the wall at a flat angle cannot get out. All of it is thrown back. This is called <span class="term" data-def="The complete reflection of light at the border of a clear material when it hits the border at a flat angle from inside.">total reflection</span>. It happens in cut diamonds, which sparkle for this reason, and in glass fibres. A fibre leads light round every gentle bend. With amplifiers along the way, the signals cross whole oceans. For decades doctors looked into the stomach through bundles of them. Today a tiny camera at the tip of the tube does this, and the fibres bring it light.</p>',
       ].join(''),
     },
     {
@@ -50,7 +50,7 @@ export default {
     {
       title: 'How we found out', deeper: true,
       body: [
-        '<p>Around the year 1000 Ibn al-Haytham in Cairo showed that we see because light enters the eye, and he studied hollow mirrors and glass balls. Glasses for reading appeared in Italy shortly before 1300. In 1608 spectacle makers in the Netherlands put two lenses into a tube. A year later Galileo Galilei pointed such a tube at the sky and saw mountains on the Moon and four moons of Jupiter.</p>',
+        '<p>Around the year 1000 Ibn al-Haytham in Cairo showed that we see because light enters the eye, and he studied hollow mirrors and glass balls. Glasses for reading appeared in Italy shortly before 1300. In 1608 spectacle makers in the Netherlands put two lenses into a tube. From 1609 on Galileo Galilei pointed such a tube at the sky. He saw mountains on the Moon and, in January 1610, four moons of Jupiter.</p>',
         '<p>Isaac Newton built the first working mirror telescope in 1668. Glass fibres were long too cloudy for messages. In 1966 Charles Kao worked out that the fault lay in impurities and not in the glass itself. He received the Nobel Prize in Physics in 2009.</p>',
       ].join(''),
     },
@@ -58,7 +58,7 @@ export default {
       title: 'What the lab leaves out', deeper: true,
       body: [
         '<p>The bench uses the rule for thin lenses. Real lenses also have faults: they bring outer rays and different colours to slightly different points. Good cameras combine many lenses to correct this. The eye is a simple model with one bending surface and a length of 22.3 millimetres; differences in length are drawn three times too large.</p>',
-        '<p>In the cut-open telescope the angles are far too large. The blur in the round picture is drawn three times too strong, because the picture is so much smaller than the view of a real eye. The air above a real telescope also trembles and blurs the view. The glass rod stands for a fibre. In the thinnest fibres light behaves as a wave and fills the whole core, so that single zigzag rays no longer describe it well.</p>',
+        '<p>In the cut-open telescope the angles are far too large. The blur in the round picture is drawn three times too strong, because the picture is so much smaller than the view of a real eye. Differences in brightness are drawn much weaker than they are. The air above a real telescope also trembles and blurs the view. The glass rod stands for a fibre. In the thinnest fibres light behaves as a wave and fills the whole core, so that single zigzag rays no longer describe it well.</p>',
       ].join(''),
     },
   ],
@@ -77,7 +77,7 @@ export default {
     meaning: 'f is the focal length of the lens, o the distance of the thing from the lens and i the distance of its image. The image is i divided by o times as large as the thing.',
   },
   tryThis: [
-    'Move the “Distance of the figure” from 50 down to 14 centimetres. The image runs away from the lens and grows.',
+    'Move the “Distance of the figure” from 50 down to 16 centimetres. The image runs away from the lens and grows.',
     'Go on to 8 centimetres. The image jumps to the other side, large and upright: you have a magnifying glass.',
     'Choose “Hollow mirror”. The same rule holds, but the light stays on one side.',
     'Choose “Eye and glasses” and change the “Strength of the glasses” until the picture is sharp. Then press “Find the right glasses” to check.',

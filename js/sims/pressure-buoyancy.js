@@ -31,7 +31,7 @@ export default {
     ballast: { label: 'Water in the ballast tanks', min: 0, max: 100, step: 1, value: 0, unit: '%', when: (p) => p.mode === 'sub' },
   },
   actions: { cork: 'Cork', oak: 'Oak', ice: 'Ice', steel: 'Steel', equalise: 'Swallow (open the tube)', reset: 'Reset' },
-  readouts: { a: 'Average density', b: 'Under water', c: 'Weight', d: 'Buoyancy', e: 'Pressure at the base' },
+  readouts: { a: 'Average density or depth', b: 'Under water', c: 'Weight or air pressure', d: 'Buoyancy or eardrum', e: 'Pressure or movement' },
   notes: {
     block: { title: 'Weight', text: 'Gravity pulls on all of its mass. Drag the block under water and let go to feel the difference.' },
     under: { title: 'The push from below', text: 'Water pushes on every side, but hardest on the bottom, because the bottom is deepest.' },
@@ -132,7 +132,7 @@ function tank(s) {
         a.set(from, to); if (!p.push) a.visible = false;
       });
       if ((clock += dt) < 0.1) return; clock = 0;
-      s.read('a', `${fmt(m / (A * 2 * h), 0)} kg/m³ (water: ${rho})`); s.read('b', `${fmt(sub * 100, 0)} %`); s.read('c', `${fmt(W1 / 1000, 1)} kN`); s.read('d', `${fmt(B / 1000, 1)} kN`); s.read('e', `${fmt((rho * G * Math.max(0, h - y)) / 1000, 1)} kPa more than the air`);
+      s.read('a', `${fmt(m / (A * 2 * h), 0)} kg/m³ (water: ${rho})`); s.read('b', `${fmt(sub * 100, 0)} %`); s.read('c', `${fmt(W1 / 1000, 1)} kN`); s.read('d', `${fmt(B / 1000, 1)} kN`); s.read('e', `${fmt((rho * G * Math.max(0, h - y)) / 1000, 1)} kPa at the base, on top of the air`);
     },
   };
 }
@@ -306,7 +306,7 @@ function ear(s) {
       diver.position.set(X - 0.1, -0.33 - p.depth * 0.34 + still * 0.32, 0.1); diver.rotation.z = -0.5 * under; diver.kick(t);
       col.set((x) => 0.03 * Math.sin(x * 4 + t * 2));
       if ((clock += dt) < 0.1) return; clock = 0;
-      s.read('a', `${fmt(p.depth, 1)} m deep`); s.read('b', `Water outside: ${fmt(101 + p.depth * 10, 0)} kPa`); s.read('c', `Air inside: ${fmt(101 + inside * 10, 0)} kPa`); s.read('d', gap < 0.3 ? 'Eardrum relaxed' : gap < 1.5 ? 'You feel fullness' : 'It hurts: stop and equalise'); s.read('e', `Push on the drum: ${fmt(gap * 10 * 0.055, 1)} N`);
+      s.read('a', `${fmt(p.depth, 1)} m deep`); s.read('b', `${fmt(101 + p.depth * 10, 0)} kPa outside the drum`); s.read('c', `${fmt(101 + inside * 10, 0)} kPa inside the ear`); s.read('d', gap < 0.3 ? 'Eardrum relaxed' : gap < 1.5 ? 'You feel fullness' : 'It hurts: stop and equalise'); s.read('e', `${fmt(gap * 10 * 0.055, 1)} N more on the drum from outside`);
     },
   };
 }

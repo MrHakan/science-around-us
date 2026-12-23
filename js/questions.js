@@ -121,7 +121,7 @@ export const QUESTIONS = [
   {"slug":"why-do-led-lamps-stay-cool","q":"Why does an LED use so much less power than an old bulb?","sim":"semiconductors","field":"physics","path":["semiconductors","quantum","home-electricity"]},
   {"slug":"how-does-a-chip-count","q":"How can a slice of silicon do sums?","sim":"semiconductors","field":"physics","path":["semiconductors","circuits"]},
   {"slug":"why-does-hot-metal-glow-red-then-white","q":"Why does hot metal glow red, then yellow, then white?","sim":"photons","field":"physics","path":["photons","heat","star-distances"]},
-  {"slug":"why-can-you-not-get-sunburn-through-glass","q":"Why does ultraviolet burn your skin when bright red light cannot?","sim":"photons","field":"physics","path":["photons","ozone","skin"]},
+  {"slug":"why-can-you-not-get-sunburn-through-glass","q":"Why does ultraviolet light give you sunburn when bright red light cannot?","sim":"photons","field":"physics","path":["photons","ozone","skin"]},
   {"slug":"how-does-a-camera-catch-light","q":"How does a phone camera catch light?","sim":"photons","field":"physics","path":["photons","semiconductors","vision"]},
   {"slug":"how-do-we-know-what-the-sun-is-made-of","q":"How do we know what the Sun is made of?","sim":"spectra","field":"physics","path":["spectra","stars","atomic-structure"]},
   {"slug":"how-do-fireworks-get-their-colours","q":"How do fireworks get their colours?","sim":"spectra","field":"physics","path":["spectra","atomic-structure","reaction-energy"]},

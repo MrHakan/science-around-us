@@ -97,7 +97,7 @@ export default {
       why: 'Same kind and same colour means the same true light. Brightness falls with the square of the distance, and ten times ten is a hundred.',
     },
     {
-      q: 'A star is reddish and yet one of the brightest of all stars. What must it be like?',
+      q: 'A star is reddish and yet gives off more light than almost any other star. What must it be like?',
       options: [
         'Very large',
         'Very hot',

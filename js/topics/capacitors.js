@@ -50,14 +50,14 @@ export default {
     {
       title: 'How we found out', deeper: true,
       body: [
-        '<p>In 1745 and 1746 Ewald von Kleist in Pomerania and Pieter van Musschenbroek in Leiden each found that a jar of water with a wire in it could store the charge of a friction machine. Musschenbroek touched it and wrote that he would not do it again for the whole kingdom of France. The jar and the hand around it were the two plates, and the glass was the gap.</p>',
+        '<p>In 1745 and 1746 Ewald von Kleist in Pomerania and Pieter van Musschenbroek in Leiden each found that a jar of water with a wire in it could store the charge of a friction machine. Musschenbroek touched it and wrote that he would not do it again for the whole kingdom of France. The water in the jar and the hand around it were the two plates, and the glass was the gap.</p>',
         '<p>In 1947 the surgeon Claude Beck in Cleveland restored a fibrillating human heart with electric shocks for the first time. The early devices used current from the mains. Capacitors came in the 1950s and 1960s and made them safer and small enough to carry.</p>',
       ].join(''),
     },
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>The gap between the two plates is drawn about thirty times too wide, or you would not see into it. One dot stands for about three billion missing or extra electrons. Near the rim of real plates the field bulges outwards.</p>',
+        '<p>The gap between the two plates is drawn about thirty times too wide, or you would not see into it. One dot stands for about three billion missing or extra electrons, and at most 170 dots are drawn on a plate. Near the rim of real plates the field bulges outwards.</p>',
         '<p>The layers of the touchscreen are pulled far apart. In a phone the see-through strips are far thinner than a sheet of paper, and the cover glass is only a little over half a millimetre thick. The finger model uses a smooth curve that imitates measured signals. The heart is a simple model: a closed sheet of cells that can be active, tired or ready. A real heart has thick walls, fibres and an electrical wiring of its own, and modern devices send a pulse that changes its direction halfway.</p>',
       ].join(''),
     },
@@ -78,7 +78,7 @@ export default {
   },
   tryThis: [
     'Slide the “Distance between the plates” from 5 down to 1 millimetre. More and more charges gather on the plates.',
-    'Under “Between the plates” choose glass. The charge jumps to six times the value for air, although the voltage stays the same.',
+    'Go back to 2 millimetres and choose glass under “Between the plates”. The charge jumps to six times the value for air, although the voltage stays the same.',
     'Switch off “Supply connected” and pull the plates apart. The number of charges stays, but the voltmeter climbs.',
     'Choose “Charge and empty”, press “Charge”, wait, then press “Empty it through the lamp”. Follow the curve and try another “Resistor”.',
     'Choose “Touchscreen” and lift the “Finger above the glass” by a few millimetres. The bright patch on the board fades quickly.',

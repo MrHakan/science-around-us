@@ -27,7 +27,8 @@ export default {
       title: 'The wobble',
       body: [
         '<p>A star pulls on its planet, and the planet pulls back just as hard. The star is much heavier, so it moves only a little, but it moves: both circle around their common centre. The Sun does this as well, at 12 metres per second, because of Jupiter.</p>',
-        '<p>When the star comes towards us, its light waves arrive a bit closer together and look bluer. When it moves away, they look redder. This is the <span class="term" data-def="Waves arrive squeezed together when their source comes nearer, and stretched when it moves away.">Doppler effect</span>, which you know from the siren of an ambulance. The size of the shift tells how heavy the planet is.</p>',
+        '<p>When the star comes towards us, its light waves arrive a bit closer together and look bluer. When it moves away, they look redder. This is the <span class="term" data-def="Waves arrive squeezed together when their source comes nearer, and stretched when it moves away.">Doppler effect</span>, which you know from the siren of an ambulance. The size of the shift tells how heavy the planet is at least.</p>',
+        '<p>At least, because the shift shows only movement towards us or away from us. If the planet also passes in front of its star, we know that we see the orbit from the side. Then we know its true mass.</p>',
       ].join(''),
     },
     {
@@ -40,15 +41,15 @@ export default {
     {
       title: 'How we found out', deeper: true,
       body: [
-        '<p>In 1992 Aleksander Wolszczan and Dale Frail found the first planets outside the Solar System, around a dead star that sends out regular radio pulses. In 1995 Michel Mayor and Didier Queloz discovered 51 Pegasi b from the wobble of a star like the Sun. It is a giant with a year of four days, and nobody had expected such a thing. They received the Nobel Prize in 2019.</p>',
-        '<p>The first transit was seen in 1999. From 2009 to 2018 the space telescope Kepler watched more than 150,000 stars at once and found over 2,600 planets. The Webb telescope has measured water vapour, carbon dioxide and methane in the air of large, hot planets. For small, rocky ones this is only beginning.</p>',
+        '<p>In 1992 Aleksander Wolszczan and Dale Frail found the first planets outside the Solar System, around a dead star that sends out regular radio pulses. In 1995 Michel Mayor and Didier Queloz discovered 51 Pegasi b from the wobble of a star like the Sun. It is a giant with a year of four days, and hardly anybody had expected such a thing. They received the Nobel Prize in 2019.</p>',
+        '<p>The first transit was seen in 1999. From 2009 the space telescope Kepler watched more than 150,000 stars at once for four years, then other parts of the sky until 2018. It found over 2,600 planets. The Webb telescope has measured water vapour, carbon dioxide and methane in the air of large, hot planets. For small, rocky ones this is only beginning.</p>',
       ].join(''),
     },
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>In “A tiny shadow” planet and star have their true proportions, and the curve is calculated from the area that is hidden, with a star that is darker at its rim. The orbit is drawn far too small, and time is stretched while the planet is in front of the star. The scattered dots stand for the noise of a very good space telescope. Real stars also have spots and flicker by themselves.</p>',
-        '<p>In “A star that wobbles” speeds and times are right for a star as heavy as the Sun and an orbit seen from the side. The movement of the star and the shift of the lines are drawn many thousands of times too large.</p>',
+        '<p>In “A tiny shadow” planet and star have their true proportions, and the curve is calculated from the light that is hidden. A star is brighter in the middle than at its rim, so the deepest point of a dip is about a fifth deeper than the areas alone would give. The orbit is drawn far too small, and time is stretched while the planet is in front of the star. The scattered dots stand for the noise of a very good space telescope. Real stars also have spots and flicker by themselves.</p>',
+        '<p>In “A star that wobbles” speeds and times are right for a star as heavy as the Sun and an orbit seen from the side. For the three planets on the buttons, the shift of the lines is drawn a hundred thousand times too large or more. Compared with the star itself, its circle is right for “Like Jupiter”, about 30 times too wide for “51 Pegasi b” and about 120 times for “Like the Earth”.</p>',
         '<p>The edges of the zone come from climate models for a planet like the Earth. Whether a real planet has seas also depends on its size, its air and its history. In “Air in the starlight” the air is much too thick, five rays stand for thousands of colours, and the strength of the bands is only roughly right.</p>',
       ].join(''),
     },
@@ -57,7 +58,7 @@ export default {
     'A moth that flies across a street lamp makes it flicker for a moment, even if you cannot see the moth itself.',
     'When an ambulance drives past, its siren drops in pitch. Astronomers use the same effect with light.',
     'When you swing a child round by the hands, you lean back and turn in a small circle yourself.',
-    'In November 2019 anyone with a safe solar telescope could watch a transit at home: Mercury crossed the Sun as a tiny black dot.',
+    'In November 2019 people in Europe, Africa and the Americas could watch a transit with a safe solar telescope: Mercury crossed the Sun as a tiny black dot.',
   ],
   misconception: {
     wrong: 'Astronomers have photographs of most planets of other stars.',

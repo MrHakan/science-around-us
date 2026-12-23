@@ -20,7 +20,7 @@ export default {
       body: [
         '<p>When uranium-235 catches a neutron, it breaks apart. This is called <span class="term" data-def="The splitting of a heavy nucleus into two smaller ones.">fission</span>. Two or three new neutrons fly out. If each of them split another nucleus, the number would double and double again. This is a <span class="term" data-def="A process in which each step sets off the next ones, here neutrons that free more neutrons.">chain reaction</span>.</p>',
         '<p>A reactor needs exactly one of them to go on and split a nucleus. The rest must be lost. If it is more than one, the power rises. If it is less, the chain dies out. Control rods keep the balance: they swallow neutrons and can be moved in and out.</p>',
-        '<p>New neutrons are too fast to be caught easily. Between the fuel rods there is water. Neutrons bump into it and slow down. If the water boils away, the chain stops by itself.</p>',
+        '<p>New neutrons are too fast to be caught easily. Between the fuel rods there is water. Neutrons bump into it and slow down. If the water boils away, the chain stops by itself. The reactor in Chernobyl was of another type. There graphite slowed the neutrons, and when the water boiled, the power shot up.</p>',
       ].join(''),
     },
     {
@@ -62,7 +62,7 @@ export default {
   ],
   misconception: {
     wrong: 'A nuclear power plant can explode like an atomic bomb.',
-    right: 'Its fuel holds far too little uranium-235 for that. The real danger is heat that cannot be carried away: then the fuel melts and radioactive material can escape.',
+    right: 'Its fuel holds far too little uranium-235 for that. But if its heat cannot be carried away, the fuel melts, as in Fukushima. In Chernobyl a sudden surge of power burst the reactor. Both times radioactive material escaped.',
   },
   relation: {
     formula: '<i>E</i> = Δ<i>m</i> · <i>c</i><sup>2</sup>',

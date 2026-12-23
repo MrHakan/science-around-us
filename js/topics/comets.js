@@ -34,7 +34,7 @@ export default {
       title: 'The day that changed everything',
       body: [
         '<p>Sixty-six million years ago an asteroid about 12 kilometres wide hit what is now the coast of Mexico. It dug a hole about thirty kilometres deep in less than a minute. But what killed most animals was not the blast. Dust, soot and sulphur stayed in the air and shut out the sunlight around the whole Earth.</p>',
-        '<p>Plants need light. Without plants, plant eaters starve, and then the hunters. About three quarters of all species disappeared, among them all large dinosaurs. The small feathered ones survived. We call them birds.</p>',
+        '<p>Plants need light. Without plants, plant eaters starve, and then the hunters. About three quarters of all species disappeared, among them nearly all dinosaurs, large and small. Only one branch of the small feathered ones survived. We call them birds.</p>',
         '<p>Impacts of this size happen about once in a hundred million years. Astronomers know nearly all asteroids that are large enough to do this, and none of them is on the way to us.</p>',
       ].join(''),
     },

@@ -20,7 +20,8 @@ export default {
       body: [
         '<p>To move from a higher step to a lower one, an electron makes a sudden jump. It releases the exact energy difference as one tiny packet of light called a <span class="term" data-def="A single packet of light energy whose energy sets its wavelength and colour.">photon</span>.</p>',
         '<p>The size of the energy drop sets the photon’s wavelength and colour. Big drops make short-wavelength blue or invisible ultraviolet light. Smaller drops make longer-wavelength red or invisible infrared light.</p>',
-        '<p>The process runs backwards as well. An atom can <span class="term" data-def="Take in a passing photon, using its energy to lift an electron to a higher energy level.">absorb</span> a passing photon only if the photon’s energy matches the gap between two of its steps. In hydrogen, jumps down to the second step make four visible colours: red, cyan-blue, blue-violet and violet. Jumps all the way to the bottom step make ultraviolet light, while jumps to the third step make infrared light.</p>',
+        '<p>The process runs backwards as well. An atom can also <span class="term" data-def="Take in a passing photon, using its energy to lift an electron to a higher energy level.">absorb</span> a passing photon. To lift an electron from one step to another, the photon’s energy must match the gap exactly. A photon with far more energy can even knock the electron right out of the atom.</p>',
+        '<p>In hydrogen, jumps down to the second step make four visible colours: red, cyan-blue, blue-violet and violet. Jumps all the way to the bottom step make ultraviolet light, while jumps to the third step make infrared light.</p>',
       ].join(''),
     },
     {
@@ -42,7 +43,7 @@ export default {
       title: 'How we found out', deeper: true,
       body: [
         '<p>In 1868, astronomers Pierre Janssen and Norman Lockyer examined the glowing edge of the Sun, Janssen during a solar eclipse, Lockyer two months later without one. A bright yellow line at 587.6 nm matched no element known on Earth. Lockyer named the mystery element <span class="term" data-def="The second lightest chemical element, first spotted in sunlight before it was ever found on Earth.">helium</span>, after the Greek sun god Helios — twenty-seven years before helium was isolated in a laboratory on Earth.</p>',
-        '<p>In 1885, Swiss schoolteacher Johann Balmer spotted a neat mathematical pattern linking hydrogen’s four visible wavelengths. In 1913, Danish physicist Niels Bohr proposed that electrons occupy quantised energy levels and radiate only when jumping between them, deriving Balmer’s formula from first principles and earning the 1922 Nobel Prize in Physics. A decade later, Erwin Schrödinger and Werner Heisenberg replaced Bohr’s circular orbits with quantum wavefunctions that explained multi-electron atoms as well.</p>',
+        '<p>In 1885, Swiss schoolteacher Johann Balmer spotted a neat mathematical pattern linking hydrogen’s four visible wavelengths. In 1913, Danish physicist Niels Bohr proposed that electrons occupy quantised energy levels and radiate only when jumping between them, deriving Balmer’s formula from first principles and earning the 1922 Nobel Prize in Physics. A decade later, Werner Heisenberg and Erwin Schrödinger replaced Bohr’s circular orbits with quantum mechanics, which works for atoms with many electrons as well. In Schrödinger’s version a wave describes the electron.</p>',
       ].join(''),
     },
     {
@@ -57,7 +58,7 @@ export default {
   ],
   everyday: [
     'Neon shop signs glow red-orange because electricity knocks neon electrons up to higher steps, and they fall back emitting neon’s red-orange lines.',
-    'Yellow sodium street lamps and green-white fluorescent tubes (which start from mercury vapour) owe their colour directly to atomic energy gaps.',
+    'Yellow sodium street lamps owe their colour directly to the energy steps of the atom. In a fluorescent tube, mercury atoms give off mostly ultraviolet light, and a powder on the glass turns it into white light.',
     'Firework colours come from heated metal salts. Sodium atoms glow yellow. Strontium, barium and copper give red, green and blue while they are bound to chlorine.',
     'LEDs in phone screens and household bulbs make electrons drop across a tuned energy gap inside a semiconductor crystal.',
     'Glow-in-the-dark stars store lamp light in electron traps and give it back slowly as the electrons shake free.',
@@ -73,7 +74,7 @@ export default {
   tryThis: [
     'Under “Gas in the tube”, go from “Neon” to “Sodium” to “Mercury” and compare the lines on the screen.',
     'Choose “Energy stairs”. Hydrogen falls from step 3 to step 2 and gives red light. Now lift the electron to step 4, 5 or 6: the light turns blue-green, then violet.',
-    'Let it fall to step 1 instead. The energy of the drop is more than five times bigger, and the light is ultraviolet, which nobody can see.',
+    'Let it fall to step 1 instead. The drop is four to six times bigger, and the light is ultraviolet, which nobody can see.',
     'Choose “Inside a laser” and pull “Power for lifting electrons” down to 5 %. The beam dies. Raise it again and wait.',
     'Choose “Glow star” and press “Lights off”. Then warm the star to 60 °C: it glows brighter, but not for long.',
   ],
@@ -86,7 +87,7 @@ export default {
     ],
     answer: 0,
     check: 'Choose “Sodium” as the gas and look at the lines on the screen. Then switch on “Send white light through cool gas” and compare.',
-    explain: 'The dark line sits exactly where the bright yellow one was. An atom absorbs only photons that match a gap on its own ladder. Yellow light lifts sodium’s electron over the same gap that it falls down when it glows.',
+    explain: 'The dark line sits exactly where the bright yellow one was. From visible light, an atom takes only photons that match a gap on its own ladder. Yellow light lifts sodium’s electron over the same gap that it falls down when it glows.',
   },
   quiz: [
     {
@@ -123,6 +124,7 @@ export default {
   sources: [
     { title: 'OpenStax University Physics Vol. 3, ch. 6 — Photons and Matter Waves', url: 'https://openstax.org/books/university-physics-volume-3/pages/6-introduction' },
     { title: 'OpenStax University Physics Vol. 3, ch. 8 — Atomic Structure', url: 'https://openstax.org/books/university-physics-volume-3/pages/8-introduction' },
+    { title: 'College Physics 2e, section 30.5: Applications of Atomic Excitations and De-Excitations', by: 'OpenStax', url: 'https://openstax.org/books/college-physics-2e/pages/30-5-applications-of-atomic-excitations-and-de-excitations' },
     { title: 'NIST Atomic Spectra Database', url: 'https://physics.nist.gov/PhysRefData/ASD/lines_form.html' },
     { title: 'Helium discovered', by: 'Physics Today', year: 2016, url: 'https://physicstoday.aip.org/news/helium-discovered' },
     { title: 'Nobel Prize in Physics 1922 — Niels Bohr', url: 'https://www.nobelprize.org/prizes/physics/1922/bohr/facts/' },

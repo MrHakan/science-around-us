@@ -1,12 +1,12 @@
 // Silicon and its relatives: the crystal with one foreign atom, a solar cell, two lamps that give the same
 // light, the glowing border inside an LED, a transistor switch, and a small adding machine made of switches.
-// Numbers: gap of silicon 1.12 eV; cell of 16 × 16 cm at 22 %; bulb 13 lm/W with 5 % visible light;
+// Numbers: gap of silicon 1.12 eV; cell of 16 × 16 cm at 21 % (9.7 A × 0.55 V in 1,000 W/m²); bulb 13 lm/W with 5 % visible light;
 // LED 100 lm/W; adder = the common 28-transistor circuit for each column.
 import { fmt, clamp, wavelengthToRGB } from '../kit.js';
 import { bulb, sun, battery, table } from '../sim/props.js';
 
 const LED = { red: { label: 'Red', nm: 630, eV: 1.97 }, green: { label: 'Green', nm: 525, eV: 2.36 }, blue: { label: 'Blue', nm: 450, eV: 2.76 }, white: { label: 'White', nm: 450, eV: 2.76 } };
-const RAYS = { sun: { label: 'Sunlight' }, blue: { label: 'Blue', nm: 450, depth: 0.12 }, red: { label: 'Red', nm: 650, depth: 0.42 }, heat: { label: 'Heat rays', nm: 1400 } };
+const RAYS = { sun: { label: 'Sunlight' }, blue: { label: 'Blue', nm: 450, depth: 0.12 }, red: { label: 'Red', nm: 650, depth: 0.42 }, heat: { label: 'Long heat rays', nm: 1400 } };
 
 export default {
   id: 'semiconductors',
@@ -37,7 +37,7 @@ export default {
   actions: { toggle: 'Flip the switch', more: 'Add one more' },
   readouts: { a: 'Now', b: 'Numbers', c: 'Result' },
   notes: {
-    border: { title: 'The border', text: 'Above it, silicon with a pinch of phosphorus. Below it, silicon with a pinch of boron. Free electrons are pushed up across it, never down.' },
+    border: { title: 'The border', text: 'Above it, silicon with a pinch of phosphorus. Below it, silicon with a pinch of boron. Free electrons from below pass up through it, and few come back.' },
     foreign: { title: 'The odd one out', text: 'Every silicon atom holds on to four neighbours. This place decides whether an electron is left over or missing.' },
     old: { title: 'Glowing wire', text: 'About 2,400 °C hot. Nearly all it sends out is heat that you cannot see.' },
     fall: { title: 'Here electrons fall', text: 'They drop from the upper floor to the lower one. The lost energy leaves as a packet of light.' },
@@ -96,7 +96,7 @@ function cell(s) {
   const good = () => (p.ray === 'heat' ? 0 : p.light / 100);
   return {
     root,
-    refresh(first) { if (first) { P.forEach((o) => { o.on = false; }); E.forEach((o) => { o.on = false; }); for (let i = 0; i < 6 * good(); i++) { const o = E[i]; Object.assign(o, { on: true, eOn: true, hOn: true, age: 1 }); o.e.set(rand.range(-X, X), rand.range(1.2, 2.7), rand.range(-1, 1)); o.h.set(rand.range(-X, X), rand.range(0.9, 2), rand.range(-1, 1)); } } const k = good(), I = 9.7 * k, V = k > 0 ? 0.55 + 0.026 * Math.log(k) : 0; lamp.light(k ** 1.3); star.halo.material.opacity = 0.55 * p.light / 100; s.read('a', k === 0 ? (p.light && p.ray === 'heat' ? 'The heat rays pass straight through' : 'Dark: no current') : `${fmt(I, 1)} amperes flow`); s.read('b', `${fmt(V, 2)} volts from one cell`); s.read('c', `${fmt(I * V, 1)} watts for a cell as big as a hand`); },
+    refresh(first) { if (first) { P.forEach((o) => { o.on = false; }); E.forEach((o) => { o.on = false; }); for (let i = 0; i < 6 * good(); i++) { const o = E[i]; Object.assign(o, { on: true, eOn: true, hOn: true, age: 1 }); o.e.set(rand.range(-X, X), rand.range(1.2, 2.7), rand.range(-1, 1)); o.h.set(rand.range(-X, X), rand.range(0.9, 2), rand.range(-1, 1)); } } const k = good(), I = 9.7 * k, V = k > 0 ? 0.55 + 0.026 * Math.log(k) : 0; lamp.light(k ** 1.3); star.halo.material.opacity = 0.55 * p.light / 100; s.read('a', k === 0 ? (p.light && p.ray === 'heat' ? 'The long heat rays pass straight through' : 'Dark: no current') : `${fmt(I, 1)} amperes flow`); s.read('b', `${fmt(V, 2)} volts from one cell`); s.read('c', `${fmt(I * V, 1)} watts for a cell as big as a hand`); },
     update(dt, t) {
       due += dt * 11 * (p.light / 100); while (due > 1) { due--; newP(); } spark = Math.max(0, spark - dt * 2.5);
       P.forEach((o, i) => { if (!o.on) { pho.hide(i); return; } o.q.addScaledVector(D, dt * 1.5); if (o.q.y < o.stop) { o.on = false; const w = E.find((q) => !q.on); if (w) { Object.assign(w, { on: true, eOn: true, hOn: true, age: 0 }); w.e.copy(o.q); w.h.copy(o.q); w.h.x -= 0.12; if (o.q.z > 0.1 && o.q.y < YB - 0.2 && Math.abs(o.q.x + 0.6) < 1.8 && (!last.eOn || last.age > 2.2)) { last = w; sparkle.position.copy(o.q); spark = 1; } } } else if (o.q.y < -0.1 || (o.stop < 0 && o.q.y < Y0)) o.on = false; if (o.on) pho.at(i, o.q.x, o.q.y, o.q.z); else pho.hide(i); });

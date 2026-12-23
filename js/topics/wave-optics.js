@@ -47,7 +47,7 @@ export default {
     {
       title: 'How we found out', deeper: true,
       body: [
-        '<p>Isaac Newton thought that light was a stream of particles, Christiaan Huygens held it for a wave. In 1803 Thomas Young split a thin sunbeam with a card and saw coloured stripes. In 1818 Augustin Fresnel worked out the wave theory. The judge Siméon Poisson objected: then there would have to be a bright spot in the middle of the shadow of a round disc. François Arago looked, and the spot was there.</p>',
+        '<p>Isaac Newton thought that light was a stream of particles, Christiaan Huygens held it for a wave. In 1803 Thomas Young split a thin sunbeam with a card and saw coloured stripes. In 1818 Augustin Fresnel sent a wave theory of light to a competition in Paris. Siméon Poisson, one of the judges, objected: then there would have to be a bright spot in the middle of the shadow of a round disc. François Arago looked, and the spot was there.</p>',
         '<p>In 1808 Étienne-Louis Malus looked through a crystal at the evening sun in a window of the Luxembourg Palace in Paris and discovered that reflected light is polarised. In 1909 Geoffrey Taylor photographed stripes with light so weak that hardly two photons were on their way at once. The exposure took three months.</p>',
       ].join(''),
     },

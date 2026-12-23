@@ -148,8 +148,9 @@ function oven(s) {
   const cut = (c) => c.x > 0 && c.z > 0; cells.forEach((c, i) => { if (cut(c)) meal.hide(i); else meal.at(i, c.x, c.y, c.z); }); meal.done();
   const wave = s.surface(46, 42, W - 0.2, D - 0.2, 'warn', { paint: true, opacity: 0.6, cast: false }); root.add(wave); wave.material.depthWrite = false; wave.position.y = 2.6;
   // Standing wave across the floor of the oven: strong and weak places half a wave apart. A second, slanted pattern makes it uneven.
+  // The axis of the plate lies in a weak place (shifted by 0.6), so the middle of the meal stays cold.
   const pale = s.tone('bone'), rosy = s.tone('hot');
-  const amp = (x, z) => 0.78 * Math.cos(K * x) * Math.cos(K * z) + 0.32 * Math.cos(K * 0.62 * x + 0.8) * Math.cos(K * 1.27 * z);
+  const amp = (x, z) => 0.78 * Math.cos(K * (x + 0.6)) * Math.cos(K * z) + 0.32 * Math.cos(K * 0.62 * (x + 0.6) + 0.8) * Math.cos(K * 1.27 * z);
   const cold = s.tone('blue'), mild = s.tone('yellow'), hot = s.tone('red'), c1 = new THREE.Color(), at = (n) => new THREE.Vector3(cells[n].x, cells[n].y + 0.1, cells[n].z).applyMatrix4(dish.matrixWorld);
   const shade = (T) => (T < 50 ? c1.copy(cold).lerp(mild, clamp((T - 5) / 45, 0, 1)) : c1.copy(mild).lerp(hot, clamp((T - 50) / 40, 0, 1)));
   let angle = 0, clock = 0, tick = 0, max = 0, min = 0; const mean = cells.reduce((v, c) => v + Math.exp(-c.edge / 1.5), 0) / cells.length;
@@ -235,7 +236,7 @@ function size(s) {
       f = 10 ** p.freq; l = C / f; pick = things.reduce((a, b) => (cost(b) < cost(a) ? b : a));
       for (const o of things) { const k = (o.len / l) * L; o.g.visible = o === pick; o.g.scale.setScalar(clamp(k, 0.02, 40)); } pick.g.position.x = 0; lab.set(pick.name);
       const nm = l * 1e9; if (nm > 400 && nm < 700) tone.setRGB(...wavelengthToRGB(nm).match(/[\d.]+/g).slice(0, 3).map((v) => v / 255), THREE.SRGBColorSpace); else tone.copy(s.tone('accent')); line.bodies.mesh.material.color.copy(tone);
-      amp = 0.7; const eV = 4.1357e-15 * f; s.read('a', `${name()}: ${hertz(f)}`); s.read('b', `${metres(l)} from crest to crest`); s.read('c', eV > 10 ? 'Ionising: can break molecules' : 'Not ionising');
+      amp = 0.7; const eV = 4.1357e-15 * f; s.read('a', `${name()}: ${hertz(f)}`); s.read('b', `${metres(l)} from crest to crest`); s.read('c', eV > 10 ? 'Ionising: can break molecules' : f >= 7.5e14 ? 'Not ionising, but can harm the skin' : 'Not ionising');
     },
     update(dt, t) { line.set(Array.from({ length: 121 }, (_, i) => { const x = -5 + i / 12; return [x, 1.75 + amp * Math.cos((2 * Math.PI * (x - L / 2)) / L - t * 1.2), 0]; })); },
   };

@@ -5,7 +5,7 @@ export default {
   simple: [
     'We see objects because light from them, or bounced off them, enters our eyes.',
     'Light bounces off mirrors at the same angle it arrives, and bends when it enters water or glass.',
-    'Curved glass lenses use that bending to focus light in eyes, glasses, cameras and magnifying glasses.',
+    'Curved lenses use that bending to focus light: soft, living ones in your eyes, and glass or plastic ones in spectacles, cameras and magnifying glasses.',
   ],
   sections: [
     {
@@ -20,7 +20,7 @@ export default {
       body: [
         '<p>Place a straw in a clear glass of water and it looks snapped at the waterline. A swimming pool also looks shallower than it really is. Both tricks happen because light slows down when it enters water or glass.</p>',
         '<p>When a light ray meets a new material at an angle, one side of the wave slows first and the ray turns. This bending is called <span class="term" data-def="The bending of light as it passes from one transparent material into another at a different speed.">refraction</span>. Water slows light down by a factor of about 1.33, and ordinary glass by about 1.5.</p>',
-        '<p>Now reverse the path: send light from glass or water back toward air. When the ray meets the surface more slanted than a cutoff called the <span class="term" data-def="The largest angle, measured from the perpendicular line, at which light can still leave glass or water into air. Beyond it, all the light bounces back inside.">critical angle</span> — about 42 degrees for glass and about 49 degrees for water — no light escapes at all. Every bit reflects back inside, which is how glass optical fibres trap internet signals for thousands of kilometres.</p>',
+        '<p>Now reverse the path: send light from glass or water back toward air. When the ray meets the surface more slanted than a cutoff called the <span class="term" data-def="The largest angle, measured from the perpendicular line, at which light can still leave glass or water into air. Beyond it, all the light bounces back inside.">critical angle</span> — about 42 degrees for glass and about 49 degrees for water — no light escapes at all. Every bit reflects back inside, which is how glass optical fibres guide internet signals. With amplifiers along the way, the signals cross whole oceans.</p>',
       ].join(''),
     },
     {
@@ -72,7 +72,7 @@ export default {
     'Under “In the glass”, go from “Nothing” to “Water” to “Cooking oil”. The blue straw, the one you see, rises higher each time.',
     'Choose “Bending”, then “Glass → air”, and pull “Slant of the beam” past 42°. The beam below disappears: all the light is reflected.',
     'Choose “Raindrop” and slide “Where the light hits the drop”. The angle grows to about 42° and then shrinks again. Then switch on “Many rays”.',
-    'Choose “Rainbow” and raise the Sun. The bow sinks, and past 42° only a stump of it is left.',
+    'Choose “Rainbow” and raise the Sun. The bow sinks, and past 42° it lies below the horizon. Only nearby drops in front of the ground still show a piece of it, as in the spray of a garden hose.',
     'Choose “Lens” and bring the candle closer than 20 cm. The upside-down image disappears, and a large upright one shows up behind the candle.',
   ],
   predict: {

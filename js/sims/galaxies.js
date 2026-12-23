@@ -32,7 +32,7 @@ export default {
     colour: { label: 'Colour by', value: 'star', options: [{ value: 'star', label: 'Star light' }, { value: 'shift', label: 'Doppler shift' }], when: (p) => p.mode === 'one' },
   },
   actions: { restart: 'Start again', sun: 'Find the Sun' },
-  readouts: { a: 'Time', b: 'Speed at the Sun’s distance', c: 'Speed near the rim' },
+  readouts: { a: 'Time', b: 'Speed at the Sun’s distance', c: 'Speed near the rim', d: 'Distance between the two' },
   notes: {
     centre: { title: 'The centre', text: 'Old, reddish stars crowd here, around a black hole of about four million Suns.' },
     rim: { title: 'The rim', text: 'Stars out here should crawl if only the visible matter pulled on them. They do not.' },
@@ -121,14 +121,14 @@ export default {
     const orbit = (dt) => { // the two centres: mutual pull, and friction through the halos that makes them merge
       d.subVectors(b, a);
       const r2 = d.lengthSq() + 0.5, g = (seen(Math.sqrt(r2)) + 0.82 * halo(Math.sqrt(r2))) / r2 * 0.5;
-      const drag = 0.62 * Math.exp(-r2 / 7);
+      const drag = 0.15 * Math.exp(-r2 / 7);
       va.addScaledVector(d, g * dt); vb.addScaledVector(d, -g * dt);
       d.subVectors(vb, va).multiplyScalar(drag * dt);
       va.add(d); vb.sub(d);
       a.addScaledVector(va, dt); b.addScaledVector(vb, dt);
     };
     s.anchor('centre', () => A.value); s.anchor('rim', () => p.mode === 'one' && [3.6, 0, 0.9]); s.anchor('sun', () => p.mode === 'one' && sun);
-    s.anchor('other', () => p.mode === 'two' && B.value); s.anchor('tail', () => p.mode === 'two' && d.copy(a).add(b).multiplyScalar(0.5).add(new THREE.Vector3(-2.6, 0.2, 1.4)));
+    s.anchor('other', () => p.mode === 'two' && B.value); s.anchor('tail', () => p.mode === 'two' && d.copy(a).add(b).multiplyScalar(0.5).add(new THREE.Vector3(-2.8, -0.45, 2.1)));
     return {
       on: {
         mode(v) { glowB.visible = v === 'two'; shift.value = v === 'one' && p.colour === 'shift' ? 1 : 0; start(); s.announce(v === 'two' ? 'Two galaxies approach each other.' : 'One galaxy.'); },
@@ -149,7 +149,9 @@ export default {
         sunA += (h * speed(2.3, true)) / 2.3; sun.position.set(Math.cos(sunA) * 2.3, 0, Math.sin(sunA) * 2.3);
         vMeasured += (speed(3.9, p.dark) - vMeasured) * Math.min(1, dt * 2);
         if ((clock += dt) < 0.2) return; clock = 0;
-        s.read('a', `${fmt(t * 16.6, 0)} million years`); s.read('b', p.mode === 'one' ? `${fmt(speed(2.3, p.dark) * 210, 0)} km/s` : '—'); s.read('c', p.mode === 'one' ? `${fmt(speed(3.9, p.dark) * 210, 0)} km/s` : `${fmt(a.distanceTo(b) * 11.7, 0)} thousand light years apart`);
+        s.read('a', `${fmt(t * 16.6, 0)} million years`); // Without the halo the stars keep the speed they had: say how much the visible matter alone could hold.
+        const pace = (r) => (p.mode !== 'one' ? '—' : `${fmt(speed(r, true) * 210, 0)} km/s${p.dark ? '' : `, but only ${fmt(speed(r, false) * 210, 0)} can be held`}`);
+        s.read('b', pace(2.3)); s.read('c', pace(3.9)); s.read('d', p.mode === 'two' ? `${fmt(a.distanceTo(b) * 11.7, 0)} thousand light years` : '—');
       },
       chart(ctx, w, h, c) {
         const X = (r) => 46 + (r / 5) * (w - 66), Y = (v) => h - 26 - (v / 1.35) * (h - 44);

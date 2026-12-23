@@ -5,7 +5,7 @@ export default {
   simple: [
     'Light always travels at the same top speed in empty space, no matter how fast you or the light source move.',
     'Because everyone measures the same speed of light in empty space, time ticks slower and lengths shrink for anything moving fast past you.',
-    'The effect is tiny at everyday speeds, but GPS satellites must correct for it or phone maps would drift every day.',
+    'The effect is tiny at everyday speeds, but the clocks of GPS satellites must be corrected for it, or they would soon be wrong.',
   ],
   sections: [
     {
@@ -36,20 +36,20 @@ export default {
       title: 'Where it shows up in real life',
       body: [
         '<p>This is not only about imaginary spaceships. Time dilation shows up in nature and in your pocket:</p>',
-        '<ul> <li><strong>Particles from space</strong> — High-energy particles hitting the upper atmosphere create unstable <span class="term" data-def="Tiny, short-lived particles created when high-energy space radiation hits Earth’s upper atmosphere.">muons</span> about 10 to 15 kilometres above the ground. At rest, a muon lasts about 2.2 microseconds — enough time to travel only about 660 metres even near light speed. Yet about 10 000 of them reach every square metre at sea level each minute. On average they move at more than 99.9 percent of light speed. From Earth’s view their internal clocks then run dozens of times slower, giving them time to finish the trip. From the muon’s own view, the atmosphere shrinks to a thin layer.</li> <li><strong>GPS in your phone</strong> — GPS satellites orbit about 20 200 kilometres up at nearly 3.9 kilometres per second. Their speed slows their atomic clocks by about 7 microseconds each day. Meanwhile, weaker gravity up in orbit speeds them up by about 45 microseconds each day — an effect of <span class="term" data-def="Einstein’s theory of gravity, showing that clocks tick slightly faster where gravity is weaker.">general relativity</span>. That leaves a net gain of about 38 microseconds per day. Because light travels 300 metres in a single microsecond, ignoring relativity would make the measured distances wrong by about 11 more kilometres every day.</li> </ul>',
+        '<ul> <li><strong>Particles from space</strong> — High-energy particles hitting the upper atmosphere create unstable <span class="term" data-def="Tiny, short-lived particles created when high-energy space radiation hits Earth’s upper atmosphere.">muons</span> about 10 to 15 kilometres above the ground. At rest, a muon lasts about 2.2 microseconds — enough time to travel only about 660 metres even near light speed. Yet about 10 000 of them reach every square metre at sea level each minute. On average they move at more than 99.9 percent of light speed. From Earth’s view their internal clocks then run dozens of times slower, giving them time to finish the trip. From the muon’s own view, the atmosphere shrinks to a thin layer.</li> <li><strong>GPS in your phone</strong> — GPS satellites orbit about 20 200 kilometres up at nearly 3.9 kilometres per second. Their speed slows their atomic clocks by about 7 microseconds each day. Meanwhile, their height above the Earth speeds them up by about 45 microseconds each day — an effect of <span class="term" data-def="Einstein’s theory of gravity. Among other things it shows that clocks tick slightly faster the higher they are above the Earth.">general relativity</span>. That leaves a net gain of about 38 microseconds per day. Because light travels 300 metres in a single microsecond, ignoring relativity would make the measured distances wrong by about 11 more kilometres every day.</li> </ul>',
       ].join(''),
     },
     {
       title: 'The maths: Lorentz factor and E = mc²', deeper: true,
       body: [
         '<p>In empty space, the speed of light is written <em>c</em> = 299 792 kilometres per second (about 3.00 × 10<sup>8</sup> metres per second). In the light clock, the mirrors sit a height <em>L</em> apart, so a stationary tick takes <em>L</em> / <em>c</em>. When the clock moves sideways at speed <em>v</em>, Pythagoras’s theorem on the diagonal light path gives the slowdown factor, called the <span class="term" data-def="The factor γ = 1 / √(1 − v²/c²) that sets how much moving clocks slow down and moving lengths shrink.">Lorentz factor</span>: <em>γ</em> = 1 / √(1 − <em>v</em><sup>2</sup>/<em>c</em><sup>2</sup>).</p>',
-        '<p>At everyday speeds, <em>γ</em> is indistinguishable from 1; at 87 % of light speed, <em>γ</em> reaches 2. Moving lengths shrink along the motion by the same factor <em>γ</em>. Out of the energy needed to accelerate a massive object came Einstein’s famous equation <em>E</em> = <em>mc</em><sup>2</sup>, linking mass directly to stored energy.</p>',
+        '<p>At everyday speeds, <em>γ</em> is indistinguishable from 1; at 87 % of light speed, <em>γ</em> reaches 2. Moving lengths shrink along the motion by the same factor <em>γ</em>. In 1905 Einstein also asked what happens to a body that sends out light, and found that it must lose a little mass. This led to his famous equation <em>E</em> = <em>mc</em><sup>2</sup>, linking mass directly to stored energy.</p>',
       ].join(''),
     },
     {
       title: 'How we found out', deeper: true,
       body: [
-        '<p>In 1887, Albert Michelson and Edward Morley built a delicate optical interferometer to detect Earth’s motion through light’s supposed medium, and found no difference in light speed in any direction. In 1905, Albert Einstein took that stubborn fact seriously and published special relativity, followed in 1915 by general relativity.</p>',
+        '<p>In 1887, Albert Michelson and Edward Morley built a delicate optical interferometer to detect Earth’s motion through light’s supposed medium, and found no difference in light speed in any direction. In 1905, Albert Einstein published special relativity, which explains why. How much the experiment had helped him is still debated, because he gave different accounts of it himself. General relativity followed in 1915.</p>',
         '<p>In 1940–41, Bruno Rossi and David Hall measured cosmic-ray muon survival at different altitudes on Mount Evans and in Denver, Colorado, confirming time dilation directly. In 1971, Joseph Hafele and Richard Keating flew caesium atomic clocks around the world on commercial jets and matched both special and general relativistic predictions. In 1962, William Bertozzi timed electrons over 8.4 metres and showed that they never overtake light, however hard they are pushed. Today, particle accelerators and satellite navigation test relativity to many decimal places every day.</p>',
       ].join(''),
     },
@@ -57,13 +57,13 @@ export default {
       title: 'What the lab leaves out', deeper: true,
       body: [
         '<p>The two light clocks show special relativity only: steady speed, no gravity, no acceleration. The light in them is slowed down enormously, and no real clock has mirrors as far apart as this. You see where things are at each moment. What an eye would see is different, because light from the far end of a ship arrives later and colours shift.</p>',
-        '<p>The orbits of the satellites are drawn to scale, but not the satellites. They circle more slowly here than the days pass. The pin on the map moves by the full error of the measured distance. In reality all satellite clocks would run fast together, and a phone could cancel part of such a shared error. The satellites’ slightly oval orbits and the turning of the Earth bring in further, smaller corrections.</p>',
+        '<p>The orbits of the satellites are drawn to scale, but not the satellites. They circle more slowly here than the days pass. The pin on the map moves by the full error of one measured distance. In reality all satellite clocks would run fast together, and a phone cancels nearly all of such a shared error. Your place on the map would hardly change, but the time that GPS sends out would be wrong. The satellites’ slightly oval orbits and the turning of the Earth bring in further, smaller corrections.</p>',
         '<p>In the race, light takes 28 billionths of a second for its 8.4 metres. The lab stretches this to more than three seconds. Real electrons fly in bunches of many millions inside an empty tube.</p>',
       ].join(''),
     },
   ],
   everyday: [
-    'Your phone’s map stays accurate to a few metres only because GPS satellite clocks correct for a 38 microsecond per day shift.',
+    'The clocks in GPS satellites are set a tiny bit slow before launch, because up in orbit they would gain 38 microseconds a day.',
     'Cosmic-ray muons pass through your hand right now because time dilation stretches their 2.2 microsecond lifetime.',
     'Gold gets its yellow tint partly because inner electrons in heavy gold atoms move fast enough for relativity to shift the light they absorb.',
     'Hospital PET scanners detect pairs of gamma photons produced when antimatter electrons annihilate via E = mc².',
@@ -116,19 +116,21 @@ export default {
       why: 'On the fast ship every process runs slow, from atomic vibrations to heartbeats and ageing. The traveller really has lived through less time. It is not an illusion: atomic clocks flown on aircraft show the same effect.',
     },
     {
-      q: 'Your phone’s map relies on clocks inside GPS satellites. What would happen if engineers ignored relativity?',
+      q: 'Your phone measures its distance to GPS satellites with the help of their clocks. What would happen if engineers ignored relativity?',
       options: [
-        'Positions would drift by kilometres each day',
+        'The distances would be wrong by kilometres after a day',
         'Nothing, since the effect is far too small',
         'The satellites would slowly fall out of orbit',
       ],
       answer: 0,
-      why: 'The satellite clocks gain about 38 microseconds a day. Light travels 300 metres in one microsecond, so the error would grow by about 11 kilometres every day.',
+      why: 'The satellite clocks gain about 38 microseconds a day, and light travels 11 kilometres in that time. A phone can cancel an error that all satellites share, but the time that GPS sends out would be wrong too.',
     },
   ],
   sources: [
     { title: 'OpenStax University Physics Vol. 3, ch. 5 — Relativity', url: 'https://openstax.org/books/university-physics-volume-3/pages/5-introduction' },
     { title: 'Cosmic Rays (Review of Particle Physics)', by: 'Particle Data Group', year: 2020, url: 'https://pdg.lbl.gov/2020/reviews/rpp2020-rev-cosmic-rays.pdf' },
     { title: 'Richard Pogge (Ohio State) — Real-World Relativity: The GPS Navigation System', url: 'https://www.astronomy.ohio-state.edu/pogge.1/Ast162/Unit5/gps.html' },
+    { title: 'Inside the box: GPS and relativity', by: 'P. Misra, GPS World', year: 2023, url: 'https://www.gpsworld.com/inside-the-box-gps-and-relativity/' },
+    { title: 'On the role of the Michelson-Morley experiment: Einstein in Chicago', by: 'J. van Dongen', year: 2009, url: 'https://arxiv.org/abs/0908.1545' },
   ],
 };

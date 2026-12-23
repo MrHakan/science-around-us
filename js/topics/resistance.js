@@ -51,7 +51,7 @@ export default {
     {
       title: 'How we found out', deeper: true,
       body: [
-        '<p>Georg Simon Ohm, a school teacher in Cologne, measured currents through wires of different lengths and published his law in 1827. At first few people took it seriously. Today the unit of resistance carries his name.</p>',
+        '<p>Georg Simon Ohm, a school teacher in Cologne, measured currents through wires of different lengths and published his law in 1826 and 1827. At first few people took it seriously. Today the unit of resistance carries his name.</p>',
         '<p>In 1911 Heike Kamerlingh Onnes in Leiden cooled mercury with liquid helium and saw its resistance disappear at 4.2 kelvin. For 75 years, superconductors needed such extreme cold. In 1987 a ceramic of yttrium, barium, copper and oxygen turned out to work at 92 kelvin, which cheap liquid nitrogen can reach. How these ceramics manage it is still not fully understood.</p>',
       ].join(''),
     },
@@ -59,7 +59,7 @@ export default {
       title: 'What the lab leaves out', deeper: true,
       body: [
         '<p>The enlarged wires show a few dozen atoms and electrons in place of billions of billions. Real electrons dash about far faster than drawn, and they behave as waves, which is why tidy rows of atoms disturb them so little. The lab also keeps the resistance of a wire constant, although a glowing wire resists somewhat more than a cold one.</p>',
-        '<p>The body is a rough average. Real values differ from person to person, with the place that is touched and with the kind of current. Never test it: no voltage from a socket is safe to touch. The floating magnet follows a simple model with mirror images of its field, and its trembling is shown about eight times slower than it is.</p>',
+        '<p>The body is a rough average. Real values differ from person to person, with the place that is touched and with the kind of current. The limits on the scale are for alternating current, as in a wall socket. The steady current of a battery hardly ever locks the muscles. Never test it: no voltage from a socket is safe to touch. The floating magnet follows a simple model with mirror images of its field, and its trembling is shown about eight times slower than it is.</p>',
       ].join(''),
     },
   ],
@@ -78,7 +78,7 @@ export default {
     meaning: 'Voltage U equals resistance R times current I. A wire resists more the longer it is (L), the thinner it is (small area A) and the higher the resistivity ρ of its metal.',
   },
   tryThis: [
-    'Move “Voltage” from 1 to 2 to 4 volts. The ammeter needle and the red point on the graph climb in equal steps.',
+    'Move “Voltage” from 1 to 2 to 4 volts. Each time the voltage doubles, the ammeter and the red point on the graph show twice the current.',
     'Set the “Voltage” to 6 volts and shorten the “Length of the wire” to 0.2 metres. The wire gets so hot that it glows.',
     'Choose copper as the “Metal”. The line in the graph gets very steep, and the supply soon stops at its limit of 5 amperes.',
     'Choose “Toaster” and press “Push the toaster lever”. Compare the watts of one metre of heating wire with those of one metre of cable.',

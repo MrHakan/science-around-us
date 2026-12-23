@@ -64,7 +64,7 @@ export default {
     },
   ],
   everyday: [
-    'Your shadow at midday is short in June and stretches long across the pavement in December.',
+    'In Europe or North America, your shadow at midday is short in June and stretches long across the pavement in December.',
     'Streetlights switch on around 5 pm in midwinter and stay off past 8 pm in midsummer.',
     'Solar panels on roofs in the northern hemisphere tilt toward the south to face the midday Sun square on.',
     'People in Sydney celebrate New Year in high summer while people in London wrap up for winter.',
@@ -107,7 +107,7 @@ export default {
       why: 'Earth’s axis keeps pointing the same way in space. In December the southern half leans toward the Sun, so it gets a high Sun and long days, while the northern half leans away and has winter.',
     },
     {
-      q: 'At noon your shadow is short in June and long in December. Why does the low winter Sun warm the ground less?',
+      q: 'In London, your shadow at noon is short in June and long in December. Why does the low winter Sun warm the ground less?',
       options: [
         'Its light is spread over a bigger patch of ground',
         'The Sun itself gives out less light in winter',

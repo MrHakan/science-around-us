@@ -164,6 +164,8 @@ What the numbers on these pages rest on, checked in December 2026. Trivial numbe
 | 59 % at one third slower; 10 % more wind, a third more power | calculated: 16/27; 1.33 | ok |
 | Four fifths come back from a pumped lake | [review 2023](https://doi.org/10.3390/en16114516): 70–85 %; model 79 % | ok |
 | 80 % of the theoretical limit | author's choice | model value, said on the page |
+| One home uses 400 W on average | [ODYSSEE](https://www.odyssee-mure.eu/publications/efficiency-by-sector/households/electricity-consumption-dwelling.html): 3.7 MWh a year for a home in the EU, 420 W | ok |
+
 
 ## rocks
 

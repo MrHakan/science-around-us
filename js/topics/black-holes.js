@@ -11,7 +11,7 @@ export default {
     {
       title: 'Too heavy for light',
       body: [
-        '<p>Throw a ball up and it falls back. Throw it at 11 kilometres per second and it leaves the Earth for good. This is the Earth’s <span class="term" data-def="The speed something needs to get away from a body for good, without any further push.">escape speed</span>. A heavier or smaller body needs a higher one. If you squeeze a body more and more, at some point the escape speed reaches the speed of light. Nothing can go faster than that, so nothing gets away any more. You have made a black hole.</p>',
+        '<p>Throw a ball up and it falls back. Throw it at 11 kilometres per second and it leaves the Earth for good. This is the Earth’s <span class="term" data-def="The speed something needs to get away from a body for good, without any further push.">escape speed</span>. A heavier body needs a higher one. So does a body of the same mass that is packed into a smaller ball. If you squeeze a body more and more, at some point the escape speed reaches the speed of light. Nothing can go faster than that, so nothing gets away any more. You have made a black hole.</p>',
         '<p>The limit where this happens is the <span class="term" data-def="The edge of a black hole. Whatever crosses it can never come back, and no light from behind it reaches us.">event horizon</span>, the edge of the black hole. For the mass of the Sun it lies only 3 kilometres from the centre. For the mass of the Earth it is 9 millimetres. The edge is not a surface. There is nothing there that you could touch.</p>',
       ].join(''),
     },
@@ -71,7 +71,7 @@ export default {
     'In “What it looks like”, drag “Gravity bends light” down to 0. The arch over the hole sinks, and a flat disc remains.',
     'Turn the scene with your finger or mouse, until you look at the disc from above and then from its edge.',
     'Choose “Falling in” and press “Let go”. Then set “Mass of the hole” to 4 million Suns and press it again.',
-    'Set “Who is watching” to “A friend far away” and press “Let go”. You turn red and never get through the edge.',
+    'Set “Mass of the hole” to 4 million Suns and “Who is watching” to “A friend far away”, then press “Let go”. You turn red and never get through the edge.',
     'Choose “Taking the picture”, set “Telescopes” to 2 and press “Watch for one night”. Repeat it with 5 and with 7.',
   ],
   predict: {

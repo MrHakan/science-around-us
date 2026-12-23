@@ -12,7 +12,7 @@ export default {
       title: 'Light taken apart',
       body: [
         '<p>A glass prism turns white light into a band of colours. Such a band is called a <span class="term" data-def="Light spread out by colour, from violet to red and beyond.">spectrum</span>. A rainbow is one, painted by raindrops. Colour stands for the length of the light waves: violet waves are short, red ones are almost twice as long.</p>',
-        '<p>Not every light has all colours. The Sun and an old light bulb have, or nearly so. Look at a yellow street lamp or a neon sign through a prism, and you see only a few thin lines with darkness in between. The colours in the lines depend on the gas in the lamp and on nothing else.</p>',
+        '<p>Not every light has all colours. The Sun and an old light bulb have, or nearly so. Look at a neon sign through a prism, and you see only thin lines with darkness in between. Which lines they are depends on the gas in the lamp. If the gas is dense, as in most orange street lamps, the lines blur into broad bands.</p>',
       ].join(''),
     },
     {

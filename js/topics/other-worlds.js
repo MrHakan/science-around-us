@@ -25,7 +25,7 @@ export default {
     {
       title: 'Mars: a river without water',
       body: [
-        '<p>Mars has dry valleys with side valleys, like rivers seen from a plane. In Jezero crater one of them ends in a <span class="term" data-def="Land that a river builds from sand and mud where it flows into a lake or a sea.">delta</span>. A rover drives there today and finds layers of mud and round pebbles. So water ran here for a long time, more than three and a half billion years ago.</p>',
+        '<p>Mars has dry valleys with side valleys, like rivers seen from a plane. In Jezero crater one of them ends in a <span class="term" data-def="Land that a river builds from sand and mud where it flows into a lake or a sea.">delta</span>. A rover landed there in 2021 and found layers of mud and round pebbles. So water ran here for a long time, more than three and a half billion years ago.</p>',
         '<p>Then the air grew thin. Mars is only half as wide as the Earth and pulls weakly, so most of its air escaped into space. How much its lost magnetic shield mattered is still debated. Today there is ice at the poles and in the ground, but no lake could last.</p>',
       ].join(''),
     },

@@ -205,7 +205,7 @@ function ridges(s) {
     refresh() {
       const n0 = p.liquid === 'air' ? 1 : 1.36, l = HUE[p.hue]; pool.visible = p.liquid !== 'air'; lam = l / U; ph = (4 * Math.PI * ((0.6 * CHITIN + 0.4 * n0) * SHELF + (0.15 * CHITIN + 0.85 * n0) * GAP)) / l; const c = new THREE.Color(PAINT[p.hue]); ropes.forEach((r) => r.tint(c)); sum.tint(c);
       let a = 0, b = 0; for (const k of K) { a += Math.cos(k * ph); b += Math.sin(k * ph); } total = Math.hypot(a, b) / K.length; colour = p.hue;
-      s.read('a', `One ${p.hue} wave is ${l} nm long; shelves are ${SHELF + GAP} nm apart`); s.read('b', total > 0.7 ? 'In step: they add up' : total < 0.35 ? 'Out of step: they cancel' : 'Partly in step'); s.read('c', `${fmt(shelves(l, n0) * 100, 0)} % of the ${p.hue} light`);
+      s.read('a', `In air one ${p.hue} wave is ${l} nm long; shelves are ${SHELF + GAP} nm apart`); s.read('b', total > 0.7 ? 'In step: they add up' : total < 0.35 ? 'Out of step: they cancel' : 'Partly in step'); s.read('c', `${fmt(shelves(l, n0) * 100, 0)} % of the ${p.hue} light`);
     },
     update(dt, t) {
       const k0 = (2 * Math.PI) / lam, w = t * 2.4; let m = 0;

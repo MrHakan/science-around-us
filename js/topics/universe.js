@@ -59,7 +59,7 @@ export default {
     },
   ],
   everyday: [
-    'Looking at the Sun shows it as it was about 8 minutes ago; looking at distant galaxies shows them millions or billions of years in the past.',
+    'Sunlight that reaches you now left the Sun about 8 minutes ago; light from distant galaxies shows them millions or billions of years in the past.',
     'Raisins in rising bread dough — or ink dots drawn on a stretched rubber band — obey the same distance-speed rule as expanding space.',
     'A small part of the faint radio noise picked up by sensitive microwave antennas comes from the cosmic microwave background.',
     'Because there is no centre to the expansion, observers in any distant galaxy would see the Milky Way rushing away from them.',

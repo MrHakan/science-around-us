@@ -4,7 +4,7 @@ export default {
   field: 'physics',
   simple: [
     'A wave is a travelling pattern that carries energy and information, while the water or air itself only wobbles in place.',
-    'Every wave has a height, a spacing between crests, and a number of crests passing each second. Its speed is set by the material it travels through.',
+    'Every wave has a height, a spacing between crests, and a number of crests passing each second. Its speed depends on what it travels through.',
     'When two waves overlap, they add up or cancel out — creating ripple patterns, musical beats, and noise-cancelling headphones.',
   ],
   sections: [
@@ -12,7 +12,7 @@ export default {
       title: 'What moves when a wave passes',
       body: [
         '<p>Drop a pebble into a still pond and rings of ripples race toward the bank. Yet a cork floating on the water does not ride the ripple to shore. It bobs up and down in almost the same spot and settles back once the rings pass.</p>',
-        '<p>Every <span class="term" data-def="A travelling disturbance that carries energy and information without carrying the material along with it.">wave</span> works that way, from ocean swells and earthquake tremors to sound and radio signals. The pattern carries energy and information from place to place, while the material itself stays put.</p>',
+        '<p>Every <span class="term" data-def="A travelling disturbance that carries energy and information without carrying the material along with it.">wave</span> in a material works that way, from ocean swells to earthquake tremors and sound. The pattern carries energy and information from place to place, while the material itself stays put.</p>',
       ].join(''),
     },
     {
@@ -20,14 +20,14 @@ export default {
       body: [
         '<p>Four plain numbers describe any regular wave:</p>',
         '<ul> <li><strong><span class="term" data-def="The greatest distance the material moves from its resting spot. Taller ripples and louder sounds have larger amplitudes.">Amplitude</span></strong> — how far the material moves from its resting spot. Taller ripples and louder sounds have larger amplitudes.</li> <li><strong><span class="term" data-def="The distance from one wave crest to the next crest, or one squashed zone to the next.">Wavelength</span></strong> — the distance from one crest to the next crest.</li> <li><strong><span class="term" data-def="How many full wave cycles pass a point each second, measured in hertz.">Frequency</span></strong> — how many full cycles pass a point each second, measured in hertz.</li> <li><strong>Wave speed</strong> — how fast a crest moves forward, set by the material carrying it.</li> </ul>',
-        '<p>Sound in dry air at room temperature travels at about 343 metres per second. Human ears hear frequencies from about 20 hertz up to 20 000 hertz. That corresponds to sound wavelengths from about 17 metres for a deep bass note down to about 1.7 centimetres for a high whistle.</p>',
+        '<p>Sound in dry air at room temperature travels at about 343 metres per second. Human ears hear frequencies from about 20 hertz up to 20 000 hertz. That corresponds to sound wavelengths from about 17 metres for a deep bass note down to about 1.7 centimetres for the highest tones that young ears can hear.</p>',
       ].join(''),
     },
     {
       title: 'Sideways shake or back-and-forth push',
       body: [
-        '<p>Waves shake their material in two main ways. In a <span class="term" data-def="A wave where the material shakes sideways, across the direction the wave is moving.">transverse wave</span>, the material shakes sideways — across the direction the wave travels. Ripples on a taut guitar string and light waves are transverse.</p>',
-        '<p>In a <span class="term" data-def="A wave where the material pushes and pulls back and forth along the same line the wave travels.">longitudinal wave</span>, the material pushes and pulls back and forth along the travel line. That creates moving squashed zones (compressions) and stretched zones (rarefactions). Sound in air is longitudinal: each air molecule jiggles only a tiny distance around its spot while the pressure pulse crosses the room.</p>',
+        '<p>Waves shake their material in two main ways. In a <span class="term" data-def="A wave where the material shakes sideways, across the direction the wave is moving.">transverse wave</span>, the material shakes sideways — across the direction the wave travels. Ripples on a taut guitar string are transverse.</p><p>Light and radio waves are transverse, too. But in them no material shakes. Electric and magnetic fields swing sideways instead, so these waves can also cross empty space.</p>',
+        '<p>In a <span class="term" data-def="A wave where the material pushes and pulls back and forth along the same line the wave travels.">longitudinal wave</span>, the material pushes and pulls back and forth along the travel line. That creates moving squashed zones (compressions) and stretched zones (rarefactions). Sound in air is longitudinal: each small portion of air sways only a tiny distance while the pressure pulse crosses the room.</p>',
       ].join(''),
     },
     {
@@ -68,7 +68,7 @@ export default {
   ],
   misconception: {
     wrong: 'Sound travels across a room because air blown from the speaker flies all the way to your ear.',
-    right: 'Each air molecule wobbles back and forth around its own spot. Only the pressure pattern — the wave — travels across the room.',
+    right: 'Each small portion of air only sways back and forth by a tiny distance. Only the pressure pattern — the wave — travels across the room.',
   },
   relation: {
     formula: '<i>v</i> = <i>f</i><i>λ</i>',

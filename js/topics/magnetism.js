@@ -34,7 +34,8 @@ export default {
       title: 'Earth is a giant magnet',
       body: [
         '<p>A compass needle swings to point north because Earth itself generates a vast magnetic field. Deep underground, swirling currents of molten iron in Earth’s outer core act like a giant natural electromagnet, a process called the <span class="term" data-def="The motion of molten iron in Earth\'s outer core that generates our planet\'s magnetic field.">geodynamo</span>.</p>',
-        '<p>Opposite poles attract, so the north end of your compass needle points toward the Arctic because the magnetic pole up there is actually a magnetic south pole. The magnetic pole in the north wanders by tens of kilometres each year, and over millions of years the whole field has flipped completely many times, leaving magnetic stripes frozen into seafloor rock. High above us, this field deflects much of the stream of charged particles from the Sun and funnels some toward the poles, where they light up the sky as auroras.</p>',
+        '<p>Opposite poles attract, so the north end of your compass needle points toward the Arctic because the magnetic pole up there is actually a magnetic south pole. The magnetic pole in the north wanders by tens of kilometres each year, and over millions of years the whole field has flipped completely many times, leaving magnetic stripes frozen into seafloor rock.</p>',
+        '<p>High above us, this field turns aside most of the stream of charged particles from the Sun. Some of the stream’s energy still gets in. It drives electrons down along the field lines. Where they hit the air, they light up auroras, in a ring around each magnetic pole.</p>',
       ].join(''),
     },
     {
@@ -56,7 +57,7 @@ export default {
   everyday: [
     'A hiking compass aligns with Earth’s magnetic field to show direction even in thick fog.',
     'Scrapyard cranes lift heavy steel cars with huge electromagnets that drop the load the moment the current switches off.',
-    'Doorbell chimes, loudspeakers and electric motors all push coils and magnets against each other to make motion.',
+    'Doorbell chimes, loudspeakers and electric motors all use coils that turn magnetic when a current flows, and so make something move.',
     'Hospital MRI scanners use powerful superconducting electromagnets to image soft tissues inside the body without X-rays.',
   ],
   misconception: {
@@ -122,5 +123,6 @@ export default {
     { title: 'OpenStax University Physics Vol. 2, ch. 12 — Sources of Magnetic Fields', url: 'https://openstax.org/books/university-physics-volume-2/pages/12-introduction' },
     { title: 'British Geological Survey — Earth’s magnetic field', url: 'https://geomag.bgs.ac.uk/education/earthmag.html' },
     { title: 'NOAA NCEI — Wandering of the Geomagnetic Poles', url: 'https://www.ncei.noaa.gov/products/wandering-geomagnetic-poles' },
+    { title: 'NOAA SWPC — Aurora Tutorial', url: 'https://www.swpc.noaa.gov/content/aurora-tutorial' },
   ],
 };
