@@ -32,7 +32,7 @@ export default {
     steer: { label: 'Who steers', value: 'free', options: [{ value: 'free', label: 'Nobody' }, { value: 'rider', label: 'The rider' }, { value: 'lock', label: 'Handlebar locked' }], when: (p) => p.mode === 'bike' },
   },
   actions: { arms: { label: 'Arms in or out', primary: true }, drop: 'Drop the cat', push: 'Push the bicycle sideways' },
-  readouts: { a: 'Turning', b: 'Spin', c: 'What happens' },
+  readouts: { a: { skater: 'Turning', cat: 'Turning', bike: 'Lean' }, b: { skater: 'Spin', cat: 'Spin', bike: 'Steering' }, c: 'What happens' },
   notes: {
     circle: { title: 'The way of the hands', text: 'Far out, the hands travel a long way in every turn. Close in, the way is short.' },
     waist: { title: 'A bendy back', text: 'The front and the back of the cat turn separately, like two halves of a bent straw.' },
@@ -79,7 +79,7 @@ function skater(s) {
       root.updateMatrixWorld(true); hp = [0, 1].map((i) => { const v = hand(i); return [v.x, v.y, v.z]; }); const rad = Math.max(0.2, Math.hypot(hp[0][0], hp[0][2])); ring.position.y = hp[0][1]; ring.scale.set(rad, rad, 1);
       const pulling = r < r0 - 0.01; pulls.forEach((q, i) => { const [x, y, z] = hp[i], F = clamp((w * w * rad) / 60, 0.18, 0.9) * (pulling ? 1.25 : 1); q.visible = rad > 0.45; if (q.visible) q.set([x, y + 0.14, z], [x - (x / rad) * F, y + 0.14, z - (z / rad) * F]); const g = clamp((w * rad) / 7, 0.25, 1); ways[i].set([x, y, z], [x - (z / rad) * g, y, z + (x / rad) * g]); });
       if (!data.length || T - data.at(-1)[0] > 0.05) { data.push([T, w / TAU]); if (data.length > 220) data.shift(); }
-      if ((clock += dt) < 0.1) return; clock = 0; const I = inertia(r / 100, p.weights); s.read('a', `${fmt(w / TAU, 1)} turns per second`); s.read('b', `${fmt(L(), 1)} units, always the same`); s.read('c', pulling ? 'Pulling the arms in takes strength' : r > r0 + 0.01 ? 'The arms go out, the skater slows down' : `Energy of motion ${fmt(0.5 * I * w * w)} joules`);
+      if ((clock += dt) < 0.1) return; clock = 0; const I = inertia(r / 100, p.weights); s.read('a', `${fmt(w / TAU, 1)} turns per second`); s.read('b', `${fmt(L(), 1)} units, always the same`); s.read('c', pulling ? 'Pulling the arms in takes strength' : r > r0 + 0.01 ? 'The arms go out, the skater slows down' : `Energy of motion ${fmt(0.5 * I * w * w)} joules${r < 80 ? `, with wide arms ${fmt((L() * L()) / 2 / inertia(0.85, p.weights))}` : ''}`);
     },
   };
 }
@@ -168,7 +168,7 @@ function bike(s) {
       let i = 0; const SP = 1.6, HX = 5; for (let a = -HX; a < HX; a++) for (let b = -4; b < 4; b++, i++) { const wx = (Math.floor(X / SP) + a + 0.5) * SP, wz = (Math.floor(Z / SP) + b + 0.5) * SP, o = toBike(wx, wz); const r = Math.hypot(o[0], o[2]); dash.turn(i, o[0], 0.008, o[2], r > 6.4 ? 0.001 : 1, new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), head)); } dash.done();
       if (!pts.length || Math.hypot(X - pts.at(-1)[0], Z - pts.at(-1)[1]) > 0.09) { pts.push([X, Z, X + BASE * Math.cos(head), Z + BASE * Math.sin(head)]); if (pts.length > 88) pts.shift(); } if (pts.length > 2) { trackR.set([...pts.map((o) => toBike(o[0], o[1])), [-0.5, 0.015, 0]].slice(-90)); trackF.set([...pts.map((o) => toBike(o[2], o[3])), [-0.5 + K * BASE, 0.015, 0]].slice(-90)); } trackR.show(pts.length > 2); trackF.show(pts.length > 2);
       if (!data.length || T - data.at(-1)[0] > 0.04) { data.push([T, q[0] / DEG, q[1] / DEG]); if (data.length > 220) data.shift(); }
-      if ((clock += dt) < 0.1) return; clock = 0; const side2 = (x) => (Math.abs(x) < 0.3 ? 'straight' : `${fmt(Math.abs(x), 1)}° to the ${x > 0 ? 'right' : 'left'}`); s.read('a', `Lean: ${side2(q[0] / DEG)}`); s.read('b', p.steer === 'lock' ? 'Steering: locked' : `Steering: ${side2(q[1] / DEG)}`); const ok = p.speed > 15.4 && p.speed < 21.7; s.read('c', down ? 'It has fallen over' : p.steer === 'lock' ? 'It cannot steer back under itself' : p.steer === 'rider' ? 'Small turns of the handlebar keep it up' : ok ? 'It steers itself upright' : p.speed <= 15.4 ? 'Too slow to save itself' : 'It drifts slowly into a curve');
+      if ((clock += dt) < 0.1) return; clock = 0; const side2 = (x) => (Math.abs(x) < 0.3 ? 'Straight' : `${fmt(Math.abs(x), 1)}° to the ${x > 0 ? 'right' : 'left'}`); s.read('a', side2(q[0] / DEG)); s.read('b', p.steer === 'lock' ? 'Locked' : side2(q[1] / DEG)); const ok = p.speed > 15.4 && p.speed < 21.7; s.read('c', down ? (Math.abs(q[0]) > 0.6 ? 'It has fallen over' : 'It falls over') : p.steer === 'lock' ? 'It cannot steer back under itself' : p.steer === 'rider' ? 'Small turns of the handlebar keep it up' : ok ? 'It steers itself upright' : p.speed <= 15.4 ? 'Too slow to save itself' : 'It drifts slowly into a curve');
     },
   };
 }

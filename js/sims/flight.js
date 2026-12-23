@@ -5,7 +5,7 @@ import { person, plane as airliner, cloud, tree, sailboat, water } from '../sim/
 
 const RAD = Math.PI / 180;
 // Lift number of the wing by angle (degrees): a straight rise, then the flow breaks away above 15°.
-const liftNumber = (a) => (a <= 15 ? 0.1 * (a + 2) : Math.max(0.75, 1.7 - 0.24 * (a - 15)));
+const liftNumber = (a) => (a <= 15 ? 0.1024 * (a + 2) : Math.max(0.75, 1.7 - 0.24 * (a - 15)));
 const WING = { mass: 65000, area: 122, span: 34, rho: 1.2 }, liftOf = (p) => 0.5 * WING.rho * (p.speed / 3.6) ** 2 * WING.area * liftNumber(p.angle);
 
 export default {
@@ -35,7 +35,7 @@ export default {
     aim: { label: 'Aim to the right', min: -15, max: 15, step: 1, value: 10, unit: '°', when: (p) => p.mode === 'kick' },
   },
   actions: { again: 'Start again' },
-  readouts: { a: 'Now', b: 'Forces', c: 'Air', d: 'In short' },
+  readouts: { a: 'Now', b: 'Forces', c: { plane: 'Air', wing: 'Air', sail: 'Speeds', kick: 'Bend', tunnel: 'Air' }, d: 'In short' },
   notes: {
     wash: { title: 'Air on its way down', text: 'The dots hang still until the wing passes. Then they sink. That is the push that carries the plane.' },
     over: { title: 'Above the wing', text: 'Here the air is fastest and its pressure lowest. It overtakes the air below and does not wait for it.' },
@@ -199,7 +199,7 @@ function kick(s) {
     update(dt) {
       const now = `${p.spin}|${p.kick}|${p.aim}`; if (now !== key) { key = now; shot = shoot(p.spin); dull = shoot(0); t0 = 0; plain.set(dull.P.map(at)); plain.show(p.spin !== 0); } t0 += dt; const T = shot.T * SLOW, u = clamp((t0 - 0.5) / T, 0, 1), n = u * (shot.P.length - 1), i = Math.min(shot.P.length - 2, Math.floor(n)), a = at(shot.P[i]), b = at(shot.P[i + 1]), f = n - i, q = a.map((v, k) => lerp(v, b[k], f)); if (t0 > T + 4.5) t0 = 0;
       ball.position.set(...q); ball.rotation.y += p.spin * dt * 1.6 * (u < 1 ? 1 : 0); const seen = shot.P.slice(0, i + 1).map(at).concat([q]); trail.set(seen); ground.set(seen.map((r) => [r[0], 0.012, r[2]])); const dir = Math.sign(p.spin), len = 0.13 * Math.abs(p.spin); side.set([q[0], q[1], q[2] - dir * 0.18], [q[0], q[1], q[2] - dir * (0.18 + len)]); side.visible = u > 0 && u < 1 && len > 0; striker.pose({ rLeg: [-0.9 * Math.exp(-(((t0 - 0.55) / 0.22) ** 2)), 0, 0], lArm: [-0.5, 0, 0.4], rArm: [0.4, 0, -0.3] });
-      if ((clock += dt) < 0.1) return; clock = 0; const S = Math.min(0.3, (Math.abs(p.spin) * TAU * 0.11) / p.kick), Fm = 0.5 * 1.2 * 0.038 * S * p.kick ** 2; s.read('a', u < 0.02 ? 'Ready …' : u < 1 ? 'The ball is flying (three times slower)' : shot.end); s.read('b', `Push to the side ${fmt(Fm, 1)} N, weight 4.2 N`); s.read('c', `Bend: ${fmt(Math.abs(shot.bend - dull.bend), 1)} m away from the straight line`); s.read('d', p.spin ? `Spin turns the ball to the ${p.spin > 0 ? 'left' : 'right'}` : 'No spin, no bend');
+      if ((clock += dt) < 0.1) return; clock = 0; const S = Math.min(0.3, (Math.abs(p.spin) * TAU * 0.11) / p.kick), Fm = 0.5 * 1.2 * 0.038 * S * p.kick ** 2; s.read('a', u < 0.02 ? 'Ready …' : u < 1 ? 'The ball is flying (three times slower)' : shot.end); s.read('b', `Push to the side ${fmt(Fm, 1)} N, weight 4.2 N`); s.read('c', `${fmt(Math.abs(shot.bend - dull.bend), 1)} m away from the straight line`); s.read('d', p.spin ? `Spin turns the ball to the ${p.spin > 0 ? 'left' : 'right'}` : 'No spin, no bend');
     },
     chart(ctx, w, h, c) {
       if (!shot) return; const { mx, my } = plot(ctx, { x: 58, y: 12, w: w - 76, h: h - 36, xmin: 0, xmax: 26, ymin: -7, ymax: 7, c, xlabel: 'distance (m)', series: [{ data: [[25, -3.66], [25, 3.66]], color: c.ink, width: 4 }, { data: [[9.15, wallZ[0] / U], [9.15, wallZ[3] / U]].map(([a, b]) => [a, -b]), color: c.accent, width: 5 }, { data: dull.P.map((q) => [q[0], -q[2]]), color: c.muted, width: 1.5, dash: [5, 4] }, { data: shot.P.map((q) => [q[0], -q[2]]), color: c.warn, width: 3 }] }); label(ctx, 'left', 52, my(5), { color: c.muted, size: 11, align: 'right' }); label(ctx, 'right', 52, my(-6), { color: c.muted, size: 11, align: 'right' }); label(ctx, 'seen from above', mx(0.4), 24, { color: c.muted, size: 11 }); label(ctx, 'wall', mx(9.6), my(0.2), { color: c.accent, size: 11 });
@@ -220,7 +220,7 @@ function tunnel(s) {
     root, start() { tune(); puffs.fill(); last = p.spin; clock = 1; },
     update(dt, t) {
       if (last !== p.spin) { last = p.spin; tune(); } puffs.update(dt, 1.35); ball.rotation.y += p.spin * dt * 0.35; const k = p.spin / 10; force.set([0, Y + 0.95, 0], [0, Y + 0.95, 2.1 * k]); away.set([1.9, Y + 0.25, -lean * 1.2], [3.6, Y + 0.25, -lean * 3.4]); spinA.forEach(([q, a]) => { const u = (x) => [Math.cos(x) * (R + 0.16), Y + 0.35, Math.sin(x) * (R + 0.16)], g = Math.PI / 2 + a; q.set(u(g), u(g - 0.95 * k)); q.visible = Math.abs(k) > 0.05; });
-      if ((clock += dt) < 0.1) return; clock = 0; s.read('a', !p.spin ? 'No spin: the wake runs straight back' : `The ball turns ${Math.abs(p.spin)} times a second`); s.read('b', p.spin ? 'Air one way, ball the other' : 'No push to the side'); s.read('c', p.spin ? 'Faster on the side that runs with the air' : 'The same speed on both sides'); s.read('d', 'The ball throws air aside');
+      if ((clock += dt) < 0.1) return; clock = 0; s.read('a', !p.spin ? 'No spin: the wake runs straight back' : `The ball turns ${Math.abs(p.spin)} times a second`); s.read('b', p.spin ? 'Air one way, ball the other' : 'No push to the side'); s.read('c', p.spin ? 'Faster on the side that runs with the air' : 'The same speed on both sides'); s.read('d', p.spin ? 'The ball throws air aside' : 'Both sides are alike');
     },
     chart(ctx, w, h, c) {
       const d = []; for (let q = -10; q <= 10; q += 0.25) d.push([q, Math.min(0.3, (Math.abs(q) * TAU * 0.11) / 26) * Math.sign(q) * 0.5 * 1.2 * 0.038 * 26 * 26]); const { mx, my } = plot(ctx, { x: 58, y: 12, w: w - 76, h: h - 36, xmin: -10, xmax: 10, ymin: -5, ymax: 5, c, xlabel: 'turns per second', series: [{ data: [[-10, 0], [10, 0]], color: c.rule, width: 1 }, { data: d, color: c.accent, width: 3 }] }); for (const v of [-4, 0, 4]) label(ctx, `${String(v).replace('-', '−')} N`, 52, my(v) + 4, { color: c.muted, size: 11, align: 'right' }); label(ctx, 'push to the side at 26 m/s', mx(-9.8), 24, { color: c.muted, size: 11 }); ctx.fillStyle = c.hot; ctx.beginPath(); ctx.arc(mx(p.spin), my(Math.min(0.3, (Math.abs(p.spin) * TAU * 0.11) / 26) * Math.sign(p.spin) * 0.5 * 1.2 * 0.038 * 676), 6, 0, 7); ctx.fill();

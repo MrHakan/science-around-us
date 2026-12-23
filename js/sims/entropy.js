@@ -3,7 +3,7 @@
 import { fmt, clamp, TAU, plot, label } from '../kit.js';
 import { table } from '../sim/props.js';
 
-const odds = (n) => (n <= 30 ? fmt(2 ** n) : `10<sup>${Math.round(n * Math.log10(2))}</sup>`);
+const odds = (n) => (n <= 30 ? fmt(2 ** n) : `10${[...String(Math.round(n * Math.log10(2)))].map((c) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join('')}`);
 
 export default {
   id: 'entropy',
@@ -27,7 +27,7 @@ export default {
     temp: { label: 'Temperature', min: 20, max: 100, step: 1, value: 20, unit: '°C', when: (p) => p.mode === 'protein' },
   },
   actions: { again: 'Start again', stir: 'Stir', back: 'Stir backwards' },
-  readouts: { a: 'Now', b: 'Count', c: 'Odds', d: 'In short' },
+  readouts: { a: 'Now', b: { coffee: 'Packets', box: 'All back left', egg: 'Mixed', protein: 'Chains' }, c: { coffee: 'Each hop', box: 'The odds', egg: 'Jiggling', protein: 'Links' }, d: 'In short' },
   notes: {
     mug: { title: 'Hot coffee', text: 'Each red ball holds several packets of energy. Pale balls hold none to spare.' },
     room: { title: 'The air in the room', text: 'A packet that has left the mug has many more places to go out here.' },
@@ -100,7 +100,7 @@ function coffee(s) {
       const show = p.trail && path.length > 1; if (show) rope.set(path); rope.show(show); spot = p.trail ? path[path.length - 1] : [0, 2.2, 1];
       if ((clock += dt) < 0.1) return; clock = 0; const [a, b] = T();
       hist.push([time, a, b]); if (hist.length > 900) hist.splice(0, 2);
-      s.read('a', `Coffee ${fmt(a)} °C, room ${fmt(b)} °C`); s.read('b', `${out} packets hopped out, ${back} hopped back in`); s.read('c', 'Every hop is as likely as its reverse'); s.read('d', a - b > 8 ? 'More hop out, because more are inside' : 'As many hop in as out: same temperature');
+      s.read('a', `Coffee ${fmt(a)} °C, room ${fmt(b)} °C`); s.read('b', `${out} hopped out, ${back} hopped back in`); s.read('c', 'As likely as its reverse'); s.read('d', !out ? 'Nothing hops yet' : a - b > 8 ? 'More hop out, because more are inside' : 'As many hop in as out: same temperature');
     },
     chart(ctx, w, h, c) {
       const end = Math.max(40, time), [a, b] = T(), { mx, my } = plot(ctx, { x: 48, y: 12, w: w - 118, h: h - 36, xmax: end, ymin: 10, ymax: 90, c, xlabel: 'time', series: [{ data: hist.map((q) => [q[0], q[1]]), color: c.hot }, { data: hist.map((q) => [q[0], q[2]]), color: c.cold }] });
@@ -135,7 +135,7 @@ function gasBox(s) {
       }); balls.done();
       const all = L === p.n; if (all && !was) back += 1; was = all;
       if ((clock += dt) < 0.1) return; clock = 0; hist.push([time, L / p.n]); if (hist.length > 500) hist.shift();
-      lab[0].set(`left ${L}`); lab[1].set(`right ${p.n - L}`); s.read('a', p.wall ? 'The wall keeps the halves apart' : `${L} left, ${p.n - L} right`); s.read('b', `All back on the left ${back === 1 ? 'once' : `${back} times`} so far`); s.read('c', `All on the left: 1 in ${odds(p.n)}`); s.read('d', p.n < 8 ? 'With few particles it happens' : p.n < 25 ? 'Possible, but rare' : 'You would wait for ever');
+      lab[0].set(`left ${L}`); lab[1].set(`right ${p.n - L}`); s.read('a', p.wall ? 'The wall keeps the halves apart' : `${L} left, ${p.n - L} right`); s.read('b', back ? `${back === 1 ? 'Once' : `${back} times`} so far` : 'Not once so far'); s.read('c', `All on the left: 1 in ${odds(p.n)}`); s.read('d', p.n < 8 ? 'With few particles it happens' : p.n < 25 ? 'Possible, but rare' : 'You would wait for ever');
     },
     chart(ctx, w, h, c) {
       const a = hist.length ? hist[0][0] : 0, { mx, my } = plot(ctx, { x: 48, y: 12, w: w - 66, h: h - 36, xmin: a, xmax: Math.max(a + 25, time), ymax: 1.04, c, xlabel: 'time', series: [{ data: hist, color: c.accent }, { data: [[a, 0.5], [Math.max(a + 25, time), 0.5]], color: c.muted, dash: [4, 5], width: 1 }] });
@@ -171,7 +171,7 @@ function egg(s) {
       idle += ((dir ? 0 : 1) - idle) * Math.min(1, dt * 4); const a = k * 0.043; whisk.position.set(1.05 * Math.cos(a) * (1 - idle) + 3.1 * idle, Y - 0.35 + idle * 0.9, 1.05 * Math.sin(a) * (1 - idle) - 1.2 * idle); whisk.rotation.y = a * 6;
       const up = 1 - mix; Q.forEach((q, i) => { const r = Math.hypot(q.x - 0.45, q.z - 0.2) / 0.95, y = q.yolk ? 0.05 + (r < 1 ? 0.3 * Math.sqrt(1 - r * r) * up * up : 0) : 0; balls.at(i, q.x, Y - 0.05 + y + q.h * 0.06, q.z, q.yolk ? 1.1 : 1); balls.tint(i, q.yolk ? (r < 0.5 && up > 0.8 ? yolk : dome) : white); }); balls.done();
       if ((clock += dt) < 0.1) return; clock = 0; const m = measure(); if (phase === 'fresh') m0 = m; mix = clamp((m - m0) / (0.82 - m0), 0, 1); if (moved || !hist.length) hist.push(mix); if (hist.length > 400) hist.shift();
-      s.read('a', !dir ? (k ? 'The whisk rests' : phase === 'back' ? 'Every stir has been undone' : 'A fresh egg') : dir > 0 ? 'Stirring forwards' : 'Stirring backwards, step by step'); s.read('b', `${fmt(mix * 100)} % mixed`); s.read('c', p.jiggle ? 'Jiggling on, as in a real egg' : 'Jiggling off: this cannot be done in a kitchen'); s.read('d', phase === 'back' && !dir ? (mix > 0.4 ? 'Stirring back did not help' : 'Without jiggling, it unmixes') : 'Mixing is easy, unmixing is not');
+      s.read('a', !dir ? (k ? 'The whisk rests' : phase === 'back' ? 'Every stir has been undone' : 'A fresh egg') : dir > 0 ? 'Stirring forwards' : 'Stirring backwards, step by step'); s.read('b', `${fmt(mix * 100)} %`); s.read('c', p.jiggle ? 'On, as in a real egg' : 'Off: this cannot be done in a kitchen'); s.read('d', phase === 'back' && !dir ? (mix > 0.4 ? 'Stirring back did not help' : 'Without jiggling, it unmixes') : 'Mixing is easy, unmixing is not');
     },
     chart(ctx, w, h, c) {
       const { mx, my } = plot(ctx, { x: 48, y: 12, w: w - 66, h: h - 36, xmax: 150, ymax: 1.04, c, xlabel: 'stirring time', series: [{ data: hist.map((v, i) => [i, v]), color: c.warn, width: 3 }] }); for (const v of [0, 1]) label(ctx, v ? 'mixed' : 'apart', 42, my(v) + 4, { color: c.muted, size: 11, align: 'right' }); if (hist.length > 1) { ctx.fillStyle = c.warn; ctx.beginPath(); ctx.arc(mx(Math.min(150, hist.length - 1)), my(hist[hist.length - 1]), 5, 0, 7); ctx.fill(); }
@@ -209,7 +209,7 @@ function protein(s) {
       drops.forEach((q, i) => { const e = 0.9 * Math.sqrt(dt) * (bonds.length > 15 ? 0.35 : 1); q[0] = clamp(q[0] + rand.gauss() * e, -3.2, 3.2); q[1] = clamp(q[1] + rand.gauss() * e, 0.15, 3.65); q[2] = clamp(q[2] + rand.gauss() * e, -1.3, 1.3); wet.at(i, q[0], q[1], q[2]); }); wet.done(); // water, held back by the net
       let m = 0; for (let i = 0; i < N; i++) { const k = i * 3; balls.at(i, X[k], X[k + 1], X[k + 2], sticky(i) ? 0.95 : 1.1); balls.tint(i, col[Math.floor(i / B)]); if (i % B < B - 1) sticks.at(m++, (X[k] + X[k + 3]) / 2, (X[k + 1] + X[k + 4]) / 2, (X[k + 2] + X[k + 5]) / 2, 1.3); } for (const [i, j] of bonds) { if (m >= N * 2) break; sticks.at(m, (X[i * 3] + X[j * 3]) / 2, (X[i * 3 + 1] + X[j * 3 + 1]) / 2, (X[i * 3 + 2] + X[j * 3 + 2]) / 2, 1.9); m += 1; } while (m < N * 2) sticks.hide(m++); balls.done(); sticks.done();
       if ((clock += dt) < 0.1) return; clock = 0; const f = folded.reduce((a, b) => a + b, 0); hist.push([time, f / C, Math.min(1, bonds.length / 40)]); if (hist.length > 700) hist.shift();
-      s.read('a', `${fmt(p.temp)} °C: ${hot ? 'hot enough to unfold' : bonds.length ? 'cool again' : 'raw egg white'}`); s.read('b', `${f} of ${C} chains neatly folded`); s.read('c', `${bonds.length} links between chains`); s.read('d', bonds.length > 8 ? (hot ? 'A net that traps the water: solid egg' : 'Cooling does not untangle it') : hot ? 'The chains come undone' : 'Loose chains: runny egg');
+      s.read('a', `${fmt(p.temp)} °C: ${hot ? 'hot enough to unfold' : bonds.length ? 'cool again' : 'raw egg white'}`); s.read('b', `${f} of ${C} neatly folded`); s.read('c', `${bonds.length} between chains`); s.read('d', bonds.length > 8 ? (hot ? 'A net that traps the water: solid egg' : 'Cooling does not untangle it') : hot ? 'The chains come undone' : 'Loose chains: runny egg');
     },
     chart(ctx, w, h, c) {
       const a = hist.length ? hist[0][0] : 0, e = Math.max(a + 25, time), { mx, my } = plot(ctx, { x: 48, y: 12, w: w - 130, h: h - 36, xmin: a, xmax: e, ymax: 1.04, c, xlabel: 'time', series: [{ data: hist.map((q) => [q[0], q[1]]), color: c.accent }, { data: hist.map((q) => [q[0], q[2]]), color: c.hot }] }), l = hist[hist.length - 1] || [0, 1, 0], y1 = my(l[1]), y2 = my(l[2]); label(ctx, 'none', 42, my(0) + 4, { color: c.muted, size: 11, align: 'right' }); label(ctx, 'all', 42, my(1) + 4, { color: c.muted, size: 11, align: 'right' }); label(ctx, 'folded', mx(e) + 6, y1 + 4, { color: c.accent }); label(ctx, 'tangled', mx(e) + 6, Math.abs(y2 - y1) < 13 ? y1 - 10 : y2 + 4, { color: c.hot });

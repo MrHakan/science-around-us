@@ -31,7 +31,7 @@ export default {
     trick: { label: 'Slow down at each camera', value: true, when: (p) => p.mode === 'cameras' },
   },
   actions: { go: { label: 'Start again', primary: true }, late: 'Skip to the second camera' },
-  readouts: { a: 'Time', b: 'Speed', c: 'Distance', d: 'In short' },
+  readouts: { a: 'Time', b: { drive: 'Speed', stop: 'Speeds', cameras: 'Speed' }, c: { drive: 'Distance', stop: 'To stop', cameras: 'Distance' }, d: 'In short' },
   notes: {
     paint: { title: 'A dot every half second', text: 'Wide gaps mean a fast car, narrow gaps a slow one. The car writes its own graph on the road.' },
     ball: { title: 'The ball', text: 'It rolls onto the road 15 metres ahead. Both drivers see it at the same moment.' },

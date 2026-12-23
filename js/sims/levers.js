@@ -169,8 +169,8 @@ function lifting(s) {
       axle.rotation.z = up / LONG; load.set([X - 0.1, 1.68 + up, 0.45], [X - 0.1, 0.8 + up, 0.45]);
       if ((clock += dt) < 0.1) return; clock = 0;
       lab.set(`${fmt(FRONT)} N`); lab2.set(lever ? `${fmt(F)} N${able ? '' : ' needed'}` : `about ${JACK} N`);
-      s.read('a', lever ? `${fmt(FRONT)} N × ${SHORT} m = ${fmt(F)} N × ${fmt(p.arm, 1)} m` : `${JACK} N on a ${CRANK * 100} cm handle`);
-      const hm = lever ? Math.max(0, able ? p.arm * (Math.sin(A0) - Math.sin(a)) : 0) : turns * 2 * Math.PI * CRANK; s.read('b', `Hand ${hm < 1 ? `${fmt(hm * 100)} cm` : `${fmt(hm, 1)} m`}, car ${fmt(Math.max(0, up) * 100, 1)} cm`);
+      s.read('a', lever ? `${fmt(FRONT)} N × ${SHORT} m = ${fmt(F)} N × ${fmt(p.arm, 1)} m` : `${JACK} N × ${CRANK} m = ${fmt(JACK * CRANK, 1)} N·m on the handle`);
+      const hm = lever ? Math.max(0, able ? p.arm * (Math.sin(A0) - Math.sin(a)) : 0) : turns * 2 * Math.PI * CRANK; s.read('b', `Hand ${hm < 1 ? `${fmt(hm * 100)} cm` : `${fmt(hm, 1)} m`}, car ${fmt(lever && !able ? 0 : Math.max(0, up) * 100, 1)} cm`);
       s.read('c', lever ? (able ? `A push of ${fmt(F)} N lifts the car` : `Too heavy: more than the ${fmt(SELF)} N a 70 kg person weighs`) : `${fmt(turns)} turns so far, 4 mm each`);
     },
   };

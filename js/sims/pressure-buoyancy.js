@@ -31,7 +31,7 @@ export default {
     ballast: { label: 'Water in the ballast tanks', min: 0, max: 100, step: 1, value: 0, unit: '%', when: (p) => p.mode === 'sub' },
   },
   actions: { cork: 'Cork', oak: 'Oak', ice: 'Ice', steel: 'Steel', equalise: 'Swallow (open the tube)', reset: 'Reset' },
-  readouts: { a: 'Average density or depth', b: 'Under water', c: 'Weight or air pressure', d: 'Buoyancy or eardrum', e: 'Pressure or movement' },
+  readouts: { a: { block: 'Average density', ear: 'Depth', sub: 'Average density' }, b: { block: 'Under water', ear: 'Water outside', sub: 'Under water' }, c: { block: 'Weight', ear: 'Air inside', sub: 'Weight' }, d: { block: 'Buoyancy', ear: 'Eardrum', sub: 'Buoyancy' }, e: { block: 'Pressure', ear: 'Extra push', sub: 'Movement' } },
   notes: {
     block: { title: 'Weight', text: 'Gravity pulls on all of its mass. Drag the block under water and let go to feel the difference.' },
     under: { title: 'The push from below', text: 'Water pushes on every side, but hardest on the bottom, because the bottom is deepest.' },
@@ -306,7 +306,7 @@ function ear(s) {
       diver.position.set(X - 0.1, -0.33 - p.depth * 0.34 + still * 0.32, 0.1); diver.rotation.z = -0.5 * under; diver.kick(t);
       col.set((x) => 0.03 * Math.sin(x * 4 + t * 2));
       if ((clock += dt) < 0.1) return; clock = 0;
-      s.read('a', `${fmt(p.depth, 1)} m deep`); s.read('b', `${fmt(101 + p.depth * 10, 0)} kPa outside the drum`); s.read('c', `${fmt(101 + inside * 10, 0)} kPa inside the ear`); s.read('d', gap < 0.3 ? 'Eardrum relaxed' : gap < 1.5 ? 'You feel fullness' : 'It hurts: stop and equalise'); s.read('e', `${fmt(gap * 10 * 0.055, 1)} N more on the drum from outside`);
+      s.read('a', `${fmt(p.depth, 1)} m`); s.read('b', `${fmt(101 + p.depth * 10, 0)} kPa`); s.read('c', `${fmt(101 + inside * 10, 0)} kPa`); s.read('d', gap < 0.3 ? 'Relaxed' : gap < 1.5 ? 'You feel fullness' : 'It hurts: stop and equalise'); s.read('e', `${fmt(gap * 10 * 0.055, 1)} N on the drum from outside`);
     },
   };
 }
@@ -390,7 +390,7 @@ function boat(s) {
       sea.set((x, z) => 0.05 * Math.sin(x * 1.4 + t * 1.5) + 0.03 * Math.sin(z * 2 - t));
       weight.set([2.3, y - 0.1, 0.62], [2.3, y - 0.1 - m * 1.35, 0.62]); lift.set([2.62, y - 0.1, 0.6], [2.62, y - 0.1 + Math.max(0.001, q * 1.35), 0.6]);
       if ((clock += dt) < 0.1) return; clock = 0;
-      s.read('a', `${fmt(1025 * m, 0)} kg/m³ (sea: 1,025)`); s.read('b', `${fmt(q * 100, 0)} %`); s.read('c', `${fmt(m * 100, 0)} % of the full push`); s.read('d', `${fmt(q * 100, 0)} % of the full push`); s.read('e', m > 1.002 ? 'Sinking' : q < 1 ? 'Floating' : 'Rising or hovering');
+      s.read('a', `${fmt(1025 * m, 0)} kg/m³ (sea: 1,025)`); s.read('b', `${fmt(q * 100, 0)} %`); s.read('c', `${fmt(m * 100, 1)} % of the full push`); s.read('d', `${fmt(q * 100, 1)} % of the full push`); s.read('e', m > 1.002 ? 'Sinking' : q < 1 ? 'Floating' : m < 0.998 ? 'Rising' : 'Hovering');
     },
   };
 }

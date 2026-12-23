@@ -267,7 +267,7 @@ function flask(s) {
       if (dh) hist.push([hours, T, M]);
       tagF.set(`flask ${fmt(T)} °C`); tagM.set(`mug ${fmt(M)} °C`);
       s.read('t', `${fmt(hours, 1)} hours`); s.read('a', `Flask ${fmt(T)} °C, mug ${fmt(M)} °C`); s.read('b', `The flask loses ${fmt(loss() * (T - 20), 1)} W`);
-      s.read('c', p.vacuum && p.silver && p.lid ? 'All three ways out are blocked' : [!p.vacuum && 'air carries heat across the gap', !p.silver && 'heat rays pass between the walls', !p.lid && 'steam escapes at the top'].filter(Boolean).join(', '));
+      s.read('c', p.vacuum && p.silver && p.lid ? 'All three ways out are blocked' : [!p.vacuum && 'Air carries heat across the gap', !p.silver && 'Heat rays pass between the walls', !p.lid && 'Steam escapes at the top'].filter(Boolean).join(', '));
     },
     chart(ctx, w, h, c) {
       const { mx, my } = plot(ctx, { x: 44, y: 12, w: w - 120, h: h - 36, xmax: 12, ymin: 0, ymax: 100, c, xlabel: 'hours', series: [{ data: hist.map((k) => [k[0], k[1]]), color: c.hot }, { data: hist.map((k) => [k[0], k[2]]), color: c.muted, dash: [5, 4] }] });

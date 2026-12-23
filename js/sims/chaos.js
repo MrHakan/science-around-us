@@ -39,7 +39,7 @@ export default {
     hand: { label: 'Who tosses', value: 'hand', options: [{ value: 'machine', label: 'A machine' }, { value: 'skilled', label: 'A trained hand' }, { value: 'hand', label: 'An ordinary hand' }], when: (p) => p.mode === 'hundred' },
   },
   actions: { go: { label: 'Start again', primary: true } },
-  readouts: { a: 'Time', b: 'Result', c: 'What it means' },
+  readouts: { a: { pendulum: 'Time', weather: 'Time', coin: 'In the air', hundred: 'In the air' }, b: { pendulum: 'The twins', weather: 'The forecast', coin: 'Result', hundred: 'Result' }, c: { pendulum: 'What it means', weather: 'What it means', coin: 'Turns', hundred: 'All together' } },
   notes: {
     twins: { title: 'Two of the same kind', text: 'Same arms, same weights, no friction. Only the angle at the start is a tiny bit different.' },
     town: { title: 'One town', text: 'The chart below shows the weather at this one place, day by day.' },
@@ -108,8 +108,8 @@ export default {
         if ((clock += dt) < 0.1) return; clock = 0;
         if (on('pendulum')) { const d = gapNow(); s.read('a', `${fmt(time, 1)} s`); s.read('b', d < 0.001 ? `${fmt(d * 1e6, 0)} µm apart` : d < 0.1 ? `${fmt(d * 1000, d < 0.01 ? 1 : 0)} mm apart` : `${fmt(d * 100, 0)} cm apart`); s.read('c', part ? `They parted after ${fmt(part, 1)} seconds` : 'They still move as one'); }
         else if (on('weather')) { const e = forecasts().reduce((q, o) => q + off(o), 0) / forecasts().length; dayLabel.set(`day ${Math.floor(day)}`); fcLabel.set(p.eight ? 'eight forecasts' : 'the forecast'); s.read('a', `Day ${Math.floor(day)}`); s.read('b', `Off by ${fmt(e * 100, e < 0.02 ? 1 : 0)} % of the usual ups and downs`); s.read('c', lost ? `No use since day ${Math.floor(lost)}` : e > 0.35 ? 'Only the large pattern is right' : 'A good forecast'); }
-        else if (on('coin')) { const a = throwOf(0), b = throwOf(1), n = (q) => (heads(...q) ? 'heads' : 'tails'); ends.forEach((l, k) => l.set(`${k ? 'second' : 'first'} toss${shown < 1 ? '' : `: ${n(k ? b : a)}`}`)); s.read('a', `${fmt((2 * p.up) / G, 2)} s in the air`); s.read('b', shown < 1 ? '…' : `${n(a)} and ${n(b)}`); s.read('c', `${fmt(turnsOf(...a), 1)} and ${fmt(turnsOf(...b), 1)} turns`); }
-        else { const g = golds(); s.read('a', `${fmt((2 * p.up) / G, 2)} s in the air`); s.read('b', counted ? `${g} heads, ${100 - g} tails` : '…'); s.read('c', total ? `${fmt((sum / total) * 100, 1)} % heads in ${total} tosses` : '…'); }
+        else if (on('coin')) { const a = throwOf(0), b = throwOf(1), n = (q) => (heads(...q) ? 'heads' : 'tails'); ends.forEach((l, k) => l.set(`${k ? 'second' : 'first'} toss${shown < 1 ? '' : `: ${n(k ? b : a)}`}`)); s.read('a', `${fmt((2 * p.up) / G, 2)} s`); s.read('b', shown < 1 ? '…' : `${n(a)} and ${n(b)}`); s.read('c', `${fmt(turnsOf(...a), 1)} and ${fmt(turnsOf(...b), 1)} turns`); }
+        else { const g = golds(); s.read('a', `${fmt((2 * p.up) / G, 2)} s`); s.read('b', counted ? `${g} heads, ${100 - g} tails` : '…'); s.read('c', total ? `${fmt((sum / total) * 100, 1)} % heads in ${total} tosses` : '…'); }
       },
       chart(ctx, w, h, c) {
         const box = { x: 58, y: 10, w: w - 72, h: h - 32, c, grid: 2 }, small = { color: c.muted, size: 11 };

@@ -24,7 +24,7 @@ export default {
     squeeze: { label: 'Push the handle down', min: 0, max: 1, step: 0.01, value: 0, digits: 0, format: (v) => `${Math.round(v * 100)} %`, when: (p) => p.mode === 'pump' },
   },
   actions: { freeze: 'Freeze', melt: 'Melt', boil: 'Boil', reset: 'Start again' },
-  readouts: { state: 'Looks like', a: 'Measured temperature', b: 'Neighbours per atom' },
+  readouts: { state: 'Looks like', a: { state: 'Measured temperature', smell: 'Temperature', pump: 'Temperature' }, b: { state: 'Neighbours per atom', smell: 'Next door', pump: 'Room' } },
   notes: {
     atom: { title: 'One atom', text: 'It never sits still. Its speed changes with every bump, but its size never does.' },
     box: { title: 'The box', text: 'Atoms bounce off the walls. All those tiny knocks together are what we call pressure.' },
@@ -231,13 +231,14 @@ function pumpModel(s) {
   function reset() {
     y = FULL - p.squeeze * (FULL - 1.1); T = 293;
     for (let i = 0; i < N; i++) { const r = Math.sqrt(rand()) * W, q = rand() * 6.283; pos[i] = [r * Math.cos(q), rand.range(R, y - R), r * Math.sin(q)]; vel[i] = [rand.gauss(), rand.gauss(), rand.gauss()].map((k) => k * V0 * 0.577); }
+    const even = V0 / Math.sqrt(vel.reduce((m, w) => m + w[0] ** 2 + w[1] ** 2 + w[2] ** 2, 0) / N); for (const w of vel) for (let k = 0; k < 3; k++) w[k] *= even; // starts at exactly 20 °C
   }
   return {
     root, reset,
     atom: () => pos[5] || [0, 1, 0],
     update(dt) {
       const goal = FULL - p.squeeze * (FULL - 1.1);
-      const vy = clamp((goal - y) * 5, -2.2, 2.2);
+      const vy = clamp((goal - y) * 5, -0.3, 0.3); // slow compared with the molecules, as in a real pump
       y += vy * dt;
       let sum = 0;
       for (let i = 0; i < N; i++) {
@@ -247,7 +248,7 @@ function pumpModel(s) {
         if (r > W) { const nx = q[0] / r, nz = q[2] / r, d = w[0] * nx + w[2] * nz; if (d > 0) { w[0] -= 2 * d * nx; w[2] -= 2 * d * nz; } q[0] = nx * W; q[2] = nz * W; }
         if (q[1] < R) { q[1] = R; w[1] = Math.abs(w[1]); }
         // Off a moving piston a molecule leaves faster: that is the work of your arm.
-        if (q[1] > y - R) { q[1] = y - R; if (w[1] > vy) w[1] = 2 * vy - w[1]; }
+        if (q[1] > y - R) { q[1] = y - R; if (w[1] > vy) { const u = 2 * vy - w[1]; w[1] = Math.sign(u) * Math.sqrt(Math.max(0, w[1] ** 2 + 0.6 * (u * u - w[1] ** 2))); } } // two fifths of the work go into the spinning of the molecules
         // Bumps between molecules share the extra speed between all directions.
         if (rand() < dt * 4) { const m = Math.hypot(...w), z = rand.range(-1, 1), a = rand() * 6.283, h = Math.sqrt(1 - z * z); w[0] = m * h * Math.cos(a); w[1] = m * z; w[2] = m * h * Math.sin(a); }
         const e = w[0] ** 2 + w[1] ** 2 + w[2] ** 2;
@@ -262,7 +263,7 @@ function pumpModel(s) {
       T += (now - T) * Math.min(1, dt * 6);
       piston.position.y = y;
       therm.set(clamp((T - 230) / 450, 0, 1));
-      if ((clock += dt) > 0.15) { clock = 0; s.read('state', 'Air in a blocked pump'); s.read('a', `${fmt(T - 273, 0)} °C`); s.read('b', `squeezed to ${fmt((y / FULL) * 100, 0)} % of its space`); }
+      if ((clock += dt) > 0.15) { clock = 0; s.read('state', 'Air in a blocked pump'); s.read('a', `${fmt(T - 273, 0)} °C`); s.read('b', `${y > FULL * 0.98 ? 'All of its space' : `Squeezed to ${fmt((y / FULL) * 100, 0)} % of its space`}`); }
     },
   };
 }

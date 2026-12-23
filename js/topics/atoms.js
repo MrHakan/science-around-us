@@ -52,7 +52,7 @@ export default {
       title: 'What the lab leaves out', deeper: true,
       body: [
         '<p>In “Heat it” a single idealised force stands in for all the ways atoms attract, gravity is exaggerated so that everything settles quickly, and 160 atoms do the work of 10<sup>20</sup>. Temperatures are in model units, not degrees. Even so, the mechanism is real: one rule for every atom gives a solid, a liquid and a gas.</p>',
-        '<p>“Let a smell loose” shows only the smell and not the far more numerous air molecules it bumps into. In a real room, draughts carry a smell much faster than this slow drifting. “Squeeze it” assumes that no heat leaks out through the wall of the pump, which is nearly true for a quick push.</p>',
+        '<p>“Let a smell loose” shows only the smell and not the far more numerous air molecules it bumps into. In a real room, draughts carry a smell much faster than this slow drifting. In “Squeeze it”, 150 slow molecules stand in for a pump full of fast ones, so everything takes longer than in a real pump, the push as well as the cooling afterwards.</p>',
       ].join(''),
     },
   ],
