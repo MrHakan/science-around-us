@@ -1857,6 +1857,7 @@ export const SOURCES = {
     {"title":"US EPA — Overview of Greenhouse Gases","url":"https://www.epa.gov/ghgemissions/overview-greenhouse-gases"},
     {"title":"Climate Change 2021 – The Physical Science Basis","by":"IPCC Working Group I","year":2023,"url":"https://doi.org/10.1017/9781009157896"},
     {"title":"Observational determination of surface radiative forcing by CO2 from 2000 to 2010","by":"D. R. Feldman et al.","year":2015,"url":"https://www.osti.gov/biblio/1512180"},
+    {"title":"Indicators of Global Climate Change 2024: annual update of key indicators of the state of the climate system and human influence","by":"P. M. Forster et al.","year":2025,"url":"https://doi.org/10.5194/essd-17-2641-2025"},
     {"title":"Transient Climate Response in a Two-Layer Energy-Balance Model. Part I: Analytical Solution and Parameter Calibration Using CMIP5 AOGCM Experiments","by":"O. Geoffroy et al.","year":2013,"url":"https://doi.org/10.1175/JCLI-D-12-00195.1"},
     {"title":"Evaluating the impact of solar radiation on pediatric heat balance within enclosed, hot vehicles","by":"J. K. Vanos et al.","year":2018,"url":"https://doi.org/10.1080/23328940.2018.1468205"},
     {"title":"Heat Stress From Enclosed Vehicles: Moderate Ambient Temperatures Cause Significant Temperature Rise in Enclosed Vehicles","by":"C. McLaren et al.","year":2005,"url":"https://doi.org/10.1542/peds.2004-2368"},

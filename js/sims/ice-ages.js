@@ -61,7 +61,7 @@ export default {
     depth: { label: 'Depth in the ice', min: 0, max: 3190, step: 10, value: 500, unit: 'm', digits: 0, when: (p) => p.mode === 'core' },
   },
   actions: { play: { label: 'Run through 400,000 years', primary: true }, cool: 'Cool northern summers', drill: 'Drill down', reset: 'Reset' },
-  readouts: { a: 'First', b: 'Second', c: 'Third' },
+  readouts: { a: { ice: 'Then', orbit: 'June sun, 65° north', core: 'Snow fell' }, b: { ice: 'Whole Earth', orbit: 'Compared', core: 'Carbon dioxide' }, c: { ice: 'Carbon dioxide', orbit: 'Summers', core: 'Antarctica then' } },
   notes: {
     sheet: { title: 'Ice sheet', text: 'Up to 3 kilometres thick. It covered Canada and reached as far as where New York stands today.' },
     ring: { title: '65 degrees north', text: 'The land here decides. If snow survives the summer at this latitude, an ice sheet can begin.' },
@@ -122,7 +122,7 @@ function sheets(s) {
       const x = now(); if (Math.abs(x - shown) > 0.004) { shown = x; const a = sheet.attributes.position.array; for (let i = 0; i < count; i++) { const k = KEEP[i], thick = k > 5 || x <= k ? 0 : k < 0.01 ? 0.024 + 0.02 * BUMP[i] : 0.016 + 0.15 * Math.sqrt(x - k) + 0.035 * BUMP[i], f = clamp((FULL[i] - 0.22) * 3.2, 0, 1), h = thick * f > 0 ? thick * Math.sqrt(f) - 0.03 * (1 - f) : -0.05, r = R + h; a[i * 3] = DIR[i * 3] * r; a[i * 3 + 1] = DIR[i * 3 + 1] * r; a[i * 3 + 2] = DIR[i * 3 + 2] * r; } sheet.attributes.position.needsUpdate = true; sheet.computeVertexNormals(); }
       let j = 0; HITS.forEach((h, i) => { const n = h.clone().normalize(), a = h.clone().addScaledVector(S0, 1.7), out = S0.clone().negate().reflect(n), white = i < 2 ? clamp(x * 2.2 - [0.3, 0.45][i], 0, 1) : 0, back = p.mirror ? 0.1 + 0.6 * white : 0.1, e = h.clone().addScaledVector(out, 1.3); rays.line(i * 2, [a.x, a.y, a.z], [h.x, h.y, h.z], 0.7); rays.line(i * 2 + 1, [h.x, h.y, h.z], [e.x, e.y, e.z], back * 1.6); for (let k = 0; k < 10; k++) { const u = ((k + t * 0.9) % 10) / 10; if (u < 0.6) { v.lerpVectors(a, h, u / 0.6); dots.at(j, v.x, v.y, v.z, 1); } else if (k < back * 10) { v.lerpVectors(h, e, (u - 0.6) / 0.4); dots.at(j, v.x, v.y, v.z, 1); } else dots.hide(j); j++; } }); rays.done(); dots.done();
       const n = Math.round(ppm() / 5); GAS.forEach(([a, b, h], i) => { if (i >= n) { cloud.hide(i); return; } v.copy(latLon(a + 2 * Math.sin(t * 0.3 + i), b + 3 * Math.sin(t * 0.2 + i * 2), R + h)); cloud.at(i, v.x, v.y, v.z, 1); }); cloud.done();
-      s.read('a', `${ago(p.time)}: sea level ${x * SEA < 6 ? 'as today' : `${fmt(x * SEA)} m lower`}`); s.read('b', `Whole Earth: ${warm() > -0.25 ? 'as warm as before 1850' : `${fmt(-warm(), 1)} °C colder than before 1850`}`); s.read('c', `Carbon dioxide: ${fmt(ppm())} ppm`);
+      s.read('a', `${ago(p.time)}: sea level ${x * SEA < 6 ? 'as today' : `${fmt(x * SEA)} m lower`}`); s.read('b', `${warm() > -0.25 ? 'As warm as before 1850' : `${fmt(-warm(), 1)} °C colder than before 1850`}`); s.read('c', `${fmt(ppm())} ppm`);
     },
     chart(ctx, wd, h, c) {
       const f = (k) => 1.45 + ((at(SUN, 2, k) - 430) / 123) * 0.85, S = [], M = [], O = []; for (let k = 400; k >= 0; k -= 2) { S.push([-k, f(k)]); M.push([-k, V[k]]); O.push([-k, measured(k)]); }
@@ -156,7 +156,7 @@ function orbit(s) {
     root, place, june() { M = Math.PI - 0.12; rest = 15; },
     update(dt, t) {
       const nu = lam(M), here = wrap((nu / rad) - p.near + 90), slow = rest > 0 ? 0.02 : Math.abs(here - 90) < 30 ? 0.35 : 1; rest -= dt; M = (M + dt * 0.42 * slow) % 6.28319; ship.position.set(...pos(nu)); spin.rotation.y = t * 1.2; const q = daylight(e(), p.tilt, p.near), d = q - 477; seen = here;
-      s.read('a', `Sun at 65° north on 21 June: ${fmt(q)} watts per m²`); s.read('b', `${Math.abs(d) < 3 ? 'As today' : `${fmt(Math.abs(d))} ${d < 0 ? 'less' : 'more'} than today`}`); s.read('c', d < -25 ? 'Cool summers: snow can survive' : d > 30 ? 'Hot summers: ice sheets melt' : 'Not far from the average');
+      s.read('a', `${fmt(q)} watts per m²`); s.read('b', `${Math.abs(d) < 3 ? 'As today' : `${fmt(Math.abs(d))} ${d < 0 ? 'less' : 'more'} than today`}`); s.read('c', d < -25 ? 'Cool: snow can survive' : d > 30 ? 'Hot: ice sheets melt' : 'Not far from the average');
     },
     chart(ctx, w, h, c) {
       const { mx, my } = plot(ctx, { x: 48, y: 10, w: w - 150, h: h - 34, xmax: 360, ymax: 600, c, xlabel: 'through the year', series: [{ data: old, color: c.muted, dash: [4, 4] }, { data: year, color: c.warn }] }), x = seen, i = Math.round(x / 3);
@@ -201,7 +201,7 @@ function core(s) {
       FL.forEach((f, i) => { f[1] -= dt * 0.22; f[0] += dt * 0.12; if (f[1] < 0) { f[1] = 1.3; f[0] = rand.range(-2.7, 0.6); } flakes.at(i, f[0], TOP + 0.05 + f[1], f[2]); }); flakes.done();
       const n = Math.round(co2() / 10), far = RB - 0.045; A.forEach((a, i) => { if (i >= n) { gas.hide(i); return; } if (firn()) { a.o[1] += dt * 0.25 * a.v[1]; const e = a.o[1] - C[1]; if (Math.abs(e) > HC / 2 - 0.05) a.o[1] = C[1] - e * 0.96; gas.at(i, a.o[0], a.o[1], a.o[2], 1); return; } for (let k = 0; k < 3; k++) a.x[k] += a.v[k] * dt * 0.16; const l = Math.hypot(...a.x); if (l > far) { const q = a.x.map((k) => k / l), c = a.v[0] * q[0] + a.v[1] * q[1] + a.v[2] * q[2]; for (let k = 0; k < 3; k++) { a.v[k] -= 2 * Math.max(0, c) * q[k]; a.x[k] = q[k] * far; } } gas.at(i, C[0] + BB[0] + a.x[0], C[1] + BB[1] + a.x[1], C[2] + BB[2] + a.x[2], 1); }); gas.done();
       const k = age(p.depth), q = T(), old = k < 1 ? `${whole(Math.round(k * 100) * 10)} years` : `${whole(Math.round(k) * 1000)} years`; la.set(p.depth < 5 ? 'fresh snow' : `${old} old`); ly.set(`${whole(p.depth)} m`); lh.set(Math.abs(q) < 0.8 ? 'as today' : `${fmt(Math.abs(q), 1)} °C ${q < 0 ? 'colder' : 'warmer'}`);
-      s.read('a', `Snow fell: ${p.depth < 5 ? 'this year' : `${old} ago`}`); s.read('b', firn() ? 'Air still mixes with today’s air: 425 ppm' : `Carbon dioxide in the bubbles: ${fmt(co2())} ppm`); s.read('c', `Antarctica then: ${Math.abs(q) < 0.8 ? 'as today' : `${fmt(Math.abs(q), 1)} °C ${q < 0 ? 'colder' : 'warmer'}`}`);
+      s.read('a', p.depth < 5 ? 'This year' : `${old} ago`); s.read('b', firn() ? '425 ppm: air still mixes with today’s' : `${fmt(co2())} ppm`); s.read('c', `${Math.abs(q) < 0.8 ? 'As warm as today' : `${fmt(Math.abs(q), 1)} °C ${q < 0 ? 'colder' : 'warmer'}`}`);
     },
     chart(ctx, w, h, c) {
       const A1 = CO2.map((v, i) => [-i * 4, v]), B1 = TEMP.map((v, i) => [-i * 4, 65 + ((v / 10 + 11) / 16) * 105]), { mx, my } = plot(ctx, { x: 48, y: 10, w: w - 150, h: h - 34, xmin: -800, xmax: 0, ymin: 60, ymax: 440, c, grid: 0, xlabel: 'years ago', series: [{ data: B1, color: c.cold }, { data: A1, color: c.warn }, { data: [[-1, 280], [0, 425]], color: c.warn, width: 2.5 }] });

@@ -133,7 +133,7 @@ export default {
     tempR: { label: 'Temperature, right side', min: 0, max: 30, step: 1, value: 15, digits: 0, unit: '°C', when: (p) => p.mode === 'tank' },
   },
   actions: { drop: { label: 'Drop the toys', primary: true }, lift: 'Lift the divider', bosphorus: 'Bosphorus', fresh: 'Start with a fresh sea', reset: 'Reset' },
-  readouts: { a: 'First', b: 'Second', c: 'Third' },
+  readouts: { a: { drift: 'Toys', salt: 'River water', tank: 'Left' }, b: { drift: 'Big duck', salt: 'Sea water', tank: 'Right' }, c: { drift: 'Washed ashore', salt: 'Way out', tank: 'What happens' } },
   notes: {
     kuroshio: { title: 'A river in the sea', text: 'The currents are squeezed against the western side of each ocean, because the Earth is a spinning ball. Here off Japan it is the Kuroshio.' },
     patch: { title: 'The quiet middle', text: 'Winds on both sides push floating things in here, and little carries them out. This is where drifting plastic gathers.' },
@@ -234,7 +234,7 @@ function world(s) {
         at(hero, Math.min(mo, MONTHS - 0.001), q3); pos(q3[0] + 11 * near, q3[1] - 12 * near, 0.09, duck.position); const la = q3[0], lo = q3[1], from = PLACES[p.place], gone = far(la, lo, ...from);
         at(hero, clamp(mo + 0.4, 0, MONTHS - 0.001), q3); duck.quaternion.copy(aim(la, lo, (((q3[1] - lo + 540) % 360) - 180) * Math.cos(la * DEG) || 1, q3[0] - la));
         const pts = []; for (let i = 0; i <= mo * 2; i++) { at(hero, i / 2, q3); pts.push(pos(q3[0], q3[1], 0.025, new V3())); } pts.push(pos(la, lo, 0.025, new V3())); track.set(pts);
-        if ((clock += dt) > 0.1 || !playing) { clock = 0; s.read('a', mo < 0.5 ? 'Toys: just overboard' : `Adrift for ${mo < 24 ? `${fmt(mo, 0)} months` : `${fmt(mo / 12, 1)} years`}`); s.read('b', `Big duck: ${fmt(Math.round(gone / 100) * 100, 0)} km from the start`); s.read('c', `Washed ashore: ${fmt(up * 100, 0)} of 28,800`); }
+        if ((clock += dt) > 0.1 || !playing) { clock = 0; s.read('a', mo < 0.5 ? 'Just overboard' : `Adrift for ${mo < 24 ? `${fmt(mo, 0)} months` : `${fmt(mo / 12, 1)} years`}`); s.read('b', `${fmt(Math.round(gone / 100) * 100, 0)} km from the start`); s.read('c', `${fmt(up * 100, 0)} of 28,800`); }
       }
     },
   };
@@ -302,7 +302,7 @@ function basin(s) {
       falls.forEach((q, i) => { q[0] += dt * 0.8 * q[2]; if (q[0] > 1) q[0] -= 1; if (p.outlet) spill.at(i, 4.78 + q[0] * 0.55, 0.02 - 1.8 * q[0] * q[0], q[1]); else spill.hide(i); }); spill.done();
       if ((clock += dt) < 0.12) return; clock = 0;
       inRiver.set(`river ${fmt(0.1 * p.load, 1)} g`); inSea.set(`sea ${fmt(C, C < 1 ? 1 : 0)} g`);
-      s.read('a', `River water: ${fmt(0.1 * p.load, 1)} g of salts per kg`); s.read('b', `Sea water: ${fmt(C, C < 1 ? 1 : 0)} g of salt per kg`); s.read('c', p.outlet ? 'The sea drains like a lake' : 'Water leaves the sea only into the air');
+      s.read('a', `${fmt(0.1 * p.load, 1)} g of salts per kg`); s.read('b', `${fmt(C, C < 1 ? 1 : 0)} g of salt per kg`); s.read('c', p.outlet ? 'It drains like a lake' : 'Water leaves only into the air');
     },
   };
   return api;
@@ -333,7 +333,7 @@ function tank(s) {
       const a = density(p.saltL, p.tempL), b = density(p.saltR, p.tempR); heavy = b >= a ? 1 : -1; const d = Math.abs(a - b);
       U = d < 0.05 ? 0 : 0.5 * Math.sqrt((9.81 * d * 0.5) / ((a + b) / 2)); open = 0; t0 = 0; clock = 1;
       tags[0].set(`${fmt(a, 1)} kg/m³`); tags[1].set(`${fmt(b, 1)} kg/m³`);
-      s.read('a', `Left: ${fmt(a, 1)} kg/m³`); s.read('b', `Right: ${fmt(b, 1)} kg/m³`);
+      s.read('a', `${fmt(a, 1)} kg/m³`); s.read('b', `${fmt(b, 1)} kg/m³`);
     },
     start() { api.fill(); api.auto = 1.5; },
     lift() { api.fill(); open = 0.0001; api.auto = 0; },

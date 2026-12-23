@@ -285,6 +285,22 @@ async function lab(page, t) {
     return steps.sort((a, b) => a - b)[Math.floor(steps.length * 0.9)];
   });
   if (cost > 8) slow.push(`${t.id} ${cost.toFixed(1)} ms`);
+  // A control that this view hides belongs to another one: it must not write under the scene now.
+  const mixed = await page.evaluate(() => {
+    const S = window.__SIM__, params = S.spec.params || {}, out = [];
+    const told = () => [...document.querySelectorAll('.readouts dd')].map((el) => el.textContent).join(' | ');
+    for (const m of params.mode?.options || []) {
+      S.set({ mode: m.value ?? m }, { seconds: 0 }); for (let i = 0; i < 6; i++) S.advance(1 / 20);
+      for (const [k, d] of Object.entries(params)) {
+        if (!d.when || d.when(S.p)) continue;
+        const was = S.p[k], next = d.options ? d.options.map((o) => o.value ?? o).find((v) => v !== was) : typeof was === 'boolean' ? !was : was === d.max ? d.min : d.max, before = told();
+        S.set({ [k]: next }, { seconds: 0 }); if (told() !== before) out.push(`${m.value ?? m}: ${k}`);
+        S.set({ [k]: was }, { seconds: 0 });
+      }
+    }
+    S.reset(); return out;
+  });
+  assert.deepEqual(mixed, [], 'a hidden control changed the numbers of another view');
   await healthy(page, 'after using every control');
 
   // The controls on the page drive the model, and the picture takes the pointer and the keyboard.

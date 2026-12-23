@@ -185,9 +185,26 @@ export async function mountSim(lab, spec, { aspect = 16 / 10, minHeight = 300, m
   const tweens = new Map();
   let live = null; // what build() returned
   let out = null; // the readouts under the scene
+  // What each view (value of `mode`) read last. A model that only reads when something changes would otherwise
+  // leave the numbers of the view before under the new one.
+  let told = {}, shown;
+  // A control that the current view hides belongs to another view, and so do the numbers its handler reads.
+  let owners = null;
+  const read = (key, text) => {
+    for (const m of owners || [p.mode]) (told[m] ??= {})[key] = text;
+    if (!owners) out?.set(key, text);
+  };
+  const handle = (k) => {
+    const hidden = defs[k].when && !defs[k].when(p), before = owners;
+    const views = hidden && defs.mode?.options ? defs.mode.options.map((o) => o.value ?? o).filter((m) => defs[k].when({ ...p, mode: m })) : [];
+    owners = views.length ? views : null;
+    try { live?.on?.[k]?.(p[k]); } finally { owners = before; }
+  };
   const syncVisible = () => {
     for (const [k, d] of Object.entries(defs)) if (d.when && widgets[k]) widgets[k].el.hidden = !d.when(p);
-    if (out) for (const [k, l] of Object.entries(spec.readouts)) if (typeof l !== 'string') out.name(k, labelOf(l));
+    if (!out || p.mode === shown) return;
+    shown = p.mode;
+    for (const [k, l] of Object.entries(spec.readouts)) { out.name(k, labelOf(l)); out.set(k, told[shown]?.[k] ?? '—'); }
   };
   const assign = (k, v) => {
     if (!(k in defs)) throw new Error(`${spec.id}: unknown parameter "${k}"`);
@@ -195,7 +212,7 @@ export async function mountSim(lab, spec, { aspect = 16 / 10, minHeight = 300, m
     if (p[k] === v) return;
     p[k] = v;
     if (widgets[k]) widgets[k].value = v;
-    live?.on?.[k]?.(v);
+    handle(k);
     syncVisible();
     invalidate();
   };
@@ -207,7 +224,7 @@ export async function mountSim(lab, spec, { aspect = 16 / 10, minHeight = 300, m
   };
   for (const [k, d] of Object.entries(defs)) {
     const kind = kindOf(d);
-    const user = (v) => { tweens.delete(k); if (p[k] === v) return; p[k] = v; live?.on?.[k]?.(v); syncVisible(); invalidate(); };
+    const user = (v) => { tweens.delete(k); if (p[k] === v) return; p[k] = v; handle(k); syncVisible(); invalidate(); };
     if (kind === 'choice') {
       const options = d.options.map((o) => (typeof o === 'object' ? o : { value: o, label: String(o) }));
       widgets[k] = lab.choice({ label: d.label, options, value: d.value, onChange: (v) => { user(v); lookAt(k); } });
@@ -304,7 +321,7 @@ export async function mountSim(lab, spec, { aspect = 16 / 10, minHeight = 300, m
       keepClear: (a, b) => overlay.keepClear(a, b),
       /** A tag that is a link to another page of the site. */
       pin: (text, url, target, opts) => overlay.pin(text, url, target, opts),
-      read: (key2, text) => out?.set(key2, text),
+      read,
       announce: (text) => lab.announce(text),
       /** Let the reader drag an object: plane is 'xy' | 'xz' | 'yz' | 'view'; onMove gets a Vector3. */
       drag(object, { plane = 'view', onMove, onEnd } = {}) { picks.push({ object, plane, onMove, onEnd }); return object; },
@@ -312,8 +329,9 @@ export async function mountSim(lab, spec, { aspect = 16 / 10, minHeight = 300, m
       resolve,
     };
     attachShapes(s);
+    told = {};
     live = spec.build(s) || {};
-    for (const k of Object.keys(defs)) live.on?.[k]?.(p[k]);
+    for (const k of Object.keys(defs)) handle(k);
     for (const [name, note] of Object.entries(spec.notes || {})) if (anchors[name]) overlay.spot(name, note, anchors[name]);
     overlay.showSpots(spotsOn);
     if (memoList.length) overlay.memos(memoList.map(aimMemo));

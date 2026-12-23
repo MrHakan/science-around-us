@@ -37,7 +37,7 @@ export default {
     follow: { label: 'Follow the water', value: 'all', options: [{ value: 'all', label: 'All of it' }, { value: 'top', label: 'Near the surface' }, { value: 'low', label: 'Near the bed' }], when: (p) => p.mode === 'bend' },
   },
   actions: { cut: { label: 'Cut the canyon', primary: true }, pass: 'Let 600 years pass', stir: 'Stir the tea', reset: 'Reset' },
-  readouts: { a: 'First', b: 'Second', c: 'Third' },
+  readouts: { a: { canyon: 'Size', bed: 'Stones', wind: 'Time', bend: 'Outside' }, b: { canyon: 'Cutting now', bed: 'Covered', wind: 'Length', bend: 'Inside' }, c: { canyon: 'Carried away', bed: 'Cutting speed', wind: 'Loops', bend: 'Water level' } },
   notes: {
     rim: { title: 'The old surface', text: 'Six million years ago the whole block was this high. Everything missing between the walls has been carried to the sea.' },
     river: { title: 'The river', text: 'It only cuts straight down, by a few hairs’ breadths each year. It is far narrower than its canyon.' },
@@ -198,7 +198,7 @@ function canyon(s) {
       model.until(p.age, 9); const now = `${key}|${p.age}|${Math.min(model.length, Math.ceil(p.age * 10) + 1)}`; if (now !== seen) { seen = now; draw(); }
       G.forEach((g, i) => { g[0] = (g[0] + dt * 0.09) % 1; const z = (g[0] - 0.5) * D, x = xr(z) + g[1] * HALF * WIDE * 0.7; grains.at(i, x, Y(-depth) + 0.025, z, 1); }); grains.done();
       if ((clock += dt) < 0.1) return; clock = 0;
-      s.read('a', `${fmt(depth, 2)} km deep, ${wide > 0.6 ? fmt(wide, 0) : fmt(wide, 1)} km wide`); s.read('b', `Cutting ${fmt(speed, 2)} mm a year, now in ${p.layers ? rockAt(depth)[0] : 'one kind of rock'}`); s.read('c', `${fmt(gone, 0)} km³ of rock carried away from this block`);
+      s.read('a', `${fmt(depth, 2)} km deep, ${wide < 0.05 ? 'only as wide as the river' : `${wide > 0.6 ? fmt(wide, 0) : fmt(wide, 1)} km wide`}`); s.read('b', `${fmt(speed, 2)} mm a year, in ${p.layers ? rockAt(depth)[0] : 'one kind of rock'}`); s.read('c', `${fmt(Math.max(0, gone), 0)} km³ of rock from this block`);
     },
     chart(ctx, w, h, c) {
       // The cut face again, as wide and as high as it really is: 20 km by 2 km.
@@ -262,7 +262,7 @@ function bed(s) {
       }
       REST.forEach((r, i) => { if (r.rank < p.load / 100) still.turn(i, r.x, block.at(r.x, r.z) + 0.05 * r.k, r.z, r.k, r.q); else still.hide(i); }); still.done();
       told += (bare / 0.1 - told) * 0.04; bare = 0; const x = p.load / 100;
-      s.read('a', p.load < 1 ? 'Clear water: nothing to cut with' : `${fmt(told, 0)} blows on bare rock each second`); s.read('b', `Bed under a blanket of stones: ${fmt(x * 100, 0)} %`); s.read('c', `Cutting speed: ${fmt(400 * x * (1 - x), 0)} % of the fastest`);
+      s.read('a', p.load < 1 ? 'Clear water: nothing to cut with' : `${fmt(told, 0)} blows on bare rock each second`); s.read('b', `${fmt(x * 100, 0)} % of the bed lies under stones`); s.read('c', `${fmt(400 * x * (1 - x), 0)} % of the fastest`);
     },
     chart(ctx, w, h, c) {
       const { mx, my } = plot(ctx, { x: 40, y: 14, w: w - 60, h: h - 40, xmax: 100, ymax: 110, c, series: [{ data: Array.from({ length: 51 }, (_, i) => [i * 2, 400 * (i / 50) * (1 - i / 50)]), color: c.accent }] }), y = 4 * p.load * (1 - p.load / 100);
@@ -338,7 +338,7 @@ function wind(s) {
     root, play: () => run.play(), stop: () => run.stop(),
     update(dt) {
       run.tick(dt); if (`${p.banks}` !== key) { key = `${p.banks}`; sim = winding(s.rng(23), p.banks); stamped = 1e9; seen = ''; } sim.until(p.years, 6); if (sim.kept.at(-1).t < 600) sim.until(600, 2); const st = sim.at(p.years); clock += dt;
-      if (st !== now || !seen) { if (clock > 0.07 || !seen) { now = st; seen = 'yes'; clock = 0; draw(); worst = bank(); s.read('a', `After ${fmt(p.years, 0)} years`); s.read('b', `The river is ${fmt(long, 2)} times as long as the straight way`); s.read('c', now.cuts.length ? `${now.cuts.length} loop${now.cuts.length > 1 ? 's' : ''} cut off so far` : 'No loop cut off yet'); } }
+      if (st !== now || !seen) { if (clock > 0.07 || !seen) { now = st; seen = 'yes'; clock = 0; draw(); worst = bank(); s.read('a', `After ${fmt(p.years, 0)} years`); s.read('b', `${fmt(long, 2)} times the straight way`); s.read('c', now.cuts.length ? `${now.cuts.length} loop${now.cuts.length > 1 ? 's' : ''} cut off so far` : 'No loop cut off yet'); } }
       if (!now) return; const P = now.P, k = clamp(Math.round((HOME[1] + D / 2) / dz), 0, NZ - 1) * NX + Math.round((HOME[0] + W / 2) / dx), gone = last[k] >= 0; hut.visible = !gone; hut.position.set(HOME[0], LAND - 0.01, HOME[1]);
       FO.forEach((f, i) => { f[0] = (f[0] + (dt * 0.6 * (1 - 0.3 * f[1] * f[1])) / (P.length * STEP)) % 1; const u = f[0] * (P.length - 1), a = Math.floor(u), q = u - a, A = P[a], B = P[Math.min(P.length - 1, a + 1)], l = Math.hypot(B[0] - A[0], B[1] - A[1]) || 1, m = f[1] * RW * 0.4, x = A[0] + (B[0] - A[0]) * q - ((B[1] - A[1]) / l) * m, z = A[1] + (B[1] - A[1]) * q + ((B[0] - A[0]) / l) * m; if (Math.abs(x) < W / 2 - 0.05 && Math.abs(z) < D / 2 - 0.05) foam.at(i, x, LEVEL + 0.004, z, 1); else foam.hide(i); }); foam.done();
     },
@@ -396,7 +396,7 @@ function bend(s) {
       spinning *= Math.exp(-dt / 5); mean = 0; TE.forEach((l, i) => { const low = l.y < 0.17; l.a += spinning * (low ? 0.6 : 1) * dt; l.y = Math.max(0.125 + 0.03 * l.w * Math.max(0, 1 - l.r / 0.12), l.y - dt * (0.12 + 0.1 * l.w)); l.r = low ? Math.max(0.09 * Math.sqrt(l.w), l.r - spinning * 0.016 * dt) : Math.min(0.27, l.r + spinning * 0.004 * dt); mean += l.r / NL; leaves.turn(i, Math.cos(l.a) * l.r, l.y, Math.sin(l.a) * l.r, 1, q4.setFromAxisAngle(up, -l.a + l.w * 6)); }); leaves.done(); void t;
       if ((clock += dt) < 0.15) return; clock = 0;
       // A real river of this shape: 60 m wide, 4 m deep, on a curve of 150 m. The surface stands higher outside by v²W/(gR).
-      s.read('a', `Outside of the bend: ${fmt(p.pace * 1.32, 1)} m/s`); s.read('b', `Inside of the bend: ${fmt(p.pace * 0.55, 1)} m/s`); s.read('c', `Water stands ${fmt((p.pace ** 2 * 60 * 100) / (9.81 * 150), 1)} cm higher at the outer bank`);
+      s.read('a', `${fmt(p.pace * 1.32, 1)} m/s`); s.read('b', `${fmt(p.pace * 0.55, 1)} m/s`); s.read('c', `${fmt((p.pace ** 2 * 60 * 100) / (9.81 * 150), 1)} cm higher at the outer bank`);
     },
     chart(ctx, w, h, c) {
       const U = 5.6, X = (n) => w / 2 + (n / BW) * Math.min(w * 0.36, 280), y0 = 34, Yd = (d) => y0 + d * 52; ctx.fillStyle = c.cold; ctx.globalAlpha = 0.25; ctx.beginPath(); ctx.moveTo(X(-BW), y0); for (let i = 0; i <= 60; i++) { const n = -BW + (i / 60) * 2 * BW; ctx.lineTo(X(n), Yd(depthAt(U, n))); } ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1;

@@ -17,7 +17,7 @@ const pressure = (v) => 1010 - (Math.max(0, v) / 0.5144 / 6.7) ** (1 / 0.644); /
 const LEVEL = [[33, 'tropical storm'], [43, 'hurricane, category 1'], [50, 'hurricane, category 2'], [58, 'hurricane, category 3'], [70, 'hurricane, category 4'], [999, 'hurricane, category 5']];
 const kind = (v) => (v < 17.5 ? 'only a cluster of clouds' : LEVEL.find(([m]) => v < m)[1]);
 
-const PLACES = { boston: [42.4, 'Boston'], quito: [-0.2, 'Quito'], sydney: [-33.9, 'Sydney'] };
+const PLACES = { boston: [42.36, 'Boston'], quito: [-0.2, 'Quito'], sydney: [-33.9, 'Sydney'] };
 export const swirlLeft = (hours) => 0.052 * Math.exp((-hours * 3600) / 9100); // rad/s: one turn in 2 minutes after filling, calmed by friction in 15 cm of water
 
 export default {
@@ -45,7 +45,7 @@ export default {
     wait: { label: 'Wait before you pull the plug', min: 0, max: 24, step: 1, value: 0, unit: 'h', digits: 0, when: (p) => p.mode === 'basin' },
   },
   actions: { start: 'Start a new storm', pull: { label: 'Pull the plug', primary: true }, reset: 'Reset' },
-  readouts: { a: 'First', b: 'Second', c: 'Third' },
+  readouts: { a: { storm: 'Strongest wind', earth: 'The Earth', basin: 'Swirl from the tap' }, b: { storm: 'Class', earth: 'The ground there', basin: 'The Earth here' }, c: { storm: 'In the middle', earth: 'The air', basin: 'At the hole' } },
   notes: {
     fuel: { title: 'Warm sea', text: 'Water evaporates from the sea and takes heat with it. When the vapour turns into cloud, that heat is set free. This is the fuel of the storm.' },
     wall: { title: 'The eyewall', text: 'A ring of towering cloud round the calm eye. Here the air races upwards, and the wind is strongest.' },
@@ -124,7 +124,7 @@ function hurricane(s) {
       }); air.done();
       const steam = p.land ? 0 : clamp((p.sea - 20) / 10, 0, 1); VA.forEach((k, i) => { k[2] += dt * 0.6; if (k[2] > 1) { k[2] = 0; k[0] = rand.range(0.9, 4); k[1] = rand() * 6.283; } if (i > steam * 70) vap.hide(i); else vap.at(i, k[0] * Math.cos(k[1]), Y + k[2] * 0.4, k[0] * Math.sin(k[1]), 1.2 - k[2] * 0.7); }); vap.done();
       if ((clock += dt) < 0.1) return; clock = 0; hist.push([day, V]); if (hist.length > 900) hist = hist.filter((_, i) => i % 2 === 0);
-      lv.set(V < 17.5 ? 'no storm' : `${fmt(V * 3.6)} km/h`); s.read('a', `Strongest wind: ${fmt(V * 3.6)} km/h`); s.read('b', `This is ${kind(V)}`.replace('is hurricane', 'is a hurricane').replace('is tropical', 'is a tropical')); s.read('c', `Pressure in the middle: ${fmt(pressure(V))} hPa`);
+      lv.set(V < 17.5 ? 'no storm' : `${fmt(V * 3.6)} km/h`); s.read('a', `${fmt(V * 3.6)} km/h`); s.read('b', `${kind(V)[0].toUpperCase()}${kind(V).slice(1)}`); s.read('c', `Pressure ${fmt(pressure(V))} hPa`);
     },
     chart(ctx, w, h, c) {
       const x1 = Math.max(8, day), { mx, my } = plot(ctx, { x: 48, y: 12, w: w - 150, h: h - 36, xmax: x1, ymax: 300, c, xlabel: 'days', series: [{ data: [[0, 119], [x1, 119]], color: c.muted, dash: [4, 4] }, { data: hist.map(([a, b]) => [a, b * 3.6]), color: c.warn }] });
@@ -177,7 +177,7 @@ function turning(s) {
       }
       heads.done();
       if ((clock += dt) < 0.15) return; clock = 0; const f = p.turning ? Math.abs(spinOf(p.lat)) : 0, day = 23.93 / Math.max(1e-6, Math.sin(la * rad));
-      s.read('a', p.turning ? 'The Earth turns to the east' : 'The Earth stands still'); s.read('b', f && !same ? `Under the storm the ground turns once in ${fmt(day)} hours` : 'The ground under the storm does not turn'); s.read('c', f < 1e-5 ? 'Air runs straight in and fills the low' : 'North: anticlockwise. South: clockwise');
+      s.read('a', p.turning ? 'Turns to the east' : 'Stands still'); s.read('b', f && !same ? `Turns once in ${fmt(day)} hours` : 'Does not turn'); s.read('c', f < 1e-5 ? 'Runs straight in and fills the low' : 'North: anticlockwise. South: clockwise');
     },
     chart(ctx, w, h, c) {
       const data = Array.from({ length: 81 }, (_, i) => [i - 40, (360 * Math.sin((i - 40) * rad)) / 23.93]), { mx, my } = plot(ctx, { x: 60, y: 12, w: w - 160, h: h - 36, xmin: -40, xmax: 40, ymin: -11, ymax: 11, c, xlabel: 'latitude', series: [{ data: [[-40, 0], [40, 0]], color: c.muted, dash: [4, 4] }, { data: p.turning ? data : data.map(([x]) => [x, 0]), color: c.accent }] });
@@ -234,7 +234,7 @@ function draining(s) {
       if ((clock += dt) < 0.1) return; clock = 0; const turnT = (x) => { const S = 6.283 / Math.abs(x); return S > 5400 ? `${fmt(S / 3600)} hours` : S > 100 ? `${fmt(S / 60)} minutes` : `${fmt(S, S < 10 ? 1 : 0)} seconds`; };
       if (open && run) hist.push([T, (wc * 60) / 6.283]); if (hist.length > 600) hist = hist.filter((_, i) => i % 2 === 0);
       const slow = Math.abs(w) < 2e-7, dirn = w > 0 ? 'anticlockwise' : 'clockwise'; lt.set(!open ? (Math.abs(left()) > 5e-4 ? 'still swirling' : 'looks quite still') : slow ? 'no whirl' : dirn);
-      s.read('a', Math.abs(left()) < 1e-6 ? 'Swirl from the tap: gone' : `Swirl from the tap: one turn in ${turnT(left())}`); s.read('b', p.place === 'quito' ? 'Turning of the Earth here: none' : `Turning of the Earth here: one turn in ${turnT(earth())}`); s.read('c', !open ? 'The plug is in' : slow ? 'At the hole: no turning' : Math.abs(wc) > 7.9 ? 'At the hole: more than one turn a second' : `At the hole: one turn in ${turnT(Math.abs(wc) < 1e-4 ? 1e-4 : wc)}`);
+      s.read('a', Math.abs(left()) < 1e-6 ? 'Gone' : `One turn in ${turnT(left())}`); s.read('b', p.place === 'quito' ? 'Does not turn the basin' : `One turn in ${turnT(earth())}`); s.read('c', !open ? 'The plug is in' : slow ? 'No turning' : Math.abs(wc) > 7.9 ? 'More than one turn a second' : `One turn in ${turnT(Math.abs(wc) < 1e-4 ? 1e-4 : wc)}`);
     },
     chart(ctx, w, h, c) {
       const min = p.basin === 'tank', x1 = min ? 20 : 25, data = hist.map(([a, b]) => [min ? a / 60 : a, b]), m = Math.max(5, ...data.map((k) => Math.abs(k[1]))) * 1.15, { mx, my } = plot(ctx, { x: 92, y: 12, w: w - 190, h: h - 36, xmax: x1, ymin: -m, ymax: m, c, xlabel: min ? 'minutes since the plug was pulled' : 'seconds since the plug was pulled', series: [{ data: [[0, 0], [x1, 0]], color: c.muted, dash: [4, 4] }, { data, color: c.warn }] });

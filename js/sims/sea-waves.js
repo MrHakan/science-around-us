@@ -50,7 +50,7 @@ export default {
     depth: { label: 'Depth of the ocean', min: 1, max: 6, step: 0.5, value: 4, unit: 'km', digits: 1, when: (p) => p.mode === 'tsunami' },
   },
   actions: { rogue: 'Rogue wave', quake: 'Shake the seabed', reset: 'Reset' },
-  readouts: { a: 'Wind', b: 'Wave height', c: 'Wave length', d: 'Wave speed' },
+  readouts: { a: { open: 'Wind', beach: 'Breaking', tsunami: 'Time' }, b: 'Wave height', c: { open: 'Wave length', beach: 'Wave length', tsunami: 'Place' }, d: { open: 'Wave speed', beach: 'It breaks', tsunami: 'Wave speed' } },
   notes: {
     crest: { title: 'The crest moves on', text: 'Follow a crest and then the ship. The shape runs across the sea; the ship only goes up and down and a little to and fro.' },
     deep: { title: 'Calm below', text: 'The red dots are bits of water. Half a wavelength down they hardly move, even in a storm.' },
@@ -243,7 +243,7 @@ function beach(s) {
       c1.set([-3.9, 0.95, 1], [-3.9 + v1 * 0.13, 0.95, 1]); c2.set([xb - 0.9, 1.25, 1], [xb - 0.9 + v2 * 0.13, 1.25, 1]);
       if ((clock += dt) < 0.2) return; clock = 0;
       l1.set(`${fmt(v1, 1)} m/s`); l2.set(`${fmt(v2, 1)} m/s`);
-      s.read('a', kind); s.read('b', `${fmt(p.swell, 1)} m at sea, ${fmt(at(q.H, xb - 0.05), 1)} m when it breaks`); s.read('c', `${fmt(TAU / at(q.k, -4.8), 0)} m, then ${fmt(TAU / at(q.k, xb - 0.05), 0)} m`); s.read('d', `Breaks where the water is ${fmt(-bed(xb) * V, 1)} m deep`);
+      s.read('a', kind); s.read('b', `${fmt(p.swell, 1)} m at sea, ${fmt(at(q.H, xb - 0.05), 1)} m when it breaks`); s.read('c', `${fmt(TAU / at(q.k, -4.8), 0)} m, then ${fmt(TAU / at(q.k, xb - 0.05), 0)} m`); s.read('d', `Where the water is ${fmt(-bed(xb) * V, 1)} m deep`);
     },
   };
 }

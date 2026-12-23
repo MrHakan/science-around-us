@@ -38,7 +38,7 @@ export default {
     marks: { label: 'Show matching rocks and fossils', value: true, when: (p) => p.mode === 'drift' },
   },
   actions: { replay: 'Replay 35 years of earthquakes', erupt: { label: 'Erupt', primary: true }, slip: 'Let the rock slip', open: 'Open the Atlantic', reset: 'Reset' },
-  readouts: { a: 'First', b: 'Second', c: 'Third' },
+  readouts: { a: { quakes: 'Down to 70 km', fault: 'Pull', volcano: 'First bubbles', drift: 'Time' }, b: { quakes: '70 to 300 km', fault: 'Last earthquake', volcano: '100 m under the top', drift: 'Ocean off Namibia' }, c: { quakes: 'Deeper than 300 km', fault: 'How often', volcano: 'Eruption', drift: 'Growing' } },
   notes: {
     ringfire: { title: 'Ring of Fire', text: 'Four out of five strong earthquakes strike round the Pacific, where ocean floor sinks under its neighbours.' },
     locked: { title: 'The fault', text: 'Here the two plates touch. The rock is rough and hooked together, although both plates keep moving.' },
@@ -76,7 +76,7 @@ function world(s) {
     root, lines() { net.visible = Boolean(p.edges); }, start() { shown = N; put(); }, play() { shown = 0; put(); },
     update(dt) {
       const goal = face(LON[p.side]), d = Math.atan2(Math.sin(goal - angle), Math.cos(goal - angle)); angle += d * Math.min(1, dt * (s.calm ? 30 : 2.6)); turn.rotation.y = angle; if (shown < N) { shown = Math.min(N, shown + dt * 75); put(); }
-      const deep = (k) => { let c = 0; for (let i = Math.ceil(N - shown); i < N; i++) if (kind(i) === k) c++; return c; }; s.read('a', `Down to 70 km: ${deep(0)} earthquakes`); s.read('b', `70 to 300 km: ${deep(1)}`); s.read('c', `Deeper than 300 km: ${deep(2)}`);
+      const deep = (k) => { let c = 0; for (let i = Math.ceil(N - shown); i < N; i++) if (kind(i) === k) c++; return c; }; s.read('a', `${deep(0)} earthquakes`); s.read('b', `${deep(1)} earthquakes`); s.read('c', `${deep(2)} earthquakes`);
     },
     chart(ctx, w, h, c) {
       const { mx, my } = plot(ctx, { x: 58, y: 12, w: w - 190, h: h - 36, xmin: -180, xmax: 180, ymin: -700, ymax: 0, c, series: [] }), col = tone.map((k) => `#${k.getHexString()}`);
@@ -124,7 +124,7 @@ function fault(s) {
       place.forEach(({ o, x, z }, k) => { o.position.x = x + shiftAt(z) + jolt * Math.sin(t * 34 + k); o.rotation.z = jolt * 1.4 * Math.sin(t * 29 + k * 2); });
       const f = clamp(def / strength(p.grip), 0, 1.1); heat.material.opacity = shake < 0 ? 0.12 + 0.75 * f : 0.85 * Math.exp(-shake); waves.forEach((r, k) => { const q = shake < 0 ? -1 : shake - k * 0.4; r.visible = q > 0; if (q > 0) { r.position.set(1.3, TOP + 0.03, 0); r.scale.set(0.2 + q * 1.35, 0.2 + q * 1.35, 1); r.material.opacity = clamp(1 - q / 2, 0, 1) * 0.9; } });
       lab.set(shake < 0 ? '' : `magnitude ${fmt(last.m, 1)}`); if ((clock += dt) > 0.1) { clock = 0; hist.push([year, shake < 0 ? def : def * Math.exp(-shake * 9)]); while (hist.length && hist[0][0] < year - 420) hist.shift(); while (marks.length && marks[0][0] < year - 420) marks.shift(); }
-      s.read('a', shake < 0 ? `Pull stored for ${fmt(def, 1)} m of slip` : 'The rock jumps in seconds'); s.read('b', last ? `Last earthquake: magnitude ${fmt(last.m, 1)}` : 'Last earthquake: long ago'); s.read('c', `One about every ${fmt(Math.round((strength(p.grip) / (p.speed / 100)) / 5) * 5)} years`);
+      s.read('a', shake < 0 ? `Stored for ${fmt(def, 1)} m of slip` : 'The rock jumps in seconds'); s.read('b', last ? `Magnitude ${fmt(last.m, 1)}` : 'Long ago'); s.read('c', `About every ${fmt(Math.round((strength(p.grip) / (p.speed / 100)) / 5) * 5)} years`);
     },
     chart(ctx, w, h, c) {
       const { mx, my } = plot(ctx, { x: 48, y: 14, w: w - 160, h: h - 38, xmin: year - 400, xmax: year, ymax: 7, c, xlabel: 'years', series: [{ data: [[year - 400, strength(p.grip)], [year, strength(p.grip)]], color: c.muted, dash: [4, 4] }, { data: hist.filter((k) => k[0] > year - 400), color: c.warn }] });
@@ -171,7 +171,7 @@ function volcano(s) {
       const show = k === 'blast' ? f : 0; AS.forEach((a, i) => { a.d = (a.d + dt * 0.16) % 1; const alive = show > 0 && a.d < clamp((E - 1.4) / 5, 0, 1); if (!alive) { ash.hide(i); return; } const h = Math.min(1, a.d / 0.6), y = TOPV + 0.1 + 2.3 * h ** 0.8, wide = 0.12 + 0.55 * h, out = Math.max(0, a.d - 0.55) * 5; ash.at(i, X + Math.cos(a.a) * a.r * wide + Math.cos(a.a) * out * 1.05 + out * 0.45, y + (a.d > 0.6 ? 0.25 * Math.sin(a.a * 3) : 0), F - 0.3 + Math.sin(a.a) * a.r * wide + Math.sin(a.a) * out * 0.5, 0.62 * a.k * (0.45 + 0.8 * h) * Math.sqrt(show), 0.18 + 0.5 * h + 0.12 * Math.sin(a.a), 0.85 * Math.min(1, (1 - a.d) * 6)); }); ash.done();
       const jets = k === 'fountain' ? f : k === 'blast' ? f * 0.5 : 0; BL.forEach((b, i) => { b.t0 += dt; if (b.t0 > 1.45) b.t0 = 0; const y = TOPV + b.vy * b.t0 * (0.5 + 0.12 * p.gas) - 2 * b.t0 * b.t0; if (i >= jets * 90 || y < TOPV - 0.9) { blast.hide(i); return; } blast.at(i, X + b.vx * b.t0, y, F - 0.05 + b.vz * b.t0, 1 - b.t0 * 0.35); }); blast.done();
       flows.forEach(({ g, pts }, j) => { const len = k === 'fountain' || k === 'flow' ? reach * 25 - j * 3 : 0; const n = Math.min(24, Math.floor(len)), u = clamp(len - n, 0, 1); g.show(len > 0.05); if (len > 0.05) g.set([...pts.slice(0, n + 1), pts[n].map((q, k) => q + (pts[n + 1][k] - q) * u)], 0.095 + 0.008 * Math.sin(t * 1.3 + j)); }); dome.visible = k === 'dome' && reach > 0.02; dome.scale.setScalar(0.3 + 1.1 * reach); fire.material.opacity = 0.75 * f; room.scale.y = 1 - 0.12 * f;
-      s.read('a', p.gas < 0.35 ? 'Hardly any bubbles' : `First bubbles about ${fmt(firstBubble(p.gas), 1)} km down`); s.read('b', `100 m under the crater: ${fmt(100 * gasShare(p.gas, 0.1))} % gas`); s.read('c', NAMES[k]);
+      s.read('a', p.gas < 0.35 ? 'Hardly any' : `About ${fmt(firstBubble(p.gas), 1)} km down`); s.read('b', `${fmt(100 * gasShare(p.gas, 0.1))} % gas`); s.read('c', NAMES[k]);
     },
     chart(ctx, w, h, c) {
       const data = Array.from({ length: 121 }, (_, i) => [-(6 * (1 - i / 120) ** 1.5), 100 * gasShare(p.gas, 6 * (1 - i / 120) ** 1.5)]), { mx, my } = plot(ctx, { x: 48, y: 12, w: w - 170, h: h - 36, xmin: -6, xmax: 0, ymax: 105, c, xlabel: 'depth under the crater', series: [{ data: [[-6, 75], [0, 75]], color: c.muted, dash: [4, 4] }, { data, color: c.warn }] });
@@ -213,7 +213,7 @@ function drift(s) {
     update(dt) {
       if (going) { T1 = Math.max(0, T1 - dt * 11); if (Math.abs(p.ago - T1) > 14) going = 0; else { s.set('ago', Math.round(T1)); if (T1 <= 0) going = 0; } } if (drawn !== p.ago) draw();
       beasts.forEach(({ g, a, o, m }) => { g.visible = Boolean(p.marks); v.copy(latLon(a, o)); if (m) v.applyQuaternion(sam); g.position.copy(v).multiplyScalar(R + 0.02); g.quaternion.setFromUnitVectors(UP, v); });
-      const t = p.ago; s.read('a', t ? `${fmt(t)} million years ago` : 'Today'); s.read('b', t >= 131 ? 'No ocean between them' : `Ocean off Namibia: ${fmt(Math.round(width(t) / 50) * 50)} km wide`); s.read('c', t >= 131 ? 'One continent' : `Growing by ${fmt((width(Math.max(0, t - 3)) - width(Math.max(0, t - 3) + 6)) / 60, 1)} cm a year`);
+      const t = p.ago; s.read('a', t ? `${fmt(t)} million years ago` : 'Today'); s.read('b', t >= 131 ? 'None yet' : `${fmt(Math.round(width(t) / 50) * 50)} km wide`); s.read('c', t >= 131 ? 'Not yet: one continent' : `By ${fmt((width(Math.max(0, t - 3)) - width(Math.max(0, t - 3) + 6)) / 60, 1)} cm a year`);
     },
     chart(ctx, w, h, c) {
       const data = Array.from({ length: 71 }, (_, i) => [-140 + i * 2, width(Math.min(132, 140 - i * 2)) / 1000]), { mx, my } = plot(ctx, { x: 62, y: 12, w: w - 175, h: h - 36, xmin: -140, xmax: 0, ymax: 7, c, xlabel: 'million years ago', series: [{ data, color: c.cold }] }); for (const k of [0, 2, 4, 6]) label(ctx, k ? `${k},000 km` : '0', 56, my(k) + 4, { color: c.muted, size: 11, align: 'right' }); for (const k of [120, 80, 40]) label(ctx, String(k), mx(-k), h - 9, { color: c.muted, size: 11, align: 'center' });

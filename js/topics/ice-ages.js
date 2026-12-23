@@ -12,7 +12,7 @@ export default {
       title: 'When New York lay under ice',
       body: [
         '<p>In Central Park in New York you can sit on dark rocks with long, straight scratches. No human made them. A sheet of ice slid over them, with stones frozen into its base. It was hundreds of metres thick, and that was only its edge.</p>',
-        '<p>At its peak 21,000 years ago, ice covered Canada and northern Europe. So much water was stored on land that the sea stood about 130 metres lower. The whole Earth was about 6 °C colder than before the age of factories. That sounds like little, but it changed everything.</p>',
+        '<p>At its peak 21,000 years ago, ice covered Canada and northern Europe. So much water was stored on land that the sea stood more than 120 metres lower. The whole Earth was about 6 °C colder than before the age of factories. That sounds like little, but it changed everything.</p>',
         '<p>The large lakes of North America, the fjords of Norway and many soft hills are traces of this time. In the last million years such <span class="term" data-def="A long cold time in which thick ice sheets cover large parts of the northern continents. The warm times between are much shorter.">ice ages</span> came about every 100,000 years.</p>',
       ].join(''),
     },

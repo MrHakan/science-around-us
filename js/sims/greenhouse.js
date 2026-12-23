@@ -62,7 +62,7 @@ export default {
     year: { label: 'Year', min: 1850, max: 2025, step: 1, value: 2025, format: (v) => String(Math.round(v)), when: (p) => p.mode === 'source' },
   },
   actions: { y1750: '1750 (280 ppm)', now: '2023 (420 ppm)', double: 'Doubled (560 ppm)', reset: 'Reset' },
-  readouts: { a: 'First', b: 'Second', c: 'Third' },
+  readouts: { a: { air: 'Average now', car: 'Air inside', source: 'CO₂ in the air' }, b: { air: 'The Earth', car: 'Dashboard', source: 'Gauges' }, c: { air: 'Settles at', car: 'That is', source: 'Carbon-13' } },
   notes: {
     molecule: { title: 'Carbon dioxide', text: 'Three atoms in a row, black and red. They bend and shake when infrared light hits them. Nitrogen and oxygen, which are not drawn, let it pass.' },
     balance: { title: 'The balance at the top', text: 'As long as less heat goes out than comes in, the Earth gets warmer. A warmer Earth sends out more, until both are equal again.' },
@@ -160,7 +160,7 @@ function air(s) {
       if ((clock += dt) < 0.12) return; clock = 0;
       hist.push([yr, T]); if (hist.length > 700) hist = hist.filter((_, i) => i % 2 === 0);
       lin.set(`in ${fmt(take, 1)} W/m²`); lout.set(`out ${fmt(out, 1)} W/m²`); lt.set(`${fmt(T, 1)} °C`);
-      const d = take - out; s.read('a', `Average temperature: ${fmt(T, 1)} °C`); s.read('b', Math.abs(d) < 0.12 ? 'In balance' : `${d > 0 ? 'Gains' : 'Loses'} ${fmt(Math.abs(d), 1)} W per m²`); s.read('c', `Will settle at ${fmt(settle(p.co2, p.bright, p.gases), 1)} °C`);
+      const d = take - out; s.read('a', `${fmt(T, 1).replace('-', '−')} °C`); s.read('b', Math.abs(d) < 0.12 ? 'Is in balance' : `${d > 0 ? 'Gains' : 'Loses'} ${fmt(Math.abs(d), 1)} W per m²`); s.read('c', `${fmt(settle(p.co2, p.bright, p.gases), 1).replace('-', '−')} °C`);
     },
     chart(ctx, w, h, c) {
       const end = settle(p.co2, p.bright, p.gases), all = hist.map((k) => k[1]), lo = Math.min(end, 13.5, ...all) - 0.4, hi = Math.max(end, 16.5, ...all) + 0.4, x1 = Math.max(100, yr);
@@ -226,7 +226,7 @@ function parked(s) {
       therm.set((T + 5) / 75); outer.set((p.outside + 5) / 75);
       if ((clock += dt) < 0.12) return; clock = 0;
       lIn.set(`inside ${fmt(T, 0)} °C`); lOut.set(`outside ${fmt(p.outside, 0)} °C`); lDash.set(`${fmt(top, 0)} °C`);
-      s.read('a', `Air inside: ${fmt(T, 0)} °C`); s.read('b', `Dashboard: ${fmt(top, 0)} °C`); s.read('c', T > 40 ? 'Deadly for a child or a dog' : `${fmt(T - p.outside, 0)} °C warmer than outside`);
+      s.read('a', `${fmt(T, 0)} °C`); s.read('b', `${fmt(top, 0)} °C`); s.read('c', T > 40 ? 'Deadly for a child or a dog' : `${fmt(T - p.outside, 0)} °C warmer than outside`);
     },
     chart(ctx, w, h, c) {
       const line = (open, shade) => Array.from({ length: 46 }, (_, i) => [i * 2, cabin(i * 2, p.outside, open, shade)]), hi = p.outside + 30, lo = p.outside - 3;
@@ -292,7 +292,7 @@ function origin(s) {
       if ((clock += dt) < 0.12) return; clock = 0;
       ppm.set(`${fmt(c, 0)} ppm CO₂`);
       const fit = aim.map((v, i) => Math.abs(scale(i, v) - scale(i, real[i])) < 0.07), count = fit.filter(Boolean).length;
-      s.read('a', `Carbon dioxide in ${Math.round(p.year)}: ${fmt(c, 0)} ppm`); s.read('b', p.year < 1950 ? 'Too early to tell: move the year on' : count === 3 ? 'All three gauges fit' : `${count} of 3 gauges fit`); s.read('c', `Carbon-13: ${fmt(f.c13, 1)} ‰ (measured ${fmt(m.c13, 1)} ‰)`);
+      s.read('a', `${fmt(c, 0)} ppm in ${Math.round(p.year)}`); s.read('b', p.year < 1950 ? 'Too early to tell: move the year on' : count === 3 ? 'All three gauges fit' : `${count} of 3 gauges fit`); s.read('c', `${fmt(f.c13, 1)} ‰ (measured ${fmt(m.c13, 1)} ‰)`.replaceAll('-', '−'));
     },
     chart(ctx, w, h, c) {
       const { mx, my } = plot(ctx, { x: 44, y: 12, w: w - 128, h: h - 36, xmin: 1850, xmax: 2025, ymin: 260, ymax: 440, c, xlabel: 'year', series: [{ data: CO2, color: c.warn }] }), y13 = (v) => my(260 + ((v + 9) / 2.8) * 180);
