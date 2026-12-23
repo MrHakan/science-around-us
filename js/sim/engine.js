@@ -407,7 +407,8 @@ export async function mountSim(lab, spec, { aspect = 16 / 10, minHeight = 300, m
   const ratio = () => pixelRatio * coarse;
   const fit = () => {
     const w = Math.max(240, frame.clientWidth || stage.clientWidth || 600);
-    const h = Math.round(clamp(w / (typeof aspect === 'function' ? aspect(w) : aspect), minHeight, maxHeight));
+    const fixed = Number(getComputedStyle(frame).getPropertyValue('--sim-height')); // set by the style of the share pictures
+    const h = fixed || Math.round(clamp(w / (typeof aspect === 'function' ? aspect(w) : aspect), minHeight, maxHeight));
     if (w === size.w && h === size.h) return;
     Object.assign(size, { w, h });
     frame.style.height = `${h}px`;

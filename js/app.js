@@ -7,6 +7,7 @@
 import { FIELDS, TOPICS, START_PATH, SEA_PATH, isBasic, topicById, topicsIn, groupsIn, indexInField } from './topics.js';
 import { QUESTIONS } from './questions.js';
 import { findPages } from './find.js';
+import { reportLine } from './report.js';
 import { createLab } from './kit.js';
 import { mountConceptMap } from './graph.js';
 import { ROOT, href, currentRoute, go } from './nav.js';
@@ -281,6 +282,7 @@ async function renderQuestion(item) {
         <div><h3>Where this comes from</h3><ul class="sources"></ul></div>
         <div><h3>The model</h3><p style="font:15px/1.5 var(--font-ui);margin:0">This is the lab from <a href="${href(sim.id)}">${esc(sim.title)}</a>. Its page says how the model works and what it leaves out.</p></div>
         <nav class="pager" aria-label="Next question"><a class="next" href="${href(`questions/${next.slug}`)}"><small>Next question →</small><strong>${esc(next.q)}</strong></a></nav>
+        ${reportLine(item.q, route)}
       </footer>
     </article>`;
   const root = main.querySelector('.story');
@@ -403,7 +405,7 @@ function renderAbout() {
         <h2>Using the labs without a mouse</h2>
         <p>Every lab works with a keyboard. Sliders and buttons take the usual keys. Tab to the picture and use the arrow keys to turn it, + and − to zoom, and 0 to return to the first view. Whatever you can drag on the picture also has a slider or a button. Every moving model has a Pause button, and if your device asks for reduced motion, models start paused and explanations wait for you to press the arrow.</p>
         <h2>Corrections</h2>
-        <p>Spotted an error? Please <a href="https://github.com/MrHakan/science-around-us/issues">open an issue</a>. The full research notes behind each page live in the repository’s <a href="https://github.com/MrHakan/science-around-us/blob/main/docs/curriculum.md">docs/curriculum.md</a>.</p>
+        <p>Spotted an error? Every idea and question has a link at its foot that opens a form with the name of the page, or write to us <a href="https://github.com/MrHakan/science-around-us/issues">on GitHub</a>. What the claims on the pages rest on is listed in <a href="https://github.com/MrHakan/science-around-us/tree/main/docs/facts">docs/facts</a>. The full research notes behind each page live in the repository’s <a href="https://github.com/MrHakan/science-around-us/blob/main/docs/curriculum.md">docs/curriculum.md</a>.</p>
       </article>
     </div>`;
 }
@@ -444,6 +446,7 @@ async function renderTopic(topic) {
           ${prev ? `<a class="prev" href="${href(prev.id)}"><small>← Previous</small><strong>${esc(prev.title)}</strong></a>` : ''}
           ${next ? `<a class="next" href="${href(next.id)}"><small>Next →</small><strong>${esc(next.title)}</strong></a>` : `<a class="next" href="${href(nextFieldStart(topic.field))}"><small>Next field →</small><strong>${esc(topicById(nextFieldStart(topic.field)).title)}</strong></a>`}
         </nav>
+        ${reportLine(topic.title, topic.id)}
       </footer>
     </article>`;
 

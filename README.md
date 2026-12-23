@@ -54,6 +54,7 @@ npm run look -- atoms          # contact sheet of a model's views and story step
 npm run props -- "organ(s, 'heart')" car    # any shared models side by side → test-results/props.png
 npm run check -- atoms         # rules for one idea's text, model and stories
 npm run index                  # after adding or renaming a question or a source
+npm run share -- new           # draws the picture for shared links of every new idea and question → share/
 npm run vendor                 # rebuild js/vendor/ (only when three.js is updated; needs npm ci)
 ```
 
@@ -88,6 +89,7 @@ pushes to `main` deploy to GitHub Pages.
 | `js/textbooks.js` | from textbook chapters to ideas |
 | `js/questions.js`, `js/sources.js` | indexes written by `npm run index` |
 | `js/sim/` | the 3D engine: stage and camera, shapes, ready-made models, labels and memos, story player |
+| `share/` | the picture of each idea and question that shows when somebody shares its link |
 | `assets/` | surface scans, planet maps, organ meshes ([credits](docs/credits.md)) |
 | `js/kit.js` | controls, readouts, animation clock, 2D chart helpers |
 | `js/learn.js` | "Guess first", "Check yourself" and spaced review (localStorage) |
