@@ -54,6 +54,17 @@ test('no stray files and no duplicate questions', () => {
   assert.equal(new Set(QUESTIONS.map((q) => q.q.toLowerCase())).size, QUESTIONS.length, 'duplicate question');
 });
 
+test('no code hides behind a line comment', () => {
+  // A line such as `x = 1; // why for (…) draw()` never draws. Three labs had one; nothing else notices it.
+  const code = /\b(for|if|while) \((let|const|!|[a-z]+[.( ])|;\s*(const|let|return)\b|(^|\s)[a-z]\w*(\.\w+)+(\(| [-+*]?= )[^;]*;/;
+  for (const dir of ['sims', 'sim', 'sim/props']) for (const f of readdirSync(new URL(`../js/${dir}/`, import.meta.url)).filter((x) => x.endsWith('.js'))) {
+    readFileSync(new URL(`../js/${dir}/${f}`, import.meta.url), 'utf8').split('\n').forEach((line, i) => {
+      const note = /\S.*?[;,{}()\]]\s+\/\/ (.*)$/.exec(line)?.[1];
+      assert.ok(!note || !code.test(note), `js/${dir}/${f}:${i + 1}: this looks like code that never runs: ${note?.slice(0, 80)}`);
+    });
+  }
+});
+
 test('question and source indexes are up to date (npm run index)', async () => {
   for (const [path, text] of Object.entries(await indexes())) assert.equal(readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'), text, `${path} is out of date: run npm run index`);
 });
