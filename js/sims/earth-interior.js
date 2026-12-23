@@ -94,11 +94,11 @@ function ray(p, s, kind) {
 /** All rays of one kind of wave: those that turn in the mantle, then those that meet the core. */
 const fans = {};
 const fanOf = (s, kind) => (fans[`${s}${kind}`] ??= (() => {
-  if (kind === 'uniform') return Array.from({ length: 90 }, (_, i) => ({ ...ray((RE / speedAt(RE, s, kind)) * Math.sin(((i + 1) / 91) * (Math.PI / 2)), s, kind), core: false }));
-  const L = []; for (let i = 0; i < 78; i++) { const r = 6345 - (6345 - 3483) * (i / 77); L.push({ ...ray(r / speedAt(r, s, kind), s, kind), core: false }); } const rim = CMB / speedAt(CMB + 1, s, kind); for (let i = 0; i < 70; i++) L.push({ ...ray(rim * (1 - (i + 0.02) / 70), s, kind), core: true }); return L;
+  if (kind === 'uniform') return Array.from({ length: 90 }, (_, i) => ({ ...ray((RE / speedAt(RE, s, kind)) * Math.sin(((i + 0.02) / 90) * (Math.PI / 2)), s, kind), core: false }));
+  const L = []; for (let i = 0; i < 78; i++) { const r = 6346.5 - (6346.5 - 3483) * (i / 77); /* the first ray turns right under the crust and comes up at 4.9° */ L.push({ ...ray(r / speedAt(r, s, kind), s, kind), core: false }); } const rim = CMB / speedAt(CMB + 1, s, kind); for (let i = 0; i < 70; i++) L.push({ ...ray(rim * (1 - (i + 0.02) / 69.03), s, kind), core: true }); return L; // the last one runs almost through the centre
 })());
 /** First arrival (seconds) at an angle, or null in the shadow. Neighbouring rays of one family enclose the station. */
-const arrival = (s, kind, angle) => { let best = null; const L = fanOf(s, kind); for (let i = 1; i < L.length; i++) { const a = L[i - 1], b = L[i]; if (a.stopped || b.stopped || a.core !== b.core || (a.deep > ICB) !== (b.deep > ICB) && kind === 'real' || (a.dist - angle) * (b.dist - angle) > 0) continue; const f = (angle - a.dist) / (b.dist - a.dist || 1), t = a.time + (b.time - a.time) * f; if (best === null || t < best.t) best = { t, inner: kind === 'real' && a.deep < ICB }; } return best; };
+const arrival = (s, kind, angle) => { let best = null; const L = fanOf(s, kind); angle = Math.min(angle, 179.9 * DEG); for (let i = 1; i < L.length; i++) { const a = L[i - 1], b = L[i]; if (a.stopped || b.stopped || a.core !== b.core || (a.deep > ICB) !== (b.deep > ICB) && kind === 'real' || (a.dist - angle) * (b.dist - angle) > 0) continue; const f = (angle - a.dist) / (b.dist - a.dist || 1), t = a.time + (b.time - a.time) * f; if (best === null || t < best.t) best = { t, inner: kind === 'real' && a.deep < ICB }; } return best; };
 
 // ---------- the Earth, cut in half ----------
 

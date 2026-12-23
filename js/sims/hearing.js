@@ -212,9 +212,9 @@ function unrolled(s) {
 
 // ---------- 3. hair cells on a loud evening ----------
 
-/** Loss after `nights` evenings at L decibels for `h` hours. Safe time by the 85 dB, 3 dB rule (NIOSH 1998). */
+/** Loss after `nights` evenings at L decibels for `h` hours. Safe time by the 85 dB, 3 dB rule (NIOSH 1998). The losses are a rough estimate: nerve contacts go first, cells much later. */
 function harm(L, h, nights) {
-  const safe = 8 / 2 ** ((L - 85) / 3), dose = h / safe, torn = smooth(L, 113, 130) * (1 - Math.exp(-h * 1.6)), worn = 1 - Math.exp(-(((dose * nights) / 1500) ** 0.85));
+  const safe = 8 / 2 ** ((L - 85) / 3), dose = h / safe, torn = smooth(L, 113, 130) * (1 - Math.exp(-h * 1.6)), worn = 1 - Math.exp(-(((dose * nights) / 12000) ** 0.85));
   return { safe, dose, cells: clamp(torn + (1 - torn) * worn * 0.85, 0, 0.98), nerves: clamp(torn + 0.85 * smooth(L, 92, 112) * (1 - Math.exp(-dose * 0.12 * Math.sqrt(nights))), 0, 0.98), tired: clamp(smooth(L, 78, 108) * (1 - Math.exp(-dose * 0.5)), 0, 1) };
 }
 

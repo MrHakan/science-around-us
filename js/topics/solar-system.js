@@ -12,13 +12,13 @@ export default {
       title: 'One star and eight planets',
       body: [
         '<p>In the middle is the Sun, a <span class="term" data-def="A huge ball of hot gas that shines by joining small atoms into larger ones.">star</span>. It holds more than 99 percent of all the matter in the Solar System. Its gravity keeps everything else on its path.</p>',
-        '<p>Near the Sun lie four small worlds of rock: Mercury, Venus, Earth and Mars. Farther out are the giants. Jupiter and Saturn are made mostly of gas, Uranus and Neptune mostly of thick, hot fluids of water, ammonia and methane. Between Mars and Jupiter circle many thousands of <span class="term" data-def="A lump of rock or metal, from metres to hundreds of kilometres across, that circles the Sun.">asteroids</span>. Beyond Neptune lie icy bodies such as Pluto, and from there come many <span class="term" data-def="A ball of ice and dust that grows a glowing tail when it comes close to the Sun.">comets</span>.</p>',
+        '<p>Near the Sun lie four small worlds of rock: Mercury, Venus, Earth and Mars. Farther out are the giants. Jupiter and Saturn are made mostly of hydrogen and helium: gas on the outside, pressed into a liquid farther down. Uranus and Neptune are mostly thick, hot fluids of water, ammonia and methane. Between Mars and Jupiter circle more than a million known <span class="term" data-def="A lump of rock or metal, from metres to hundreds of kilometres across, that circles the Sun.">asteroids</span>. Beyond Neptune lie icy bodies such as Pluto, and from there come many <span class="term" data-def="A ball of ice and dust that grows a glowing tail when it comes close to the Sun.">comets</span>.</p>',
       ].join(''),
     },
     {
       title: 'Mostly empty space',
       body: [
-        '<p>Pictures cannot show the true distances. Shrink the Sun to a large orange. The Earth is then a grain of sand nine metres away. Jupiter is a small cherry nearly 50 metres off, and Neptune a peppercorn at almost 300 metres.</p>',
+        '<p>Pictures cannot show the true distances. Shrink the Sun to a large orange. The Earth is then a grain of sand nine metres away. Jupiter is a pea nearly 50 metres off, and Neptune a peppercorn at almost 300 metres.</p>',
         '<p>The farther out a planet is, the weaker the Sun’s pull and the slower the planet moves. It also has a longer way to go. The Earth needs one year for a round, Jupiter twelve, and Neptune 165.</p>',
       ].join(''),
     },
@@ -74,7 +74,7 @@ export default {
     meaning: 'The time T of one round in years and the distance a from the Sun, counted in Earth distances. A planet four times as far out needs eight years.',
   },
   tryThis: [
-    'Raise “Years per second” to 10. Mercury races round the Sun, while Neptune hardly moves.',
+    'Raise “Years per second” to 1. Mercury races round the Sun, while Neptune hardly moves.',
     'Switch “Halley’s Comet” off and on, and watch its place in the strip below. It leaves the flat band of the planets and goes round the other way.',
     'Choose “How it began” and press “Start with a cloud”. The thickness falls, and soon all grains go the same way.',
     'Set “Spin of the cloud” to none. Now nothing holds the grains up, and nearly all of them fall into the middle.',
@@ -127,6 +127,7 @@ export default {
     { title: 'OpenStax Astronomy 2e — 7.4 Origin of the Solar System', url: 'https://openstax.org/books/astronomy-2e/pages/7-4-origin-of-the-solar-system' },
     { title: 'OpenStax Astronomy 2e — 14.3 Formation of the Solar System', url: 'https://openstax.org/books/astronomy-2e/pages/14-3-formation-of-the-solar-system' },
     { title: 'NASA — Planetary Fact Sheet', url: 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/' },
-    { title: 'P. J. Armitage (2011), Dynamics of Protoplanetary Disks', url: 'https://arxiv.org/abs/1011.1496' },
+    { title: 'OpenStax Astronomy 2e — 7.1 Overview of Our Planetary System', url: 'https://openstax.org/books/astronomy-2e/pages/7-1-overview-of-our-planetary-system' },
+    { title: 'IAU Minor Planet Center — Latest Published Data (number of known asteroids)', url: 'https://www.minorplanetcenter.net/mpc/summary' },
   ],
 };

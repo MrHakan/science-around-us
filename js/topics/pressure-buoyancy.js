@@ -43,7 +43,7 @@ export default {
       title: 'How we found out', deeper: true,
       body: [
         '<p>Around 250 BCE the Greek mathematician Archimedes of Syracuse worked out the law of buoyancy in his treatise <em>On Floating Bodies</em>. According to the famous account recorded by Vitruvius, Archimedes used water displacement to check whether a royal gold crown had been adulterated with lighter silver without melting it down.</p>',
-        '<p>In the 1640s Blaise Pascal demonstrated with barrels and tall water columns that hydrostatic pressure depends only on depth and fluid density, not on the shape of the container. In the 1870s the British reformer Samuel Plimsoll campaigned for mandatory load-line markings on merchant vessels — enacted in 1876 — after many overloaded, unseaworthy “coffin ships” foundered in heavy seas.</p>',
+        '<p>In 1586 the Flemish engineer Simon Stevin worked out that hydrostatic pressure depends only on depth and fluid density, not on the shape of the container. Blaise Pascal explained it with vessels of different shapes, in a book printed in 1663, a year after his death. In the 1870s the British reformer Samuel Plimsoll campaigned for mandatory load-line markings on merchant vessels — enacted in 1876 — after many overloaded, unseaworthy “coffin ships” foundered in heavy seas.</p>',
       ].join(''),
     },
     {
@@ -83,7 +83,7 @@ export default {
       'It floats right on top of the water',
     ],
     answer: 1,
-    check: 'Click “Steel”, then switch on “Hollow hull (same mass)” and compare “Average density” and “Under water” below the lab.',
+    check: 'Click “Steel”, then switch on “Hollow hull (same mass)” and compare “Average density or depth” and “Under water” below the lab.',
     explain: 'The hull holds the same 7850 kg of steel but encloses 12 m³, so its average density is about 654 kg/m³. That is less than water, so it floats about 65 % submerged.',
   },
   quiz: [
@@ -120,7 +120,8 @@ export default {
   ],
   sources: [
     { title: 'OpenStax University Physics Vol. 1, ch. 14 — Fluid Mechanics', url: 'https://openstax.org/books/university-physics-volume-1/pages/14-introduction' },
-    { title: 'OpenStax University Physics Vol. 1, ch. 5 — Newton’s Laws of Motion', url: 'https://openstax.org/books/university-physics-volume-1/pages/5-introduction' },
-    { title: 'AAAS Project 2061 — Science for All Americans', url: 'https://www.project2061.org/publications/sfaa/online/intro.htm' },
+    { title: 'University Physics Volume 1, section 14.1: Fluids, Density, and Pressure', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-1/pages/14-1-fluids-density-and-pressure' },
+    { title: 'University Physics Volume 1, section 14.4: Archimedes’ Principle and Buoyancy', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-1/pages/14-4-archimedes-principle-and-buoyancy' },
+    { title: 'Apparatus for showing the hydrostatic paradox', by: 'Museo Galileo', url: 'https://catalogue.museogalileo.it/object/ApparatusForShowingHydrostaticParadox.html' },
   ],
 };

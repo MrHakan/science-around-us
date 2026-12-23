@@ -13,7 +13,7 @@ export default {
       body: [
         '<p>Cut a gold bar in half, and you have two pieces of gold. Yellow, shiny, heavy. Cut again and again, and nothing changes for a long time. But at a few dozen <span class="term" data-def="One millionth of a millimetre. About four atoms side by side.">nanometres</span>, something odd happens: the gold turns red.</p>',
         '<p>It is still gold, with the same atoms. What has changed is the size. In a large piece, the loose electrons of the metal can run anywhere. In a tiny ball they are locked in. Light makes them swing back and forth together, like water in a bathtub. For balls of 20 nanometres the best rhythm is that of green light. The green is swallowed, and what remains looks red.</p>',
-        '<p>So the colour depends on the size. Balls of 60 nanometres look purple, and larger ones look blue.</p>',
+        '<p>So the colour depends on the size. Balls of 60 nanometres are still red. Those of 80 to 90 look purple, and larger ones look blue.</p>',
       ].join(''),
     },
     {
@@ -87,7 +87,7 @@ export default {
       q: 'A sugar cube and the same amount of powdered sugar go into two cups of tea. Which dissolves first, and why?',
       options: ['The cube, because it is heavier', 'The powder, because it has more surface', 'Both together, because the amount is equal'],
       answer: 1,
-      why: 'Water can only reach the outside of each grain. The powder has thousands of times more outside for the same amount of sugar.',
+      why: 'Water can only reach the outside of each grain. The powder has hundreds of times more outside for the same amount of sugar.',
     },
     {
       q: 'You rub a lotus leaf between your fingers. Afterwards water sticks to it. What have you done?',
@@ -104,6 +104,7 @@ export default {
   ],
   sources: [
     { title: 'Syntheses of gold and silver dichroic nanoparticles; looking at the Lycurgus cup colors', by: 'F. Dekker et al.', year: 2020, url: 'https://doi.org/10.1515/cti-2019-0011' },
+    { title: 'Mie theory and the dichroic effect for spherical gold nanoparticles: an experimental approach', by: 'E. G. Wrigglesworth, J. H. Johnston', year: 2021, url: 'https://doi.org/10.1039/d1na00148e' },
     { title: 'Superhydrophobicity in perfection: the outstanding properties of the lotus leaf', by: 'H.-J. Ensikat et al.', year: 2011, url: 'https://doi.org/10.3762/bjnano.2.19' },
     { title: 'A Review of Microplastics in Table Salt, Drinking Water, and Air: Direct Human Exposure', by: 'Q. Zhang et al.', year: 2020, url: 'https://doi.org/10.1021/acs.est.9b04535' },
   ],

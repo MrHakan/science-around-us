@@ -92,7 +92,7 @@ export default {
       why: 'Mass is the amount of matter, so the rice still holds 2 kg anywhere. Weight is the pull of gravity on that mass, and the Moon pulls more weakly than Earth.',
     },
     {
-      q: 'GPS satellites circle Earth for years without firing their engines. What keeps them up?',
+      q: 'GPS satellites circle Earth for years. They fire small thrusters only now and then, to correct their place. What keeps them up the rest of the time?',
       options: [
         'They are too high for Earth’s gravity to reach',
         'They fall sideways fast enough to keep missing Earth',
@@ -114,7 +114,7 @@ export default {
   ],
   sources: [
     { title: 'OpenStax University Physics Vol. 1, ch. 13 — Gravitation', url: 'https://openstax.org/books/university-physics-volume-1/pages/13-introduction' },
-    { title: 'OpenStax University Physics Vol. 1, ch. 5 — Newton’s Laws of Motion', url: 'https://openstax.org/books/university-physics-volume-1/pages/5-introduction' },
-    { title: 'AAAS Project 2061 — Science for All Americans', url: 'https://www.project2061.org/publications/sfaa/online/intro.htm' },
+    { title: 'University Physics Volume 1, section 13.6: Tidal Forces', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-1/pages/13-6-tidal-forces' },
+    { title: 'University Physics Volume 1, section 13.4: Satellite Orbits and Energy', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-1/pages/13-4-satellite-orbits-and-energy' },
   ],
 };

@@ -21,7 +21,7 @@ export default {
       body: [
         '<p>Digestion begins with your very first chew. Saliva moistens food and carries an enzyme called amylase, which starts snipping long starch chains into shorter sugars. That is why plain bread begins to taste faintly sweet if you chew it slowly.</p>',
         '<p>Swallowed food drops into the stomach, a muscular bag filled with strong acid. That acid kills many germs on your food and unfolds tangled proteins so a stomach enzyme called pepsin can start cutting them.</p>',
-        '<p>Even after hours of churning, very little food has entered your blood yet. The stomach is mostly a mixing and acid-bath chamber preparing food for the next stage.</p>',
+        '<p>The stomach wall itself lets hardly any food into your blood. The stomach is mostly a mixing and acid-bath chamber. It hands the food on to the next stage, a spoonful at a time.</p>',
       ].join(''),
     },
     {
@@ -50,7 +50,7 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>One chain in the lab stands for one gram of food, and eight links stand for thousands. The clock is squeezed: about thirty hours pass in under a minute, and the stomach and large intestine are hurried along most. Times differ a lot from meal to meal and from person to person.</p>',
+        '<p>One chain in the lab stands for one gram of food, and eight links stand for thousands. The clock is squeezed: about thirty hours pass in under a minute, and the stomach and large intestine are hurried along most. Times differ a lot from meal to meal and from person to person. The lab also moves the whole meal as one lump. In life the stomach empties bit by bit, and after two or three hours about half the sugar of a meal has already reached the blood.</p>',
         '<p>Real digestion also takes in vitamins, minerals and several litres of water. Most digested fat goes into the lymph vessels first and joins the blood later, not through the liver as drawn. The left part of the liver is cut away here, because it would cover the stomach. The small intestine is really several metres long, with villi on folds and still finer hairs on every villus, so its surface gain is far larger than the lab’s.</p>',
         '<p>The stomach wall is not to scale: real acid particles are far smaller and far more numerous, and the pH readings are estimated from how many reach the cells.</p>',
       ].join(''),
@@ -100,14 +100,14 @@ export default {
       why: 'Saliva carries an enzyme called amylase. It snips long starch chains, which do not taste sweet, into shorter sugars that do. This is the first step of chemical digestion.',
     },
     {
-      q: 'Your stomach has been churning a big lunch for two hours. How much of that lunch has reached your blood so far?',
+      q: 'Your stomach is churning a big lunch. How much of that food passes into your blood through the stomach wall?',
       options: [
         'Most of it, because the stomach absorbs food',
         'About half, with the rest absorbed later',
         'Very little, because absorption happens further on',
       ],
       answer: 2,
-      why: 'The stomach mixes food with acid and starts cutting proteins, but it absorbs very little. Nearly all absorption happens later, in the small intestine, where villi pass small molecules into the blood.',
+      why: 'The stomach mixes food with acid, starts cutting proteins and hands the food on bit by bit. Nearly all absorption happens in the small intestine, where villi pass small molecules into the blood.',
     },
     {
       q: 'A spoonful of olive oil and a spoonful of sugar weigh the same. Which gives your body more energy?',
@@ -123,5 +123,6 @@ export default {
   sources: [
     { title: 'OpenStax Biology 2e, ch. 34 — Animal Nutrition and the Digestive System', url: 'https://openstax.org/books/biology-2e/pages/34-introduction' },
     { title: 'NIDDK — Your Digestive System & How It Works', url: 'https://www.niddk.nih.gov/health-information/digestive-diseases/digestive-system-how-it-works' },
+    { title: 'Absorption patterns of meals containing complex carbohydrates in type 1 diabetes', by: 'D. Elleri et al.', year: 2013, url: 'https://doi.org/10.1007/s00125-013-2852-x' },
   ],
 };

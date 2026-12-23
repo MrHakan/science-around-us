@@ -21,7 +21,7 @@ export default [
     slug: 'how-does-a-rainbow-form',
     q: 'How does a rainbow form?',
     path: ['optics', 'light-color', 'water-cycle'],
-    answer: 'Sunlight enters a raindrop, bounces off its back and comes out again, split into colours. Most of it leaves at an angle of about 42 degrees. So only the drops that lie 42 degrees away from the shadow of your head shine at you, and together they form an arc.',
+    answer: 'Sunlight enters a raindrop, and a small part of it bounces off the back and comes out again, split into colours. This light is brightest at an angle of about 42 degrees. So only the drops that lie 42 degrees away from the shadow of your head shine at you, and together they form an arc.',
     steps: [
       { title: 'Into one raindrop', text: 'A beam of sunlight meets a drop. It bends as it enters, bounces off the back, and bends again on the way out. It leaves roughly back the way it came.', view: 'drop', set: { mode: 'drop', hit: 0.86, crowd: false }, memos: [{ at: 'entry', title: 'In', text: 'The light slows down and turns.' }, { at: 'backwall', title: 'Bounce', text: 'Part of it is reflected here. The rest is lost out of the back.' }] },
       { title: 'The colours come apart', text: 'Water slows violet light a little more than red, so violet turns a little more. The colours leave the drop side by side. Here the gap between them is drawn three times too wide.', view: 'exit', hold: 11, memos: [{ at: 'exit', title: 'Red and violet part', text: 'Red leaves at 42.4 degrees, violet at 40.7.' }] },

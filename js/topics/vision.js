@@ -19,7 +19,7 @@ export default {
       title: 'Rods for the night, cones for the day',
       body: [
         '<p>Most of these cells are <span class="term" data-def="Slim light-sensing cells in the eye that work in very faint light but cannot tell colours apart.">rods</span>. They are so sensitive that a single packet of light is enough to stir one. But all rods are the same kind. A rod can only report “some light” or “no light”, so night vision is grey.</p>',
-        '<p>The others are <span class="term" data-def="Light-sensing cells for bright light. Three kinds react to different colours, which makes colour vision possible.">cones</span>, about five million of them. They need much more light. Most sit in the middle of the retina, where you look directly. That is why a faint star can vanish when you look straight at it, and come back when you look just beside it.</p>',
+        '<p>The others are <span class="term" data-def="Light-sensing cells for bright light. Three kinds react to different colours, which makes colour vision possible.">cones</span>, about five million of them. They need much more light. They are packed most tightly in the middle of the retina, where you look directly, and the very centre has no rods at all. That is why a faint star can vanish when you look straight at it, and come back when you look just beside it.</p>',
         '<p>When you walk from the sun into a dark room, you first see almost nothing. The rods have been flooded with light and need time to rebuild their molecules. After ten minutes you see much better, and after about half an hour as well as you ever will.</p>',
       ].join(''),
     },
@@ -79,7 +79,7 @@ export default {
   tryThis: [
     'Drag “Light” from “sunny day” down to “full moon”. The colours fade, and the red tomato turns darkest of all.',
     'Press “Switch off the light”. At first you see almost nothing. Within about twenty minutes of model time the rods take over.',
-    'Choose “Screen colours” and press “Match the lamp”. The magnified pixels show red and green, yet from afar the screen is as yellow as the lamp.',
+    'Choose “Screen colours” and press “Match the lamp”. The magnified pixels show red and green, yet from afar the screen is nearly as yellow as the lamp.',
     'Set “Colour of the lamp” to 500 nm and match again. The screen gets close but stays paler than the pure blue-green.',
     'Choose “Blind spot” and drag “Distance to the card” from 50 to 29 cm. The red dot vanishes, and comes back when you get closer than 25 cm.',
   ],

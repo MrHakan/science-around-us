@@ -52,7 +52,7 @@ export default {
       body: [
         '<p>The dish holds one kind of gut bacterium with a smooth temperature curve and food for about 380 cells. A real dish feeds billions. Real microbes vary hugely: some thrive in hot springs or icy seas, and they divide in anything from twenty minutes to many hours. Some, such as <em>Listeria</em>, even keep growing slowly in a fridge. In the lab, exactly one resistant cell appears by chance once the dish has grown. In reality this depends on luck, and a sick body also has an immune system that helps clear the survivors.</p>',
         '<p>In “Milk to yoghurt” the protein balls and the bacteria do not share one scale: real yoghurt bacteria are about ten times as long as a protein ball is wide. Milk is also heated before the starter goes in, which makes the net firmer. The lab skips that step.</p>',
-        '<p>“Count your cells” uses estimates for one average man. Women, children and different diets give other numbers, but the two sides stay of similar size.</p>',
+        '<p>“Count your cells” uses estimates for one average man. In women, who have less blood, and in babies the bacteria may be about twice as many as the human cells.</p>',
       ].join(''),
     },
   ],
@@ -123,6 +123,7 @@ export default {
   sources: [
     { title: 'OpenStax Microbiology, ch. 1 — An Invisible World', url: 'https://openstax.org/books/microbiology/pages/1-introduction' },
     { title: 'OpenStax Biology 2e, ch. 22 — Prokaryotes: Bacteria and Archaea', url: 'https://openstax.org/books/biology-2e/pages/22-introduction' },
+    { title: 'Revised Estimates for the Number of Human and Bacteria Cells in the Body', by: 'R. Sender, S. Fuchs, R. Milo', year: 2016, url: 'https://doi.org/10.1371/journal.pbio.1002533' },
     { title: 'OpenStax Biology 2e, ch. 21 — Viruses', url: 'https://openstax.org/books/biology-2e/pages/21-introduction' },
     { title: 'World Health Organization — Antimicrobial resistance', url: 'https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance' },
   ],

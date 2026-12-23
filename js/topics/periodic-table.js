@@ -48,7 +48,7 @@ export default {
     },
   ],
   everyday: [
-    'Lithium-ion batteries use lithium’s tiny size and low ionisation energy at the top of group 1 to store a lot of energy per gram.',
+    'Lithium, at the top of group 1, is the lightest of all metals and gives up its outer electron easily. That is why lithium-ion batteries store a lot of energy per gram.',
     'Gallium melts at about 30 °C (303 K), so a solid lump turns into a silvery puddle in the palm of your hand.',
     'Only two elements — mercury and bromine — are liquid at room temperature (25 °C / 298 K).',
     'Silicon and germanium sit next to carbon in group 14 and share its four-bond pattern, making silicon the backbone of computer chips.',
@@ -63,7 +63,7 @@ export default {
   },
   tryThis: [
     'Press “Find gold”, then set the height to “Electronegativity”. Gold becomes the tallest of all the metals.',
-    'Press “Warm to 32 °C”. Gallium (Ga) and caesium (Cs) turn blue: they melt, next to mercury and bromine, which were liquid already.',
+    'Press “Warm to 32 °C”. Gallium (Ga) and caesium (Cs) turn blue: they melt, next to mercury and bromine, which were liquid already. Francium (Fr) changes too, but its melting point is only an estimate.',
     'Set the colour to “Solid, liquid or gas” and drag Temperature up to about 1,540 °C. Iron melts, while tungsten (W) stays solid until 3,422 °C.',
     'Press “Mendeleev’s gaps”. Scandium, gallium and germanium rise: he left their places empty and described them before anyone had seen them.',
     'Press “Bring a flame” and compare what the two balloons leave behind.',
@@ -112,8 +112,8 @@ export default {
     },
   ],
   sources: [
-    { title: 'OpenStax Chemistry 2e, ch. 6 — Electronic structure and periodic properties', url: 'https://openstax.org/books/chemistry-2e/pages/6-introduction' },
-    { title: 'OpenStax Chemistry 2e, ch. 2 — Atoms, molecules and ions', url: 'https://openstax.org/books/chemistry-2e/pages/2-introduction' },
+    { title: 'Chemistry 2e, section 6.5: Periodic Variations in Element Properties', by: 'OpenStax', url: 'https://openstax.org/books/chemistry-2e/pages/6-5-periodic-variations-in-element-properties' },
+    { title: 'Chemistry 2e, section 2.5: The Periodic Table', by: 'OpenStax', url: 'https://openstax.org/books/chemistry-2e/pages/2-5-the-periodic-table' },
     { title: 'PubChem Periodic Table of Elements', url: 'https://pubchem.ncbi.nlm.nih.gov/periodic-table/' },
   ],
 };

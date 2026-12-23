@@ -42,7 +42,7 @@ export default {
   readouts: { a: 'Now', b: 'Counted', c: 'Result' },
   notes: {
     stigma: { title: 'The sticky tip', text: 'Pollen that lands here can sprout. The plant checks where it comes from: many flowers refuse their own.' },
-    anther: { title: 'Pollen', text: 'Each grain carries two sperm cells of the plant. A large flower makes hundreds of thousands of grains.' },
+    anther: { title: 'Pollen', text: 'Each grain brings two sperm cells to an egg. In most plants they form only while the tube grows. A large flower makes hundreds of thousands of grains.' },
     pip: { title: 'Not a seed, a fruit', text: 'Each “pip” on a strawberry is a tiny fruit of its own. The red part is the swollen end of the stalk.' },
     brakeAt: { title: 'Wait or go', text: 'Two hormones pull in opposite directions. Abscisic acid (ABA) says wait, gibberellin (GA) says go.' },
   },
@@ -130,6 +130,8 @@ function cutFlower(s) {
 
 /** Share of pips that get pollen: from the flower itself, shaken by wind, brought by bees (cage trials: 53, 67 and 91 %). */
 const share = (wind, visits) => { const calm = wind ? 0.67 : 0.53; return calm + (0.91 - calm) * (1 - Math.exp(-visits / 4)); };
+/** Grams of a berry by share of fertilised pips. Measured are the ratios (Klatt 2014: with bees 11.0 % heavier than with wind, 30.3 % heavier than without help); the grams are a usual size. */
+const weight = (live) => (live < 0.67 ? lerp(14, 16.4, (live - 0.53) / 0.14) : lerp(16.4, 18.2, (live - 0.67) / 0.24)), GRAMS = 36.2; // GRAMS: turns the size of the model into grams, so that a full berry keeps its shape
 
 function berries(s) {
   const { p, THREE: T } = s, root = s.add(s.group()), rand = s.rng(33), low = s.low, NP = 150, NU = low ? 30 : 56, NV = low ? 20 : 38;
@@ -138,14 +140,14 @@ function berries(s) {
   const PIP = Array.from({ length: NP }, (_, i) => { const y = 1 - (2 * (i + 0.5)) / NP, a = i * 2.39996, r = Math.sqrt(1 - y * y), d = [Math.cos(a) * r, y, Math.sin(a) * r], patch = 0.5 + 0.5 * Math.sin(d[0] * 3.1 + 1.2) * Math.cos(d[2] * 2.7 + 0.6 + d[1]); return { d, late: 0.34 * (1 - (y + 1) / 2) + 0.42 * patch + 0.24 * rand() }; }), rank = [...PIP].sort((a, b) => a.late - b.late); rank.forEach((o, i) => { o.order = (i + 0.5) / NP; });
   const form = (y) => (y > 0 ? 0.9 - 0.07 * y : 0.9 + 0.12 * y - 0.42 * y ** 3); // wide at the leaves, pointed at the tip
   const make = (x) => {
-    const g = new T.SphereGeometry(1, NU, NV), at = g.attributes.position, D = Float32Array.from(at.array), col = new Float32Array(at.count * 3); g.setAttribute('color', new T.BufferAttribute(col, 3)); const m = s.mesh(g, '#ffffff', { vertexColors: true, rough: 0.28 }), pips = s.many(new T.SphereGeometry(0.03, 8, 6).scale(0.8, 1.25, 0.6), NP, 'yellow', { rough: 0.5 }), hang = s.group(m, pips.mesh); hang.position.set(x, 1.95, 0); root.add(hang);
+    const g = new T.SphereGeometry(1, NU, NV), at = g.attributes.position, D = Float32Array.from(at.array), col = new Float32Array(at.count * 3); g.setAttribute('color', new T.BufferAttribute(col, 3)); const m = s.mesh(g, '#ffffff', { vertexColors: true, rough: 0.28 }), pips = s.many(new T.SphereGeometry(0.03, 8, 6).scale(0.8, 1.25, 0.6), NP, 'yellow', { rough: 0.5 }), fruit = s.group(m, pips.mesh), hang = s.group(fruit); hang.position.set(x, 1.95, 0); root.add(hang);
     // Leaves at the top and the stalk it hangs from.
     for (let i = 0; i < 7; i++) { const l = leaf(s, { size: 0.55, name: 'leaf' }); l.rotation.set(0, (i / 7) * TAU, -0.1 + 0.4 * (i % 2)); l.scale.z *= 0.75; l.position.y = 0.86; hang.add(l); } hang.add(s.tube([[0, 0.8, 0], [0.05, 1.15, -0.05], [-0.25, 1.75, -0.25], [-0.75, 1.9, -0.6]], 0.035, 'leaf', { seg: 24 }));
     const ripe = s.tone('red').lerp(s.tone('blood'), 0.35), pale = s.tone('grass').lerp(s.tone('white'), 0.55), c = new T.Color(), up = new T.Vector3(0, 0, 1), v = new T.Vector3(), o = { x, hang, part: 0, grams: 0 };
     const radius = (dx, dy, dz, live) => { let sum = 0, all = 0; for (const o2 of PIP) { const dot = dx * o2.d[0] + dy * o2.d[1] + dz * o2.d[2]; if (dot < 0.8) continue; const w2 = Math.exp((dot - 1) * 22); all += w2; if (o2.order < live) sum += w2; } return sum / (all || 1); };
     o.set = (live) => {
-      o.part = live; let vol = 0; for (let i = 0; i < at.count; i++) { const dx = D[i * 3], dy = D[i * 3 + 1], dz = D[i * 3 + 2], k = radius(dx, dy, dz, live), r = 0.92 * form(dy) * (0.46 + 0.54 * k ** 0.8); at.setXYZ(i, dx * r, dy * r * 1.12, dz * r); vol += r ** 3; c.copy(pale).lerp(ripe, ramp(k, 0.15, 0.7)); c.toArray(col, i * 3); }
-      at.needsUpdate = g.attributes.color.needsUpdate = true; g.computeVertexNormals(); o.grams = (vol / at.count) * 34; let i = 0; for (const o2 of PIP) { const [dx, dy, dz] = o2.d, on = o2.order < live, k = radius(dx, dy, dz, live), r = 0.92 * form(dy) * (0.46 + 0.54 * k ** 0.8); v.set(dx, dy * 0.95, dz).normalize(); q.setFromUnitVectors(up, v); pips.turn(i, dx * r * 1.005, dy * r * 1.12, dz * r * 1.005, on ? 1.15 : 0.55, q).tint(i++, on ? 'yellow' : 'brown'); } pips.done(); return o;
+      o.part = live; let vol = 0, all = 0; for (let i = 0; i < at.count; i++) { const dx = D[i * 3], dy = D[i * 3 + 1], dz = D[i * 3 + 2], k = radius(dx, dy, dz, live), r = 0.92 * form(dy) * (0.46 + 0.54 * k ** 0.8); at.setXYZ(i, dx * r, dy * r * 1.12, dz * r); const w = Math.hypot(dx, dz); vol += w * r ** 3; all += w; c.copy(pale).lerp(ripe, ramp(k, 0.15, 0.7)); c.toArray(col, i * 3); }
+      at.needsUpdate = g.attributes.color.needsUpdate = true; g.computeVertexNormals(); o.grams = weight(live); const grow = Math.cbrt(o.grams / (GRAMS * (vol / all))); fruit.scale.setScalar(grow); fruit.position.y = 0.855 * (1 - grow); /* the whole berry swells until its volume fits the weight; the top stays under the leaves */ let i = 0; for (const o2 of PIP) { const [dx, dy, dz] = o2.d, on = o2.order < live, k = radius(dx, dy, dz, live), r = 0.92 * form(dy) * (0.46 + 0.54 * k ** 0.8); v.set(dx, dy * 0.95, dz).normalize(); q.setFromUnitVectors(up, v); pips.turn(i, dx * r * 1.005, dy * r * 1.12, dz * r * 1.005, on ? 1.15 : 0.55, q).tint(i++, on ? 'yellow' : 'brown'); } pips.done(); return o;
     };
     return o;
   };

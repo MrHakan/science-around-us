@@ -39,8 +39,8 @@ export default {
     {
       title: 'The maths', deeper: true,
       body: [
-        '<p>How much a beam resists bending depends on its material and on the second moment of its area. For a tube this is <i>I</i> = π/4 · (<i>R</i>⁴ − <i>r</i>⁴), with the outer radius <i>R</i> and the inner radius <i>r</i>. The fourth power is the point: material twice as far out counts sixteen times as much.</p>',
-        '<p>Take the shaft of a thigh bone, 27 mm wide with a hollow of half that width. A solid rod with the same amount of bone would be only 23 mm wide. The tube is 1.7 times as stiff and breaks at 1.45 times the load. In the lab you can read this as 332 against 230 kilograms.</p>',
+        '<p>How much a beam resists bending depends on its material and on the second moment of its area. For a tube this is <i>I</i> = π/4 · (<i>R</i>⁴ − <i>r</i>⁴), with the outer radius <i>R</i> and the inner radius <i>r</i>. The fourth power is the point: a rod twice as wide has four times the bone but is sixteen times as stiff. The same bit of bone counts four times as much when it lies twice as far out.</p>',
+        '<p>Take the shaft of a thigh bone, 27 mm wide with a hollow of half that width. A solid rod with the same amount of bone would be only 23 mm wide. The tube is 1.7 times as stiff and breaks at 1.44 times the load. In the lab you can read this as 332 against 230 kilograms.</p>',
         '<p>The same law explains the thick callus. The soft new bone is weak, but because it sits far out it helps far more than its strength suggests.</p>',
       ].join(''),
     },
@@ -55,7 +55,7 @@ export default {
       title: 'What the lab leaves out', deeper: true,
       body: [
         '<p>The struts in the lab lie in one flat slice, while real ones form a net in space. Their growth follows a simple rule: thicker above a certain strain, thinner below it. Real bone needs changing loads, and hormones, age and food matter as well. The model runs through half a year in each second.</p>',
-        '<p>The healing times are typical for the shin of a healthy adult. Children heal faster, and small bones faster than large ones. The beams bend in a simple way and break at a fixed stress. In the knuckle the pull at which it cracks is an average, and the fluid film is drawn thicker than it is.</p>',
+        '<p>The healing times are typical for the shin of a healthy adult. The strength is calculated from the size and hardness of the lump, not measured. Children heal faster, and small bones faster than large ones. The beams bend in a simple way and break at a fixed stress. In the knuckle the pull at which it cracks is an average, and the fluid film is drawn thicker than it is.</p>',
       ].join(''),
     },
   ],
@@ -113,5 +113,6 @@ export default {
     { title: 'Biology 2e, ch. 38.3: Joints and Skeletal Movement', by: 'OpenStax', year: 2018, url: 'https://openstax.org/books/biology-2e/pages/38-3-joints-and-skeletal-movement' },
     { title: 'Biomechanics and Mechanobiology of Trabecular Bone: A Review', by: 'R. Oftadeh et al.', year: 2015, url: 'https://doi.org/10.1115/1.4029176' },
     { title: 'Fracture healing: mechanisms and interventions', by: 'T. A. Einhorn, L. C. Gerstenfeld', year: 2015, url: 'https://doi.org/10.1038/nrrheum.2014.164' },
+    { title: 'Physiology, Bone', by: 'S. A. Kamel-ElSayed et al.', year: 2024, url: 'https://www.ncbi.nlm.nih.gov/books/NBK441968/' },
   ],
 };

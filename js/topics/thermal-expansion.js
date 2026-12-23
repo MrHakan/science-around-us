@@ -33,7 +33,7 @@ export default {
       title: 'Room to move, or put to work',
       body: [
         '<p>Builders must leave room. Bridges have joints, long pipes have loops, and power lines hang lower in summer. Railway tracks today are often welded without gaps. There, heavy sleepers and stones hold the rails so firmly that they cannot move, and the steel has to bear the strain.</p>',
-        '<p>Others put the effect to work. A <span class="term" data-def="Two different metals joined into one strip. It bends when its temperature changes.">bimetal strip</span> bends when it gets hot and moves a switch or a pointer. You find it in irons, ovens and fuses.</p>',
+        '<p>Others put the effect to work. A <span class="term" data-def="Two different metals joined into one strip. It bends when its temperature changes.">bimetal strip</span> bends when it gets hot and moves a switch or a pointer. You find it in irons, ovens and circuit breakers.</p>',
         '<p>Trouble starts when one part of a body is hot and another cold. Then the parts pull on each other. This strain is called <span class="term" data-def="The strain in a material when its parts want to grow or shrink by different amounts.">thermal stress</span>, and it can crack a glass in a second.</p>',
       ].join(''),
     },
@@ -62,7 +62,7 @@ export default {
   ],
   everyday: [
     'Roofs and wooden floors creak in the evening, because they shrink while they cool.',
-    'The Eiffel Tower is up to 15 centimetres taller on a hot summer day.',
+    'The Eiffel Tower has 300 metres of iron. By this rule it is about 14 centimetres taller at 40 °C than at 0 °C.',
     'Dentists choose fillings that grow about as much as the tooth, or hot tea would work them loose.',
     'A full tank of petrol can run over when the car stands in the sun.',
   ],

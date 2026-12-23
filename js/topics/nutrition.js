@@ -35,7 +35,7 @@ export default {
     {
       title: 'Energy in, energy out',
       body: [
-        '<p>If you take in more energy than you use, week after week, your body stores the extra, mostly as fat. If you take in less, it draws on those stores. It makes no difference whether the extra came from fat, sugar or protein.</p>',
+        '<p>If you take in more energy than you use, week after week, your body stores the extra, mostly as fat. If you take in less, it draws on those stores. It makes little difference whether the extra came from fat, sugar or protein.</p>',
         '<p>The body also adapts. When you eat less, it starts to use a little less. So body weight changes more slowly than simple sums suggest.</p>',
         '<p>Energy is only part of the story. Two meals with the same energy can be very different. One may keep you full for longer, or bring more protein, vitamins or fibre. That is why health experts suggest eating many kinds of food. For anyone over ten, that includes at least 400 grams of fruit and vegetables a day, about five portions.</p>',
       ].join(''),

@@ -42,8 +42,8 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>The burner in “Ice to steam” passes all its energy to the water. On a real stove about half is lost to the kitchen. The energies themselves are the measured values for 200 grams of water.</p>',
-        '<p>The magnifier is flat and shows only 85 molecules. The sweat drop has 190 of them, while a real drop has far more than a billion billion. The figure for cooling by sweat holds for skin and still air that are both at 35 °C.</p>',
+        '<p>The burner in “Ice to steam” passes all its energy to the water. On a real gas flame more than half is lost to the kitchen. The energies themselves are the measured values for 200 grams of water.</p>',
+        '<p>The magnifier is flat and shows only 85 molecules. The sweat drop has 190 of them, while a real drop has far more than a billion billion. The figure for cooling by sweat holds for skin and air that are both at 35 °C, with the air drifting past at about 0.3 metres a second. In still air it is about a third lower.</p>',
         '<p>The cooking times follow a common rule for how chemical changes speed up with heat, set so that potatoes need twenty minutes at 100 °C. The time a drop lasts on the hot pan is a smooth curve drawn through typical measurements. The switch from hissing to floating can lie anywhere between about 150 and 300 °C, depending on the metal, its roughness and how the drop lands.</p>',
         '<p>The steam cushion and the popcorn’s water are drawn much bigger than they are. The bursting pressure of the hull differs from kernel to kernel. The lab uses one typical value.</p>',
       ].join(''),
@@ -124,5 +124,6 @@ export default {
     { title: 'University Physics Vol. 2, section 1.5 — Phase Changes', url: 'https://openstax.org/books/university-physics-volume-2/pages/1-5-phase-changes' },
     { title: 'Leidenfrost droplet trampolining (Nature Communications, 2021)', url: 'https://doi.org/10.1038/s41467-021-21981-z' },
     { title: 'Popcorn: critical temperature, jump and sound (Journal of the Royal Society Interface, 2015)', url: 'https://doi.org/10.1098/rsif.2014.1247' },
+    { title: 'Induction Cooking Technology Design and Assessment (ACEEE Summer Study, 2014)', url: 'https://www.aceee.org/files/proceedings/2014/data/papers/9-702.pdf' },
   ],
 };

@@ -39,7 +39,7 @@ export default {
     {
       title: 'The maths', deeper: true,
       body: [
-        '<p>A body stays at rest when the forces on it add up to zero, and so do their turning effects (force times distance from any chosen point). For a frame of bars this is applied to every joint. With <i>j</i> joints there are 2<i>j</i> equations, enough for 2<i>j</i> − 3 bars and three supports. The lab solves 21 of them for the bridge and 74 for the crane.</p>',
+        '<p>A body stays at rest when the forces on it add up to zero, and so do their turning effects (force times distance from any chosen point). For a frame of bars this is applied to every joint. With <i>j</i> joints there are 2<i>j</i> equations, enough for 2<i>j</i> − 3 bars and three supports. The bridge in the lab has 12 joints, so 24 equations for 21 bars. The crane has 39 joints and stands on four supports: 78 equations for 74 bars.</p>',
         '<p>For the arch the lab looks for the line of push that keeps closest to the middle of the stones and is still in balance with all weights. If even the best line leaves the ring, the arch must fall. A half circle under its own weight needs a thickness of at least 0.107 of its radius.</p>',
         '<p>The tower: the plumb line lies <i>h</i> tan <i>θ</i> away from the middle of the base. With <i>h</i> = 22.6 m and a half width of 9.8 m, the limit is at 23.4 degrees.</p>',
       ].join(''),
@@ -47,7 +47,7 @@ export default {
     {
       title: 'How we found out', deeper: true,
       body: [
-        '<p>The Romans built by experience: the bridge of Alcántara in Spain was finished about the year 106 and still carries traffic. Around 1675 Robert Hooke found the rule behind it. A chain hangs in a curve in which every link is only pulled. Turn the curve upside down, he wrote, and you have an arch in which every stone is only pushed.</p>',
+        '<p>The Romans built by experience: the bridge of Alcántara in Spain was finished about the year 106 and carried road traffic until 2025, when a new bridge beside it took over. Around 1675 Robert Hooke found the rule behind it. A chain hangs in a curve in which every link is only pulled. Turn the curve upside down, he wrote, and you have an arch in which every stone is only pushed.</p>',
         '<p>In the 19th century railways needed long, cheap, strong bridges. Engineers such as Squire Whipple and Karl Culmann worked out how to calculate the force in every bar. Some companies did not bother, and dozens of early truss bridges fell down each year.</p>',
       ].join(''),
     },
@@ -55,7 +55,7 @@ export default {
       title: 'What the lab leaves out', deeper: true,
       body: [
         '<p>In “Stone bridge” the stones are endlessly hard, do not slip, and the sand on top only adds weight. In a real bridge the filling and the side walls also help to hold the ring in shape, so it is stronger than shown. The load acts on about three stones at once.</p>',
-        '<p>“Bars and triangles” treats the frames as flat and all joints as free pins. Real joints are welded or riveted and also bend a little. Thin bars under push can buckle sideways, which the lab does not work out. In “Leaning tower” the limit of the clay, about 6 degrees, is a rounded value, and the early part of the curve of tilt is a rough guess between the few measured points.</p>',
+        '<p>“Bars and triangles” treats the frames as flat and all joints as free pins. Real joints are welded or riveted and also bend a little. Thin bars under push can buckle sideways, which the lab does not work out. In “Leaning tower” the tower topples on the clay at about 6 degrees. That is a rounded value. The engineers’ own calculation found no room left beyond the tilt of 1990. The early part of the curve of tilt is a rough guess between the few known points.</p>',
       ].join(''),
     },
   ],
@@ -113,5 +113,6 @@ export default {
     { title: 'University Physics Volume 1, section 12.2: Examples of Static Equilibrium', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-1/pages/12-2-examples-of-static-equilibrium' },
     { title: 'ArchLab: a MATLAB tool for the Thrust Line Analysis of masonry arches', by: 'F. Marmo', year: 2021, url: 'https://doi.org/10.1515/cls-2021-0003' },
     { title: 'An update on the Tower of Pisa', by: 'N. Squeglia, C. Viggiani', year: 2022, url: 'https://doi.org/10.1201/9781003308867-49' },
+    { title: 'Un viaducto pone fin a la circulación de vehículos por el puente romano de Alcántara (in Spanish)', by: 'The Objective', year: 2025, url: 'https://theobjective.com/economia/transporte/2025-10-20/viaducto-circulacion-puente-romano-alcantara/' },
   ],
 };

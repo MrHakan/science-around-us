@@ -26,7 +26,7 @@ export default {
     {
       title: 'Growing, and stopping',
       body: [
-        '<p>Long bones grow at the <span class="term" data-def="A layer of cartilage near the end of a bone in young people, where the bone grows longer.">growth plates</span>. Growth hormone keeps them busy through childhood. At puberty sex hormones join in and the pace doubles for a year or two. In girls this happens at about 12 on average, in boys at about 14. Starting two years earlier or later is normal.</p>',
+        '<p>Long bones grow at the <span class="term" data-def="A layer of cartilage near the end of a bone in young people, where the bone grows longer.">growth plates</span>. Growth hormone keeps them busy through childhood. At puberty sex hormones join in and the pace nearly doubles for a year or two. In girls this happens at about 12 on average, in boys at about 14. Starting two years earlier or later is normal.</p>',
         '<p>The same hormones also close the plates. Once they have turned into bone, no food, sport or medicine can add height. The final height depends mostly on the parents, and also on food, illness and sleep during childhood.</p>',
       ].join(''),
     },
@@ -41,7 +41,7 @@ export default {
       body: [
         '<p>A hormone that is broken down at a steady rate has a half-life. For adrenaline it is about two minutes: <i>A</i>(<i>t</i>) = <i>A</i><sub>0</sub> · ½<sup><i>t</i>/2 min</sup>. After ten minutes only 1/32 is left. Cortisol lasts for more than an hour and thyroid hormone for about a week.</p>',
         '<p>The amounts are tiny. At rest a litre of blood holds about 0.05 millionths of a gram of adrenaline. That is like a pinch of salt in an Olympic swimming pool.</p>',
-        '<p>The growth curves in the lab follow a formula by Michael Preece and Mary Jane Baines with five numbers: the final height, the height at the peak, its age, and a slow and a fast pace of growth.</p>',
+        '<p>The growth curves in the lab follow a formula by Michael Preece and Mary Jane Baines with five numbers: the final height, a height and an age shortly after the peak, and a slow and a fast pace of growth. The lab uses their averages for 35 boys and 23 girls from England.</p>',
       ].join(''),
     },
     {
@@ -54,8 +54,8 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>The numbers for the fright are typical values from many studies. How strongly a person reacts differs a lot, and the model does not show breathing, sweat or trembling. One dot stands for billions of molecules. The three round windows are not to scale.</p>',
-        '<p>In “Who listens?” each cell carries only three locks, while a real cell carries thousands of them, of many kinds. The table shows the main effects and is far from complete. The growth curves are averages. They cannot tell how tall you will be, and only a doctor can judge whether a child grows normally.</p>',
+        '<p>The numbers for the fright are rounded. In one study adrenaline doubled while people gave a speech. The dog in the lab is a stronger fright, with about six times the resting level. How strongly a person reacts differs a lot, and the model does not show breathing, sweat or trembling. One dot stands for billions of molecules. The three round windows are not to scale.</p>',
+        '<p>In “Who listens?” each cell carries only three locks, while a real cell carries thousands of them, of many kinds. The table shows the main effects and is far from complete: gut and bone cells, for example, have some locks for insulin too. The growth curves are averages. They cannot tell how tall you will be, and only a doctor can judge whether a child grows normally.</p>',
       ].join(''),
     },
   ],
@@ -63,7 +63,7 @@ export default {
     'Your heart pounds in a horror film although you sit safely on a sofa.',
     'People with asthma breathe in a relative of adrenaline that widens the airways.',
     'Trousers that fitted in spring are too short in autumn: a growth spurt.',
-    'Children grow mostly at night, because growth hormone comes in bursts during deep sleep.',
+    'Growth hormone comes in bursts, and most of it is released at night during deep sleep.',
   ],
   misconception: {
     wrong: 'Hormones are something that only teenagers have.',
@@ -76,7 +76,7 @@ export default {
   tryThis: [
     'Press “Woof!” and watch the chart. The pulse climbs first, the adrenaline a few seconds later.',
     'Switch on “Block the locks on the heart” and press “Woof!” again. The pupil still widens, but the pulse stays low.',
-    'Choose “Who listens?” and go through “Hormone in the blood”. Find the cell that cannot read insulin.',
+    'Choose “Who listens?” and go through “Hormone in the blood”. Find the two cells that hardly react to insulin.',
     'Choose “Growing up” and press “Let the years pass”. Watch the plate in the window when the curve reaches its peak.',
     'Switch “Average” between “Girl” and “Boy” at the age of 12. Who is taller?',
   ],
@@ -112,5 +112,6 @@ export default {
     { title: 'Anatomy and Physiology 2e, ch. 17.6: The Adrenal Glands', by: 'OpenStax', year: 2022, url: 'https://openstax.org/books/anatomy-and-physiology-2e/pages/17-6-the-adrenal-glands' },
     { title: 'Pubertal growth and epiphyseal fusion', by: 'K. S. Shim', year: 2015, url: 'https://doi.org/10.6065/apem.2015.20.1.8' },
     { title: 'Estrogen Resistance Caused by a Mutation in the Estrogen-Receptor Gene in a Man', by: 'E. P. Smith et al.', year: 1994, url: 'https://doi.org/10.1056/NEJM199410203311604' },
+    { title: 'Plasma catecholamines in stress and exercise', by: 'J. E. Dimsdale, J. Moss', year: 1980, url: 'https://doi.org/10.1001/jama.1980.03300300018017' },
   ],
 };

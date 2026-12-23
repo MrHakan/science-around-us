@@ -27,7 +27,7 @@ export default {
       title: 'When the Sun goes dark',
       body: [
         '<p>The Sun is 400 times wider than the Moon, but also about 400 times farther away. So the two look almost equally big in the sky. That is chance, and it makes total eclipses possible.</p>',
-        '<p>The dark core of the Moon’s shadow is called the <span class="term" data-def="The dark inner part of a shadow, where the light source is completely hidden.">umbra</span>. Where it touches the Earth it is at most about 270 kilometres wide. Inside it the day turns to dusk for a few minutes, and the faint outer air of the Sun, the corona, becomes visible. Around it lies the <span class="term" data-def="The lighter outer part of a shadow, where the light source is only partly hidden.">penumbra</span>, thousands of kilometres wide. There the Moon covers only part of the Sun.</p>',
+        '<p>The dark core of the Moon’s shadow is called the <span class="term" data-def="The dark inner part of a shadow, where the light source is completely hidden.">umbra</span>. Where it touches the Earth it is usually less than 270 kilometres wide. If the Sun stands low, the shadow falls at a slant and can be much wider. Inside it the day turns to dusk for a few minutes, and the faint outer air of the Sun, the corona, becomes visible. Around it lies the <span class="term" data-def="The lighter outer part of a shadow, where the light source is only partly hidden.">penumbra</span>, thousands of kilometres wide. There the Moon covers only part of the Sun.</p>',
         '<p>The Moon’s distance changes during the month. When it is far away it looks slightly smaller than the Sun, and a bright ring stays visible around it.</p>',
         '<p><strong>Never look at the Sun without proper eclipse glasses.</strong> Even a thin sliver of it can burn your eyes. Only while the Sun is completely covered is it safe to look.</p>',
       ].join(''),
@@ -115,13 +115,14 @@ export default {
         'A red Sun with a bright ring around it',
       ],
       answer: 1,
-      why: 'The dark spot is at most about 270 km wide. The half-shadow around it reaches about 3,500 km farther. Near its edge the Moon covers only a small part of the Sun.',
+      why: 'The dark spot is usually less than 270 km wide. The half-shadow around it reaches about 3,500 km farther. Near its edge the Moon covers only a small part of the Sun.',
     },
   ],
   sources: [
     { title: 'OpenStax Astronomy 2e — 4.7 Eclipses of the Sun and Moon', url: 'https://openstax.org/books/astronomy-2e/pages/4-7-eclipses-of-the-sun-and-moon' },
     { title: 'NASA Science — Why Do Eclipses Happen?', url: 'https://science.nasa.gov/eclipses/geometry/' },
     { title: 'NASA — Lunar Eclipses: 2021 – 2030', url: 'https://eclipse.gsfc.nasa.gov/LEdecade/LEdecade2021.html' },
+    { title: 'NASA — Eclipses and the Saros', url: 'https://eclipse.gsfc.nasa.gov/SEsaros/SEsaros.html' },
     { title: 'A. García Muñoz et al. (2012), Glancing Views of the Earth: From a Lunar Eclipse to an Exoplanetary Transit', url: 'https://doi.org/10.1088/0004-637x/755/2/103' },
   ],
 };

@@ -9,13 +9,14 @@ export default [
       { title: 'Water drifts to the salty side', text: 'Two tanks show the rule. Only water fits through the gaps in the wall. Where there is more salt, less water wanders back, so the salty side fills up.', view: 'home', set: { mode: 'tank', left: 0.5, right: 3 }, ease: 0, hold: 13, memos: [{ at: 'level', title: 'This side rises', text: 'The name for this is osmosis.' }] },
       { title: 'Now put the cell in seawater', text: 'Seawater holds about 3.5 per cent salt, nearly four times as much as blood. Water leaves the cell faster than it comes back, and the cell shrivels.', view: 'cell', set: { mode: 'cell', around: 3.5 }, ease: 0, hold: 13, memos: [{ at: 'outflow', title: 'Water out', text: 'In your body it is far milder. Your blood gets only a little saltier, but that already makes you thirsty.' }] },
       { title: 'You drink one litre', text: 'A litre of seawater carries about 35 grams of salt, about two level tablespoons. Your body needs only a few grams a day. The rest has to go out through your kidneys, dissolved in urine.', view: 'kidney', set: { mode: 'drink', drink: 3.5 }, ease: 0, hold: 13, memos: [{ at: 'grams', title: '35 grams', text: 'One cube is one gram of salt.' }] },
-      { title: 'Your kidneys have a limit', text: 'They can press about 23 grams of salt into a litre of urine, no more. For 35 grams they need one and a half litres. You drank one. The rest is taken from your own blood and cells.', hold: 14, memos: [{ at: 'debt', title: 'Half a litre lost', text: 'Every further litre makes the gap bigger. That is why it never helps, however thirsty you are.' }] },
+      { title: 'Your kidneys have a limit', text: 'They can press at most about 23 grams of salt into a litre of urine. For 35 grams they need about one and a half litres. You drank one. The rest is taken from your own blood and cells.', hold: 14, memos: [{ at: 'debt', title: 'Half a litre lost', text: 'Every further litre makes the gap bigger. That is why it never helps, however thirsty you are.' }] },
       { title: 'Fresh water works the other way', text: 'With little or no salt in the drink, your kidneys have almost nothing extra to wash out. Nearly all of the water can stay, and your thirst goes away.', set: { drink: 0.1 }, ease: 4, hold: 12, memos: [{ at: 'person', text: 'Now the water stays where it is needed.' }] },
     ],
     sources: [
       { title: 'Can humans drink seawater?', by: 'NOAA National Ocean Service', url: 'https://oceanservice.noaa.gov/facts/drinksw.html' },
       { title: 'Measuring osmosis and hemolysis of red blood cells', by: 'L. K. Goodhead, F. M. MacMillan', year: 2017, url: 'https://doi.org/10.1152/advan.00083.2016' },
       { title: 'Anatomy and Physiology 2e, section 25.10: The Urinary System and Homeostasis', by: 'OpenStax', url: 'https://openstax.org/books/anatomy-and-physiology-2e/pages/25-10-the-urinary-system-and-homeostasis' },
+      { title: 'Water Regulation (=Osmoregulation)', by: 'University of Maryland, lecture notes', url: 'https://science.umd.edu/classroom/bsci338m/Lectures/Water.html' },
     ],
   },
   {

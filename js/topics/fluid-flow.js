@@ -33,7 +33,7 @@ export default {
     {
       title: 'A liquid as a messenger',
       body: [
-        '<p>A liquid that is shut in passes any pressure on to every corner. That is how the brakes of a car work. A small piston presses on the oil. At the wheels the same pressure acts on pistons that are much wider, and makes a much larger force there.</p>',
+        '<p>A liquid that is shut in passes any pressure on to every corner. That is how the brakes of a car work. A small piston presses on a special liquid, the brake fluid. At the wheels the same pressure acts on pistons that are much wider, and makes a much larger force there.</p>',
         '<p>Nothing is won for free. The small piston has to move a long way so that the large ones move a little. Diggers, car lifts and the flaps of an aeroplane use the same trick. It is called <span class="term" data-def="Using a liquid under pressure to pass on a force and make it larger.">hydraulics</span>.</p>',
       ].join(''),
     },
@@ -55,15 +55,15 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>In “Narrow pipe” all water in a cross-section moves at one speed, and the pipe is drawn thicker than its scale. A small loss behind the waist is an estimate. In “Garden hose” the rubbing is a rule of thumb for a hose 13 mm wide, and the drops feel the air only a little.</p>',
-        '<p>“Car brake” shows one wheel and treats all four alike. Real cars brake harder in front, and they have two separate oil circuits, so that one still works if the other leaks. In “Honey” the stickiness follows one rule for an average honey. Real honey differs a lot with its water content.</p>',
+        '<p>In “Narrow pipe” all water in a cross-section moves at one speed, and the pipe is drawn thicker than its scale. A small loss behind the waist is an estimate. In “Garden hose” the losses in the tap and in a hose 13 mm wide follow a rule of thumb, and the drops feel the air only a little.</p>',
+        '<p>“Car brake” shows one wheel and treats all four alike. Real cars brake harder in front, and they have two separate brake circuits, so that one still works if the other leaks. In “Honey” the stickiness follows one rule for an average honey. Real honey differs a lot with its water content.</p>',
       ].join(''),
     },
   ],
   everyday: [
-    'A shower curtain moves inwards towards the fast air and water of the shower.',
-    'A sprayer for flowers sucks water up from its bottle with a jet of fast air.',
-    'A dentist’s chair rises on a hydraulic piston, without a sound.',
+    'A shower curtain moves inwards. In a computer model the spray set the air whirling, and in the middle of the whirl the pressure was low.',
+    'An old perfume sprayer with a rubber ball sucks the perfume up from its bottle with a jet of fast air.',
+    'Many a dentist’s chair rises on a hydraulic piston.',
     'Motor oil comes in different grades, because it must not get too thick in winter or too thin in a hot engine.',
   ],
   misconception: {
@@ -78,7 +78,7 @@ export default {
     'Follow the red water. In the narrow part it stretches out and rushes, then it gathers again.',
     'Pull “Width of the narrow part” up to 100. All tubes stand almost equally high.',
     'Choose “Garden hose” and close “Opening the thumb leaves” step by step until the flowers get water.',
-    'Now set “Length of the hose” to 2. The thumb makes much less difference.',
+    'Set the opening back to 100 and “Length of the hose” to 2. The open end squirts almost twice as fast as with 15 metres.',
     'Choose “Car brake”, press with 100 N, then change “Width of the big pistons” and watch the last two bars of the graph.',
     'Choose “Honey”, set “Temperature of the honey” to 40 and press “Start again”. Count the seconds.',
   ],
@@ -98,9 +98,9 @@ export default {
     },
     {
       q: 'Why must there be no air in the pipes of a car brake?',
-      options: ['Air can be squeezed and swallows the push', 'Air makes the oil rust the pistons', 'Air makes the oil flow too fast'],
+      options: ['Air can be squeezed and swallows the push', 'Air makes the fluid rust the pistons', 'Air makes the fluid flow too fast'],
       answer: 0,
-      why: 'Oil hands on the pressure because it can hardly be squeezed. A bubble gives way instead, so the pedal moves but little pressure arrives.',
+      why: 'Brake fluid hands on the pressure because it can hardly be squeezed. A bubble gives way instead, so the pedal moves but little pressure arrives.',
     },
     {
       q: 'You want honey to run from the jar more quickly. What works best?',

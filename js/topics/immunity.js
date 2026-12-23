@@ -12,7 +12,7 @@ export default {
       title: 'Bacteria and viruses work very differently',
       body: [
         '<p>Most microbes living on and inside you are harmless or helpful, yet a small fraction cause disease. Two main kinds of germ work in very different ways.</p>',
-        '<p><span class="term" data-def="Tiny, complete single-celled living things that feed and divide on their own.">Bacteria</span> are complete single cells that feed and divide on their own. Under ideal lab conditions, <em>E. coli</em> can divide about every 20 minutes. That rapid doubling turns one cell into millions in a single day.</p>',
+        '<p><span class="term" data-def="Tiny, complete single-celled living things that feed and divide on their own.">Bacteria</span> are complete single cells that feed and divide on their own. Under ideal lab conditions, <em>E. coli</em> can divide about every 20 minutes. At that pace one cell becomes more than a million in seven hours.</p>',
         '<p><span class="term" data-def="A tiny package of genetic instructions inside a protein coat that must hijack a living cell to copy itself.">Viruses</span> are far smaller packages of genetic material inside a protein coat. They cannot reproduce alone. A virus must hijack a living host cell and turn it into a virus factory.</p>',
         '<p>That difference matters when you feel ill. Antibiotics attack parts that bacteria have and human cells lack, such as bacterial cell walls. Viruses do not have those parts, so antibiotics cannot cure a viral cold or flu. Overusing antibiotics also speeds up the evolution of drug-resistant bacteria.</p>',
       ].join(''),

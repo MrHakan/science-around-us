@@ -4,11 +4,13 @@ import { fmt, clamp } from '../kit.js';
 import { globe, molecule, planet, starfield, sun } from '../sim/props.js';
 
 const TAU = Math.PI * 2, smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, mix = (a, b, t) => a + (b - a) * t;
-// Two stars: the Sun and TRAPPIST-1. R: radii of the Earth, wide: orbit of the test planet in star radii, hours, days: length of a transit and of the year there.
-const SUNS = { sun: { name: 'a star like the Sun', R: 109.1, T: 5772, L: 1, wide: 215, hours: 13, days: 365, hue: '#ffd36b' }, dwarf: { name: 'the red dwarf TRAPPIST-1', R: 13.0, T: 2566, L: 0.000553, wide: 52.8, hours: 0.93, days: 6.1, hue: '#ff7a3c' } };
+// Two stars: the Sun and TRAPPIST-1. R: radii of the Earth, wide: orbit of the test planet in star radii, days: length of the year there.
+const SUNS = { sun: { name: 'a star like the Sun', R: 109.1, T: 5772, L: 1, wide: 215, days: 365, hue: '#ffd36b' }, dwarf: { name: 'the red dwarf TRAPPIST-1', R: 13.0, T: 2566, L: 0.000553, wide: 52.8, days: 6.1, hue: '#ff7a3c' } };
 const LIMB = [0.4, 0.26], shine = (r) => { const m = Math.sqrt(Math.max(0, 1 - r * r)); return 1 - LIMB[0] * (1 - m) - LIMB[1] * (1 - m) ** 2; }, WHOLE = Math.PI * (1 - LIMB[0] / 3 - LIMB[1] / 6);
+/** Hours a transit lasts: the way across the star (planet of radius k, passing y above the middle) at the speed on its orbit. */
+const lasts = (q, k, y) => ((q.days * 24) / (Math.PI * q.wide)) * Math.sqrt(Math.max(0, (1 + k) ** 2 - y * y));
 /** Part of the starlight that a disc of radius k hides at (x, y); star radius = 1, the star is darker towards its rim. */
-const hidden = (x, y, k) => { if (Math.hypot(x, y) > 1 + k) return 0; let sum = 0; for (let i = 0; i < 8; i++) for (let j = 0; j < 16; j++) { const r = k * Math.sqrt((i + 0.5) / 8), a = ((j + 0.5) / 16) * TAU, d = Math.hypot(x + r * Math.cos(a), y + r * Math.sin(a)); if (d < 1) sum += shine(d); } return ((sum / 128) * Math.PI * k * k) / WHOLE; };
+const hidden = (x, y, k) => { if (Math.hypot(x, y) > 1 + k) return 0; let sum = 0; for (let i = 0; i < 8; i++) for (let j = 0; j < 16; j++) { const r = k * Math.sqrt((i + 0.5) / 8), a = ((j + 0.5) / 16) * TAU, d = Math.hypot(x + r * Math.cos(a), y + r * Math.sin(a)); if (d < 1) sum += shine(d); } return Math.min(1, ((sum / 128) * Math.PI * k * k) / WHOLE); };
 /** Speed of a star of one Sun mass around the common centre: planet in Jupiter masses, orbit in AU. */
 const pull = (m, a) => (28.43 * m) / Math.sqrt(a);
 // Edges of the habitable zone (Kopparapu et al. 2014): light received compared with the Earth, runaway and maximum greenhouse.
@@ -51,7 +53,7 @@ export default {
   notes: {
     shadow: { title: 'The planet', text: 'In its true proportion to the star. From far away you would never see it, only that the star gets a little fainter.' },
     disc: { title: 'A star like any other', text: 'Its rim is darker, because there we see less deep into the hot gas. This gives the curve its round bottom.' },
-    centre: { title: 'The common centre', text: 'Star and planet circle around this point. The star is heavy, so its circle is small. It is drawn larger than it is.' },
+    centre: { title: 'The common centre', text: 'Star and planet circle around this point. The star is heavy, so its circle is small. For light or near planets it is drawn larger than it is.' },
     marks: { title: 'Dark lines', text: 'Gases in the star swallow certain colours. The lines move together when the star comes nearer or goes away.' },
     green: { title: 'Where water stays liquid', text: 'Nearer to the star, water would boil away. Farther out it would freeze, even with a strong greenhouse effect.' },
     shell: { title: 'A ring of air', text: 'Drawn much too thick. On a globe as large as this one, our air would be thinner than a coat of paint.' },
@@ -114,9 +116,9 @@ function transit(s) {
   return {
     root, plan, again() { th = -0.62; seen = 0; }, show() { s.key.intensity = 0.1; s.hemi.intensity = 0.12; plan(); },
     update(dt) { const c = Math.cos(th); th += dt * mix(1.9, 0.078, smooth(0.6, 0.93, c)); if (th > Math.PI) th -= TAU; const f = phase(); if (Math.abs(f) < 2) seen = Math.max(f < -1.9 ? 0 : seen, (f + 2) / 4); kinds.forEach((q) => { q[1].rotation.y += dt * 0.5; }); draw(); },
-    tell() { const q = Q(), d = dip(); s.read('a', `${q.name[0].toUpperCase()}${q.name.slice(1)}, seen by a telescope`); s.read('b', deep ? `Light now ${ppm(1 - d).replace(/^100\.0/, '100')}. Deepest dip: ${ppm(deep)}` : 'No dip at all: the planet passes above or below the star'); s.read('c', deep ? `The dip lasts ${q.hours < 1 ? `${fmt(q.hours * 60, 0)} minutes` : `${q.hours} hours`} and comes back every ${fmt(q.days, q.days < 10 ? 1 : 0)} days` : 'You would never know that it exists'); s.read('d', `By chance, only 1 in ${Math.round(q.wide)} such orbits points at us`); },
+    tell() { const q = Q(), d = dip(), long = lasts(q, k, y0); s.read('a', `${q.name[0].toUpperCase()}${q.name.slice(1)}, seen by a telescope`); s.read('b', deep ? `Light now ${ppm(1 - d).replace(/^100\.0/, '100')}. Deepest dip: ${ppm(deep)}` : 'No dip at all: the planet passes above or below the star'); s.read('c', deep ? `The dip lasts ${long < 1.5 ? `${fmt(long * 60, 0)} minutes` : `${fmt(long, long < 10 ? 1 : 0)} hours`} and comes back every ${fmt(q.days, q.days < 10 ? 1 : 0)} days` : 'You would never know that it exists'); s.read('d', `By chance, only 1 in ${Math.round(q.wide)} such orbits points at us`); },
     chart(ctx, w, h, c) {
-      const { L, R, T, B } = frame(ctx, w, h, c), lo = Math.max(deep * 1.45, 1.6e-4), X = (u) => L + u * (R - L), Y = (d) => T + 6 + (d / lo) * (B - T - 8); ctx.fillStyle = c.muted; ctx.fillText('brightness of the star against time', L, 12); ctx.textAlign = 'right'; ctx.fillText('100 %', L - 4, Y(0) + 4); const g = deep || 1e-4; ctx.fillText(g > 1e-3 ? fmt(100 - g * 100, 1) : fmt(100 - g * 100, 3), L - 4, Y(g) + 4); ctx.fillText(SUNS[p.star].hours < 1 ? '2 hours →' : '26 hours →', R, h - 4);
+      const { L, R, T, B } = frame(ctx, w, h, c), lo = Math.max(deep * 1.45, 1.6e-4), X = (u) => L + u * (R - L), Y = (d) => T + 6 + (d / lo) * (B - T - 8); ctx.fillStyle = c.muted; ctx.fillText('brightness of the star against time', L, 12); ctx.textAlign = 'right'; ctx.fillText('100 %', L - 4, Y(0) + 4); const g = deep || 1e-4; ctx.fillText(g > 1e-3 ? fmt(100 - g * 100, 1) : fmt(100 - g * 100, 3), L - 4, Y(g) + 4); ctx.fillText(`${fmt(2 * lasts(SUNS[p.star], 0, 0), 0)} hours →`, R, h - 4);
       const n = Math.round(seen * 220); ctx.globalAlpha = 0.55; for (let i = 0; i < n; i++) dot(ctx, X(i / 220), clamp(Y(model[Math.round((i / 220) * 160)] + NOISE[i] * 1.6e-5), T, B), c.muted, 1.7); ctx.globalAlpha = 1; curve(ctx, 160, X, (u) => Y(model[Math.round(u * 160)]), c.accent); if (Math.abs(phase()) < 2) dot(ctx, X((phase() + 2) / 4), Y(dip()), c.hot);
     },
   };

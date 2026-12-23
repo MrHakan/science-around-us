@@ -59,6 +59,7 @@ npm run vendor                 # rebuild js/vendor/ (only when three.js is updat
 
 The guides: [`docs/sims.md`](docs/sims.md) for 3D models and question stories, [`docs/topic-modules.md`](docs/topic-modules.md)
 for the texts, [`docs/overhaul.md`](docs/overhaul.md) for the design decisions, libraries and sources.
+[`docs/facts/`](docs/facts) lists the claims that were checked, idea by idea, and what each of them rests on.
 
 ## Tests
 

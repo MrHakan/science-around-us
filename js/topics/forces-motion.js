@@ -51,8 +51,8 @@ export default {
     {
       title: 'How we found out', deeper: true,
       body: [
-        '<p>Everyday friction misled thinkers for almost two thousand years into believing motion needed a constant push. In the early 1600s Galileo Galilei rolled bronze balls down smooth wooden ramps and timed them. He noticed that a ball rolling down one ramp climbed back up an opposite ramp to nearly the same height, no matter how gentle the second slope was. Make the second slope completely flat, Galileo reasoned, and without friction the ball would roll on without end.</p>',
-        '<p>Newton built on Galileo’s insight in his 1687 <em>Principia</em>, uniting motion on Earth with the orbits of the planets. Today, every spacecraft coasting across the Solar System confirms the first law directly: once its engines cut out, probes such as Voyager 1 have cruised for decades without a single push.</p>',
+        '<p>Everyday friction misled thinkers for almost two thousand years into believing motion needed a constant push. In the early 1600s Galileo Galilei rolled bronze balls down smooth wooden ramps and timed them. He also saw that a pendulum swings back up to nearly its old height, even when a nail catches its string on the way. So a ball that rolls down one ramp, he argued, would climb a second one to the same height, however gentle the slope, if nothing slowed it. Make the second slope completely flat, and without friction the ball would roll on without end.</p>',
+        '<p>Newton built on Galileo’s insight in his 1687 <em>Principia</em>, uniting motion on Earth with the orbits of the planets. Today, every spacecraft coasting across the Solar System confirms the first law directly: once its engines cut out, a probe such as Voyager 1 cruises on for decades. Only tiny puffs of gas now and then keep its antenna turned towards Earth.</p>',
       ].join(''),
     },
     {
@@ -129,7 +129,8 @@ export default {
   ],
   sources: [
     { title: 'OpenStax University Physics Vol. 1, ch. 5 — Newton’s Laws of Motion', url: 'https://openstax.org/books/university-physics-volume-1/pages/5-introduction' },
-    { title: 'OpenStax University Physics Vol. 1, ch. 7 — Work and Kinetic Energy', url: 'https://openstax.org/books/university-physics-volume-1/pages/7-introduction' },
-    { title: 'AAAS Project 2061 — Science for All Americans', url: 'https://www.project2061.org/publications/sfaa/online/intro.htm' },
+    { title: 'University Physics Volume 1, section 6.2: Friction', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-1/pages/6-2-friction' },
+    { title: 'Two New Sciences, pp. 160–243 (balls on ramps, the pendulum and the nail)', by: 'Galileo Galilei', year: 1638, url: 'https://galileoandeinstein.phys.virginia.edu/tns_draft/tns_160to243.html' },
+    { title: 'Voyager 1 Fires Up Thrusters After 37 Years', by: 'NASA', year: 2017, url: 'https://science.nasa.gov/missions/voyager-program/voyager-1-fires-up-thrusters-after-37-years' },
   ],
 };

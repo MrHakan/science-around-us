@@ -13,7 +13,7 @@ export default {
       body: [
         '<p>Rest your fingers lightly on your throat while you hum. You can feel a rapid buzz. Every sound begins with a <span class="term" data-def="A quick back-and-forth movement around a resting position.">vibration</span> like that.</p>',
         '<p>When a loudspeaker cone moves forward, it squashes the air right in front of it. When it pulls back, that air stretches out. Those squashed and stretched patches push on the air beside them, passing the pattern across the room.</p>',
-        '<p>The air itself does not travel from the speaker to your ear. Each tiny air particle only wobbles back and forth around its own spot. A wave whose particles move along the same line the wave travels is called a <span class="term" data-def="A wave in which particles wobble back and forth along the same line the wave travels.">longitudinal wave</span>.</p>',
+        '<p>The air itself does not travel from the speaker to your ear. Each small portion of air only sways back and forth by a tiny distance. A wave whose particles move along the same line the wave travels is called a <span class="term" data-def="A wave in which particles wobble back and forth along the same line the wave travels.">longitudinal wave</span>.</p>',
       ].join(''),
     },
     {
@@ -22,7 +22,7 @@ export default {
         '<p>A whistle sounds sharp while a drum sounds deep. That difference is <span class="term" data-def="How high or low a sound seems, set by how many vibrations happen each second.">pitch</span>. It depends on <span class="term" data-def="The number of complete vibrations passing a point every second, measured in hertz.">frequency</span>, the number of vibrations per second, measured in hertz.</p>',
         '<p>Young human ears hear from about 20 hertz up to about 20 000 hertz. The upper limit slowly drops with age. Higher notes pack more squeezed bands into each metre, so their <span class="term" data-def="The distance from one squeezed peak of a wave to the next.">wavelength</span> is shorter.</p>',
         '<p>Loudness depends on how hard the air is pushed and pulled. We measure it on the <span class="term" data-def="A unit for sound level where every ten-unit step means ten times more sound intensity.">decibel</span> scale. Every jump of 10 decibels carries ten times the sound intensity and sounds roughly twice as loud.</p>',
-        '<p>A quiet whisper is about 30 decibels and normal talk is about 60 decibels. Heavy traffic sits near 85 decibels, where long exposure can harm your hearing. A rock concert can reach about 110 decibels.</p>',
+        '<p>A quiet whisper is about 20 to 30 decibels and normal talk is about 60 decibels. A motorbike can reach 85 decibels and more, where long exposure can harm your hearing. A rock concert can reach about 110 decibels.</p>',
       ].join(''),
     },
     {
@@ -51,7 +51,7 @@ export default {
       title: 'What the lab leaves out', deeper: true,
       body: [
         '<p>Air molecules also race about at hundreds of metres per second. The tiny wobble of a sound wave comes on top of that. The lab shows only the wobble, slows it down 400 times and makes it far bigger than it is. Around the speaker the wave keeps its strength, while real sound spreads out and gets weaker. In water and steel the same loudness would move the particles much less than drawn.</p>',
-        '<p>The wave round the house is calculated on a flat map with waves of a single pitch. A real voice mixes many pitches, passes over the roof as well and echoes from other walls. In the head, the sizes of the bars for air and bone are rough values. They differ from person to person and from sound to sound.</p>',
+        '<p>The wave round the house is calculated on a flat map with waves of a single pitch. A real voice mixes many pitches, passes over the roof as well and echoes from other walls. In the head, the sizes of the bars for air and bone are rough values. They differ from person to person and from sound to sound. Two studies found the largest share of bone in the middle tones, between about 700 and 2,000 hertz, but they do not agree in every detail.</p>',
       ].join(''),
     },
   ],
@@ -106,7 +106,7 @@ export default {
         'Tiny sound particles fired from the cone',
       ],
       answer: 1,
-      why: 'Each air particle only wobbles back and forth around its own spot. What travels is the pattern of squeezed and stretched air, passed from particle to particle until it reaches your eardrum.',
+      why: 'Each small portion of air only sways back and forth by a tiny distance. What travels is the pattern of squeezed and stretched air, passed from particle to particle until it reaches your eardrum.',
     },
     {
       q: 'You turn your music up from 60 decibels to 70 decibels. Roughly how does the sound change?',
@@ -122,5 +122,6 @@ export default {
   sources: [
     { title: 'OpenStax University Physics Vol. 1, ch. 17 — Sound', url: 'https://openstax.org/books/university-physics-volume-1/pages/17-introduction' },
     { title: 'NIDCD — How Do We Hear?', url: 'https://www.nidcd.nih.gov/health/how-do-we-hear' },
+    { title: 'NIDCD — Noise-Induced Hearing Loss', url: 'https://www.nidcd.nih.gov/health/noise-induced-hearing-loss' },
   ],
 };

@@ -21,7 +21,7 @@ export default {
       title: 'Three ways plates meet',
       body: [
         '<p>Almost all of Earth’s volcanoes, mountain belts and major earthquakes sit along the edges where plates meet. What happens depends on which way the plates move.</p>',
-        '<ul> <li><strong>Pulling apart</strong> — Hot mantle rock rises into the gap, partly melts, and cools into new ocean floor. This happens along the Mid-Atlantic Ridge and rises above sea level in Iceland.</li> <li><strong>Crashing together</strong> — When a heavy ocean plate meets a lighter plate, the ocean plate sinks beneath it in a process called <span class="term" data-def="The sinking of a dense ocean plate beneath another plate down into the mantle.">subduction</span>. That builds deep trenches, huge earthquakes and chains of volcanoes like Japan and the Andes. When two lighter continents collide, neither sinks easily, so the rock crumples upward into high mountains like the Himalaya.</li> <li><strong>Sliding sideways</strong> — Two plates grind past each other along a long crack called a <span class="term" data-def="A fracture in Earth’s rock where two blocks grind and slip past each other.">fault</span>. The San Andreas Fault in California and the North and East Anatolian Faults in Turkey work this way.</li> </ul>',
+        '<ul> <li><strong>Pulling apart</strong> — Hot mantle rock rises into the gap, partly melts, and cools into new ocean floor. This happens along the Mid-Atlantic Ridge and rises above sea level in Iceland.</li> <li><strong>Crashing together</strong> — When a heavy ocean plate meets a lighter plate, the ocean plate sinks beneath it in a process called <span class="term" data-def="The sinking of a dense ocean plate beneath another plate down into the mantle.">subduction</span>. That builds deep trenches, huge earthquakes and chains of volcanoes like Japan and the Andes. When two lighter continents collide, neither sinks easily, so the rock crumples upward into high mountains like the Himalaya.</li> <li><strong>Sliding sideways</strong> — Two plates grind past each other along a long crack called a <span class="term" data-def="A fracture in Earth’s rock where two blocks grind and slip past each other.">fault</span>. The San Andreas Fault in California and the North and East Anatolian Faults in Türkiye work this way.</li> </ul>',
       ].join(''),
     },
     {
@@ -38,7 +38,7 @@ export default {
       body: [
         '<p>In 1912 the German scientist Alfred Wegener noticed that continents such as South America and Africa fit together like puzzle pieces. Matching fossils and ancient rock layers also lined up across wide oceans. Wegener proposed continental drift, but many geologists doubted him because he could not show what moved the continents.</p>',
         '<p>The missing piece came from the ocean floor in the 1960s. Ships towing magnetometers across mid-ocean ridges found matching stripes of reversed magnetism on both sides of each ridge. As hot volcanic rock cools at a ridge, iron minerals lock in the direction of Earth’s magnetic field. Because the field reverses over geological time, symmetrical stripes proved that new seafloor forms at ridges and spreads outward.</p>',
-        '<p>Today, GPS stations track plate speeds directly to the millimetre, and seismic networks map active faults in detail. Along Turkey’s sliding boundaries, the 17 August 1999 İzmit earthquake (magnitude 7.6) ruptured the North Anatolian Fault about 100 kilometres east of Istanbul, and the 6 February 2023 Kahramanmaraş earthquakes (magnitudes 7.8 and 7.5) broke the East Anatolian Fault system.</p>',
+        '<p>Today, GPS stations track plate speeds directly to the millimetre, and seismic networks map active faults in detail. Along Türkiye’s sliding boundaries, the 17 August 1999 İzmit earthquake (magnitude 7.6) ruptured the North Anatolian Fault about 80 kilometres east of Istanbul, and the 6 February 2023 Kahramanmaraş earthquakes (magnitudes 7.8 and 7.5) broke the East Anatolian Fault system.</p>',
       ].join(''),
     },
     {
@@ -47,7 +47,7 @@ export default {
         '<p><strong>Earthquakes:</strong> the dots are real. They come from the catalogue of the US Geological Survey and show earthquakes of magnitude 6.6 and more from 1990 to 2025. Where many happened at the same place, only one is drawn. The lines are simplified.</p>',
         '<p><strong>Stuck fault:</strong> the bend of the ground is drawn a few thousand times too large. A real fault has bends and branches, and each earthquake changes the pull on its neighbours. That is why real earthquakes do not keep to a timetable. The magnitude assumes that a longer jump goes with a longer crack.</p>',
         '<p><strong>Volcano:</strong> the picture is not to scale. The rock melts at about 100 km depth, the chamber lies only a few kilometres down. The share of gas is calculated for water as the only gas, and for magma that rises so slowly that all bubbles can form. Whether real magma flows or explodes also depends on its crystals, on how fast it rises and on ground water.</p>',
-        '<p><strong>Drifting continents:</strong> Africa is held still, although it moved as well, and all other continents are left out. The turning of South America follows measured sea floor, but with few steps. The brown areas and the reptiles only mark regions. The reptiles are thousands of times too large.</p>',
+        '<p><strong>Drifting continents:</strong> Africa is held still, although it moved as well, and all other continents are left out. The turning of South America follows measured sea floor, but with few steps. The brown areas and the reptiles only mark regions. The reptiles are about a million times too large.</p>',
       ].join(''),
     },
   ],
@@ -118,6 +118,8 @@ export default {
   sources: [
     { title: 'USGS — This Dynamic Earth: The Story of Plate Tectonics', url: 'https://pubs.usgs.gov/gip/dynamic/dynamic.html' },
     { title: 'USGS — The Science of Earthquakes', url: 'https://www.usgs.gov/programs/earthquake-hazards/science-earthquakes' },
+    { title: 'USGS — Where do earthquakes occur?', url: 'https://www.usgs.gov/faqs/where-do-earthquakes-occur' },
+    { title: 'USGS — Search Earthquake Catalog', url: 'https://earthquake.usgs.gov/earthquakes/search/' },
     { title: 'OpenStax Astronomy 2e, section 8.2 — Earth’s Crust', url: 'https://openstax.org/books/astronomy-2e/pages/8-2-earths-crust' },
   ],
 };

@@ -59,7 +59,7 @@ export default {
   notes: {
     path: { title: 'The Moon’s path', text: 'Half of it lies above the plane of Earth’s orbit (yellow), half below (blue). The tilt is drawn 4 times too steep.' },
     shade: { title: 'The Moon’s shadow', text: 'It always points away from the Sun. Only if it hits the Earth does somebody see an eclipse of the Sun.' },
-    spot: { title: 'The dark spot', text: 'Only inside it is the Sun covered completely. It is at most about 270 km wide and is drawn too large here.' },
+    spot: { title: 'The dark spot', text: 'Only inside it is the Sun covered completely. It is usually less than 270 km wide and is drawn too large here.' },
     sky: { title: 'What you see', text: 'The Sun in the sky, as it looks from the red pin on the Earth.' },
     dark: { title: 'Earth’s shadow', text: 'It always stretches out behind the Earth, much longer than the way to the Moon.' },
     red: { title: 'The Moon from Earth', text: 'Everybody on the night side of the Earth sees the same picture at the same time.' },
@@ -220,7 +220,7 @@ export default {
           ctx.strokeStyle = c.accent; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(T(p.hour), mid - 12); ctx.lineTo(T(p.hour), mid + 28); ctx.stroke(); ctx.fillStyle = c.muted; ctx.textAlign = 'center'; for (const t of [-2, 0, 2]) ctx.fillText(t ? `${Math.abs(t)} h ${t < 0 ? 'before' : 'after'}` : 'middle', T(t), h - 4); return;
         }
         const mid = h / 2 + 2, sc = (h / 2 - 18) / 10; ctx.fillStyle = c.muted; ctx.textAlign = 'left'; ctx.fillText('Moon above the line', L, 11); ctx.fillText('below', L, h - 16);
-        ctx.fillStyle = c.accent; ctx.globalAlpha = 0.16; ctx.fillRect(L, mid - NEW * sc * 1.6, Rr - L, NEW * sc * 3.2); ctx.globalAlpha = 1; ctx.textAlign = 'right'; ctx.fillStyle = c.muted; ctx.fillText('inside the band: eclipse', Rr, 11);
+        ctx.fillStyle = c.accent; for (const [k, a] of [[NEW, 0.16], [FULL, 0.26]]) { ctx.globalAlpha = a; ctx.fillRect(L, mid - k * sc * 1.6, Rr - L, k * sc * 3.2); } ctx.globalAlpha = 1; ctx.textAlign = 'right'; ctx.fillStyle = c.muted; ctx.fillText('inside the band: eclipse (full Moon: inner band)', Rr, 11);
         ctx.strokeStyle = c.accent; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(X(p.day), 16); ctx.lineTo(X(p.day), h - 14); ctx.stroke();
         for (const e of EVENTS) { const b = off(e.d, p.tilt), y = mid - b * sc * 1.6, ok = Math.abs(b) < (e.full ? FULL : NEW); ctx.beginPath(); ctx.arc(X(e.d), clamp(y, 16, h - 16), ok ? 7 : 4.5, 0, 7); ctx.fillStyle = e.full ? '#e8d9a8' : '#2a2d38'; ctx.fill(); ctx.strokeStyle = ok ? c.bad : c.muted; ctx.lineWidth = ok ? 2.5 : 1; ctx.stroke(); }
         ctx.fillStyle = c.muted; ctx.textAlign = 'center'; ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'].forEach((m, i) => ctx.fillText(m, X(15 + i * 30.5), h - 3));

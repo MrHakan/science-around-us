@@ -5,7 +5,7 @@ export default {
   simple: [
     'Your body keeps internal conditions — such as temperature, blood acidity and blood sugar — inside narrow safe limits even as the outside world changes.',
     'It works like a home thermostat: whenever a level drifts too high or too low, the body senses the drift and pushes back.',
-    'You feel this balancing act whenever you sweat on a hot day, shiver in a cold breeze, or feel shaky after skipping lunch.',
+    'You feel this balancing act whenever you sweat on a hot day, shiver in a cold breeze, or get thirsty after salty food.',
   ],
   sections: [
     {
@@ -44,7 +44,7 @@ export default {
       title: 'How we found out', deeper: true,
       body: [
         '<p>Inside the pancreas, specialised beta cells sense rising blood glucose and release insulin, while neighbouring alpha cells sense falling glucose and release glucagon.</p>',
-        '<p>In 1865 the French physiologist Claude Bernard argued that free, independent life depends on a stable internal environment — what he called the <em>milieu intérieur</em>. In 1926 the American physiologist Walter Cannon gave this active balancing act the name “homeostasis”. A few years earlier, in 1921 and 1922, Frederick Banting, Charles Best, James Collip and John Macleod isolated insulin in Toronto and showed that injecting it could rapidly bring dangerously high blood sugar back down in people with type 1 diabetes.</p>',
+        '<p>In 1878 the French physiologist Claude Bernard wrote that a steady internal environment is the condition for free, independent life. He had been calling it the <em>milieu intérieur</em> for years. In 1926 the American physiologist Walter Cannon gave this active balancing act the name “homeostasis”. A few years earlier, in 1921 and 1922, Frederick Banting, Charles Best, James Collip and John Macleod isolated insulin in Toronto and showed that injecting it could rapidly bring dangerously high blood sugar back down in people with type 1 diabetes.</p>',
       ].join(''),
     },
     {
@@ -57,7 +57,7 @@ export default {
   ],
   everyday: [
     'Sweating on a humid afternoon and shivering in a cold breeze are opposite arms of the same temperature feedback loop.',
-    'Feeling shaky and irritable when you skip lunch happens as blood glucose dips and glucagon and adrenaline kick in.',
+    'When you skip lunch, glucagon tells the liver to release stored glucose, so your blood sugar hardly falls.',
     'Walking for twenty minutes after a meal lowers blood sugar because contracting muscles pull glucose in even without extra insulin.',
     'Thirst and darker urine after salty food reflect your kidneys and brain balancing blood water concentration.',
   ],

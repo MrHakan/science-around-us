@@ -42,7 +42,7 @@ export default [
     slug: 'why-does-bread-rise',
     q: 'Why does bread rise?',
     path: ['cooking', 'microbes', 'atoms'],
-    answer: 'Because millions of living yeast cells blow it up. They eat sugar from the flour and give off carbon dioxide. The gas cannot escape, because a stretchy net of protein holds it in countless small bubbles. In the oven the bubbles swell once more. Then the dough sets around them, and the holes stay.',
+    answer: 'Because billions of living yeast cells blow it up. They eat sugar from the flour and give off carbon dioxide. The gas cannot escape, because a stretchy net of protein holds it in countless small bubbles. In the oven the bubbles swell once more. Then the dough sets around them, and the holes stay.',
     steps: [
       { title: 'A flat lump', text: 'Flour, water, salt and a spoonful of yeast, kneaded together. The dough lies in the tin, heavy and flat. It has only tiny bubbles in it, from the kneading.', view: 'loaf', set: { mode: 'bread', hours: 0, warm: 25, yeast: true }, act: 'again', memos: [{ at: 'dough', title: 'Cut open', text: 'So that we can watch what happens inside.' }] },
       { title: 'Yeast is alive', text: 'Yeast is a fungus made of single cells. In the dough it finds sugar, which comes from the starch of the flour. From each sugar molecule it makes two of alcohol and two of carbon dioxide.', view: 'yeast', set: { hours: 0.6 }, ease: 5, hold: 13, memos: [{ at: 'cell', title: 'A yeast cell', text: 'The small bump is a new cell growing.' }, { at: 'gas', title: 'Carbon dioxide', text: 'A gas. The same one makes lemonade fizz.' }] },

@@ -56,8 +56,8 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>The lungs and bones are real scans of one body, but the movements are drawn about one and a half times larger than life. The springiness of the chest is one fixed number, while a real chest gets stiffer when it is very full. One blue dot stands for 28 millilitres of air; that is more molecules than there are stars in all the galaxies we can see.</p>',
-        '<p>The values for height and for holding the breath are averages of healthy adults. People differ a lot. The model of the blood ignores that its oxygen curve shifts with acid and temperature, and it does not show the extra red cells that grow at height. The body also has sensors for oxygen in the neck arteries; the lab counts them only roughly.</p>',
+        '<p>The lungs and bones are real scans of one body, but the movements are drawn about one and a half times larger than life. The springiness of the chest is one fixed number, while a real chest gets stiffer when it is very full. One blue dot stands for 28 millilitres of air, which is about 700 billion billion molecules.</p>',
+        '<p>The values for height and for holding the breath are averages of healthy adults. People differ a lot. The model of the blood ignores that its oxygen curve shifts with acid and temperature, and it does not show the extra red cells that grow at height. “Extra oxygen from a bottle” adds one fixed amount, worth about 2,400 metres on the summit. In life it depends on the flow and on how hard the climber breathes. The body also has sensors for oxygen in the neck arteries; the lab counts them only roughly.</p>',
       ].join(''),
     },
   ],
@@ -78,7 +78,7 @@ export default {
   tryThis: [
     'Watch one breath in “Chest”. The dome sinks, the red pressure line dips, and the blue line of air in the lungs climbs.',
     'Set “Air per breath” to 0.3 and “Breaths per minute” to 40. A lot of air moves, but only half of it reaches the air sacs.',
-    'Switch off “Airway open”. The muscles still pull, the pressure drops about ten times lower, and no air comes.',
+    'Press “Reset”, then switch off “Airway open”. The muscles still pull, the pressure drops about seven times as far as before, and no air comes.',
     'Choose “Up a mountain” and raise “Height above the sea” slowly. The blood stays well filled at first, then the point slides down the steep part of the curve.',
     'Choose “Hold your breath” and press the button. Then switch on “Pant for a minute first” and compare which line reaches its limit first.',
   ],
@@ -114,6 +114,6 @@ export default {
     { title: 'The Number of Alveoli in the Human Lung', by: 'M. Ochs et al.', year: 2004, url: 'https://doi.org/10.1164/rccm.200308-1107OC' },
     { title: 'Neural Control of Breathing and CO2 Homeostasis', by: 'P. G. Guyenet, D. A. Bayliss', year: 2015, url: 'https://doi.org/10.1016/j.neuron.2015.08.001' },
     { title: 'Arterial Blood Gases and Oxygen Content in Climbers on Mount Everest', by: 'M. P. W. Grocott et al.', year: 2009, url: 'https://doi.org/10.1056/NEJMoa0801581' },
-    { title: 'Simple, accurate equations for human blood O2 dissociation computations', by: 'J. W. Severinghaus', year: 1979, url: 'https://doi.org/10.1152/jappl.1979.46.3.599' },
+    { title: 'What makes a good lung?', by: 'E. R. Weibel', year: 2009, url: 'https://doi.org/10.4414/smw.2009.12270' },
   ],
 };

@@ -19,7 +19,7 @@ export default {
     {
       title: 'Shadows make eclipses, not phases',
       body: [
-        '<p>Many people guess that a crescent moon is Earth’s shadow falling across the Moon. That only happens during a lunar <span class="term" data-def="When one body blocks sunlight from another. In a lunar eclipse the Moon passes into Earth’s shadow; in a solar eclipse the Moon hides the Sun from part of Earth.">eclipse</span>, when the Moon turns dim and copper-red for a few hours.</p>',
+        '<p>Many people guess that a crescent moon is Earth’s shadow falling across the Moon. That only happens during a lunar <span class="term" data-def="When one body blocks sunlight from another. In a lunar eclipse the Moon passes into Earth’s shadow; in a solar eclipse the Moon hides the Sun from part of Earth.">eclipse</span>, which lasts a few hours. If the shadow covers the whole Moon, it glows dim and copper-red, usually for about an hour.</p>',
         '<p>Eclipses do not happen every month because the Moon’s orbit is tilted by about 5 degrees compared with Earth’s path round the Sun. On most orbits the Moon passes slightly above or below Earth’s shadow, and its own shadow misses Earth.</p>',
       ].join(''),
     },
@@ -27,7 +27,7 @@ export default {
       title: 'Why the sea rises and falls twice a day',
       body: [
         '<p>Spend a day at an ocean beach and the waterline will creep high up the sand, then pull far back, twice before the next morning. These steady rises and falls are the <span class="term" data-def="The regular rise and fall of ocean water caused by the uneven gravitational pull of the Moon and the Sun.">tides</span>.</p>',
-        '<p>Gravity weakens with distance. The Moon pulls slightly harder on the ocean facing it than on Earth’s centre, drawing water into a bulge on the near side. It also pulls Earth’s centre slightly harder than the ocean on the far side, leaving a second bulge behind on the opposite side.</p>',
+        '<p>Gravity weakens with distance. The Moon pulls slightly harder on the ocean facing it than on Earth’s centre, and slightly harder on Earth’s centre than on the ocean on the far side. This difference is far too weak to lift the sea. But it makes water flow across the globe towards two places: the one below the Moon and the one opposite. There it piles up into two bulges.</p>',
         '<p>Earth spins beneath these two bulges once a day. Because the Moon moves forward in its orbit while Earth turns, a coast passes under two high tides about every 24 hours and 50 minutes — roughly 12 hours and 25 minutes apart.</p>',
       ].join(''),
     },
@@ -49,8 +49,8 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>Distances are far too small in the lab. The real Moon is about 30 Earth widths away, and the Sun nearly 400 times farther still. The Moon’s orbit is drawn flat. In reality it is tilted by about 5 degrees, which is why the full Moon usually misses Earth’s shadow.</p>',
-        '<p>The two bulges are drawn thousands of times too high. In the open ocean the tide is less than a metre. They also show an Earth covered by water everywhere. On the real Earth, continents stand in the way, and the sea sloshes in its basins like water in a tub. High water can therefore come hours before or after the Moon passes overhead, and some coasts have only one tide a day.</p>',
+        '<p>Distances are far too small in the lab. The real Moon is about 30 Earth widths away, and the Sun nearly 400 times farther still. In “Phases” and “The Moon’s spin” the Moon is also drawn too large. In reality it is a little more than a quarter as wide as Earth. The Moon’s orbit is drawn flat. In reality it is tilted by about 5 degrees, which is why the full Moon usually misses Earth’s shadow.</p>',
+        '<p>The two bulges are drawn about three million times too high. In the open ocean the tide is less than a metre. They also show an Earth covered by water everywhere. On the real Earth, continents stand in the way, and the sea sloshes in its basins like water in a tub. High water can therefore come hours before or after the Moon passes overhead, and some coasts have only one tide a day.</p>',
         '<p>In “The Moon’s spin”, the Moon falls into step within half a minute. The real braking took very much longer, and Earth’s pull stretched the Moon far less than drawn. The rule is the same: a pull on a slightly stretched body, plus friction inside it.</p>',
       ].join(''),
     },

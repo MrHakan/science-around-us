@@ -282,7 +282,7 @@ function crack(s) {
       const w = shift(); bubble.visible = bubbleV > 0.03; bubble.scale.set(Math.max(0.02, (0.03 + w * 0.36) * (0.4 + 0.6 * bubbleV)), 0.5 * Math.cbrt(bubbleV) * (1 + (sound >= 0 && sound < 0.5 ? 0.12 * Math.sin(sound * 40) * (1 - sound * 2) : 0)), 0.2); bubble.position.set(1.08 + w * 0.5, Y, 0.12);
       wave.forEach((m, i) => { const u = sound - i * 0.16, on = sound >= 0 && u > 0 && u < 0.9 && !s.calm; m.visible = on; if (on) { m.position.set(1.1, Y, 0.3); m.scale.setScalar(0.4 + u * 3.4); m.material.opacity = 0.75 * (1 - u / 0.9); } });
       flash = F; if (F > 1) { pull.set([4.35 + shift(), Y, 0], [4.4 + shift() + flash * 0.011, Y, 0]); hold.set([-2.2, Y, 0], [-2.25 - flash * 0.011, Y, 0]); } else pull.visible = hold.visible = false; tag.set(`${fmt(F)} N`);
-      press.set(tired > 0.05 ? (sound >= 0 && sound < 1.2 ? 'crack!' : 'gas-filled hollow') : F < 12 ? 'fluid at rest' : `fluid at ${fmt(1 - F / 30, 1)} bar`);
+      press.set(tired > 0.05 ? (sound >= 0 && sound < 1.2 ? 'crack!' : 'gas-filled hollow') : F < 12 ? 'fluid at rest' : F < 60 ? 'pressure falls' : 'very low pressure');
       if ((clock += dt) < 0.06) return; clock = 0; hist.push([F, gap]); if (hist.length > 500) hist.shift();
       s.read('a', tired > 0.05 ? (tired > 0.98 ? 'Cracked' : `The gas dissolves again: ${fmt((1 - tired) * 20)} of 20 minutes`) : F > 60 ? 'The fluid is being pulled apart' : 'At rest'); s.read('b', `Gap between the caps ${fmt(gap, 1)} mm`); s.read('c', `Pull ${fmt(F)} N, like lifting ${fmt(F / 9.81, 1)} kg`); s.read('d', tired > 0.05 ? (F > 60 && sound > 3 ? 'No second crack: the hollow is already there' : 'A hollow filled with gas has opened') : 'No crack yet');
     },

@@ -51,7 +51,7 @@ export default {
       body: [
         '<p><strong>Open sea:</strong> a real sea mixes hundreds of wave trains; the lab adds about thirty, sampled from the measured spread of energy, and shows large waves a little faster than life. Its heights are averages from measurements, and real seas scatter around them. Swell from distant storms, currents and gusts are left out. The rogue wave is made by steering the wave trains so that they meet; at sea this happens by chance. With “One tidy row of waves” heights are exaggerated.</p>',
         '<p><strong>Beach:</strong> speed, length and height of the waves are calculated for each depth, with breaking where the height reaches 0.78 of the depth. The curl itself is drawn, not calculated. The slope is drawn several times steeper than it is, and currents along the shore and rip currents are missing.</p>',
-        '<p><strong>Tsunami:</strong> the wave follows the shallow-water equations over a simplified seabed, a hundred times faster than real time. Heights are drawn about 250 times larger than depths, and the sideways shift of the water thousands of times larger. Real tsunamis spread out in two dimensions, bend around islands and are funnelled by bays.</p>',
+        '<p><strong>Tsunami:</strong> the wave follows the shallow-water equations over a simplified seabed, a hundred times faster than real time. Heights are drawn about 250 times larger than depths, and the sideways shift of the water about 500 times larger. Real tsunamis spread out in two dimensions, bend around islands and are funnelled by bays.</p>',
       ].join(''),
     },
   ],
@@ -122,7 +122,7 @@ export default {
   sources: [
     { title: 'UK Met Office — The Beaufort wind force scale', url: 'https://www.metoffice.gov.uk/weather/guides/coast-and-sea/beaufort-scale' },
     { title: 'NOAA Ocean Service — Why does the ocean have waves?', url: 'https://oceanservice.noaa.gov/facts/wavesinocean.html' },
-    { title: 'R. H. Stewart, Introduction to Physical Oceanography, 16.4 Ocean-wave spectra (archived)', url: 'https://web.archive.org/web/20160511210532/http://oceanworld.tamu.edu/resources/ocng_textbook/chapter16/chapter16_04.htm' },
+    { title: 'Introduction to Physical Oceanography, 16.4: Ocean-Wave Spectra', by: 'R. H. Stewart, LibreTexts', url: 'https://geo.libretexts.org/Bookshelves/Oceanography/Introduction_to_Physical_Oceanography_(Stewart)/16:_Ocean_Waves/16.4:_Ocean-Wave_Spectra' },
     { title: 'US National Weather Service — Marine forecast questions (significant wave height)', url: 'https://www.weather.gov/marine/faq' },
   ],
 };

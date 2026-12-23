@@ -21,9 +21,9 @@ export default {
     {
       title: 'Where the carbon is',
       body: [
-        `<p>Scientists speak of ${term('reservoirs', 'Places where a substance is stored for some time, such as the air, the soil or the deep sea.')}. The air holds nearly 900 billion tonnes of carbon, all plants together about 450. Soil holds about twice as much as the air. The deep sea holds some 37,000 billion tonnes, more than everything else in this traffic together.</p>`,
-        '<p>How long does an atom stay? In the air about five years. In a leaf a few months, in a tree trunk decades. In soil, on average, some thirty years. In the deep sea many hundreds of years, because cold water rises only slowly.</p>',
-        '<p>Before the age of coal, about as much went into the air as came out. Now we dig up carbon that had been buried for hundreds of millions of years. That adds nearly ten billion tonnes every year. Sea and forests take up about half. The rest stays in the air and warms the Earth.</p>',
+        `<p>Scientists speak of ${term('reservoirs', 'Places where a substance is stored for some time, such as the air, the soil or the deep sea.')}. The air holds about 900 billion tonnes of carbon, all plants together about 450. Soil holds about twice as much as the air. The deep sea holds some 37,000 billion tonnes, more than everything else in this traffic together.</p>`,
+        '<p>How long does an atom stay? In the air four or five years. In a leaf a few months, in a tree trunk decades. In soil, on average, some thirty years. In the deep sea many hundreds of years, because cold water rises only slowly.</p>',
+        '<p>Before the age of coal, about as much went into the air as came out. Now we dig up carbon that had been buried for hundreds of millions of years. That adds about ten billion tonnes every year. Sea and forests take up about half. The rest stays in the air and warms the Earth.</p>',
       ].join(''),
     },
     {
@@ -43,7 +43,7 @@ export default {
     {
       title: 'The maths', deeper: true,
       body: [
-        '<p>How long an atom stays on average is what is there, divided by what leaves every year. The air holds about 870 billion tonnes, and about 170 leave it per year: 870 / 170 is about 5 years. The deep sea holds 37,000 and loses about 40 in this model: roughly 900 years.</p>',
+        '<p>How long an atom stays on average is what is there, divided by what leaves every year. The air holds about 870 billion tonnes, and today about 220 leave it per year: 870 / 220 is about 4 years. The lab uses the smaller flows from before 1750, about 170, and so an atom stays about 5 years there. The deep sea holds 37,000 and loses about 40 in this model: roughly 900 years.</p>',
         '<p>After a long time, an atom is found in each place as often as that place is large. The deep sea has 90 per cent of the carbon that takes part. So it also had 90 per cent of your atoms, a thousand years ago. It does not matter much how fast exactly the traffic is.</p>',
       ].join(''),
     },
@@ -57,7 +57,7 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>“Follow one atom” uses rounded amounts from the climate report of 2021 and flows that balance, as they did before 1750. Real plants, soils and seas are made of many parts, some fast, some slow. Rock is missing: it holds by far the most carbon, but trades only a tiny bit per year.</p>',
+        '<p>“Follow one atom” uses rounded amounts from the climate report of 2021 and flows that balance, as they did before 1750. How much sinks into the deep sea is chosen, so that carbon stays down there for some nine hundred years. Real plants, soils and seas are made of many parts, some fast, some slow. Rock is missing: it holds by far the most carbon, but trades only a tiny bit per year.</p>',
         '<p>“Your atoms, back in time” runs the same chances backwards for 300 dots. Nobody can trace a single real atom. The carbon that now comes from coal and oil is not included, though a little of it is in you.</p>',
         '<p>“Beans and bacteria” and “Two fields” use typical numbers for poor soil and a mild climate. Weather, weeds, pests and phosphorus are left out. How much nitrogen beans leave behind varies a lot: if the whole plant is taken away, almost nothing stays.</p>',
       ].join(''),
@@ -75,7 +75,7 @@ export default {
   },
   relation: {
     formula: 'time in a place = amount there ⁄ amount that leaves per year',
-    meaning: 'Carbon in the air: about 870 billion tonnes, of which about 170 leave per year. So an atom stays about five years on average.',
+    meaning: 'Carbon in the air: about 870 billion tonnes, of which about 220 leave per year. So an atom stays about four years on average.',
   },
   tryThis: [
     'Press “Follow another atom” a few times. Some race between air and leaves, others vanish into the deep sea for centuries.',
@@ -114,7 +114,8 @@ export default {
   sources: [
     { title: 'Biology 2e, section 46.3: Biogeochemical Cycles', by: 'OpenStax', url: 'https://openstax.org/books/biology-2e/pages/46-3-biogeochemical-cycles' },
     { title: 'Global Carbon Budget 2024', by: 'P. Friedlingstein et al.', year: 2025, url: 'https://doi.org/10.5194/essd-17-965-2025' },
-    { title: 'The muddle of ages, turnover, transit, and residence times in the carbon cycle', by: 'C. A. Sierra et al.', year: 2016, url: 'https://doi.org/10.1111/gcb.13556' },
-    { title: 'Rhizobium-Legume Symbiosis and Nitrogen Fixation under Severe Conditions and in an Arid Climate', by: 'H. H. Zahran', year: 1999, url: 'https://doi.org/10.1128/MMBR.63.4.968-989.1999' },
+    { title: 'Global Carbon and Other Biogeochemical Cycles and Feedbacks', by: 'J. G. Canadell et al., IPCC', year: 2021, url: 'https://doi.org/10.1017/9781009157896.007' },
+    { title: 'How many people does synthetic fertilizer feed?', by: 'H. Ritchie, Our World in Data', year: 2017, url: 'https://ourworldindata.org/how-many-people-does-synthetic-fertilizer-feed' },
+    { title: '50 year trends in nitrogen use efficiency of world cropping systems: the relationship between yield and nitrogen input to cropland', by: 'L. Lassaletta et al.', year: 2014, url: 'https://doi.org/10.1088/1748-9326/9/10/105011' },
   ],
 };

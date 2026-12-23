@@ -13,13 +13,13 @@ export default {
       body: [
         '<p>Walk over a carpet, touch a door handle, and a tiny spark jumps. Two things touched, a little charge changed sides, and it wanted to go back. A thundercloud does the same with ice.</p>',
         '<p>A thundercloud is ten kilometres high, and most of it is colder than freezing. Fast rising air holds up lumps of <span class="term" data-def="Soft hail: ice crystals that have gathered frozen droplets until they are crumbly white lumps a few millimetres wide.">soft hail</span>. Tiny ice crystals fly past and bounce off them. The crystals leave with a positive charge, the hail keeps the negative one.</p>',
-        '<p>Then the wind sorts them. Light crystals go to the top, heavy hail stays below. After half an hour there are millions of volts between the parts of the cloud.</p>',
+        '<p>Then the wind sorts them. Light crystals go to the top, heavy hail stays below. After half an hour there can be a hundred million volts between the parts of the cloud.</p>',
       ].join(''),
     },
     {
       title: 'How the spark finds its way',
       body: [
-        '<p>Air is an <span class="term" data-def="A material that hardly lets electric current pass, such as rubber, glass or dry air.">insulator</span>, but only up to a point. When the electric push gets too strong, it tears tiny charged pieces out of the air. Then the air conducts.</p>',
+        '<p>Air is an <span class="term" data-def="A material that hardly lets electric current pass, such as rubber, glass or dry air.">insulator</span>, but only up to a point. When the electric push gets too strong, it makes the few loose electrons in the air so fast that they knock out more and more others. Then the air conducts.</p>',
         '<p>First a dim channel grows out of the cloud, called the <span class="term" data-def="The dim, branching channel that grows through the air in jumps and prepares the way for the bright flash.">leader</span>. It moves in jumps and branches again and again. Near the ground, sparks from trees and roofs reach up to it. The first one that touches it closes the way. Now the charge pours through, and the whole channel lights up from the bottom to the top.</p>',
         '<p>Often the same channel lights up three or four times. That is why lightning seems to tremble. About three out of four flashes never leave the clouds.</p>',
       ].join(''),
@@ -119,6 +119,7 @@ export default {
   sources: [
     { title: 'The physics of lightning', by: 'J. R. Dwyer, M. A. Uman', year: 2014, url: 'https://doi.org/10.1016/j.physrep.2013.09.004' },
     { title: 'Severe Weather 101: Lightning Basics', by: 'NOAA National Severe Storms Laboratory', year: 2025, url: 'https://www.nssl.noaa.gov/education/svrwx101/lightning/' },
+    { title: 'What is Lightning?', by: 'US National Weather Service, Melbourne', url: 'https://www.weather.gov/mlb/what_is_lightning' },
     { title: 'On the initiation of lightning in thunderclouds', by: 'A. Chilingarian et al.', year: 2017, url: 'https://doi.org/10.1038/s41598-017-01288-0' },
     { title: 'Lightning Safety Tips and Resources', by: 'US National Weather Service', year: 2024, url: 'https://www.weather.gov/safety/lightning' },
   ],

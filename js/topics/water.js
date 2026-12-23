@@ -21,7 +21,7 @@ export default {
       title: 'Sticky links between neighbours',
       body: [
         '<p>Because each water molecule is a polar molecule, neighbours attract one another. The slightly positive hydrogen of one molecule tugs on the slightly negative oxygen of the next. This electrical attraction is a <span class="term" data-def="A weak pull between a slightly positive hydrogen atom on one molecule and a slightly negative atom, such as oxygen, on a neighbour.">hydrogen bond</span>.</p>',
-        '<p>One hydrogen bond is only about 5 to 10 percent as strong as the tight <span class="term" data-def="A strong chemical link formed when two atoms share electrons inside a molecule.">covalent bond</span> holding a water molecule together. Yet a glass of water holds trillions of hydrogen bonds that snap and reform every instant.</p>',
+        '<p>One hydrogen bond is only about 5 to 10 percent as strong as the tight <span class="term" data-def="A strong chemical link formed when two atoms share electrons inside a molecule.">covalent bond</span> holding a water molecule together. Yet a glass of water holds about ten million million million million hydrogen bonds, and they snap and reform every instant.</p>',
         '<p>That shifting web makes water far harder to boil than similar molecules. Water’s heavier chemical cousins all boil below freezing: hydrogen sulfide at −60 °C, hydrogen selenide at −41 °C and hydrogen telluride at about −2 °C. Without hydrogen bonds, water would boil near −80 °C and Earth’s oceans would be steam. Instead, water boils at 100 °C.</p>',
       ].join(''),
     },
@@ -120,8 +120,8 @@ export default {
     },
   ],
   sources: [
-    { title: 'OpenStax Chemistry 2e, ch. 10 — Liquids and solids', url: 'https://openstax.org/books/chemistry-2e/pages/10-introduction' },
-    { title: 'OpenStax Chemistry 2e, ch. 7 — Chemical bonding and molecular geometry', url: 'https://openstax.org/books/chemistry-2e/pages/7-introduction' },
-    { title: 'OpenStax Biology 2e, ch. 2 — Chemical foundation of life', url: 'https://openstax.org/books/biology-2e/pages/2-introduction' },
+    { title: 'Chemistry 2e, section 10.1: Intermolecular Forces', by: 'OpenStax', url: 'https://openstax.org/books/chemistry-2e/pages/10-1-intermolecular-forces' },
+    { title: 'Chemistry 2e, section 7.6: Molecular Structure and Polarity', by: 'OpenStax', url: 'https://openstax.org/books/chemistry-2e/pages/7-6-molecular-structure-and-polarity' },
+    { title: 'Biology 2e, section 2.2: Water', by: 'OpenStax', url: 'https://openstax.org/books/biology-2e/pages/2-2-water' },
   ],
 };

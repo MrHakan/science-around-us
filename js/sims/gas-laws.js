@@ -6,7 +6,7 @@ import { balloon, burner, cloud, flame, meter, person, thermometer, tree, water,
 const PI = Math.PI, TAU = PI * 2, RGAS = 8.314, BAR = 1e5, AIR0 = 1.013;
 /** Pressure (bar) over liquid propellant, a mix of butane and propane: 4.2 bar at 20 °C, evaporation heat 21 kJ/mol. */
 const vapour = (t) => 4.2 * Math.exp((21000 / RGAS) * (1 / 293.15 - 1 / (t + 273.15)));
-const BURST = 16; // bar, where an ordinary can gives way
+const BURST = 16; // bar, where the can of this model gives way (US rules: not below about 17.6)
 /** Density of air at normal pressure (kg/m³) for a temperature in °C. */
 const density = (t) => 353 / (t + 273.15);
 
@@ -143,11 +143,11 @@ function can(s) {
       // The liquid boils all at once; the cloud of gas catches fire. It grows and fades within a second or two, without a flash.
       const fuel = p.fill === 'liquid', g = b ? clamp(b / 0.9, 0, 1) : 0, fade = b ? clamp(1.9 - b * 0.75, 0, 1) : 0, big = fuel ? 1 : 0.35; boom.forEach((o, i) => { o.visible = Boolean(b) && fuel && fade > 0; const j = i - 3, a = j * 0.7 + 0.3, q = Math.sqrt(g); if (j < 0) { o.position.set(FX, 1.6 + g * 0.9, 0.2); o.scale.setScalar((2.8 + i * 1.7) * (0.3 + 0.9 * q)); } else { o.position.set(FX + Math.cos(a) * 1.5 * q, 1.5 + g * 0.9 + Math.sin(a * 2.3) * 1.1 * q, 0.4 + Math.sin(a) * 0.9 * q); o.scale.setScalar((1.5 + (j % 3) * 0.5) * (0.4 + 0.9 * q)); } o.material.opacity = ([0.8, 0.65, 0.45][i] ?? 0.75) * fade; }); P1.forEach((o, i) => { if (!b || fade <= 0) { puff.hide(i); return; } const d = Math.sqrt(g) * 2.1 * o.r * big; puff.at(i, FX + o.x * d, 1.1 + o.y * d * 0.9 + g * 0.4, o.z * d, o.s * (0.4 + g * 1.5) * big * fade); puff.tint(i, i % 3 === 0 ? 'yellow' : i % 3 === 1 ? 'orange' : fuel ? 'lava' : 'grey'); if (!fuel) puff.tint(i, 'white'); }); puff.done();
       S1.forEach((o, i) => { if (!b) { scraps.hide(i); return; } const y = Math.max(0.03, 1 + o.v * b * 1.3 - 4.9 * b * b), tt = Math.min(b, (o.v * 1.3 + Math.sqrt((o.v * 1.3) ** 2 + 19)) / 9.8); scraps.turn(i, FX + o.u * tt, y, o.w * tt, 1, Q.setFromAxisAngle(ax, o.q + tt * 7)); }); scraps.done();
-      if ((clock += dt) < 0.1) return; clock = 0; s.read('a', b ? 'Back to 1 bar at once' : `${fmt(P, 1)} bar, an ordinary can bursts near ${BURST}`); s.read('b', '0.4 litres, it cannot grow'); s.read('c', `${fmt(T)} °C`); s.read('d', b ? 'The can has burst' : p.fill === 'gas' ? 'Air alone: the pressure climbs slowly and evenly' : T < 50 ? 'Safe. The label says: never above 50 °C' : 'More and more liquid turns into gas');
+      if ((clock += dt) < 0.1) return; clock = 0; s.read('a', b ? 'Back to 1 bar at once' : `${fmt(P, 1)} bar, this can bursts near ${BURST}`); s.read('b', '0.4 litres, it cannot grow'); s.read('c', `${fmt(T)} °C`); s.read('d', b ? 'The can has burst' : p.fill === 'gas' ? 'Air alone: the pressure climbs slowly and evenly' : T < 50 ? 'Safe. The label says: never above 50 °C' : 'More and more liquid turns into gas');
     },
     chart(ctx, w, h, c) {
       const a = [], b = []; for (let t = 0; t <= 150; t += 3) { const q = vapour(t); if (q < 25) a.push([t, q]); b.push([t, (4.2 * (t + 273.15)) / 293.15]); } const { mx, my } = plot(ctx, { x: 48, y: 20, w: w - 66, h: h - 46, xmax: 150, ymax: 24, c, series: [{ data: [[0, BURST], [150, BURST]], color: c.bad, width: 1.5, dash: [5, 4] }, { data: b, color: p.fill === 'gas' ? c.accent : c.faint, width: p.fill === 'gas' ? 3 : 2 }, { data: a, color: p.fill === 'gas' ? c.faint : c.hot, width: p.fill === 'gas' ? 2 : 3 }] });
-      head(ctx, 'pressure in the can (bar)', 52, c); label(ctx, 'ordinary cans burst', mx(2), my(BURST) - 5, { color: c.bad, size: 10.5 }); label(ctx, 'liquid gas', mx(76), my(20), { color: c.muted, size: 10.5, align: 'right' }); label(ctx, 'only air', mx(148), my(6.4) - 7, { color: c.muted, size: 10.5, align: 'right' }); ticksY(ctx, my, 43, [0, 8, 16, 24], '', c); ticksX(ctx, mx, h - 12, [0, 50, 100, 150], ' °C', c); if (!bang) dot(ctx, mx(T), my(Math.min(24, pressure())), c.hot);
+      head(ctx, 'pressure in the can (bar)', 52, c); label(ctx, 'the can bursts', mx(2), my(BURST) - 5, { color: c.bad, size: 10.5 }); label(ctx, 'liquid gas', mx(76), my(20), { color: c.muted, size: 10.5, align: 'right' }); label(ctx, 'only air', mx(148), my(6.4) - 7, { color: c.muted, size: 10.5, align: 'right' }); ticksY(ctx, my, 43, [0, 8, 16, 24], '', c); ticksX(ctx, mx, h - 12, [0, 50, 100, 150], ' °C', c); if (!bang) dot(ctx, mx(T), my(Math.min(24, pressure())), c.hot);
     },
   };
 }

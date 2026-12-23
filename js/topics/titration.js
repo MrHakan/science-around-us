@@ -26,14 +26,15 @@ export default {
     {
       title: 'A sponge for acid',
       body: [
-        '<p>Put a few drops of strong acid into pure water, and its pH falls by five steps. Put the same drops into a <span class="term" data-def="A mixture that catches added acid or base and so keeps the pH nearly steady.">buffer</span>, and almost nothing happens.</p>',
+        '<p>Put half a teaspoon of strong acid into a glass of pure water, and its pH falls by five steps. Put the same amount into a <span class="term" data-def="A mixture that catches added acid or base and so keeps the pH nearly steady.">buffer</span>, and it falls by only half a step.</p>',
         '<p>A buffer holds two kinds of particles in large numbers. One kind has a hydrogen to give away, the other has a free place for one. Add acid, and the free places catch it. Add base, and the others hand over their hydrogen. This works until one of the two kinds is used up. Then the pH falls or jumps as in water.</p>',
       ].join(''),
     },
     {
       title: 'The most careful buffer is you',
       body: [
-        '<p>Your blood stays between pH 7.35 and 7.45. Outside this narrow range, the tools inside your cells stop working well. The main catcher in blood is bicarbonate, the same particle as in baking soda. When it catches acid, it turns into carbon dioxide and water.</p>',
+        '<p>At rest your blood stays between pH 7.35 and 7.45. A hard sprint can push it down to about 7.2, but after about half an hour it is back. If it stayed outside this narrow range, the tools inside your cells would stop working well.</p>',
+        '<p>The main catcher in blood is bicarbonate, the same particle as in baking soda. When it catches acid, it turns into carbon dioxide and water.</p>',
         '<p>Here blood has an advantage over any glass flask: the carbon dioxide can leave. You breathe it out. If there is too much acid, you breathe deeper without thinking about it. The kidneys work more slowly. They put acid into the urine and make new bicarbonate.</p>',
         '<p>Food changes the pH of your urine, but not that of your blood. A lemon does not make your blood acidic, and “alkaline” water does not make it basic.</p>',
       ].join(''),
@@ -41,7 +42,7 @@ export default {
     {
       title: 'How we found out', deeper: true,
       body: [
-        '<p>In the 1700s, French makers of soda and vinegar tested their goods by adding drops until the fizzing stopped. In 1791 François Descroizilles built the first measuring tube for this purpose. Karl Friedrich Mohr gave the burette its modern form, with a tap at the bottom, around 1855.</p>',
+        '<p>In the 1700s, French makers of soda and vinegar tested their goods by adding drops until the fizzing stopped. In 1791 François Descroizilles built the first measuring tube for this purpose. Around 1855 Karl Friedrich Mohr gave the burette nearly its modern form: a straight tube with a scale, closed at the bottom by a clip on a piece of rubber hose. Today a tap does that job.</p>',
         '<p>Lawrence Henderson worked out in 1908 how bicarbonate and carbon dioxide keep blood steady. Karl Hasselbalch wrote the rule with logarithms in 1916. In the polio epidemic of 1952 in Copenhagen, doctors used it to see from the blood which patients needed help with breathing. This was the beginning of intensive care.</p>',
       ].join(''),
     },
@@ -49,7 +50,7 @@ export default {
       title: 'What the lab leaves out', deeper: true,
       body: [
         '<p>“Burette” computes the pH from the balance of all charges, with measured values for each acid. It ignores that charged particles also influence each other, which shifts real curves by one or two tenths. Juice also contains small amounts of other acids. In the enlarged view, 36 yellow balls stand for all the acid in the flask.</p>',
-        '<p>“Your blood” follows bicarbonate and carbon dioxide only. Real blood has more buffers, above all the red pigment haemoglobin. The answer of the lungs follows a rule of thumb that doctors use. The sprint and the lemon are typical values, and people differ.</p>',
+        '<p>“Your blood” follows bicarbonate and carbon dioxide only. Real blood has more buffers, above all the red pigment haemoglobin. The answer of the lungs follows a rule of thumb that doctors use. The sprint and the lemon are typical values, and people differ. After a real sprint the pH needs about half an hour to come back, not a few minutes as here.</p>',
       ].join(''),
     },
   ],
@@ -105,5 +106,7 @@ export default {
     { title: 'Chemistry 2e, section 14.7: Acid-Base Titrations', by: 'OpenStax', url: 'https://openstax.org/books/chemistry-2e/pages/14-7-acid-base-titrations' },
     { title: 'Chemistry 2e, section 14.6: Buffers', by: 'OpenStax', url: 'https://openstax.org/books/chemistry-2e/pages/14-6-buffers' },
     { title: 'Anatomy and Physiology 2e, section 26.4: Acid-Base Balance', by: 'OpenStax', url: 'https://openstax.org/books/anatomy-and-physiology-2e/pages/26-4-acid-base-balance' },
+    { title: 'Anatomy and Physiology 2e, section 26.5: Disorders of Acid-Base Balance', by: 'OpenStax', url: 'https://openstax.org/books/anatomy-and-physiology-2e/pages/26-5-disorders-of-acid-base-balance' },
+    { title: 'Acid-base status of arterial and femoral-venous blood during and after intense cycle exercise', by: 'J. I. Medbø et al.', year: 2009, url: 'https://doi.org/10.12697/akut.2009.14.06' },
   ],
 };

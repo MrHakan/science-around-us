@@ -50,7 +50,7 @@ export default {
       body: [
         '<p>Nobody knows who first made metal from stone. Potters may have noticed it, because their kilns were hot enough and some green stones they used for colour contain copper. Bronze followed in the fourth millennium BC. The first iron came from the sky, as meteorites. Smelting iron from ore became common after about 1200 BC.</p>',
         '<p>In China, furnaces were already hot enough to melt iron more than 2,000 years ago. Europe learned it in the Middle Ages, when water wheels drove the bellows. In 1709 Abraham Darby replaced charcoal with coke, which saved forests and made larger furnaces possible.</p>',
-        '<p>Aluminium was once more precious than gold. In 1886 Charles Hall in the United States and Paul Héroult in France, both 22 years old, found independently how to win it with electricity. Its price fell to a small fraction within a few years.</p>',
+        '<p>Aluminium was once more precious than gold. In 1886 Charles Hall in the United States and Paul Héroult in France, both in their early twenties, found independently how to win it with electricity. Its price fell to a small fraction within a few years.</p>',
       ].join(''),
     },
     {
@@ -64,8 +64,8 @@ export default {
   ],
   everyday: [
     'The red colour of many bricks, flower pots and deserts comes from the same iron oxide that goes into a blast furnace.',
-    'Euro cents, pennies, church bells and trumpets are all alloys of copper.',
-    'Gold rings are never pure gold. Some copper and silver keeps them from bending.',
+    'Church bells, trumpets and the 10, 20 and 50 cent euro coins are all alloys of copper. The smaller cents are steel with a thin copper coat.',
+    'Most gold rings are not pure gold. Some copper and silver keeps them from bending.',
     'Steel cans stick to a magnet and aluminium cans do not. Sorting plants use this to separate them.',
   ],
   misconception: {
@@ -107,13 +107,14 @@ export default {
       q: 'Why does recycling save much more energy for aluminium than for glass?',
       options: ['Aluminium is lighter than glass', 'New aluminium needs very much energy, new glass far less', 'Glass cannot be melted a second time'],
       answer: 1,
-      why: 'The huge cost of new aluminium is pulling the oxygen away. Glass has no such step: sand is melted in both cases, so recycling saves only a part.',
+      why: 'The huge cost of new aluminium is pulling the oxygen away. Glass has no such step. Old glass melts a little more easily than fresh sand, so recycling saves only a part.',
     },
   ],
   sources: [
     { title: 'Chemistry 2e, section 19.1: Occurrence, Preparation, and Properties of Transition Metals and Their Compounds', by: 'OpenStax', year: 2019, url: 'https://openstax.org/books/chemistry-2e/pages/19-1-occurrence-preparation-and-properties-of-transition-metals-and-their-compounds' },
     { title: 'Chemistry 2e, section 18.2: Occurrence and Preparation of the Representative Metals', by: 'OpenStax', year: 2019, url: 'https://openstax.org/books/chemistry-2e/pages/18-2-occurrence-and-preparation-of-the-representative-metals' },
     { title: 'Raw materials', by: 'World Steel Association', url: 'https://worldsteel.org/about-steel/raw-materials/' },
+    { title: '75% of all aluminium ever produced is still in use today', by: 'International Aluminium Institute', url: 'https://international-aluminium.org/landing/75-of-all-aluminium-ever-produced-is-still-in-use-today/' },
     { title: 'Aluminium recycling saves 95% of the energy needed for primary aluminium production', by: 'International Aluminium Institute', url: 'https://international-aluminium.org/landing/aluminium-recycling-saves-95-of-the-energy-needed-for-primary-aluminium-production/' },
     { title: 'Properties of copper and copper alloys at cryogenic temperatures', by: 'N. J. Simon et al.', year: 1992, url: 'https://doi.org/10.6028/NIST.MONO.177' },
   ],

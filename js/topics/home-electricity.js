@@ -34,7 +34,8 @@ export default {
       title: 'Staying safe from shocks',
       body: [
         '<p>A circuit breaker protects the wires, not you. A current far too small to trip it can still kill. About a tenth of an ampere through the chest can stop the heart from beating properly.</p>',
-        '<p>That is why homes also have an <span class="term" data-def="Residual-current device (in Türkiye: kaçak akım rölesi). It cuts the power when current leaks out of a circuit, for example through a person.">RCD</span>. It compares the current going out to an appliance with the current coming back. If they differ, some current is leaking somewhere, perhaps through a person. An RCD made to protect people trips when about 30 thousandths of an ampere leak away. It cuts the power in a fraction of a second.</p>',
+        '<p>That is why modern homes also have an <span class="term" data-def="Residual-current device (in Türkiye: kaçak akım rölesi). It cuts the power when current leaks out of a circuit, for example through a person.">RCD</span>. Many older homes do not. It compares the current going out to an appliance with the current coming back. If they differ, some current is leaking somewhere, perhaps through a person. An RCD made to protect people trips when about 30 thousandths of an ampere leak away. It cuts the power in a fraction of a second.</p>',
+        '<p>An RCD has a limit, too. If someone touches both wires of a circuit at once, no current is missing, and it may stay on. So switch the power off before any repair.</p>',
         '<p>Appliances with metal cases also have an <span class="term" data-def="A wire that joins the metal case of an appliance to the ground, giving leaking current a safe path away from people.">earth wire</span>. If a fault connects the live wire to the case, current rushes down the earth wire instead of through you. The breaker or the RCD then cuts the power.</p>',
       ].join(''),
     },
@@ -42,15 +43,15 @@ export default {
       title: 'The maths', deeper: true,
       body: [
         '<p>Energy is power times time: <i>E</i> = <i>P</i> × <i>t</i>. With power in kilowatts and time in hours, the answer is in kilowatt-hours. A 2000 W kettle for 3 minutes: 2 kW × 0.05 h = 0.1 kWh. One kilowatt-hour is 3.6 million joules.</p>',
-        '<p>Current is power divided by voltage: <i>I</i> = <i>P</i> / <i>V</i>. A 2000 W kettle at 230 V draws 2000 / 230 ≈ 8.7 A. A 16 A breaker allows 16 × 230 ≈ 3700 W. Three 2000 W appliances together need about 26 A, so the breaker trips within a few minutes at most. It bears a small excess, such as 17 A, for a long time.</p>',
-        '<p>Mains electricity is alternating current: in Europe and Türkiye it reverses 50 times a second, in North America 60 times, at 120 V. The 230 V is an average (rms) value; the voltage actually swings to about 325 V each way.</p>',
+        '<p>Current is power divided by voltage: <i>I</i> = <i>P</i> / <i>V</i>. A 2000 W kettle at 230 V draws 2000 / 230 ≈ 8.7 A. A 16 A breaker allows 16 × 230 ≈ 3700 W. Three 2000 W appliances together need about 26 A, so the breaker trips, usually within minutes. It bears a small excess, such as 17 A, for a long time.</p>',
+        '<p>Mains electricity is alternating current. In Europe and Türkiye it swings to and fro 50 times a second, so it changes direction 100 times. In North America it swings 60 times a second, at 120 V. The 230 V is an average (rms) value; the voltage actually swings to about 325 V each way.</p>',
       ].join(''),
     },
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>In “One day at home” the powers are typical values. The fridge and the washing machine use averages, because their motors and heaters switch on and off all the time. Your own devices may differ a lot: a heat pump or a new fridge needs far less. Real prices can change with the time of day and often include a fixed daily charge.</p>',
-        '<p>“Sockets and fuse” puts everything on one 16 A circuit. Real homes split their sockets and lights into several circuits, and cookers or water heaters often get one of their own. The temperature of the fuse wire is calculated for copper. Real fuses use silver or other metals, and sand in the tube puts out the spark. Fuses and breakers bear a small excess for a long time, and trip faster the bigger it is. The wires in the wall are treated simply, too.</p>',
+        '<p>In “One day at home” the powers are typical values. The fridge and the washing machine use averages, because their motors and heaters switch on and off all the time. Your own devices may differ a lot. The fridge here is an older one, with about 440 kilowatt-hours a year; new ones in Europe need about 180 on average. A heat pump needs far less than the heater. Real prices can change with the time of day and often include a fixed daily charge.</p>',
+        '<p>“Sockets and fuse” puts everything on one 16 A circuit. The kettle there has 2200 watts and the iron 2400, so with the heater they draw almost 29 amperes. Real homes split their sockets and lights into several circuits, and cookers or water heaters often get one of their own. The temperature of the fuse wire is calculated for copper. Real fuses use silver or other metals, and sand in the tube puts out the spark. Fuses and breakers bear a small excess for a long time, and trip faster the bigger it is. The wires in the wall are treated simply, too.</p>',
       ].join(''),
     },
   ],

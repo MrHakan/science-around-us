@@ -11,10 +11,10 @@ export default {
     {
       title: 'Tiny particles that never stop moving',
       body: [
-        '<p>The physicist Richard Feynman was once asked which single sentence he would save if all of science were about to be lost. He chose this one: <em>all things are made of atoms — little particles that move around in perpetual motion, attracting each other when they are a little distance apart, but repelling upon being squeezed into one another.</em></p>',
+        '<p>The physicist Richard Feynman once asked his students to imagine that all of science was about to be lost, and only one sentence could be saved. He chose this one: <em>all things are made of atoms — little particles that move around in perpetual motion, attracting each other when they are a little distance apart, but repelling upon being squeezed into one another.</em></p>',
         '<p>That sentence explains a lot. Atoms attract each other, so matter holds together. They repel when pushed too close, so your hand does not sink into a table. And they never stop moving.</p>',
         '<p>Often atoms are joined in small groups called <span class="term" data-def="A group of atoms held together. A water molecule is two hydrogen atoms joined to one oxygen atom.">molecules</span>. A water molecule, for example, is one oxygen atom with two hydrogen atoms. On this page, “particles” means atoms or molecules.</p>',
-        '<p>The lab above is that sentence turned into a program. It has about a hundred particles, one rule for how they push and pull, and a dial for how fast they move.</p>',
+        '<p>The lab above is that sentence turned into a program. It has 160 particles, one rule for how they push and pull, and a dial for how fast they move.</p>',
       ].join(''),
     },
     {
@@ -44,7 +44,7 @@ export default {
     {
       title: 'How we found out', deeper: true,
       body: [
-        '<p>Atoms were an idea for over two thousand years before they were a fact. The turning point was <span class="term" data-def="The random jiggling of tiny grains floating in water or air, caused by molecules knocking into them.">Brownian motion</span>: pollen grains in water jitter randomly under a microscope. In 1905 Albert Einstein showed that the jitter is exactly what you would expect if invisible water molecules were constantly knocking the grains about, and predicted how far they should wander.</p>',
+        '<p>Atoms were an idea for over two thousand years before they were a fact. The turning point was <span class="term" data-def="The random jiggling of tiny grains floating in water or air, caused by molecules knocking into them.">Brownian motion</span>: tiny specks from inside pollen grains jitter randomly in water under a microscope. In 1905 Albert Einstein showed that the jitter is exactly what you would expect if invisible water molecules were constantly knocking the specks about, and predicted how far they should wander.</p>',
         '<p>Jean Perrin measured that wandering in 1908 and used it to count molecules. His numbers matched values found in completely different ways, and the remaining doubters gave in. Perrin won the 1926 Nobel Prize in Physics. Today, scanning tunnelling microscopes can image single atoms on a surface.</p>',
       ].join(''),
     },
@@ -124,6 +124,7 @@ export default {
     { title: 'Feynman Lectures on Physics, Vol. I, ch. 1 — Atoms in Motion', url: 'https://www.feynmanlectures.caltech.edu/I_01.html' },
     { title: 'OpenStax Chemistry 2e, ch. 10 — Liquids and Solids', url: 'https://openstax.org/books/chemistry-2e/pages/10-introduction' },
     { title: 'OpenStax University Physics Vol. 2, ch. 2 — The Kinetic Theory of Gases', url: 'https://openstax.org/books/university-physics-volume-2/pages/2-introduction' },
+    { title: 'What Brown saw and you can too', by: 'P. Pearle et al.', year: 2010, url: 'https://arxiv.org/abs/1008.0039' },
     { title: 'Nobel Prize in Physics 1926 — Jean Baptiste Perrin', url: 'https://www.nobelprize.org/prizes/physics/1926/perrin/facts/' },
   ],
 };

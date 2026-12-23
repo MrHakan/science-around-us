@@ -20,7 +20,7 @@ export default {
       title: 'Colour shows temperature',
       body: [
         '<p>Watch an iron bar heat up in a furnace. First it glows dull red, then orange, then bright white as it gets hotter. Stars follow the exact same rule.</p>',
-        '<p>Cool stars with surfaces near 3 000 kelvin shine red. The Sun’s surface is about 5 500 degrees Celsius (5 772 kelvin), so its light peaks in the middle of the visible range and looks white-yellow. Very hot stars above 10 000 kelvin give off far more short-wave light and shine blue-white.</p>',
+        '<p>Cool stars with surfaces near 3 000 kelvin shine red. The Sun’s surface is about 5 500 degrees Celsius (5 772 kelvin), so its light peaks in the middle of the visible range and looks white. Very hot stars above 10 000 kelvin give off far more short-wave light and shine blue-white.</p>',
         '<p>Even the closest star beyond the Sun, Proxima Centauri, lies about 4.2 <span class="term" data-def="The distance light travels in one year, about 9.5 trillion kilometres.">light-years</span> away. We cannot dip a thermometer into it, yet its colour alone tells us its surface temperature.</p>',
       ].join(''),
     },
@@ -29,7 +29,7 @@ export default {
       body: [
         '<p>A small campfire burns gently for hours, while a huge bonfire blazes brightly and races through its wood. Stars behave in a similar way. A star’s mass decides almost everything about its life.</p>',
         '<p>A heavier star has stronger gravity, which squeezes its core much harder and makes fusion run far faster. A star with ten times the Sun’s mass shines thousands of times brighter than the Sun. Because it burns through its fuel so rapidly, it lasts only tens of millions of years, while the Sun will shine for about 10 billion years.</p>',
-        '<p>Tiny red dwarfs do the opposite. They fuse hydrogen so slowly that they can keep glowing for hundreds of billions of years.</p>',
+        '<p>Tiny red dwarfs do the opposite. They fuse hydrogen so slowly that they can keep glowing for hundreds of billions of years, the smallest for thousands of billions.</p>',
       ].join(''),
     },
     {
@@ -50,7 +50,7 @@ export default {
     {
       title: 'The maths', deeper: true,
       body: [
-        '<p>For hydrogen-fusing stars on the main sequence, brightness (luminosity <i>L</i>) rises steeply with mass <i>M</i>: roughly <i>L</i> ≈ <i>M</i><sup>3.5</sup> in solar units, while radius grows more gently as <i>R</i> ≈ <i>M</i><sup>0.8</sup>. Surface temperature <i>T</i> then follows from the radiation law <i>L</i> = 4π<i>R</i><sup>2</sup><i>σT</i><sup>4</sup>.</p>',
+        '<p>For hydrogen-fusing stars on the main sequence, brightness (luminosity <i>L</i>) rises steeply with mass <i>M</i>: roughly <i>L</i> ≈ <i>M</i><sup>3.5</sup> in solar units, while radius grows more gently: roughly <i>R</i> ≈ <i>M</i><sup>0.8</sup> up to one solar mass and <i>R</i> ≈ <i>M</i><sup>0.57</sup> above it. Surface temperature <i>T</i> then follows from the radiation law <i>L</i> = 4π<i>R</i><sup>2</sup><i>σT</i><sup>4</sup>.</p>',
         '<p>Because a star’s fuel supply scales with <i>M</i> while its burn rate scales with <i>L</i>, its lifetime scales as <i>M</i> / <i>L</i> ≈ <i>M</i><sup>−2.5</sup> — about 10 billion years for the Sun. Peak wavelength shifts inversely with temperature according to Wien’s law, <i>λ</i><sub>peak</sub> = <i>b</i> / <i>T</i>.</p>',
       ].join(''),
     },

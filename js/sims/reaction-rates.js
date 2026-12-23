@@ -40,7 +40,7 @@ export default {
     cold: { title: 'In the fridge', text: 'All these germs come from a single one. The cold does not kill it, it slows it down.' },
     warm: { title: 'On the table', text: 'The same germ, the same milk, only warmer. Not all can be drawn once it gets crowded.' },
     comb: { title: 'A honeycomb', text: 'Thousands of thin channels. Their walls together have the area of a few football pitches, because they are full of tiny pores.' },
-    metal: { title: 'Platinum and rhodium', text: 'A few grams of metal, spread out as specks. Here the gases stick, fall apart and join up anew.' },
+    metal: { title: 'Platinum, palladium, rhodium', text: 'A few grams of metal, spread out as specks. Here the gases stick, fall apart and join up anew.' },
   },
   anchors: ['blue', 'milkCold', 'milkWarm', 'dirty', 'clean', 'co', 'split', 'leave'],
 

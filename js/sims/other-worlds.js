@@ -56,7 +56,7 @@ export default {
     clouds: { title: 'Bright clouds', text: 'Tiny drops of sulphuric acid. They throw back three quarters of the sunlight before it can reach the ground.' },
     bare: { title: 'Mercury has no air', text: 'Bare rock heats up fast in the Sun and loses all its heat at night. Nothing holds it back.' },
     fan: { title: 'The delta', text: 'A fan of mud and sand that a river dropped where it ran into a lake, in Jezero crater.' },
-    robot: { title: 'The rover', text: 'Perseverance has been driving here since 2021. It is as large as a car. Drawn much too big here.' },
+    robot: { title: 'The rover', text: 'Perseverance landed here in 2021 and explored the delta. It is as large as a car. Drawn much too big here.' },
     ring: { title: 'Rings', text: '280,000 kilometres from edge to edge, but in most places only about ten metres thick.' },
     ice: { title: 'Nearly pure water ice', text: 'Pieces from the size of a sugar cube to that of a house. Neighbours pass each other at millimetres per second.' },
   },
@@ -252,7 +252,7 @@ function river(s) {
   return {
     root, shape, run(v) { going = v; }, show() { s.key.position.set(-5, 6.5, 6.5); s.key.color.set('#ffeeda'); s.key.intensity = 2.7; s.hemi.intensity = 0.62; shape(); },
     update(dt, t) { if (going) { s.set('era', Math.min(1, p.era + dt * 0.075)); if (p.era >= 1) going = false; } draw(t); },
-    tell() { const e = p.era; s.read('a', e > 0.985 ? 'Jezero crater today' : `Jezero crater, ${fmt(ageOf(e), 1)} billion years ago`); s.read('b', e < 0.72 ? 'Above freezing, at least for long periods' : e < 0.9 ? 'Getting colder' : '−63 °C on average'); s.read('c', e < 0.72 ? 'Thicker air: water can stay liquid' : e > 0.9 ? 'Air so thin that water boils or freezes' : 'The air escapes into space'); s.read('d', e < 0.72 ? `Delta ${fmt(reach(0, e) * 2.2, 0)} km long and growing` : 'Dry for more than 3 billion years'); },
+    tell() { const e = p.era; s.read('a', e > 0.985 ? 'Jezero crater today' : `Jezero crater, ${fmt(ageOf(e), 1)} billion years ago`); s.read('b', e < 0.72 ? 'Above freezing, at least for long periods' : e < 0.9 ? 'Getting colder' : '−63 °C on average'); s.read('c', e < 0.72 ? 'Thicker air: water can stay liquid' : e > 0.9 ? 'Air so thin that water boils or freezes' : 'The air escapes into space'); s.read('d', e < 0.72 ? `Delta ${fmt(reach(0, e) * 2.2, 0)} km long and growing` : e < 0.8 ? 'The lake is drying up' : e > 0.985 ? 'Dry for more than 3 billion years' : 'The lake has dried up'); },
     chart(ctx, w, h, k) { const { L, R, T, B } = frame(ctx, w, h, k), X = (e) => L + e * (R - L), Y = (f) => B - f * (B - T) * 0.92; ctx.fillStyle = k.cold; ctx.fillText('water level of the lake', L, 12); ctx.fillStyle = k.warn; ctx.fillText('length of the delta', L + 140, 12); curve(ctx, 120, X, (e) => Y(lake(e) / 0.6), k.cold); curve(ctx, 120, X, (e) => Y(reach(0, e) / 3), k.warn); ctx.fillStyle = k.muted; ctx.textAlign = 'center'; for (const [e, n] of [[0.02, '3.9'], [0.35, '3.7'], [0.7, '3.5 billion years ago']]) ctx.fillText(n, Math.max(X(e), L + 10), h - 4); ctx.textAlign = 'right'; ctx.fillText('today', R, h - 4); ctx.strokeStyle = k.hot; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(X(p.era), T); ctx.lineTo(X(p.era), B); ctx.stroke(); },
   };
 }

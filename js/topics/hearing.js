@@ -19,7 +19,7 @@ export default {
     {
       title: 'A tube that sorts by pitch',
       body: [
-        '<p>The inner ear looks like a snail shell and is called the <span class="term" data-def="The coiled, fluid-filled tube of the inner ear where sound is turned into nerve signals; its name is Greek for snail.">cochlea</span>. Unrolled it would be 35 millimetres long. A membrane runs through it, narrow and stiff at the entrance and wide and soft at the tip.</p>',
+        '<p>The inner ear looks like a snail shell and is called the <span class="term" data-def="The coiled, fluid-filled tube of the inner ear where sound is turned into nerve signals; its name is Latin for snail.">cochlea</span>. Unrolled it would be 35 millimetres long. A membrane runs through it, narrow and stiff at the entrance and wide and soft at the tip.</p>',
         '<p>A tone sends a wave along the membrane. A high tone makes the stiff start swing, and the wave ends there. A low tone runs almost to the tip. The brain knows which nerve fibre comes from which place. That tells it the pitch.</p>',
         '<p>On the membrane sit about 15,000 <span class="term" data-def="Sensor cells with a tuft of fine stiff hairs; when the tuft bends, the cell sends a signal.">hair cells</span>. When their tufts bend, tiny gates open and the cell sends a signal. This works within a few hundred-thousandths of a second, a thousand times faster than in the eye.</p>',
       ].join(''),
@@ -27,7 +27,7 @@ export default {
     {
       title: 'Loudness has a limit',
       body: [
-        '<p>We measure loudness in <span class="term" data-def="A unit for the strength of sound; every 10 decibels more mean ten times the power.">decibels</span>. Ten decibels more mean ten times the power, although it only sounds about twice as loud. From about 85 decibels on, time counts: eight hours are the limit. With every three decibels more, the safe time is cut in half. At 100 decibels it is a quarter of an hour.</p>',
+        '<p>We measure loudness in <span class="term" data-def="A unit for the strength of sound; every 10 decibels more mean ten times the power.">decibels</span>. Ten decibels more mean ten times the power, although it only sounds about twice as loud. From about 85 decibels on, time counts: eight hours a day are the limit advised for work. With every three decibels more, the safe time is cut in half. At 100 decibels it is a quarter of an hour.</p>',
         '<p>Too much sound first tires the hair cells and then kills them. Humans get no new ones. The high tones usually go first, and with them the s, f and t in speech.</p>',
       ].join(''),
     },
@@ -57,7 +57,7 @@ export default {
       title: 'What the lab leaves out', deeper: true,
       body: [
         '<p>All movements are enlarged millions of times and slowed down, or nothing would be visible. The drum and the bones are drawn larger than the outer ear. The wave comes from a simplified equation of a long, straight tube; the real one is coiled and has three channels.</p>',
-        '<p>The damage follows the safety rule for workplaces and averages from many studies. Ears differ, and nobody can say in advance how much yours will stand. In the balance scene the fluid is shown flowing freely. In fact the flap closes the ring and the fluid moves only a tiny bit. The lab runs three times too fast there.</p>',
+        '<p>The safe times follow the rule for workplaces. How many cells and contacts are lost is a rough estimate. It shows what goes first, not a measured average. Ears differ, and nobody can say in advance how much yours will stand. In the balance scene the fluid is shown flowing freely. In fact the flap closes the ring and the fluid moves only a tiny bit. The lab runs three times too fast there.</p>',
       ].join(''),
     },
   ],
@@ -94,7 +94,7 @@ export default {
       q: 'An older person hears a deep voice well but no longer hears birds. Which part of the inner ear has suffered?',
       options: ['The part near the entrance', 'The part at the tip of the snail', 'The whole length to the same degree'],
       answer: 0,
-      why: 'High tones are picked up near the entrance. The hair cells there wear out first, because every sound passes over them on its way in.',
+      why: 'High tones are picked up near the entrance. The hair cells there are usually lost first. Researchers still discuss why they are the more fragile ones.',
     },
     {
       q: 'What are the three small bones in the ear good for?',
@@ -114,5 +114,6 @@ export default {
     { title: 'Mechanics of the Mammalian Cochlea', by: 'L. Robles, M. A. Ruggero', year: 2001, url: 'https://doi.org/10.1152/physrev.2001.81.3.1305' },
     { title: 'A cochlear frequency-position function for several species—29 years later', by: 'D. D. Greenwood', year: 1990, url: 'https://doi.org/10.1121/1.399052' },
     { title: 'Deafness and hearing loss', by: 'World Health Organization', url: 'https://www.who.int/news-room/fact-sheets/detail/deafness-and-hearing-loss' },
+    { title: 'Preventing Occupational Hearing Loss: 50 Years of Research and Recommendations from the National Institute for Occupational Safety and Health', by: 'C. L. Themann et al.', year: 2023, url: 'https://doi.org/10.1055/s-0043-1769499' },
   ],
 };

@@ -11,8 +11,8 @@ export default {
     {
       title: 'A tiny, heavy core',
       body: [
-        '<p>Pick up a stone and feel its weight. Almost all of that weight sits in tiny specks at the centres of its atoms. Nearly the whole atom is empty space filled by electrons, while more than 99.9 percent of its mass sits in the central <span class="term" data-def="The tiny, dense core at the centre of an atom, made of protons and neutrons.">nucleus</span>.</p>',
-        '<p>The nucleus is about one hundred-thousandth of the atom’s width. If you scaled an atom up to the size of a football stadium, the nucleus would be about the size of a pea on the centre spot.</p>',
+        '<p>Pick up a stone and feel its weight. Almost all of that weight sits in tiny specks at the centres of its atoms. The light electrons are spread through nearly the whole atom, while more than 99.9 percent of its mass sits in the central <span class="term" data-def="The tiny, dense core at the centre of an atom, made of protons and neutrons.">nucleus</span>.</p>',
+        '<p>The nucleus is tens of thousands of times narrower than the atom. If you scaled an atom up to the size of a football stadium, the nucleus would be about the size of a pea on the centre spot.</p>',
         '<p>Inside sit positively charged protons and uncharged neutrons. Positive charges push each other apart, so a nucleus ought to fly to pieces at once. What holds it together is the <span class="term" data-def="The powerful, short-range pull that binds protons and neutrons together inside a nucleus.">strong nuclear force</span>. It beats electric push easily, but only works when particles are almost touching. Neutrons add extra strong-force pull without adding electric push, acting as glue.</p>',
       ].join(''),
     },
@@ -43,8 +43,8 @@ export default {
     {
       title: 'How we found out', deeper: true,
       body: [
-        '<p>In 1896, Henri Becquerel discovered that uranium salts fogged photographic plates wrapped in black paper, and Marie and Pierre Curie isolated the intensely radioactive elements polonium and radium. In 1902 and 1903, Ernest Rutherford and Frederick Soddy proved that radioactive decay actually turns one element into another at a constant fractional rate.</p>',
-        '<p>In 1909 Hans Geiger and Ernest Marsden, working under Rutherford, fired alpha particles at ultra-thin gold foil; almost all passed straight through, but roughly one in several thousand bounced sharply back. In 1911 Rutherford explained the result: almost all of the atom’s mass sits in a tiny, dense nucleus at its centre. In the late 1940s, Willard Libby turned carbon-14’s slow decay into radiocarbon dating (he used a half-life of about 5 570 years; today’s measured value is 5 730), letting archaeologists measure the age of ancient wood, bone and cloth.</p>',
+        '<p>In 1896, Henri Becquerel discovered that uranium salts fogged photographic plates wrapped in black paper, and in 1898 Marie and Pierre Curie discovered the intensely radioactive elements polonium and radium. In 1902 and 1903, Ernest Rutherford and Frederick Soddy proved that radioactive decay actually turns one element into another at a constant fractional rate.</p>',
+        '<p>In 1909 Hans Geiger and Ernest Marsden, working under Rutherford, fired alpha particles at sheets of metal. Almost all passed nearly straight through very thin gold foil. Yet from a thicker plate of platinum about one in 8 000 bounced back. In 1911 Rutherford explained the result: almost all of the atom’s mass sits in a tiny, dense nucleus at its centre. In the late 1940s, Willard Libby turned carbon-14’s slow decay into radiocarbon dating (he used a half-life of about 5 570 years; later measurements give 5 700 to 5 730), letting archaeologists measure the age of ancient wood, bone and cloth.</p>',
       ].join(''),
     },
     {
@@ -75,7 +75,7 @@ export default {
     'Press “Wait one half-life” again. Roughly a quarter is left. It does not drop to zero.',
     'Slide “Atoms at the start” down to 25 and press “Take fresh atoms” a few times before you wait. Now chance shows: the blue curve strays from the grey one.',
     'Choose “One nucleus” and press “Let one nucleus decay”. Compare carbon-14 with uranium-238, which loses four particles at once.',
-    'Choose “The mummy” and slide “Years since death” up to 50,000. Hardly any carbon-14 is left, so the method ends there.',
+    'Choose “The mummy” and slide “Years since death” past 50,000. Hardly any carbon-14 is left, so the method ends there.',
   ],
   predict: {
     question: 'A sample of unstable nuclei waits for two half-lives. How much of the sample is still undecayed?',
@@ -107,7 +107,7 @@ export default {
         'In the tiny nucleus at the centre',
       ],
       answer: 2,
-      why: 'More than 99.9 percent of an atom’s mass sits in its nucleus, which is about one hundred-thousandth of the atom’s width. The rest is mostly empty space.',
+      why: 'More than 99.9 percent of an atom’s mass sits in its nucleus, which is tens of thousands of times narrower than the atom. The rest is a cloud of electrons that weighs almost nothing.',
     },
     {
       q: 'Sunlight warms your skin. Where does that energy first come from?',
@@ -123,6 +123,7 @@ export default {
   sources: [
     { title: 'OpenStax University Physics Vol. 3, ch. 10 — Nuclear Physics', url: 'https://openstax.org/books/university-physics-volume-3/pages/10-introduction' },
     { title: 'OpenStax Chemistry 2e, ch. 21 — Nuclear Chemistry', url: 'https://openstax.org/books/chemistry-2e/pages/21-introduction' },
-    { title: 'NASA Science — The Sun', url: 'https://science.nasa.gov/sun/' },
+    { title: 'Astronomy 2e, section 16.2: Mass, Energy, and the Theory of Relativity', by: 'OpenStax', url: 'https://openstax.org/books/astronomy-2e/pages/16-2-mass-energy-and-the-theory-of-relativity' },
+    { title: 'Decay radiation results: carbon-14 (NuDat 3)', by: 'National Nuclear Data Center', url: 'https://www.nndc.bnl.gov/nudat3/decaysearchdirect.jsp?nuc=14C&unc=NDS' },
   ],
 };

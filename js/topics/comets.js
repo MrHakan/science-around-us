@@ -11,7 +11,7 @@ export default {
     {
       title: 'Leftovers',
       body: [
-        '<p>When the planets formed, not everything was used up. Between Mars and Jupiter many thousands of rocks still circle the Sun, the <span class="term" data-def="A lump of rock or metal that circles the Sun, from metres to hundreds of kilometres across.">asteroids</span>. Far beyond Neptune it was so cold that water froze onto the dust. The lumps that grew there are the <span class="term" data-def="A lump of ice and dust that grows a cloud and tails when it comes near the Sun.">comets</span>.</p>',
+        '<p>When the planets formed, not everything was used up. More than a million known rocks still circle the Sun between Mars and Jupiter, the <span class="term" data-def="A lump of rock or metal that circles the Sun, from metres to hundreds of kilometres across.">asteroids</span>. Farther out it was so cold that water froze onto the dust. The lumps that grew there are the <span class="term" data-def="A lump of ice and dust that grows a cloud and tails when it comes near the Sun.">comets</span>. Most of them probably formed near the paths of Uranus and Neptune. The pull of the giant planets then threw them far out, beyond Neptune.</p>',
         '<p>Most of them never come near us. Now and then the pull of a planet or of a passing star sends one inwards. It then falls towards the Sun on a very long, narrow path, swings round it and flies out again. Halley’s Comet needs about 76 years for one round. It will be back in 2061.</p>',
       ].join(''),
     },
@@ -33,8 +33,8 @@ export default {
     {
       title: 'The day that changed everything',
       body: [
-        '<p>Sixty-six million years ago an asteroid about 12 kilometres wide hit what is now the coast of Mexico. It dug a hole thirty kilometres deep in less than a minute. But what killed most animals was not the blast. Dust, soot and sulphur stayed in the air and shut out the sunlight around the whole Earth.</p>',
-        '<p>Plants need light. Without plants, plant eaters starve, and then the hunters. About three quarters of all species disappeared, among them all large dinosaurs. The small feathered ones survived. We call them birds.</p>',
+        '<p>Sixty-six million years ago an asteroid about 12 kilometres wide hit what is now the coast of Mexico. It dug a hole about thirty kilometres deep in less than a minute. But what killed most animals was not the blast. Dust, soot and sulphur stayed in the air and shut out the sunlight around the whole Earth.</p>',
+        '<p>Plants need light. Without plants, plant eaters starve, and then the hunters. About three quarters of all species disappeared, among them nearly all dinosaurs, large and small. Only one branch of the small feathered ones survived. We call them birds.</p>',
         '<p>Impacts of this size happen about once in a hundred million years. Astronomers know nearly all asteroids that are large enough to do this, and none of them is on the way to us.</p>',
       ].join(''),
     },
@@ -50,7 +50,7 @@ export default {
       body: [
         '<p>In “A comet” the path, the speed and the place of the Earth are those of Halley’s Comet in 1985 and 1986. Head, Sun and Earth are drawn far too big. Each grain of dust is moved by the real pull of the Sun and the real push of light for its size, but there are only about a thousand of them. The nucleus is shaped like comet 67P. The amount of gas is that of clean ice in full sunshine; a real nucleus is mostly covered by dust and loses less.</p>',
         '<p>In “A shooting star” the air has its real density at every height. Stones larger than a few centimetres usually break into pieces on the way, which the model does not show, so in reality less arrives. People and trees are drawn thousands of times too big.</p>',
-        '<p>In “The great impact” the block has one scale in all directions. The changing shape of the crater follows published computer models, but is simplified to a round, even form. The curves for light and cold are smoothed averages of climate models, which differ by several degrees and by months. The map of the Earth is that of today.</p>',
+        '<p>In “The great impact” the block has one scale in all directions. The changing shape of the crater follows published computer models, but is simplified to a round, even form. The curves for light and cold are smoothed. Climate models of the impact give a cooling of 10 to more than 30 degrees on land; the lab shows 15. The map of the Earth is that of today.</p>',
       ].join(''),
     },
   ],
@@ -119,9 +119,10 @@ export default {
     },
   ],
   sources: [
-    { title: 'Astronomy 2e, chapter 13: Thinking Ahead (Comets and Asteroids)', by: 'OpenStax', url: 'https://openstax.org/books/astronomy-2e/pages/13-thinking-ahead' },
+    { title: 'Astronomy 2e, section 13.3: The “Long-Haired” Comets', by: 'OpenStax', url: 'https://openstax.org/books/astronomy-2e/pages/13-3-the-long-haired-comets' },
+    { title: 'Astronomy 2e, section 14.3: Formation of the Solar System', by: 'OpenStax', url: 'https://openstax.org/books/astronomy-2e/pages/14-3-formation-of-the-solar-system' },
     { title: 'Astronomy 2e, section 14.1: Meteors', by: 'OpenStax', url: 'https://openstax.org/books/astronomy-2e/pages/14-1-meteors' },
-    { title: 'The Chicxulub Asteroid Impact and Mass Extinction at the Cretaceous-Paleogene Boundary', by: 'P. Schulte et al.', year: 2010, url: 'https://doi.org/10.1126/science.1177265' },
-    { title: 'The dust environment of comet 67P/Churyumov-Gerasimenko', by: 'M. Fulle et al.', year: 2004, url: 'https://doi.org/10.1051/0004-6361:20035806' },
+    { title: 'Astronomy 2e, section 8.5: Cosmic Influences on the Evolution of Earth', by: 'OpenStax', url: 'https://openstax.org/books/astronomy-2e/pages/8-5-cosmic-influences-on-the-evolution-of-earth' },
+    { title: 'Environmental perturbations caused by the impacts of asteroids and comets', by: 'O. B. Toon et al.', year: 1997, url: 'https://doi.org/10.1029/96RG03038' },
   ],
 };

@@ -20,7 +20,7 @@ export default {
       title: 'Thickening the blanket',
       body: [
         '<p>Pull a second blanket over yourself on a cold night and you feel warmer because your body heat escapes more slowly. Adding greenhouse gases to the air works in a similar way: sunlight still comes in, while outgoing infrared escapes less easily.</p>',
-        '<p>Before the industrial era, Earth’s air held about 280 parts per million of carbon dioxide — meaning 280 carbon dioxide molecules in every million molecules of air. Burning coal, oil and natural gas — <span class="term" data-def="Fuels such as coal, oil and natural gas formed underground from ancient plants and sea life over millions of years.">fossil fuels</span> — has pushed that level above 420 parts per million in the 2020s.</p>',
+        '<p>Before the industrial era, Earth’s air held about 280 parts per million of carbon dioxide — meaning 280 carbon dioxide molecules in every million molecules of air. Burning coal, oil and natural gas — <span class="term" data-def="Fuels such as coal, oil and natural gas formed underground from ancient plants and sea life over millions of years.">fossil fuels</span> — has pushed that level to about 425 parts per million in 2025.</p>',
         '<p>Global average surface temperature rose by about 1.1 °C between 1850–1900 and 2011–2020, and recent years have been warmer still. Even a rise of one or two degrees shifts heat waves, rainfall and sea levels across the globe.</p>',
       ].join(''),
     },
@@ -37,7 +37,7 @@ export default {
       body: [
         '<p>The physics of heat-trapping gases has been known for more than 160 years. In 1856 Eunice Foote filled glass cylinders with different gases, set them in sunlight, and observed that the jar of carbon dioxide grew noticeably hotter and cooled more slowly than ordinary air.</p>',
         '<p>In 1859 John Tyndall built a sensitive laboratory tube and measured directly that carbon dioxide and water vapour absorb infrared radiation while nitrogen and oxygen do not. In 1896 Svante Arrhenius made the first calculation of how much Earth would warm if carbon dioxide levels changed.</p>',
-        '<p>Continuous, precise monitoring of the open air began in 1958, when Charles Keeling installed a precision detector high on Mauna Loa in Hawaii. He measured about 315 parts per million in 1958. He ran the record until his death in 2005, and the measurements he started have since climbed past 420 parts per million, alongside tiny yearly dips and rises as northern forests grow leaves in spring and shed them in autumn.</p>',
+        '<p>Continuous, precise monitoring of the open air began in 1958, when Charles Keeling installed a precision detector high on Mauna Loa in Hawaii. He measured about 315 parts per million in 1958. He ran the record until his death in 2005, and the measurements he started have since climbed past 420 parts per million (in 2023), alongside tiny yearly dips and rises as northern forests grow leaves in spring and shed them in autumn.</p>',
       ].join(''),
     },
     {
@@ -45,7 +45,7 @@ export default {
       body: [
         '<p><strong>Light and air:</strong> the temperature comes from a balance for the whole Earth with an upper and a deep ocean, not from counting the darts. Water vapour, clouds and melting ice are packed into one number: about 3 °C for each doubling of carbon dioxide, the best estimate of the IPCC. Methane, other gases and cooling dust are left out. Real air holds far more molecules, and infrared light is caught and sent on many times. Carbon dioxide absorbs some colours of infrared light and not others.</p>',
         '<p><strong>Parked car:</strong> one average temperature for all the air inside, with glass and body values that fit measurements in ordinary cars. Colour, size, wind and the height of the Sun change the result.</p>',
-        '<p><strong>Whose CO₂?</strong> The heavy carbon atoms are far rarer than the gauges suggest: one in a hundred for carbon-13, one in a million million for carbon-14. Air, sea and forests swap carbon all the time, and one factor stands for that. The ring for carbon-14 leaves out the extra amount that nuclear bomb tests made in the 1950s and 1960s.</p>',
+        '<p><strong>Whose CO₂?</strong> The heavy carbon atoms are far rarer than the gauges suggest: one in a hundred for carbon-13, one in a million million for carbon-14. Air, sea and forests swap carbon all the time, and one factor stands for that. Thick rings are measured: carbon-13 in old ice and air, carbon-14 in tree rings up to 1950, oxygen in air samples since 1991. Thin rings are calculated from the coal, oil and gas burned. From the 1950s on, nuclear bomb tests added so much carbon-14 that its fall can no longer be read from the air.</p>',
       ].join(''),
     },
   ],
@@ -61,14 +61,14 @@ export default {
   },
   relation: {
     formula: 'Δ<i>F</i> ≈ 5.35 × ln(<i>C</i> / <i>C</i><sub>0</sub>) W/m²',
-    meaning: 'The extra trapped heat per square metre (radiative forcing ΔF) grows with the natural logarithm of carbon dioxide concentration C compared with its pre-industrial level C₀ (280 ppm). Every doubling of CO₂ adds about 3.7 W/m², warming Earth by about 3 °C at equilibrium.',
+    meaning: 'The extra trapped heat per square metre (radiative forcing ΔF) grows with the natural logarithm of carbon dioxide concentration C compared with its pre-industrial level C₀ (280 ppm). Every doubling of CO₂ adds about 3.7 W/m² by this formula and 3.9 by the IPCC’s newer estimate, warming Earth by about 3 °C at equilibrium.',
   },
   tryThis: [
     'Follow one red dart, infrared light. When it meets a molecule it is caught, and then sent on in a new direction, up or down.',
-    'Press “Doubled (560 ppm)”. Less heat goes out than comes in, and the curve climbs towards 17 °C, three degrees above 1850.',
+    'Press “Doubled (560 ppm)”. Less heat goes out than comes in, and the curve climbs towards 17 °C, three degrees above 1750.',
     'Lower “Sunlight reflected” from 30 % to 27 %, as if snow and ice had melted. The temperature rises by several degrees.',
     'Choose “Parked car” and open the windows. A gap of 5 % changes almost nothing; wide open, the hot air gets away.',
-    'Choose “Whose CO₂?” and try each source. Only one of them meets all three black rings.',
+    'Choose “Whose CO₂?” and try each source. Only one of them meets all three rings. Set “Year” to 1950 to test carbon-14 against real tree rings.',
   ],
   predict: {
     question: 'Greenhouse gases are only a small share of the air. If you took them all away, what would happen to Earth’s average temperature?',
@@ -118,5 +118,6 @@ export default {
     { title: 'NOAA Global Monitoring Laboratory — Trends in Atmospheric Carbon Dioxide', url: 'https://gml.noaa.gov/ccgg/trends/' },
     { title: 'NASA Science — Climate Change: Evidence', url: 'https://science.nasa.gov/climate-change/evidence/' },
     { title: 'US EPA — Overview of Greenhouse Gases', url: 'https://www.epa.gov/ghgemissions/overview-greenhouse-gases' },
+    { title: 'Climate Change 2021 – The Physical Science Basis', by: 'IPCC Working Group I', year: 2023, url: 'https://doi.org/10.1017/9781009157896' },
   ],
 };

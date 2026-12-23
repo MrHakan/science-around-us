@@ -47,7 +47,7 @@ export default {
     trayB: { title: 'Second ingredient', text: 'Divide by the number in the recipe, and you know for how many products it is enough.' },
     heap: { title: 'Leftover soda', text: 'All the acid is used up. This powder found no partner.' },
     flameSpot: { title: 'The flame', text: 'Hot wax vapour meets oxygen here. The more oxygen is missing, the smaller and cooler the flame.' },
-    waterIn: { title: 'Water in the glass', text: 'It rises after the flame has died, when the warm gas cools and shrinks.' },
+    waterIn: { title: 'Water in the glass', text: 'It rises when the flame dies: the warm gas cools and shrinks, and its steam turns back into water.' },
     cushion: { title: 'The bag', text: 'Nylon cloth, filled with nitrogen in about 30 thousandths of a second.' },
     inflator: { title: 'The inflator', text: 'A steel can with pills of solid fuel. Cut open here.' },
   },

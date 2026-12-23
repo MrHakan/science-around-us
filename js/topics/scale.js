@@ -64,7 +64,7 @@ export default {
     meaning: 'When a shape’s linear size L is multiplied by a factor, its surface area A grows as the square of L and its volume V grows as the cube of L.',
   },
   tryThis: [
-    'Drag “Zoom” slowly to the left. The person shrinks away, and an apple, an ant, a hair and a blood cell come into view.',
+    'Drag “Zoom” slowly to the left. The person grows too big for the view, and then an apple, an ant, a hair and a blood cell appear.',
     'Press “Atom”, then drag “Zoom” down to 10⁻¹⁴ m. You pass through empty space before the nucleus appears.',
     'Press “Milky Way”, then “Person”. The view flies through about 21 steps of ten.',
     'Set “Show” to “Bigger cubes” and raise “Side length” from 1× to 3×. Now 27 cubes stand on 9 tiles.',
@@ -114,7 +114,7 @@ export default {
     },
   ],
   sources: [
-    { title: 'OpenStax University Physics Vol. 1, ch. 1 — Units and Measurement', url: 'https://openstax.org/books/university-physics-volume-1/pages/1-introduction' },
+    { title: 'University Physics Volume 1, section 1.1: The Scope and Scale of Physics', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-1/pages/1-1-the-scope-and-scale-of-physics' },
     { title: 'BIPM — Measurement Units (the SI)', url: 'https://www.bipm.org/en/measurement-units' },
   ],
 };

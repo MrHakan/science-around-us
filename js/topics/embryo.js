@@ -4,7 +4,7 @@ export default {
   field: 'biology',
   simple: [
     'Every person, zebra and oak tree began as a single cell that divided again and again.',
-    'All its cells carry the same genes. Signals from their neighbours tell them which of these genes to use.',
+    'All its cells get the same genes. Signals from their neighbours tell them which of these genes to use.',
     'So a body can build itself without a builder, and even patterns such as stripes can appear on their own.',
   ],
   sections: [
@@ -64,7 +64,7 @@ export default {
   ],
   misconception: {
     wrong: 'Each part of the body gets only the genes it needs.',
-    right: 'Nearly every cell holds all the genes. Skin, nerve and muscle differ in which of them are switched on.',
+    right: 'Nearly every kind of cell holds all the genes. Skin, nerve and muscle differ in which of them are switched on.',
   },
   relation: {
     formula: '<i>c</i>(<i>x</i>) = <i>c</i><sub>0</sub> · e<sup>−<i>x</i>/<i>λ</i></sup>',

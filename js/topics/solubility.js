@@ -42,7 +42,7 @@ export default {
       title: 'How we found out', deeper: true,
       body: [
         '<p>Joseph Louis Gay-Lussac published the first solubility curves in 1819. He drew the amount that dissolves against the temperature, just as the lab does. Until then, tables had listed single numbers without saying how warm the water was.</p>',
-        '<p>Around 1900 Walther Nernst found the rule behind salts that hardly dissolve: at the limit, the product of the amounts of both kinds of charged particles is a constant. It is called the solubility product. Add more of one kind and the other falls out. Hospitals use this when patients drink barium sulfate before an X-ray: so little of it dissolves that the poisonous barium does no harm.</p>',
+        '<p>In 1889 Walther Nernst found the rule behind salts that hardly dissolve: at the limit, the product of the amounts of both kinds of charged particles is a constant. It is called the solubility product. Add more of one kind and the other falls out. Hospitals use this when patients drink barium sulfate before an X-ray: so little of it dissolves that the poisonous barium does no harm.</p>',
       ].join(''),
     },
     {
@@ -93,7 +93,7 @@ export default {
       q: 'Your grandmother’s honey has turned white and grainy. What should she do if she wants it runny again?',
       options: ['Throw it away, it has gone off', 'Put it into the fridge for a while', 'Warm the jar gently in a water bath'],
       answer: 2,
-      why: 'The grains are glucose, one of honey’s own sugars. Warm water can hold more of it, so the crystals dissolve. Cold makes them come sooner.',
+      why: 'The grains are glucose, one of honey’s own sugars. Warm water can hold more of it, so the crystals dissolve. In the fridge they would stay.',
     },
     {
       q: 'A sealed pack of salt and water gets ice cold when squeezed. Where did its heat go?',

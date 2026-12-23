@@ -13,7 +13,7 @@ export default {
     {
       title: 'A tree is made of air',
       body: [
-        '<p>Plant a willow twig in a pot and wait five years. The tree gains tens of kilograms, but the soil loses only a few grams. Where does the wood come from? Most of it comes from the air.</p>',
+        '<p>Plant a willow twig in a pot and wait five years. The tree gains tens of kilograms, but the soil loses only about 60 grams. Where does the wood come from? Most of it comes from the air.</p>',
         '<p>Air contains a little carbon dioxide, about 4 molecules in 10,000. A leaf takes it in through pores on its underside. Inside, the air can wander between loose cells right up to the green ones.</p>',
         `<p>There is a price. While the pores are open, water escapes. For every molecule of carbon dioxide caught, a typical leaf loses about 400 molecules of water. The green work itself happens in ${term('chloroplasts', 'Small green grains inside plant cells in which light is used to make sugar.')}, dozens of them in each cell.</p>`,
       ].join(''),

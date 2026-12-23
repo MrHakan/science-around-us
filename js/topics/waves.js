@@ -4,7 +4,7 @@ export default {
   field: 'physics',
   simple: [
     'A wave is a travelling pattern that carries energy and information, while the water or air itself only wobbles in place.',
-    'Every wave has a height, a spacing between crests, and a number of crests passing each second. Its speed is set by the material it travels through.',
+    'Every wave has a height, a spacing between crests, and a number of crests passing each second. Its speed depends on what it travels through.',
     'When two waves overlap, they add up or cancel out — creating ripple patterns, musical beats, and noise-cancelling headphones.',
   ],
   sections: [
@@ -12,7 +12,7 @@ export default {
       title: 'What moves when a wave passes',
       body: [
         '<p>Drop a pebble into a still pond and rings of ripples race toward the bank. Yet a cork floating on the water does not ride the ripple to shore. It bobs up and down in almost the same spot and settles back once the rings pass.</p>',
-        '<p>Every <span class="term" data-def="A travelling disturbance that carries energy and information without carrying the material along with it.">wave</span> works that way, from ocean swells and earthquake tremors to sound and radio signals. The pattern carries energy and information from place to place, while the material itself stays put.</p>',
+        '<p>Every <span class="term" data-def="A travelling disturbance that carries energy and information without carrying the material along with it.">wave</span> in a material works that way, from ocean swells to earthquake tremors and sound. The pattern carries energy and information from place to place, while the material itself stays put.</p>',
       ].join(''),
     },
     {
@@ -20,14 +20,14 @@ export default {
       body: [
         '<p>Four plain numbers describe any regular wave:</p>',
         '<ul> <li><strong><span class="term" data-def="The greatest distance the material moves from its resting spot. Taller ripples and louder sounds have larger amplitudes.">Amplitude</span></strong> — how far the material moves from its resting spot. Taller ripples and louder sounds have larger amplitudes.</li> <li><strong><span class="term" data-def="The distance from one wave crest to the next crest, or one squashed zone to the next.">Wavelength</span></strong> — the distance from one crest to the next crest.</li> <li><strong><span class="term" data-def="How many full wave cycles pass a point each second, measured in hertz.">Frequency</span></strong> — how many full cycles pass a point each second, measured in hertz.</li> <li><strong>Wave speed</strong> — how fast a crest moves forward, set by the material carrying it.</li> </ul>',
-        '<p>Sound in dry air at room temperature travels at about 343 metres per second. Human ears hear frequencies from about 20 hertz up to 20 000 hertz. That corresponds to sound wavelengths from about 17 metres for a deep bass note down to about 1.7 centimetres for a high whistle.</p>',
+        '<p>Sound in dry air at room temperature travels at about 343 metres per second. Human ears hear frequencies from about 20 hertz up to 20 000 hertz. That corresponds to sound wavelengths from about 17 metres for a deep bass note down to about 1.7 centimetres for the highest tones that young ears can hear.</p>',
       ].join(''),
     },
     {
       title: 'Sideways shake or back-and-forth push',
       body: [
-        '<p>Waves shake their material in two main ways. In a <span class="term" data-def="A wave where the material shakes sideways, across the direction the wave is moving.">transverse wave</span>, the material shakes sideways — across the direction the wave travels. Ripples on a taut guitar string and light waves are transverse.</p>',
-        '<p>In a <span class="term" data-def="A wave where the material pushes and pulls back and forth along the same line the wave travels.">longitudinal wave</span>, the material pushes and pulls back and forth along the travel line. That creates moving squashed zones (compressions) and stretched zones (rarefactions). Sound in air is longitudinal: each air molecule jiggles only a tiny distance around its spot while the pressure pulse crosses the room.</p>',
+        '<p>Waves shake their material in two main ways. In a <span class="term" data-def="A wave where the material shakes sideways, across the direction the wave is moving.">transverse wave</span>, the material shakes sideways — across the direction the wave travels. Ripples on a taut guitar string are transverse.</p><p>Light and radio waves are transverse, too. But in them no material shakes. Electric and magnetic fields swing sideways instead, so these waves can also cross empty space.</p>',
+        '<p>In a <span class="term" data-def="A wave where the material pushes and pulls back and forth along the same line the wave travels.">longitudinal wave</span>, the material pushes and pulls back and forth along the travel line. That creates moving squashed zones (compressions) and stretched zones (rarefactions). Sound in air is longitudinal: each small portion of air sways only a tiny distance while the pressure pulse crosses the room.</p>',
       ].join(''),
     },
     {
@@ -48,7 +48,7 @@ export default {
     {
       title: 'How we found out', deeper: true,
       body: [
-        '<p>In 1678, Christiaan Huygens explained reflection and refraction by picturing every wave front as a row of overlapping circular ripples. A century later, in 1787, Ernst Chladni dusted metal plates with sand and bowed their edges; the sand collected along quiet nodal lines, making wave interference visible. In 1801, Thomas Young shone light through two narrow slits and observed alternating bright and dark interference bands on a screen — the same arrangement as the two dippers in the ripple tank of the lab. Light, too, behaves as a wave.</p><p>In 1842 Christian Doppler claimed that a moving source changes the pitch of its waves. Three years later Buys Ballot tested it in the Netherlands. He let horn players ride past on a train, and trained musicians beside the track heard the note drop.</p>',
+        '<p>In 1678, Christiaan Huygens explained reflection and refraction by picturing every wave front as a row of overlapping circular ripples. A century later, in 1787, Ernst Chladni dusted metal plates with sand and bowed their edges; the sand collected along quiet nodal lines, making wave interference visible. In 1803, Thomas Young held a thin strip of card in a narrow sunbeam. Stripes appeared inside its shadow, where the light from both sides overlapped. When he blocked one side, they vanished. In his lectures, printed in 1807, he described the same test with two small openings: the same arrangement as the two dippers in the ripple tank of the lab. Light, too, behaves as a wave.</p><p>In 1842 Christian Doppler claimed that a moving source changes the pitch of its waves. Three years later Buys Ballot tested it in the Netherlands. He let horn players ride past on a train, and trained musicians beside the track heard the note drop.</p>',
       ].join(''),
     },
     {
@@ -68,7 +68,7 @@ export default {
   ],
   misconception: {
     wrong: 'Sound travels across a room because air blown from the speaker flies all the way to your ear.',
-    right: 'Each air molecule wobbles back and forth around its own spot. Only the pressure pattern — the wave — travels across the room.',
+    right: 'Each small portion of air only sways back and forth by a tiny distance. Only the pressure pattern — the wave — travels across the room.',
   },
   relation: {
     formula: '<i>v</i> = <i>f</i><i>λ</i>',
@@ -128,5 +128,6 @@ export default {
     { title: 'OpenStax University Physics Vol. 1, ch. 16 — Waves', url: 'https://openstax.org/books/university-physics-volume-1/pages/16-introduction' },
     { title: 'OpenStax University Physics Vol. 1, ch. 17 — Sound', url: 'https://openstax.org/books/university-physics-volume-1/pages/17-introduction' },
     { title: 'OpenStax University Physics Vol. 2, ch. 16 — Electromagnetic Waves', url: 'https://openstax.org/books/university-physics-volume-2/pages/16-introduction' },
+    { title: 'Experiments and calculations relative to physical optics (Bakerian Lecture)', by: 'T. Young', year: 1804, url: 'https://doi.org/10.1098/rstl.1804.0001' },
   ],
 };

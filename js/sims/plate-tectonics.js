@@ -182,8 +182,9 @@ function volcano(s) {
 
 // ---------- Africa and South America ----------
 // Africa is held still. South America turns about a pole; angles after Nürnberg & Müller (1991), rounded.
+// Slower since 7 to 6 million years ago (DeMets & Merkouriev 2019): now about 0.29° per million years (DeMets et al. 2010).
 
-const TURN = [[0, 0], [10, 3.2], [20, 7.2], [33, 13.4], [56, 22.3], [84, 33.5], [120, 52], [132, 55.1]], open = (t) => { let i = 1; while (i < TURN.length - 1 && t > TURN[i][0]) i++; const a = TURN[i - 1], b = TURN[i]; return a[1] + (b[1] - a[1]) * clamp((t - a[0]) / (b[0] - a[0]), 0, 1); };
+const TURN = [[0, 0], [6, 1.75], [10, 3.2], [20, 7.2], [33, 13.4], [56, 22.3], [84, 33.5], [120, 52], [132, 55.1]], open = (t) => { let i = 1; while (i < TURN.length - 1 && t > TURN[i][0]) i++; const a = TURN[i - 1], b = TURN[i]; return a[1] + (b[1] - a[1]) * clamp((t - a[0]) / (b[0] - a[0]), 0, 1); };
 // The edge of Africa's continental block from Liberia to the Cape (lat, lon).
 const MARGIN = [[4.3, -8.5], [3.9, -5], [4.6, -1], [5.7, 2.5], [4, 5.5], [3.2, 8.6], [-0.8, 8.2], [-5.5, 11], [-10.5, 12.9], [-15.5, 11.4], [-20, 12.2], [-25, 13.8], [-30, 15.4], [-34.5, 17.4], [-37, 20.5]];
 

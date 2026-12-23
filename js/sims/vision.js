@@ -152,7 +152,7 @@ function screen(s) {
       g.forEach((q, k) => q.m.forEach((b, i) => { q.a[i] += (R[i][k] - q.a[i]) * Math.min(1, dt * 6); const hgt = Math.max(0.02, q.a[i] * 1.35); b.scale.y = hgt; b.position.y = 0.35 + hgt / 2; b.material.color.copy(i ? face.material.color : card.material.color); }));
       const d = Math.hypot(...R[0].map((v, i) => v - R[1][i])), m = Math.hypot(...R[0]); same = clamp(1 - d / Math.max(m, 0.05), 0, 1);
       if ((clock += dt) < 0.12) return; clock = 0; const f = (q) => q.map((v) => fmt(v * 100)).join(', ');
-      s.read('a', `Lamp ${fmt(p.wave)} nm`); s.read('b', `Lamp stirs the cones ${f(R[0])}`); s.read('c', `Screen stirs them ${f(R[1])}`); s.read('d', same > 0.9 ? 'The same colour twice' : same > 0.75 ? 'Nearly the same colour' : 'Two different colours');
+      s.read('a', `Lamp ${fmt(p.wave)} nm`); s.read('b', `Lamp stirs the cones ${f(R[0])}`); s.read('c', `Screen stirs them ${f(R[1])}`); s.read('d', same > 0.9 ? 'Almost the same colour' : same > 0.75 ? 'Two similar colours' : 'Two different colours');
     },
     chart(ctx, w, h, c) {
       const x = 16, W = w - 32, ls = Array.from({ length: 81 }, (_, i) => 400 + i * 3.75), H = h - 34, cn = (i) => ls.map((l) => [l, cone3(xyz(l))[i] / [1.02, 1.05, 1.8][i]]), hump = (m, sd, a) => ls.map((l) => [l, 0.9 * a * Math.exp(-0.5 * ((l - m) / sd) ** 2)]);

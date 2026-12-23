@@ -10,7 +10,7 @@ const ISO = {
   c14: { label: 'Carbon-14', p: 6, n: 8, to: 'Nitrogen-14', half: 5730, unit: 'years', kind: 'beta', T: '5,730 years' },
   k40: { label: 'Potassium-40', p: 19, n: 21, to: 'Calcium-40', half: 1.25, unit: 'billion years', kind: 'beta', T: '1.25 billion years' },
   i131: { label: 'Iodine-131', p: 53, n: 78, to: 'Xenon-131', half: 8, unit: 'days', kind: 'beta', T: '8 days' },
-  u238: { label: 'Uranium-238', p: 92, n: 146, to: 'Thorium-234', half: 4.47, unit: 'billion years', kind: 'alpha', T: '4.47 billion years' },
+  u238: { label: 'Uranium-238', p: 92, n: 146, to: 'Thorium-234', end: 'lead-206', half: 4.47, unit: 'billion years', kind: 'alpha', T: '4.47 billion years' },
 };
 
 export default {
@@ -91,7 +91,7 @@ function crowd(s) {
   const draw = () => {
     const side = Math.ceil(Math.sqrt(p.count)), gap = Math.min(0.42, 4.5 / side); for (let i = 0; i < 400; i++) { if (i >= p.count) { M.hide(i); continue; } const x = TX + ((i % side) - (side - 1) / 2) * gap, z = 0.35 + (Math.floor(i / side) - (side - 1) / 2) * gap, d = T - tau[i]; if (d < 0) { M.at(i, x, 0.27, z, 1); M.tint(i, gold); } else { const pop = T === p.passed ? 0 : Math.max(0, 1 - d / 0.07); M.at(i, x, 0.2 + 0.5 * pop * (1 - pop) * 4 * 0.6, z, 0.5 + 0.5 * pop); M.tint(i, blue); } } M.done();
     const N = Math.max(2, Math.round(T * 16) + 1), pts = []; for (let i = 0; i < N; i++) { const h = (T * i) / (N - 1); pts.push([X(h), YY(left(h) / p.count), BZ + 0.03]); } real.show(T > 0.02); if (T > 0.02) real.set(pts); const n = left(T); dot.position.set(X(T), YY(n / p.count), BZ + 0.05);
-    const o = ISO[p.iso], time = T * o.half; s.read('a', `${o.label}: ${o.unit === 'years' ? big(time) : fmt(time, 1)} ${o.unit} have passed`); s.read('b', `${n} of ${p.count} left (${fmt((100 * n) / p.count, 0)} %), the rule says ${fmt(100 * 0.5 ** T, 0)} %`); s.read('c', T < 0.05 ? 'Nobody can say which one goes first' : n === 0 ? 'All have decayed' : `${p.count - n} have turned into ${o.to.toLowerCase()}`);
+    const o = ISO[p.iso], time = T * o.half; s.read('a', `${o.label}: ${o.unit === 'years' ? big(time) : fmt(time, 1)} ${o.unit} have passed`); s.read('b', `${n} of ${p.count} left (${fmt((100 * n) / p.count, 0)} %), the rule says ${fmt(100 * 0.5 ** T, 0)} %`); s.read('c', T < 0.05 ? 'Nobody can say which one goes first' : n === 0 ? 'All have decayed' : `${p.count - n} have turned into ${o.end || o.to.toLowerCase()}`);
   };
   return { root, fresh() { seed += 1; T = 0; deal(); draw(); }, refresh(first) { if (first) T = p.passed; draw(); }, update(dt) { if (Math.abs(p.passed - T) < 1e-4) return; const d = p.passed - T; T += Math.sign(d) * Math.min(Math.abs(d), dt * Math.max(0.42, Math.abs(d) * 0.8)); if ((seen += dt) > 0.03 || T === p.passed) { seen = 0; draw(); } } };
 }

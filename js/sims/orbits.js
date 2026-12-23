@@ -48,7 +48,7 @@ export default {
     areas: { label: 'Colour', value: 'month', options: [{ value: 'month', label: 'Two times 30 days' }, { value: 'half', label: 'Winter and summer half' }], when: (p) => p.mode === 'year' },
     arrows: { label: 'Show pull and speed', value: false, when: (p) => p.mode === 'year' },
     day: { label: 'Day of departure', min: 0, max: 1120, step: 1, value: WINDOW, format: (v) => date(START + v), when: (p) => p.mode === 'mars' },
-    boost: { label: 'Faster than the Earth by', min: 0, max: 6, step: 0.005, value: 2.945, unit: 'km/s', digits: 2, when: (p) => p.mode === 'mars' },
+    boost: { label: 'Faster than the Earth by', min: 0, max: 6, step: 0.005, value: 2.94, unit: 'km/s', digits: 2, when: (p) => p.mode === 'mars' },
   },
   actions: { launch: { label: 'Launch', primary: true }, circle: 'Speed for a circle', january: 'Go to January', july: 'Go to July', window: 'Find a good day for Mars', reset: 'Reset' },
   readouts: { a: 'Speed', b: 'Distance', c: 'Time', d: 'What happens' },
@@ -81,8 +81,8 @@ export default {
         launch() { if (p.mode === 'year') s.set('mode', 'launch'); now().go(); },
         circle() { s.set('mode', 'launch'); s.set('speed', Number(circular(HEIGHTS[p.height].h).toFixed(2))); scenes.launch.go(); },
         january() { s.set('mode', 'year'); scenes.year.jump(-34); }, july() { s.set('mode', 'year'); scenes.year.jump(YEAR / 2 - 34); },
-        window() { s.set('mode', 'mars'); s.set('boost', 2.945); s.set('day', p.day > WINDOW + 1 && p.day < WINDOW + 780 ? WINDOW + 780 : WINDOW); scenes.mars.wait(); },
-        reset() { s.set('height', 'low'); s.set('speed', 7.67); s.set('falls', true); s.set('stretch', E0); s.set('areas', 'month'); s.set('arrows', false); s.set('day', WINDOW); s.set('boost', 2.945); scenes.year.jump(-34); now().go?.(); tell(); },
+        window() { s.set('mode', 'mars'); s.set('boost', 2.94); s.set('day', p.day > WINDOW + 1 && p.day < WINDOW + 780 ? WINDOW + 780 : WINDOW); scenes.mars.wait(); },
+        reset() { s.set('height', 'low'); s.set('speed', 7.67); s.set('falls', true); s.set('stretch', E0); s.set('areas', 'month'); s.set('arrows', false); s.set('day', WINDOW); s.set('boost', 2.94); scenes.year.jump(-34); now().go?.(); tell(); },
       },
       update(dt, t) { now().update(dt, t); if ((clock += dt) < 0.1) return; clock = 0; tell(); },
       chart(ctx, w, h, c) { ctx.font = `11px ${c.sans}`; ctx.textAlign = 'left'; ctx.lineWidth = 1; now().chart(ctx, w, h, c); },
@@ -123,24 +123,25 @@ function launch(s) {
   site.position.copy(earth.at(LAT, LON)); site.quaternion.setFromUnitVectors(V(0, 1, 0), site.position.clone().normalize());
   const beam = s.rope(1, '#ffe08a', { r: 0.008, plain: true, opacity: 0.7 }); root.add(beam.bodies.mesh, beam.joints.mesh);
 
-  let q = [0, 0], v = [0, 0], t = 0, turn = 0, state = 'fly', pts = [], shown = 0, track = [], mark = 0, last = null, period = 0, k = 1, H = HEIGHTS.low, flash = 0, lastAdd = 0, line = [];
+  let q = [0, 0], v = [0, 0], t = 0, turn = 0, state = 'fly', pts = [], shown = 0, track = [], mark = 0, last = null, period = 0, crash = false, k = 1, H = HEIGHTS.low, flash = 0, lastAdd = 0, line = [];
   const accel = (x, y) => { const r = Math.hypot(x, y), f = -GM / (r * r * r); return [f * x, f * y]; };
   /** One step of the motion (velocity Verlet). x, y in km, dt in s. */
   const advance = (P, U, dt) => { const a = accel(...P); U[0] += (a[0] * dt) / 2; U[1] += (a[1] * dt) / 2; P[0] += U[0] * dt; P[1] += U[1] * dt; const b = accel(...P); U[0] += (b[0] * dt) / 2; U[1] += (b[1] * dt) / 2; };
   const at = (P, z = 0) => V(P[0] * k, P[1] * k, z);
-  const born = () => [[0, RE + H.h], [-H.way * p.speed, 0]];
+  const born = () => { const c = circular(H.h); return [[0, RE + H.h], [-H.way * (Math.abs(p.speed - c) < 0.005 ? c : p.speed), 0]]; }; // the slider has two digits: next to the circle, take the exact speed
   const place = () => { H = HEIGHTS[p.height]; k = H.R / RE; world.scale.setScalar(H.R); lean.rotation.x = H.lean; const tv = p.height === 'tv'; site.visible = tv; };
   const go2 = () => {
     [q, v] = born(); t = 0; turn = H.way > 0 ? (90 - LON) * RAD : 0.4; // the dish stands under its satellite
     state = 'fly'; pts = [at(q)]; lastAdd = 0; last = null; mark = 0; shown = 0; flash = 0;
     // The whole path in advance: until it closes, hits the ground or has left the picture.
-    const P = [...q], U = [...v], T0 = TAU * Math.sqrt((RE + H.h) ** 3 / GM), far = 14 / k; track = [at(P)]; period = 0; line = [[0, H.h]]; let sum = 0, was = Math.atan2(P[1], P[0]), time = 0;
-    for (let i = 0; i < 4000 && !period; i++) {
+    const P = [...q], U = [...v], T0 = TAU * Math.sqrt((RE + H.h) ** 3 / GM), far = 14 / k; track = [at(P)]; crash = false; line = [[0, H.h]]; let sum = 0, was = Math.atan2(P[1], P[0]), time = 0;
+    for (let i = 0; i < 4000 && sum < TAU; i++) {
       const r = Math.hypot(...P), dt = clamp(0.012 * TAU * Math.sqrt(r ** 3 / GM), T0 / 400, T0 / 12); advance(P, U, dt); time += dt; const a = Math.atan2(P[1], P[0]); let d = a - was; if (d > Math.PI) d -= TAU; if (d < -Math.PI) d += TAU; sum += Math.abs(d); was = a;
-      track.push(at(P)); line.push([time, Math.hypot(...P) - RE]); if (sum >= TAU) period = time; if (Math.hypot(...P) < RE || Math.hypot(...P) > far) break;
+      track.push(at(P)); line.push([time, Math.hypot(...P) - RE]); crash = Math.hypot(...P) < RE; if (crash || Math.hypot(...P) > far) break;
     }
-    if (period) track.pop();
-    path.visible = track.length > 3; if (path.visible) path.draw(track, period > 0);
+    const a = 1 / (2 / (RE + H.h) - v[0] ** 2 / GM); period = a > 0 && !crash ? TAU * Math.sqrt(a ** 3 / GM) : 0; // half the length of the oval, and from it the time for one round
+    const closed = sum >= TAU; if (closed) { track.pop(); line[line.length - 1] = [period, H.h]; }
+    path.visible = track.length > 3; if (path.visible) path.draw(track, closed);
     marks(); draw();
   };
   const step = () => Math.min(TAU * Math.sqrt((RE + H.h) ** 3 / GM) / N, period || p.speed > 7.5 ? Infinity : line.at(-1)[0] / 3.02); // time between two marks: a twelfth of a round on the circle, less if it crashes
@@ -182,16 +183,16 @@ function launch(s) {
       draw();
     },
     tell() {
-      const r = Math.hypot(...q), h = r - RE, g = (GM / (r * r)) * 1000, esc = Math.sqrt((2 * GM) / (RE + H.h));
+      const r = Math.hypot(...q), h = r - RE, g = (GM / (r * r)) * 1000;
       s.read('a', state === 'hit' ? '0 km/s' : `${fmt(Math.hypot(...v), 2)} km/s`); s.read('b', `${big(Math.max(0, h))} km above the ground`);
-      s.read('c', period ? (period < 36000 ? `One round in ${fmt(period / 60, 0)} min` : `One round in ${fmt(period / 3600, 1)} hours`) : p.speed >= esc ? 'It never comes back' : `${fmt((state === 'hit' ? t : line.at(-1)[0]) / 60, 0)} min from start to crash`);
+      s.read('c', crash ? `${fmt((state === 'hit' ? t : line.at(-1)[0]) / 60, 0)} min from start to crash` : period ? `One round in ${period < 36000 ? `${fmt(period / 60, 0)} min` : period < 172800 ? `${fmt(period / 3600, 1)} hours` : period < 8.64e6 ? `${fmt(period / 86400, 0)} days` : 'more than 100 days'}` : 'It never comes back');
       s.read('d', `The Earth pulls with ${fmt(g, 1)} m/s², ${fmt((g / 9.82) * 100, 0)} % of the pull on the ground`);
     },
     chart(ctx, w, h, c) {
       const { L, R, T, B } = frame(ctx, w, h, c), tm = line.at(-1)[0], top = Math.max(600, ...line.map((x) => x[1])) * 1.12, X = (a) => L + (a / tm) * (R - L), Y = (b) => B - (clamp(b, 0, top) / top) * (B - T);
       ctx.fillStyle = c.muted; ctx.fillText('height above the ground (km)', L, 12); ctx.textAlign = 'right'; ctx.fillText(big(top / 1.12), L - 5, Y(top / 1.12) + 4); ctx.fillText('0', L - 5, B + 3); ctx.fillText(`${tm < 36000 ? `${fmt(tm / 60, 0)} min` : `${fmt(tm / 3600, 0)} hours`} →`, R, h - 4);
       ctx.strokeStyle = c.accent; ctx.lineWidth = 2; ctx.beginPath(); line.forEach(([a, b], i) => (i ? ctx.lineTo(X(a), Y(b)) : ctx.moveTo(X(a), Y(b)))); ctx.stroke();
-      const x = period ? t % period : Math.min(t, tm); ctx.fillStyle = c.hot; ctx.beginPath(); ctx.arc(X(x), Y(Math.hypot(...q) - RE), 4.5, 0, 7); ctx.fill();
+      const x = Math.min(period ? t % period : t, tm); ctx.fillStyle = c.hot; ctx.beginPath(); ctx.arc(X(x), Y(Math.hypot(...q) - RE), 4.5, 0, 7); ctx.fill();
     },
   };
 }
@@ -261,15 +262,16 @@ function mars(s) {
   const probe = satellite(s, { w: 0.46 }); root.add(probe);
   const plan = wire(s, root, 0.007, '#ffe2a8', { opacity: 0.55 }), trail = s.rope(200, 'sun', { r: 0.017, plain: true }); root.add(trail.bodies.mesh, trail.joints.mesh);
   const wedge = fan(s, root, '#ffd166', 0.3); wedge.position.y = -0.01; const wTag = s.label('', () => root.visible && wedge.visible && mid, { side: 'center', tone: 'warn', priority: 3 }); const mid = V();
-  let d0 = START + p.day, t = 0, q = [0, 0], v = [0, 0], state = 'wait', pts = [], best = Infinity, arrive = 259, log = [], gap = 0, orbit = 0, tellGap = 0;
+  let d0 = START + p.day, t = 0, q = [0, 0], v = [0, 0], state = 'wait', pts = [], miss = 0, arrive = 259, log = [], gap = 0, orbit = 0, tellGap = 0;
   const pull = (P, W, dt) => { const f = () => { const r = Math.hypot(...P); return -GS / r ** 3; }; let a = f(); W[0] += (a * P[0] * dt) / 2; W[1] += (a * P[1] * dt) / 2; P[0] += W[0] * dt; P[1] += W[1] * dt; a = f(); W[0] += (a * P[0] * dt) / 2; W[1] += (a * P[1] * dt) / 2; };
   const begin = () => { const a = (EARTH.L + EARTH.n * d0) * RAD, k = Math.sqrt(GS) + p.boost / KMS; return [[Math.cos(a), Math.sin(a)], [-Math.sin(a) * k, Math.cos(a) * k]]; };
   const from = (P, d) => { const a = (MARS.L + MARS.n * d) * RAD; return Math.hypot(P[0] - MARS.a * Math.cos(a), P[1] - MARS.a * Math.sin(a)); };
   const wait = () => {
-    d0 = START + p.day; t = 0; state = 'wait'; [q, v] = begin(); pts = []; best = Infinity; log = []; orbit = 0;
+    d0 = START + p.day; t = 0; state = 'wait'; [q, v] = begin(); pts = []; log = []; orbit = 0;
     // The whole way in advance: where does it first reach the path of Mars (or its farthest point)?
     const P = [...q], W = [...v], line = [V(P[0] * U, 0, -P[1] * U)]; let day = 0, was = 1; arrive = 0;
     while (day < 700 && !arrive) { pull(P, W, 0.5); day += 0.5; const r = Math.hypot(...P); if (day % 4 === 0) line.push(V(P[0] * U, 0, -P[1] * U)); if (r >= MARS.a - 2e-4 || r < was) arrive = day; was = r; }
+    miss = from(P, d0 + arrive); // how far away Mars is at that moment
     if (p.boost > 0.05 && line.length > 3) { plan.visible = true; plan.draw(line); } else plan.visible = false;
     at(MARS, d0 + arrive, ghost.position); draw(); tell();
   };
@@ -286,7 +288,7 @@ function mars(s) {
   s.label('Earth', on(() => earth.position), { side: 'bottom', plain: true }); s.label('Mars', on(() => red.position), { side: 'top', plain: true }); s.label('Mars on arrival day', on(() => ghost.visible && red.position.distanceTo(ghost.position) > 0.5 && ghost.position), { side: 'top', tone: 'warn' });
   function tell() {
     const km = gap * AU; s.read('a', `${fmt(Math.hypot(...v) * KMS, 1)} km/s around the Sun`); s.read('b', state === 'home' ? 'At Mars' : `${fmt(km, 0)} million km to Mars`); s.read('c', `${date(d0 + t)}${t ? `, day ${fmt(t, 0)}` : ''}`);
-    s.read('d', state === 'wait' ? `Mars is ${fmt(ahead(d0), 0)}° ahead of the Earth` : state === 'home' ? `Arrived after ${fmt(arrive, 0)} days` : t > arrive + 3 ? `Missed Mars by ${fmt(best * AU, 0)} million km` : 'On the way, engine off');
+    s.read('d', state === 'wait' ? `Mars is ${fmt(ahead(d0), 0)}° ahead of the Earth` : state === 'home' ? `Arrived after ${fmt(arrive, 0)} days` : t > arrive + 3 ? `Missed Mars by ${fmt(miss * AU, 0)} million km` : 'On the way, engine off');
   }
   return {
     root, wait, go, tell, show() { go(); },
@@ -296,8 +298,8 @@ function mars(s) {
       let left = dt * 25; tellGap += left; // 25 days a second
       while (left > 1e-6) {
         const d = Math.min(left, 0.25); t += d; left -= d; if (state !== 'fly') continue;
-        pull(q, v, d); const g = from(q, d0 + t); best = Math.min(best, g);
-        if (g < 0.03 && g > best - 1e-9 && Math.abs(t - arrive) < 5) { state = t >= arrive - 0.3 ? 'home' : state; if (state === 'home') s.announce('The spacecraft has reached Mars.'); }
+        pull(q, v, d); const g = from(q, d0 + t);
+        if (g < 0.03 && Math.abs(t - arrive) < 5) { state = t >= arrive - 0.3 ? 'home' : state; if (state === 'home') s.announce('The spacecraft has reached Mars.'); }
       }
       if (tellGap > 3 && t < 780) { tellGap = 0; if (state === 'fly') { pts.push(V(q[0] * U, 0.02, -q[1] * U)); log.push([t, from(q, d0 + t)]); } }
       draw();

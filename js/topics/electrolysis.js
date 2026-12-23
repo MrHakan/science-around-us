@@ -11,7 +11,7 @@ export default {
     {
       title: 'Pushing a reaction uphill',
       body: [
-        '<p>Hydrogen burns in air with a hot flame, and the only thing that remains is water. This happens by itself, because water holds together better than the two gases do. Energy is left over, and you see it as fire.</p>',
+        '<p>Hydrogen burns in air with a hot flame, and the only thing that remains is water. This happens by itself, because water holds together better than the two gases do. Energy is left over, and it comes out as heat. The flame itself is so pale that you can hardly see it in daylight.</p>',
         '<p>To get the gases back, somebody has to pay that energy again. A battery can do it. You put two pieces of metal into water, called <span class="term" data-def="A piece of metal or carbon where an electric current enters or leaves a liquid.">electrodes</span>, and connect them to the two poles. Bubbles rise from both. Splitting a substance with a current is called <span class="term" data-def="Using an electric current to drive a chemical reaction that would not happen by itself.">electrolysis</span>.</p>',
         '<p>Water alone hardly conducts. It needs a few <span class="term" data-def="An atom or molecule with an electric charge, because it has lost or gained electrons.">ions</span>, charged particles that carry the current through the liquid. A little acid or salt provides them.</p>',
       ].join(''),
@@ -28,7 +28,7 @@ export default {
       title: 'Downhill again: the fuel cell',
       body: [
         '<p>A <span class="term" data-def="A device that turns a fuel and oxygen directly into electricity, without burning them.">fuel cell</span> lets the same reaction run in its natural direction, but without a flame. Hydrogen flows along one side of a thin plastic skin, air along the other. Only hydrogen ions can pass through the skin. The electrons have to go round through a wire, and on this detour they drive a motor.</p>',
-        '<p>A battery carries its chemicals inside and goes flat. A fuel cell runs for as long as you feed it. It turns more than half of the energy in the hydrogen into electricity. A petrol engine turns about a third of the energy in its fuel into motion.</p>',
+        '<p>A battery carries its chemicals inside and goes flat. A fuel cell runs for as long as you feed it. It turns more than half of the energy in the hydrogen into electricity. A petrol engine turns about a third of the energy in its fuel into motion at its best, and less than a quarter in everyday driving.</p>',
         '<p>Hydrogen is not a source of energy, because there are no hydrogen wells to speak of. Someone has to make it first. Today almost all of it comes from natural gas and coal, and that sets carbon dioxide free. Made with wind or solar power it would be clean, but this is still rare and expensive.</p>',
       ].join(''),
     },
@@ -115,6 +115,7 @@ export default {
   sources: [
     { title: 'Chemistry 2e, section 17.7: Electrolysis', by: 'OpenStax', year: 2019, url: 'https://openstax.org/books/chemistry-2e/pages/17-7-electrolysis' },
     { title: 'Chemistry 2e, section 17.5: Batteries and Fuel Cells', by: 'OpenStax', year: 2019, url: 'https://openstax.org/books/chemistry-2e/pages/17-5-batteries-and-fuel-cells' },
+    { title: 'Automotive fuel cell stack and system efficiency and fuel consumption based on vehicle testing on a chassis dynamometer at minus 18 °C to positive 35 °C temperatures', by: 'H. Lohse-Busch et al.', year: 2020, url: 'https://www.osti.gov/pages/biblio/1606353' },
     { title: 'Proton Exchange Membrane Fuel Cells (PEMFCs): Advances and Challenges', by: 'M. M. Tellez-Cruz et al.', year: 2021, url: 'https://doi.org/10.3390/polym13183064' },
     { title: 'Global Hydrogen Review 2025: Executive summary', by: 'International Energy Agency', year: 2025, url: 'https://www.iea.org/reports/global-hydrogen-review-2025/executive-summary' },
   ],

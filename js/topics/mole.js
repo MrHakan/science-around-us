@@ -51,7 +51,7 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>The samples on the shelf are pure and have the right size compared with each other, but salt is drawn as a tidy heap without the air between its grains. The nuts are all exactly alike; real ones differ a little, and so do the atoms of many elements. The silicon ball leaves out a thin skin of oxide and the few missing atoms that researchers had to correct for.</p><p>For Caesar’s breath we take half a litre and assume it is mixed evenly through all the air. Some of its molecules have since reacted or dissolved in the sea, so the true number is a little lower. The layer of air around the globe is drawn about twenty times too thick.</p>',
+        '<p>The samples on the shelf are pure and have the right size compared with each other, but salt is drawn as a tidy heap without the air between its grains. The nuts are all exactly alike; real ones differ a little, and so do the atoms of many elements. The silicon ball leaves out a thin skin of oxide and the few missing atoms that researchers had to correct for.</p><p>For Caesar’s breath we take half a litre and assume it is mixed evenly through all the air. Nearly all of its carbon dioxide and most of its oxygen have since reacted or dissolved in the sea, so the true number is almost a fifth lower. The layer of air around the globe is drawn about twenty times too thick.</p>',
       ].join(''),
     },
   ],
@@ -119,8 +119,8 @@ export default {
     },
   ],
   sources: [
-    { title: 'OpenStax Chemistry 2e, ch. 3 — Composition of Substances and Solutions', url: 'https://openstax.org/books/chemistry-2e/pages/3-introduction' },
-    { title: 'OpenStax Chemistry 2e, ch. 4 — Stoichiometry of Chemical Reactions', url: 'https://openstax.org/books/chemistry-2e/pages/4-introduction' },
+    { title: 'Chemistry 2e, section 3.1: Formula Mass and the Mole Concept', by: 'OpenStax', url: 'https://openstax.org/books/chemistry-2e/pages/3-1-formula-mass-and-the-mole-concept' },
+    { title: 'Chemistry 2e, section 4.3: Reaction Stoichiometry', by: 'OpenStax', url: 'https://openstax.org/books/chemistry-2e/pages/4-3-reaction-stoichiometry' },
     { title: 'BIPM — SI base unit: mole', url: 'https://www.bipm.org/en/si-base-units/mole' },
     { title: 'NIST CODATA — Avogadro constant', url: 'https://physics.nist.gov/cgi-bin/cuu/Value?na' },
   ],

@@ -55,8 +55,8 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>The lab treats Earth as a perfect ball. The real Earth bulges a little at the equator, so a minute of latitude is one nautical mile only on average. The Pole Star is really about two thirds of a degree away from the true pole, and navigators correct for that. The Sun is drawn above the equator, as on 20 March. On other days it stands farther north or south, but noon still comes at the same time.</p>',
-        '<p>Noon by the Sun also drifts during the year, up to about a quarter of an hour before or after noon by the clock. Nautical tables give the exact times.</p>',
+        '<p>The lab treats Earth as a perfect ball. The real Earth bulges a little at the equator, so a minute of latitude is one nautical mile only on average. The Pole Star is really about two thirds of a degree away from the true pole, and navigators correct for that. The Sun is drawn above the equator, as on 20 March. On other days it stands farther north or south, but noon still comes at the same moment for all places on one line of longitude.</p>',
+        '<p>By the clock, however, noon drifts during the year, up to about a quarter of an hour early or late. Without correction, the longitude would be wrong by up to about 4 degrees. Nautical tables give the exact times.</p>',
         '<p>“GPS” shows 24 satellites at their true height. There are usually about 30, and a receiver hears about ten at once. The rings lie on the surface of the Earth. A real receiver works in three dimensions, so it also finds its height, and that is why it always needs four satellites. The slider makes clock errors of thousandths of a second. The clock in a phone can be that wrong before it hears the satellites.</p>',
         '<p>In “Flight routes” both planes fly at 900 kilometres per hour without wind.</p>',
       ].join(''),
@@ -128,7 +128,7 @@ export default {
   ],
   sources: [
     { title: 'NOAA Ocean Service — What is the difference between a nautical mile and a knot?', url: 'https://oceanservice.noaa.gov/facts/nautical-mile-knot.html' },
-    { title: 'NOAA Ocean Service — What is longitude?', url: 'https://oceanservice.noaa.gov/facts/longitude.html' },
+    { title: 'S. Malys et al. (2015), Why the Greenwich meridian moved', url: 'https://doi.org/10.1007/s00190-015-0844-y' },
     { title: 'Royal Museums Greenwich — Longitude found: the story of Harrison’s timekeepers', url: 'https://www.rmg.co.uk/stories/time/harrisons-clocks-longitude-problem' },
     { title: 'NOAA NCEI — Magnetic declination', url: 'https://www.ncei.noaa.gov/products/magnetic-declination' },
     { title: 'GPS.gov — GPS space segment', url: 'https://www.gps.gov/space-segment' },

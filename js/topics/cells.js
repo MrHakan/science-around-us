@@ -19,7 +19,7 @@ export default {
       title: 'Simple cells and complex cells',
       body: [
         '<p>Biologists group all living cells into two main designs:</p>',
-        '<ul> <li><strong><span class="term" data-def="A small, streamlined cell (like a bacterium) whose DNA sits loose inside with no separate nucleus.">Prokaryotes</span></strong> (bacteria and archaea) are small and streamlined. Most are about 1 to 2 micrometres across — roughly fifty fit across a human hair. Their DNA sits as a circular loop straight inside the cell, with no separate room around it.</li> <li><strong><span class="term" data-def="A larger, complex cell (in animals, plants, fungi and protists) divided into separate membrane-wrapped rooms.">Eukaryotes</span></strong> (animals, plants, fungi and protists) are usually ten times wider. Most human cells are about 10 to 30 micrometres wide — roughly five across a human hair. A human egg is larger still, about 0.1 millimetres (100 micrometres) wide, like a fine speck of dust.</li> </ul>',
+        '<ul> <li><strong><span class="term" data-def="A small, streamlined cell (like a bacterium) whose DNA sits loose inside with no separate nucleus.">Prokaryotes</span></strong> (bacteria and archaea) are small and streamlined. Most are about 1 to 2 micrometres across — roughly fifty fit across a human hair. Their DNA sits as a circular loop straight inside the cell, with no separate room around it.</li> <li><strong><span class="term" data-def="A larger, complex cell (in animals, plants, fungi and protists) divided into separate membrane-wrapped rooms.">Eukaryotes</span></strong> (animals, plants, fungi and protists) are usually ten times wider. Most kinds of human cell are about 10 to 30 micrometres wide — roughly five across a human hair. A human egg is larger still, about 0.1 millimetres (100 micrometres) wide, like a fine speck of dust.</li> </ul>',
         '<p>Complex cells divide their inside space into wrapped rooms called <span class="term" data-def="A membrane-wrapped compartment inside a complex cell that carries out a specific job, like a room in a workshop.">organelles</span>. Separating tasks into rooms lets different chemical reactions run at the same time without interfering.</p>',
       ].join(''),
     },
@@ -33,7 +33,7 @@ export default {
     {
       title: 'How we found out', deeper: true,
       body: [
-        '<p>Cells were invisible until glassmakers improved lenses in the seventeenth century. In 1665 Robert Hooke looked at thin slices of cork under a compound microscope and named the tiny empty boxes “cells”, after the rooms of a monastery.</p>',
+        '<p>Cells were invisible until glassmakers improved lenses in the seventeenth century. In 1665 Robert Hooke looked at thin slices of cork under a compound microscope and named the tiny empty boxes “cells”. They reminded him of a honeycomb.</p>',
         '<p>A decade later Antonie van Leeuwenhoek ground tiny single lenses sharp enough to watch living bacteria and single-celled pond organisms swimming in rainwater. In 1838 and 1839 Matthias Schleiden and Theodor Schwann proposed that all plants and animals are built from cells. In 1855 Rudolf Virchow completed <span class="term" data-def="The core rule of biology: all living things are made of cells, and every new cell comes from an existing cell dividing.">cell theory</span> with the rule that every new cell arises only by the division of an existing cell.</p>',
       ].join(''),
     },
@@ -42,7 +42,7 @@ export default {
       body: [
         '<p>A real cell is not a tidy bowl with a few parts. It is packed almost shoulder to shoulder with proteins and criss-crossed by fibres called the <span class="term" data-def="A shifting web of protein fibres inside a cell that gives it shape and acts as tracks for carrying cargo.">cytoskeleton</span>. An active animal cell holds hundreds to thousands of mitochondria and millions of ribosomes. Ribosomes and membranes are drawn far too large here, or you could not see them. The colours are made up: most cells are nearly see-through.</p>',
         '<p>“Grow it” solves the real equation for oxygen spreading through tissue, with typical values. It treats the cell as an even jelly that uses oxygen at the same pace everywhere. Real cells also stir their contents and carry cargo along fibres, and needs differ widely, so the size where trouble starts is a rough guide.</p>',
-        '<p>“An old guest” shows events nobody saw, squeezed into a few seconds. That mitochondria come from bacteria is well supported. How the bacterium got in, what the host was like, and whether the nucleus came before or after are still debated.</p>',
+        '<p>“An old guest” shows events nobody saw, squeezed into a few seconds. That mitochondria come from bacteria is well supported. How the bacterium got in, what the host was like, and whether the nucleus came before or after are still debated. The bluish pocket around the new guest is a guess, and nothing is left of it today. Both skins of a mitochondrion most likely come from the bacterium.</p>',
       ].join(''),
     },
   ],
@@ -65,7 +65,7 @@ export default {
     'Set “Kind of cell” to “Plant” and find what is new: a stiff wall, green chloroplasts and a big water bag. The orange mitochondria are still there.',
     'Set it to “Bacterium”. There is no nucleus: the blue DNA lies loose as a loop. Look at the scale bar, which now shows only 0.5 µm.',
     'Choose “Grow it” and drag “Width of the cell” to 600 µm. A dark core appears that oxygen cannot reach. Then press “64 cells” and the dark core is gone.',
-    'Choose “An old guest” and drag “Time” slowly to the right. A bacterium moves in, gets a second skin, multiplies and hands over its genes.',
+    'Choose “An old guest” and drag “Time” slowly to the right. A bacterium moves in, multiplies and hands over its genes.',
   ],
   predict: {
     question: 'A ball-shaped cell takes in oxygen through its skin. You let it grow from 0.1 to 0.6 millimetres wide. What happens inside?',
@@ -87,7 +87,7 @@ export default {
         'They have no DNA inside them at all',
       ],
       answer: 1,
-      why: 'Bacteria are prokaryotes. They are about ten times narrower than most human cells, and their DNA sits as a loose loop with no separate nucleus around it.',
+      why: 'Bacteria are prokaryotes. They are about ten times narrower than most kinds of human cell, and their DNA sits as a loose loop with no separate nucleus around it.',
     },
     {
       q: 'Every person started out as a single cell. How did that one cell become trillions of cells?',
@@ -100,7 +100,7 @@ export default {
       why: 'Every new cell comes from an earlier cell dividing. Your roughly 30 trillion cells all came from copying and dividing, again and again.',
     },
     {
-      q: 'You sprint for a bus. Which part of your muscle cells turns sugar into the extra energy you need?',
+      q: 'You cycle for an hour. Which part of your muscle cells releases most of the energy you need?',
       options: [
         'The nucleus',
         'The ribosomes',
@@ -113,6 +113,8 @@ export default {
   sources: [
     { title: 'OpenStax Biology 2e, ch. 4 — Cell Structure', url: 'https://openstax.org/books/biology-2e/pages/4-introduction' },
     { title: 'OpenStax Biology 2e, ch. 22 — Prokaryotes: Bacteria and Archaea', url: 'https://openstax.org/books/biology-2e/pages/22-introduction' },
+    { title: 'Revised Estimates for the Number of Human and Bacteria Cells in the Body', by: 'R. Sender, S. Fuchs, R. Milo', year: 2016, url: 'https://doi.org/10.1371/journal.pbio.1002533' },
     { title: 'OpenStax Biology 2e, ch. 5 — Structure and Function of Plasma Membranes', url: 'https://openstax.org/books/biology-2e/pages/5-introduction' },
+    { title: 'Will the real Robert Hooke please stand up?', by: 'W. S. Peters', year: 2024, url: 'https://doi.org/10.1093/plcell/koae244' },
   ],
 };

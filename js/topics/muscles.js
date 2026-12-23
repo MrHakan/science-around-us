@@ -4,7 +4,7 @@ export default {
   field: 'biology',
   simple: [
     'Muscles can only pull. To bend your arm one muscle shortens, and to straighten it another one on the other side pulls back.',
-    'Inside every muscle, millions of tiny heads grip thin strands and tug them along, like a team pulling on a rope.',
+    'Inside every muscle, countless tiny heads grip thin strands and tug them along, like a team pulling on a rope.',
     'Soreness that comes a day or two after hard exercise is not acid. It is the ache of small tears being cleaned up and mended.',
   ],
   sections: [
@@ -24,11 +24,11 @@ export default {
       ].join(''),
     },
     {
-      title: 'A tug of war with millions of hands',
+      title: 'A tug of war with countless hands',
       body: [
         '<p>A muscle is a bundle of long cells, the <span class="term" data-def="A single, very long muscle cell. It can run for many centimetres and is about as thick as a hair.">muscle fibres</span>. Each fibre is packed with two kinds of strands made of protein, thick ones and thin ones, lying side by side.</p>',
-        '<p>The thick strands carry thousands of small heads. A head grips a thin strand, swings, and pulls it along by about a hundred-thousandth of a millimetre. Then it lets go and grips again further along. The strands themselves keep their length. They slide past each other, and the whole muscle gets shorter.</p>',
-        '<p>One head pulls with almost no force at all. But a large muscle has many millions of millions of them, and together they can lift you off the ground.</p>',
+        '<p>Each thick strand carries hundreds of small heads. A head grips a thin strand, swings, and pulls it along by about a hundred-thousandth of a millimetre. Then it lets go and grips again further along. The strands themselves keep their length. They slide past each other, and the whole muscle gets shorter.</p>',
+        '<p>One head pulls with almost no force at all. But a large muscle has billions of billions of them, and together they can lift you off the ground.</p>',
       ].join(''),
     },
     {
@@ -85,7 +85,7 @@ export default {
   },
   tryThis: [
     'Drag “Bend the elbow” from 0° to 140°. The biceps gets short and thick while the triceps is stretched long, and then the other way round.',
-    'Set “Weight in the hand” to 10 kg at 40°. The biceps has to pull as if it held about 60 kg.',
+    'Set “Weight in the hand” to 10 kg at 40°. The biceps has to pull as if it held about 65 kg.',
     'Bend the elbow to 120°, switch off “Triceps connected” and drag back to 0°. The arm stays up: the biceps cannot push it down.',
     'Choose “Inside a fibre” and switch on “Nerve signal”. Yellow calcium spills out, heads turn red as they grip, and the unit gets shorter.',
     'With the signal on, switch off “Fuel (ATP)”. The heads stay locked, even after you switch the nerve signal off.',

@@ -3,7 +3,7 @@ export default [
     slug: 'why-do-ships-carry-zinc-blocks',
     q: 'Why do ships carry zinc blocks on their hulls?',
     path: ['redox', 'periodic-table', 'circuits'],
-    answer: 'The zinc rusts away so that the ship does not. Rusting means losing electrons. Zinc gives its electrons away more easily than steel. As long as the two touch, electrons flow from the zinc into the steel, and the steel has no need to give up its own. The zinc slowly dissolves and is replaced.',
+    answer: 'The zinc is eaten away so that the ship is not. When iron rusts, it loses electrons. Zinc gives its electrons away more easily than steel. As long as the two touch, electrons flow from the zinc into the steel, and the steel has no need to give up its own. The zinc slowly dissolves and is replaced.',
     steps: [
       { title: 'Lumps on the hull', text: 'Below the water line, near the propeller, many ships carry rows of grey metal blocks. They look like something left over from the shipyard. They are made of zinc, and they are there to be eaten.', view: 'blocks', set: { mode: 'ship', zinc: true, sea: 0 }, memos: [{ at: 'zinc', title: 'A zinc block', text: 'Drawn three times too large. Real ones are about as long as your arm.' }] },
       { title: 'What happens without them', text: 'Take the blocks away and scratch the paint. In salty water, oxygen pulls electrons out of the bare iron. Iron atoms that have lost electrons break loose, and rust grows in their place.', view: 'scratch', set: { zinc: false, sea: 4 }, ease: 6, hold: 13, memos: [{ at: 'rust', title: 'Rust', text: 'Iron, oxygen and water. It crumbles and does not protect the steel below.' }, { at: 'oxygen', title: 'Oxygen', text: 'Dissolved in the water. It is hungry for electrons.' }] },

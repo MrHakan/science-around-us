@@ -37,7 +37,7 @@ export default {
         '<p>Heating a mixture is not always safe or practical. Living cells would cook long before their chemistry ran fast enough on its own.</p>',
         '<p>Instead, both industry and living things rely on a <span class="term" data-def="A substance that speeds up a reaction by offering a route with a lower activation energy, without being used up.">catalyst</span>. A catalyst provides an alternative sequence of steps with a lower activation energy, so a much larger share of ordinary collisions succeed at the same temperature.</p>',
         '<p>Crucially, a catalyst is not used up. It helps reactants become products and comes out ready for the next pair.</p>',
-        '<p>Platinum and rhodium coatings inside a car’s catalytic converter turn toxic exhaust gases into nitrogen, water and carbon dioxide. Iron catalyses ammonia production in fertiliser plants. Inside every cell, protein <span class="term" data-def="A protein catalyst that speeds up a specific chemical reaction inside a living cell.">enzymes</span> run thousands of reactions at body temperature.</p>',
+        '<p>Platinum, palladium and rhodium coatings inside a car’s catalytic converter turn toxic exhaust gases into nitrogen, water and carbon dioxide. Iron catalyses ammonia production in fertiliser plants. Inside every cell, protein <span class="term" data-def="A protein catalyst that speeds up a specific chemical reaction inside a living cell.">enzymes</span> run thousands of reactions at body temperature.</p>',
       ].join(''),
     },
     {
@@ -84,7 +84,7 @@ export default {
     ],
     answer: 2,
     check: 'Choose “Collisions”, drag “Temperature” from 27 °C up to 327 °C and read the share of hard hits.',
-    explain: 'The share jumps from about 1.2 % to 11 %, nine times more. The molecules move only 1.4 times as fast, so they meet only a little more often. But far more of their hits are now hard enough.',
+    explain: 'The share jumps from about 1.2 % to 11 %, nine times more. The molecules move only 1.4 times as fast, so they also meet only 1.4 times as often. But far more of their hits are now hard enough.',
   },
   quiz: [
     {
@@ -98,7 +98,7 @@ export default {
       why: 'Cold slows the spoilage reactions. Molecules move more slowly, so a much smaller share of collisions has enough energy to clear the activation energy. Most germs are slowed by the cold, not killed.',
     },
     {
-      q: 'A car’s catalytic converter cleans exhaust gases for years. What happens to the platinum and rhodium inside?',
+      q: 'A car’s catalytic converter cleans exhaust gases for years. What happens to the precious metals inside?',
       options: [
         'They are not used up and keep helping',
         'They slowly burn away with the fuel',
@@ -119,8 +119,10 @@ export default {
     },
   ],
   sources: [
-    { title: 'OpenStax Chemistry 2e, ch. 12 — Kinetics', url: 'https://openstax.org/books/chemistry-2e/pages/12-introduction' },
-    { title: 'OpenStax University Physics Vol. 2, ch. 2 — The Kinetic Theory of Gases', url: 'https://openstax.org/books/university-physics-volume-2/pages/2-introduction' },
-    { title: 'OpenStax Biology 2e, ch. 6 — Metabolism', url: 'https://openstax.org/books/biology-2e/pages/6-introduction' },
+    { title: 'Chemistry 2e, section 12.5: Collision Theory', by: 'OpenStax', url: 'https://openstax.org/books/chemistry-2e/pages/12-5-collision-theory' },
+    { title: 'Chemistry 2e, section 12.7: Catalysis', by: 'OpenStax', url: 'https://openstax.org/books/chemistry-2e/pages/12-7-catalysis' },
+    { title: 'Structured Perovskite-Based Catalysts and Their Application as Three-Way Catalytic Converters—A Review', by: 'S. Keav et al.', year: 2014, url: 'https://doi.org/10.3390/catal4030226' },
+    { title: 'University Physics Volume 2, section 2.4: Distribution of Molecular Speeds', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-2/pages/2-4-distribution-of-molecular-speeds' },
+    { title: 'Biology 2e, section 6.5: Enzymes', by: 'OpenStax', url: 'https://openstax.org/books/biology-2e/pages/6-5-enzymes' },
   ],
 };

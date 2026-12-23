@@ -19,7 +19,7 @@ export default {
     {
       title: 'How a canyon gets deep, and how it gets wide',
       body: [
-        '<p>About six million years ago the Colorado River began to cut through a high plain in what is now Arizona. The land there lies some two kilometres above the sea, so the river had a long way to fall. It wore away about a quarter of a millimetre of rock a year. Today the Grand Canyon is about 1.5 kilometres deep.</p>',
+        '<p>About six million years ago the Colorado River began to cut through a high plain in what is now Arizona. The land there lies some two kilometres above the sea, so the river had a long way to fall. On average it wore away about a quarter of a millimetre of rock a year. Today the Grand Canyon is about 1.5 kilometres deep.</p>',
         '<p>The river alone would have made a slit. Rain, frost and side streams attack the walls, rocks fall down, and the river carries the rubble off. This makes the canyon many times wider than the river.</p>',
         '<p>The walls look like giant stairs because the rock lies in <span class="term" data-def="Sheets of rock that settled one on top of the other, the oldest at the bottom.">layers</span>. Hard limestone and sandstone stand up as cliffs. Soft shale, which was once mud, crumbles into gentle slopes.</p>',
       ].join(''),
@@ -43,7 +43,7 @@ export default {
       title: 'How we found out', deeper: true,
       body: [
         '<p>James Thomson described the corkscrew flow in river bends in 1876 and showed it in a model channel. Albert Einstein came to the same idea in 1926, starting from tea leaves in a cup. In 1984 Alan Howard and Thomas Knutson put a very short rule into a computer: the bank moves with the bend here and the bends upstream. Out came maps that look like real rivers, with loops and cut-offs. The lab uses their rule.</p>',
-        '<p>The age of the Grand Canyon has been argued over since the first geologists rafted through it in 1869. Minerals such as apatite keep a record of when rock cooled, and rock cools as the land above it is taken away. These clocks suggest that some parts of the canyon are tens of millions of years old, and that the river joined them into one canyon 5 to 6 million years ago.</p>',
+        '<p>The age of the Grand Canyon has been argued over since the first geologists rafted through it in 1869. Minerals such as apatite keep a record of when rock cooled, and rock cools as the land above it is taken away. These clocks suggest that some parts of the canyon are tens of millions of years old, and that the river joined them into one canyon 5 to 6 million years ago. Old gravel beside the river has been dated too. For the last million years or so the river has cut only 0.10 to 0.16 millimetres a year. At that speed, six million years give one kilometre at most, not 1.5. So the river was faster at first, or part of the depth is older.</p>',
       ].join(''),
     },
     {
@@ -104,6 +104,7 @@ export default {
   ],
   sources: [
     { title: 'Formation of the Grand Canyon 5 to 6 million years ago through integration of older palaeocanyons', by: 'K. E. Karlstrom et al.', year: 2014, url: 'https://par.nsf.gov/biblio/10077963-formation-grand-canyon-million-years-ago-through-integration-older-palaeocanyons' },
+    { title: 'Steady incision of Grand Canyon at the million year timeframe: A case for mantle-driven differential uplift', by: 'R. S. Crow et al.', year: 2014, url: 'https://pubs.usgs.gov/publication/70155928' },
     { title: 'Sediment and rock strength controls on river incision into bedrock', by: 'L. S. Sklar, W. E. Dietrich', year: 2001, url: 'https://doi.org/10.1130/0091-7613(2001)029<1087:SARSCO>2.0.CO;2' },
     { title: 'Sufficient Conditions for River Meandering: A Simulation Approach', by: 'A. D. Howard, T. R. Knutson', year: 1984, url: 'https://doi.org/10.1029/WR020i011p01659' },
     { title: 'Theoretical Morphodynamics: River Meandering', by: 'G. Seminara et al.', year: 2023, url: 'https://doi.org/10.36253/979-12-215-0303-6' },

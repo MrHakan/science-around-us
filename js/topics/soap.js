@@ -34,7 +34,7 @@ export default {
     {
       title: 'Go-betweens everywhere',
       body: [
-        '<p>Mayonnaise is mostly oil, in tiny drops, in a little vinegar or lemon juice. What holds it together is lecithin from the egg yolk. It has a water end and a fat end, as soap has. Milk works in a similar way: proteins and lecithin-like molecules wrap its drops of fat.</p>',
+        '<p>Mayonnaise is mostly oil, in tiny drops, in a little vinegar or lemon juice. What holds it together are proteins and lecithin from the egg yolk. Like soap, they have parts that like water and parts that like fat. Milk works in a similar way: proteins and lecithin-like molecules wrap its drops of fat.</p>',
         '<p>Your body uses the trick too. Your liver makes bile, which breaks up fat from food into tiny drops, so that you can digest it. And every cell of your body is wrapped in a double layer of two-ended molecules.</p>',
         '<p>Flu and corona viruses carry such a wrapping as well, and that is their weak spot. Soap molecules squeeze into it. With enough of them it can tear. Viruses without a wrapping, such as norovirus, are not harmed by soap. They are only washed away.</p>',
       ].join(''),
@@ -65,7 +65,7 @@ export default {
   ],
   everyday: [
     'A drop of washing-up liquid in a greasy pan drives the fat aside: soap covers the surface and pulls it apart.',
-    'Mayonnaise holds together because of lecithin from egg yolk, a natural go-between.',
+    'Mayonnaise holds together because of proteins and lecithin from egg yolk, natural go-betweens.',
     'Shampoo takes the oil out of your hair, and conditioner puts a thin film back.',
     'Wet, dirty clothes come clean in soapy water because it creeps between the fibres.',
     'Hand sanitizer works differently: its alcohol attacks many germs, but it does not remove grease or dirt.',
@@ -114,7 +114,7 @@ export default {
         'Beating has turned the oil into a solid',
       ],
       answer: 0,
-      why: 'Lecithin from the yolk wraps every drop of oil. Its water ends point outwards, so the drops cannot join up. It does the same job as soap.',
+      why: 'Proteins and lecithin from the yolk wrap every drop of oil. Their water-loving parts point outwards, so the drops cannot join up. They do the same job as soap.',
     },
     {
       q: 'Norovirus has no fatty envelope. Does washing your hands with soap still help?',

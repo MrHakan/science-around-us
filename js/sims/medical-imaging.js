@@ -55,7 +55,7 @@ export default {
     spin: { title: 'Hydrogen nuclei', text: 'Each is a tiny magnet. Your body is full of them, mostly in water and fat.' },
     brainNote: { title: 'A real brain, cut open', text: 'Its greys are computed from the two waiting times.' },
     probe: { title: 'Probe', text: 'It clicks thousands of times a second and listens for the echoes in between.' },
-    baby: { title: 'Child at 20 weeks', text: 'About as long as a banana. It floats in water, which lets sound pass easily.' },
+    baby: { title: 'Child at 12 weeks', text: 'About as long as your thumb. It floats in water, which lets sound pass easily.' },
   },
   anchors: ['shadowSpot', 'plate', 'ray', 'ghost', 'sum', 'together', 'fluidSpot', 'magnetSpot', 'skullEcho', 'image', 'gelSpot'],
   chart: { height: 150, label: 'Absorption against energy, the scan data, the radio signal, or the echo' },
@@ -162,7 +162,7 @@ function xray(s) {
       if (wanted !== p.part || (!maps && shown[p.part]?.ready)) this.start(); if (shot < 1) { shot = Math.min(1, shot + dt * 0.45); expose(); } T += dt;
       R.forEach((o, i) => { o.u += dt * 0.85; if (o.u > o.end) { if (!o.ok && maps) { const h = H.find((x) => x.k <= 0); if (h) { h.k = 1; pos(o, o.end, h.at); } } o.u = rand() * 0.12; aim(o); } pos(o, o.u, v); ray.at(i, v.x, v.y, v.z, 1); }); ray.done();
       for (let i = 0; i < 26; i++) { const o = R[i], f = o.end; pos(o, 0.02, v); pos(o, f, end); const l = v.distanceTo(end); line.turn(i, (v.x + end.x) / 2, (v.y + end.y) / 2, (v.z + end.z) / 2, [1, l, 1], q.setFromUnitVectors(up, end.clone().sub(v).divideScalar(l))); } line.done(); H.forEach((o, i) => { if (o.k > 0) { o.k -= dt * 1.6; hit.at(i, o.at.x, o.at.y, o.at.z, o.k); } else hit.hide(i); }); hit.done();
-      if ((clock += dt) < 0.2) return; clock = 0; const a = mu(TISSUE, p.kev), b = mu(BONE, p.kev) * 0.62, cm = p.part === 'chest' ? 20 : p.part === 'knee' ? 11 : 2, dose = p.part === 'chest' ? '0.02 mSv, like three days of natural radiation' : '0.001 mSv, like a few hours of natural radiation'; s.read('a', `${BODY[p.part].name}, rays of ${fmt(p.kev)} keV`); s.read('b', `Through ${cm} cm of flesh come ${fmt(Math.exp(-a * cm) * 100, Math.exp(-a * cm) < 0.1 ? 1 : 0)} of 100 rays. With 2 cm of bone in the way: ${fmt(Math.exp(-a * Math.max(0, cm - 2) - b * 2) * 100, 1)}`); s.read('c', `Bone takes out ${fmt(b / a, 1)} times more than flesh`); s.read('d', p.dose < 200 ? 'Few rays: a grainy picture' : p.kev > 110 ? 'Little contrast: even bone lets most rays through' : p.kev < 32 ? 'Strong contrast, but most rays stay in the body' : `A usual picture gives ${dose}`);
+      if ((clock += dt) < 0.2) return; clock = 0; const a = mu(TISSUE, p.kev), b = mu(BONE, p.kev) * 0.62, cm = p.part === 'chest' ? 20 : p.part === 'knee' ? 11 : 2, dose = p.part === 'chest' ? '0.014 mSv, like two days of natural radiation' : '0.001 mSv, like a few hours of natural radiation'; s.read('a', `${BODY[p.part].name}, rays of ${fmt(p.kev)} keV`); s.read('b', `Through ${cm} cm of flesh come ${fmt(Math.exp(-a * cm) * 100, Math.exp(-a * cm) < 0.1 ? 1 : 0)} of 100 rays. With 2 cm of bone in the way: ${fmt(Math.exp(-a * Math.max(0, cm - 2) - b * 2) * 100, 1)}`); s.read('c', `Bone takes out ${fmt(b / a, 1)} times more than flesh`); s.read('d', p.dose < 200 ? 'Few rays: a grainy picture' : p.kev > 110 ? 'Little contrast: even bone lets most rays through' : p.kev < 32 ? 'Strong contrast, but most rays stay in the body' : `A usual picture gives ${dose}`);
     },
   };
 }

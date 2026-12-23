@@ -101,7 +101,7 @@ function strider(s) {
       bug.position.y = y0; bug.rotation.z = sunk ? 0.12 * Math.sin(y0 * 2) : 0;
       up.forEach(([q, x, z]) => { q.set([x, y0 + 0.12, z], [x, y0 + 0.12 + 0.55 * clamp(F / 1.5, 0.45, 1.5), z]); q.visible = !sunk; }); down.set([-0.35, y0 + 0.5, 0.05], [-0.35, y0 + 0.5 - 0.95 * clamp(F / 1.5, 0.5, 1.4), 0.05]); down.visible = !sunk;
       if ((clock += dt) < 0.1) return; clock = 0; const g = 0.01 * k ** 3; tag.set(`${fmt(k, k % 1 ? 1 : 0)} cm long, ${g < 1 ? `${fmt(g * 1000)} mg` : `${fmt(g, 1)} g`}`);
-      s.read('a', sunk ? 'It has broken through and sinks' : 'It stands on the water'); s.read('b', `Weight ${fmt(F, 1)} mN, the surface can carry ${fmt(M, 1)} mN`); s.read('c', `Surface tension ${p.soap ? 30 : 72} mN per metre`); s.read('d', p.soap ? 'Soap wets the feet, so they slip through' : F < M ? `It could carry ${M / F > 2 ? `${fmt(M / F)} insects like itself` : 'hardly more'}` : 'Too heavy for its feet');
+      s.read('a', sunk ? 'It has broken through and sinks' : 'It stands on the water'); s.read('b', `Weight ${fmt(F, 1)} mN, the surface can carry ${fmt(M, 1)} mN`); s.read('c', `Surface tension ${p.soap ? 37 : 72} mN per metre`); s.read('d', p.soap ? 'Soap wets the feet, so they slip through' : F < M ? `It could carry ${M / F > 2 ? `${fmt(M / F)} insects like itself` : 'hardly more'}` : 'Too heavy for its feet');
     },
     chart(ctx, w, h, c) {
       const a = [], b = []; for (let k = 1; k <= 12; k += 0.25) { a.push([k, Math.min(60, 0.0981 * k ** 3)]); b.push([k, p.soap ? 0 : 4.61 * k]); }

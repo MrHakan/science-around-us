@@ -62,7 +62,7 @@ export default {
   readouts: { a: 'Now', b: 'Blue light left', c: 'Red light left', d: 'Waves per second' },
   notes: {
     sun: { title: 'Sunlight', text: 'It looks white, but it holds every colour at once. Here five of them fly as coloured balls.' },
-    molecule: { title: 'A molecule of air', text: 'Far smaller than a light wave. It throws blue light sideways about four times as often as red.' },
+    molecule: { title: 'A molecule of air', text: 'Far smaller than a light wave. It throws blue light sideways four to six times as often as red.' },
     blueBeam: { title: 'Light that lasts', text: 'The width of each shaft shows how much of that colour is left at this depth.' },
     waves: { title: 'One wavelength', text: 'From crest to crest. It decides whether we call it radio, green light or an X-ray.' },
   },

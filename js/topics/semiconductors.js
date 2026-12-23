@@ -28,20 +28,20 @@ export default {
       body: [
         '<p>Things get useful where the two kinds touch. At the border, free electrons and holes meet and cancel. What remains is a thin zone with a built-in push. It drives electrons to one side and holes to the other. A part with one such border is called a <span class="term" data-def="An electric part that lets current through in one direction and blocks it in the other.">diode</span>.</p>',
         '<p>Connect a battery one way round, and it overcomes the push: current flows. Turn the battery, and it adds to the push: nothing flows. Chargers use this to turn the back-and-forth current from the wall into the steady current that a phone needs.</p>',
-        '<p>In a solar cell, light tears electrons free near the border. The built-in push sorts them: electrons to the front, holes to the back. If you join the two sides by a wire, the electrons run back through it. That is the current from the panel. One cell gives only about half a volt, so a panel links sixty or more in a row.</p>',
+        '<p>In a solar cell, light tears electrons free near the border. The two layers sort them. The front layer lets electrons through but hardly any holes, and the back layer does the opposite. So electrons gather at the front and holes at the back. If you join the two sides by a wire, the electrons run back through it. That is the current from the panel. One cell gives only about half a volt, so a panel links sixty or more in a row.</p>',
       ].join(''),
     },
     {
-      title: 'Light without heat',
+      title: 'Light without a hot wire',
       body: [
         '<p>An <span class="term" data-def="Light-emitting diode: a diode made of a crystal in which electrons give off light when they drop into holes.">LED</span> is a solar cell run backwards. A battery pushes electrons and holes towards the border. When an electron drops into a hole, it loses energy, and this energy leaves as light. The crystal decides how much energy that is, and so it decides the colour.</p>',
-        '<p>An old bulb heats a wire until it glows. That works, but nearly everything it sends out is heat. An LED skips the heat, so it needs about one eighth of the power for the same light. Silicon itself is bad at making light. LEDs use other crystals, such as gallium nitride for blue.</p>',
+        '<p>An old bulb heats a wire until it glows. That works, but nearly everything it sends out is heat. An LED needs no hot wire. It gets warm as well, but it wastes far less, so it needs about one eighth of the power for the same light. Silicon itself is bad at making light. LEDs use other crystals, such as gallium nitride for blue.</p>',
       ].join(''),
     },
     {
       title: 'Switches that switch switches',
       body: [
-        '<p>A <span class="term" data-def="A tiny electric switch without moving parts. A voltage at one contact decides whether current flows between two others.">transistor</span> is a piece of silicon with three contacts. A voltage on the middle one, the gate, opens or closes the way between the other two. There is nothing to move and nothing to wear out, so it can switch billions of times a second.</p>',
+        '<p>A <span class="term" data-def="A tiny electric switch without moving parts. A voltage at one contact decides whether current flows between two others.">transistor</span> is a piece of silicon with three contacts. A voltage on the middle one, the gate, opens or closes the way between the other two. Nothing in it has to move, so it can switch billions of times a second, and it wears out only very slowly.</p>',
         '<p>The way out of one transistor can feed the gate of the next. This lets switches control switches. A few of them can answer a question such as “are both inputs on?”. A few dozen can add. If on means 1 and off means 0, everything a computer does comes down to such steps, done very many times and very fast.</p>',
         '<p>All the transistors of a chip are made at once. Light prints the pattern through a mask, layer after layer, like a photograph. That is why ten billion of them can cost less than a pair of shoes.</p>',
       ].join(''),
@@ -49,7 +49,7 @@ export default {
     {
       title: 'How we found out', deeper: true,
       body: [
-        '<p>In 1874 Ferdinand Braun noticed that some crystals let current through in one direction only. Nobody could explain it until quantum physics described electrons in crystals, around 1930. In 1940 Russell Ohl at Bell Labs shone a light on a cracked piece of silicon and measured a surprising voltage. The crack happened to separate two kinds of silicon: he had found the border.</p>',
+        '<p>In 1874 Ferdinand Braun noticed that some crystals let current through in one direction only. Nobody could explain it for more than sixty years. Quantum physics described electrons in crystals around 1930, and in 1938 Boris Davydov, Nevill Mott and Walter Schottky each explained the one-way effect. In 1940 Russell Ohl at Bell Labs shone a light on a cracked piece of silicon and measured a surprising voltage. The crack happened to separate two kinds of silicon: he had found the border.</p>',
         '<p>At the same company, John Bardeen and Walter Brattain built the first transistor in December 1947, in a group led by William Shockley. The first practical solar cell followed in 1954 and turned 6 % of the sunlight into electricity. In 1958 Jack Kilby put several parts on one piece of crystal, the first integrated circuit.</p>',
         '<p>Red LEDs came in 1962. Blue took thirty years longer, because good crystals of gallium nitride were so hard to grow. Isamu Akasaki, Hiroshi Amano and Shuji Nakamura managed it, and received the Nobel Prize in 2014.</p>',
       ].join(''),
@@ -57,7 +57,7 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>In “Solar cell” the slice is drawn thousands of times too thick, and the upper layer even more so: really it is less than a thousandth of a millimetre thin. The lab shows one electron for about a billion billion real ones. In the lab each one finds its way. In a real cell a few in a hundred are lost, and glass and metal send some light back. Current and voltage are calculated for a cell of 16 by 16 centimetres that turns 22 % of full sunlight into electricity.</p>',
+        '<p>In “Solar cell” the slice is drawn several hundred times too thick, and the upper layer more than ten thousand times: really it is less than a thousandth of a millimetre thin. The lab shows one electron for about a billion billion real ones. In the lab each one finds its way. In a real cell a few in a hundred are lost, and glass and metal send some light back. Current and voltage are calculated for a cell of 16 by 16 centimetres that turns about 21 % of full sunlight into electricity.</p>',
         '<p>“Inside an LED” shows height as energy, not as a place. Real LEDs have very thin extra layers in the middle that trap electrons and holes together. The numbers in “Two lamps” are typical values. Very good LEDs need only half as much.</p>',
         '<p>“One switch” is a simple flat transistor. In the newest chips the gate wraps around thin fins or sheets of silicon. The “Adding machine” follows a real circuit of 28 transistors per column, but slowed down more than ten billion times.</p>',
       ].join(''),
@@ -79,7 +79,7 @@ export default {
     meaning: 'The energy E of one packet of light depends on its wavelength λ (h and c are constants). In electronvolts it is about 1,240 divided by the wavelength in nanometres. Silicon needs at least 1.12 electronvolts to free an electron, so light longer than about 1,100 nanometres passes through.',
   },
   tryThis: [
-    'In “Solar cell”, change the “Kind of light” to “Heat rays”. The rays go straight through the slice and the lamp goes out.',
+    'In “Solar cell”, change the “Kind of light” to “Long heat rays”. The rays go straight through the slice and the lamp goes out.',
     'Pull “Strength of the light” down to 50 %. The current halves, but the voltage hardly changes.',
     'Choose “Silicon crystal” and compare “Phosphorus” with “Boron”. One leaves an electron over, the other an empty place that wanders.',
     'Choose “Inside an LED” and switch the “Battery” to “Wrong way round”. The step between the two sides grows, and the light goes out.',

@@ -10,8 +10,8 @@ const PLANETS = [
   ['Jupiter', 5.203, 11.86, 34.4, 1.3, 100.5, 0.2, '#d9b38c'], ['Saturn', 9.537, 29.45, 49.9, 2.5, 113.7, 0.16, '#e2cf9a'], ['Uranus', 19.19, 84.0, 313.2, 0.8, 74.0, 0.12, '#9fd8dc'], ['Neptune', 30.07, 164.8, 304.9, 1.8, 131.8, 0.12, '#5f86e0'],
 ];
 const far = (r) => 0.8 * Math.sqrt(r); // squeezed distance
-// name, pull in m/s², then the side that faces us: longitude in the middle, and how far the globe is tipped back (degrees)
-const WORLDS = [['Moon', 1.62, 0, 0], ['Mars', 3.71, -72, 40], ['Earth', 9.81, 15, 38], ['Jupiter', 24.8, -60, 8]], BALL = 0.94;
+// name, pull in m/s² (what a scale feels at the equator: on Jupiter the fast spin takes 2 off), then the side that faces us: longitude in the middle, and how far the globe is tipped back (degrees)
+const WORLDS = [['Moon', 1.62, 0, 0], ['Mars', 3.71, -72, 40], ['Earth', 9.81, 15, 38], ['Jupiter', 23.1, -60, 8]], BALL = 0.94;
 const M = 0.75, BODY = 70, START = 26.97; // scene units per metre; a person of 70 kg; years since 2000
 
 /** Soft round puffs of light: .put(i, x, y, z, size, r, g, b, alpha), then .done(). */
@@ -64,7 +64,7 @@ export default {
     middle: { title: 'The young Sun', text: 'Nearly all of the cloud falls to the middle and becomes the Sun: more than 99 percent.' },
     grains: { title: 'Dust and gas', text: 'Orange grains go round one way, blue ones the other way.' },
     martian: { title: 'Mars', text: 'The pull is 38 percent of Earth’s. You keep your muscles, but everything about you is lighter.' },
-    giant: { title: 'Jupiter', text: 'It has no solid ground. Imagine a floor at the top of its clouds.' },
+    giant: { title: 'Jupiter', text: 'It has no solid ground. Imagine a floor at the top of its clouds, on the equator.' },
   },
   anchors: ['star', 'comet', 'jupiter', 'grown', 'against', 'moonman', 'earthman'],
   chart: { height: 116, label: 'The planets from the side, the share of grains going the same way, or height against time for four jumps' },

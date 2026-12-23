@@ -35,7 +35,7 @@ export default {
       body: [
         '<p>Two thirds of the fresh water on Earth is frozen in glaciers. Nearly all of this ice lies on Antarctica and Greenland. If all of it melted, the sea would rise by about 66 metres. That would take thousands of years.</p>',
         '<p>Floating ice is different. It already pushes aside as much water as it will turn into when it melts, so it does not raise the sea.</p>',
-        '<p>Today the sea rises by about four millimetres a year. Part of that is melted ice. The rest is sea water that takes up more room because it gets warmer.</p>',
+        '<p>Between 2012 and 2025 the sea rose by four to five millimetres a year. Part of that is melted ice. The rest is sea water that takes up more room because it gets warmer.</p>',
       ].join(''),
     },
     {
@@ -105,8 +105,8 @@ export default {
   sources: [
     { title: 'The creep of polycrystalline ice', by: 'J. W. Glen', year: 1955, url: 'https://doi.org/10.1098/rspa.1955.0066' },
     { title: 'Creep enhancement and sliding in a temperate, hard-bedded alpine glacier', by: 'J.-P. Roldán-Blasco et al.', year: 2025, url: 'https://doi.org/10.5194/tc-19-267-2025' },
-    { title: 'Numerical modeling of the development of U-shaped valleys by glacial erosion', by: 'J. M. Harbor', year: 1992, url: 'https://doi.org/10.1130/0016-7606(1992)104<1364:NMOTDO>2.3.CO;2' },
-    { title: 'A consensus estimate for the ice thickness distribution of all glaciers on Earth', by: 'D. Farinotti et al.', year: 2019, url: 'https://doi.org/10.1038/s41561-019-0300-3' },
+    { title: 'Ocean, Cryosphere and Sea Level Change', by: 'B. Fox-Kemper et al. (IPCC)', year: 2023, url: 'https://doi.org/10.1017/9781009157896.011' },
+    { title: 'State of the Global Climate 2025', by: 'World Meteorological Organization', year: 2026, url: 'https://wmo.int/publication-series/state-of-global-climate/state-of-global-climate-2025' },
     { title: 'Ice, Snow, and Glaciers and the Water Cycle', by: 'US Geological Survey', url: 'https://www.usgs.gov/special-topics/water-science-school/science/ice-snow-and-glaciers-and-water-cycle' },
   ],
 };

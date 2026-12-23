@@ -21,14 +21,14 @@ export default {
       body: [
         '<p>Fly from London to Tokyo in summer and the local clocks jump eight hours forward. Your own clock does not. For a few days it still says night when Tokyo says morning, and that mismatch is <span class="term" data-def="The tired, out-of-step feeling after a long flight, while your body clock still runs on the time of the place you left.">jet lag</span>.</p>',
         '<p>The clock can move, but slowly: about an hour a day, sometimes a little more. Going east you have to pull it earlier, and that is the harder direction, partly because the clock runs slightly longer than a day anyway. Going west you let it run late, which it does willingly, and about an hour and a half a day is normal.</p>',
-        '<p>So eight hours east can take a week, while the same journey west takes four or five days. Daylight at the right hour is the strongest help: morning light after flying east, late afternoon and evening light after flying west.</p>',
+        '<p>So eight hours east can take a week, while the same journey west takes five or six days. Daylight at the right hour is the strongest help. After eight hours east that means light from about midday on for the first days, and a little earlier each day after that. Early morning light would at first push the clock the wrong way. After flying west it is late afternoon and evening light that helps.</p>',
       ].join(''),
     },
     {
       title: 'Two things decide when you sleep',
       body: [
         '<p>The clock is only half the story. The other half is <span class="term" data-def="The urge to sleep, which grows the longer you have been awake and fades while you sleep.">sleep pressure</span>. While you are awake, a substance called adenosine collects in your brain and lands on docking sites on nerve cells. Cells that are holding adenosine fire more slowly. Enough of them, and you feel heavy.</p>',
-        '<p>Sleep clears it away. That is why you wake fresh even though nothing was repaired in your muscles overnight.</p>',
+        '<p>Sleep clears it away. That is a large part of why you wake fresh.</p>',
         '<p>Caffeine fits those same docking sites. It does not switch them on, it only takes the place. The adenosine is still there, and so is the tiredness, but fewer cells hear about it. Half the caffeine from a cup is still in you about five hours later, which is why an afternoon cup can still be working at bedtime.</p>',
       ].join(''),
     },
@@ -44,15 +44,15 @@ export default {
       body: [
         '<p>In 1729 the French astronomer Jean-Jacques d’Ortous de Mairan kept a sensitive plant in a dark cupboard. Its leaves went on opening and closing by day and night. The rhythm came from inside.</p>',
         '<p>In 1962 Michel Siffre spent two months alone in a cave with no clock and no daylight. He lost count of the days, and his own rhythm drifted. Later experiments found that his dim lamp had been shifting his clock, which made early estimates of the human period too long. Careful work in controlled light, published by Charles Czeisler and colleagues in 1999, settled it at 24.18 hours on average, in young and old alike.</p>',
-        '<p>In the 1990s Alexander Borbély’s two-process model showed that sleep timing follows from pressure and clock together. Work on fruit fly clock genes by Jeffrey Hall, Michael Rosbash and Michael Young won the Nobel Prize in 2017.</p>',
+        '<p>In 1982 Alexander Borbély’s two-process model showed that sleep timing follows from pressure and clock together. Work on fruit fly clock genes by Jeffrey Hall, Michael Rosbash and Michael Young won the Nobel Prize in 2017.</p>',
       ].join(''),
     },
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>In “Jet lag” the clock moves at a fixed rate: an hour a day earlier, an hour and a half a day later, and less when you stay indoors. Real clocks move unevenly, and light at the wrong hour can push you the wrong way. After a shift of more than about ten hours some people swing round the other way instead. Meals, exercise and sleeping late all play a part as well.</p>',
-        '<p>In “A whole day awake” the tube stands for adenosine in one brain. The rise and fall follow the two-process model with the usual constants, and bedtime comes when the line is crossed. Real sleep needs differ from person to person, and a short night cannot be stored up in advance.</p>',
-        '<p>“Where coffee acts” shows eighteen docking sites on one cell. In life there are many millions on many kinds of cell, and how strongly caffeine works depends on your genes, your age and how used to it you are. The time shown is modelled, not measured on anyone.</p>',
+        '<p>The globe always shows London, Tokyo and Los Angeles, whatever number of time zones you set. In “Jet lag” the clock moves at a fixed rate: an hour a day earlier, an hour and a half a day later, and less when you stay indoors. Real clocks move unevenly, and light at the wrong hour can push you the wrong way. After a shift of more than about ten hours some people swing round the other way instead. Meals, exercise and sleeping late all play a part as well.</p>',
+        '<p>In “A whole day awake” the tube stands for adenosine in one brain. The rise and fall follow the two-process model with the usual constants, and bedtime comes when the line is crossed. Real sleep needs differ from person to person.</p>',
+        '<p>“Where coffee acts” shows eighteen docking sites on one cell. In life there are many millions on many kinds of cell, and how strongly caffeine works depends on your genes, your age and how used to it you are. The time shown is modelled, not measured on anyone. In one study, twice this dose three hours before bed put sleep off by about twenty minutes.</p>',
       ].join(''),
     },
   ],
@@ -72,7 +72,7 @@ export default {
   },
   tryThis: [
     'Press “Fly east” and watch the lower dial. The city clock jumps; your body clock keeps the time you left.',
-    'Press “A week there” and count the days on the graph until the two dials agree again.',
+    'Press “A week there”, then “One more day”, and count the days on the graph until the two dials agree again.',
     'Switch “Daylight at the helpful hour” off, press “Start again”, then fly east and wait a week. Indoors the clock hardly moves.',
     'Fly west with the same number of zones. The gap closes about half as fast again.',
     'Choose “A whole day awake” and drag “Time of day” from morning to midnight. The tube fills, slowly at first and then more slowly still.',
@@ -82,7 +82,7 @@ export default {
     question: 'Eight time zones east, or eight west. Which trip leaves you out of step for longer?',
     options: ['East, by about three days', 'West, because you lose a night', 'Both the same: eight hours is eight hours'],
     answer: 0,
-    check: 'In “Jet lag” press “Fly east” and then “A week there”, then “Start again”, “Fly west” and “A week there”. Compare the days on the graph.',
+    check: 'In “Jet lag” press “Fly east”, “A week there” and “One more day”, then “Start again”, “Fly west” and “A week there”. Compare the days on the graph.',
     explain: 'Going east your clock has to be pulled earlier, which it manages at about an hour a day. Going west it may run late, which it does at about an hour and a half.',
   },
   quiz: [

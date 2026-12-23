@@ -26,21 +26,21 @@ export default {
     {
       title: 'Useful resonance',
       body: [
-        '<p>Musical instruments live on it. A string alone is hardly audible. The wooden body and the air inside swing along with it and pass the sound to the room. In a flute, the air column picks out one note from the hiss at its mouthpiece.</p>',
+        '<p>Musical instruments live on it. A string alone is hardly audible. The wooden body and the air inside swing along with it and pass the sound to the room. In a flute, the air in the tube swings and steers the player’s breath in and out of the mouth hole. So every puff comes at the right moment and keeps the note going.</p>',
         '<p>A radio does the same with electric oscillations. Hundreds of stations shake its antenna at once. A circuit inside swings along with only one of them. In your inner ear, different places answer to different pitches, and so you can tell high from low.</p>',
       ].join(''),
     },
     {
       title: 'When it gets dangerous',
       body: [
-        '<p>In 1831, 74 soldiers marched in step across a hanging bridge at Broughton in England. It began to bounce, a bolt gave way, and the bridge collapsed. British soldiers have broken step on bridges ever since.</p>',
+        '<p>In 1831 a troop of 60 to 74 soldiers (reports differ) marched in step across a hanging bridge at Broughton in England. It began to bounce, a bolt gave way, and the bridge collapsed. British soldiers have broken step on bridges ever since.</p>',
         '<p>Engineers have two ways out. They can choose a natural frequency that nobody will hit. Or they can add <span class="term" data-def="Anything that takes energy out of a swing, for example friction or thick oil.">damping</span>: something that swallows the energy, such as rubber, oil or a heavy ball on ropes. Cars have shock absorbers for this reason.</p>',
       ].join(''),
     },
     {
       title: 'How we found out', deeper: true,
       body: [
-        '<p>Around 1600, Galileo noticed that a hanging lamp takes about the same time for a wide swing as for a narrow one. In 1638 he also described how small breaths, well timed, can set a heavy pendulum swinging, and how one string can make another one sound.</p>',
+        '<p>Around 1602 Galileo found that a pendulum takes about the same time for a wide swing as for a narrow one. A swinging lamp in the cathedral of Pisa is said to have given him the idea as a student. In 1638 he also described how small breaths, well timed, can set a heavy pendulum swinging, and how one string can make another one sound.</p>',
         '<p>In the 1860s Hermann von Helmholtz built hollow brass and glass balls that each answer to one note only. Held to the ear, they let him pick out the single tones hidden in a voice or a violin.</p>',
       ].join(''),
     },
@@ -127,6 +127,7 @@ export default {
   sources: [
     { title: 'College Physics 2e, section 16.8 — Forced Oscillations and Resonance', url: 'https://openstax.org/books/college-physics-2e/pages/16-8-forced-oscillations-and-resonance' },
     { title: 'University Physics Volume 1, section 15.6 — Forced Oscillations', url: 'https://openstax.org/books/university-physics-volume-1/pages/15-6-forced-oscillations' },
+    { title: 'Vibration serviceability of footbridges under human-induced excitation: a literature review', by: 'S. Živanović, A. Pavic, P. Reynolds', year: 2005, url: 'https://doi.org/10.1016/j.jsv.2004.01.019' },
     { title: 'Adaptive resonance and pumping a swing (Glendinning, 2020)', url: 'https://doi.org/10.1088/1361-6404/ab6a63' },
   ],
 };

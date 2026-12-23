@@ -228,9 +228,9 @@ function water(s) {
       W.forEach((w, i) => { if (w.g) { w.t += dt * 0.7; const x0 = w.x * 0.45, x1 = w.g.k * (1.05 + (i % 5) * 0.12), u = w.t; const xx = u < 0.4 ? lerp(x0, w.g.k * 0.45, u / 0.4) : lerp(w.g.k * 0.45, x1, (u - 0.4) / 0.6), yy = u < 0.4 ? lerp(w.from, w.g.y, u / 0.4) : w.g.y; wet.at(i, C[0] + xx, yy, 0.12, clamp((1.35 - u) * 3, 0, 1)); if (u > 1.35) { w.g = null; w.y = 0; w.x = rand.range(-0.86, 0.86); } return; }
         w.y += dt * 0.11; const y = C[1] + half - w.y * 2 * half; if (w.y > 1) { w.y = 0; w.x = rand.range(-0.86, 0.86); } const g = G[(i * 7) % 12]; if (g.open > 0.6 && Math.abs(y - g.y) < 0.09 && rand() < 0.75 * share) { w.g = g; w.t = 0; w.from = y; } if (Math.abs(y - C[1]) > half - 0.03) wet.hide(i); else wet.at(i, C[0] + w.x * 0.45, y, w.z); }); wet.done();
       E.forEach(([x, y, z], i) => { const u = (y + t * 0.08) % 1; dye.at(i, C[0] + x * 0.45, C[1] + half - u * 2 * half, z + 0.05); }); dye.done();
-      conc = dyeOut > 0.02 ? (dyeOut * 1.5) / Math.max(0.05, total) : 0.8; jug.level(clamp(total / 3.2, 0.02, 0.97)); shade(conc, jug.liquid.material.color);
+      conc = dyeOut > 0.02 ? (dyeOut * 1.5) / Math.max(0.05, total) : 0.8; jug.level(clamp(total / 3.2, 0.02, 0.97)); shade(conc, jug.liquid.material.color); jug.liquid.material.opacity = clamp(0.45 + 0.3 * conc, 0.5, 0.94); // more dye lets less light through
       if ((clock += dt) < 0.12) return; clock = 0;
-      s.read('a', `${String(Math.floor(hour) % 24).padStart(2, '0')}:00, ${fmt(sweatOf(p.heat) + 0.9, 1)} litres a day lost as sweat and breath`); s.read('b', `${fmt(share * 100)} % of the water gates open`); s.read('c', `${fmt(flow, 1)} litres a day, ${conc > 1.7 ? 'dark amber' : conc > 0.95 ? 'golden' : conc > 0.4 ? 'pale yellow' : 'nearly clear'}`);
+      s.read('a', `${String(Math.floor(hour) % 24).padStart(2, '0')}:00, ${fmt(sweatOf(p.heat) + 0.9, 1)} litres a day lost as sweat and breath`); s.read('b', `${fmt(share * 100)} % of the water gates open`); s.read('c', `${fmt(flow, 1)} litres a day, ${conc > 1.4 ? 'dark amber' : conc > 0.95 ? 'golden' : conc > 0.4 ? 'pale yellow' : 'nearly clear'}`);
       s.read('d', D > 2.6 ? `${fmt(D, 1)} litres short: headache, dizzy` : D > 0.75 ? `${fmt(D, 1)} litres short: thirsty` : D < -0.4 ? 'More water than you need: it goes out again' : 'In balance');
     },
     chart(ctx, w, h, c) {

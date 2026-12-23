@@ -52,7 +52,7 @@ export default {
       title: 'What the lab leaves out', deeper: true,
       body: [
         '<p>Each dot stands for a great many stars. The dots feel the smooth pull of the whole galaxy but not of each other, so the model cannot make new spiral arms, and the arms it starts with wind up after a few turns. In a real galaxy the arms are kept alive by the gravity of the disc.</p>',
-        '<p>There is no gas and no star birth. When two galaxies meet in the lab, their centres follow a simplified law of friction, tuned so that they merge in a short time. The halo is drawn as a violet glow only to mark its place: real dark matter has no colour at all. The colours of the “Doppler shift” setting are exaggerated hundreds of times.</p>',
+        '<p>The faint gas and the pink knots of star birth are only drawn: they do not press on each other, and no new stars form. When two galaxies meet in the lab, their centres follow a simplified law of friction, tuned so that they merge in a short time. The halo is drawn as a violet glow only to mark its place: real dark matter has no colour at all. The colours of the “Doppler shift” setting are exaggerated hundreds of times.</p>',
       ].join(''),
     },
   ],
@@ -64,7 +64,7 @@ export default {
   ],
   misconception: {
     wrong: 'Dark matter is dark gas, dust or burnt-out stars that telescopes have missed.',
-    right: 'Dust and gas block light or glow in some colour, so we can measure them, and there is far too little. Dark matter does neither. It shows itself only by its pull.',
+    right: 'Dust and gas block light or glow in some colour, so we can measure them, and there is far too little. Burnt-out stars would bend the light of stars behind them and make them flare up. Astronomers have watched millions of stars for this, and it happens far too rarely. Dark matter shows itself only by its pull.',
   },
   relation: {
     formula: '<i>v</i>² = <i>G M</i>(<i>r</i>) / <i>r</i>',
@@ -85,7 +85,7 @@ export default {
     ],
     answer: 1,
     check: 'Press “Start again”, switch “Dark matter” off and watch the outer stars for about ten seconds.',
-    explain: 'The outer stars move at about 235 km/s, but the visible matter could only hold stars of about 150 km/s out there. Without the extra pull they swing outwards and the disc spreads.',
+    explain: 'The outer stars move at about 225 km/s, but the visible matter could only hold stars of about 145 km/s out there. Without the extra pull they swing outwards and the disc spreads.',
   },
   quiz: [
     {
@@ -122,6 +122,7 @@ export default {
   sources: [
     { title: 'Astronomy 2e, section 25.3: The Mass of the Galaxy', by: 'OpenStax', url: 'https://openstax.org/books/astronomy-2e/pages/25-3-the-mass-of-the-galaxy' },
     { title: 'Rotation Curves of Spiral Galaxies', by: 'Y. Sofue, V. Rubin', year: 2001, url: 'https://arxiv.org/abs/astro-ph/0010594' },
+    { title: 'The Circular Velocity Curve of the Milky Way from 5 to 25 kpc', by: 'A.-C. Eilers et al.', year: 2019, url: 'https://arxiv.org/abs/1810.09466' },
     { title: 'Review of Observational Evidence for Dark Matter in the Universe', by: 'K. Freese', year: 2009, url: 'https://arxiv.org/abs/0812.4005' },
     { title: 'Dark Matter', by: 'NASA Science', url: 'https://science.nasa.gov/dark-matter/' },
   ],

@@ -46,14 +46,14 @@ export default {
       title: 'The ions and the log scale', deeper: true,
       body: [
         '<p>Under the <span class="term" data-def="The 1923 definition describing acids as proton (H⁺) donors and bases as proton acceptors.">Brønsted–Lowry</span> definition, a bare proton (H<sup>+</sup>) in water attaches to H<sub>2</sub>O to form a <span class="term" data-def="A water molecule holding an extra proton (H₃O⁺), increased whenever an acid dissolves in water.">hydronium ion</span> (H<sub>3</sub>O<sup>+</sup>), while a base removes a proton from water to leave a <span class="term" data-def="A negatively charged oxygen-hydrogen ion (OH⁻) left behind when water loses a proton.">hydroxide ion</span> (OH<sup>−</sup>).</p>',
-        '<p>Pure water self-ionises via 2 H<sub>2</sub>O ⇌ H<sub>3</sub>O<sup>+</sup> + OH<sup>−</sup>. At 25 °C, <em>K</em><sub>w</sub> = [H<sub>3</sub>O<sup>+</sup>][OH<sup>−</sup>] = 10<sup>−14</sup>, so pure water holds 10<sup>−7</sup> moles per litre of each ion. Because pH = −log<sub>10</sub>[H<sub>3</sub>O<sup>+</sup>], a 0.1 drop multiplies [H<sub>3</sub>O<sup>+</sup>] by 10<sup>0.1</sup> ≈ 1.26 — roughly 30 % more hydrogen ions. Indicators are weak acids whose protonated and deprotonated forms absorb different wavelengths of light.</p>',
+        '<p>Pure water self-ionises via 2 H<sub>2</sub>O ⇌ H<sub>3</sub>O<sup>+</sup> + OH<sup>−</sup>. At 25 °C, <em>K</em><sub>w</sub> = [H<sub>3</sub>O<sup>+</sup>][OH<sup>−</sup>] = 10<sup>−14</sup>, so pure water holds 10<sup>−7</sup> moles per litre of each ion. Because pH = −log<sub>10</sub>[H<sub>3</sub>O<sup>+</sup>], a 0.1 drop multiplies [H<sub>3</sub>O<sup>+</sup>] by 10<sup>0.1</sup> ≈ 1.26 — about a quarter more hydrogen ions. Indicators are weak acids whose protonated and deprotonated forms absorb different wavelengths of light.</p>',
       ].join(''),
     },
     {
       title: 'How we found out', deeper: true,
       body: [
         '<p>Danish chemist Søren Sørensen introduced the pH scale in 1909 at the Carlsberg Laboratory in Copenhagen while working out how acidity controls enzymes during brewing. In 1923, Johannes Brønsted and Thomas Lowry independently defined acids as proton donors and bases as proton acceptors.</p>',
-        '<p>In 1934, Arnold Beckman built the first practical glass-electrode pH meter for a colleague testing lemon juice, replacing slow indicator strips with an electrical voltage directly proportional to pH. Today, open-ocean monitoring stations measure both dissolved CO<sub>2</sub> and pH year after year, directly tracking ocean acidification in real time.</p>',
+        '<p>In 1934, Arnold Beckman built the first practical glass-electrode pH meter for a former classmate who tested lemon juice for California’s fruit growers. Older glass electrodes gave such a weak signal that they had to be large, and they kept breaking. Beckman amplified the signal, a voltage that changes in step with the pH. Today, open-ocean monitoring stations measure both dissolved CO<sub>2</sub> and pH year after year, directly tracking ocean acidification in real time.</p>',
       ].join(''),
     },
     {
@@ -69,7 +69,7 @@ export default {
     'Antacid tablets contain mild bases, such as calcium carbonate, that neutralise excess stomach acid.',
     'Red cabbage juice is a natural indicator: it turns pink in vinegar, purple in water and blue-green in baking soda.',
     'Baking soda reacts with acidic buttermilk or lemon juice to release carbon dioxide bubbles that make pancakes rise.',
-    'Even a 0.1 drop in ocean pH means about 30 percent more hydrogen ions because every unit on the pH scale is a factor of ten.',
+    'Even a 0.1 drop in ocean pH means about a quarter more hydrogen ions because every unit on the pH scale is a factor of ten.',
   ],
   misconception: {
     wrong: 'A solution at pH 3 is only slightly more acidic than one at pH 5, and basic solutions contain no hydrogen ions at all.',
@@ -109,14 +109,14 @@ export default {
       why: 'Antacids contain mild bases such as calcium carbonate. A base takes up hydrogen ions from the acid, so much of the acid is turned into water and a salt, and the pH rises.',
     },
     {
-      q: 'Surface seawater has gone from about pH 8.2 to about pH 8.1. What does that small-looking change mean?',
+      q: 'Surface seawater has gone from about pH 8.2 to less than pH 8.1. What does that small-looking change mean?',
       options: [
-        'About 30 percent more hydrogen ions',
+        'At least a quarter more hydrogen ions',
         'About 1 percent more hydrogen ions',
         'The ocean has turned into an acid',
       ],
       answer: 0,
-      why: 'Each pH step is a factor of ten, so even a 0.1 drop adds about 30 percent more hydrogen ions. Seawater is still above 7, so it is still basic, just less so than before.',
+      why: 'Each pH step is a factor of ten, so even a 0.1 drop adds about a quarter more hydrogen ions. Seawater has gone a little further, to 30 to 40 percent more. It is still above pH 7, so still basic.',
     },
     {
       q: 'Household bleach has a pH of about 12.5. Does it hold any hydrogen ions at all?',
@@ -130,8 +130,10 @@ export default {
     },
   ],
   sources: [
-    { title: 'OpenStax Chemistry 2e, ch. 14 — Acid-Base Equilibria', url: 'https://openstax.org/books/chemistry-2e/pages/14-introduction' },
+    { title: 'Chemistry 2e, section 14.1: Brønsted-Lowry Acids and Bases', by: 'OpenStax', url: 'https://openstax.org/books/chemistry-2e/pages/14-1-bronsted-lowry-acids-and-bases' },
+    { title: 'Chemistry 2e, section 14.2: pH and pOH', by: 'OpenStax', url: 'https://openstax.org/books/chemistry-2e/pages/14-2-ph-and-poh' },
     { title: 'NOAA — What is Ocean Acidification?', url: 'https://oceanservice.noaa.gov/facts/acidification.html' },
-    { title: 'OpenStax Biology 2e, ch. 2 — The Chemical Foundation of Life', url: 'https://openstax.org/books/biology-2e/pages/2-introduction' },
+    { title: 'Biology 2e, section 2.2: Water', by: 'OpenStax', url: 'https://openstax.org/books/biology-2e/pages/2-2-water' },
+    { title: 'Origins: Making Lemonade From Lemons: The Birth of the pH Meter', by: 'L. Oliwenstein', year: 2015, url: 'https://calteches.library.caltech.edu/5040/' },
   ],
 };

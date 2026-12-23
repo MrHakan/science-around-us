@@ -35,7 +35,7 @@ export default {
     {
       title: 'The slipperiest coat in the kitchen',
       body: [
-        '<p>Teflon is a <span class="term" data-def="A very long molecule made of the same small unit repeated thousands of times.">polymer</span>: a long chain of carbon atoms, with two fluorine atoms on every carbon. The fluorines wrap the chain completely. Fluorine holds its electrons more tightly than any other element, and the shifts of charge cancel around the chain. So the surface pulls very weakly on whatever lands on it.</p>',
+        '<p>Teflon is a <span class="term" data-def="A very long molecule made of the same small unit repeated thousands of times.">polymer</span>: a long chain of carbon atoms, with two fluorine atoms on every carbon. The fluorines wrap the chain completely. Fluorine pulls on shared electrons harder than any other element and holds them tightly. The shifts of charge also cancel around the chain. So the surface pulls very weakly on whatever lands on it.</p>',
         '<p>Water on Teflon pulls itself into beads. On bare metal it spreads out. An egg is mostly water and protein, and it does the same: on Teflon it slides, on hot steel it grips and sets.</p>',
       ].join(''),
     },
@@ -51,6 +51,7 @@ export default {
       title: 'What the lab leaves out', deeper: true,
       body: [
         '<p>In “Build a shape” each cloud is a single charge on a ball. The strength of the push between bonds is set to 1, and two more numbers (1.25 with one lone pair, 1.7 between two) were chosen so that ammonia and water come out nearly right. Real clouds follow quantum mechanics; the simple rule works well for small molecules and fails for many compounds of metals.</p>',
+        '<p>In “Two frying pans” the slopes at which the eggs let go are examples. They depend on the pan, the fat and how long the egg was fried.</p>',
         '<p>In “Charged plates” the field is about a thousand times stronger than air can stand. Next to a charged atom dissolved in water, though, the field really is that strong.</p>',
         '<p>In “Drop, close up” each water molecule is a smooth ball, and the pull of the floor is one number, chosen to give the edge angles seen on Teflon (about 110 degrees) and on clean, oxidised metal (well below 90).</p>',
       ].join(''),

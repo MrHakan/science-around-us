@@ -4,7 +4,7 @@ export default {
   field: 'biology',
   simple: [
     'An ecosystem is a web of living things and their surroundings, powered by sunlight and linked by who eats whom.',
-    'Matter like carbon and water cycles round and round, while energy flows one way and loses about 90 percent as heat at each feeding step.',
+    'Matter like carbon and water cycles round and round, while energy flows one way and loses about 90 percent as heat and waste at each feeding step.',
     'That energy loss explains why eagles are far scarcer than plants, and why beef takes far more farmland than beans.',
   ],
   sections: [
@@ -54,7 +54,7 @@ export default {
     'Producing a kilogram of beef takes far more farmland and plant calories than producing a kilogram of beans because energy is lost at each feeding step.',
     'Garden compost bins rely on decomposer fungi and bacteria to recycle fallen leaves back into soil nutrients.',
     'Wolves were brought back to Yellowstone in 1995. Since then, elk eat less in some valleys, and willows have grown back there. Researchers still discuss how much of this is due to the wolves.',
-    'A single oak tree supports thousands of caterpillars, dozens of songbirds, and only a fraction of a hawk’s hunting territory.',
+    'An oak can feed thousands of caterpillars. One pair of small songbirds needs thousands of them to raise a single brood, and a hawk needs many such songbirds.',
   ],
   misconception: {
     wrong: 'Energy cycles through an ecosystem the same way carbon and water do.',
@@ -98,10 +98,10 @@ export default {
       options: [
         'Cows waste food by trampling it',
         'Grass grows more slowly than beans',
-        'Most energy in a cow’s food is lost as heat',
+        'Most energy in a cow’s food never becomes meat',
       ],
       answer: 2,
-      why: 'Only about 10 percent of the energy in the plants a cow eats ends up as new cow. The rest is burned for movement and warmth, so beef needs many more plants.',
+      why: 'Only a few percent of the energy in the plants that cattle eat ends up as beef. The rest is burned for movement and warmth or leaves as dung, so beef needs many more plants.',
     },
     {
       q: 'Sea otters vanish from a stretch of Pacific coast. What tends to happen to the kelp forest there?',
@@ -118,6 +118,7 @@ export default {
     { title: 'OpenStax Biology 2e, ch. 46 — Ecosystems', url: 'https://openstax.org/books/biology-2e/pages/46-introduction' },
     { title: 'OpenStax Biology 2e, ch. 45 — Population and Community Ecology', url: 'https://openstax.org/books/biology-2e/pages/45-introduction' },
     { title: 'Do trophic cascades affect the storage and flux of atmospheric carbon? An analysis of sea otters and kelp forests (Wilmers et al., 2012)', url: 'https://doi.org/10.1890/110176' },
+    { title: 'Energy and protein feed-to-food conversion efficiencies in the US and potential food security gains from dietary changes (Shepon et al., 2016)', url: 'https://doi.org/10.1088/1748-9326/11/10/105002' },
     { title: 'The strength of the Yellowstone trophic cascade after wolf reintroduction (Ripple et al., 2025)', url: 'https://doi.org/10.1016/j.gecco.2025.e03428' },
   ],
 };

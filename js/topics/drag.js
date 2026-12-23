@@ -21,7 +21,7 @@ export default {
       body: [
         '<p>A drop begins to fall. Its weight pulls it down, and it gets faster. With the speed the push of the air grows. At some point both are equal. Then nothing is left to make the drop faster, and nothing slows it down either. It falls on at a steady speed, its <span class="term" data-def="The steady speed of a falling thing once the push of the air has grown as strong as its weight.">terminal velocity</span>.</p>',
         '<p>Balanced forces do not mean standing still. They mean that the speed does not change.</p>',
-        '<p>Small, light things have little weight for their size, so they reach the balance soon and stay slow. Fog droplets sink a few centimetres in a second. Raindrops do 2 to 9 metres in a second. A skydiver does about 55.</p>',
+        '<p>Small, light things have little weight for their size, so they reach the balance soon and stay slow. Fog droplets sink so slowly that they seem to float. Raindrops do 2 to 9 metres in a second. A skydiver does about 55.</p>',
       ].join(''),
     },
     {
@@ -35,14 +35,14 @@ export default {
       title: 'Riding in the wind shadow',
       body: [
         '<p>A cyclist on a flat road works mostly against the air. The first rider of a group sets it in motion. Right behind, in the <span class="term" data-def="The zone of slowed, swirling air right behind something that moves.">slipstream</span>, the next one meets air that is already on its way, and needs far less strength.</p>',
-        '<p>In the middle of a big group, riders feel only a small part of the wind that a single rider would. Migrating birds, racing cars and swimmers use the same trick.</p>',
+        '<p>In the middle of a big group, riders feel only a small part of the wind that a single rider would. Racing cars and swimmers use the same trick. Migrating birds in a V use another one: each flies to the side of the bird ahead, where the air is rising.</p>',
       ].join(''),
     },
     {
       title: 'The maths', deeper: true,
       body: [
         '<p>For most everyday things the push is <i>F</i> = ½<i>ρ</i><i>C</i><sub>d</sub><i>Av</i><sup>2</sup>. Here <i>ρ</i> is the density of the air (1.2 kg/m³), <i>A</i> the area seen from the front, and <i>C</i><sub>d</sub> a number for the shape: about 0.05 for a glider wing, 0.3 for a car, 0.5 for a ball, 0.8 for a round parachute.</p>',
-        '<p>Set <i>F</i> equal to the weight <i>mg</i>, and the terminal velocity is <i>v</i> = √(2<i>mg</i>/<i>ρC</i><sub>d</sub><i>A</i>). For 90 kg and a round canopy 8.5 m wide this gives 5.9 m/s, or 21 km/h.</p>',
+        '<p>Set <i>F</i> equal to the weight <i>mg</i>, and the terminal velocity is <i>v</i> = √(2<i>mg</i>/<i>ρC</i><sub>d</sub><i>A</i>). For 90 kg and a round canopy 8.5 m wide, in the thinner air about a kilometre up (1.12 kg/m³), this gives 5.9 m/s, or 21 km/h.</p>',
         '<p>Power is force times speed, so it grows with the cube of the speed. A cyclist who wants to go 25 per cent faster needs almost twice the power. For tiny droplets below a tenth of a millimetre the push grows with <i>v</i> instead of <i>v</i><sup>2</sup>, because there the stickiness of the air matters most.</p>',
       ].join(''),
     },
@@ -64,7 +64,7 @@ export default {
   everyday: [
     'Dandelion seeds carry their own parachute and sink so slowly that a light wind takes them for kilometres.',
     'A badminton shuttlecock starts faster than any tennis ball and is slow after a few metres.',
-    'On the motorway a car burns most of its fuel against the air, and a roof box makes it worse.',
+    'On the motorway a car works mostly against the air, and a roof box makes it worse.',
     'A cat that falls from a high window reaches only about half the speed of a human.',
   ],
   misconception: {
@@ -115,5 +115,6 @@ export default {
     { title: 'University Physics Volume 1, section 6.4: Drag Force and Terminal Speed', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-1/pages/6-4-drag-force-and-terminal-speed' },
     { title: 'Raindrop fall velocities from an optical array probe and 2-D video disdrometer', by: 'V. Bringi et al.', year: 2018, url: 'https://doi.org/10.5194/amt-11-1377-2018' },
     { title: 'Aerodynamic drag in cycling team time trials', by: 'B. Blocken et al.', year: 2018, url: 'https://doi.org/10.1016/j.jweia.2018.09.015' },
+    { title: 'Upwash exploitation and downwash avoidance by flap phasing in ibis formation flight', by: 'S. J. Portugal et al.', year: 2014, url: 'https://doi.org/10.1038/nature12939' },
   ],
 };

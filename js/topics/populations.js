@@ -44,7 +44,7 @@ export default {
     {
       title: 'How we found out', deeper: true,
       body: [
-        '<p>In 1798 Thomas Malthus warned that people multiply faster than their food. He was wrong about food, which has grown faster since then, but his thought helped Darwin and Wallace to the idea of natural selection. Pierre-François Verhulst wrote down the S-shaped curve in 1838 and called it logistic.</p>',
+        '<p>In 1798 Thomas Malthus warned that people multiply faster than their food. He was wrong about food, which has grown faster since then, but his thought helped Darwin and Wallace to the idea of natural selection. Pierre-François Verhulst wrote down the S-shaped curve in 1838 and later named it logistic.</p>',
         '<p>In the 1930s Georgy Gause grew single-celled animals in small tubes and measured exactly this curve. In 1929 Warren Thompson described how countries pass from many births and deaths to few of both. Nearly every country has since gone the same way, some within a single generation.</p>',
       ].join(''),
     },
@@ -52,15 +52,15 @@ export default {
       title: 'What the lab leaves out', deeper: true,
       body: [
         '<p>“One bacterium” assumes that every cell is one cubic micrometre and divides on time. Of course the heap would starve, heat up and crush itself long before. The flask holds food for about two thousand billion cells.</p>',
-        '<p>“Reindeer island” is a small model with one herd and one pasture, tuned to the four counts that exist. Researchers disagree about the share of hunger and of weather in the crash of 1963. Survivors were nearly all females, so the herd died out later.</p>',
+        '<p>“Reindeer island” is a small model with one herd and one pasture, tuned to the four counts that exist. Researchers disagree about the share of hunger and of weather in the crash of the winter of 1963 to 1964. Survivors were nearly all females, so the herd died out later.</p>',
         '<p>“All of us” starts from the UN’s age groups for 2025. With the UN’s own middle path for births, it stays within about 2 per cent of the UN forecast. It treats the world as one country, and it knows no wars, no plagues and no surprises.</p>',
       ].join(''),
     },
   ],
   everyday: [
-    'Leftover rice that stands warm for an afternoon can go from a few bacteria to millions.',
+    'Leftover rice that stands warm all day can go from a few bacteria to millions.',
     'A single pair of rabbits brought to a new country can become a plague within a few decades.',
-    'Money with 3 per cent interest doubles in about 24 years, by the same rule.',
+    'Money with 3 per cent interest doubles in about 23 years, by the same rule.',
     'Schools close in some regions and are built in others: births twenty years ago decide it.',
   ],
   misconception: {
@@ -100,9 +100,9 @@ export default {
     },
     {
       q: 'Why did the world population grow so fast after 1950?',
-      options: ['Families became larger than before', 'People moved into the cities', 'Far fewer children died'],
+      options: ['Women had far more babies than before', 'People moved into the cities', 'Far fewer children died'],
       answer: 2,
-      why: 'Births per woman did not rise. Vaccines, clean water and food kept children alive, while families became smaller only later.',
+      why: 'Births per woman hardly rose, from 4.9 to 5.3 at most. Vaccines, clean water and food kept children alive, while families became smaller only later.',
     },
   ],
   sources: [
@@ -110,5 +110,6 @@ export default {
     { title: 'World Population Prospects 2024', by: 'United Nations, Population Division', year: 2024, url: 'https://population.un.org/wpp/' },
     { title: 'Human population growth and the demographic transition', by: 'J. Bongaarts', year: 2009, url: 'https://doi.org/10.1098/rstb.2009.0137' },
     { title: 'The Introduction, Increase, and Crash of Reindeer on St. Matthew Island', by: 'D. R. Klein', year: 1968, url: 'https://doi.org/10.2307/3798981' },
+    { title: 'St. Matthew Island reindeer crash revisited: Their demise was not nigh—but then, why did they die?', by: 'F. L. Miller et al.', year: 2005, url: 'https://doi.org/10.7557/2.25.4.1783' },
   ],
 };

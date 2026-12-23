@@ -114,7 +114,9 @@ export default {
     },
   ],
   sources: [
-    { title: 'OpenStax University Physics Vol. 2, ch. 1 — Temperature and Heat', url: 'https://openstax.org/books/university-physics-volume-2/pages/1-introduction' },
+    { title: 'University Physics Volume 2, section 1.6: Mechanisms of Heat Transfer', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-2/pages/1-6-mechanisms-of-heat-transfer' },
+    { title: 'University Physics Volume 2, section 1.4: Heat Transfer, Specific Heat, and Calorimetry', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-2/pages/1-4-heat-transfer-specific-heat-and-calorimetry' },
+    { title: 'Understanding Wind Chill', by: 'US National Weather Service', url: 'https://www.weather.gov/safety/cold-wind-chill-chart' },
     { title: 'NASA Earth Observatory — Climate and Earth’s Energy Budget', url: 'https://earthobservatory.nasa.gov/features/EnergyBalance' },
   ],
 };

@@ -20,7 +20,7 @@ export default {
       body: [
         '<p>When uranium-235 catches a neutron, it breaks apart. This is called <span class="term" data-def="The splitting of a heavy nucleus into two smaller ones.">fission</span>. Two or three new neutrons fly out. If each of them split another nucleus, the number would double and double again. This is a <span class="term" data-def="A process in which each step sets off the next ones, here neutrons that free more neutrons.">chain reaction</span>.</p>',
         '<p>A reactor needs exactly one of them to go on and split a nucleus. The rest must be lost. If it is more than one, the power rises. If it is less, the chain dies out. Control rods keep the balance: they swallow neutrons and can be moved in and out.</p>',
-        '<p>New neutrons are too fast to be caught easily. Between the fuel rods there is water. Neutrons bump into it and slow down. If the water boils away, the chain stops by itself.</p>',
+        '<p>New neutrons are too fast to be caught easily. Between the fuel rods there is water. Neutrons bump into it and slow down. If the water boils away, the chain stops by itself. The reactor in Chernobyl was of another type. There graphite slowed the neutrons, and when the water boiled, the power shot up.</p>',
       ].join(''),
     },
     {
@@ -41,7 +41,7 @@ export default {
       title: 'How we found out', deeper: true,
       body: [
         '<p>In December 1938 Otto Hahn and Fritz Strassmann found barium in uranium that had been hit by neutrons. They could not explain it. Lise Meitner, who had fled from Germany a few months earlier, and her nephew Otto Frisch worked it out over the holidays: the nucleus had split in two. Hahn alone received the Nobel Prize.</p>',
-        '<p>In 1942 Enrico Fermi’s group built the first reactor under a sports ground in Chicago. The first use was a weapon, and the bombs on Hiroshima and Nagasaki killed more than a hundred thousand people. Nuclear power plants followed in the 1950s.</p>',
+        '<p>In 1942 Enrico Fermi’s group built the first reactor in a hall under the stands of a sports ground in Chicago. The first use was a weapon, and the bombs on Hiroshima and Nagasaki killed more than a hundred thousand people. Nuclear power plants followed in the 1950s.</p>',
         '<p>In 1920 Arthur Eddington suggested that fusion powers the stars. Hans Bethe explained the steps in 1939. In December 2022 a laser experiment in California got more energy out of fusion than the laser light had put in, though the lasers themselves used a hundred times more.</p>',
       ].join(''),
     },
@@ -62,7 +62,7 @@ export default {
   ],
   misconception: {
     wrong: 'A nuclear power plant can explode like an atomic bomb.',
-    right: 'Its fuel holds far too little uranium-235 for that. The real danger is heat that cannot be carried away: then the fuel melts and radioactive material can escape.',
+    right: 'Its fuel holds far too little uranium-235 for that. But if its heat cannot be carried away, the fuel melts, as in Fukushima. In Chernobyl a sudden surge of power burst the reactor. Both times radioactive material escaped.',
   },
   relation: {
     formula: '<i>E</i> = Δ<i>m</i> · <i>c</i><sup>2</sup>',
@@ -105,6 +105,8 @@ export default {
   sources: [
     { title: 'University Physics Volume 3, section 10.5: Fission', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-3/pages/10-5-fission' },
     { title: 'University Physics Volume 3, section 10.6: Nuclear Fusion', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-3/pages/10-6-nuclear-fusion' },
+    { title: 'Nuclear Power in the World Today', by: 'World Nuclear Association', url: 'https://world-nuclear.org/information-library/current-and-future-generation/nuclear-power-in-the-world-today' },
+    { title: 'Achievement of Target Gain Larger than Unity in an Inertial Fusion Experiment', by: 'H. Abu-Shawareb et al.', year: 2024, url: 'https://doi.org/10.1103/PhysRevLett.132.065102' },
     { title: 'Progress toward fusion energy breakeven and ignition as measured against the Lawson criterion', by: 'S. E. Wurzel, S. C. Hsu', year: 2022, url: 'https://arxiv.org/abs/2105.10954' },
   ],
 };

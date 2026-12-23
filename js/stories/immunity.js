@@ -54,6 +54,7 @@ export default [
       { title: 'Rhinovirus Biology, Antigenic Diversity, and Advancements in the Design of a Human Rhinovirus Vaccine', by: 'C. C. Stobart, J. M. Nosek, M. L. Moore', year: 2017, url: 'https://doi.org/10.3389/fmicb.2017.02412' },
       { title: 'Recent advances in understanding rhinovirus immunity', by: 'S. Makris, S. Johnston', year: 2018, url: 'https://doi.org/10.12688/f1000research.15337.1' },
       { title: 'Human Rhinoviruses', by: 'S. E. Jacobs et al.', year: 2013, url: 'https://doi.org/10.1128/CMR.00077-12' },
+      { title: 'Microbiology, ch. 22.3: Viral Infections of the Respiratory Tract', by: 'OpenStax', year: 2016, url: 'https://openstax.org/books/microbiology/pages/22-3-viral-infections-of-the-respiratory-tract' },
     ],
   },
 ];

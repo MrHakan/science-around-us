@@ -12,7 +12,7 @@ export default {
       title: 'Light taken apart',
       body: [
         '<p>A glass prism turns white light into a band of colours. Such a band is called a <span class="term" data-def="Light spread out by colour, from violet to red and beyond.">spectrum</span>. A rainbow is one, painted by raindrops. Colour stands for the length of the light waves: violet waves are short, red ones are almost twice as long.</p>',
-        '<p>Not every light has all colours. The Sun and an old light bulb have, or nearly so. Look at a yellow street lamp or a neon sign through a prism, and you see only a few thin lines with darkness in between. The colours in the lines depend on the gas in the lamp and on nothing else.</p>',
+        '<p>Not every light has all colours. The Sun and an old light bulb have, or nearly so. Look at a neon sign through a prism, and you see only thin lines with darkness in between. Which lines they are depends on the gas in the lamp. If the gas is dense, as in most orange street lamps, the lines blur into broad bands.</p>',
       ].join(''),
     },
     {
@@ -27,7 +27,7 @@ export default {
       title: 'Dark lines tell the same story',
       body: [
         '<p>The staircase also works upwards. Send light of all colours through a cool gas. The atoms take out just those portions that lift their electrons by a step. They soon give the light off again, but in all directions. In the beam that goes straight on, thin dark lines are left. This is called <span class="term" data-def="The taking up of light by matter; in a gas only certain colours are taken.">absorption</span>.</p>',
-        '<p>Sunlight carries thousands of such lines, made by the outer gas of the Sun. They tell us that by weight it is about three quarters hydrogen and one quarter helium. All other elements together make up less than two percent. The same method works for a star whose light has travelled for billions of years.</p>',
+        '<p>Sunlight carries thousands of such lines, made by the outer gas of the Sun. They tell us which elements are there and how much there is of most of them. Helium hides, because this gas is too cool to bring out its lines. Its share is worked out from the way the Sun trembles. By weight the outer Sun is about three quarters hydrogen and one quarter helium. All other elements together make up less than two percent. Dark lines also tell us about stars whose light has travelled for billions of years.</p>',
       ].join(''),
     },
     {
@@ -55,7 +55,7 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>The board shows about seventy of the many thousand lines of sunlight, at their true places but drawn a little too wide, and the darkness of the lines is simplified. Two groups in the red come from oxygen in our own air. A simple prism could never spread light so finely. Real instruments use fine gratings and several mirrors.</p>',
+        '<p>The board shows about sixty of the many thousand lines of sunlight, at their true places but drawn a little too wide, and the darkness of the lines is simplified. Two groups in the red come from oxygen in our own air. A simple prism could never spread light so finely. Real instruments use fine gratings and several mirrors.</p>',
         '<p>The electron on its ring is Bohr’s old picture. It gives the right energies, but an electron does not really circle like a planet. It is spread out as a cloud. The distances of the rings grow as they should, with the square of the number. The colours of the flames come from the strongest lines and bands only, and a real firework also contains white and yellow light that makes them paler.</p>',
       ].join(''),
     },
@@ -129,5 +129,6 @@ export default {
     { title: 'University Physics Volume 3, section 6.4: Bohr’s Model of the Hydrogen Atom', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-3/pages/6-4-bohrs-model-of-the-hydrogen-atom' },
     { title: 'Compendium solar spectrum formation', by: 'R. J. Rutten', year: 2021, url: 'https://arxiv.org/abs/2103.02369' },
     { title: 'The solar chemical composition', by: 'M. Asplund et al.', year: 2004, url: 'https://arxiv.org/abs/astro-ph/0410214' },
+    { title: 'The Chemical Composition of the Sun', by: 'M. Bergemann, K. Lodders, H. Palme', year: 2025, url: 'https://arxiv.org/abs/2503.05402' },
   ],
 };

@@ -52,7 +52,7 @@ export default {
   notes: {
     surface: { title: 'The surface', text: 'Light from the straw changes direction here. Everything above and below travels in straight lines.' },
     bent: { title: 'The bend', text: 'The side of each wave front that enters first slows down first, and the front swings round.' },
-    exit: { title: 'Out again', text: 'Each colour leaves at a slightly different angle. Most of the light comes out near 42°.' },
+    exit: { title: 'Out again', text: 'Each colour leaves at a slightly different angle. The light is brightest near 42°.' },
     bow: { title: 'Only these drops', text: 'A drop shines at you only if it sits about 42° away from the shadow of your head.' },
     image: { title: 'The image', text: 'Every point of it is as far behind the mirror as the real point is in front.' },
     focus: { title: 'The image', text: 'Light from one point of the candle meets again here. Closer than 20 cm it never meets.' },

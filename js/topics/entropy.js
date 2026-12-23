@@ -41,7 +41,7 @@ export default {
       title: 'How we found out', deeper: true,
       body: [
         '<p>The second law grew out of efforts to get more work from steam engines. In 1824, French engineer Sadi Carnot showed that the best possible efficiency of an ideal, friction-free engine depends only on the temperatures of its hot and cold sides. In the 1850s, Lord Kelvin and Rudolf Clausius turned this into the limit 1 − <em>T</em><sub>cold</sub> / <em>T</em><sub>hot</sub> (with temperatures in kelvin). In 1854, Clausius also stated that heat cannot flow spontaneously from cold to hot, and coined “entropy” in 1865. In the 1870s, Ludwig Boltzmann linked entropy to atomic motion with <em>S</em> = <em>k</em><sub>B</sub> ln <em>W</em>, carved on his gravestone in Vienna.</p>',
-        '<p>In a famous 1959 lecture, physicist and novelist C. P. Snow said asking an educated person to describe the second law was like asking if they had ever read Shakespeare. Every heat engine, fridge and chemical reaction obeys it. In recent decades, experiments using laser traps on single microscopic beads have even seen brief, tiny dips in entropy — at the exact rare rates Boltzmann’s statistics predict.</p>',
+        '<p>In a famous 1959 lecture, physicist and novelist C. P. Snow said asking an educated person to describe the second law was like asking if they had ever read Shakespeare. Every heat engine, fridge and chemical reaction obeys it. In 2002, an experiment with a single microscopic bead in a laser trap even saw brief, tiny dips in entropy. A rule from the 1990s, the fluctuation theorem, predicts them.</p>',
       ].join(''),
     },
     {
@@ -121,5 +121,6 @@ export default {
     { title: 'OpenStax University Physics Vol. 2, ch. 4 — The Second Law of Thermodynamics', url: 'https://openstax.org/books/university-physics-volume-2/pages/4-introduction' },
     { title: 'OpenStax Chemistry 2e, ch. 16 — Thermodynamics', url: 'https://openstax.org/books/chemistry-2e/pages/16-introduction' },
     { title: 'Feynman Lectures on Physics, Vol. I, ch. 44 — The Laws of Thermodynamics', url: 'https://www.feynmanlectures.caltech.edu/I_44.html' },
+    { title: 'Experimental Demonstration of Violations of the Second Law of Thermodynamics for Small Systems and Short Time Scales', by: 'G. M. Wang et al.', year: 2002, url: 'https://doi.org/10.1103/PhysRevLett.89.050601' },
   ],
 };

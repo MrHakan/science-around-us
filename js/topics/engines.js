@@ -20,7 +20,7 @@ export default {
       title: 'Why some heat is always wasted',
       body: [
         '<p>You might think that a perfect engine would turn all its heat into motion. It cannot. After the push the gas is still hot, and it has to go before the next round can start. The engine must always hand on some heat to a colder place.</p>',
-        '<p>How much it can keep depends on the temperatures. The hotter the hot side and the colder the cold side, the better. A petrol car on the road turns a quarter to a third of the fuel’s energy into motion. The best power stations reach about 60 %. The rest warms the air or a river.</p>',
+        '<p>How much it can keep depends on the temperatures. The hotter the hot side and the colder the cold side, the better. A petrol engine at its best turns a third of the fuel’s energy into motion, or a little more. In everyday driving only about a fifth moves the car. The best power stations reach about 60 %. The rest warms the air or a river.</p>',
         '<p>This is a law of nature, not bad workmanship. It is one form of the <span class="term" data-def="Heat never flows by itself from a colder thing to a warmer one, so no engine can turn all its heat into motion.">second law of thermodynamics</span>.</p>',
       ].join(''),
     },
@@ -50,7 +50,7 @@ export default {
       title: 'What the lab leaves out', deeper: true,
       body: [
         '<p>The engine calculates the pressure in the cylinder over the whole cycle, with a flame that needs a little time and some heat lost to the wall. It leaves out friction and the energy needed to drive the pumps and valves. Its share of about 40 % is therefore higher than what reaches the wheels of a real car. The gas is shown as 84 balls, and the engine turns far more slowly than a real one.</p>',
-        '<p>In the fridge, only the inside and the kitchen have a temperature of their own. The food is assumed to be as cold as the air around it. The compressor uses 80 watts and carries 1.6 times as much heat out of the cabinet, which is typical of a household fridge. One second in the lab is five minutes.</p>',
+        '<p>In the fridge, only the inside and the kitchen have a temperature of their own. The food is assumed to be as cold as the air around it. The compressor uses 80 watts and carries 1.6 times as much heat out of the cabinet, a rounded value for a household fridge. One second in the lab is five minutes.</p>',
         '<p>The heat pump is assumed to reach 42 % of the best value that nature allows. Real machines differ, and in damp, frosty weather they also need energy to melt the ice on the outdoor unit.</p>',
       ].join(''),
     },
@@ -130,5 +130,6 @@ export default {
     { title: 'University Physics Vol. 2, section 4.3 — Refrigerators and Heat Pumps', url: 'https://openstax.org/books/university-physics-volume-2/pages/4-3-refrigerators-and-heat-pumps' },
     { title: 'University Physics Vol. 2, section 4.5 — The Carnot Cycle', url: 'https://openstax.org/books/university-physics-volume-2/pages/4-5-the-carnot-cycle' },
     { title: 'Coming in from the cold: Heat pump efficiency at low temperatures (Joule, 2023)', url: 'https://doi.org/10.1016/j.joule.2023.08.005' },
+    { title: 'FOTW #1044: 12-30% of Energy Put into a Conventional Car is Used to Move the Car Down the Road (US Department of Energy, 2018)', url: 'https://www.energy.gov/cmei/vehicles/articles/fotw-1044-august-27-2018-12-30-energy-put-conventional-car-used-move-car' },
   ],
 };

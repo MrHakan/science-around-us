@@ -33,7 +33,7 @@ export default {
       title: 'Fat is an ester too',
       body: [
         '<p>Fats are esters with three long tails, which is why they are greasy. The tails are called <span class="term" data-def="A long chain of carbon atoms with an acid group at one end. Three of them make up most of a fat molecule.">fatty acids</span>. Whether a fat is hard or runny depends on their shape. Straight tails lie close together. Tails with a bend do not.</p>',
-        '<p>Straight tails carry as many hydrogen atoms as possible, so their fat is called saturated. Bent ones have room for more and are called unsaturated. Butter, coconut fat and the fat on meat are mostly saturated. Olive, sunflower and fish oil are mostly unsaturated.</p>',
+        '<p>Straight tails carry as many hydrogen atoms as possible, so their fat is called saturated. Bent ones have room for more and are called unsaturated. Butter and coconut fat are mostly saturated. The fat on meat is a mix of both. Olive, sunflower and fish oil are mostly unsaturated.</p>',
       ].join(''),
     },
     {
@@ -48,8 +48,8 @@ export default {
       title: 'How we found out', deeper: true,
       body: [
         '<p>Until the 1820s, many chemists believed that the substances of life needed a “vital force”. In 1828 Friedrich Wöhler made urea, a part of urine, from a salt in his laboratory. It was the first of many such surprises.</p>',
-        '<p>In 1857 Louis Pasteur showed that living yeast makes the alcohol in wine. French winemakers had asked for help, because their wine kept turning sour. He found the bacteria that did it and saved the wine by warming it gently. We still call this pasteurising.</p>',
-        '<p>In 1902 Paul Sabatier described how hydrogen can be added to carbon molecules with a nickel powder. A few years later, factories used it to turn cheap oil into hard fat. That this also makes harmful trans fats became clear only in the 1990s.</p>',
+        '<p>In 1857 Louis Pasteur showed that it takes living yeast to turn sugar into alcohol. A maker of beetroot alcohol had asked him for help when his vats went wrong. In the 1860s Pasteur studied wine that turned sour. He found the bacteria that did it and saved the wine by warming it gently. We still call this pasteurising.</p>',
+        '<p>From 1897 on, Paul Sabatier and Jean-Baptiste Senderens showed how hydrogen can be added to carbon molecules with a nickel powder. In 1902 Wilhelm Normann made this work for liquid oil. A few years later, factories used it to turn cheap oil into hard fat. That this also makes harmful trans fats became clear only in the 1990s.</p>',
       ].join(''),
     },
     {
@@ -64,7 +64,7 @@ export default {
   ],
   everyday: [
     'Hand gel smells like wine because both contain ethanol. It evaporates fast and leaves your hands cool.',
-    'A sting from an ant or a nettle burns partly because of methanoic acid, the smallest acid of the family.',
+    'Wood ants spray methanoic acid, the smallest acid of the family, at their enemies. Nettles hold a little of it too, but it is probably not what makes them burn.',
     'Nail polish remover, glue and some felt pens contain small esters. You can smell the fruity note.',
     'Olive oil turns cloudy in the fridge and clears up again at room temperature. It has not gone bad.',
   ],
@@ -99,7 +99,7 @@ export default {
     },
     {
       q: 'A fat is solid at room temperature. What can you say about its chains?',
-      options: ['Most of them are straight', 'Most of them have several bends', 'They have no hydrogen atoms'],
+      options: ['Many of them are straight', 'Most of them have several bends', 'They have no hydrogen atoms'],
       answer: 0,
       why: 'Straight chains lie close together and hold each other, so the fat stays solid. Bends keep the chains apart, and the fat is a liquid oil.',
     },

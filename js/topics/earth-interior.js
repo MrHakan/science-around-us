@@ -40,7 +40,7 @@ export default {
     {
       title: 'How we found out', deeper: true,
       body: [
-        '<p>In 1889 an instrument in Potsdam, near Berlin, wrote down an earthquake that had happened in Japan. So waves could cross the whole Earth. In 1906 Richard Oldham saw that they are held up in the middle: the Earth has a core. Harold Jeffreys showed in 1926 that the core must be liquid. Ten years later Inge Lehmann explained some faint waves with a solid ball inside it.</p>',
+        '<p>In 1889 an instrument in Potsdam, near Berlin, wrote down an earthquake that had happened in Japan. So waves could cross the whole Earth. In 1906 Richard Oldham saw that they are held up in the middle: the Earth has a core. Harold Jeffreys showed in 1926 that the core must be liquid. Ten years later Inge Lehmann explained some faint waves with an inner core, in which waves run faster. That it is solid was shown only in 1971, from the way the whole Earth rings after great quakes.</p>',
         '<p>Charles Richter made the first magnitude scale in 1935 for quakes in California. For large quakes it no longer works well. Since 1979 seismologists use the moment magnitude, which comes from the size of the broken patch, the slip and the stiffness of the rock. Newspapers still like to say “Richter scale”.</p>',
         '<p>In 2021 the same method showed that Mars has a liquid core as well. A single seismograph, carried there by the InSight lander, was enough.</p>',
       ].join(''),
@@ -103,7 +103,7 @@ export default {
   ],
   sources: [
     { title: 'Preliminary reference Earth model', by: 'A. M. Dziewonski, D. L. Anderson', year: 1981, url: 'https://doi.org/10.1016/0031-9201(81)90046-7' },
-    { title: 'Inge Lehmann’s paper: “P’” (1936)', by: 'M. Kölbl-Ebert', year: 2001, url: 'https://doi.org/10.18814/epiiugs/2001/v24i4/007' },
+    { title: 'Revisiting Seismological Discoveries of the Inner Core', by: 'A. T. Ringler et al.', year: 2025, url: 'https://doi.org/10.1785/0220250069' },
     { title: 'Seismic detection of the martian core', by: 'S. C. Stähler et al.', year: 2021, url: 'https://doi.org/10.1126/science.abi7730' },
     { title: 'A moment magnitude scale', by: 'T. C. Hanks, H. Kanamori', year: 1979, url: 'https://doi.org/10.1029/JB084iB05p02348' },
     { title: 'Earthquake Magnitude, Energy Release, and Shaking Intensity', by: 'US Geological Survey', url: 'https://www.usgs.gov/programs/earthquake-hazards/earthquake-magnitude-energy-release-and-shaking-intensity' },

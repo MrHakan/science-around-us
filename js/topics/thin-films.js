@@ -13,7 +13,7 @@ export default {
       body: [
         '<p>Most things get their colour from a <span class="term" data-def="A substance that swallows some colours of light and sends back the others, such as the red in a tomato.">dye or pigment</span>. The red of a tomato is a substance. It swallows the other colours and sends red back. Mash the tomato, and it is still red.</p>',
         '<p>A soap bubble is different. It is made of clear water with a little soap, yet it glows pink, green and blue. No part of it swallows any light. Its colour comes from its shape: from how thin it is. This is called <span class="term" data-def="Colour made by the tiny shape of a surface, not by a dye. It often changes with the viewing angle.">structural colour</span>.</p>',
-        '<p>You can tell the two apart by tilting. A dye looks the same from every side. Structural colours often change as you move your head. That shimmer is called <span class="term" data-def="Colours that change when you tilt the object or move your head, as on a soap bubble or a beetle.">iridescence</span>.</p>',
+        '<p>Tilting is a first test. A dye looks the same from every side. If the colour changes as you move your head, it is structural. That shimmer is called <span class="term" data-def="Colours that change when you tilt the object or move your head, as on a soap bubble or a beetle.">iridescence</span>. But not every structural colour shimmers. The blue of a jay’s feather is made by tiny air gaps, and it looks much the same from every side.</p>',
       ].join(''),
     },
     {
@@ -71,7 +71,7 @@ export default {
     meaning: 'A soap film of thickness d looks brightest for the wavelength λ that fits this rule, seen straight on. n is 1.33 for water and m is 0, 1, 2 and so on. The ½ is there because the front reflection turns the wave upside down.',
   },
   tryThis: [
-    'Slide “Thickness of the film” slowly from 0 to 1000. The bubble goes from black to silver, then through brown, blue, yellow and pink to pale green.',
+    'Slide “Thickness of the film” slowly from 0 to 1000. The bubble goes from black to silver, then through brown, blue, yellow and pink. After that, green and pink take turns and get paler.',
     'Press “Let it drain and burst”. The bands slide down, and the top turns black before the bubble bursts.',
     'Choose “Inside the film” and set the thickness to 460 with “Green”. The two green waves cancel. Now switch to “Blue”: they do not.',
     'Choose “Shelves on the wing” and compare “Blue” and “Red”. Only the blue crests line up.',
@@ -94,10 +94,10 @@ export default {
       options: [
         'Hold it under a warm lamp for a while',
         'Weigh it before and after washing',
-        'Tilt it and watch whether the colour changes',
+        'Crush a bit of it and see whether the blue is lost',
       ],
       answer: 2,
-      why: 'A dye looks the same from every side. A colour made by tiny layers often shifts or fades when you tilt it, because the light then takes a longer or shorter way.',
+      why: 'Crushing destroys the fine structure, and the blue goes with it. A dye would stay. Tilting alone is not enough: the blue of a jay’s feather is not a dye, yet it hardly changes with the angle.',
     },
     {
       q: 'The coloured bands on a soap bubble slowly slide downwards. What does that tell you?',
@@ -124,6 +124,7 @@ export default {
     { title: 'University Physics Volume 3, section 3.4: Interference in Thin Films', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-3/pages/3-4-interference-in-thin-films' },
     { title: 'Coherence effects on the interference colors of soap films', by: 'N. S. Lalli, A. Giusti', year: 2023, url: 'https://doi.org/10.1063/5.0158178' },
     { title: 'Coloration mechanisms and phylogeny of Morpho butterflies', by: 'M. A. Giraldo et al.', year: 2016, url: 'https://doi.org/10.1242/jeb.148726' },
+    { title: 'Spatially modulated structural colour in bird feathers', by: 'A. J. Parnell et al.', year: 2015, url: 'https://doi.org/10.1038/srep18317' },
     { title: 'On the theory of light and colours (Bakerian Lecture)', by: 'T. Young', year: 1802, url: 'https://doi.org/10.1098/rstl.1802.0004' },
   ],
 };

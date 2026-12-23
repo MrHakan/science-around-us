@@ -53,7 +53,7 @@ export default {
         '<p><strong>Up to 50 km</strong> uses the “standard atmosphere”, an average for the middle latitudes. The real air changes with the season and the place: over the equator the weather layer reaches 16 km, near the poles only about 8. Ozone is far rarer than its dots suggest, at most about ten molecules in a million.</p>',
         '<p><strong>Mountain:</strong> the air round the mountain always cools by 6.5 °C for each kilometre, and cloud starts to form in the bubble at 1.4 km. On real days both vary, and on a still winter night the valley can even be colder than the slope.</p>',
         '<p><strong>Starlight:</strong> all the restless air sits in one layer, 10 km up. It is really spread over the whole height, much of it near the ground. The bending is drawn thousands of times too strong and the twinkling is slowed down. Colours, which make low stars flash red and blue, are left out.</p>',
-        '<p><strong>On a plane:</strong> the temperature of the gas stays the same, and the packet stretches only as far as its shape allows. Newer aircraft keep the cabin a little denser, as at about 1,800 metres.</p>',
+        '<p><strong>On a plane:</strong> the temperature of the gas stays the same, and the packet stretches only as far as its shape allows. The cabin has the thinnest air the rules allow, as at 2,400 metres. On measured flights it was mostly denser, as at 1,500 to 2,000 metres, and some newer aircraft never go above 1,800.</p>',
       ].join(''),
     },
   ],
@@ -126,5 +126,6 @@ export default {
     { title: 'OpenStax University Physics Vol. 1, ch. 14.1 — Fluids, Density, and Pressure', url: 'https://openstax.org/books/university-physics-volume-1/pages/14-1-fluids-density-and-pressure' },
     { title: 'a most surprising discovery', by: 'G. Ohring', year: 1964, url: 'https://doi.org/10.1175/1520-0477-45.1.12' },
     { title: '100 Years of Progress in Understanding the Stratosphere and Mesosphere', by: 'M. P. Baldwin et al.', year: 2019, url: 'https://doi.org/10.1175/AMSMONOGRAPHS-D-19-0003.1' },
+    { title: 'U.S. Standard Atmosphere, 1976', by: 'NOAA, NASA, US Air Force', year: 1976, url: 'https://ntrs.nasa.gov/citations/19770009539' },
   ],
 };

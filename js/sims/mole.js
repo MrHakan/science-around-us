@@ -39,7 +39,7 @@ export default {
     sugar: { title: 'Same number', text: 'Every sample here holds the same number of particles. A sugar molecule has 45 atoms, so its mole is the biggest.' },
     heap: { title: 'The heap', text: 'All these nuts are alike. That is what makes counting by weighing work.' },
     ball: { title: 'One kilogram of silicon', text: 'Polished so round that, blown up to the size of the Earth, its highest hill would be a few metres.' },
-    crystal: { title: 'Silicon atoms', text: 'They sit in a pattern that repeats without a mistake, trillions of times.' },
+    crystal: { title: 'Silicon atoms', text: 'They sit in a pattern that repeats almost without a mistake, nearly three million billion billion times.' },
     earth: { title: 'His breath, spread out', text: 'Each dot stands for a share of the air he breathed out. The layer of air is drawn far too thick.' },
     chest: { title: 'Your lungs', text: 'Blue dots are ordinary air. Golden ones were in his last breath.' },
   },

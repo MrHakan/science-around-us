@@ -20,7 +20,7 @@ export default {
       title: 'Forces have messengers',
       body: [
         '<p>Two magnets push each other without touching. How does one know about the other? In the picture of modern physics, they exchange particles. For electricity and magnetism the messenger is the particle of light, the photon.</p>',
-        '<p>The messengers inside a proton are called <span class="term" data-def="Particles that carry the strong force and hold quarks together.">gluons</span>, and their name fits. They hold the quarks so firmly that nobody has ever pulled one out. Two further messengers, W and Z, let particles change into each other. The Sun could not shine without them.</p>',
+        '<p>The messengers inside a proton are called <span class="term" data-def="Particles that carry the strong force and hold quarks together.">gluons</span>, and their name fits. They hold the quarks so firmly that nobody has ever pulled one out. Two further messengers, W and Z, carry the weak force. The W can turn one kind of particle into another, and without it the Sun could not shine.</p>',
         '<p>Then there is the Higgs boson. It belongs to a field that fills all of space. Particles that feel this field have mass, and those that do not, such as light, have none.</p>',
       ].join(''),
     },
@@ -42,7 +42,7 @@ export default {
       title: 'How we found out', deeper: true,
       body: [
         '<p>In 1897 J. J. Thomson found the electron. In 1912 Victor Hess went up in a balloon and measured that radiation grows with height, so it had to come from space. In such cosmic rays, Carl Anderson discovered antimatter in 1932 and the muon in 1936. “Who ordered that?” asked the physicist Isidor Rabi.</p>',
-        '<p>By 1960 there were more than a hundred kinds of particles, a zoo without order. Murray Gell-Mann and George Zweig brought order in 1964 with the idea of quarks. Four years later, electrons were shot at protons in California and bounced off something small and hard inside.</p>',
+        '<p>By the early 1960s there were dozens of kinds of particles, a zoo without order. Murray Gell-Mann and George Zweig brought order in 1964 with the idea of quarks. Four years later, electrons were shot at protons in California and bounced off something small and hard inside.</p>',
         '<p>The Higgs boson was predicted in 1964 and found in 2012. Even so the list cannot be complete. It says nothing about gravity or about the dark matter that holds galaxies together.</p>',
       ].join(''),
     },
@@ -60,11 +60,11 @@ export default {
     'Hospitals use antimatter: in a PET scan, positrons meet electrons and send out light that shows where sugar is burned.',
     'Muons have been used to look through the Great Pyramid, and they showed an unknown empty space.',
     'The World Wide Web was invented at CERN so that particle physicists could share their results.',
-    'Bananas send out a few antimatter particles a day, because they contain a little radioactive potassium.',
+    'About a dozen antimatter particles are born in a banana every day, from a little radioactive potassium. They vanish before they get out.',
   ],
   misconception: {
     wrong: 'Protons are smashed to break them open and look at the pieces inside.',
-    right: 'Most of what flies out was not there before. It is made from the energy of the collision and is often heavier than the protons themselves.',
+    right: 'Most of what flies out was not there before. It is made from the energy of the collision. Most pieces are light, but together they are far heavier than the two protons.',
   },
   relation: {
     formula: '<i>m</i><sup>2</sup><i>c</i><sup>4</sup> = <i>E</i><sup>2</sup> − <i>p</i><sup>2</sup><i>c</i><sup>2</sup>',
@@ -92,7 +92,7 @@ export default {
       why: 'Two thirds minus one third minus one third is zero. That is why the neutron is neutral, although its parts are charged.',
     },
     {
-      q: 'Muons live two millionths of a second, enough for 700 metres. How can they reach us from a height of 15 kilometres?',
+      q: 'Muons live two millionths of a second, enough for about 660 metres. How can they reach us from a height of 15 kilometres?',
       options: ['They fly faster than light', 'The air pushes them down', 'At their speed, time runs slower for them'],
       answer: 2,
       why: 'Fast clocks run slow. Seen from the ground, a muon at nearly the speed of light lives dozens of times longer than one at rest.',

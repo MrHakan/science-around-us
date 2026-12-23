@@ -51,9 +51,9 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>The rubber model shows eleven chains with four strands each. A real band holds about a billion billion strands. Their wriggling is drawn from a formula for random chains, slowed down enormously. The lengths follow simple rubber theory, which fits up to about four times the starting length. Real raw rubber sags and slips in a less regular way.</p>',
+        '<p>The rubber model shows eleven chains with four strands each. By the same theory, a real band of this size holds some 70 billion billion. Their wriggling is drawn from a formula for random chains, slowed down enormously. The lengths follow simple rubber theory, which fits up to about four times the starting length. Real raw rubber sags and slips in a less regular way.</p>',
         '<p>The times in the waste scene are rounded values from studies that differ widely. Warmth, waves, microbes and the thickness of the wall matter a lot. The loss of plastic is stretched out from slow rates measured over short times, so nobody can promise the result. The enzyme is drawn as a plain clump and works far too slowly here: a real one makes several cuts per second.</p>',
-        '<p>The gel follows swelling theory, fitted to 300 times its weight in pure water and 47 times in salt water as strong as urine. The net is drawn hundreds of times too coarse. Real nappies differ in how much gel they contain, and pressing takes some liquid out of the gel too.</p>',
+        '<p>The gel follows swelling theory, fitted to 300 times its weight in pure water and 47 times in salt water as strong as urine. Real grains take up roughly 30 to 60 times, depending on the make and on how it is measured. The net is drawn hundreds of times too coarse. Real nappies differ in how much gel they contain, and pressing takes some liquid out of the gel too.</p>',
       ].join(''),
     },
   ],
@@ -121,8 +121,10 @@ export default {
     },
   ],
   sources: [
-    { title: 'OpenStax Organic Chemistry, ch. 31 — Synthetic Polymers', url: 'https://openstax.org/books/organic-chemistry/pages/31-why-this-chapter' },
+    { title: 'Organic Chemistry, section 31.1: Chain-Growth Polymers', by: 'OpenStax', url: 'https://openstax.org/books/organic-chemistry/pages/31-1-chain-growth-polymers' },
+    { title: 'Organic Chemistry, section 31.7: Polymer Structure and Physical Properties', by: 'OpenStax', url: 'https://openstax.org/books/organic-chemistry/pages/31-7-polymer-structure-and-physical-properties' },
     { title: 'Nobel Prize in Chemistry 1953 — Hermann Staudinger', url: 'https://www.nobelprize.org/prizes/chemistry/1953/staudinger/facts/' },
+    { title: 'Global Plastics Outlook', by: 'OECD', year: 2022, url: 'https://doi.org/10.1787/de747aef-en' },
     { title: 'Our World in Data — Plastic Pollution', url: 'https://ourworldindata.org/plastic-pollution' },
   ],
 };

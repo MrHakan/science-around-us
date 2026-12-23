@@ -35,7 +35,7 @@ export default {
       body: [
         '<p>Surface tension is weak. Along an edge one metre long it pulls with only 0.07 newtons, about the weight of two sugar cubes. For you it hardly matters. You come out of the bath with about half a litre of water on your skin and barely notice.</p>',
         '<p>For a wet fly this is a disaster. The film of water on it weighs more than the fly itself. When things get smaller, their weight shrinks much faster than their edges. Below a few millimetres, the skin of water rules.</p>',
-        '<p>Soap weakens it. Soap molecules crowd into the surface and take the place of water molecules there. The tension falls to less than half, and water gets into fibres and corners that it could not reach before.</p>',
+        '<p>Soap weakens it. Soap molecules crowd into the surface and take the place of water molecules there. The tension falls to about half, and water gets into fibres and corners that it could not reach before.</p>',
       ].join(''),
     },
     {
@@ -112,7 +112,7 @@ export default {
         'It weakens the pull between the molecules at the surface',
       ],
       answer: 2,
-      why: 'Soap molecules push in between the water molecules at the surface. The surface tension falls to less than half, and water can wet things that it ran off before.',
+      why: 'Soap molecules push in between the water molecules at the surface. The surface tension falls to about half, and water can wet things that it ran off before.',
     },
     {
       q: 'A giant water strider is ten times as long as a normal one, with the same shape. What happens on a pond?',

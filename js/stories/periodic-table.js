@@ -21,7 +21,7 @@ export default [
     slug: 'why-does-gold-never-rust',
     q: 'Why does gold never rust?',
     path: ['periodic-table', 'redox', 'bonding'],
-    answer: 'Rust forms when a metal hands electrons to oxygen. Iron gives them up willingly. Gold holds its outer electrons more tightly than any other metal, almost as greedily as oxygen itself. So oxygen gains nothing by staying, and gold keeps its shine for thousands of years.',
+    answer: 'Rust forms when a metal hands electrons to oxygen. Iron gives them up willingly. Gold pulls on shared electrons harder than any other metal, so it comes closest to oxygen itself. Oxygen gains nothing by staying, and gold keeps its shine for thousands of years.',
     steps: [
       { title: 'Ten years in the rain', text: 'An iron nail and a gold ring lie outside, with their atoms drawn large behind them. The nail turns brown and crumbles. The ring looks as it did on the first day.', view: 'rain', set: { mode: 'rust', years: 10 }, ease: 5, hold: 13, memos: [{ at: 'nail', title: 'Iron', text: 'Rusting.' }, { at: 'ring', title: 'Gold', text: 'Unchanged.' }] },
       { title: 'Iron lets go', text: 'Watch the iron surface. Oxygen lands, and iron atoms pass electrons to it (blue dots). Joined together they form rust, which is loose and flaky, so more oxygen gets through to the metal below.', view: 'iron', set: { years: 20 }, ease: 9, hold: 13, memos: [{ at: 'oxide', title: 'Rust', text: 'Iron and oxygen, locked together. Water helps the electrons move.' }] },

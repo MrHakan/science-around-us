@@ -40,7 +40,7 @@ export default {
   readouts: { a: 'First', b: 'Second', c: 'Third' },
   notes: {
     rim: { title: 'The old surface', text: 'Six million years ago the whole block was this high. Everything missing between the walls has been carried to the sea.' },
-    river: { title: 'The river', text: 'It only cuts straight down, a hair’s breadth or two each year. It is far narrower than its canyon.' },
+    river: { title: 'The river', text: 'It only cuts straight down, by a few hairs’ breadths each year. It is far narrower than its canyon.' },
     pebble: { title: 'A pebble at work', text: 'The current lifts it, drops it, and every landing chips off a speck of rock. Clear water alone hardly cuts at all.' },
     outer: { title: 'The outside of a bend', text: 'Water runs fast here and eats into the bank. This side moves outwards.' },
     swirl: { title: 'Corkscrew', text: 'In a bend the top water drifts to the outside and the bottom water to the inside, while all of it runs downstream.' },

@@ -266,7 +266,8 @@ function high(s) {
   const full = s.tone('#d3372c'), empty = s.tone('#6a2440'), oxygen = s.tone('red'), waste = s.tone('grey'), mix = new THREE.Color(), q0 = new THREE.Quaternion(), e0 = new THREE.Euler(), v0 = new THREE.Vector3();
   const tag = s.label('', () => root.visible && [C[0] + 1.35, C[1] - 0.75, 0.3], { side: 'right' }); s.label('oxygen', () => root.visible && [C[0] - 0.35, C[1] + 0.5, 0.3], { side: 'left', plain: true });
   s.anchor('sacAir', () => root.visible && [C[0] + 0.35, C[1] + 0.35, 0.1]); s.anchor('climber', () => root.visible && [who.position.x - 0.03, who.position.y + 0.45, who.position.z + 0.05]); s.anchor('summit', () => root.visible && [MX, TOP, 0]); s.anchor('cells', () => root.visible && [C[0] + 0.1, C[1] - 1.03, 0.25]); s.anchor('seat', () => root.visible && [C[0] + 1.0, C[1] - 0.45, 0.25]);
-  const state = (h) => { const PB = barometer(h), co2 = look(p.used ? CO2_USED : CO2_NEW, h), inspired = 0.2095 * (PB - 47) + (p.bottle ? 28 : 0), PA = Math.max(3, inspired - co2 / 0.82), Pa = Math.max(2, PA - 4.5); return { PB, co2, PA, Pa, S: seats(Pa) }; };
+  // The bottle adds 20 mmHg of oxygen: about 3 litres a minute mixed into 100 litres of breath a minute.
+  const state = (h) => { const PB = barometer(h), co2 = look(p.used ? CO2_USED : CO2_NEW, h), inspired = 0.2095 * (PB - 47) + (p.bottle ? 20 : 0), PA = Math.max(3, inspired - co2 / 0.82), Pa = Math.max(2, PA - 4.5); return { PB, co2, PA, Pa, S: seats(Pa) }; };
   let clock = 0, now = state(0), run = 0;
   return {
     root,

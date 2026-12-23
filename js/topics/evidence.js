@@ -66,7 +66,7 @@ export default {
     'Builders say “measure twice, cut once”: a second reading catches a slip that one reading would miss.',
     'A kitchen scale has a zero or “tare” button, which removes a systematic error before you weigh.',
     'In a blind taste test, the labels are hidden so that the brand cannot sway your opinion.',
-    'A new medicine is only approved after trials that compare it with a placebo or with the usual treatment.',
+    'Most new medicines are approved only after trials that compare them with a placebo or with another treatment.',
   ],
   misconception: {
     wrong: 'If the treated group did better than the untreated group, the treatment works.',
@@ -131,5 +131,6 @@ export default {
     { title: 'Understanding Science — University of California, Berkeley', url: 'https://undsci.berkeley.edu/' },
     { title: 'NHS — Clinical trials', url: 'https://www.nhs.uk/tests-and-treatments/clinical-trials/' },
     { title: 'The James Lind Library — James Lind and scurvy: 1747 to 1795', url: 'https://www.jameslindlibrary.org/articles/james-lind-and-scurvy-1747-to-1795/' },
+    { title: 'Clinical Trial Evidence Supporting FDA Approval of Novel Therapeutic Agents, 2005–2012', by: 'N. S. Downing et al.', year: 2014, url: 'https://doi.org/10.1001/jama.2013.282034' },
   ],
 };

@@ -51,7 +51,7 @@ export default {
       title: 'What the lab leaves out', deeper: true,
       body: [
         '<p>In “Block on a plank” each pair of surfaces has two fixed friction numbers from a textbook table. Real values change with dirt, dampness, temperature and time. The bumps in the magnifier are drawn far too high, and far more of them touch than in reality.</p>',
-        '<p>The ice shows a few hundred molecules in simple rows. Real ice is built of six-sided rings. The friction curve follows the trend that was measured for steel on ice. The warming by the sliding itself, which matters at skating speed, is not shown.</p>',
+        '<p>The ice shows a few hundred molecules in simple rows. Real ice is built of six-sided rings. The friction curve follows measurements with a steel ball on ice. Its rise close to zero degrees is an estimate, because it depends on the shape of the blade. The red arrow stops growing below about −70 °C. The warming by the sliding itself, which matters at skating speed, is not shown.</p>',
         '<p>The tyre uses one rule from aircraft tests for the speed at which water carries the wheel, and a rough estimate of how much water the grooves can take. Real tyres differ. A rough road also helps to drain the water.</p>',
         '<p>In “Gecko” all sizes in the closer views are sketches. The atoms are drawn as simple balls, and the clouds shift far more slowly than in nature.</p>',
       ].join(''),
@@ -74,7 +74,7 @@ export default {
   tryThis: [
     'Press “Tilt until it slips”. Wood on wood holds up to about 27 degrees, then it slides and does not stop.',
     'Change “Weights on the block” from 1 to 4 and tilt again. More bumps touch, but the block slips at the same angle.',
-    'Choose “Ice” and drag “Temperature of the ice” to −90 °C. The loose orange molecules disappear and friction rises more than ten times.',
+    'Choose “Ice” and drag “Temperature of the ice” to −90 °C. The loose orange molecules disappear and friction rises more than thirty times.',
     'Choose “Tyre” and turn the view so that you look from below. Set “Depth of the grooves” to 0 and raise “Speed” until nothing touches.',
     'Choose “Gecko”, zoom to “Toe” and raise “Angle of the hairs” past 30 degrees. The toe rolls up and lets go.',
   ],

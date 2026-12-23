@@ -35,8 +35,8 @@ export default {
       title: 'Why the masts are so tall',
       body: [
         '<p>Every line has some resistance, and the current in it makes heat. Double the current, and the loss is four times as large. So the grid sends its power with as little current as it can, and that means with a very high voltage.</p>',
-        '<p>Near the power station a transformer raises the voltage to several hundred thousand volts. Near the town others bring it down in steps. The wires must hang high and far apart, because such a voltage can jump through metres of air. On the whole way from the power station to the socket, most countries lose between 5 and 10 percent.</p>',
-        '<p>Transformers need <span class="term" data-def="Electric current that changes its direction many times every second.">alternating current</span>. That is one reason why the current in your socket changes its direction 50 or 60 times a second.</p>',
+        '<p>Near the power station a transformer raises the voltage to several hundred thousand volts. Near the town others bring it down in steps. The wires must hang high and far apart, because such a voltage can jump through metres of air. On the whole way from the power station to the socket, about 7 percent is lost worldwide. In some countries it is under 5 percent, in others more than 15.</p>',
+        '<p>Transformers need <span class="term" data-def="Electric current that changes its direction many times every second.">alternating current</span>. That is one reason why the current in your socket runs to and fro 50 or 60 times a second.</p>',
       ].join(''),
     },
     {
@@ -69,8 +69,8 @@ export default {
     'Earphones are loudspeakers with a coil thinner than a pencil.',
   ],
   misconception: {
-    wrong: 'High-voltage lines carry very large currents.',
-    right: 'The voltage is high so that the current can be small. For the same power, forty times the voltage needs only a fortieth of the current.',
+    wrong: 'The higher the voltage of a power line, the larger the current in it.',
+    right: 'For the same power it is the other way round: forty times the voltage needs only a fortieth of the current. The largest lines still carry more than a thousand amperes, because they feed whole cities.',
   },
   relation: {
     formula: '<i>F</i> = <i>B</i> · <i>I</i> · <i>L</i> &nbsp; and &nbsp; <i>U</i><sub>2</sub> / <i>U</i><sub>1</sub> = <i>N</i><sub>2</sub> / <i>N</i><sub>1</sub>',
@@ -130,6 +130,7 @@ export default {
     { title: 'College Physics 2e, section 22.8: Torque on a Current Loop: Motors and Meters', by: 'OpenStax', url: 'https://openstax.org/books/college-physics-2e/pages/22-8-torque-on-a-current-loop-motors-and-meters' },
     { title: 'University Physics Volume 2, section 11.4: Magnetic Force on a Current-Carrying Conductor', by: 'OpenStax', url: 'https://openstax.org/books/university-physics-volume-2/pages/11-4-magnetic-force-on-a-current-carrying-conductor' },
     { title: 'College Physics 2e, section 23.7: Transformers', by: 'OpenStax', url: 'https://openstax.org/books/college-physics-2e/pages/23-7-transformers' },
+    { title: 'Electric power transmission and distribution losses (% of output)', by: 'World Bank', url: 'https://data.worldbank.org/indicator/EG.ELC.LOSS.ZS' },
     { title: 'Electric generators and motors: An overview', by: 'I. G. Boldea', year: 2017, url: 'https://doi.org/10.23919/tems.2017.7911104' },
   ],
 };

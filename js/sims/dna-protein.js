@@ -45,7 +45,7 @@ export default {
     pair: { title: 'Letter pairs', text: 'A always sits opposite T, and C opposite G. So each side of the ladder fixes the other.' },
     ribo: { title: 'The ribosome', text: 'It reads three letters at a time and hooks on the building block they stand for.' },
     shelf: { title: 'A thousand thick books', text: 'All 3.1 billion letters of human DNA would fill about this many books of a thousand pages each.' },
-    lamp: { title: 'Genes along the thread', text: 'Each lamp stands for a few hundred genes. Green ones are used by almost every cell, orange ones only by this kind.' },
+    lamp: { title: 'Genes along the thread', text: 'Each lamp stands for a few hundred genes. Green ones are used by almost every kind of cell, orange ones only by this kind.' },
     core: { title: 'The nucleus', text: 'Your DNA stays in here. The message from the vaccine never goes in.' },
   },
   anchors: ['copy', 'word', 'chainEnd', 'typoAt', 'recipe', 'person', 'cellAt', 'special', 'bubble', 'message', 'spike', 'watcher', 'antibody', 'caught'],
@@ -119,7 +119,7 @@ function library(s) { // 1 unit = 1 metre: a thousand books, 4 centimetres thick
   return {
     root,
     update(dt) { out += clamp((p.recipes ? 1 : 0) - out, -dt * 1.5, dt * 1.5); B.forEach((b, i) => { const k = picks.includes(i); books.turn(i, b.x, b.y, -0.14 + (k ? 0.17 * ease(out) : 0), b.h, q).tint(i, k ? b.c.clone().lerp(hot, ease(out)) : b.c.clone().lerp(s.tone('white'), 0.55 * ease(out))); }); books.done(); },
-    read() { s.read('a', '1,000 books of 1,000 pages'); s.read('b', '3.1 billion, copied into almost every cell'); s.read('c', p.recipes ? 'Recipes for proteins fill only about 15 of the books' : 'All of this fits into a speck you cannot see'); },
+    read() { s.read('a', '1,000 books of 1,000 pages'); s.read('b', '3.1 billion, in almost every kind of cell'); s.read('c', p.recipes ? 'Recipes for proteins fill only about 15 of the books' : 'All of this fits into a speck you cannot see'); },
   };
 }
 
@@ -154,7 +154,7 @@ function cells(s) {
 
 // ---------- 4. an mRNA vaccine ----------
 
-const WHEN = ['The jab goes into a muscle', 'First hours: the bubble is taken in', 'First day: ribosomes read the message', 'Days 1 to 7: spikes on show', 'Weeks 1 to 2: the immune system reacts', 'After 2 weeks: message and spikes are gone', 'Months later: the real virus arrives'];
+const WHEN = ['The jab goes into a muscle', 'First hours: the bubble is taken in', 'First day: ribosomes read the message', 'Days 1 to 7: spikes on show', 'Weeks 1 to 2: the immune system reacts', 'After some weeks: message and spikes are gone', 'Months later: the real virus arrives'];
 
 function vaccine(s) {
   const { p } = s, root = s.add(s.group()), rand = s.rng(31), T = s.THREE, CX = 0.95, RX = 2.25, RZ = 1.72, V = (x, y, z) => new T.Vector3(x, y, z), up = V(0, 1, 0), q = new T.Quaternion();

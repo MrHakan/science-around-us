@@ -244,11 +244,13 @@ function scope(s) {
       rays.forEach((r, i) => { const k = i < 3 ? 1 : -1, h = (i % 3 - 1) * a * 0.92, tilt = SLOPE * 1.35 * k, yi = yF * k, slope = (yi - h) / Lo, hE = yi + slope * Le, s2 = -yi / Le, x2 = 4.1; r.set([[XO - 1.6, Y + h + tilt * 1.6, Z], [XO, Y + h, Z], [xF, Y + yi, Z], [xE, Y + hE, Z], [Math.min(x2, xE + Math.abs((0.02 - hE) / (s2 || 1)) + 1.0), Y + hE + s2 * (Math.min(x2, xE + Math.abs((0.02 - hE) / (s2 || 1)) + 1.0) - xE), Z]]); });
       little.at(0, xF, Y + yF, Z).at(1, xF, Y - yF, Z).done(); bar.position.set(xF, Y, Z); bar.scale.y = Math.abs(yF) * 2;
       // A usual eyepiece shows a field about 50 degrees wide; the Moon is half a degree wide without a telescope.
-      size.value = (0.52 * M) / 50; const sharp = 138 / p.wide; soft.value = Math.max(0, Math.log2((3 * sharp) / 2.6)); // blur shown three times too strong: this disc is far smaller than the view of a real eye bright.value = clamp(((p.wide / M) / 2.2) ** 2, 0.4, 1.5); eye.position.x = 4.35;
+      size.value = (0.52 * M) / 50; const sharp = 138 / p.wide; soft.value = Math.max(0, Math.log2((3 * sharp) / 2.6)); // blur shown three times too strong: this disc is far smaller than the view of a real eye
+      // Brightness goes with the square of the light beam that enters the eye (at most 7 mm wide); squeezed here, so that a hundredfold difference still fits on a screen.
+      bright.value = Math.min(1.2, 0.35 + 0.4 * Math.log10(1 + 40 * (Math.min(7, p.wide / M) / 2.2) ** 2));
     },
     update(dt, t2) {
       rays.forEach((r) => r.run(t2, 1.8)); if ((clock += dt) < 0.12) return; clock = 0;
-      s.read('a', 'the Moon, half a degree wide'); s.read('b', `${fmt(0.52 * M, 0)} degrees wide`); s.read('c', `${fmt(M, 0)} times larger, ${fmt((p.wide / 7) ** 2, 0)} times more light`); s.read('d', `craters from ${fmt((138 / p.wide) * 1.86, 0)} km across are visible`); s.read('e', M > p.wide * 2 ? 'Too much: larger, but not sharper' : 0.52 * M > 50 ? 'Only a part of the Moon fits in' : 'The Moon fills more of your view');
+      s.read('a', 'the Moon, half a degree wide'); s.read('b', `${fmt(0.52 * M, 0)} degrees wide`); s.read('c', `${fmt(M, 0)} times larger, ${fmt((p.wide / 7) ** 2, 0)} times more light`); s.read('d', `craters from ${fmt(Math.max(138 / p.wide, 60 / M) * 1.86, 0)} km across are visible`); s.read('e', M > p.wide * 2 ? 'Too much: larger, but not sharper' : 0.52 * M > 50 ? 'Only a part of the Moon fits in' : 'The Moon fills more of your view');
     },
     chart(ctx, w, h, c) {
       const X = (f) => 46 + (f / 42) * (w - 60), Y2 = (v) => h - 26 - (Math.min(v, 200) / 200) * (h - 48), pts = []; axes(ctx, c, X(0), Y2(200), X(42), Y2(0), 'magnification', 'focal length of the eyepiece (mm)', [10, 20, 30].map((v) => [X(v), v])); ctx.fillStyle = c.muted; for (const v of [100, 200]) ctx.fillText(v, 18, Y2(v) + 4);
@@ -261,7 +263,7 @@ function scope(s) {
 // ---------- 4. a glass fibre ----------
 
 function fibre(s) {
-  const { p, THREE } = s, { root, tag, pin } = scene(s), R = 0.17, YA = 1.05, XA = -4.1; // a glass rod in place of a fibre thinner than a hair
+  const { p, THREE } = s, { root, tag, pin } = scene(s), R = 0.17, YA = 1.05, XA = -4.1; // a glass rod in place of a fibre about as thin as a hair
   root.add(table(s, { w: 11.4, d: 4, h: 0.18, name: 'darkwood' }));
   const lamp2 = s.group(s.cyl(0.2, 1.1, 'black', { rot: [0, 0, PI / 2], at: [-0.62, 0, 0] }), s.cyl(0.23, 0.16, 'steel', { rot: [0, 0, PI / 2], at: [-0.12, 0, 0] }), s.box(0.2, 0.06, 0.1, 'red', { r: 0.02, at: [-0.6, 0.2, 0] })); lamp2.scale.setScalar(0.85); lamp2.position.set(XA - 0.28, YA, 0); root.add(lamp2, s.cyl(0.05, YA, 'steel', { at: [XA - 0.95, YA / 2, 0] }), s.box(0.7, 0.08, 0.6, 'iron', { at: [XA - 0.95, 0.04, 0] }));
   const catcher = s.group(s.box(0.16, 1.1, 1.1, 'white', { r: 0.03 })), card = s.glow('hot', 1.6, { opacity: 0 }), sign = led(s, { size: 0.8, legs: 0.25 }); sign.position.set(0.1, 0.85, 0); catcher.add(sign); root.add(catcher, card); const post = s.cyl(0.05, 1, 'steel'); root.add(post, s.box(0.7, 0.08, 0.6, 'iron', { at: [4.55, 0.04, 0] }));

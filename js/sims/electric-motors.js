@@ -131,7 +131,7 @@ function motorScene(s) {
   const cells = s.group(); for (let i = 0; i < 2; i++) { const b = battery(s, { h: 1.05, r: 0.23 }); b.rotation.z = -PI / 2; b.position.set(-1.05 + i * 1.05, 0.26, 0); cells.add(b); } cells.add(s.box(2.3, 0.09, 0.62, 'black', { r: 0.03, at: [0, 0.05, 0] })); cells.position.set(3.35, 0, 2.2); cells.rotation.y = 0.15; root.add(cells);
   const real = motor(s, { l: 1.25, r: 0.46 }); real.position.set(3.45, 0.55, -1.1); real.rotation.y = 0.5; root.add(real);
   const red = cord(s, root, 24, 'red', 0.04), black = cord(s, root, 24, 'black', 0.04);
-  red.set(curve(s, [[0.94, 0.2, 1.75], [1.3, 0.1, 2.1], [1.7, 0.06, 2.2], [2.05, 0.15, 2.3], [2.2, 0.27, 2.36]], 24)); black.set(curve(s, [[-0.94, 0.2, 1.75], [-1.1, 0.08, 2.35], [0.4, 0.06, 2.72], [3, 0.06, 2.85], [4.45, 0.07, 2.65], [4.55, 0.27, 2.02]], 24));
+  black.set(curve(s, [[0.94, 0.2, 1.75], [1.3, 0.1, 2.1], [1.7, 0.06, 2.2], [2.05, 0.15, 2.3], [2.2, 0.27, 2.36]], 24)); red.set(curve(s, [[-0.94, 0.2, 1.75], [-1.1, 0.08, 2.35], [0.4, 0.06, 2.72], [3, 0.06, 2.85], [4.45, 0.07, 2.65], [4.55, 0.27, 2.02]], 24));
   // The turning part: axle, three coils (one or all shown) and the commutator.
   const turn = s.group(); turn.position.set(0, Y, 0); root.add(turn);
   turn.add(s.cyl(0.075, 4.75, 'steel', { rot: [PI / 2, 0, 0], at: [0, 0, 0.25] }));
@@ -165,7 +165,8 @@ function motorScene(s) {
       const force = N * p.tesla * I * 0.04; // newtons on each side
       for (const [k, A] of [[1, F1], [-1, F2]]) { const [x, y] = side(k), L = clamp(force * 1.1, -1.35, 1.35) * sense * k; A.set([x, y + Math.sign(L) * 0.12, 0.1], [x, y + Math.sign(L) * 0.12 + L, 0.1]); if (Math.abs(L) < 0.05) A.visible = false; }
       field.forEach((A, i) => { const y = Y + (Math.floor(i / 3) - 1) * 0.55, z = -0.9 + (i % 3) * 0.8, L = 0.75 * (p.tesla / 0.5) ** 0.5; A.set([-L, y, z], [L, y, z]); });
-      mid += I * sense * dt * 0.5; frames[act].updateMatrixWorld(true);
+      cells.rotation.y = p.volts < 0 ? 0.15 + PI : 0.15; mid -= I * sense * dt * 0.5; // the current comes from the plus end into the left-hand brush; the path below starts at the right-hand one
+      frames[act].updateMatrixWorld(true);
       const path = [[0.26, Z1 + 0.35], [R + 0.05, Z1], [R + 0.05, Z0], [-R - 0.05, Z0], [-R - 0.05, Z1], [-0.26, Z1 + 0.35]], len = [1.05, 2.5, 2.06, 2.5, 1.05], all = 9.16;
       for (let i = 0; i < 26; i++) { let d = ((((i / 26 + mid / all * 1.4) % 1) + 1) % 1) * all, k = 0; while (k < 4 && d > len[k]) { d -= len[k]; k++; } const u = d / len[k], A = path[k], B = path[k + 1]; V.set(A[0] + (B[0] - A[0]) * u, 0.16, A[1] + (B[1] - A[1]) * u).applyMatrix4(frames[act].matrixWorld); if (Math.abs(I) > 0.03) run.at(i, V.x, V.y, V.z); else run.hide(i); if (i === 5) flowAt.copy(V); } run.done();
       stuck = Math.abs(w) < 0.12 ? stuck + dt : 0;

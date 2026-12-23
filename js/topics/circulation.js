@@ -20,7 +20,7 @@ export default {
       title: 'How lungs load oxygen into blood',
       body: [
         '<p>Breathe out on a cold window and you see warm, damp air leave your lungs. Every breath pulls fresh air down branching airways into hundreds of millions of tiny air sacs called <span class="term" data-def="Hundreds of millions of tiny, thin-walled air sacs in the lungs where oxygen enters the blood and carbon dioxide leaves.">alveoli</span>.</p>',
-        '<p>Spread flat, all those tiny air sacs would cover tens of square metres — roughly the floor of a small flat. That huge, thin surface lets oxygen slip quickly into the capillaries wrapped around each sac.</p>',
+        '<p>Spread flat, all those tiny air sacs would cover more than a hundred square metres, about half a tennis court. That huge, thin surface lets oxygen slip quickly into the capillaries wrapped around each sac.</p>',
         '<p>Inside red blood cells, oxygen binds to an iron-rich protein called <span class="term" data-def="The iron-containing red protein in red blood cells that picks up oxygen in the lungs and releases it to body tissues.">haemoglobin</span>, turning the blood bright red. At the same time, waste carbon dioxide leaves the blood to be breathed out. The air you breathe in is about 21 percent oxygen; the air you breathe out still has about 16 percent oxygen and about 4 percent carbon dioxide.</p>',
       ].join(''),
     },
@@ -29,7 +29,8 @@ export default {
       body: [
         '<p>Sprint for a bus and within seconds your chest is pounding and your breath comes fast. Working muscles burn more food for energy, so they need much more oxygen and produce much more carbon dioxide.</p>',
         '<p>At rest, an adult heart beats about 60 to 100 times a minute and pumps about 70 millilitres with each beat. That comes to about 5 litres every minute — roughly your entire blood supply circling your body once a minute — while you take about 12 to 20 breaths a minute.</p>',
-        '<p>During hard exercise, your heart both beats faster and squeezes out more blood per beat, multiplying the flow several times over. Meanwhile, rising carbon dioxide in your blood is the main signal that tells your brain to make you breathe faster and deeper.</p>',
+        '<p>During hard exercise, your heart both beats faster and squeezes out more blood per beat, multiplying the flow several times over.</p>',
+        '<p>You also breathe faster and deeper. That order seems to come mostly from the brain itself, as it starts the movement, and from sensors in the working muscles. The carbon dioxide in the blood leaving your lungs hardly rises, because the faster breathing blows it off. When you hold your breath, though, it builds up and becomes the main signal to breathe.</p>',
       ].join(''),
     },
     {
@@ -43,7 +44,7 @@ export default {
       title: 'What the lab leaves out', deeper: true,
       body: [
         '<p>The lab sends all blood through one muscle. Real blood splits into parallel routes for the brain, kidneys, gut, skin and muscles, and the body widens some and narrows others. The model also leaves out blood pressure. The pale one-way valves are drawn, but they do not open and close here; in life you hear them snap shut as your heartbeat. The numbers are for a healthy adult of about 70 kg; yours will differ.</p>',
-        '<p>In “One air sac” a few hundred balls stand for billions of billions of molecules, and holding your breath takes longer to show in real blood, because the lungs hold a store of air.</p>',
+        '<p>In “One air sac” a few hundred balls stand for about a hundred thousand billion molecules, and holding your breath takes longer to show in real blood, because the lungs hold a store of air.</p>',
         '<p>“Vein under skin” follows red, green and blue light as if the skin were of one even kind, although its layers are drawn. Real skin also has hair and different amounts of brown pigment, and published measurements of how skin treats light vary a lot. How strong the blue looks also depends on the size of the vein and on the lamp.</p>',
       ].join(''),
     },
@@ -116,5 +117,7 @@ export default {
     { title: 'OpenStax Biology 2e, ch. 40 — The Circulatory System', url: 'https://openstax.org/books/biology-2e/pages/40-introduction' },
     { title: 'OpenStax Biology 2e, ch. 39 — The Respiratory System', url: 'https://openstax.org/books/biology-2e/pages/39-introduction' },
     { title: 'NHLBI — How the Heart Works', url: 'https://www.nhlbi.nih.gov/health/heart' },
+    { title: 'What makes a good lung?', by: 'E. R. Weibel', year: 2009, url: 'https://doi.org/10.4414/smw.2009.12270' },
+    { title: 'Anatomy and Physiology 2e, section 22.6: Modifications in Respiratory Functions', by: 'OpenStax', year: 2022, url: 'https://openstax.org/books/anatomy-and-physiology-2e/pages/22-6-modifications-in-respiratory-functions' },
   ],
 };
