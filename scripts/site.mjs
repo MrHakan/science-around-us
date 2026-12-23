@@ -14,13 +14,15 @@ import { FIELDS, TOPICS, topicById, topicsIn, groupsIn } from '../js/topics.js';
 import { QUESTIONS } from '../js/questions.js';
 import { SOURCES } from '../js/sources.js';
 import { TEXTBOOKS } from '../js/textbooks.js';
+import { reportLine } from '../js/report.js';
 
 export const SITE_URL = 'https://mrhakan.github.io/science-around-us/';
 const BASE = new URL(SITE_URL).pathname; // '/science-around-us/'
 const repo = new URL('../', import.meta.url);
-const OG_IMAGE = `${SITE_URL}og.png`;
+/** The picture for shared links: a page's own scene (npm run share), or the island of the home page. */
+const shareImage = (route) => (topicById(route) || route.startsWith('questions/') ? `${SITE_URL}share/${route}.jpg` : `${SITE_URL}og.png`);
 /** Files and folders that make up the deployed site. */
-export const SITE_FILES = ['index.html', 'favicon.svg', 'og.png', 'css', 'js', 'assets'];
+export const SITE_FILES = ['index.html', 'favicon.svg', 'og.png', 'css', 'js', 'assets', 'share'];
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const strip = (html) => String(html).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
@@ -86,6 +88,7 @@ async function content(route, up) {
         <ol>${story.steps.map((x) => `<li><strong>${x.title}.</strong> ${x.text}${x.memos?.length ? `<ul>${x.memos.map((m) => `<li>${m.title ? `<strong>${m.title}:</strong> ` : ''}${m.text}</li>`).join('')}</ul>` : ''}</li>`).join('')}</ol>
         <h2>Follow the trail</h2><ul>${item.path.map((id) => `<li><a href="${link(up, id)}">${esc(topicById(id).title)}</a> — ${esc(topicById(id).short)}</li>`).join('')}</ul>
         <h2>Where this comes from</h2><ul>${story.sources.map(sourceItem).join('')}</ul>
+        ${reportLine(item.q, route)}
       </article>`,
     };
   }
@@ -145,6 +148,7 @@ async function content(route, up) {
         <h2>Related ideas</h2><ul>${topic.related.map((id) => `<li><a href="${link(up, id)}">${esc(topicById(id).title)}</a></li>`).join('')}</ul>
         ${QUESTIONS.some((q) => q.sim === topic.id) ? `<h2>Questions this lab answers</h2><ul>${QUESTIONS.filter((q) => q.sim === topic.id).map((q) => `<li><a href="${link(up, `questions/${q.slug}`)}">${esc(q.q)}</a></li>`).join('')}</ul>` : ''}
         <h2>Sources and further reading</h2><ul>${mod.sources.map(sourceItem).join('')}</ul>
+        ${reportLine(topic.title, topic.id)}
       </article>`,
     };
   }
@@ -170,10 +174,10 @@ export async function renderRoute(route) {
     `<meta property="og:title" content="${esc(c.title)}">`,
     `<meta property="og:description" content="${esc(c.description)}">`,
     `<meta property="og:url" content="${url}">`,
-    `<meta property="og:image" content="${OG_IMAGE}">`,
+    `<meta property="og:image" content="${shareImage(route)}">`,
     '<meta property="og:image:width" content="1200">',
     '<meta property="og:image:height" content="630">',
-    '<meta property="og:image:alt" content="Around Us — the science behind everything you see">',
+    `<meta property="og:image:alt" content="${c.article ? `${esc(c.title.replace(/ — Around Us$/, ''))} Beside it, a picture of the 3D model.` : 'Around Us — the science behind everything you see'}">`,
     '<meta name="twitter:card" content="summary_large_image">',
     c.jsonld ? `<script type="application/ld+json">${JSON.stringify(c.jsonld).replace(/</g, '\\u003c')}</script>` : '',
   ].filter(Boolean).join('\n  ');

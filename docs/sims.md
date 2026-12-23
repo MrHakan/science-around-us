@@ -240,6 +240,7 @@ export default [
 ```sh
 npm run check -- my-idea            # text, simulation and story rules; takes a second
 npm run index                       # after adding or renaming a question
+npm run share -- my-idea            # pictures for shared links: the idea and its questions (look at them)
 npm run refs -- my-idea             # do the references open, and are the titles right? (needs the network)
 npm run look -- my-idea views       # contact sheet of all views  → test-results/look-my-idea.png
 npm run look -- my-idea story       # one picture per story step (story:2 = the second story only)
@@ -247,6 +248,8 @@ npm run look -- my-idea set:mode=b,speed=20 view:pump wait:3     # one hand-made
 npm run look -- my-idea story:1 phone      # also: dark, webgpu
 npm run props -- "person(s, { shirt: 'red' })" "s.box(1, 1, 1, 'wood')" out:mine     # any models side by side → test-results/mine.png
 ```
+
+A shared question shows the first step of its story. If another step says more, name it in `scripts/share-steps.json` (`"slug": 3`) and draw again.
 
 `npm run look` renders at full quality; add `low` for the light version, `dark` for the dark theme.
 
