@@ -1,8 +1,10 @@
 // Draws the pictures shown when somebody shares a link to one idea or question: its own 3D scene next to its title.
 //   npm run share -- atoms how-do-you-fly-to-mars     these pages (ids of ideas, slugs of questions)
+//   npm run share -- only atoms                       an idea without its questions
 //   npm run share -- new                              every page that has no picture yet
 //   npm run share -- all [2/4]                        all of them, or one part of four (run the parts side by side)
-// They land in share/<address>.jpg. A question shows its first step; SHOW below names a better step where the first says too little.
+// They land in share/<address>.jpg. A question shows the first step of its story and an idea the first view of its lab.
+// scripts/share-steps.json names a better step where that says too little: "slug": 3, or for an idea "id": "slug:3".
 import { mkdir, readFile, writeFile, access } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { startServer } from '../tests/serve.mjs';
@@ -18,7 +20,7 @@ const file = (p) => new URL(`share/${p.route}.jpg`, repo);
 const args = process.argv.slice(2), part = args.find((a) => /^\d+\/\d+$/.test(a)), names = args.filter((a) => a !== part);
 if (!names.length) { console.error('usage: npm run share -- <ids and slugs> | new | all [n/m]'); process.exit(2); }
 const missing = async (p) => access(file(p)).then(() => false, () => true);
-let list = names.includes('all') ? PAGES : names.includes('new') ? (await Promise.all(PAGES.map(async (p) => (await missing(p)) && p))).filter(Boolean) : PAGES.filter((p) => names.includes(p.name) || names.includes(p.sim));
+let list = names.includes('all') ? PAGES : names.includes('new') ? (await Promise.all(PAGES.map(async (p) => (await missing(p)) && p))).filter(Boolean) : PAGES.filter((p) => names.includes(p.name) || (!names.includes('only') && names.includes(p.sim)));
 if (part) { const [n, m] = part.split('/').map(Number); list = list.filter((_, i) => i % m === n - 1); }
 
 const CSS = `
@@ -30,7 +32,7 @@ const CSS = `
   .card { position: fixed; inset: 0; z-index: 960; pointer-events: none; }
   .card div { position: absolute; left: 0; top: 0; bottom: 12px; width: 452px; box-sizing: border-box; padding: 52px 34px 40px 52px; background: var(--paper); display: flex; flex-direction: column; }
   .card b { font: 700 30px/1 var(--font-serif); letter-spacing: -0.01em; } .card b i { font-weight: 400; color: var(--muted); }
-  .card h1 { line-height: 1.1; margin: auto 0; letter-spacing: -0.015em; text-wrap: balance; overflow-wrap: break-word; }
+  .card h1 { line-height: 1.1; margin: auto 0; letter-spacing: -0.015em; text-wrap: balance; }
   .card p { font: 20px/1.4 var(--font-ui); margin: 0; color: var(--muted); }
   .card u { position: absolute; left: 0; right: 0; bottom: 0; height: 12px; }`;
 
@@ -42,11 +44,15 @@ try {
   const context = await browser.newContext({ viewport: { width: 1200, height: 630 }, colorScheme: 'light', reducedMotion: 'reduce' });
   await context.addInitScript(() => { localStorage.setItem('around-us:renderer', 'webgl'); localStorage.setItem('around-us:quality', 'high'); });
   for (const p of list) {
+    // The story and the step to show, if any.
+    const pick = SHOW[p.name], slug = p.sim ? p.name : pick?.split(':')[0], n = Number(p.sim ? pick ?? 1 : pick?.split(':')[1] ?? 1) - 1;
+    const from = slug && QUESTIONS.find((q) => q.slug === slug);
+    if (slug && !from) { problems.push(`${p.route}: no question ${slug}`); continue; }
     const page = await context.newPage();
     page.on('pageerror', (e) => problems.push(`${p.route}: ${e.message}`));
     try {
-      await page.goto(`${base}${p.route}/`);
-      await page.waitForFunction((story) => { document.querySelector('.lab-stage')?.scrollIntoView({ block: 'center' }); return window.__SIM__?.frames > 1 && (!story || window.__STORY__); }, Boolean(p.sim), { timeout: 60000, polling: 150 });
+      await page.goto(`${base}${slug ? `questions/${slug}` : p.route}/`);
+      await page.waitForFunction((story) => { document.querySelector('.lab-stage')?.scrollIntoView({ block: 'center' }); return window.__SIM__?.frames > 1 && (!story || window.__STORY__); }, Boolean(slug), { timeout: 60000, polling: 150 });
       await page.addStyleTag({ content: CSS });
       await page.evaluate(([title, colour, line]) => {
         const cover = document.createElement('div'), card = document.createElement('div');
@@ -55,14 +61,14 @@ try {
         card.querySelector('h1').textContent = title; card.querySelector('p').textContent = line; card.querySelector('u').style.background = colour;
         document.body.append(cover, card);
         const h = card.querySelector('h1'); // as large as fits
-        for (let s = 58; s > 30; s -= 2) { h.style.fontSize = `${s}px`; if (h.scrollWidth <= h.clientWidth && h.offsetHeight < 380) break; }
+        for (let s = 58; s > 30; s -= 2) { h.style.fontSize = `${s}px`; if (h.scrollWidth <= h.clientWidth && h.offsetHeight < 390) break; }
         if (window.__STORY__) window.__STORY__.play(false);
         window.__SIM__.lab.setPaused(true);
       }, [p.title, `var(--${p.field})`, p.sim ? 'Answered step by step on a moving 3D model.' : 'In plain words, with a 3D lab to play with.']);
       await page.waitForFunction(() => { const c = document.querySelector('.lab-stage .sim-canvas'); return Math.abs(c.width / c.height - 748 / 618) < 0.02; }, null, { timeout: 10000 }); // the stage measures its new size
       let seconds = 3;
-      if (p.sim) {
-        const story = (await import(new URL(`js/stories/${p.sim}.js`, repo))).default.find((x) => x.slug === p.name), n = (SHOW[p.name] ?? 1) - 1;
+      if (slug) {
+        const story = (await import(new URL(`js/stories/${from.sim}.js`, repo))).default.find((x) => x.slug === slug);
         for (let i = 0; i <= n; i++) { await page.evaluate((k) => window.__STORY__.show(k), i); await page.evaluate((s) => { for (let t = 0; t < s; t += 0.05) window.__SIM__.advance(0.05); }, stepSeconds(story.steps[i]) * (i === n ? 0.75 : 1)); }
         seconds = 0;
       }
