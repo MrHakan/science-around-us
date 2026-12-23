@@ -55,7 +55,7 @@ export default {
     lungsOn: { label: 'Lungs may answer', value: true, when: (p) => p.mode === 'blood' && p.breath === 'auto' },
   },
   actions: { fresh: { label: 'Fresh sample', primary: true }, one: 'Add 1 mL of acid', lemon: 'Eat a lemon', sprint: 'Run a sprint', wait: 'Wait a day', again: 'Start again' },
-  readouts: { a: 'Sample', b: 'pH', c: 'Added', d: 'Result' },
+  readouts: { a: { drip: 'Sample', pair: 'Glasses', blood: 'You see' }, b: 'pH', c: { drip: 'Base added', pair: 'Acid added', blood: 'In each litre' }, d: { drip: 'Result', pair: 'The buffer', blood: 'The body' } },
   notes: {
     tapSpot: { title: 'The burette', text: 'A glass tube with a scale and a tap. It shows how much base has run out, to a tenth of a millilitre.' },
     juice: { title: 'The flask', text: 'The sample, water, and two drops of indicator. A small magnet stirs it.' },
@@ -219,7 +219,7 @@ function pair(s, cell) {
       cups.forEach((q, i) => { const goal = i ? buffered(p.dose) : water(p.dose); q.pH += (goal - q.pH) * Math.min(1, dt * 3); q.jar.liquid.material.color.copy(paint(q.pH)); q.dial.set(q.pH / 14); q.tag.set(`pH ${fmt(q.pH, 1)}`); });
       cell.show(count(), { from, tone: '#9a86c8', second: '#4d80c9' });
       if ((clock += dt) < 0.12) return; clock = 0; const n = total() / 2, d = p.dose;
-      s.read('a', `100 mL of water, and the same with ${fmt(p.power)} mmol/L phosphate buffer`); s.read('b', `Water ${fmt(cups[0].pH, 1)}, buffer ${fmt(cups[1].pH, 1)}`); s.read('c', d >= 0 ? `${fmt(d, 1)} mL of strong acid (1 mol/L)` : `${fmt(-d, 1)} mL of strong base (1 mol/L)`); s.read('d', Math.abs(d) >= n ? 'The buffer is used up' : `Buffer can still catch ${fmt(n - d, 1)} mmol of acid`);
+      s.read('a', 'Water, and water with a buffer'); s.read('b', `Water ${fmt(cups[0].pH, 1)}, buffer ${fmt(cups[1].pH, 1)}`); s.read('c', d >= 0 ? `${fmt(d, 1)} mL, strong (1 mol/L)` : `None, but ${fmt(-d, 1)} mL of base`); s.read('d', Math.abs(d) >= n ? 'Is used up' : `Can still catch ${fmt(n - d, 1)} mmol of acid`);
     },
   };
 }
@@ -268,7 +268,7 @@ function blood(s, cell) {
       urine.visible = true; const u = 0.35 + clamp((24 - HCO()) * 0.06, 0, 0.6); urine.set([X + 0.62, Y - 1.0, 0.3], [X + 0.62 + u, Y - 1.0 - u * 0.75, 0.45]);
       pHtag.set(`pH ${fmt(pH, 2)}`); cell.show(count(), { from, tone: '#5d86c9', second: '#3a3a3c' });
       if ((clock += dt) < 0.12) return; clock = 0;
-      s.read('a', 'Blood: bicarbonate (blue) and carbon dioxide (black)'); s.read('b', `${fmt(pH, 2)} (healthy 7.35 to 7.45)`); s.read('c', `Bicarbonate ${fmt(HCO(), 1)} mmol/L, carbon dioxide ${fmt(co2 * 0.0307, 2)} mmol/L`); s.read('d', pH < 7.35 ? 'A little too acidic: you breathe harder' : pH > 7.45 ? 'Too basic: you feel dizzy, fingers tingle' : `In balance, breathing at ${fmt(vent * 100)} %`);
+      s.read('a', 'Bicarbonate (blue), carbon dioxide (black)'); s.read('b', `${fmt(pH, 2)} (healthy 7.35 to 7.45)`); s.read('c', `${fmt(HCO(), 1)} mmol of bicarbonate, ${fmt(co2 * 0.0307, 2)} of carbon dioxide`); s.read('d', pH < 7.35 ? 'A little too acidic: you breathe harder' : pH > 7.45 ? 'Too basic: you feel dizzy, fingers tingle' : `In balance, breathing at ${fmt(vent * 100)} %`);
     },
   };
 }

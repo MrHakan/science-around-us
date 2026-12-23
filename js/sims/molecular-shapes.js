@@ -55,7 +55,7 @@ export default {
     floor: { label: 'Drop lies on', value: 'ptfe', options: [{ value: 'ptfe', label: 'Non-stick coat' }, { value: 'metal', label: 'Bare metal' }], when: (p) => p.mode === 'coat' },
   },
   actions: { shake: { label: 'Shake the clouds', primary: true }, water: 'Water', ammonia: 'Ammonia', methane: 'Methane', co2: 'Carbon dioxide', splash: 'Splash the drop flat' },
-  readouts: { a: 'Example', b: 'Measured', c: 'Result', d: 'Also' },
+  readouts: { a: { shape: 'Molecule', field: 'Molecules', pans: 'Egg', coat: 'Surface' }, b: { shape: 'Angle', field: 'Lined up', pans: 'Slope', coat: 'Edge of the drop' }, c: { shape: 'Shape', field: 'Result', pans: 'What happens', coat: 'The water' }, d: { shape: 'Ends', field: 'Expected', pans: 'On the coat', coat: 'To pull it off' } },
   notes: {
     lonely: { title: 'A lone pair', text: 'Two electrons that hold no atom. They sit closer to the middle atom, so their cloud is wider and pushes harder.' },
     bond: { title: 'A bond', text: 'Two electrons shared with the outer atom. Their cloud reaches from atom to atom.' },
@@ -259,7 +259,7 @@ function shape(s) {
       }
       if ((clock += dt) > 0.1) {
         clock = 0; tag.set(`${fmt(ang, ang > 179.5 ? 0 : 1)}°`);
-        s.read('a', real[0]); s.read('b', `${fmt(ang, 1)}° between bonds (real molecule: ${real[4]}°)`); s.read('c', real[3]); s.read('d', real[5] ? `Has a + end and a − end (${real[5]} debye)` : 'No charged ends');
+        s.read('a', real[0]); s.read('b', `${fmt(ang, 1)}° between bonds (real molecule: ${real[4]}°)`); s.read('c', real[3]); s.read('d', real[5] ? `One +, one − (${real[5]} debye)` : 'Not charged');
       }
     },
   };
@@ -317,7 +317,7 @@ function field(s) {
       if ((clock += dt) < 0.2) return; clock = 0;
       const want = x > 0.01 ? 1 / Math.tanh(x) - 1 / x : 0;
       s.read('a', { water: 'Water, bent, 1.85 debye', straight: 'Water with a straight back (does not exist)', co2: 'Carbon dioxide, straight, 0 debye' }[p.kind]);
-      s.read('b', `Lined up: ${fmt(Math.max(0, mean) * 100, 0)} %`); s.read('c', polar ? (p.volts ? 'The field gets a grip on it' : 'No field: every way is as good as another') : 'The field finds nothing to turn'); s.read('d', `Law for many molecules: ${fmt(want * 100, 0)} %`);
+      s.read('b', `${fmt(Math.max(0, mean) * 100, 0)} %`); s.read('c', polar ? (p.volts ? 'The field gets a grip on it' : 'No field: every way is as good as another') : 'The field finds nothing to turn'); s.read('d', `${fmt(want * 100, 0)} %, for very many molecules`);
     },
   };
 }
@@ -388,7 +388,7 @@ function pans(s) {
         q.food.position.x = q.x; q.food.rotation.y = i ? 2.4 : 0.3;
       });
       if ((clock += dt) < 0.15) return; clock = 0;
-      s.read('a', 'Fried egg, 50 grams'); s.read('b', `Slope: ${fmt(p.tilt, 0)}°`); s.read('c', p.tilt < 6 ? 'Both eggs stay' : 'Egg on the coat slides, egg on steel holds'); s.read('d', 'On the coat it lets go at about 6°');
+      s.read('a', 'Fried, 50 grams'); s.read('b', `${fmt(p.tilt, 0)}°`); s.read('c', p.tilt < 6 ? 'Both eggs stay' : 'Egg on the coat slides, egg on steel holds'); s.read('d', 'It lets go at about 6°');
     },
   };
 }
@@ -486,7 +486,7 @@ function coat(s) {
       edge.set(pts);
       if ((clock += dt) < 0.2) return; clock = 0;
       const deg = (M.th * 180) / Math.PI; tag.set(`${fmt(deg, 0)}°`);
-      s.read('a', p.floor === 'ptfe' ? 'Teflon: chains of carbon and fluorine' : 'Steel with its skin of oxide'); s.read('b', `Edge angle about ${fmt(deg, 0)}°`); s.read('c', deg > 90 ? 'The water pulls itself together' : 'The water spreads and holds on'); s.read('d', `Pulling it off: ${fmt(work(), 0)} mJ per m² (water from water: 146)`);
+      s.read('a', p.floor === 'ptfe' ? 'Teflon: chains of carbon and fluorine' : 'Steel with its skin of oxide'); s.read('b', `At about ${fmt(deg, 0)}°`); s.read('c', deg > 90 ? 'Pulls itself together' : 'Spreads and holds on'); s.read('d', `${fmt(work(), 0)} mJ per m² (water from water: 146)`);
     },
   };
 }

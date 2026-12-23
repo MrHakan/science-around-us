@@ -32,7 +32,7 @@ export default {
     coat: { label: 'Precious metal inside', value: true, when: (p) => p.mode === 'car' },
   },
   actions: { again: { label: 'Fresh molecules', primary: true }, day: 'Let a day pass', visit: 'Follow one group' },
-  readouts: { a: 'Now', b: 'Speed', c: 'Why', d: 'Also' },
+  readouts: { a: { box: 'Pairs', fridge: 'Germs', car: 'Cleaned' }, b: { box: 'Hits', fridge: 'They double', car: 'Converter' }, c: { box: 'Hard enough', fridge: 'In the fridge', car: 'Reaction' }, d: { box: 'Molecules', fridge: 'Milk keeps', car: 'The metal' } },
   chart: { height: 132, label: 'A curve that goes with the scene: product made, germs, or gases cleaned' },
   notes: {
     pair: { title: 'Two that hit hard', text: 'Only a hard hit joins a blue and a yellow molecule. After most hits they just bounce apart.' },
@@ -110,7 +110,7 @@ function box(s) {
       for (const g of flashes) { g.on = Math.max(0, g.on - dt * 2.2); g.visible = g.on > 0; g.scale.setScalar(0.3 + g.on * 0.9); }
       time += dt; if (time < 60 && (!hist.length || time - hist[hist.length - 1][0] > 0.25)) hist.push([time, (made / p.crowd) * 100]);
       if ((clock += dt) < 0.15) return; clock = 0; const f = (E) => fmt(Math.exp(-E / RT(p.temp)) * 100, 1);
-      s.read('a', `${made} of ${p.crowd} pairs made`); s.read('b', `${fmt(rate, 0)} hits a second`); s.read('c', `${f(HILL)} % hit hard enough${p.metal ? `, ${f(LOW)} % on the metal` : ''}`); s.read('d', p.metal ? 'The metal is not used up' : `Molecules move ${fmt(Math.sqrt((p.temp + 273.15) / 300.15), 1)} × as fast as at 27 °C`);
+      s.read('a', `${made} of ${p.crowd} made`); s.read('b', `${fmt(rate, 0)} a second, among ${2 * (p.crowd - made)} loose ones`); s.read('c', `${f(HILL)} % of the hits${p.metal ? `, ${f(LOW)} % on the metal` : ''}`); s.read('d', p.metal ? 'The metal is not used up' : `Move ${fmt(Math.sqrt((p.temp + 273.15) / 300.15), 1)} × as fast as at 27 °C`);
     },
     chart(ctx, w, h, c) {
       const { mx, my } = plot(ctx, { x: 44, y: 12, w: w - 130, h: h - 38, xmax: 60, ymin: 0, ymax: 100, c, xlabel: 'seconds', series: [{ data: old, color: c.muted, dash: [5, 4] }, { data: hist, color: c.accent, width: 2.5 }] });
@@ -145,7 +145,7 @@ function fridge(s) {
       if (run >= 0) { run += dt * 3.4; const v = Math.min(24, Math.floor(run)); if (v !== p.hours) s.set('hours', v); if (run >= 24) run = -1; }
       for (const l of lens) { const n = count(p[l.key]); if (Math.abs(n - l.n) > 1e-6) { l.n = n; const k = Math.floor(n), f = n - k; for (let i = 0; i < N; i++) { if (i < k) l.m.turn(i, l.P[i][0], l.P[i][1], 0.07, 1.15, l.P[i][2]); else if (i === k && f > 0.02) l.m.turn(i, l.P[i][0], l.P[i][1], 0.07, f * 1.15, l.P[i][2]); else l.m.hide(i); } l.m.done(); l.tag.set(n < 2 ? `${p[l.key]} °C: <b>one</b> germ` : `${p[l.key]} °C: <b>${big(n)}</b> germs from one`); } }
       if ((clock += dt) < 0.15) return; clock = 0;
-      s.read('a', `${big(count(p.cold))} in the fridge, ${big(count(p.warm))} on the table`); s.read('b', `One becomes two in ${fmt(double(p.cold), 1)} h, or ${fmt(double(p.warm), 1)} h`); s.read('c', `${fmt(double(p.cold) / double(p.warm), 1)} times slower in the cold`); s.read('d', `Milk keeps ${fmt(keeps(p.cold), 1)} days, or ${fmt(keeps(p.warm), 1)}`);
+      s.read('a', `${big(count(p.cold))} in the fridge, ${big(count(p.warm))} on the table`); s.read('b', `In ${fmt(double(p.cold), 1)} h in the fridge, ${fmt(double(p.warm), 1)} h on the table`); s.read('c', `${fmt(double(p.cold) / double(p.warm), 1)} times slower`); s.read('d', `${fmt(keeps(p.cold), 1)} days there, ${fmt(keeps(p.warm), 1)} on the table`);
     },
     chart(ctx, w, h, c) {
       const top = 9, line = (T) => Array.from({ length: 37 }, (_, i) => [i * 2, Math.min(top, ((i * 2) / double(T)) * 0.30103)]);
@@ -226,7 +226,7 @@ function car(s) {
       }); gas.done();
       S.forEach((o, i) => { const was = o.t; o.t += dt; if (o.t < 0) { for (let j = 0; j < 8; j++) big.hide(i * 8 + j); return; } if (was < 2.3 && o.t >= 2.3) o.go = rand() < now; if (o.t > (o.go ? 7.8 : 5.3)) { o.t = 0; if (solo && i === 1 && (solo -= 1) === 0) { S[0].t = -2.6; S[2].t = -5; } } for (let j = 0; j < 8; j++) { const v = where(j, o.t, o.go); big.at(i * 8 + j, o.x + P[0], P[1] + (p.coat ? 0 : 0.02), P[2], ATOM[EL[j]][1] * F * v); } }); big.done();
       if ((clock += dt) < 0.15) return; clock = 0;
-      s.read('a', `${fmt(now * 100, 0)} % of the gases cleaned`); s.read('b', !p.coat ? 'Without the metal almost nothing happens' : now < 0.05 ? 'Too cold to work' : now < 0.9 ? 'Warming up' : 'Working at full speed'); s.read('c', 'Two CO and two NO become two CO₂ and one N₂'); s.read('d', p.coat ? 'The metal comes out unchanged' : 'The gases only bounce off');
+      s.read('a', `${fmt(now * 100, 0)} % of the gases`); s.read('b', !p.coat ? 'Without the metal almost nothing happens' : now < 0.05 ? 'Too cold to work' : now < 0.9 ? 'Warming up' : 'Working at full speed'); s.read('c', 'Two CO and two NO become two CO₂ and one N₂'); s.read('d', p.coat ? 'Comes out unchanged' : 'Missing: the gases only bounce off');
     },
     chart(ctx, w, h, c) {
       const { mx, my } = plot(ctx, { x: 48, y: 12, w: w - 90, h: h - 38, xmin: 20, xmax: 500, ymin: 0, ymax: 100, c, xlabel: 'converter temperature (°C)', series: [{ data: Array.from({ length: 61 }, (_, i) => [20 + i * 8, p.coat ? cleaned(20 + i * 8) * 100 : 0]), color: c.accent }] });

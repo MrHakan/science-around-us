@@ -46,7 +46,7 @@ export default {
     rule: { label: 'Electrons refuse to share a place', value: true, when: (p) => p.mode === 'floor' },
   },
   actions: { add: { label: '+ Proton', primary: true }, carbon: 'Carbon', c14: 'Carbon-14', sodium: 'Sodium ion', gold: 'Gold', lead: 'Lead' },
-  readouts: { a: 'This is', b: 'Nucleus', c: 'Electrons', d: 'Result' },
+  readouts: { a: 'This is', b: { build: 'Nucleus', colour: 'Nucleus', floor: 'Their centres' }, c: { build: 'Electrons', colour: 'Blue light', floor: 'Their clouds' }, d: { build: 'Charge', colour: 'Red light', floor: 'Push back' } },
   notes: {
     nucleus: { title: 'The nucleus', text: 'Protons (red) and neutrons (grey). It holds almost all the mass. Really it is far smaller than drawn here.' },
     electron: { title: 'An electron', text: 'It stays on its shell, but not on a fixed track. Only the outermost ones meet other atoms.' },
@@ -147,7 +147,7 @@ function atom(s) {
       const el = byZ(p.protons), q0 = p.protons - p.electrons, A = p.protons + p.neutrons;
       tag.set(`${el.name}-${A}${q0 ? ` <sup>${Math.abs(q0) > 1 ? Math.abs(q0) : ''}${q0 > 0 ? '+' : '−'}</sup>` : ''}`);
       s.read('a', `${el.name === 'Aluminum' ? 'Aluminium' : el.name} (${el.symbol})`); s.read('b', `${p.protons} protons + ${p.neutrons} neutrons: ${ok ? 'stable' : p.protons === 92 && p.neutrons > 142 ? 'decays, but very slowly' : 'unstable'}`);
-      s.read('c', count.length ? `${p.electrons} on shells of ${count.map((x) => x || 0).join(', ')}` : 'none'); s.read('d', q0 ? `Ion with charge ${q0 > 0 ? '+' : '−'}${Math.abs(q0)}` : 'Neutral atom');
+      s.read('c', count.length ? `${p.electrons} on shells of ${count.map((x) => x || 0).join(', ')}` : 'none'); s.read('d', q0 ? `${q0 > 0 ? '+' : '−'}${Math.abs(q0)}: an ion` : 'None: a neutral atom');
     },
   };
 }
@@ -202,7 +202,7 @@ function colour(s) {
       glow.forEach((o, i) => { o.age += dt; if (o.age > 0.7) flash.hide(i); else flash.at(i, o.x, 1 - o.age * 0.7, o.z, 1.6 - o.age * 1.6).tint(i, tones[o.k]); }); flash.done();
       if ((clock += dt) < 0.2) return; clock = 0; for (let i = 0; i < 6; i++) seen[i] *= 0.98;
       const el = { gold: 79, silver: 47, lead: 82 }[p.metal], b = BACK[p.metal];
-      s.read('a', `${byZ(el).name}, a metal in white light`); s.read('b', `${el} protons`); s.read('c', `${fmt(b[0] * 100)} % of blue light comes back`); s.read('d', `${fmt(b[5] * 100)} % of red light comes back`);
+      s.read('a', `${byZ(el).name}, a metal in white light`); s.read('b', `${el} protons`); s.read('c', `${fmt(b[0] * 100)} % comes back`); s.read('d', `${fmt(b[5] * 100)} % comes back`);
     },
   };
 }
@@ -263,7 +263,7 @@ function floor(s) {
       load.set([-1.45 * a, gap + a * 1.1 + 0.35 + L * 1.2, 0], [-1.45 * a, gap + a * 1.1, 0]); if (!p.rule) load.visible = false;
       if ((clock += dt) < 0.1) return; clock = 0;
       const nm = gap / NM, bar = f / 0.09;
-      s.read('a', 'Atoms of a shoe on atoms of a floor'); s.read('b', `Centres ${fmt(nm, 3)} nm apart`); s.read('c', !p.rule ? 'Allowed to share a place (never in nature)' : `Pushed ${fmt((1 - nm / 0.3) * 100, bar > 0.05 ? 0 : 3)} % closer`); s.read('d', !p.rule ? 'The shoe sinks in' : `Push back equals the load: ${bar < 1e-3 ? `${fmt(bar * 1e6)} kPa` : bar < 1 ? `${fmt(bar * 1000)} MPa` : `${fmt(bar)} GPa`}`);
+      s.read('a', 'Atoms of a shoe on atoms of a floor'); s.read('b', `${fmt(nm, 3)} nm apart`); s.read('c', !p.rule ? 'Allowed to share a place (never in nature)' : 1 - nm / 0.3 < 5e-5 ? 'Pushed closer by almost nothing' : `Pushed ${fmt((1 - nm / 0.3) * 100, bar > 0.05 ? 0 : 3)} % closer`); s.read('d', !p.rule ? 'None: the shoe sinks in' : `As strong as the load: ${bar < 1e-3 ? `${fmt(bar * 1e6)} kPa` : bar < 1 ? `${fmt(bar * 1000)} MPa` : `${fmt(bar)} GPa`}`);
     },
   };
 }

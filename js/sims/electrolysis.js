@@ -53,7 +53,7 @@ export default {
     minutes: { label: 'Time in the bath', min: 0, max: 60, step: 0.5, value: 0, unit: 'min', digits: 0, when: (p) => p.mode === 'silver' },
   },
   actions: { again: { label: 'Start again', primary: true } },
-  readouts: { a: 'Electric current', b: 'Made so far', c: 'Compare', d: 'Also' },
+  readouts: { a: 'Current', b: { split: 'Made so far', car: 'Drips', silver: 'On the spoon' }, c: { split: 'Compare', car: 'Uses', silver: 'Layer' }, d: { split: 'Time', car: 'Power', silver: 'Atoms' } },
   notes: {
     left: { title: 'Hydrogen', text: 'It collects under the tap and pushes the water down into the glass bulb in the middle.' },
     lensPlus: { title: 'Plus side, enlarged', text: 'Water molecules give up electrons here and fall apart. Red is oxygen, white is hydrogen.' },
@@ -222,7 +222,7 @@ function split(s) {
       if ((clock += dt) < 0.1) return; clock = 0;
       if (hist.length < 900 && sec / 60 > hist.at(-1)[0] + 0.15) hist.push([sec / 60, vh]);
       names[0].set(vh > 0.05 ? `hydrogen ${fmt(vh, 0)} ml` : 'hydrogen'); names[1].set(vo > 0.05 ? `oxygen ${fmt(vo, 0)} ml` : 'oxygen');
-      s.read('a', I > 0.002 ? `${fmt(I, 2)} A` : I > 0 ? 'almost none' : 'none'); s.read('b', `${fmt(vh, 1)} ml hydrogen, ${fmt(vo, 1)} ml oxygen`); s.read('c', q ? 'Twice as much hydrogen as oxygen' : 'No gas yet'); s.read('d', stop ? 'The left tube is full: open the taps with “Start again”' : p.volts <= 1.23 ? 'Below 1.23 V nothing can happen' : !p.acid ? 'Pure water hardly conducts' : `${fmt(sec / 60, 0)} minutes at the bench`);
+      s.read('a', I > 0.002 ? `${fmt(I, 2)} A` : I > 0 ? 'Almost none' : 'None'); s.read('b', `${fmt(vh, 1)} ml hydrogen, ${fmt(vo, 1)} ml oxygen`); s.read('c', q ? 'Twice as much hydrogen as oxygen' : 'No gas yet'); s.read('d', stop ? 'Over: the left tube is full. “Start again” empties it' : p.volts <= 1.23 ? 'However long: below 1.23 V nothing happens' : !p.acid ? 'For ever: pure water hardly conducts' : `${fmt(sec / 60, 0)} minutes at the bench`);
     },
     chart(ctx, w, h, c) {
       const T = Math.max(20, Math.ceil((sec / 60) / 10) * 10 + 5), { mx, my } = plot(ctx, { x: 46, y: 12, w: w - 150, h: h - 38, xmin: 0, xmax: T, ymin: 0, ymax: 50, grid: 5, c, xlabel: `${fmt(T, 0)} minutes`, series: [{ data: hist, color: c.physics, width: 2.6 }, { data: hist.map(([x, y]) => [x, y / 2]), color: c.hot, width: 2.6 }] });
@@ -331,7 +331,7 @@ function hydrogenCar(s) {
       D.forEach((o, i) => { if (!o.on && owed >= 1) { owed -= 1; o.on = true; o.x = OUT[0]; o.y = 0.27; o.v = 0; } if (o.on) { o.v += 5 * dt; o.y -= o.v * dt; if (o.y < 0.03) { o.y = 0.03; o.x -= vis * dt; o.s = (o.s ?? 1) - dt * 0.7; } if (o.x < -7 || o.s <= 0) { o.on = false; o.s = 1; } } if (o.on) drops.turn(i, o.x, o.y, OUT[2], o.y > 0.04 ? 1 : [1.6 * o.s, 0.35, 1.5 * o.s], FLAT(s)); else drops.hide(i); }); drops.done();
       cell(dt, t, j);
       if ((clock += dt) < 0.12) return; clock = 0;
-      s.read('a', `${fmt(p.air ? j * AREA : 0, 0)} A at ${fmt(p.air ? tele.volts * CELLS : 0, 0)} V`); s.read('b', kmh > 1 ? `${fmt(tele.per100 * 8.94, 1)} litres of water per 100 km` : 'Standing still'); s.read('c', kmh > 1 ? `${fmt(tele.per100, 2)} kg of hydrogen per 100 km` : p.air ? 'Only the radio needs power' : 'No oxygen, no current'); s.read('d', p.air ? `${fmt(tele.watts / 1000, 0)} kW; ${fmt((tele.volts / 1.253) * 100, 0)} % of the fuel’s energy becomes electricity` : 'The cells are choking');
+      s.read('a', `${fmt(p.air ? j * AREA : 0, 0)} A at ${fmt(p.air ? tele.volts * CELLS : 0, 0)} V`); s.read('b', kmh > 1 ? `${fmt(tele.per100 * 8.94, 1)} litres of water per 100 km` : 'Standing still'); s.read('c', kmh > 1 ? `${fmt(tele.per100, 2)} kg of hydrogen per 100 km` : p.air ? 'Only the radio needs power' : 'No oxygen, no current'); s.read('d', p.air ? `${fmt(tele.watts / 1000, 0)} kW; ${fmt((tele.volts / 1.253) * 100, 0)} % of the fuel’s energy` : 'The cells are choking');
     },
     chart(ctx, w, h, c) {
       const line = Array.from({ length: 61 }, (_, i) => [i / 30 + 0.002, cellVolts(i / 30 + 0.002)]), { mx, my } = plot(ctx, { x: 52, y: 12, w: w - 76, h: h - 38, xmin: 0, xmax: 2, ymin: 0, ymax: 1.25, grid: 5, c, xlabel: 'current through each square centimetre: 2 A', series: [{ data: [[0, 1.23], [2, 1.23]], color: c.muted, width: 1.4, dash: [5, 5] }, { data: line, color: c.accent, width: 2.6 }] });
@@ -408,7 +408,7 @@ function silverBath(s) {
       for (let k = 0; k < 3; k++) { const v = (turn + k / 3) % 1, [x, y] = rows[order[have + ((k * 2 + Math.floor(turn + k / 3)) % 5)]], come = seg(v, 0.05, 0.8), px = lerp(x + 0.9 - k * 0.25, x, come), py = lerp(1.25, y, come); if (!on) { d.put((k - 1) * 0.6, 0.75 + (k % 2) * 0.3, 0.05, 0.12, '#f7f9fa'); continue; } d.put(px, py, 0.05, lerp(0.115, RO, seg(v, 0.75, 0.85)) * C.fade(px, py) * Math.min(1, v * 8), v > 0.8 ? '#e4e8ea' : '#f7f9fa'); if (v > 0.35 && v < 0.84) d.put(x * 0.9, lerp(-1.25, y - 0.05, seg(v, 0.35, 0.82)), 0.14, 0.055, SPARK); }
       d.end();
       if ((clock += dt) < 0.12) return; clock = 0;
-      s.read('a', on ? `${fmt(I, 1)} A` : 'none'); s.read('b', `${fmt(gram, 2)} g of silver`); s.read('c', um < 0.01 ? 'Bare copper' : `${fmt(um, um < 10 ? 1 : 0)} thousandths of a millimetre thick`); s.read('d', um < 0.01 ? 'No layer yet' : `About ${fmt(Math.round(um / 0.236) , 0)} thousand layers of atoms`);
+      s.read('a', on ? `${fmt(I, 1)} A` : 'None'); s.read('b', `${fmt(gram, 2)} g of silver`); s.read('c', um < 0.01 ? 'None: bare copper' : `${fmt(um, um < 10 ? 1 : 0)} thousandths of a millimetre`); s.read('d', um < 0.01 ? 'Only copper' : `About ${fmt(Math.round(um / 0.236), 0)} thousand on top of each other`);
     },
     chart(ctx, w, h, c) {
       const top = 80, { mx, my } = plot(ctx, { x: 58, y: 12, w: w - 82, h: h - 38, xmin: 0, xmax: 60, ymin: 0, ymax: top, grid: 4, c, xlabel: '60 minutes', series: [{ data: [[0, 0], [60, plate(p.amps, 60).um]], color: c.rule, width: 2 }, { data: [[0, 0], [p.minutes, plate(p.amps, p.minutes).um]], color: c.accent, width: 3 }, { data: [[0, 70], [60, 70]], color: c.muted, width: 1.3, dash: [4, 5] }] });

@@ -42,7 +42,7 @@ export default {
     salt: { label: 'Salt spread', min: 0, max: 80, step: 5, value: 0, unit: 'g/m²', when: (p) => p.mode === 'road' },
   },
   actions: { freeze: { label: 'Freeze the water', primary: true }, melt: 'Melt the ice', burst: 'Burst pipe', again: 'Start again' },
-  readouts: { a: 'State', b: 'Temperature', c: 'Amount', d: 'Measured' },
+  readouts: { a: { ice: 'State', lake: 'The lake', pipe: 'The pipe', road: 'The ice' }, b: { ice: 'Temperature', lake: 'Temperature', pipe: 'Around the pipe', road: 'Temperature' }, c: { ice: 'Room it needs', lake: 'Ice', pipe: 'Ice', road: 'Melted' }, d: { ice: 'Density', lake: 'Time', pipe: 'Trapped water', road: 'Salt' } },
   notes: {
     lid: { title: 'The lid', text: 'It rests on the molecules. The red line marks how high it stood when the water was at 4 °C.' },
     cube: { title: 'An ice cube', text: 'Eleven twelfths of it are under water, one twelfth looks out.' },
@@ -144,7 +144,7 @@ function molecules(s) {
       links += ((2 * b) / N - links) * Math.min(1, dt * 2); while (b < MAXB) bond.hide(b++); bond.done(); lid.position.set(C[0], h + 0.12, 0);
       const side = 1.2, sink = side * 0.917; cube.position.set(GX + Math.sin(t * 0.5) * 0.04, WL - sink + side / 2 + Math.sin(t * 1.7) * 0.02, 0); cube.rotation.set(Math.sin(t * 1.1) * 0.03, 0.5 + Math.sin(t * 0.3) * 0.1, Math.sin(t * 1.4) * 0.03);
       if ((clock += dt) < 0.12) return; clock = 0; const rho = 0.9167 * FULL / h;
-      s.read('a', frozen > 0.97 ? 'Ice: every molecule has its place' : frozen > 0.03 ? (cold ? 'Freezing' : 'Melting') : 'Liquid: links break and re-form'); s.read('b', `${fmt(T)} °C`); s.read('c', `${fmt((h / H4) * 100)} % of the room it needs at 4 °C`); s.read('d', `${fmt(rho, 3)} g/cm³, about ${fmt(links, 1)} links per molecule here`);
+      s.read('a', frozen > 0.97 ? 'Ice: every molecule has its place' : frozen > 0.03 ? (cold ? 'Freezing' : 'Melting') : 'Liquid: links break and re-form'); s.read('b', `${fmt(T)} °C`); s.read('c', `${fmt((h / H4) * 100)} % of the room at 4 °C`); s.read('d', `${fmt(rho, 3)} g/cm³, about ${fmt(links, 1)} links per molecule here`);
     },
   };
 }
@@ -183,7 +183,7 @@ function lake(s) {
       for (let i = 0; i < 26; i++) { const k = (t * 0.22 + i * 0.137) % 1; if (p.heavy && T[0] < 0.2 && sunk < 7.8) flakes.at(i, ((i * 2.71) % 7.4) - 3.7 + Math.sin(t + i) * 0.1, TOP - k * (TOP - BOT - sunk * u), D / 2 - ((i * 0.77) % 1.2), 1.3); else flakes.hide(i); } flakes.done();
       const room = TOP - BOT - (sunk + ice) * u; F.forEach((o, i) => { o.x += o.dir * dt * 0.35; if (Math.abs(o.x) > 3.2) o.dir = -Math.sign(o.x); o.f.visible = room > 0.3; o.f.position.set(o.x, BOT + sunk * u + Math.min(o.y, room * 0.6) + Math.sin(t + i) * 0.04, D / 2 - 0.35 - i * 0.1); o.f.rotation.y = o.dir > 0 ? 0 : Math.PI; o.f.swim(t * 5 + i); });
       if ((clock += dt) < 0.12) return; clock = 0; tag[0].set(`${fmt(Math.abs(T[0]))} °C`); tag[1].set(`${fmt(Math.abs(T[NL - 1]))} °C`); tag[1].show(sunk < 7);
-      s.read('a', sunk > 7.9 ? 'Frozen solid, no room for fish' : ice > 0.02 || sunk > 0.05 ? 'Freezing' : T[0] > 4.3 ? 'The whole lake is cooling' : 'Only the top gets colder'); s.read('b', `Top ${fmt(T[0], 1)} °C, bottom ${fmt(T[NL - 1], 1)} °C`); s.read('c', `${fmt((ice + sunk) * 100)} cm of ice`); s.read('d', `Day ${fmt(day)} of the cold spell`);
+      s.read('a', sunk > 7.9 ? 'Frozen solid, no room for fish' : ice > 0.02 || sunk > 0.05 ? 'Freezing' : T[0] > 4.3 ? 'The whole lake is cooling' : 'Only the top gets colder'); s.read('b', `Top ${fmt(T[0], 1)} °C, bottom ${fmt(T[NL - 1], 1)} °C`); s.read('c', `${fmt((ice + sunk) * 100)} cm thick`); s.read('d', `Day ${fmt(day)} of the cold spell`);
     },
   };
 }
@@ -218,7 +218,7 @@ function pipe(s) {
       arrows.forEach((a, i) => { const k = P / BURST, dir = i ? 1 : -1; a.visible = P > 30; a.set([0.3, Y + dir * 0.1, 0.35], [0.3, Y + dir * (0.18 + 0.32 * k), 0.35]); });
       J.forEach((j, i) => { const k = (t * 0.9 * j[2] + j[0]) % 1; if (flow > 0.05) spray.at(i, 2.5 + j[1] * (0.4 + k), Y + 0.05 + k * 0.9 * j[2] - k * k * 2.9, R + 0.1 + k * 1.1 * j[2], 1); else if (p.drip && i < 5 && close < 1) spray.at(i, TAP + 0.35, Y - 0.7 - ((t * 0.7 + i / 5) % 1) ** 2 * 1.25, 0, 1.4); else spray.hide(i); }); spray.done(); pool.visible = wet > 0.02; pool.scale.setScalar(0.2 + wet * 1.35);
       if ((clock += dt) < 0.1) return; clock = 0;
-      s.read('a', burst ? (flow > 0 ? 'The ice is gone: water pours out' : 'Burst, still sealed by the ice') : close >= 1 ? (p.drip ? 'Frozen, but the water can escape' : 'Plugged: water is trapped') : close > 0.02 ? 'Ice grows from the wall inwards' : 'Water flows freely'); s.read('b', `${fmt(T)} °C around the pipe`); s.read('c', close < 1 ? `${fmt(close * 100)} % of the opening is ice` : `Ice plug, ${fmt(half() * 2 * 0.3, 1)} m long`); s.read('d', `${fmt(P)} bar in the trapped water`);
+      s.read('a', burst ? (flow > 0 ? 'The ice is gone: water pours out' : 'Burst, still sealed by the ice') : close >= 1 ? (p.drip ? 'Frozen, but the water can escape' : 'Plugged: water is trapped') : close > 0.02 ? 'Ice grows from the wall inwards' : 'Water flows freely'); s.read('b', `${fmt(T)} °C`); s.read('c', close < 1 ? `${fmt(close * 100)} % of the opening` : `A plug ${fmt(half() * 2 * 0.3, 1)} m long`); s.read('d', `${fmt(P)} bar`);
     },
   };
 }
@@ -255,7 +255,7 @@ function road(s) {
       pairs.forEach(([a, b], i) => { const A = m[a], Q = m[b]; if (!A.ice || !Q.ice) { stick.hide(i); return; } vec.set(Q.at[0] - A.at[0], Q.at[1] - A.at[1], Q.at[2] - A.at[2]); const r = vec.length(); if (r > 0.8) { stick.hide(i); return; } stick.turn(i, A.at[0] + vec.x / 2, A.at[1] + vec.y / 2, A.at[2] + vec.z / 2, [1, r, 1], tmp.setFromUnitVectors(UP, vec.divideScalar(r))); }); stick.done();
       const c = count(); I.forEach((o, i) => { if (i < c) { roam(o, 0.35, 0.5); ions.at(i, ...o.at, i % 2 ? 0.75 : 1.1); } else { o.at[1] = hi[1]; ions.hide(i); } }); ions.done();
       const x = C[0] - 0.9, z = B[2] / 2 + 0.1, d = clamp((lim - melt) / 60, -0.35, 0.35), k = F > 0 && F < N ? 1 : 0; out.visible = back.visible = k > 0; out.set([x, surf - 0.2, z], [x, surf + 0.55 + d, z]); back.set([x + 1.4, surf + 0.6, z], [x + 1.4, surf - 0.2 + d, z]);
-      if ((clock += dt) < 0.1) return; clock = 0; s.read('a', T >= 0 ? 'Warm enough to melt by itself' : !p.salt ? 'Bare ice: as many leave as return' : T < -21.1 ? 'Too cold: salt does nothing' : melt > goal * 0.93 ? 'In balance again' : 'Melting'); s.read('b', `${fmt(T)} °C; this water freezes at ${fmt(freezeAt(), 1)} °C`); s.read('c', `${fmt(melt / ICE, 2)} mm of 1 mm melted`); s.read('d', p.salt && T < 0 && T >= -21.1 ? `1 g of salt melts up to ${fmt(goal / p.salt)} g of ice` : 'No salt, no melting');
+      if ((clock += dt) < 0.1) return; clock = 0; s.read('a', T >= 0 ? 'Warm enough to melt by itself' : !p.salt ? 'Bare ice: as many leave as return' : T < -21.1 ? 'Too cold: salt does nothing' : melt > goal * 0.93 ? 'In balance again' : 'Melting'); s.read('b', `${fmt(T)} °C; this water freezes at ${fmt(freezeAt(), 1)} °C`); s.read('c', `${fmt(melt / ICE, 2)} of 1 mm`); s.read('d', !p.salt ? 'None, so no melting' : T >= 0 ? 'Not needed' : T < -21.1 ? 'The grains lie dry on the ice' : `1 g melts up to ${fmt(goal / p.salt)} g of ice`);
     },
   };
 }

@@ -35,7 +35,7 @@ export default {
     yolk: { label: 'Add egg yolk', value: false, when: (p) => p.mode === 'oil' },
   },
   actions: { spoon: { label: 'Add 50 g', primary: true }, empty: 'Fresh water', shake: 'Shake the jar', again: 'Start again' },
-  readouts: { a: 'State', b: 'Dissolved', c: 'Left over', d: 'Measured' },
+  readouts: { a: 'State', b: { sugar: 'Dissolved', boil: 'In the flask', press: 'On the left', oil: 'Drops of oil' }, c: { sugar: 'Still solid', boil: 'Caught', press: 'Pull of the salt', oil: 'Back on top' }, d: { sugar: 'On the scale', boil: 'Heat needed', press: 'Push', oil: 'Joined' } },
   notes: {
     grain: { title: 'The crystal', text: 'Here one tiny crystal is enlarged. Water molecules tug its particles loose, one at a time.' },
     scale: { title: 'The scale', text: 'It always shows water plus everything you stirred in, dissolved or not.' },
@@ -172,7 +172,7 @@ function dissolve(s) {
       wat.done();
       if ((clock += dt) < 0.1) return; clock = 0;
       const full = U > 1 && S > max * 0.985; scaleTag.set(`${fmt(WATER + S + U)} g`);
-      s.read('a', tot < 1 ? 'Plain water' : U < 0.6 ? 'Clear solution' : full ? 'Saturated: no more fits' : 'Dissolving'); s.read('b', `${fmt(S)} g (at most ${fmt(max)} g)`); s.read('c', `${fmt(Math.max(0, U))} g of crystals`); s.read('d', `${fmt(WATER + S + U)} g on the scale`);
+      s.read('a', tot < 1 ? 'Plain water' : U < 0.6 ? 'Clear solution' : full ? 'Saturated: no more fits' : 'Dissolving'); s.read('b', `${fmt(S)} g (at most ${fmt(max)} g)`); s.read('c', `${fmt(Math.max(0, U))} g`); s.read('d', `${fmt(WATER + S + U)} g`);
     },
   };
 }
@@ -219,7 +219,7 @@ function boil(s) {
       });
       wat.done(); I.forEach((o, i) => { o.a += dt * o.w * 0.2; o.y = clamp(o.y + Math.sin(t * o.w + i) * dt * 0.14, 0, 1); const y = 0.13 + o.y * (H - 0.24); ions.at(i, FX + Math.cos(o.a) * o.r * wide(y) * 0.85, 0.92 + y, Math.sin(o.a) * o.r * wide(y) * 0.85, i % 2 ? 0.8 : 1.1); }); ions.done();
       if ((clock += dt) < 0.1) return; clock = 0;
-      s.read('a', hot > 0.6 ? (n > 34 ? 'Boiling' : 'Only strong brine is left') : 'Flame off'); s.read('b', `Left in the flask: ${fmt(3.5 / (0.965 * n / START + 0.035), 1)} % salt`); s.read('c', `Caught: ${fmt((out / START) * 100)} % of the water, no salt`); s.read('d', 'Heat needed: about 630 kWh per 1,000 litres');
+      s.read('a', hot > 0.6 ? (n > 34 ? 'Boiling' : 'Only strong brine is left') : 'Flame off'); s.read('b', `${fmt(3.5 / (0.965 * n / START + 0.035), 1)} % salt`); s.read('c', `${fmt((out / START) * 100)} % of the water, no salt`); s.read('d', 'About 630 kWh for 1,000 litres');
     },
   };
 }
@@ -263,7 +263,7 @@ function press(s) {
       wat.done(); I.forEach((o, i) => { bound(o, 0, 0.15); ions.at(i, ...o.at, i % 2 ? 0.8 : 1.1); }); ions.done();
       push.set([face - 1.05 - p.bar * 0.017, H / 2, 0.5], [face - 1.05, H / 2, 0.5]); const f = clamp(net * 0.03, -0.9, 0.9); flow.set([MX - f, H + 0.32, 0], [MX + f, H + 0.32, 0]); if (Math.abs(net) < 1) flow.visible = false;
       if ((clock += dt) < 0.1) return; clock = 0;
-      s.read('a', net > 1 ? 'Fresh water comes through' : net < -1 ? 'Water flows back to the salt' : 'In balance: nothing flows'); s.read('b', `${fmt(3.5 * N0 / left, 1)} % salt on the left`); s.read('c', `Pull of the salt: ${fmt(pi)} bar`); s.read('d', `Push: ${fmt(p.bar)} bar`);
+      s.read('a', net > 1 ? 'Fresh water comes through' : net < -1 ? 'Water flows back to the salt' : 'In balance: nothing flows'); s.read('b', `${fmt(3.5 * N0 / left, 1)} % salt`); s.read('c', `${fmt(pi)} bar`); s.read('d', `${fmt(p.bar)} bar`);
     },
   };
 }
@@ -277,7 +277,7 @@ function oil(s) {
   const vinegar = s.cyl(R, 1, 'ice', { opacity: 0.42, cast: false }), top = s.cyl(R, 1, 'yellow', { opacity: 0.72, cast: false, rough: 0.3 }); vinegar.renderOrder = 4; top.renderOrder = 5;
   jar.add(vinegar, top, shell, screwCap(s, R * 0.86, 0.34, 'accent', 3.38));
   const ball = s.many('ball', MAX, 'yellow', { r: 1, seg: 2, rough: 0.35, cast: false }); jar.add(ball.mesh);
-  let drops = [], layer = V, rock = 0, clock = 0, age = 9, mixed = false;
+  let drops = [], layer = V, rock = 0, clock = 0, age = 9, mixed = false, joined = 0;
   // Right: the border between a drop of oil and the water around it.
   const C = [2.6, 1.9, 0], B = [4.4, 3.4, 1.8]; frame(s, root, B, C); pointer(s, root, [JX + 0.9, 1.95, 0.6], [[C[0] - B[0] / 2, C[1] + B[1] / 2, 0.9], [C[0] - B[0] / 2, C[1] - B[1] / 2, 0.9]]);
   const NW = s.low ? 90 : 120, wat = waters(s, root, NW, 1.3), W = Array.from({ length: NW }, () => ({ at: [C[0] + rand.range(-2.1, 2.1), C[1] - rand.range(0.1, 1.6), rand.range(-0.8, 0.8)], ...wander(s, rand) }));
@@ -291,7 +291,7 @@ function oil(s) {
     root,
     start() { drops = []; layer = V; rock = 0; mixed = false; age = 9; },
     shake() {
-      layer = 0; drops = []; rock = 1.3; mixed = true; age = 0; let left = V;
+      layer = 0; drops = []; rock = 1.3; mixed = true; joined = 0; age = 0; let left = V;
       // Shaking tears the oil into drops; egg yolk coats them, so they stay small.
       while (left > 0.002 && drops.length < MAX) { const r = p.yolk ? rand.range(0.085, 0.13) : rand.range(0.1, 0.26), a = rand() * 6.28, q = Math.sqrt(rand()) * (R - r); drops.push({ x: q * Math.cos(a), y: rand.range(r, TOP - r), z: q * Math.sin(a), r, w: rand() }); left -= 4.189 * r ** 3; }
       const got = drops.reduce((n, d) => n + 4.189 * d.r ** 3, 0); drops.forEach((d) => { d.r *= Math.cbrt(V / got); });
@@ -304,7 +304,7 @@ function oil(s) {
           d.y += 6.5 * d.r * d.r * (p.yolk ? 0.12 : 1) * dt; // Stokes: twice the radius, four times the speed
           d.x += Math.sin(t + d.w * 9) * dt * 0.02; if (d.y > edge - d.r * 0.6) { if (p.yolk) d.y = Math.min(d.y, TOP - d.r); else { layer += 4.189 * d.r ** 3; d.r = 0; } }
         }
-        if (!p.yolk) for (let i = 0; i < drops.length; i++) for (let j = i + 1; j < drops.length; j++) { const a = drops[i], b = drops[j]; if (!a.r || !b.r) continue; const q = a.r + b.r; if ((a.x - b.x) ** 2 + (a.y - b.y) ** 2 + (a.z - b.z) ** 2 < q * q * 0.8 && rand() < dt * 1.6) { const r = Math.cbrt(a.r ** 3 + b.r ** 3); a.x = (a.x + b.x) / 2; a.y = (a.y + b.y) / 2; a.z = (a.z + b.z) / 2; a.r = r; b.r = 0; const m = Math.hypot(a.x, a.z); if (m > R - r) { a.x *= Math.max(0, R - r) / m; a.z *= Math.max(0, R - r) / m; } } }
+        if (!p.yolk) for (let i = 0; i < drops.length; i++) for (let j = i + 1; j < drops.length; j++) { const a = drops[i], b = drops[j]; if (!a.r || !b.r) continue; const q = a.r + b.r; if ((a.x - b.x) ** 2 + (a.y - b.y) ** 2 + (a.z - b.z) ** 2 < q * q * 0.8 && rand() < dt * 1.6) { joined += 1; const r = Math.cbrt(a.r ** 3 + b.r ** 3); a.x = (a.x + b.x) / 2; a.y = (a.y + b.y) / 2; a.z = (a.z + b.z) / 2; a.r = r; b.r = 0; const m = Math.hypot(a.x, a.z); if (m > R - r) { a.x *= Math.max(0, R - r) / m; a.z *= Math.max(0, R - r) / m; } } }
         drops = drops.filter((d) => d.r > 0);
       }
       for (let i = 0; i < MAX; i++) { const d = drops[i]; if (d) ball.at(i, d.x, d.y, d.z, d.r); else ball.hide(i); } ball.done();
@@ -322,7 +322,7 @@ function oil(s) {
       for (let i = 0; i < NL; i++) { const x = C[0] - 1.95 + (i % 9) * 0.49, z = i < 9 ? 0.42 : -0.38, y = mid - 0.12 + Math.sin(t * 1.3 + i) * 0.03 - (1 - there) * 3; if (there < 0.02) { head.hide(i); for (let k = 0; k < 8; k++) tail.hide(i * 8 + k); continue; } head.at(i, x, y, z, there); for (let k = 0; k < 8; k++) { const leg = k < 4 ? -1 : 1, u = (k % 4) + 1; tail.at(i * 8 + k, x + leg * 0.09 + Math.sin(t + i + u) * 0.02, y + 0.1 + u * 0.15, z, there); } } head.done(); tail.done();
       if ((clock += dt) < 0.1) return; clock = 0;
       const r = drops.length ? drops.reduce((q, x) => q + x.r, 0) / drops.length : 0;
-      s.read('a', !drops.length ? 'Two layers' : p.yolk ? 'Creamy: the drops stay small' : 'Drops rise and merge'); s.read('b', drops.length ? `${drops.length} drops of oil` : 'Nothing: oil and water do not mix'); s.read('c', `${fmt((layer / V) * 100)} % of the oil is back on top`); s.read('d', drops.length ? `Average drop ${fmt(r * 10, 1)} (model units)` : mixed ? `Separated again` : 'Not shaken yet');
+      s.read('a', !drops.length ? 'Two layers' : p.yolk ? 'Creamy: the drops stay small' : 'Drops rise and merge'); s.read('b', drops.length ? fmt(drops.length) : 'None: oil and water do not mix'); s.read('c', `${fmt((layer / V) * 100)} % of the oil`); s.read('d', !mixed ? 'Not shaken yet' : p.yolk ? 'None: the coat keeps them apart' : `${fmt(joined)} times two drops became one`);
     },
   };
 }

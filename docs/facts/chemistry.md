@@ -15,6 +15,7 @@ Which numbers and claims of the 31 chemistry ideas were checked, on what basis, 
 | Bag filled in about 0.03 s; 2 NaN₃ → 3 N₂ | [Chemistry 2e, 4.3](https://openstax.org/books/chemistry-2e/pages/4-3-reaction-stoichiometry) (0.03–0.1 s) | source added to the story |
 | Car at 50 km/h stops in 0.07 s; sensor fires after 0.012 s | calculated for half a metre of crumpling; sensor time is a model value | ok |
 | Powder takes five spoonfuls, gas a thousand times that | calculated: 1.85 g/cm³ | ok |
+| Below −21 °C salt lies on the ice and does nothing | read step by step in the lab | corrected: the lab said that there was no salt |
 
 ## water
 
@@ -40,6 +41,8 @@ Which numbers and claims of the 31 chemistry ideas were checked, on what basis, 
 | "Millions" of yeast cells blow up the bread | [Modernist Cuisine](https://modernistcuisine.com/mb/is-fresh-yeast-best/): about six billion active cells in a gram of fresh yeast | corrected: "billions" |
 | Water boils at 120 °C in a pressure cooker, at 90 °C on 3,000 m | textbook | ok |
 | Time curves of toast and dough | — | model value, said on the page |
+| The hottest place in the furnace | read step by step in the lab: 2,150 °C | now “more than 2,000 °C” |
+| New aluminium 186 MJ, old cans 8 MJ | read step by step in the lab | corrected: both steps showed the 53 MJ of today’s mix |
 
 ## metals
 
@@ -57,6 +60,8 @@ Which numbers and claims of the 31 chemistry ideas were checked, on what basis, 
 | "Euro cents, pennies" are alloys of copper | [European Commission](https://economy-finance.ec.europa.eu/euro/euro-coins-and-notes/euro-coins/common-sides-euro-coins_en): 10, 20 and 50 cent are Nordic gold, 1, 2 and 5 cent copper-covered steel; US cents are zinc with a copper coat since 1982 | corrected |
 | Gold rings are "never" pure gold | [World Gold Council](https://www.gold.org/goldhub/research/2026-chinese-jewellery-retailer-insights-confidence-check): 24-karat jewellery is common in China | corrected: "most" |
 | Recycled glass: "sand is melted in both cases" | [Climate Technology Centre](https://www.ctc-n.org/technologies/glass-recycling): old glass replaces the raw materials and melts at a lower temperature; 10 % more of it saves 2.5–3 % of the furnace energy | corrected |
+| Without yolk the oil ends in one layer | read step by step in the lab | corrected: the lab still counted 93 billion droplets |
+| Skimmed milk is a little blue | read step by step in the lab: blue is thrown aside 2.5 times as strongly as red | corrected: the lab said “a bright beam” |
 
 ## colloids
 
@@ -82,6 +87,7 @@ Which numbers and claims of the 31 chemistry ideas were checked, on what basis, 
 | 95 % of the mud settles | model value; depends on the water | said in the story now |
 | A quarter of the germs survive without flocculant | — | model value, said on the page |
 | Chlorine for half an hour; Paisley 1804, Hamburg 1892, Jersey City 1908, Manchester 1914 | textbook | ok |
+| Wine becomes vinegar in the open air | read step by step in the lab: 8.5 % alcohol and 3.1 % acid in the fourth step, 4.6 and 6.6 in the fifth | the lab now says “wine that is turning sour” first |
 
 ## organic-families
 
@@ -98,6 +104,8 @@ Which numbers and claims of the 31 chemistry ideas were checked, on what basis, 
 | Sabatier "1902" | [Nobel lecture](https://www.nobelprize.org/prizes/chemistry/1912/sabatier/lecture/): ethylene in June 1897, the general method in 1901; [AOCS](https://www.aocs.org/resource/wilhelm-normann-1870-1939/): Normann's patent for liquid oils from 1902, large factory in 1909 | corrected: "from 1897 on", with Senderens and Normann |
 | The fat on meat is "mostly saturated" | [table after Gunstone](https://web.pdx.edu/~wamserc/C336S04/fat.pdf): lard 40 %, beef 37 %, chicken 29 % saturated; other tables give beef 50 %; butter 61 % | corrected: "a mix of both"; quiz: "many" straight chains instead of "most", because lard is solid too |
 | Ants and nettles burn because of methanoic acid | [wood ants](https://pmc.ncbi.nlm.nih.gov/articles/PMC5383563/) spray it, they have no sting; [Fu 2006](https://doi.org/10.1093/aob/mcl089): too little of it in a relative of the common nettle to cause the pain | corrected |
+| A 4 mm drop on lotus lets go at the slightest tilt | read step by step in the lab: 0.3° | corrected: said 0° |
+| The wind carries the smallest bits away | read step by step in the lab: 13 % of the bits of 0.01 mm | the lab now shows this share, not only land and sea floor |
 
 ## nano
 
@@ -177,6 +185,8 @@ Which numbers and claims of the 31 chemistry ideas were checked, on what basis, 
 | Water on Teflon stands at 110° | [review](https://doi.org/10.3390/polym12102295) | ok |
 | The egg lets go at 6° | — | model value, now said on the page |
 | 1874, 1938, 1940, 1957 | textbook; [Plunkett](https://www.sciencehistory.org/education/scientific-biographies/roy-j-plunkett/) | ok |
+| A cup of 200 g ice-cold water is full at about 360 g of sugar | read step by step in the lab: 363 g | the step now runs until it is full |
+| Drops of oil join when they meet | read step by step in the lab | the lab now counts how often, in place of a width in “model units” |
 
 ## mixtures
 
@@ -186,6 +196,8 @@ Which numbers and claims of the 31 chemistry ideas were checked, on what basis, 
 | 630 kWh to boil away 1,000 L | calculated: 2,257 kJ/kg | ok |
 | 27 bar = 270 m of sea; plants use about 60 bar and 3–4 kWh | textbook; [review](https://doi.org/10.3390/w13101369): 2.5–4 kWh | ok |
 | 360 g of sugar in 200 g of ice-cold tea | textbook | ok |
+| Fresh honey is clear; crystals begin after days | read step by step in the lab | corrected: it turned grainy in the step about fresh honey |
+| Honey holds more glucose than its water can keep | read step by step in the lab: 3.0 times | corrected: said “more than twice” |
 
 ## solubility
 
@@ -220,6 +232,7 @@ Which numbers and claims of the 31 chemistry ideas were checked, on what basis, 
 | Concrete beam: 0.2 mm sag at 1 t, breaks at 1.5 t, steel yields at 9 t | calculated for a span of 2.4 m, 20 × 30 cm, four bars of 12 mm: 0.21 mm, 3 MPa of pull in the concrete, 8.5–9.2 t for steel of 500 MPa. The story uses 1.6 and 10 t, a little above these limits | ok |
 | Rust takes two to six times the space | textbook | ok |
 | Paper clip: 15 bends | — | model value, said on the page |
+| Slow salt crystals have flat faces | calculated: their surface is 1.05 to 1.24 times that of a cube, 2.2 times in a rush | corrected: the lab called slow crystals “rough and lumpy”; it now measures the surface |
 
 ## crystals
 
@@ -232,6 +245,7 @@ Which numbers and claims of the 31 chemistry ideas were checked, on what basis, 
 | How a snowflake starts | [Libbrecht](https://arxiv.org/abs/1910.06389), figure 1.5: a cloud droplet formed on dust freezes, then the crystal grows from vapour | corrected: was "straight from water vapour" |
 | A frozen raindrop is an ice pellet | [National Weather Service](https://forecast.weather.gov/glossary.php?word=Sleet): "sleet" means ice pellets in the United States; in Britain it is a [mix of rain and snow](https://en.wikipedia.org/wiki/Rain_and_snow_mixed) | corrected: the word "sleet" removed |
 | Glass is a jumble, many plastics are partly crystalline | [Organic Chemistry 31.7](https://openstax.org/books/organic-chemistry/pages/31-7-polymer-structure-and-physical-properties): polyethylene and nylon partly crystalline, polystyrene not | corrected: was "most plastics" in a jumble |
+| A nappy with fluff only | read step by step in the lab | ok: 256 of 300 mL run out |
 
 ## polymers
 
@@ -240,7 +254,7 @@ Which numbers and claims of the 31 chemistry ideas were checked, on what basis, 
 | 460 million tonnes in 2019; 9, 19, 50 and 22 % of the waste | [OECD Global Plastics Outlook](https://doi.org/10.1787/de747aef-en) (figures seen in its press release) | source added |
 | Gel holds 47 times its weight in salt water | [Bachra 2020](https://doi.org/10.1016/j.rinma.2020.100156), abstract: 47 swelling freely, 35 after spinning, 27 under load. Others: about [58](https://doi.org/10.1021/acsapm.5c02445) swelling freely, about [30](https://doi.org/10.3390/polym13040663) after spinning | model value kept; the range of 30 to 60 now said on the page |
 | Bottle lasts decades to centuries | [Chamas 2020](https://doi.org/10.1021/acssuschemeng.9b06635): half-life 58 years for bottles in the sea, far longer in thick parts | model value, said on the page |
-| Rubber band: 10 to 34 cm, one shape in eighty | calculated with simple rubber theory | model value, said on the page |
+| Rubber band: 10 to 33 cm (33.4), one shape in eighty | calculated with simple rubber theory | model value, said on the page |
 | A real band holds 70 billion billion strands | calculated: 0.5 MPa / kT = 1.2 × 10²⁶ per m³, times 0.6 cm³ | corrected: was "a billion billion" |
 | A strand between two bridges has a few hundred carbon atoms in a row | calculated from 0.5 MPa: 4,500 g/mol, about 260 carbon atoms; [measured](https://arxiv.org/abs/1108.0579) 6,200 g/mol, about 360 | corrected: was "thousands of atoms", "able to turn at every joint" (one bond in four is double) |
 | Apple core, paper and bottle are rich in carbon once dry | calculated for cellulose: 44 % carbon, 6 % hydrogen, 49 % oxygen by weight | corrected: was "mostly carbon and hydrogen" |
@@ -255,6 +269,7 @@ Which numbers and claims of the 31 chemistry ideas were checked, on what basis, 
 | The balanced equations | calculated; [Chemistry 2e, 4.1](https://openstax.org/books/chemistry-2e/pages/4-1-writing-and-balancing-chemical-equations), [4.2](https://openstax.org/books/chemistry-2e/pages/4-2-classifying-chemical-reactions) | sources replaced (were chapter opening pages) |
 | Lavoisier: sealed tin, same total weight, air rushes in when opened | [Elements of Chemistry](https://www.gutenberg.org/ebooks/30775), part 3, on the oxidation of metals | corrected: mercury was not heated in a sealed, weighed vessel, and phlogiston was not generally called weightless; source added |
 | Dalton about fifteen years after 1789: atoms join in small whole numbers | [Chemistry 2e, 2.1](https://openstax.org/books/chemistry-2e/pages/2-1-early-ideas-in-atomic-theory); dates textbook | corrected: was "whole-number mass ratios"; source added |
+| Average number of Caesar’s molecules in a breath | read step by step in the lab | corrected: small and large breaths were mixed in one average |
 
 ## mole
 
@@ -266,6 +281,7 @@ Which numbers and claims of the 31 chemistry ideas were checked, on what basis, 
 | Caesar's breath: the sea and living things took up "some of the oxygen" | [Hoffmann 2004](https://doi.org/10.1029/2003GB002059): oxygen stays in the air about 1,200 years; calculated: 82 % of it is gone after 2,070 years, so almost a fifth of all his molecules | corrected: "most of the oxygen" and "nearly all of the carbon dioxide"; source added |
 | Silicon atoms sit in a pattern "without a mistake, trillions of times" | [Azuma 2015](https://doi.org/10.1088/0026-1394/52/2/360) corrects for vacancies and impurities; calculated: 2.7 × 10²⁴ cubes | corrected: "almost without a mistake, nearly three million billion billion times" |
 | Molar masses, 24 L per mole | textbook; [Chemistry 2e, 3.1](https://openstax.org/books/chemistry-2e/pages/3-1-formula-mass-and-the-mole-concept) | sources replaced (were chapter opening pages) |
+| A fire with 12 % oxygen dies | read step by step in the lab | corrected: the fire was already out, because its wood was still wet from the step before |
 
 ## reaction-energy
 
@@ -276,6 +292,7 @@ Which numbers and claims of the 31 chemistry ideas were checked, on what basis, 
 | 1 L of water → 1,700 L of steam; heat of 30 L of bath water | calculated | ok |
 | Wood gives off gas from about 300 °C; flames need about 16 % oxygen | textbook | model value, said on the page |
 | Sodium acetate warms to 54 °C | [study](https://doi.org/10.1016/j.est.2022.105584); textbook | ok |
+| Cold molecules meet a little more than half as often | read step by step in the lab: 63 hits a second among 86 loose molecules when warm, 64 among 120 when cold; the same for equal numbers: 0.52 | ok; the lab now says how many are loose |
 
 ## reaction-rates
 
@@ -288,6 +305,7 @@ Which numbers and claims of the 31 chemistry ideas were checked, on what basis, 
 | Converter works from about 250 °C | textbook | ok |
 | Metals in the converter: platinum and rhodium | [Keav 2014](https://doi.org/10.3390/catal4030226): platinum and palladium burn the gases, rhodium takes care of the nitrogen oxides; Chemistry 2e names only platinum and rhodium | corrected: palladium added; source added to the page |
 | Collisions, catalysts, enzymes | [Chemistry 2e, 12.5](https://openstax.org/books/chemistry-2e/pages/12-5-collision-theory), [12.7](https://openstax.org/books/chemistry-2e/pages/12-7-catalysis), [Biology 2e, 6.5](https://openstax.org/books/biology-2e/pages/6-5-enzymes) | sources replaced (were chapter opening pages) |
+| At 450 °C and 50 times normal pressure little ammonia forms | read step by step in the lab: 17 % at most | corrected: the lab blamed the heat; it is the pressure |
 
 ## equilibrium
 
@@ -300,6 +318,8 @@ Which numbers and claims of the 31 chemistry ideas were checked, on what basis, 
 | 1–2 % of the world's energy | textbook; [review](https://doi.org/10.1002/aesr.202000043) gives 1–2 % of the CO₂ | ok |
 | Fizzy drink: 3 g of gas in half a litre at 3–4 bar | [beer study](https://doi.org/10.1021/acsomega.1c00256): 5.5 g/L; calculated | ok |
 | Le Chatelier, reversible reactions | [Chemistry 2e, 13.1](https://openstax.org/books/chemistry-2e/pages/13-1-chemical-equilibria), [13.3](https://openstax.org/books/chemistry-2e/pages/13-3-shifting-equilibria-le-chateliers-principle) | sources replaced (was a chapter opening page) |
+| With today’s air corals must work harder; at 800 ppm half the carbonate is gone | read step by step in the lab: 76 % and 47 % left | corrected: the lab said “corals build easily” in both |
+| 30 to 40 % more hydrogen ions | read step by step in the lab: 41 %, for water in full balance with the air of 2025 | the lab now says “about 40 %” |
 
 ## acids-bases
 
@@ -313,6 +333,7 @@ Which numbers and claims of the 31 chemistry ideas were checked, on what basis, 
 | Half a gram of chalk lifts the stomach by two steps | calculated; [antacid test](https://doi.org/10.1186/s12876-021-01687-8): pH 3 within 40 s | ok |
 | Beckman built the pH meter "for a colleague" and replaced indicator strips (1934) | [his own account](https://calteches.library.caltech.edu/5040/): for a former classmate at the California Fruit Growers Exchange, whose large glass electrodes kept breaking; the amplifier with its vacuum tubes: [Science History Institute](https://www.sciencehistory.org/education/scientific-biographies/arnold-o-beckman/) | corrected; source added |
 | Acids, bases, pH | [Chemistry 2e, 14.1](https://openstax.org/books/chemistry-2e/pages/14-1-bronsted-lowry-acids-and-bases), [14.2](https://openstax.org/books/chemistry-2e/pages/14-2-ph-and-poh) | sources replaced (were chapter opening pages) |
+| The flask turns pink with one drop near 45 mL | read step by step in the lab | corrected: it had turned one step too early |
 
 ## titration
 
@@ -340,6 +361,7 @@ Which numbers and claims of the 31 chemistry ideas were checked, on what basis, 
 | Galvani and the two metals "in 1780" | [biography](https://www.ebsco.com/research-starters/history/luigi-galvani): brass hooks on an iron railing in autumn 1786; [Whipple Museum](https://www.whipplemuseum.cam.ac.uk/explore-whipple-collections/frogs/frogs-and-animal-electricity) | corrected: 1786 |
 | Statue of Liberty: 2.4 mm like two pennies, green after thirty years | [National Park Service](https://www.nps.gov/stli/faqs.htm) | ok |
 | Steel loses 0.1 mm a year in the sea; zinc used up after five years | typical values | model value, said on the page |
+| Empty battery | read step by step in the lab | corrected: the lab said “empty” at 12 % |
 
 ## batteries
 
@@ -351,6 +373,7 @@ Which numbers and claims of the 31 chemistry ideas were checked, on what basis, 
 | At −10 °C the ions find it "five times harder" | [review](https://doi.org/10.3390/en16207142): the resistance rises steeply, by how much depends on the cell | now "several times" |
 | Phone goes dark below 8 °C at 40 % | — | model value; the page now says that many phones hold out longer |
 | 1859, 1970s, 1980, 1985, 1991, 2019 | [Nobel Prize 2019](https://www.nobelprize.org/prizes/chemistry/2019/summary/) | ok |
+| Current flows while the hydrogen is made; it stops at 1 volt | read step by step in the lab | corrected: the tube was full, so no current flowed in either step |
 
 ## electrolysis
 
@@ -376,6 +399,7 @@ Which numbers and claims of the 31 chemistry ideas were checked, on what basis, 
 | Two thirds of the ozone gone by 2065 without the treaty | [Newman 2009](https://doi.org/10.5194/acp-9-2113-2009) | ok |
 | Sunburn in 4 instead of 14 minutes at 1 mm | calculated: burning light grows like ozone to the power −1.2 | model value, said on the page |
 | 1974, 1985, 1987, 1995, 2018 | textbook | ok |
+| Limonene in the pocket | its formula C₁₀H₁₆: 26 atoms | corrected: the lab tested the 25 atoms of carvone |
 
 ## carbon
 

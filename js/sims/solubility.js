@@ -59,7 +59,7 @@ export default {
     boils: { label: 'Times it has boiled', min: 0, max: 300, step: 5, value: 0, when: (p) => p.mode === 'kettle' },
   },
   actions: { cool: { label: 'Let it cool', primary: true }, squeeze: 'Squeeze the pack', boil: 'Boil the kettle', vinegar: 'Pour in vinegar', again: 'Start again' },
-  readouts: { a: 'What', b: 'Dissolved', c: 'Limit', d: 'Result' },
+  readouts: { a: { curve: 'Beaker', pack: 'Salt', honey: 'Honey', kettle: 'Recipe' }, b: 'Dissolved', c: { curve: 'Limit', pack: 'Limit', honey: 'Glucose', kettle: 'Limit' }, d: { curve: 'Result', pack: 'The pack', honey: 'The jar', kettle: 'The plate' } },
   notes: {
     crystals: { title: 'Solid at the bottom', text: 'The water is full. What it cannot hold lies here as crystals.' },
     lattice: { title: 'The crystal, enlarged', text: 'Particles leave the crystal and others join it all the time. At the limit both happen equally often.' },
@@ -282,7 +282,7 @@ function honey(s, zoom) {
       syrup.material.color.copy(GOLD).lerp(CREAM, clamp(k, 0, 1)); syrup.material.emissive.copy(syrup.material.color); syrup.material.opacity = 0.84 + 0.1 * clamp(k, 0, 1);
       calendar.set(day < 60 ? `day ${fmt(day)}` : `month ${fmt(day / 30.4)}`); zoom.show({ ...G, share: clamp(k, 0, 1) * 0.95, from, wet: true, cold: clamp(10 ** (0.35 * (stiff(20) - stiff(p.store))) * 0.5, 0.06, 1.6) });
       if ((clock += dt) < 0.15) return; clock = 0; const q = HONEY[p.kind], S = q.glu / q.wat / along(GLUCOSE, 10, clamp(p.store, 0, 60));
-      s.read('a', `${q.name}: ${q.glu} % glucose, ${q.wat} % water`); s.read('b', `${fmt((1 - x) * 100)} % of the glucose`); s.read('c', S > 1 ? `Holds ${fmt(S, 1)} times what its water can keep` : 'Not full: everything can dissolve'); s.read('d', x > 0.35 ? 'Set, pale and spreadable' : x > 0.08 ? 'Grainy at the bottom' : S <= 1 ? 'Clear and runny, stays so' : 'Still clear');
+      s.read('a', `${q.name}: ${q.glu} % glucose, ${q.wat} % water`); s.read('b', `${fmt((1 - x) * 100)} % of the glucose`); s.read('c', S > 1 ? `${fmt(S, 1)} times what its water can keep` : 'Not full: everything can dissolve'); s.read('d', x > 0.35 ? 'Set, pale and spreadable' : x > 0.08 ? 'Grainy at the bottom' : S <= 1 ? 'Clear and runny, stays so' : 'Still clear');
     },
   };
 }
@@ -307,7 +307,7 @@ function kettle(s, zoom) {
   const bub = s.many('ball', 90, 'white', { r: 0.06, opacity: 0.55, cast: false }), U = Array.from({ length: 90 }, () => ({ a: rand() * 6.3, r: Math.sqrt(rand()), f: rand(), v: rand.range(0.5, 1) })); k.add(bub.mesh);
   const steam = s.many('ball', 26, 'foam', { r: 0.16, opacity: 0.22, cast: false }); root.add(steam.mesh);
   s.label('CO₂ leaves', () => root.visible && fizz > 0.35 && [X + 0.35, Y + WET + 0.45, 0.5], { side: 'right', plain: true });
-  let T = 15, auto = 0, mm = 0, acid = 0, clock = 1, fizz = 0, target = 0, gone = 0, left = 0; // gone: share of the extra carbon dioxide that has left
+  let T = 15, auto = 0, mm = 0, acid = 0, clock = 1, fizz = 0, target = 0, gone = 0, left = 0, washed = false; // gone: share of the extra carbon dioxide that has left
   const from = [X + 0.6, Y + 0.2, 0.75], drops = (C, g = gone) => (g * Math.max(0, p.hard - chalk(C))) / 1000; // grams per litre that fall out
   // One litre per boil on 200 square centimetres, 2.7 g per cubic centimetre; about half sticks.
   const thick = () => (p.boils * drops(100, 1) * 0.5) / (200 * 2.71) * 10;
@@ -315,10 +315,10 @@ function kettle(s, zoom) {
   const KIND = { a: [ATOM.Ca[0], 0.15], b: ['#d8d2c4', 0.16] };
   return {
     root,
-    start(again) { T = p.hot; gone = smooth((T - 35) / 55); auto = 0; acid = 0; if (again) { s.set('hot', 15); s.set('boils', 0); T = 15; gone = 0; } mm = thick(); zoom.root.visible = true; zoom.show({ ...KIND, share: this.share(), from, instant: true }); },
+    start(again) { washed = false; T = p.hot; gone = smooth((T - 35) / 55); auto = 0; acid = 0; if (again) { s.set('hot', 15); s.set('boils', 0); T = 15; gone = 0; } mm = thick(); zoom.root.visible = true; zoom.show({ ...KIND, share: this.share(), from, instant: true }); },
     share: () => clamp(drops(T) / Math.max(0.05, p.hard / 1000), 0, 1) * 0.6 + clamp(mm / 0.6, 0, 1) * 0.35,
-    go() { acid = 0; auto = 1; left = 3.4; s.set('hot', 100); },
-    clean() { acid = 1; auto = 0; s.set('hot', 40); if (mm < 0.02) mm = 0.5; },
+    go() { acid = 0; washed = false; auto = 1; left = 3.4; s.set('hot', 100); },
+    clean() { acid = 1; washed = true; auto = 0; s.set('hot', 40); if (mm < 0.02) mm = 0.5; },
     chart(ctx, w, h, c) {
       const { mx, my } = axes(ctx, w, h, c, { xmin: 10, xmax: 100, ymax: 500, x: 'water temperature, 10 to 100 °C →', y: 'milligrams of chalk per litre', series: [{ data: Array.from({ length: 46 }, (_, i) => [10 + i * 2, Math.min(500, chalk(10 + i * 2, 0.05))]), color: c.cold, width: 2 }, { data: Array.from({ length: 46 }, (_, i) => [10 + i * 2, chalk(10 + i * 2)]), color: c.accent, width: 2.8 }] });
       const y = my(Math.min(500, p.hard - drops(T) * 1000)); label(ctx, 'fresh from the ground, rich in CO₂', mx(30), my(Math.min(500, chalk(30, 0.05))) - 7, { color: c.cold, size: 11 }); label(ctx, 'after the CO₂ has left', mx(12), my(chalk(12)) - 7, { color: c.accent, size: 11 });
@@ -334,7 +334,7 @@ function kettle(s, zoom) {
       const n = clamp((T - 70) / 28, 0, 1); for (let i = 0; i < 26; i++) { const f = (i / 26 + t * 0.22) % 1; if (f > n * 1.2 || n < 0.05) steam.hide(i); else steam.at(i, X + 1.12 + f * 0.5 + Math.sin(t + i) * 0.07, Y + 2.3 + f * 1.25, 0.72 + f * 0.2, 0.35 + f * 1.4); } steam.done();
       zoom.show({ ...KIND, share: this.share(), from, cold: 0.5 + T / 80 });
       if ((clock += dt) < 0.15) return; clock = 0;
-      s.read('a', acid ? 'Vinegar: CaCO₃ + acid → dissolved calcium + CO₂ + water' : 'Ca²⁺ + 2 HCO₃⁻ → CaCO₃ + CO₂ + H₂O'); s.read('b', `${fmt(p.hard - drops(T) * 1000)} of ${fmt(p.hard)} mg per litre`); s.read('c', `${fmt(chalk(T))} mg per litre at ${fmt(T)} °C, in open air`); s.read('d', mm < 0.005 ? (drops(T) > 0.02 ? `${fmt(drops(T) * 1000)} mg per litre fall out as chalk` : 'The plate is clean') : `Crust about ${fmt(mm, 2)} mm thick after ${fmt(p.boils)} boils`);
+      s.read('a', acid ? 'Vinegar: CaCO₃ + acid → dissolved calcium + CO₂ + water' : 'Ca²⁺ + 2 HCO₃⁻ → CaCO₃ + CO₂ + H₂O'); s.read('b', `${fmt(p.hard - drops(T) * 1000)} of ${fmt(p.hard)} mg per litre`); s.read('c', `${fmt(chalk(T))} mg per litre at ${fmt(T)} °C, in open air`); s.read('d', mm < 0.005 ? (washed ? 'Clean again' : drops(T) > 0.02 ? `${fmt(drops(T) * 1000)} mg per litre fall out as chalk` : 'The plate is clean') : `Crust about ${fmt(mm, 2)} mm thick after ${fmt(p.boils)} boils`);
     },
   };
 }

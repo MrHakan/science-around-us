@@ -27,7 +27,7 @@ export default {
     push: { label: 'Starting push', min: 0, max: 100, step: 1, value: 70, unit: '%', when: (p) => p.mode === 'hill' },
   },
   actions: { light: { label: 'Light it', primary: true }, water: 'Pour water', lid: 'Put a lid on', click: 'Click the pack', shove: 'Push', reset: 'Start again' },
-  readouts: { a: 'Now', b: 'Temperature', c: 'Heat', d: 'Also' },
+  readouts: { a: { fire: 'The fire', oil: 'The pan', warmer: 'The packet', hill: 'Now' }, b: { fire: 'The wood', oil: 'The oil', warmer: 'Temperature', hill: 'Around it' }, c: { fire: 'Heat', oil: 'The hob', warmer: 'Heat', hill: 'Energy' }, d: { fire: 'Water', oil: 'Water', warmer: 'Time', hill: 'The hill' } },
   notes: {
     flame: { title: 'Flames', text: 'Hot wood gives off gases. Those gases burn, and that is the flame you see.' },
     triangle: { title: 'Three things at once', text: 'A bar falls out when its part is missing. With any bar gone, the fire dies.' },
@@ -97,7 +97,7 @@ function woodFire(s) {
   s.anchor('steam', () => root.visible && [X + 0.3, 2.3, 0.4]);
   const start = () => { T = 640; F = 1; W = 0; pour = -1; made = 0; steam.clear(); };
   return {
-    root, start, light() { if (F < 0.1) F = 1; T = Math.max(T, 480); }, water() { pour = 0; made = 0; }, reset() { s.set('oxygen', 21); s.set('flow', false); start(); },
+    root, start, light() { if (F < 0.1) F = 1; W = 0; pour = -1; made = 0; T = Math.max(T, 640); }, water() { pour = 0; made = 0; }, reset() { s.set('oxygen', 21); s.set('flow', false); start(); },
     update(dt, t) {
       if (pour >= 0) { pour += dt; if (pour > 0.5 && pour < 2.1) W += dt * 1.0; if (pour > 3) pour = -1; }
       // Steam pushes some of the air away, so the flame gets less oxygen as well.
@@ -119,7 +119,7 @@ function woodFire(s) {
       const show = p.flow && lit, beat = 0.12 * Math.sin(t * 3); up.visible = down.visible = false;
       if (show) { up.set([X + 0.5, 1.15, 0.72], [X + 0.6, 2.05 + beat, 0.75]); down.set([X - 0.5, 2.25 - beat, 0.75], [X - 0.45, 1.35, 0.72]); }
       if ((clock += dt) < 0.15) return; clock = 0;
-      s.read('a', lit ? 'Burning' : !have.oxygen ? 'Out: too little oxygen' : !have.fuel ? 'Out: no fuel' : 'Out: too cool to give off gas'); s.read('b', `${fmt(T, 0)} °C at the surface of the wood`); s.read('c', lit ? `about ${fmt(45 * burning, 0)} kW` : 'none'); s.read('d', made > 0.05 ? `${fmt(made, 1)} litres of water became ${fmt(made * 1700, 0)} litres of steam` : W > 0.05 ? 'The wood is wet' : 'The wood is dry');
+      s.read('a', lit ? 'Burning' : !have.oxygen ? 'Out: too little oxygen' : !have.fuel ? 'Out: no fuel' : 'Out: too cool to give off gas'); s.read('b', `${fmt(T, 0)} °C at the surface`); s.read('c', lit ? `About ${fmt(45 * burning, 0)} kW` : 'None'); s.read('d', made > 0.05 ? `${fmt(made, 1)} litres became ${fmt(made * 1700, 0)} litres of steam` : W > 0.05 ? 'The wood is wet' : 'None: the wood is dry');
     },
   };
 }
@@ -207,7 +207,7 @@ function oilPan(s) {
       flames.forEach((f, i) => f.flicker(t * 1.1 + i * 1.9, lit * (1 - 0.3 * cover)));
       coil.material.emissiveIntensity = lidOn ? 0 : 0.7; coil.material.color.copy(s.tone(lidOn ? 'iron' : 'hot'));
       if ((clock += dt) < 0.12) return; clock = 0;
-      s.read('a', lidOn ? (lit > 0.05 ? 'The lid shuts out the air' : T > 300 ? 'Out, but it would flare up again' : 'Out and cooling') : flash && boom > 0.2 ? 'Fireball' : still ? 'The water lies under the oil' : lit > 0.5 ? 'Burning' : T > 230 ? 'Smoking: turn the heat off' : 'Not burning'); s.read('b', `${fmt(T, 0)} °C`); s.read('c', lidOn ? 'Hob off' : 'Hob on'); s.read('d', flash ? '100 ml of water became about 170 litres of steam' : 'Water boils at 100 °C');
+      s.read('a', lidOn ? (lit > 0.05 ? 'The lid shuts out the air' : T > 300 ? 'Out, but it would flare up again' : 'Out and cooling') : flash && boom > 0.2 ? 'Fireball' : still ? 'The water lies under the oil' : lit > 0.5 ? 'Burning' : T > 230 ? 'Smoking: turn the heat off' : 'Not burning'); s.read('b', `${fmt(T, 0)} °C`); s.read('c', lidOn ? 'Off' : 'On'); s.read('d', flash ? '100 ml became about 170 litres of steam' : 'Boils at 100 °C');
     },
   };
 }
@@ -320,7 +320,7 @@ function hill(s) {
       const lv = level(); need.set([-1.15, left, 1.12], [-1.15, left + (p.push / 100) * 2, 1.12]); gain.set([2.55, left, 1.12], [2.55, lv + (p.way === 'out' ? 0.02 : 0), 1.12]);
       tag.set(p.way === 'out' ? 'heat given out' : 'heat taken in');
       if ((clock += dt) < 0.12) return; clock = 0;
-      s.read('a', done ? 'Over the hill: new bonds formed' : go && pos < 0 && v < 0 ? 'Rolled back: nothing happened' : go && Math.abs(v) < 0.02 && pos < 0 ? 'Nothing happened' : 'Old bonds still hold'); s.read('b', done ? (p.way === 'out' ? 'The surroundings warm up' : 'The surroundings cool down') : 'No change'); s.read('c', p.way === 'out' ? 'More comes out than went in' : 'More goes in than comes out'); s.read('d', `The hill needs ${fmt(((top - left) / 2) * 100, 0)} % push`);
+      s.read('a', done ? 'Over the hill: new bonds formed' : go && pos < 0 && v < 0 ? 'Rolled back: nothing happened' : go && Math.abs(v) < 0.02 && pos < 0 ? 'Nothing happened' : 'Old bonds still hold'); s.read('b', done ? (p.way === 'out' ? 'The surroundings warm up' : 'The surroundings cool down') : 'No change'); s.read('c', p.way === 'out' ? 'More comes out than went in' : 'More goes in than comes out'); s.read('d', `Needs a push of ${fmt(((top - left) / 2) * 100, 0)} %`);
     },
   };
 }
