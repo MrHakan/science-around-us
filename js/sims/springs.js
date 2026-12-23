@@ -38,7 +38,7 @@ export default {
     slack: { label: 'Length of the rope', min: 8, max: 20, step: 1, value: 18, unit: 'm', when: (p) => p.mode === 'bungee' },
   },
   actions: { go: { label: 'Pull and let go', primary: true } },
-  readouts: { a: 'Now', b: 'Rhythm', c: 'Force', d: 'In short' },
+  readouts: { a: { scale: 'Stretch', clock: 'Time', car: 'Shown', bungee: 'Now' }, b: 'Rhythm', c: { scale: 'Force', clock: 'Weight', car: 'Jolts', bungee: 'The rope' }, d: 'In short' },
   notes: {
     coil: { title: 'A spring', text: 'Pull it twice as far, and it pulls back twice as hard. That simple rule is behind every swing in this lab.' },
     anchor: { title: 'Anchor and wheel', text: 'With every swing there and back the anchor lets exactly one tooth slip by. That makes two ticks of the clock.' },
@@ -104,7 +104,7 @@ function scale(s) {
       }
       tag.set(`${p.mass} g, ${p.stiff} N/m`); if (time > 0 && !hold) hist.push([time, -a.y * 100, -b.y * 100]); if (hist.length > 900) hist.shift();
       if ((clock += dt) < 0.1) return; clock = 0; const [m, k] = set(b), T = period(b);
-      s.read('a', `Stretched by ${fmt((((m * G) / k) + b.y) * 100, 1)} cm (shown at half speed)`); s.read('b', `Right ${fmt(T, 2)} s for one swing, left ${fmt(period(a), 2)} s`); s.read('c', `Spring pulls with ${fmt(m * G + k * b.y, 2)} N, weight ${fmt(m * G, 2)} N`); s.read('d', Math.abs(T - period(a)) < 0.01 ? 'Same mass, same spring: same rhythm' : T > period(a) ? 'More mass or a softer spring swings more slowly' : 'Less mass or a stiffer spring swings faster');
+      s.read('a', `${fmt((((m * G) / k) + b.y) * 100, 1)} cm (shown at half speed)`); s.read('b', `Right ${fmt(T, 2)} s for one swing, left ${fmt(period(a), 2)} s`); s.read('c', `Spring pulls with ${fmt(m * G + k * b.y, 2)} N, weight ${fmt(m * G, 2)} N`); s.read('d', Math.abs(T - period(a)) < 0.01 ? 'Same mass, same spring: same rhythm' : T > period(a) ? 'More mass or a softer spring swings more slowly' : 'Less mass or a stiffer spring swings faster');
     },
     chart(ctx, w, h, c) {
       const e = Math.max(4, time), x0 = e - 4, { mx, my } = plot(ctx, { x: 48, y: 20, w: w - 66, h: h - 46, xmin: x0, xmax: e, ymin: -5.5, ymax: 5.5, c, series: [{ data: [[x0, 0], [e, 0]], color: c.rule, width: 1 }, { data: hist.filter((q) => q[0] > x0).map((q) => [q[0], q[1]]), color: c.warn, width: 2.5 }, { data: hist.filter((q) => q[0] > x0).map((q) => [q[0], q[2]]), color: c.hot, width: 3 }] });
@@ -154,8 +154,8 @@ function clock(s) {
       const m = (p.swing * Math.PI) / 180; for (let i = 0; i <= 40; i++) { const u = -m + (i / 20) * m; arc.at(i, X2 + Math.sin(u) * R, PIV - Math.cos(u) * R, -0.02); } arc.done();
       w8.set([px, py, 0.35], [px, py - 0.75, 0.35]); const f = -Math.sin(th) * 0.75; back.set([px, py, 0.36], [px + Math.cos(th) * f * 1.6, py + Math.sin(th) * f * 1.6, 0.36]); if (Math.abs(th) < 0.12) back.visible = false;
       tag.set(`yours: ${p.len} cm`); if (!hist.length || time - hist.at(-1)[0] > 0.03) hist.push([time, a / A, th / m]); if (hist.length > 700) hist.shift();
-      if ((clk += dt) < 0.1) return; clk = 0; const T0 = TAU * Math.sqrt(len() / g()), T = T0 * (1 + m * m / 16 + (11 * m ** 4) / 3072), Tc = TAU / om(), late = T / Tc - 1;
-      s.read('a', `${fmt(time, 1)} s, ${count} ticks of the clock`); s.read('b', `Yours needs ${fmt(T, 2)} s for one swing there and back, the clock ${fmt(Tc, 2)} s`); s.read('c', `The ball weighs ${fmt(p.bob * g(), 1)} N`); s.read('d', p.moon ? 'Weak pull, slow swing: this clock would run 2.5 times too slowly' : Math.abs(late) < 0.006 ? 'In step with the clock' : `A clock with your pendulum would be ${fmt(Math.abs(late) * 60, 1)} minutes ${late > 0 ? 'late' : 'early'} after one hour`);
+      if ((clk += dt) < 0.1) return; clk = 0; const T0 = TAU * Math.sqrt(len() / g()), T = T0 * (1 + m * m / 16 + (11 * m ** 4) / 3072), Tc = TAU / om(), late = 1 - Tc / T; // share of an hour that a clock with this pendulum would lose
+      s.read('a', `${fmt(time, 1)} s, ${count} ticks of the clock`); s.read('b', `Yours needs ${fmt(T, 2)} s for one swing there and back, the clock ${fmt(Tc, 2)} s`); s.read('c', `${fmt(p.bob * g(), 1)} N for the ball`); s.read('d', p.moon ? 'Weak pull, slow swing: this clock would run 2.5 times too slowly' : Math.abs(late) < 0.006 ? 'In step with the clock' : `A clock with your pendulum would be ${fmt(Math.abs(late) * 60, 1)} minutes ${late > 0 ? 'late' : 'early'} after one hour`);
     },
     chart(ctx, w1, h, c) {
       const e = Math.max(12, time), x0 = e - 12, win = hist.filter((o) => o[0] > x0), { mx, my } = plot(ctx, { x: 40, y: 20, w: w1 - 58, h: h - 46, xmin: x0, xmax: e, ymin: -1.15, ymax: 1.15, c, grid: 2, series: [{ data: win.map((o) => [o[0], o[1]]), color: c.warn, width: 2.5 }, { data: win.map((o) => [o[0], o[2]]), color: c.hot, width: 3 }] });
@@ -203,7 +203,7 @@ function ride(s) {
       driver.position.y = base + clamp(-acc * 0.004, -0.05, 0.05); driver.joints.head.rotation.x = 0.12 + clamp(-acc * 0.012, -0.25, 0.25);
       hist.push([time, road(x) * 100, zs * 100]); if (hist.length > 1500) hist.shift(); worst = sway;
       if ((clk += dt) < 0.1) return; clk = 0;
-      s.read('a', `Shown four times slower than real`); s.read('b', p.coil ? `The car rocks ${fmt(Math.sqrt(KS / MS) / TAU, 1)} times a second, the wheel about ${fmt(Math.sqrt((KS + KT) / MU) / TAU)} times` : 'No spring: car and wheel move as one'); s.read('c', `Jolts of up to ${fmt(worst / G, 2)} times your weight`); s.read('d', worst > 0.8 * G ? 'You are thrown about in the seat' : worst > 0.25 * G ? 'Uncomfortable' : 'A soft ride');
+      s.read('a', 'Four times slower than real'); s.read('b', p.coil ? `The car rocks ${fmt(Math.sqrt(KS / MS) / TAU, 1)} times a second, the wheel about ${fmt(Math.sqrt((KS + KT) / MU) / TAU)} times` : 'No spring: car and wheel move as one'); s.read('c', `Up to ${fmt(worst / G, 2)} times your weight`); s.read('d', worst > 0.8 * G ? 'You are thrown about in the seat' : worst > 0.19 * G ? 'You feel it in the seat' : 'A soft ride');
     },
     chart(ctx, w, h, c) {
       const span = 3, e = Math.max(span, time), x0 = e - span, win = hist.filter((q) => q[0] > x0), { mx, my } = plot(ctx, { x: 48, y: 20, w: w - 66, h: h - 46, xmin: x0, xmax: e, ymin: p.way === 'waves' ? -20 : -12, ymax: p.way === 'waves' ? 24 : 12, c, series: [{ data: win.map((q) => [q[0], q[1]]), color: c.muted, width: 2 }, { data: win.map((q) => [q[0], q[2]]), color: c.hot, width: 3 }] });
@@ -241,7 +241,7 @@ function bungee(s) {
       lowMark.visible = low > 0; lowMark.position.set(X, HB - low * U, ZF); lowTag.set(`lowest: ${fmt(low)} m down`);
       if (time > 0 && (!hist.length || time - hist.at(-1)[0] > 0.03)) hist.push([time, DECK - y, Math.min(9.9, T / (m * G))]); if (hist.length > 1200) hist.shift();
       if ((clk += dt) < 0.1) return; clk = 0; const w = peak / (m * G);
-      s.read('a', `${fmt(Math.abs(v) * 3.6)} km/h ${v >= 0 ? 'down' : 'up'}, ${fmt(DECK - y)} m above the river`); s.read('b', p.cord === 'rubber' ? `Swings about ${fmt(TAU * Math.sqrt(m / k), 1)} s when it hangs` : 'Too stiff to swing'); s.read('c', `Rope pulls with ${fmt(T / 1000, 1)} kN, at most ${fmt(w, w > 20 ? 0 : 1)} times the weight`); s.read('d', !low ? (T > 0 ? 'The rope brakes' : 'Free fall') : `Stopped within ${low - p.slack < 1 ? `${fmt((low - p.slack) * 100)} cm` : `${fmt(low - p.slack)} m`}${w > 15 ? ': deadly' : w > 6 ? ': badly hurt' : ''}`);
+      s.read('a', `${fmt(Math.abs(v) * 3.6)} km/h ${v >= 0 ? 'down' : 'up'}, ${fmt(DECK - y)} m above the river`); s.read('b', p.cord === 'rubber' ? `Swings about ${fmt(TAU * Math.sqrt(m / k), 1)} s when it hangs` : 'Too stiff to swing'); s.read('c', `Pulls with ${fmt(T / 1000, 1)} kN, at most ${fmt(w, w > 20 ? 0 : 1)} times the weight`); s.read('d', !low ? (T > m * G ? 'The rope brakes' : T > 0 ? 'The rope pulls less than the weight: still faster' : 'Free fall') : `Stopped within ${low - p.slack < 1 ? `${fmt((low - p.slack) * 100)} cm` : `${fmt(low - p.slack)} m`}${w > 15 ? ': deadly' : w > 6 ? ': badly hurt' : ''}`);
     },
     chart(ctx, w, h, c) {
       const half = w / 2, span = 16, e = Math.max(span, time), x0 = e - span, win = hist.filter((q) => q[0] > x0), Lp = plot(ctx, { x: 40, y: 20, w: half - 56, h: h - 46, xmin: x0, xmax: e, ymax: DECK, c, series: [{ data: win.map((q) => [q[0], q[1]]), color: c.accent, width: 3 }] }), top = p.cord === 'rubber' ? 5 : 10, Rp = plot(ctx, { x: half + 36, y: 20, w: half - 52, h: h - 46, xmin: x0, xmax: e, ymax: top, c, grid: 5, series: [{ data: [[x0, 1], [e, 1]], color: c.hot, width: 1.5, dash: [5, 4] }, { data: win.map((q) => [q[0], q[2]]), color: c.good, width: 3 }] });

@@ -36,7 +36,7 @@ export default {
     crack: { label: 'Crack in the hull', value: false, when: (p) => p.mode === 'corn' },
   },
   actions: { again: 'Start again', drip: 'Drip fresh drops', pop: 'Heat a kernel' },
-  readouts: { a: 'Temperature', b: 'What happens', c: 'Energy or pressure', d: 'Time' },
+  readouts: { a: 'Temperature', b: { melt: 'What happens', sweat: 'What happens', cooker: 'Cooking', pan: 'What happens', corn: 'What happens' }, c: { melt: 'Energy', sweat: 'Cooling', cooker: 'Pressure', pan: 'Under the drop', corn: 'Pressure' }, d: { melt: 'Time', sweat: 'Molecules', cooker: 'Time', pan: 'How long', corn: 'Good to know' } },
   notes: {
     beaker: { title: '200 grams of ice', text: 'It starts at −20 °C. While there is still ice in the water, the mix stays at 0 °C.' },
     lens: { title: 'Under the magnifier', text: 'Molecules in ice sit in rows, in water they slide past each other, in steam they fly free.' },
@@ -196,7 +196,7 @@ function sweat(s) {
   let last = [0, 3, 0], lastV = [2, 3.4, 0];
   s.anchor('escape', () => root.visible && last); s.anchor('vapour', () => root.visible && lastV);
   const hot = s.tone('hot'), cold = s.tone('cold'), mid = s.tone('sky'), mix = new s.THREE.Color();
-  let mean = 1, clock = 0, out = 0, back = 0, rate = 5, hist = [], time = 0;
+  let mean = 1, clock = 0, out = 0, back = 0, rate = 2.5, hist = [], time = 0, damp = p.humid;
   const flux = () => 464 * (1 - p.humid / 100); // W per m² of wet skin at 35 °C in air of 35 °C that drifts past at about 0.3 m/s (heat transfer 5 W/m²K; still air: 3.4)
   return {
     root,
@@ -205,7 +205,7 @@ function sweat(s) {
       time += dt;
       for (let k = 0; k < 6; k++) { const a = P[rand.int(0, N - 1)], b = P[rand.int(0, N - 1)], sum = a.e + b.e, q = rand(); a.e = sum * q; b.e = sum * (1 - q); }
       const near = (Math.max(0, 1 - mean) * 0.9 + 0.02) * dt; for (const o of P) o.e += near; // the warm skin tops it up
-      let sum = 0;
+      let sum = 0, gone = 0;
       P.forEach((o, i) => {
         const v = 0.5 * Math.sqrt(o.e); o.a += rand.gauss() * dt * 5; o.b += rand.gauss() * dt * 5;
         o.x += (Math.cos(o.a) * v * dt) / A; o.z += (Math.sin(o.a) * v * dt) / C; o.y += (Math.sin(o.b) * v * dt) / H;
@@ -213,17 +213,18 @@ function sweat(s) {
         if (r > 0.95) {
           if (o.e > 3 && rand() < dt * 9) { // out it goes
             const f = fly.find((q) => !q.on); if (f) { Object.assign(f, { on: true, t: 0, back: false, x: o.x * A, y: Y + o.y * H, z: o.z * C, v: [o.x * 0.5 + rand.gauss() * 0.3, 1.5 + rand() * 0.8, o.z * 0.4], e: o.e }); }
-            out += 1; o.e = 1; place(o); o.y *= 0.2; } else { o.x *= 0.95 / r; o.y *= 0.95 / r; o.z *= 0.95 / r; o.a += 2; o.b += 2; }
+            out += 1; gone += 1; o.e = 1; place(o); o.y *= 0.2; } else { o.x *= 0.95 / r; o.y *= 0.95 / r; o.z *= 0.95 / r; o.a += 2; o.b += 2; }
         }
         sum += o.e; balls.at(i, o.x * A, Y + o.y * H, o.z * C, 0.85 + Math.min(0.5, o.e * 0.12)); balls.tint(i, o.e > 1.9 ? mix.lerpColors(mid, hot, clamp((o.e - 1.9) / 1.3, 0, 1)) : mix.lerpColors(cold, mid, o.e / 1.9));
       });
       mean = sum / N; balls.done();
       // In damp air molecules come back almost as often as they leave, and hand their energy back.
-      rate += (out / Math.max(1, time) - rate) * dt * 0.3;
-      if (rand() < rate * (p.humid / 100) * dt) { const f = fly.find((q) => !q.on); if (f) { const x = rand.range(-1.8, 1.8); Object.assign(f, { on: true, t: 0, back: true, x, y: 4.6, z: rand.gauss() * 0.4, v: [rand.gauss() * 0.15, -1.3, 0], e: 3.4 }); } }
+      if (p.humid !== damp) { damp = p.humid; out = back = 0; }
+      rate += (gone - rate * dt) * 0.25;
+      if (rand() < rate * (p.humid / 100) * dt) { const f = fly.find((q) => !q.on); if (f) { const x = rand.range(-1.8, 1.8); Object.assign(f, { on: true, t: 0, back: true, x, y: 4.6, z: rand.gauss() * 0.4, v: [rand.gauss() * 0.15, -1.3, 0], e: 3.4, damp }); } }
       fly.forEach((f, i) => {
         if (!f.on) return wet.hide(i); f.t += dt; f.x += f.v[0] * dt; f.y += f.v[1] * dt; f.z += f.v[2] * dt;
-        if (f.back) { lastV = [f.x, f.y, f.z]; const top = Y + H * Math.sqrt(Math.max(0, 1 - (f.x / A) ** 2 - (f.z / C) ** 2)); if (f.y < top) { f.on = false; back += 1; const o = P[rand.int(0, N - 1)]; o.e += f.e - 1; } } else { if (f.t > 0.3 && f.t < 1.6) last = [f.x, f.y, f.z]; if (f.y > 4.7) f.on = false; }
+        if (f.back) { lastV = [f.x, f.y, f.z]; const top = Y + H * Math.sqrt(Math.max(0, 1 - (f.x / A) ** 2 - (f.z / C) ** 2)); if (f.y < top) { f.on = false; if (f.damp === damp) back += 1; const o = P[rand.int(0, N - 1)]; o.e += f.e - 1; } } else { if (f.t > 0.3 && f.t < 1.6) last = [f.x, f.y, f.z]; if (f.y > 4.7) f.on = false; }
         wet.at(i, f.x, f.y, f.z, clamp((4.75 - f.y) * 3, 0, 1) * 1.25); wet.tint(i, f.back ? cold : hot); return null;
       }); wet.done();
       const q = flux() / 464; heat.forEach(([a, x], i) => { const y = 0.95 + 0.05 * Math.sin(t * 4 + i); a.set([x, y, F], [x, y + 0.62 * q, F]); });
@@ -420,7 +421,7 @@ function corn(s) {
       if (on) { const u = popped - 0.12, y = u > 0 ? Math.max(0, 3.4 * u - 3.9 * u * u) : 0; body.position.y = 0.45 + y; puffed.rotation.z = u > 0 ? -Math.min(1, u / 0.87) * 2.6 : 0; body.position.x = clamp(u / 0.87, 0, 1) * 0.7; }
       steam.update(dt);
       if ((clock += dt) < 0.1) return; clock = 0;
-      tag.set(on ? 'pop!' : `${fmt(p.temp)} °C`); s.read('a', `${fmt(p.temp)} °C`); s.read('b', on ? 'Popped: the steam has blown the starch into foam' : p.crack ? (p.temp > 100 ? 'Steam leaks out, so nothing pops' : 'The hull is cracked') : p.temp > 100 ? 'The water is trapped and pushes on the hull' : 'Hard and quiet'); s.read('c', on ? 'Back to normal pressure' : `${fmt(P / 101.3, 1)} × normal air pressure inside`); s.read('d', on ? 'The burst takes about a tenth of a second' : 'Pops at about 180 °C');
+      tag.set(on ? 'pop!' : `${fmt(p.temp)} °C`); s.read('a', `${fmt(p.temp)} °C`); s.read('b', on ? 'Popped: the steam has blown the starch into foam' : p.crack ? (p.temp > 100 ? 'Steam leaks out, so nothing pops' : 'The hull is cracked') : p.temp > 100 ? 'The water is trapped and pushes on the hull' : 'Hard and quiet'); s.read('c', on ? 'Back to normal pressure' : `${fmt(P / 101.3, 1)} × normal air pressure inside`); s.read('d', on ? 'The burst takes about a tenth of a second' : p.crack ? 'A whole kernel pops at about 180 °C' : 'Pops at about 180 °C');
     },
     chart(ctx, w, h, c) {
       const pts = []; for (let T = 20; T <= 185; T += 3) pts.push([T, Math.max(1, vapour(T) / 101.3)]);

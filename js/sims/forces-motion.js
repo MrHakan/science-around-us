@@ -33,7 +33,7 @@ export default {
     open: { label: 'Nozzle open at the back', value: true, when: (p) => p.mode === 'rocket' },
   },
   actions: { stop: 'Stop pushing', brake: { label: 'Brake the bus', primary: true }, go: 'Drive off', toss: 'Throw a ball', fire: 'Fire the rocket' },
-  readouts: { a: 'Speed', b: 'Force', c: 'What happens' },
+  readouts: { a: 'Speed', b: { crate: 'Forces', bus: 'Force', astronaut: 'Balls', rocket: 'Force' }, c: 'What happens' },
   notes: {
     net: { title: 'What is left over', text: 'Only the green arrow changes the speed: the push minus the friction. No green arrow, no change.' },
     luggage: { title: 'Nothing holds the suitcase', text: 'Its wheels hardly rub, so it keeps the speed it had.' },
@@ -248,7 +248,7 @@ function astronaut(s, rec) {
       mine.visible = v > 0.01; if (mine.visible) mine.set([x + 0.3, 2.42, 0], [x + 0.3 + Math.min(2.4, 0.25 + v * 0.7), 2.42, 0]); its.visible = kick > 0; if (kick > 0 && last) { its.set([x - 0.7, 1.95, 0], [x - 1.7, 1.95, 0]); }
       rec.add(dt, v); if ((clock += dt) < 0.1) return; clock = 0;
       tag.set(`${fmt(v, 2)} m/s`); tag2.set(last ? `ball: ${fmt(-last.v, 1)} m/s` : '');
-      s.read('a', `${fmt(v, 2)} m/s to the right`); s.read('b', `${n} ${n === 1 ? 'ball' : 'balls'} thrown, ${BALLS - n} left`); s.read('c', n ? 'Balls go left, so the astronaut goes right' : 'Floating: arms and legs find nothing to push');
+      s.read('a', `${fmt(v, 2)} m/s to the right`); s.read('b', `${n} thrown, ${BALLS - n} left`); s.read('c', n ? 'Balls go left, so the astronaut goes right' : 'Floating: arms and legs find nothing to push');
     },
   };
 }

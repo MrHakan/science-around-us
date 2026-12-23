@@ -48,7 +48,7 @@ export default {
     shaky: { label: 'How shaky the hand is', min: 0.2, max: 3, step: 0.1, value: 1, digits: 1, hint: '1 = about 1 % in speed and 1° in angle', when: (p) => p.mode === 'hoop' },
   },
   actions: { go: { label: 'Throw', primary: true }, many: 'Take 40 free throws', clear: 'Clear the trails' },
-  readouts: { a: 'Now', b: 'Sideways', c: 'Up and down', d: 'In short' },
+  readouts: { a: 'Now', b: { throw: 'Sideways', pair: 'Sideways', hoop: 'The throw' }, c: { throw: 'Up and down', pair: 'Up and down', hoop: 'At the ring' }, d: 'In short' },
   notes: {
     launcher: { title: 'The launcher', text: 'It throws every ball in the same way, so that only the thing you change makes a difference.' },
     fired: { title: 'Fired ball', text: 'It leaves the tube sideways at the very moment when the clamp lets go of the other ball.' },
@@ -240,7 +240,7 @@ function hoop(s) {
       const c = clamp(1 - Math.abs(t < 0 ? t : 0) * 1.6, 0, 1), up = t < 0 && one ? c : 1; you.pose({ body: [0.12 * (1 - up), 0, 0], rArm: [-1.6 - 1.05 * up, 0, 0.05], lArm: [-1.5 - 0.95 * up, 0, -0.12], rFore: [-1.3 + 1.15 * up, 0, 0], lFore: [-1.35 + 0.85 * up, 0, 0], lLeg: [-0.5 * (1 - up), 0, -0.05], rLeg: [-0.5 * (1 - up), 0, 0.05], lShin: [0.9 * (1 - up), 0, 0], rShin: [0.9 * (1 - up), 0, 0], head: [-0.25, 0, 0] });
       if (todo <= 70) { let n = 0; const M = s.low ? 80 : 160; for (let i = 0; i < M; i++) { const q = throwOne(todo, p.shaky); for (let k = 0; k < 420 && !q.net && !(q.y < 2.2 && q.b < 0); k++) shoot(q, 0.006); if (q.net) n++; } chance.push([todo, (n / M) * 100]); todo += 2; }
       if ((clock += dt) < 0.1) return; clock = 0;
-      s.read('a', flying.length ? `${score[0]} of ${flying.length} went in` : one?.net ? 'In' : 'One perfect shot at a time'); s.read('b', `Leaves the hand at ${fmt(v, 1)} m/s`); s.read('c', `Comes down at ${fmt(e / RAD)}° to the ring`); s.read('d', room < 0 ? 'Too flat: the ball does not fit through without touching' : `The ring looks ${fmt(200 * R * Math.sin(e))} cm wide, the ball needs 24`);
+      s.read('a', flying.length ? `${score[0]} of ${flying.length} went in` : one?.net ? (one.hit ? 'In, but only after touching the ring' : 'In') : 'One perfect shot at a time'); s.read('b', `Leaves the hand at ${fmt(v, 1)} m/s`); s.read('c', `Comes down at ${fmt(e / RAD)}°`); s.read('d', room < 0 ? 'Too flat: the ball does not fit through without touching' : `The ring looks ${fmt(200 * R * Math.sin(e))} cm wide, the ball needs 24`);
     },
     chart(ctx, w, h, c) {
       const smooth = chance.map((q, i) => { const n = chance.slice(Math.max(0, i - 1), i + 2); return [q[0], n.reduce((a, b) => a + b[1], 0) / n.length]; }), { mx, my } = plot(ctx, { x: 52, y: 20, w: w - 70, h: h - 46, xmin: 36, xmax: 70, ymax: 100, c, series: [{ data: smooth, color: c.accent, width: 3 }] });

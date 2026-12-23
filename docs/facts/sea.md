@@ -1,6 +1,7 @@
 # Facts behind the sea ideas
 
 Where the numbers and claims of the path “Science at sea” come from. For maintainers. Basis: a link to a source that was opened, “calculated”, or “textbook”.
+| All steps of the three stories | read step by step in the lab | ok |
 
 ## ship-loading
 
@@ -21,6 +22,7 @@ Where the numbers and claims of the path “Science at sea” come from. For mai
 | Marpessa, Mactra, Kong Haakon VII: within 17 days of December 1969, all cleaning tanks, static electricity | [Auke Visser](https://aukevisser.nl/supertankers/VLCC-K/id1027.htm); Marpessa also in [Hansard](https://api.parliament.uk/historic-hansard/written-answers/1969/dec/19/oil-tankers-safety) | ok |
 | Inert gas required on new tankers from 8,000 t deadweight | [Maljković et al. 2022](https://doi.org/10.56080/jms220512) | ok |
 | 35 % vapour above the oil, speed of mixing, three hours per second | chosen | model value, said on the page |
+| All steps of the three stories | read step by step in the lab | ok |
 
 ## ship-speed
 
@@ -39,6 +41,7 @@ Where the numbers and claims of the path “Science at sea” come from. For mai
 | Ten ships of 186 m: 62,200 against 28,900 m², 2.4 times the power at 18 knots, 2.7 times at 21 | calculated: same shape, same volume | ok |
 | Larger ships cut emissions per tonne (up to 30 % for the fleet) | [Lindstad et al. 2012](https://doi.org/10.1016/j.enpol.2012.03.077) | ok |
 | Froude’s tank at Torquay 1872; Michell 1898; Kelvin; Taylor and Inui on bulbs | Wikipedia pages on the people and on the bulbous bow; textbook | ok |
+| All steps of the three stories | read step by step in the lab | ok |
 
 ## propellers
 
@@ -57,6 +60,8 @@ Where the numbers and claims of the path “Science at sea” come from. For mai
 | Lowest pressure on the blades, share of the blade that boils | chosen so that the loaded tanker at 73 turns just avoids it | model value, said on the page |
 | Car stops from 29 km/h within about 5 m | calculated with 7 m/s² | ok |
 | Rattler and Alecto 1845; Turbinia, first cavitation tunnel | Wikipedia pages on both ships; the engine of Rattler gave more power, now said on the page | corrected: was “similar power” |
+| With 80 m of chain none of it lies on the floor when the ship pulls hard | read step by step in the lab: 27 m lie down while the ship swings back | corrected: said that none lies down any more |
+| An anchor that is still digging in slides a little | read step by step in the lab | corrected: the lab said “the anchor drags” before it was fully buried |
 
 ## anchoring
 
@@ -74,6 +79,7 @@ Where the numbers and claims of the path “Science at sea” come from. For mai
 | Rope on steel posts 0.12–0.22; slick fibres 0.07–0.13 | [W. E. Brown 1977 (NUC TP 544)](https://archive.org/details/DTIC_ADA036718), table 7; [Samson bulletin](https://www.samsonrope.com/docs/default-source/technical-bulletins/tb_coeffecient_of_friction.pdf), fig. 3 | ok |
 | Six turns at 0.15 divide the pull by 285 | calculated: e^(0.15 · 6 · 2π) = 285 | ok |
 | Sailor's hand 300 N | chosen | model value, said on the page |
+| All steps of both stories | read step by step in the lab | ok |
 
 ## canals
 
@@ -92,6 +98,7 @@ Where the numbers and claims of the path “Science at sea” come from. For mai
 | 30,000 m³ of sand | [ABC News, 29 March 2021](https://www.goodmorningamerica.com/news/story/engineers-start-refloat-ship-stuck-egypts-suez-canal-76743668) | ok |
 | Squat K · Cb · V²/100, K = 5.74 S^0.76 | [Briggs 2009](https://archive.org/details/DTIC_ADA508447) (Barrass, third version); [Serban & Panaitescu 2016](https://doi.org/10.21279/1454-864X-16-I1-018) | ok; Cb 0.7 chosen |
 | Bank force 290 kN · (V/10)⁴ · e^(−d/32 m), enlarged 1.27 times | fitted to [Barić et al. 2021](https://doi.org/10.3390/jmse9111283), fig. 4 (213 kN at 10 knots, 10 m) | model value, said on the page |
+| A single beam shows only the depth on one line | read step by step in the lab | corrected: the text spoke of a rope with a weight, while the lab was already measuring with sound |
 
 ## radar-sonar
 
@@ -113,7 +120,7 @@ Where the numbers and claims of the path “Science at sea” come from. For mai
 | 28.7 % of the sea floor mapped, April 2026 | [Seabed 2030, 20 April 2026](https://seabed2030.org/?p=3108) | ok |
 | USS Stewart 1922; Hülsmeyer 1904 | [NOAA Ocean Exploration timeline](https://oceanexplorer.noaa.gov/?p=17337); textbook | ok |
 | Very long radio waves reach some metres into the sea; navies call submarines with them | textbook; calculated for 20 kHz and 4 S/m: the strength falls to a third in 1.8 m, so a strong signal is still readable some ten metres down | added |
-
+| All steps of the three stories | read step by step in the lab | ok |
 
 ## sea-fog
 

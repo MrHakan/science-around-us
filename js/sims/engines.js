@@ -30,7 +30,7 @@ export default {
     flow: { label: 'Water in the radiators', min: 30, max: 65, step: 1, value: 45, unit: '°C', when: (p) => p.mode === 'pump' },
   },
   actions: { suck: 'Suck in', squeeze: 'Squeeze', bang: 'Push', blow: 'Blow out', warm: 'Put warm food in the fridge', again: 'Start again' },
-  readouts: { a: 'Now', b: 'Energy in', c: 'Energy out', d: 'In short' },
+  readouts: { a: { engine: 'Now', fridge: 'Now', pump: 'Temperatures' }, b: 'Energy in', c: 'Energy out', d: 'In short' },
   notes: {
     piston: { title: 'Piston', text: 'The hot gas pushes it down. That push is where the motion comes from.' },
     crank: { title: 'Crankshaft', text: 'It turns up-and-down into round and round, like your leg on a bicycle pedal.' },

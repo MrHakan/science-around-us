@@ -34,7 +34,7 @@ export default {
     gap: { label: 'Gap between the wheels', min: 0.1, max: 2.5, step: 0.1, value: 0.3, unit: 'm', digits: 1, when: (p) => p.mode === 'bikes' },
   },
   actions: { go: { label: 'Let it fall', primary: true }, land: 'Skip to the landing', open: 'Open the parachute', change: 'Change the leader' },
-  readouts: { a: 'Speed', b: 'Push of the air', c: 'Weight or power', d: 'In short' },
+  readouts: { a: 'Speed', b: 'Push of the air', c: { rain: 'Weight', chute: 'Weight', bikes: 'Power' }, d: 'In short' },
   notes: {
     drop: { title: 'Not a teardrop', text: 'Small drops are round like balls. Big ones are pressed flat from below, like the top half of a bun.' },
     jumper: { title: 'The jumper', text: 'Arms and legs spread out catch a lot of air. Head first, the fall gets half as fast again.' },
@@ -106,7 +106,7 @@ function rain(s) {
       rush = near || hit ? 0 : Math.min(14, v * 0.6 * (time > 5 ? 1.6 : 1)); puffs.forEach((o) => { o.y += rush * dt * 0.6; if (o.y > 10) o.y -= 13; o.o.position.y = o.y - 1; o.o.visible = !near && !hit && alt > 60 && o.y > -2.4 && o.y < 9.4; });
       const L = 1.05, z = wide + 0.12; weight.set([-0.1, Y, z], [-0.1, Y - L, z]); push.set([0.1, Y, z], [0.1, Y + Math.max(0.001, f * L), z]); if (hit) weight.visible = push.visible = false; tag.set(`${fmt(v, 1)} m/s`);
       if ((clock += dt) < 0.1) return; clock = 0; const m = (Math.PI / 6) * p.size ** 3, E = 0.5 * m * 1e-6 * v * v; // m in mg
-      s.read('a', `${fmt(v, 1)} m/s = ${fmt(v * KMH)} km/h, ${alt > 1 ? `${fmt(alt)} m above the ground` : 'at the ground'}`); s.read('b', `${fmt(f * 100)} % of the weight`); s.read('c', `Weighs ${m < 10 ? fmt(m, 1) : fmt(m)} thousandths of a gram`); s.read('d', !p.air ? (alt < 1 ? `Hits with ${fmt((v / vt) ** 2)} times the energy of real rain` : 'Nothing slows it down') : p.size > 5.2 ? 'So big that the air usually tears it apart' : f > 0.98 ? `Both forces are equal: the speed stays. It lands with ${fmt(E * 1000, 2)} mJ` : 'Weight wins: it still gets faster');
+      s.read('a', `${fmt(v, 1)} m/s = ${fmt(v * KMH)} km/h, ${alt > 1 ? `${fmt(alt)} m above the ground` : 'at the ground'}`); s.read('b', `${fmt(f * 100)} % of the weight`); s.read('c', `${m < 10 ? fmt(m, 1) : fmt(m)} thousandths of a gram`); s.read('d', !p.air ? (alt < 1 ? `Hits with ${fmt((v / vt) ** 2)} times the energy of real rain` : 'Nothing slows it down') : p.size > 5.2 ? 'So big that the air usually tears it apart' : f > 0.98 ? `Both forces are equal: the speed stays. It lands with ${fmt(E * 1000, 2)} mJ` : 'Weight wins: it still gets faster');
     },
     chart(ctx, w, h, c) {
       const half = w / 2, top = p.air ? 12 : 60, L = plot(ctx, { x: 40, y: 20, w: half - 56, h: h - 46, xmax: 6, ymax: top, c, series: [{ data: [0, 1, 2, 3, 4, 5, 6].map((t) => [t, G * t]).filter((o) => o[1] <= top), color: c.muted, width: 1.5, dash: [5, 4] }, { data: hist, color: c.accent, width: 3 }] }), d = []; for (let k = 0; k <= 60; k++) d.push([k / 10, dropSpeed(Math.max(0.01, k / 10))]);

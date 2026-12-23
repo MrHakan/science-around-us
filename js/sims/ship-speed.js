@@ -30,7 +30,7 @@ export default {
     fleet: { label: 'Number of small ships', min: 2, max: 20, step: 1, value: 10, when: (p) => p.mode === 'size' },
   },
   actions: { fast: '24 knots', slow: '18 knots', crawl: '12 knots' },
-  readouts: { a: 'Sailing', b: 'Drag', c: 'Engine', d: 'Fuel' },
+  readouts: { a: 'Sailing', b: { fuel: 'Drag', bulb: 'Bow waves', size: 'Wetted steel' }, c: { fuel: 'Engine', bulb: 'The bulb', size: 'Engines' }, d: { fuel: 'Fuel', bulb: 'Result', size: 'Result' } },
   notes: {
     rub: { title: 'Friction', text: 'Water sticks to the hull and is dragged along. The layer is about a metre thick at the stern; here it is drawn thicker.' },
     crest: { title: 'The bow wave', text: 'Waves are drawn five times too high. Their length is true: it depends only on the speed of the ship.' },
@@ -208,7 +208,7 @@ function nose(s) {
       lineA.show(p.parts); lineB.show(p.parts && p.bulb > 0.2); rest.show(p.parts);
       const go = (v / U) * 1.6 * dt; let m = null; dots.forEach((d, i) => { d[0] += go / 5.4; if (d[0] > 1) { d[0] -= 1; d[1] = rand() * 2 - 1; } const x = 2.72 - d[0] * 5.4, bx = (x - SH) / K, z = Math.sign(d[1]) * (breadth(bx, 0, 0) * K + 0.05 + 0.22 * Math.abs(d[1]) + d[0] * 0.5), size = clamp((p.speed - 7) / 16, 0, 1) * (gain.b / Math.max(gain.a, 60) > 0.75 ? 1 : 0.7); m = flake(i, x, both(x, z) + 0.02, z, z < ZF - 0.1 ? (1 - d[0]) ** 1.2 * (0.6 + 1.3 * d[2]) * size : 0); }); m.done();
       if ((clock += dt) < 0.1) return; clock = 0;
-      s.read('a', `${fmt(p.speed, 1)} knots, waves ${fmt((2 * Math.PI * v * v) / G)} m long`); s.read('b', `Bow waves ${fmt(gain.b)} kN; without a bulb ${fmt(gain.a)} kN`); const d = drag(230, p.speed); s.read('c', `Bulb ${fmt(12 * p.bulb * p.bulb)} m² more steel to rub`); s.read('d', p.bulb < 0.2 ? 'No bulb' : Math.abs(gain.part) < 0.35 ? 'The bulb changes hardly anything' : gain.part > 0 ? `The bulb saves about ${fmt(gain.part, gain.part < 3 ? 1 : 0)} %` : `The bulb costs about ${fmt(-gain.part, 1)} % more`); void d;
+      s.read('a', `${fmt(p.speed, 1)} knots, waves ${fmt((2 * Math.PI * v * v) / G)} m long`); s.read('b', `${fmt(gain.b)} kN; without a bulb ${fmt(gain.a)} kN`); const d = drag(230, p.speed); s.read('c', p.bulb < 0.2 ? 'None' : `${fmt(12 * p.bulb * p.bulb)} m² more steel to rub`); s.read('d', p.bulb < 0.2 ? 'No bulb' : Math.abs(gain.part) < 0.35 ? 'The bulb changes hardly anything' : gain.part > 0 ? `The bulb saves about ${fmt(gain.part, gain.part < 3 ? 1 : 0)} %` : `The bulb costs about ${fmt(-gain.part, 1)} % more`); void d;
     },
     chart(ctx, w, h, c) {
       if (curveOf !== p.bulb) { curveOf = p.bulb; curve = range(8, 26, 37).map((v) => [v, saves(v, p.bulb).part]); }
@@ -251,7 +251,7 @@ function fleet(s) {
       big.spin(t * 4); small.forEach((g) => g.spin(t * 7)); const go = (one.v / U) * 5 * dt; let m = null;
       dots.forEach((d, i) => { const large = i < 60, [cx, cz] = large ? [big.position.x, 2.75] : spots[i % spots.length], l = large ? 6.6 : len, reach = large ? 2 : len * 0.55; d[0] += go / reach; if (d[0] > 1) { d[0] -= 1; d[1] = rand() * 2 - 1; } const x = cx - l * 0.49 - d[0] * reach, z = cz + d[1] * l * 0.07; m = flake(i, x, level(x, z) + 0.004, z, x > -W / 2 ? (1 - d[0]) * (0.4 + 0.8 * d[2]) * (large ? 1 : 0.35 + k * 0.5) : 0); }); m.done();
       if ((clock += dt) < 0.1) return; clock = 0; tag.set(`${n} small ships`); const N = n * each.power;
-      s.read('a', `${fmt(p.speed, 1)} knots; small ships ${fmt(400 * k)} m long`); s.read('b', `Wetted steel: ${fmt(Math.round(one.wet / 100) * 100)} m² against ${fmt(Math.round((n * each.wet) / 100) * 100)} m²`); s.read('c', `${fmt(one.power)} MW against ${fmt(N)} MW`); s.read('d', `The small ships need ${fmt(N / one.power, 1)} times as much`);
+      s.read('a', `${fmt(p.speed, 1)} knots; small ships ${fmt(400 * k)} m long`); s.read('b', `${fmt(Math.round(one.wet / 100) * 100)} m² against ${fmt(Math.round((n * each.wet) / 100) * 100)} m²`); s.read('c', `${fmt(one.power)} MW against ${fmt(N)} MW`); s.read('d', `The small ships need ${fmt(N / one.power, 1)} times as much`);
     },
     chart(ctx, w, h, c) {
       if (!one) return; const n = p.fleet, L = 104, R = 60, top = Math.max(60, one.power, n * each.power) * 1.05, mx = (v) => L + (v / top) * (w - L - R), bar = Math.min(38, h * 0.22), small2 = { size: 12 }, violet = s.tone('violet').getStyle();

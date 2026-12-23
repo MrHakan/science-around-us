@@ -32,7 +32,7 @@ export default {
     coat: { label: 'Water-repellent edge', value: false, when: (p) => p.mode === 'tea' },
   },
   actions: { again: 'Start again' },
-  readouts: { a: 'Now', b: 'Forces', c: 'Surface', d: 'In short' },
+  readouts: { a: 'Now', b: 'Forces', c: { strider: 'Surface tension', drop: 'Surface', bubble: 'Surface', cereal: 'Surface', tea: 'The edge' }, d: 'In short' },
   notes: {
     foot: { title: 'A foot in its dent', text: 'The foot has not broken through. The water is only bent, like a trampoline under a child.' },
     skin: { title: 'At the surface', text: 'A molecule here has neighbours on one side only, so it is pulled inwards.' },
@@ -101,7 +101,7 @@ function strider(s) {
       bug.position.y = y0; bug.rotation.z = sunk ? 0.12 * Math.sin(y0 * 2) : 0;
       up.forEach(([q, x, z]) => { q.set([x, y0 + 0.12, z], [x, y0 + 0.12 + 0.55 * clamp(F / 1.5, 0.45, 1.5), z]); q.visible = !sunk; }); down.set([-0.35, y0 + 0.5, 0.05], [-0.35, y0 + 0.5 - 0.95 * clamp(F / 1.5, 0.5, 1.4), 0.05]); down.visible = !sunk;
       if ((clock += dt) < 0.1) return; clock = 0; const g = 0.01 * k ** 3; tag.set(`${fmt(k, k % 1 ? 1 : 0)} cm long, ${g < 1 ? `${fmt(g * 1000)} mg` : `${fmt(g, 1)} g`}`);
-      s.read('a', sunk ? 'It has broken through and sinks' : 'It stands on the water'); s.read('b', `Weight ${fmt(F, 1)} mN, the surface can carry ${fmt(M, 1)} mN`); s.read('c', `Surface tension ${p.soap ? 37 : 72} mN per metre`); s.read('d', p.soap ? 'Soap wets the feet, so they slip through' : F < M ? `It could carry ${M / F > 2 ? `${fmt(M / F)} insects like itself` : 'hardly more'}` : 'Too heavy for its feet');
+      s.read('a', sunk ? 'It has broken through and sinks' : 'It stands on the water'); s.read('b', `Weight ${fmt(F, 1)} mN, the surface can carry ${fmt(M, 1)} mN`); s.read('c', `${p.soap ? 37 : 72} mN per metre`); s.read('d', p.soap ? 'Soap wets the feet, so they slip through' : F < M ? `It could carry ${M / F > 2 ? `${fmt(M / F)} insects like itself` : 'hardly more'}` : 'Too heavy for its feet');
     },
     chart(ctx, w, h, c) {
       const a = [], b = []; for (let k = 1; k <= 12; k += 0.25) { a.push([k, Math.min(60, 0.0981 * k ** 3)]); b.push([k, p.soap ? 0 : 4.61 * k]); }
@@ -220,7 +220,7 @@ function cereal(s) {
       let best = 1e9; for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) { const d = Math.hypot(Q[i].x - Q[j].x, Q[i].z - Q[j].z), v = Math.abs(d - 1.0) + 0.25 * Math.hypot(Q[i].x, Q[i].z) - 0.12 * Q[i].z + (pair[0] === i && pair[1] === j ? -0.5 : 0); if (v < best) { best = v; pair = [i, j]; } }
       const [a, b] = pair.map((i) => Q[i]), d = Math.hypot(b.x - a.x, b.z - a.z), ux = (b.x - a.x) / d, uz = (b.z - a.z) / d, show = !p.flat && d < 1.7; tops[0].set([a.x, Y + 0.32, a.z], [a.x + ux * 0.42, Y + 0.38, a.z + uz * 0.42]); tops[1].set([b.x, Y + 0.32, b.z], [b.x - ux * 0.42, Y + 0.38, b.z - uz * 0.42]); tops.forEach((q) => { q.visible = show; });
       if ((clock += dt) < 0.1) return; clock = 0; const seen = new Set(); groups = 0; for (let i = 0; i < N; i++) { if (seen.has(i)) continue; groups += 1; const st = [i]; seen.add(i); while (st.length) { const q = st.pop(); for (let j = 0; j < N; j++) if (!seen.has(j) && Math.hypot(Q[q].x - Q[j].x, Q[q].z - Q[j].z) < RO * 2 + 0.07) { seen.add(j); st.push(j); } } }
-      hist.push([time, groups]); if (hist.length > 700) hist.shift(); s.read('a', `${N} rings in ${groups} ${groups === 1 ? 'group' : 'groups'}`); s.read('b', p.flat ? 'No slopes, no pull' : 'Rings climb each other’s little hills'); s.read('c', p.flat ? 'Flat: only possible on a screen' : 'Milk bent by 1 to 2 mm round each ring'); s.read('d', p.pin ? 'Pins attract pins but push rings away' : 'Floating things gather');
+      hist.push([time, groups]); if (hist.length > 700) hist.shift(); s.read('a', `${N} rings in ${groups} ${groups === 1 ? 'group' : 'groups'}`); s.read('b', p.flat ? 'No slopes, no pull' : 'Rings climb each other’s little hills'); s.read('c', p.flat ? 'Flat: only possible on a screen' : 'Milk bent by 1 to 2 mm round each ring'); s.read('d', p.pin ? 'Pins attract pins but push rings away' : p.flat ? 'They meet only by chance' : 'Floating things gather');
     },
     chart(ctx, w, h, c) {
       const e = Math.max(40, time), { mx, my } = plot(ctx, { x: 48, y: 12, w: w - 66, h: h - 36, xmin: Math.max(0, e - 70), xmax: e, ymax: 16, c, xlabel: 'time', series: [{ data: hist, color: c.warn, width: 3 }] }); for (const v of [1, 8, 15]) label(ctx, String(v), 42, my(v) + 4, { color: c.muted, size: 11, align: 'right' }); label(ctx, 'separate groups', mx(e) - 4, my(16) + 12, { color: c.muted, size: 11, align: 'right' });
@@ -277,7 +277,7 @@ function tea(s) {
         balls.tint(i, tint.lerpColors(amber[0], amber[1], 0.25 + 0.35 * o.h)); return balls.at(i, o.x, o.y, o.z, 1);
       }); balls.done();
       const a = p.sharp ? 0.6 : 0.9; force.set([LX + Math.sin(a) * (T.r + 0.75), LY - T.r + Math.cos(a) * (T.r + 0.75) - 0.1, 0.42], [LX + Math.sin(a) * (T.r + 0.25), LY - T.r + Math.cos(a) * (T.r + 0.25), 0.42]); force.visible = D > 0.03 || bent > 0.35;
-      if ((clock += dt) < 0.1) return; clock = 0; s.read('a', D > 0.9 ? 'The tea clings and runs down the spout' : D > 0.1 ? 'Part of it dribbles' : 'The tea lets go cleanly'); s.read('b', `Below ${fmt(crit)} cm/s this edge holds the tea`); s.read('c', p.coat ? 'Tea hardly wets the edge' : 'Tea wets the edge well'); s.read('d', D > 0.5 ? 'Pour faster!' : 'Fast enough');
+      if ((clock += dt) < 0.1) return; clock = 0; s.read('a', D > 0.9 ? 'The tea clings and runs down the spout' : D > 0.1 ? 'Part of it dribbles' : 'The tea lets go cleanly'); s.read('b', `Below ${fmt(crit)} cm/s this edge holds the tea`); s.read('c', p.coat ? 'Tea hardly wets it' : 'Tea wets it well'); s.read('d', D > 0.5 ? 'Pour faster!' : 'Fast enough');
     },
     chart(ctx, w, h, c) {
       const d = []; for (let u = 5; u <= 60; u += 0.5) d.push([u, dribble(p, u) * 100]); const { mx, my } = plot(ctx, { x: 48, y: 12, w: w - 66, h: h - 36, xmin: 5, xmax: 60, ymax: 104, c, xlabel: 'speed of the tea (cm/s)', series: [{ data: d, color: c.warn, width: 3 }] }); for (const v of [0, 50, 100]) label(ctx, `${v} %`, 42, my(v) + 4, { color: c.muted, size: 11, align: 'right' }); label(ctx, 'share that dribbles', mx(60) - 4, my(100) + 12, { color: c.muted, size: 11, align: 'right' }); ctx.fillStyle = c.hot; ctx.beginPath(); ctx.arc(mx(p.pour), my(dribble(p) * 100), 6, 0, 7); ctx.fill();

@@ -32,7 +32,7 @@ export default {
     forces: { label: 'Show the forces', value: true, when: (p) => p.mode !== 'drum' },
   },
   actions: { free: { label: 'Let go of the ball', primary: true }, wash: 'Wet washing again', fill: 'Fill the bucket', drop: 'Let go of the bucket' },
-  readouts: { a: 'Speed', b: 'Turning needs', c: 'Compared with your weight', d: 'In short' },
+  readouts: { a: 'Speed', b: { bend: 'Turning needs', drum: 'The wall', bucket: 'Turning needs' }, c: { bend: 'Grip', drum: 'The washing', bucket: 'At the top' }, d: { bend: 'In short', drum: 'Water left', bucket: 'In short' } },
   notes: {
     pull: { title: 'Towards the middle', text: 'The road pushes the tyres sideways, always towards the middle of the bend. Without this push the car would go straight on.' },
     cloth: { title: 'Wet washing', text: 'The wall of the drum pushes it towards the middle. That is what keeps it on its circle.' },
@@ -125,7 +125,7 @@ function bend(s) {
       world.rotation.y = p.from === 'seat' ? -(h - 0) : 0; if (p.from === 'seat') { V.set(px, 0, pz).applyAxisAngle(UP, world.rotation.y); world.position.set(-V.x, 0, R - V.z); } else world.position.set(0, 0, 0);
       road.material.color.set(p.road === 'ice' ? '#b9cdd6' : p.road === 'wet' ? '#3f454d' : '#5d5f64'); road.material.roughness = p.road === 'dry' ? 0.95 : 0.25;
       if ((clock += dt) < 0.1) return; clock = 0;
-      s.read('a', `${fmt(p.speed)} km/h on a circle of 12 m radius`); s.read('b', `${fmt(need() * 1.1, 1)} kN for a car of 1.1 tonnes`); s.read('c', `${fmt(need() / G, 2)} of the weight, the road can give ${fmt(ROADS[p.road], 1)}`); s.read('d', slide ? 'Not enough grip: the car slides almost straight on' : p.from === 'seat' ? 'From here it seems that something pushes outwards' : 'The road pushes the car round the bend');
+      s.read('a', `${fmt(p.speed)} km/h on a circle of 12 m radius`); s.read('b', `${fmt(need() * 1.1, 1)} kN for a car of 1.1 tonnes`); s.read('c', `Needs ${fmt(need() / G, 2)} of the weight, the road can give ${fmt(ROADS[p.road], 1)}`); s.read('d', slide ? 'Not enough grip: the car slides almost straight on' : p.from === 'seat' ? 'From here it seems that something pushes outwards' : 'The road pushes the car round the bend');
     },
     chart(ctx, w, hh, c) {
       const d = []; for (let k = 0; k <= 50; k++) d.push([k, (k / KMH) ** 2 / 12 / G]); const { mx, my } = plot(ctx, { x: 52, y: 20, w: w - 70, h: hh - 46, xmax: 50, ymax: 1.8, c, grid: 3, series: [...Object.entries(ROADS).map(([k, m]) => ({ data: [[0, m], [50, m]], color: k === p.road ? c.good : c.faint, width: k === p.road ? 2 : 1, dash: [5, 4] })), { data: d, color: c.accent, width: 3 }] });
@@ -180,7 +180,7 @@ function drum(s) {
       for (let i = 0; i < 14; i++) { if (hero?.on && hero.from && i / 14 < Math.hypot(hero.x - hero.from[0], hero.y - hero.from[1]) / 1.2 && !hero.wall) { const u = i / 14, sx = hero.from[0], sy = hero.from[1], l = Math.hypot(hero.vx, hero.vy) || 1; path.at(i, sx + (hero.vx / l) * u * 1.2, sy + (hero.vy / l) * u * 1.2, hero.from[2]); } else path.hide(i); } path.done();
       const u = lumps[0], P = place(u), L = u.fly ? 0 : clamp(0.25 + Math.log10(Math.max(1, force() + 1)) * 0.33, 0, 1.1); push.set([P[0] * 0.86, P[1] * 0.86, u.z + 0.35], [P[0] * (0.86 - L * 0.62), P[1] * (0.86 - L * 0.62), u.z + 0.35]); push.visible = L > 0.1;
       if ((clock += dt) < 0.1) return; clock = 0; const slow = om() / shown();
-      s.read('a', `${fmt(p.rpm)} turns per minute${slow > 1.05 ? ` (shown ${fmt(slow)} times slower)` : ''}`); s.read('b', `The wall moves at ${fmt(om() * 0.24 * KMH)} km/h`); s.read('c', `Washing pressed on with ${force() < 10 ? fmt(force(), 1) : fmt(force())} times its weight`); s.read('d', `${fmt(water)} g of water in 100 g of cloth${p.rpm < 62 ? ': too slow, the washing tumbles' : ''}`);
+      s.read('a', `${fmt(p.rpm)} turns per minute${slow > 1.05 ? ` (shown ${fmt(slow)} times slower)` : ''}`); s.read('b', `Moves at ${fmt(om() * 0.24 * KMH)} km/h`); s.read('c', `Pressed on with ${force() < 10 ? fmt(force(), 1) : fmt(force())} times its weight`); s.read('d', `${fmt(water)} g in 100 g of cloth${p.rpm < 62 ? ': too slow, the washing tumbles' : ''}`);
     },
     chart(ctx, w, h, c) {
       const d = []; for (let k = 60; k <= 1600; k += 20) d.push([k, left(k)]); const { mx, my } = plot(ctx, { x: 52, y: 20, w: w - 70, h: h - 46, xmax: 1600, ymax: 200, c, series: [{ data: d, color: c.accent, width: 3 }] });
@@ -224,7 +224,7 @@ function bucket(s) {
       const L = al, shoulder = free ? Math.min(1, free.t * 2) : 0; you.pose({ rArm: [-(free ? Math.PI * 0.98 + shoulder * 0.9 : L), 0, 0], rFore: [0, 0, 0], lArm: [0.25, 0, 0.12], lFore: [-0.3, 0, 0], body: [0.04 * Math.sin(L), 0, 0], lLeg: [-0.22, 0, 0], rLeg: [0.22, 0, 0], head: [-0.1, 0, 0] });
       const [cx, cy] = at(a, 0.97), f = zArm + 0.32, U = 0.42; weight.set([cx - 0.09, cy, f], [cx - 0.09, cy - U * 1.25, f]); const inx = -Math.sin(a), iny = Math.cos(a), len = Math.max(0, press) * U * 0.62, sx = cx + 0.11; push.set([sx + inx * 0.05, cy + iny * 0.05, f], [sx + inx * (0.05 + len), cy + iny * (0.05 + len), f]); const near = Math.abs(a - Math.PI) < 0.5; go.set([cx, cy, f], [cx + Math.cos(a) * 1.1, cy + Math.sin(a) * 1.1, f]); if (!near) go.visible = false; if (!p.forces || free || full < 0.05) weight.visible = push.visible = go.visible = false;
       if ((clock += dt) < 0.1) return; clock = 0; const top = N0(Math.PI);
-      s.read('a', `${fmt(w * RW, 1)} m/s, one turn in ${fmt(p.turn, 2)} s`); s.read('b', `${fmt((w * w * RW) / G, 1)} times the weight of the water`); s.read('c', top > 0 ? `At the top the bucket still pushes with ${fmt(top, 1)} times the weight` : 'At the top the weight alone is more than the turn needs'); s.read('d', free ? 'Free: it flies on straight, then falls' : top > 0 ? 'The water stays in' : full > 0.05 ? 'Too slow: the water leaves the bucket' : 'Empty');
+      s.read('a', `${fmt(w * RW, 1)} m/s, one turn in ${fmt(p.turn, 2)} s`); s.read('b', `${fmt((w * w * RW) / G, 1)} times the weight of the water`); s.read('c', top > 0 ? `The bucket still pushes with ${fmt(top, 1)} times the weight` : 'The weight alone is more than the turn needs'); s.read('d', free ? 'Free: it flies on straight, then falls' : top > 0 ? 'The water stays in' : full > 0.05 ? 'Too slow: the water leaves the bucket' : 'Empty');
     },
     chart(ctx, w, h, c) {
       const d = []; for (let k = 0; k <= 360; k += 5) d.push([k, N0((k / 360) * TAU)]); const top = Math.max(3, Math.ceil(N0(0))), { mx, my } = plot(ctx, { x: 52, y: 20, w: w - 70, h: h - 46, xmax: 360, ymin: -1, ymax: top, c, series: [{ data: [[0, 0], [360, 0]], color: c.muted, width: 1.5 }, { data: d.map((q) => [q[0], Math.max(0, q[1])]), color: c.good, width: 3 }, { data: d.filter((q) => q[1] <= 0.02), color: c.hot, width: 3, dash: [5, 4] }] });

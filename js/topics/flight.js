@@ -56,7 +56,7 @@ export default {
       title: 'A plane in numbers', deeper: true,
       body: [
         '<p>Take a plane of 65 tonnes with a wing span of 34 metres, flying at 350 kilometres per hour near the ground. As a rule of thumb, it grips all the air in a tube as wide as its span. That makes about 106 tonnes each second.</p>',
-        '<p>To carry the weight, this air must get a downward speed of 65,000 × 9.8 / 106,000, or about 6 metres per second. That is 21 kilometres per hour, the speed of a bicycle. A longer wing grips more air and needs to push it less. That is why gliders have such long, thin wings.</p>',
+        '<p>To carry the weight, this air must get a downward speed of 65,000 × 9.8 / 106,000, or about 6 metres per second. That is about 22 kilometres per hour, the speed of a bicycle. A longer wing grips more air and needs to push it less. That is why gliders have such long, thin wings.</p>',
       ].join(''),
     },
   ],

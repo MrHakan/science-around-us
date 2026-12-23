@@ -28,7 +28,7 @@ export default {
     faulty: { label: 'Stopwatch runs fast', value: false, when: (p) => p.mode === 'measure' },
   },
   actions: { run: { label: 'Run the trial', primary: true }, once: 'Time it once', many: 'Time it 50 times', clear: 'Clear the readings' },
-  readouts: { a: 'Result', b: 'Difference', c: 'What it means' },
+  readouts: { a: { trial: 'Result', luck: 'So far', measure: 'Readings' }, b: { trial: 'Difference', luck: 'Differences', measure: 'One reading' }, c: 'What it means' },
   notes: {
     dummy: { title: 'The dummy pill', text: 'It looks and tastes the same but holds no medicine. This group shows what happens anyway.' },
     zero: { title: 'No difference', text: 'Each ball is one whole trial. Balls far from the middle are trials that luck has pushed there.' },
@@ -132,8 +132,8 @@ function trial(s) {
       const gap = Math.round((rate[0] - rate[1]) * 100), sd = 100 * Math.sqrt((2 * 0.24) / n);
       const over = T > 5;
       s.read('a', over ? `Medicine ${fmt(rate[0] * 100)} %, dummy ${fmt(rate[1] * 100)} % well` : 'Waiting for the result…');
-      s.read('b', over ? gap === 0 ? 'None' : `${Math.abs(gap)} in 100 ${gap > 0 ? 'better' : 'worse'} with the medicine` : '—');
-      s.read('c', !over ? '—' : !p.fair ? 'Unfair: the groups were different from the start' : Math.abs(gap) < 2 * sd ? 'Could easily be luck' : 'Too big to blame on luck alone');
+      s.read('b', over ? gap === 0 ? 'None' : `${Math.abs(gap)} in 100 ${gap > 0 ? 'better' : 'worse'} with the medicine` : 'Known at the end');
+      s.read('c', !over ? 'Too early to say' : !p.fair ? 'Unfair: the groups were different from the start' : Math.abs(gap) < 2 * sd ? 'Could easily be luck' : 'Too big to blame on luck alone');
     },
   };
 }
@@ -149,7 +149,7 @@ function luck(s) {
   const mark = s.arrow('good', { r: 0.05 }); root.add(mark);
   s.label('no difference', () => root.visible && [0, 4, -0.45], { side: 'top' }); s.label('medicine looks worse', () => root.visible && [-3.1, 0.02, 0.6], { side: 'bottom', tone: 'bad' }); s.label('medicine looks better', () => root.visible && [3.1, 0.02, 0.6], { side: 'bottom', tone: 'good' });
   s.label('real effect', () => root.visible && p.effect > 0 && [p.effect / 10 * W, 4.05, 0.2], { side: 'top', tone: 'good' });
-  let spots = [], T = 0, seed = 1, wrong = 0, wide = 0, clock = 1;
+  let spots = [], T = 0, seed = 1, wrong = 0, wide = 0, from = 0, to = 0, clock = 1;
   const good = s.tone('good'), bad = s.tone('bad'), grey = s.tone('grey');
   function run(fresh) {
     if (fresh) seed += 1;
@@ -160,7 +160,7 @@ function luck(s) {
       sum.push(gap);
       return { gap, x: (bin - 6) * W + ((j % 3) - 1) * 0.205, y: 0.2 + Math.floor(j / 6) * 0.185, z: (Math.floor(j / 3) % 2) * 0.22 - 0.11 };
     });
-    wrong = sum.filter((g) => g <= 0).length; wide = sum.map(Math.abs).sort((a, b) => a - b)[Math.floor(REPEATS * 0.9)];
+    wrong = sum.filter((g) => g <= 0).length; wide = sum.map(Math.abs).sort((a, b) => a - b)[Math.floor(REPEATS * 0.9)]; const row = [...sum].sort((a, b) => a - b); from = row[Math.floor(REPEATS * 0.05)]; to = row[Math.floor(REPEATS * 0.95)];
     T = 0;
   }
   s.anchor('zero', () => root.visible && [0, 0.5, 0.3]); s.anchor('effect', () => root.visible && [(p.effect / 10) * W, 1.1, 0.2]);
@@ -178,7 +178,7 @@ function luck(s) {
       balls.done();
       mark.visible = false; if (p.effect > 0) mark.set([(p.effect / 10) * W, 4, 0.2], [(p.effect / 10) * W, 3.4, 0.2]);
       if ((clock += dt) < 0.1) return; clock = 0;
-      s.read('a', `${n} trials with 2 × ${Math.round(p.size)} people`); s.read('b', `9 in 10 trials: within ±${fmt(wide)} in 100`);
+      s.read('a', `${n} trials with 2 × ${Math.round(p.size)} people`); s.read('b', p.effect > 0 ? `9 in 10 trials: ${from > 0 ? '+' : ''}${fmt(from)} to +${fmt(to)} in 100` : `9 in 10 trials: within ±${fmt(wide)} in 100`);
       s.read('c', p.effect > 0 ? `${wrong} of ${REPEATS} trials miss the effect or get it backwards` : `All these differences are pure luck`);
     },
   };
@@ -249,8 +249,8 @@ function measure(s) {
       pointer.rotation.z = -((t % 2) / 2) * Math.PI * 2 * 0.9; crown.position.y = 0.62 - 0.045 * Math.max(0, Math.cos(Math.PI * t)) ** 8; thumb.position.y = 0.845 - 0.045 * Math.max(0, Math.cos(Math.PI * t)) ** 8;
       if ((clock += dt) < 0.1) return; clock = 0;
       dial.set(last ? `latest: ${fmt(TRUE_T + run, 2)} s` : 'ready');
-      s.read('a', shown ? `${shown} readings, average ${fmt(TRUE_T + avg, p.swings > 3 || shown > 40 ? 3 : 2)} s` : 'No reading yet'); s.read('b', `Single readings spread by about ±${fmt(0.1 / p.swings, 2)} s`);
-      s.read('c', shown < 3 ? '—' : Math.abs(avg) > 0.1 ? 'All readings are off the same way: averaging cannot help' : `The average is good to about ±${fmt(sd, 3)} s`);
+      s.read('a', shown ? `${shown} ${shown === 1 ? 'reading' : 'readings'}, average ${fmt(TRUE_T + avg, p.swings > 3 || shown > 40 ? 3 : 2)} s` : 'No reading yet'); s.read('b', `Single readings spread by about ±${fmt(0.1 / p.swings, 2)} s`);
+      s.read('c', shown < 3 ? 'Too few readings to say' : Math.abs(avg) > 0.1 ? 'All readings are off the same way: averaging cannot help' : `The average is good to about ±${fmt(sd, 3)} s`);
     },
   };
 }

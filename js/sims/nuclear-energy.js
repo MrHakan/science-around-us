@@ -73,7 +73,7 @@ export default {
     magnets: { label: 'Magnets on', value: true, when: (p) => p.mode === 'tokamak' },
   },
   actions: { fire: { label: 'Fire a neutron', primary: true }, scram: 'Drop all rods', again: 'Start again' },
-  readouts: { a: 'What', b: 'Measured', c: 'Compare', d: 'Result' },
+  readouts: { a: { chain: 'Fuel', split: 'Reaction', plant: 'Power', tokamak: 'Plasma' }, b: { chain: 'Next round', split: 'Energy', plant: 'State', tokamak: 'Fusion' }, c: { chain: 'In the tank', split: 'Numbers', plant: 'Fuel or waste', tokamak: 'Heating' }, d: 'Result' },
   notes: {
     fuel: { title: 'Fuel rod', text: 'A metal tube filled with pills of uranium oxide. A split nucleus shows as a flash.' },
     rod: { title: 'Control rod', text: 'Its metal swallows neutrons without splitting. Pushed in, it slows the reaction down.' },
@@ -151,7 +151,7 @@ function chain(s) {
       if (!watch[0]?.on || watch[0].g > 1) watch[0] = N.find((n) => n.on && n.g === 0 && n.z > -0.3); if (!watch[1]?.on) watch[1] = N.find((n) => n.on && n.g >= SLOW && n.z > 0.1);
       for (const f of flashes) if (f.k > 0) { f.k -= dt * 1.5; const u = 1 - f.k; f.children[0].material.opacity = Math.max(0, f.k) * 0.85; f.children[0].scale.setScalar(0.35 + u * 0.75); f.children[1].position.set(f.dir[0] * u * 0.17, f.dir[1] * u * 0.17, f.dir[2] * u * 0.17); f.children[2].position.copy(f.children[1].position).negate(); if (f.k <= 0) f.visible = false; }
       if (!data.length || T - data[data.length - 1][0] > 0.15) { data.push([T, power()]); if (data.length > 420) data.shift(); }
-      if ((clock += dt) < 0.2) return; clock = 0; s.read('a', `Fuel with ${fmt(p.rich, 1)} % uranium-235${p.rich < 0.8 ? ', as it comes from the mine' : ''}`); s.read('b', `k = ${fmt(k, 2)} new neutrons for each one`); s.read('c', `${fmt(power())} neutrons in the tank${weight > 1 ? `, each dot stands for ${weight}` : ''}`); s.read('d', alarm ? 'Too fast: the rods have dropped in' : !p.wet ? 'Without water neutrons stay fast and rarely split anything' : k > 1.02 ? 'More and more: push the rods in' : k < 0.98 ? 'Fewer and fewer: it dies out' : 'Steady: as many as before');
+      if ((clock += dt) < 0.2) return; clock = 0; s.read('a', `${fmt(p.rich, 1)} % uranium-235${p.rich < 0.8 ? ', as it comes from the mine' : ''}`); s.read('b', `k = ${fmt(k, 2)} new neutrons for each one`); s.read('c', `${fmt(power())} neutrons${weight > 1 ? `, each dot stands for ${weight}` : ''}`); s.read('d', alarm ? 'Too fast: the rods have dropped in' : !p.wet ? 'Without water neutrons stay fast and rarely split anything' : k > 1.02 ? 'More and more: push the rods in' : k < 0.98 ? 'Fewer and fewer: it dies out' : 'Steady: as many as before');
     },
   };
 }
@@ -172,7 +172,7 @@ function split(s) {
   const V = (d) => (d < 0.62 ? -0.15 : 1440 / (d * 6.4)), y = (keV) => HY + 0.25 + keV * KE; // d in units of 6.4 fm; keV
   hill.set(Array.from({ length: 71 }, (_, i) => { const x = -4.4 + (8.8 * i) / 70, d = Math.abs(x) / 0.62; return [C[0] + x, y(V(Math.max(d, 0.0))), -0.75]; })); floorLine.set([[C[0] - 4.4, y(0), -0.75], [C[0] + 4.4, y(0), -0.75]]);
   s.label('hill of repulsion', () => root.visible && fus() && [C[0] + 0.62, y(300), -0.75], { side: 'right', plain: true }); const mine = s.label('', () => root.visible && fus() && [C[0] - 4.3, y(E) + 0.02, -0.75], { side: 'top', tone: 'hot' });
-  const fus = () => p.which === 'fusion'; let T = -1, E = 40, ok = false, tries = 0, wins = 0, wait = 0, clock = 1, due = []; const gam = (e) => Math.exp(-34.383 / Math.sqrt(Math.max(0.2, e))), draw = () => { const kT = p.heat * KEV; return -kT * Math.log(rand() + 1e-9) - kT * Math.log(rand() + 1e-9) * Math.cos(rand() * 1.5708) ** 2; };
+  const fus = () => p.which === 'fusion'; let T = -1, E = 40, ok = false, tries = 0, wins = 0, hot = 0, wait = 0, clock = 1, due = []; const gam = (e) => Math.exp(-34.383 / Math.sqrt(Math.max(0.2, e))), draw = () => { const kT = p.heat * KEV; return -kT * Math.log(rand() + 1e-9) - kT * Math.log(rand() + 1e-9) * Math.cos(rand() * 1.5708) ** 2; };
   s.anchor('nucleus', () => root.visible && (fus() ? where[0] && [where[0][0], where[0][1] + 0.55, 0.3] : [C[0] + 0.35, C[1] + 0.75, 0.5])); s.anchor('pieces', () => root.visible && where[1] && [where[1][0], where[1][1] + 1, 0.3]); s.anchor('hill', () => root.visible && fus() && [C[0] - 0.66, y(270), -0.7]);
   return {
     root,
@@ -198,7 +198,7 @@ function split(s) {
         if (T > 1.75 && T < 3.6) gamma.forEach((a, i) => { const d = (T - 1.75) * 2.4, g = i ? 0.6 : 2.4; a.set([C[0] + Math.cos(g) * d, C[1] + Math.sin(g) * d, 0.5], [C[0] + Math.cos(g) * (d + 0.6), C[1] + Math.sin(g) * (d + 0.6), 0.5]); });
       } else {
         // Many pairs are tried out of sight, one at a time is shown. Each has a chance to slip through the hill (Gamow).
-        const n = Math.round(dt * 500); tries += n; for (let i = 0; i < n; i++) { const e = draw(); if (rand() < gam(e)) { wins += 1; if (due.length < 2) due.push(e); } }
+        if (p.heat !== hot) { hot = p.heat; tries = wins = 0; } const n = Math.round(dt * 500); tries += n; for (let i = 0; i < n; i++) { const e = draw(); if (rand() < gam(e)) { wins += 1; if (due.length < 2) due.push(e); } }
         if (T < 0 && (wait -= dt) < 0) this.fire(); if (T > (ok ? 5 : 3.1)) { T = -1; wait = 0.25; }
         const near = Math.max(1.55, 1440 / 6.4 / Math.max(4, E)), u = clamp(T / 1.5, 0, 2), back = T > 1.5 && !ok ? T - 1.5 : 0, d0 = 6.6, dn = Math.min(near, 5.2), x = T < 0 ? d0 : T < 1.5 ? dn + (d0 - dn) * (1 - Math.sin((u * Math.PI) / 2)) : ok ? dn * Math.max(0, 1 - (T - 1.5) * 7) : dn + (d0 - dn) * (1 - Math.cos(clamp(back / 1.6, 0, 1) * 1.5708)), join = ok && T > 1.68, L = C[0] - x * 0.31, R = C[0] + x * 0.31, h = C[1] + 0.55;
         for (let i = 0; i < A; i++) nuc.hide(i); const put = (i, X, q, c) => nuc.at(i, X + q[0] * 1.8 + 0.012 * Math.sin(t * 15 + i), h + q[1] * 1.8, q[2] * 1.8, 1.8).tint(i, c);
@@ -207,7 +207,7 @@ function split(s) {
         glow.material.opacity = join ? Math.max(0, 0.85 - (T - 1.68) * 0.8) : 0; glow.position.set(C[0], h, 0); glow.scale.setScalar(1.2 + Math.max(0, T - 1.68) * 3); level.set([[C[0] - 4.4, y(E), -0.75], [C[0] + 4.4, y(E), -0.75]]); mine.set(`energy of this pair: ${fmt(E)} keV`); rider.position.set(HX(x), y(Math.min(E, V(Math.max(0.62, x)))) + 0.14, -0.75); if (join) rider.position.set(C[0], y(-0.15) + 0.14, -0.75);
       }
       nuc.done(); if ((clock += dt) < 0.15) return; clock = 0;
-      if (!fus()) { s.read('a', 'n + uranium-235 → barium-141 + krypton-92 + 3 n'); s.read('b', 'About 200 MeV from one nucleus'); s.read('c', 'Burning one carbon atom gives 0.000 004 MeV'); s.read('d', T > 1.7 ? 'The pieces are held more firmly: the difference is set free' : 'A slow neutron is enough'); } else { s.read('a', 'Deuterium + tritium → helium-4 + neutron, 17.6 MeV'); s.read('b', `${fmt(p.heat)} million °C: ${fmt(p.heat * KEV * 1.5)} keV on average, the hill is about 360 keV high`); s.read('c', `${wins} of ${fmt(tries).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')} pairs joined`); s.read('d', p.heat < 40 ? 'They bounce off each other' : 'A few slip through the hill without climbing it'); }
+      if (!fus()) { s.read('a', 'n + uranium-235 → barium-141 + krypton-92 + 3 n'); s.read('b', 'About 200 MeV from one nucleus'); s.read('c', 'Burning one carbon atom gives 0.000 004 MeV'); s.read('d', T > 1.7 ? 'The pieces are held more firmly: the difference is set free' : 'A slow neutron is enough'); } else { s.read('a', 'Deuterium + tritium → helium-4 + neutron, 17.6 MeV'); s.read('b', `${fmt(p.heat)} million °C: ${fmt(p.heat * KEV * 1.5)} keV on average, the hill is about 360 keV high`); s.read('c', `${wins} of ${fmt(tries)} pairs joined`); s.read('d', p.heat < 40 ? 'They bounce off each other' : 'A few slip through the hill without climbing it'); }
     },
   };
 }
@@ -296,7 +296,7 @@ function tokamak(s) {
       const pace = 0.25 + Math.sqrt(T) * 0.05; P.forEach((o, i) => { o.ph += dt * pace * o.w; if (o.ph > SPAN) { o.ph -= SPAN; o.off = 0; } o.th += (dt * pace * o.w) / 2.6; if (!p.magnets) o.off = Math.min(1.12 - o.a, o.off + dt * pace * 0.9); else o.off = Math.max(0, o.off - dt * 0.8); at(o, v); bits.at(i, v.x, v.y, v.z, 0.8 + 0.4 * bright); bits.tint(i, o.t ? '#ffd2df' : '#cfe0ff'); }); bits.done();
       acc += dt * clamp(q.fus / 60, 0, 9) * (1 - cold); if (acc > 1) { acc -= 1; const o = P[Math.floor(rand() * N)], f = flashes[nf = (nf + 1) % 10]; at(o, f.position); f.k = 1; const y = Y.find((r) => r.k <= 0); if (y) { y.at.copy(f.position); y.v.set(rand.gauss(), rand.gauss(), rand.gauss()).normalize().multiplyScalar(2.6); y.k = 1; } }
       flashes.forEach((f) => { f.k = Math.max(0, f.k - dt * 1.8); f.material.opacity = f.k * 0.9; f.scale.setScalar(0.25 + (1 - f.k) * 0.5); }); Y.forEach((y, i) => { if (y.k > 0) { y.k -= dt * 0.8; y.at.addScaledVector(y.v, dt); rays.at(i, y.at.x, y.at.y, y.at.z, 1); } else rays.hide(i); }); rays.done();
-      if ((clock += dt) < 0.15) return; clock = 0; const Q = q.feed < 1 ? Infinity : q.fus / q.feed; s.read('a', `Plasma at ${fmt(T)} million °C, ten times hotter than the Sun’s centre at 150`); s.read('b', `Fusion ${fmt(q.fus)} MW, leaks ${fmt(q.lose)} MW`); s.read('c', p.magnets ? `Heating from outside: ${fmt(q.feed)} MW` : 'No field: the plasma touches the wall'); s.read('d', !p.magnets ? 'It cools in an instant, and fusion stops' : Q === Infinity ? 'It keeps itself hot: ignition' : `Gives ${fmt(Q, Q < 1 ? 2 : 1)} times what is put in${Q >= 10 ? ': enough for a power plant' : ''}`);
+      if ((clock += dt) < 0.15) return; clock = 0; const Q = q.feed < 1 ? Infinity : q.fus / q.feed; s.read('a', `${fmt(T)} million °C${T > 30 ? `, ${fmt(T / 15)} times as hot as the centre of the Sun` : ''}`); s.read('b', `Gives ${fmt(q.fus)} MW; ${fmt(q.lose)} MW leak out`); s.read('c', p.magnets ? `${fmt(q.feed)} MW from outside` : 'No field: the plasma touches the wall'); s.read('d', !p.magnets ? 'It cools in an instant, and fusion stops' : Q === Infinity ? 'It keeps itself hot: ignition' : `Gives ${fmt(Q, Q < 1 ? 2 : 1)} times what is put in${Q >= 10 ? ': enough for a power plant' : ''}`);
     },
   };
 }

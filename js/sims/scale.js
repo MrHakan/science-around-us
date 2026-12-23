@@ -36,7 +36,7 @@ export default {
     legs: { label: 'Leg thickness', min: 1, max: 6, step: 0.1, value: 1, format: (v) => `${fmt(v, 1)}×`, when: (p) => p.mode === 'giant' },
   },
   actions: { atom: 'Atom', cell: 'Blood cell', hair: 'Hair', person: 'Person', earth: 'Earth', galaxy: 'Milky Way' },
-  readouts: { a: 'Size', b: 'Compare', c: 'Result' },
+  readouts: { a: { zoom: 'Size', cube: 'Size', giant: 'The ant' }, b: { zoom: 'Compare', cube: 'Compared with one', giant: 'Its legs' }, c: { zoom: 'In view', cube: 'Load', giant: 'Result' } },
   notes: {
     focus: { title: 'True sizes', text: 'Everything here has its real size. Zoom in, and the next smaller thing appears beside it.' },
     ruler: { title: 'The ruler', text: 'It always shows a round length. Each time it jumps, the view has changed by a factor of ten.' },

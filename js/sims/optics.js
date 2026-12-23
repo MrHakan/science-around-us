@@ -48,7 +48,7 @@ export default {
     axes: { label: 'Show directions', value: false, when: (p) => p.mode === 'mirror' },
     dist: { label: 'Distance of the candle', min: 8, max: 60, step: 1, value: 45, unit: 'cm', when: (p) => p.mode === 'lens' },
   },
-  readouts: { a: 'Light comes in at', b: 'and leaves at', c: 'Result' },
+  readouts: { a: { straw: 'Below the surface', bend: 'Comes in at', drop: 'Comes in at', bow: 'The Sun', mirror: 'In front', lens: 'The candle' }, b: { straw: 'Above it', bend: 'Leaves at', drop: 'Leaves at', bow: 'The colours', mirror: 'In the mirror', lens: 'The image' }, c: { straw: 'Result', bend: 'Result', drop: 'Result', bow: 'The bow', mirror: 'Why', lens: 'Size' } },
   notes: {
     surface: { title: 'The surface', text: 'Light from the straw changes direction here. Everything above and below travels in straight lines.' },
     bent: { title: 'The bend', text: 'The side of each wave front that enters first slows down first, and the front swings round.' },
@@ -238,7 +238,7 @@ function bow(s) {
       lines.forEach((q, i) => { const g = one[i ? 5 : 0], a = top(g, 5.2 / Math.cos(g * RAD), 0.5 * (i ? -1 : 1)); q.set([a, eye]); q.show(p.cone); });
       [sunRay, sunRay2].forEach((q, i) => { const from = eye.clone().addScaledVector(d, -2.4).add(new THREE.Vector3(i ? -2.4 : 2.4, 0.9, 0)); q.set(from, from.clone().addScaledVector(d, 1.6)); });
       label.show(p.cone);
-      s.read('a', `Sun ${fmt(p.sun, 0)}° above the horizon`); s.read('b', '40.7° (violet) to 42.4° (red)'); s.read('c', p.sun >= 42 ? 'The whole bow is below the horizon' : `The top of the bow is ${fmt(42 - p.sun, 0)}° above the horizon`);
+      s.read('a', `${fmt(p.sun, 0)}° above the horizon`); s.read('b', 'At 40.7° (violet) to 42.4° (red)'); s.read('c', p.sun >= 42 ? 'All of it is below the horizon' : `Its top is ${fmt(42 - p.sun, 0)}° above the horizon`);
     },
     update(dt, t) {
       for (let i = 0; i < COUNT; i++) {
@@ -288,7 +288,7 @@ function mirror(s) {
       const f = eye.z / (eye.z + hand.z), m = [eye.x + (hand.x - eye.x) * f, eye.y + (hand.y - eye.y) * f, 0]; light.set([hand, m, eye]); light.show(p.hold === 'hand' && !p.axes);
       const o = [0.75, 0.95, Z - 0.1], q = [0.75, 0.95, -Z + 0.1], L = 0.62;
       [[o, [-L, 0, 0]], [o, [0, L, 0]], [o, [0, 0, -L]], [q, [-L, 0, 0]], [q, [0, L, 0]], [q, [0, 0, L]]].forEach(([c, d], i) => { if (p.axes) A[i].dir(c, d); else A[i].visible = false; });
-      s.read('a', p.hold === 'hand' ? 'Right hand up' : 'A page with the letter F'); s.read('b', p.hold === 'hand' ? 'Image: hand up on the same side' : p.hold === 'side' ? 'Image: left and right swapped' : p.hold === 'over' ? 'Image: upside down' : 'Image: the back of the page'); s.read('c', p.twin > 170 && p.hold === 'hand' ? 'Twin: hand up on the other side' : 'The mirror swaps front and back');
+      s.read('a', p.hold === 'hand' ? 'Right hand up' : 'A page with the letter F'); s.read('b', p.hold === 'hand' ? 'Hand up on the same side' : p.hold === 'side' ? 'Left and right swapped' : p.hold === 'over' ? 'Upside down' : 'The back of the page'); s.read('c', p.twin > 170 && p.hold === 'hand' ? 'A twin facing you has it on the other side' : 'The mirror swaps front and back');
     },
     update(dt, t) { if (p.hold !== 'hand') { turn += (Math.PI - turn) * Math.min(1, dt * 1.6); show(); } light.run(t); },
   };
@@ -319,7 +319,7 @@ function lens(s) {
       const yF = -h * f / (o - f), end = (y) => { const X = di > 0 && di < 6.4 ? di : 6.4; return near ? [X, y - (h / o) * X, 0] : [X, y + ((tip[1] - y) / di) * X, 0]; };
       const heights = [h, 0, Math.abs(yF) < 1.35 ? yF : 0.55]; rays.forEach((r, i) => r.set([[-o, h, 0], [0, heights[i], 0], end(heights[i])]));
       for (let i = 0; i < 60; i++) { const k = i % 20, y = heights[Math.floor(i / 20)]; if (di < 0 && di > -9) dash.at(i, di * (k / 20), y + (tip[1] - y) * (k / 20), 0); else dash.hide(i); } dash.done();
-      s.read('a', `Candle ${fmt(p.dist, 0)} cm away`); s.read('b', near ? 'Rays leave side by side' : di > 0 ? `Image ${fmt(di / U, 0)} cm behind the lens` : 'Rays spread: no image on a screen'); s.read('c', near ? 'No image' : `${fmt(Math.abs(m), 1)} × as big, ${m < 0 ? 'upside down' : 'upright: a magnifying glass'}`);
+      s.read('a', `${fmt(p.dist, 0)} cm away`); s.read('b', near ? 'Rays leave side by side' : di > 0 ? `${fmt(di / U, 0)} cm behind the lens` : 'Rays spread: no image on a screen'); s.read('c', near ? 'No image' : `${fmt(Math.abs(m), 1)} × as big, ${m < 0 ? 'upside down' : 'upright: a magnifying glass'}`);
     },
     update(dt, t) { real.fl.flicker(t); if (img.visible) img.fl.flicker(t); rays.forEach((r) => r.run(t)); },
   };

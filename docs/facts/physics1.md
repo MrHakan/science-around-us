@@ -16,6 +16,7 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | Your whole weight fails below about 1.1 m | calculated for 70 kg: 1.05 m, next slider step 1.1 m | ok |
 | Jack: 12 N without rubbing, about 40 N with it, a third of the work reaches the car | calculated: 11.5 N and 38 N, 30 % | model value, said on the page |
 | 20 turns: 25 m of hand travel for 8 cm | calculated | ok |
+| The compressor squeezes the gas until it is hot | read step by step in the lab | corrected: in this step the compressor was resting |
 
 ## engines
 
@@ -33,6 +34,8 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | Gas hotter than 2,000 °C | textbook (about 2,500 K); the lab peaks at 1,960 °C and does not show it | ok |
 | Carnot limits 66 % and 8; lab heat pump 3.3, 42 % of the limit | calculated: 0.664, 7.95, 3.34 | model value, said on the page |
 | Carnot 1824, died 1832 aged 36; Thomson 1852 | textbook | ok |
+| At 100 % humidity as many molecules return as leave | read step by step in the lab: 50 left, 44 came back | corrected: the lab still counted the molecules of the dry air before |
+| On Everest potatoes are hard after half an hour | read step by step in the lab | the step now runs for 34 minutes, before for 14 |
 
 ## phase-changes
 
@@ -75,6 +78,7 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | Bare cheek drops from 24 to 14 °C | the lab's own heat balance; no measurement at 5 °C found | model value |
 | Thermos: above 60 °C after twelve hours, 83 °C after three | the lab's loss figures | model value, said on the page |
 | Thompson 1798, Joule 1840s | textbook | ok |
+| During the first second both cars roll on at full speed | read step by step in the lab | corrected: they were already braking in the second half of the step |
 
 ## motion-graphs
 
@@ -99,6 +103,7 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | Ant at 5 m weighs as much as an elephant | calculated: 3 mg × 10⁹ = 3 tonnes | ok |
 | Legs hold 50 times the ant's weight | round guess | model value, said on the page |
 | What happens to the person when “Zoom” goes left | the lab, looked at: the person grows out of the picture | corrected: was "The person shrinks away" |
+| Big trials of a medicine that helps 20 in 100 | read step by step in the lab: 9 in 10 trials show +8 to +33 in 100 | corrected: the lab said “within ±31” |
 
 ## evidence
 
@@ -110,6 +115,8 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | Ten per group, real help of 20 in 100: one trial in four misses it | calculated: 24.5 % show no gain or a loss | ok |
 | Gaps of 20 or 30 in 100 are common by luck | calculated: 49 % of trials have 20 or more | ok |
 | New medicines are approved after trials with a comparison group | [Downing 2014](https://doi.org/10.1001/jama.2013.282034): 87 % of the deciding trials in the US, 2005 to 2012; [Agrawal 2023](https://pubmed.ncbi.nlm.nih.gov/36580315/): 176 uses against cancer approved without one, 2002 to 2021 | corrected: was "only approved after", now "most"; source added |
+| Squeezed quickly to a third, the air in the pump can pass 100 °C | calculated for no loss of heat: 293 K × 3^0.4 = 455 K, 182 °C; read step by step in the lab: 181 °C at most | corrected: the lab showed 893 °C at half the room, because its piston was nearly as fast as its molecules |
+| Air let out of the pump gets cold | read step by step in the lab: −12 °C | ok; the lab started at 10 °C, now at 20 °C |
 
 ## atoms
 
@@ -135,6 +142,7 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | Rocket gas at 3 km/s | textbook | ok |
 | How many molecules the rocket throws out | calculated for 5 kg a second at 20 g/mol: 1.5 × 10²⁶ every second | corrected: was "billions of them", now "far too many to count" |
 | Galileo's second ramp | [Two New Sciences](https://galileoandeinstein.phys.virginia.edu/tns_draft/tns_160to243.html): he timed balls on one ramp, showed the equal height with a pendulum and a nail, and says that the corner spoils it for ramps | corrected: was "noticed that a ball … climbed back up an opposite ramp", now an argument; source added |
+| Skating is easiest at about −7 °C | read step by step in the lab: 7 N at −7 °C, 16 N at −20 °C | corrected: the lab said “best for skating” at −20 °C too |
 
 ## friction
 
@@ -151,6 +159,7 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | Speed at which a smooth tyre floats | NASA rule of 1963, 94 km/h at 220 kPa | model value, said on the page |
 | Gecko: half a million hairs a foot, a tenth of a hair thick, hundreds of branches, 30 degrees | [Autumn 2000](https://doi.org/10.1038/35015073), not open; known figures of the paper | ok |
 | Da Vinci, Amontons 1699, Coulomb 1780s, Bowden and Tabor | textbook | ok |
+| In the end all five balls of the cradle swing together | read step by step in the lab: after 37 s | corrected: the lab still said that one ball flies out as fast as the first came in; its balls now lose a little more energy in each click |
 
 ## collisions
 
@@ -161,6 +170,8 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | The stop takes 120 thousandths of a second | calculated: 122 | ok |
 | Mercedes-Benz patent of the early 1950s | [Wikipedia, Béla Barényi](https://en.wikipedia.org/wiki/B%C3%A9la_Bar%C3%A9nyi), patent DE 854157 on a poster of the German patent office | source added |
 | Royal Society 1668, Newton 1687 | textbook | ok |
+| The best angle on flat ground is 45° | read step by step in the lab: 44°, because the launcher stands 40 cm high | ok |
+| A flat shot does not fit through the ring without touching | read step by step in the lab | corrected: the lab said only “In” |
 
 ## projectiles
 
@@ -204,6 +215,7 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | 50 g of water left in 100 g of cotton | class limits of the energy label | model value, said on the page |
 | Bucket: limit of 2.0 s for one metre | calculated | ok |
 | Huygens 1659, Descartes 1640s | textbook | ok |
+| With the arms pulled in there is more than twice as much energy of motion | read step by step in the lab: 49 and 22 joules | corrected: the step showed arms half way and 30 joules |
 
 ## spin
 
@@ -217,6 +229,7 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | What brakes the Earth | [Stephenson 2016](https://doi.org/10.1098/rspa.2016.0404): the day grows by 1.8 ms per century, the tides alone would give 2.3 | corrected: was "hardly anything out there to brake it", now the tides, "about two thousandths of a second" in a century; source added |
 | Which end of a leaning top draws the circle | [OpenStax 11.4](https://openstax.org/books/university-physics-volume-1/pages/11-4-precession-of-a-gyroscope): the lower end stays on its spot | corrected: was "its tip", now "its upper end" |
 | Kepler 1609, Euler and Bernoulli 1740s, Marey 1894 | textbook | ok |
+| The Moon needs 27 days | read step by step in the lab | corrected: 28 days; the lab had left out the pull of the Moon on the Earth |
 
 ## gravity
 
@@ -228,6 +241,7 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | Hammer and feather, 1971 | [NSSDC](https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_15_feather_drop.html) | ok |
 | GPS satellites "without firing their engines" | [SatNews 2020](https://satnews.com/2020/06/03/2nd-space-operations-squadron-sets-new-standard-and-performs-first-gps-iii-maneuver/): they fire thrusters to keep their place; no source found for how often | corrected: the quiz now says small thrusters, now and then, to correct their place |
 | MICROSCOPE: less than one part in a hundred million million | [Touboul 2022](https://doi.org/10.1103/PhysRevLett.129.121102): precision of 10⁻¹⁵ | ok |
+| In 1990 the tower was close to falling | read step by step in the lab: the step ends at 5.5 degrees in 1987 | corrected: it ran on to 2003, after the rescue |
 
 ## bridges
 
@@ -244,6 +258,8 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | Topples on the clay at about 6 degrees | [Burland 2003](https://doi.org/10.3208/sandf.43.5_63): in the calculation any tilt beyond 5.44° was already unstable | model value, said on the page |
 | When the lean began | [Burland 2003](https://doi.org/10.3208/sandf.43.5_63): 0.2° to the north until 1272, then to the south: 0.6° in 1278, 1.6° in 1360 | corrected: was "in the twelfth century", now "a hundred years later"; the model's first tilts now point north |
 | Why building stopped | [Burland 2003](https://doi.org/10.3208/sandf.43.5_63): "the reason for stoppage is not known"; the pauses did let the clay grow firmer | removed: "forced by wars" |
+| A quarter of the length swings twice as fast | read step by step in the lab | corrected: the lab said that such a clock would be 30 minutes early after one hour; it is 60 |
+| Without springs the jolts are more than twice your weight | read step by step in the lab: 2.28 | corrected: said “several times” |
 
 ## springs
 
@@ -256,6 +272,7 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | Bungee: 41 m, 23 m of stretch, three times the weight | calculated with the lab's rope (100 N/m, some loss): 3.1 | model value |
 | Climbing rope: 5 m and how many times the weight | calculated with the lab: 4.8 m, 8.4 times (9.1 without losses) | corrected: was "nine times", now "more than eight times" |
 | Watch crystal 32,768 times a second | textbook | ok |
+| The train rolls until it stands still in the valley | read step by step in the lab: 265 of 295 kJ are heat, the rest is height | corrected: the step ended while the train still did 32 km/h |
 
 ## energy
 
@@ -281,6 +298,7 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | Oven glass a quarter of steel, a third of ordinary glass | textbook: 3.3, 12 and 9 millionths | ok |
 | Glass breaks at 40 N/mm² | typical value | model value, said on the page |
 | Harrison 1726, Guillaume 1896 and 1920, Timoshenko 1925 | textbook; [Timoshenko](https://doi.org/10.1364/josa.11.000233) | ok |
+| At 60 °C the pressure in the can is almost three times as high | read step by step in the lab: 11.8 and 4.2 bar | said “more than doubled” |
 
 ## gas-laws
 
@@ -298,6 +316,7 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | Where the name "the bends" comes from | [Scottish Diving Medicine](https://www.sdm.scot.nhs.uk/decompression-illness/): first used for the stoop of bridge builders back from caissons in the 19th century | corrected: was named after divers; source added |
 | 750 kg of lift at 95 °C; 10 to 20 °C adds 3.5 % | calculated: 748, 3.53 % | ok |
 | Haldane's goats, 1908 | [Boycott 1908](https://doi.org/10.1017/s0022172400003399) | ok |
+| All 100 balls on one side: 1 in 10³⁰ | 2^100 | ok; the page showed the raw code of the raised number |
 
 ## entropy
 
@@ -321,6 +340,7 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | 13 doctors, best 68 in 100 | [Clark 2009](https://doi.org/10.1503/cmaj.091733) | ok |
 | Model weather doubles its errors in two days | Lorenz's 40-place model | model value, said on the page |
 | Ordinary hand differs by 6 per cent | a guess | model value, said on the page |
+| A submarine that sinks is a little heavier than the water it pushes aside | read step by step in the lab: 100.5 % | the lab now shows this difference; before both forces read 100 % |
 
 ## pressure-buoyancy
 
@@ -344,6 +364,7 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | Shower curtain | [D. Schmidt in Scientific American](https://www.scientificamerican.com/article/why-does-the-shower-curta/): his computer model shows a whirl with low pressure in its middle, not Bernoulli's principle | corrected: was "towards the fast air and water" |
 | Honey ten thousand times as sticky as water, ten times runnier at 40 °C, seven times stickier at 5 °C | calculated with the lab's curve: 14 Pa·s, 10.6, 7.3; usual order of size | model value, said on the page |
 | Bernoulli 1738, Venturi 1797, Poiseuille about 1840 | textbook | ok |
+| On flat milk the rings meet only by chance | read step by step in the lab: 13 to 15 groups of 15 rings | corrected: the lab said “floating things gather” |
 
 ## surface-tension
 
@@ -355,6 +376,7 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | Franklin 1774, Pockels 1891 | textbook | ok |
 | Water-repellent edge stops the dribble | [Duez 2009](https://arxiv.org/abs/0910.3306), printed in 2010 | ok |
 | Tea lets go at 25 cm a second | adjusted | model value, said on the page |
+| The lift carries the 65 tonnes of the plane | read step by step in the lab | corrected: the lab showed 63 tonnes; the air goes down at 22 km/h, not 21 |
 
 ## flight
 

@@ -45,7 +45,7 @@ export default {
     flap: { label: 'Flap the wings', value: true, when: (p) => p.mode === 'butterfly' },
   },
   actions: { drain: { label: 'Let it drain and burst', primary: true }, last: 'About to burst', fresh: 'Blow a new bubble' },
-  readouts: { a: 'Now', b: 'Waves', c: 'Sent back' },
+  readouts: { a: { bubble: 'The film', film: 'The film', butterfly: 'The wing', ridges: 'The shelves' }, b: 'Waves', c: 'Sent back' },
   chart: { height: 120, label: 'How much of each colour is sent back' },
   notes: {
     skin: { title: 'A skin of water', text: 'Soapy water, about a hundred times thinner than a hair. Its thickness decides the colour.' },
@@ -102,7 +102,7 @@ function bubble(s) {
     }
     col.needsUpdate = true;
   };
-  const words = () => { centre = mean(); const top = centre * (1 - lean()); if (age > 12) centre = p.thick * Math.exp(-12 / 7); s.read('a', burst ? 'Burst: only droplets are left' : `${fmt(centre, 0)} nm thick in the middle, ${fmt(Math.max(0, top), 0)} at the top`); s.read('b', top < 25 && !burst ? 'At the top all colours cancel: black' : 'Different thickness, different colour'); s.read('c', 'At most 8 % of the light'); };
+  const words = () => { centre = mean(); const top = centre * (1 - lean()); if (age > 12) centre = p.thick * Math.exp(-12 / 7); s.read('a', burst ? 'Burst: only droplets are left' : `${fmt(centre, 0)} nm thick in the middle, ${fmt(Math.max(0, top), 0)} at the top`); s.read('b', burst ? 'No film, no colours' : top < 25 ? 'At the top all colours cancel: black' : 'Different thickness, different colour'); s.read('c', burst ? 'Nothing any more' : 'At most 8 % of the light'); };
   const back = () => { age = 0; run = false; burst = 0; big.visible = true; for (let i = 0; i < 60; i++) drops.hide(i); drops.done(); tick = 1; words(); };
   s.anchor('skin', () => root.visible && !burst && v.copy(C).add(view.set(0.55, 0.35, 1.45).setLength(R)).toArray()); s.anchor('crown', () => root.visible && !burst && [C.x + 0.1, C.y + R * 0.93, C.z + R * 0.36]); s.anchor('band', () => root.visible && !burst && [C.x - 0.55, C.y - 0.5, C.z + R * 0.86]); s.anchor('under', () => root.visible && !burst && [C.x + 0.3, C.y - R * 0.86, C.z + R * 0.48]);
   return {
@@ -177,7 +177,7 @@ function butterfly(s) {
   s.anchor('wing', () => root.visible && wings[0].localToWorld(tip.set(1.25, 0.16, -0.55)).toArray()); s.anchor('border', () => root.visible && wings[0].localToWorld(tip.set(1.35, 0.03, 0.75)).toArray());
   return {
     root, spectrum: () => ({ f: (l) => shelves(l, n0()), top: 1, note: 'sent back by the wing scales' }),
-    refresh() { shine.color.setRGB(...hue(p.liquid)); s.read('a', p.liquid === 'air' ? 'Dry wing: blue' : 'Wet with alcohol: green'); s.read('b', p.liquid === 'air' ? 'In step for blue light' : 'In step for green light'); s.read('c', p.liquid === 'air' ? 'Most of the blue, little else' : 'A little green'); },
+    refresh() { shine.color.setRGB(...hue(p.liquid)); s.read('a', p.liquid === 'air' ? 'Dry: blue' : 'Wet with alcohol: green'); s.read('b', p.liquid === 'air' ? 'In step for blue light' : 'In step for green light'); s.read('c', p.liquid === 'air' ? 'Most of the blue, little else' : 'A little green'); },
     update(dt, t) {
       const goal = p.flap ? 0.38 + 0.52 * Math.sin(t * 2.2) : 0.12; a += (goal - a) * Math.min(1, dt * 8); wings.forEach((h) => { h.rotation.z = h.side * a; });
       // The wing works like a soft mirror: brightest when it sends the light from above towards the camera.
@@ -205,7 +205,7 @@ function ridges(s) {
     refresh() {
       const n0 = p.liquid === 'air' ? 1 : 1.36, l = HUE[p.hue]; pool.visible = p.liquid !== 'air'; lam = l / U; ph = (4 * Math.PI * ((0.6 * CHITIN + 0.4 * n0) * SHELF + (0.15 * CHITIN + 0.85 * n0) * GAP)) / l; const c = new THREE.Color(PAINT[p.hue]); ropes.forEach((r) => r.tint(c)); sum.tint(c);
       let a = 0, b = 0; for (const k of K) { a += Math.cos(k * ph); b += Math.sin(k * ph); } total = Math.hypot(a, b) / K.length; colour = p.hue;
-      s.read('a', `In air one ${p.hue} wave is ${l} nm long; shelves are ${SHELF + GAP} nm apart`); s.read('b', total > 0.7 ? 'In step: they add up' : total < 0.35 ? 'Out of step: they cancel' : 'Partly in step'); s.read('c', `${fmt(shelves(l, n0) * 100, 0)} % of the ${p.hue} light`);
+      s.read('a', `${SHELF + GAP} nm apart; in air one ${p.hue} wave is ${l} nm long`); s.read('b', total > 0.7 ? 'In step: they add up' : total < 0.35 ? 'Out of step: they cancel' : 'Partly in step'); s.read('c', `${fmt(shelves(l, n0) * 100, 0)} % of the ${p.hue} light`);
     },
     update(dt, t) {
       const k0 = (2 * Math.PI) / lam, w = t * 2.4; let m = 0;

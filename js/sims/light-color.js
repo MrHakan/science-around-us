@@ -53,13 +53,13 @@ export default {
     mode: { label: 'Show', value: 'sky', options: [{ value: 'sky', label: 'The sky' }, { value: 'path', label: 'Path through the air' }, { value: 'sea', label: 'Into the sea' }, { value: 'wave', label: 'The wave' }] },
     sun: { label: 'Height of the Sun', min: 0, max: 90, step: 1, value: 50, unit: '°', when: (p) => p.mode === 'sky' || p.mode === 'path' },
     air: { label: 'Air', value: true, when: (p) => p.mode === 'sky' },
-    depth: { label: 'Depth of the plate and the fish', min: 0.5, max: 20, step: 0.5, value: 2, unit: 'm', digits: 1, when: (p) => p.mode === 'sea' },
+    depth: { label: 'Depth of the plate and the fish', min: 0.1, max: 20, step: 0.1, value: 2, unit: 'm', digits: 1, when: (p) => p.mode === 'sea' },
     algae: { label: 'Add tiny green algae', value: false, when: (p) => p.mode === 'sea' },
     kind: { label: 'Kind of light', value: 'visible', options: Object.entries(KINDS).map(([value, [label]]) => ({ value, label })), when: (p) => p.mode === 'wave' },
     nm: { label: 'Wavelength', min: 390, max: 720, step: 5, value: 550, unit: 'nm', when: (p) => p.mode === 'wave' && p.kind === 'visible' },
   },
   actions: { noon: 'Midday', sunset: 'Sunset', moon: 'No air (Moon)', reset: 'Reset' },
-  readouts: { a: 'Now', b: 'Blue light left', c: 'Red light left', d: 'Waves per second' },
+  readouts: { a: { sky: 'Now', path: 'Now', sea: 'Now', wave: 'One wave' }, b: { sky: 'Blue light left', path: 'Blue light left', sea: 'Blue light left', wave: 'Compare' }, c: { sky: 'Red light left', path: 'Red light left', sea: 'Red light left', wave: 'Can you see it?' }, d: { sky: 'The sky', path: 'The beam', sea: 'A red fish', wave: 'Waves per second' } },
   notes: {
     sun: { title: 'Sunlight', text: 'It looks white, but it holds every colour at once. Here five of them fly as coloured balls.' },
     molecule: { title: 'A molecule of air', text: 'Far smaller than a light wave. It throws blue light sideways four to six times as often as red.' },
@@ -81,7 +81,7 @@ export default {
           for (const [k, m] of Object.entries(scenes)) m.root.visible = k === v;
           s.key.position.copy(key.pos); s.key.color.copy(key.color); s.key.intensity = key.power; s.hemi.intensity = key.hemi;
           ground.position.y = v === 'sea' ? -4.8 : v === 'wave' ? -1.7 : -0.02; ground.visible = v !== 'path';
-          s.read('d', '—'); scenes[v].refresh();
+          scenes[v].refresh();
         },
         sun: () => scenes[p.mode].refresh(), air: () => scenes[p.mode].refresh(), algae: () => sea(), depth: () => sea(), kind: () => wave(), nm: () => wave(),
       },
@@ -152,7 +152,7 @@ function skyScene(s) {
       s.key.intensity = 1.1 + 1.4 * Math.sin(e); s.hemi.intensity = (s.c.dark ? 0.9 : 1.2) + (p.air ? 0.5 * Math.sin(e) : -0.4);
       spots.forEach(({ q, r }, i) => { if (p.air) mols.turn(i, q.x, q.y, q.z, 1, r); else mols.hide(i); }); mols.done();
       F.forEach((q, i) => { launch(q, i, true); if (!p.air) dots.hide(i); }); dots.done(); halo.visible = p.air;
-      s.read('a', p.air ? `Sun ${fmt(p.sun, 0)}° up: light crosses ${fmt(ms, ms < 3 ? 1 : 0)} × the air overhead` : 'No air: black sky'); if (p.air) left(s, ms); else { s.read('b', '100 %'); s.read('c', '100 %'); }
+      s.read('a', p.air ? `Sun ${fmt(p.sun, 0)}° up: light crosses ${fmt(ms, ms < 3 ? 1 : 0)} × the air overhead` : `Sun ${fmt(p.sun, 0)}° up, no air`); s.read('d', !p.air ? 'Black, with the Sun up' : p.sun < 8 ? 'Red and orange near the Sun' : 'Blue from every side'); if (p.air) left(s, ms); else { s.read('b', '100 %'); s.read('c', '100 %'); }
     },
     update(dt, t) {
       if (!p.air) return; // nothing to scatter light: the sky stays empty
@@ -211,7 +211,7 @@ function pathScene(s) {
       }
       beam.done();
       sun.position.copy(end).addScaledVector(d, L * (1 + 8 / SEG) + 0.4); halo.position.copy(sun.position);
-      s.read('a', `Sun ${fmt(p.sun, 0)}° up: ${fmt(m, m < 3 ? 1 : 0)} × the air overhead`); left(s, m);
+      s.read('a', `Sun ${fmt(p.sun, 0)}° up: ${fmt(m, m < 3 ? 1 : 0)} × the air overhead`); s.read('d', p.sun < 8 ? 'Orange at the end of the way' : p.sun < 20 ? 'Yellowish at the end of the way' : 'Still nearly white'); left(s, m);
     },
     update(dt) {
       for (let i = 0; i < N; i++) {
@@ -278,7 +278,7 @@ function seaScene(s) {
       const bright = Math.exp(p.depth * (p.algae ? 0.09 : 0.055)), see = (f) => new THREE.Color().setRGB(...rgb(NM.map((l) => f(l) * share(l, 2 * p.depth))).map((v) => clamp(v * bright, 0, 1)));
       plate.material.color.copy(see(() => 0.92)); skin.color.copy(see((l) => 0.03 + 0.85 / (1 + Math.exp(-(l - 610) / 9))));
       const y = -p.depth * M; plate.position.set(0.75, y, 0.55); red.position.set(1.62, y, 0.6); line.scale.y = -y + 0.1; line.position.set(0.95, y / 2 + 0.05, 0.55);
-      s.read('a', `${fmt(p.depth, 1)} m deep`); s.read('b', `${fmt(100 * share(450, p.depth), 0)} %`); s.read('c', `${fmt(100 * share(650, p.depth), p.depth > 9 ? 1 : 0)} %`);
+      s.read('a', `${fmt(p.depth, 1)} m deep`); s.read('b', `${fmt(100 * share(450, p.depth), 0)} %`); s.read('c', `${fmt(100 * share(650, p.depth), p.depth > 9 ? 1 : 0)} %`); const lit = share(650, p.depth); s.read('d', lit > 0.6 ? 'Still looks red' : lit > 0.06 ? 'Looks dull and brownish' : 'Looks nearly black');
     },
     update(dt, t) {
       sea.set((x, z) => 0.045 * Math.sin(x * 1.5 + t * 1.3) + 0.03 * Math.sin(z * 2.4 - t * 1.1 + x));
@@ -325,7 +325,7 @@ function waveScene(s) {
       e.tint(col); ups.forEach((a) => a.children.forEach((o) => o.material.color.copy(col)));
       const [, size, like, beats] = KINDS[p.kind];
       what.set(tag[p.kind]); len.set(seen ? `${fmt(p.nm, 0)} nm` : size);
-      s.read('a', `${seen ? `${fmt(p.nm, 0)} millionths of a millimetre` : size}: ${like}`); s.read('b', '—'); s.read('c', '—'); s.read('d', seen ? `${fmt(299792 / p.nm, 0)} trillion` : beats);
+      s.read('a', seen ? `${fmt(p.nm, 0)} millionths of a millimetre` : size); s.read('b', like); s.read('c', seen ? 'Yes' : 'No'); s.read('d', seen ? `${fmt(299792 / p.nm, 0)} trillion` : beats);
     },
     update(dt) {
       phase += dt * 1.1; // every kind moves at the same speed

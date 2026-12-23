@@ -33,7 +33,7 @@ export default {
     guard: { label: 'Fuse', value: 'yes', options: [{ value: 'yes', label: '16-ampere fuse' }, { value: 'no', label: 'Bridged with thick wire' }], when: (p) => p.mode === 'fuse' },
   },
   actions: { short: 'Cause a short circuit', renew: 'Put in a new fuse' },
-  readouts: { a: 'Now', b: 'Numbers', c: 'Result' },
+  readouts: { a: { day: 'This device', time: 'Power', fuse: 'Current' }, b: { day: 'Whole home', time: 'Time', fuse: 'The wire' }, c: { day: 'In a month', time: 'Energy', fuse: 'Result' } },
   notes: {
     cubes: { title: 'Energy cubes', text: 'Each cube is a fifth of a kilowatt-hour: a kettle boiling for six minutes.' },
     clock: { title: 'One day', text: 'From midnight at the left to midnight at the right. The height is the power.' },
@@ -87,7 +87,7 @@ function home(s, hours) {
     root,
     refresh() {
       let n = 0, sum = 0; for (const [i, a] of APPS.entries()) { const E = kwh(a), c = E / 0.2; sum += E; const full = Math.floor(c + 1e-6), rest = c - full, all = full + (rest > 0.02 ? 1 : 0); for (let k = 0; k < all && n < N; k++) { const sc = k < full ? 1 : Math.cbrt(rest), lay = Math.floor(k / 9), j = k % 9; M.at(n, stackX(a) + ((j % 3) - 1) * G, G * (lay + 0.5 * sc), a.at[1] + (Math.floor(j / 3) - 1) * G + 0.1, sc); M.tint(n++, a.w >= 1000 ? hot : gold); } tops[a.id] = Math.max(0.12, G * Math.ceil(all / 9)); tags[i].set(`${fmt(E, E < 1 ? 2 : 1)} kWh`); if (a.id === p.pick) ring.position.set(a.at[0], 0.03, a.at[1]); if (a.model.halo) a.model.halo.visible = E > 0; } for (; n < N; n++) M.hide(n); M.done();
-      const a = APPS.find((q) => q.id === p.pick); s.read('a', `${a.name}: ${fmt(a.w, 0)} watts, ${fmt(hours[a.id], 2)} h = ${fmt(kwh(a), 2)} kWh`); s.read('b', `Whole home: ${fmt(sum, 1)} kWh a day`); s.read('c', `${fmt(sum * 30, 0)} kWh a month, cost ${fmt(sum * 30 * p.price, 0)}`);
+      const a = APPS.find((q) => q.id === p.pick); s.read('a', `${a.name}: ${fmt(a.w, 0)} watts, ${fmt(hours[a.id], 2)} h = ${fmt(kwh(a), 2)} kWh`); s.read('b', `${fmt(sum, 1)} kWh a day`); s.read('c', `${fmt(sum * 30, 0)} kWh, cost ${fmt(sum * 30 * p.price, 0)}`);
     },
     update(dt, t) { ring.scale.setScalar(1 + 0.03 * Math.sin(t * 3)); },
   };
@@ -124,7 +124,7 @@ function circuit(s) {
   const amps = () => (melted ? 0 : shorted ? 900 : Object.entries(LOADS).reduce((a, [k, w]) => a + (p[k] ? w / V : 0), 0)); const fixing = [-1.7, 2.68, -0.55], soot = s.group(s.ball(0.15, 'black', { at: [-1.7, 2.68, -0.6], rough: 1 }), ...[0.5, 1.6, 2.7, 3.9, 5.2].map((a) => s.ball(0.06, 'black', { at: [-1.7 + 0.2 * Math.cos(a), 2.68 + 0.17 * Math.sin(a), -0.62] }))); root.add(soot); soot.visible = false;
   s.anchor('fusenote', () => root.visible && [FX + 0.1, FY + 0.4, 0.2]); s.anchor('thin', () => root.visible && [FX, FY - 0.05, 0.1]); s.anchor('wall', () => root.visible && [-0.9, 2.75, -0.5]); s.anchor('plugs', () => root.visible && [XS.heater, 2.05, -0.5]); s.anchor('fault', () => root.visible && fixing);
   s.label('from the street', () => root.visible && [4.3, 3.45, -0.5], { side: 'top' }); const cur = s.label('', () => root.visible && [FX - 2.3, 2.85, -0.5], { side: 'top', tone: 'hot' });
-  const read = () => { const I = amps(), heatW = Math.round(wt); cur.set(I > 100 ? 'about 900 A' : `${fmt(I, 1)} A`); s.read('a', melted ? 'The fuse has melted: no current' : shorted ? 'Short circuit!' : `${fmt(I, 1)} amperes through one wire`); s.read('b', p.guard === 'yes' ? (melted ? 'Fuse wire: gone' : `Fuse wire: ${fmt(T, 0)} °C`) : `No fuse. Wire in the wall: ${fmt(heatW, 0)} °C`); s.read('c', melted ? 'The wire in the wall stayed safe' : p.guard === 'no' && wt > 160 ? 'The wire in the wall can start a fire' : p.guard === 'no' && wt > 70 ? 'Too hot for the plastic around the wire' : I > 22 ? 'Far too much' : I > 16 ? 'A little over the limit: it holds for a while' : 'Within the limit of 16 amperes'); };
+  const read = () => { const I = amps(), heatW = Math.round(wt); cur.set(I > 100 ? 'about 900 A' : `${fmt(I, 1)} A`); s.read('a', melted ? 'The fuse has melted: no current' : shorted ? 'Short circuit!' : `${fmt(I, 1)} amperes through one wire`); s.read('b', p.guard === 'yes' ? (melted ? 'In the fuse: gone' : `In the fuse: ${fmt(T, 0)} °C`) : `No fuse; in the wall: ${fmt(heatW, 0)} °C`); s.read('c', melted ? 'The wire in the wall stayed safe' : p.guard === 'no' && wt > 160 ? 'The wire in the wall can start a fire' : p.guard === 'no' && wt > 70 ? 'Too hot for the plastic around the wire' : I > 22 ? 'Far too much' : I > 16 ? 'A little over the limit: it holds for a while' : 'Within the limit of 16 amperes'); };
   /** Hot metal: dark, then red, orange, yellow. */
   const heatTone = (deg, base) => { glowC.copy(base); const k = clamp((deg - 450) / 600, 0, 1); if (k > 0) glowC.lerp(new THREE.Color(k < 0.5 ? '#d43a1c' : '#ff9a2e'), Math.min(1, k * 1.6)); return glowC; };
   return {

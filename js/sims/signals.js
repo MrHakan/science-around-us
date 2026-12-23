@@ -46,7 +46,7 @@ export default {
     kind: { label: 'Way of sending', value: 'am', options: [{ value: 'am', label: 'AM' }, { value: 'fm', label: 'FM' }, { value: 'digital', label: 'Digital' }], when: (p) => p.mode === 'message' },
   },
   actions: { cook: { label: 'Heat a cold meal', primary: true }, fm: 'FM radio', wifi: 'Wi-Fi', light: 'Visible light', xray: 'X-rays' },
-  readouts: { a: 'Now', b: 'Reading', c: 'Result' },
+  readouts: { a: { wifi: 'Waves', oven: 'Time', water: 'The field', size: 'Kind', message: 'How' }, b: { wifi: 'Signal', oven: 'Hottest block', water: 'Temperature', size: 'One wave', message: 'Arriving now' }, c: { wifi: 'Walls', oven: 'Coldest block', water: 'Molecules', size: 'Harm', message: 'Crackle' } },
   notes: {
     router: { title: 'Router', text: 'Shakes electric charges back and forth in its aerial. That sends out waves in all directions.' },
     food: { title: 'The meal', text: 'Cut open, in blocks of one centimetre. Blue is cold, red is hot.' },
@@ -118,7 +118,7 @@ function wifi(s) {
       const show = p.shares && !!w, z = SRC[1], half = w ? w[3] / 2 + 0.03 : 0; for (const a of Object.values(arrows)) a.visible = show; warm.visible = show && now.heat > 0.01;
       if (show) { const g = (v) => 0.09 * Math.sqrt(v) + 0.006; const put = (a, u, v, k) => { a.visible = k > 0.002; if (!a.visible) return; a.set(u, v); a.children.forEach((c, i) => { c.scale.x = c.scale.z = g(k) * (i ? 2 : 1); }); }; put(arrows.in, [XW[0] - 1.35, 0.95, z], [XW[0] - half, 0.95, z], 1); put(arrows.back, [XW[0] - half, 1.2, z - 0.1], [XW[0] - 1.1, 1.2, z - 0.45], now.back); put(arrows.on, [XW[0] + half, 0.95, z], [XW[0] + 1.25, 0.95, z], now.on); warm.scale.set(w[3] * 3.4, 1, 1); warm.material.opacity = 0.25 + 0.5 * now.heat; }
       const crossed = w ? XW.filter((x) => x < px()).length : 0;
-      s.read('a', `${metres(C / (f * 1e9))} waves, ${crossed} wall${crossed === 1 ? '' : 's'} between`); s.read('b', `${fmt(q, 0)} dBm: ${full} of 4 bars`); s.read('c', w ? `Each wall lets ${now.on < 0.001 ? 'almost nothing' : `${fmt(now.on * 100, now.on < 0.095 ? 1 : 0)} %`} through` : 'Only distance weakens the signal');
+      s.read('a', `${metres(C / (f * 1e9))} long, ${crossed || 'no'} wall${crossed === 1 ? '' : 's'} between`); s.read('b', `${fmt(q, 0)} dBm: ${full} of 4 bars`); s.read('c', w ? `Each wall lets ${now.on < 0.001 ? 'almost nothing' : `${fmt(now.on * 100, now.on < 0.095 ? 1 : 0)} %`} through` : 'Only distance weakens the signal');
     },
     update(dt, t) {
       const k = (2 * Math.PI) / (p.band === 'low' ? 1.06 : 0.5), w = 5; let i = 0, j = 0; sea.set(() => { const y = A[i] * Math.cos(k * R[i] - w * t); i++; return y; }, () => tint[j++]);
@@ -158,7 +158,7 @@ function oven(s) {
     const ca = Math.cos(angle), sa = Math.sin(angle), new_ = []; for (const c of cells) { const x = c.x * ca + c.z * sa, z = -c.x * sa + c.z * ca, e = amp(x, z) ** 2 / 0.2; let flow = 0; for (const q of c.near) flow += cells[q].T - c.T; new_.push(c.T + 0.2 * sec * e * (Math.exp(-c.edge / 1.5) / mean) + 0.0014 * sec * flow); }
     cells.forEach((c, i) => { c.T = Math.min(100, new_[i]); });
   };
-  const paint = () => { cells.forEach((c, i) => meal.tint(i, shade(c.T))); const top = cells.map((c, i) => [c.T, i]).filter(([, i]) => !cut(cells[i])).sort((a, b) => a[0] - b[0]); min = top[0][1]; max = top[top.length - 1][1]; s.read('a', `${fmt(clock, 0)} seconds in the oven`); s.read('b', `Hottest block ${fmt(cells[max].T, 0)} °C`); s.read('c', `Coldest block ${fmt(cells[min].T, 0)} °C`); };
+  const paint = () => { cells.forEach((c, i) => meal.tint(i, shade(c.T))); const top = cells.map((c, i) => [c.T, i]).filter(([, i]) => !cut(cells[i])).sort((a, b) => a[0] - b[0]); min = top[0][1]; max = top[top.length - 1][1]; s.read('a', `${fmt(clock, 0)} seconds in the oven`); s.read('b', `${fmt(cells[max].T, 0)} °C`); s.read('c', `${fmt(cells[min].T, 0)} °C`); };
   const fresh = () => { cells.forEach((c) => { c.T = 5; }); clock = 0; angle = 0; paint(); };
   fresh();
   s.anchor('food', () => root.visible && [-0.8, PLATE + 1.05, 0.7]); s.anchor('hot', () => root.visible && at(max)); s.anchor('coldspot', () => root.visible && at(min)); s.anchor('magnetron', () => root.visible && [W / 2 - 0.55, 3.35, 0]); s.anchor('mesh', () => root.visible && [-W / 2 + 1.5, 2.4, D / 2 + 0.05]); s.anchor('crust', () => root.visible && dish.localToWorld(new THREE.Vector3(0, 0.75, 0.9)));
@@ -203,7 +203,7 @@ function molecules(s) {
       if (!ice && T < 95) T += dt * 2.2; if (ice && T < -1) T += dt * 0.012;
       if (Math.abs(f) > 0.06) { A.visible = true; A.set([3.75, -f * 1.5, 0], [3.75, f * 1.5, 0]); } else A.visible = false;
       big[0].material.color.copy(s.tone('steel')).lerp(s.tone(f > 0 ? 'hot' : 'cold'), Math.abs(f) * 0.7); big[1].material.color.copy(s.tone('steel')).lerp(s.tone(f > 0 ? 'cold' : 'hot'), Math.abs(f) * 0.7);
-      if (clock - shown > 0.15 || shown > clock) { shown = clock; s.read('a', 'The field flips 4.9 billion times a second'); s.read('b', `${fmt(T, 0)} °C`); s.read('c', ice ? 'Locked in place: hardly any warming' : 'Turning, bumping, warming'); }
+      if (clock - shown > 0.15 || shown > clock) { shown = clock; s.read('a', 'Flips 4.9 billion times a second'); s.read('b', `${fmt(T, 0)} °C`); s.read('c', ice ? 'Locked in place: hardly any warming' : 'Turning, bumping, warming'); }
     },
   };
 }
@@ -258,11 +258,11 @@ function message(s) {
   const bits = s.label('', () => root.visible && p.kind === 'digital' && [0.9, 0.62, 0], { side: 'top', tone: 'warn' });
   return {
     root,
-    refresh() { s.read('a', { am: 'AM: the height follows the sound', fm: 'FM: the timing follows the sound', digital: 'Digital: two shapes, 1 and 0' }[p.kind]); s.read('b', '—'); s.read('c', { am: 'Crackle adds to the height: you hear it', fm: 'Crackle changes the height, not the timing', digital: 'The receiver only has to tell 1 from 0' }[p.kind]); },
+    refresh() { s.read('a', { am: 'AM: the height follows the sound', fm: 'FM: the timing follows the sound', digital: 'Digital: two shapes, 1 and 0' }[p.kind]); s.read('b', '…'); s.read('c', { am: 'Adds to the height: you hear it', fm: 'Changes the height, not the timing', digital: 'The receiver only has to tell 1 from 0' }[p.kind]); },
     update(dt, t) {
       const n = wave.bodies.count, pts = [], low = []; for (let i = 0; i <= n; i++) { const x = X0 + ((X1 - X0) * i) / n, u = x - V * t, m = tune(u), k = 13; const y = p.kind === 'am' ? (0.42 + 0.33 * m) * Math.sin(k * u) : p.kind === 'fm' ? 0.52 * Math.sin(k * u + 6.5 * area(u)) : (bit(u) ? 0.66 : 0.2) * Math.sin(k * u); pts.push([x, 1.95 + y, 0]); }
       for (let i = 0; i <= 90; i++) { const x = X0 + ((X1 - X0) * i) / 90, u = x - V * t; low.push([x, 0.42 + (p.kind === 'digital' ? (bit(u) ? 0.17 : -0.17) : 0.22 * tune(u)), 0]); } wave.set(pts); sound.set(low);
-      if (p.kind === 'digital') bits.set('high = 1, low = 0'); s.read('b', p.kind === 'digital' ? `Arriving now: ${bit(X1 - V * t)}` : `Sound arriving: ${tune(X1 - V * t) > 0 ? 'crest' : 'trough'}`);
+      if (p.kind === 'digital') bits.set('high = 1, low = 0'); s.read('b', p.kind === 'digital' ? `${bit(X1 - V * t)}` : `${tune(X1 - V * t) > 0 ? 'A crest' : 'A trough'} of the sound`);
     },
   };
 }

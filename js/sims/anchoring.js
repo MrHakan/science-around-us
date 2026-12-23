@@ -52,7 +52,7 @@ export default {
     drum: { label: 'Let the drum turn', value: false, when: (p) => p.mode === 'rope' },
   },
   actions: { gale: { label: 'Let a gale blow', primary: true }, up: 'Heave the anchor up', drop: 'Drop it again', again: 'Start again' },
-  readouts: { a: 'Pull of the ship', b: 'Taken by chain or turns', c: 'Left for anchor or hand', d: 'Anchor or hand can hold', e: 'What happens' },
+  readouts: { a: 'Pull of the ship', b: { ship: 'Taken by the chain', anchor: 'Taken by the chain', rope: 'Taken by the iron' }, c: { ship: 'Left for the anchor', anchor: 'Left for the anchor', rope: 'Left for the hand' }, d: { ship: 'The anchor can hold', anchor: 'The anchor can hold', rope: 'The hand can hold' }, e: 'What happens' },
   notes: {
     lying: { title: 'Chain on the floor', text: 'This part rubs on the sand and keeps the pull on the anchor level.' },
     hanging: { title: 'Hanging chain', text: 'It curves under its own weight. When the ship pulls harder, more of it is lifted.' },
@@ -118,8 +118,8 @@ function riding(s) {
       if ((clock += dt) < 0.1) return; clock = 0;
       log.push([q.time / 60, q.left / 1000, q.hold / 1000]); if (log.length > 900) log.shift();
       s.read('a', `${fmt(q.F / 1000)} kN, like ${fmt(q.F / 9810, 1)} tonnes`); s.read('b', q.aweigh ? 'No chain on the floor' : `${fmt(q.rub / 1000)} kN, by ${fmt(q.c.lie)} m on the floor`);
-      s.read('c', q.aweigh ? '–' : `${fmt(q.left / 1000)} kN, ${q.c.angle < 0.5 * DEG ? 'pulled level' : `pulled up at ${fmt(q.c.angle / DEG)}°`}`); s.read('d', q.aweigh ? 'Nothing' : `${fmt(q.hold / 1000)} kN`);
-      s.read('e', q.aweigh ? (q.lift > 0.5 ? 'The anchor is up: the ship drifts' : 'The anchor breaks out') : q.slip > 0 ? (q.c.angle > 4 * DEG ? 'The anchor drags: the chain lifts it' : q.dug < 0.9 ? 'The anchor slides and digs itself in' : 'The anchor drags: too much pull') : q.left < 1000 ? 'The chain alone holds the ship' : 'Chain and anchor hold the ship');
+      s.read('c', q.aweigh ? 'Nothing' : `${fmt(q.left / 1000)} kN, ${q.c.angle < 0.5 * DEG ? 'pulled level' : `pulled up at ${fmt(q.c.angle / DEG)}°`}`); s.read('d', q.aweigh ? 'Nothing' : `${fmt(q.hold / 1000)} kN`);
+      s.read('e', q.aweigh ? (q.lift > 0.5 ? 'The anchor is up: the ship drifts' : 'The anchor breaks out') : q.slip > 0 ? (q.c.angle > 4 * DEG ? 'The anchor drags: the chain lifts it' : q.dug < 0.985 ? 'The anchor slides and digs itself in' : 'The anchor drags: too much pull') : q.left < 1000 ? 'The chain alone holds the ship' : 'Chain and anchor hold the ship');
     },
     chart(ctx, w, h, c) {
       const X1 = Math.max(20, q.time / 60), X0 = X1 - 20, view = log.filter((d) => d[0] >= X0), top = 350;

@@ -115,8 +115,9 @@ function orbiter(s, { mode, earth, unit, r0, rate, v, tail }) {
       pull.visible = fly && a > 0; if (pull.visible) { const L = far ? clamp(0.55 * (a / 0.0027), 0.3, 1) : 0.5 * (a / G); pull.set(now, [now[0] - (x / r) * L, now[1] - (y / r) * L, 0]); }
       if ((clock += dt) < 0.1) return; clock = 0;
       const drop = Math.hypot(gx - x, r0 - y) / 1000; tg.set(`fallen ${big(drop > 1000 ? Math.round(drop / 100) * 100 : drop)} km`);
-      s.read('a', `${fmt(sp / 1000, 2)} km/s`); s.read('b', far && state === 'hit' ? '—' : a === 0 ? 'Switched off' : far && a < 0.1 ? `${fmt(a * 1000, 1)} mm/s², 1 / ${fmt(G / a)} of ours` : `${fmt(a, 1)} m/s², ${fmt((100 * a) / (GM / RE / RE))} % of the ground value`);
-      const e = g() ? (r0 * v() ** 2) / GM - 1 : 9, e1 = Math.abs(e), aa = r0 / (1 - e), low = e < 0 ? aa * (1 - e1) : r0, time = 2 * Math.PI * Math.sqrt(aa ** 3 / GM);
+      s.read('a', `${fmt(sp / 1000, 2)} km/s`); s.read('b', far && state === 'hit' ? '9.8 m/s², it has reached the ground' : a === 0 ? 'Switched off' : far && a < 0.1 ? `${fmt(a * 1000, 1)} mm/s², 1 / ${fmt(G / a)} of ours` : `${fmt(a, 1)} m/s², ${fmt((100 * a) / (GM / RE / RE))} % of the ground value`);
+      const M = far ? GM * 1.0123 : GM; // the Moon pulls at the Earth as well
+      const e = g() ? (r0 * v() ** 2) / M - 1 : 9, e1 = Math.abs(e), aa = r0 / (1 - e), low = e < 0 ? aa * (1 - e1) : r0, time = 2 * Math.PI * Math.sqrt(aa ** 3 / M);
       s.read('c', state === 'hit' ? 'It hits the ground' : e >= 1 ? (g() ? 'Fast enough to leave the Earth for good' : 'Straight on, away from the Earth') : low <= RE ? 'Too slow: it will hit the ground' : `${e1 < 0.03 ? 'Round' : 'Oval'} orbit, ${far ? `${fmt(time / DAY)} days` : `${fmt(time / 60)} minutes`}`);
     },
   };

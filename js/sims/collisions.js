@@ -31,7 +31,7 @@ export default {
     cheat: { label: 'Impossible: only one ball flies out', value: false, when: (p) => p.mode === 'cradle' },
   },
   actions: { push: { label: 'Push the blue cart', primary: true }, crash: 'Crash the car', swing: 'Let go of the balls' },
-  readouts: { a: 'Before', b: 'After', c: 'What happens' },
+  readouts: { a: 'Before', b: { carts: 'After', crash: 'The stop', cradle: 'After' }, c: 'What happens' },
   notes: {
     total: { title: 'Total momentum', text: 'The two arrows laid end to end. The black mark never moves, whatever the carts do.' },
     zone: { title: 'Made to fold', text: 'The front gives way like a paper lantern. The space for the people stays stiff.' },
@@ -94,7 +94,7 @@ function carts(s) {
       const PA = p.ma * a * Q, PB = p.mb * b * Q, x0 = 0, set = (q, u, v, y, z) => { q.visible = Math.abs(v - u) > 0.03; if (q.visible) q.set([u, y, z], [v, y, z]); }; set(pa, x0, x0 + PA, BY + 0.12, -0.7); set(pb, x0 + PA, x0 + PA + PB, BY - 0.08, -0.7); mark.position.set(x0 + PA + PB, BY + 0.04, -0.7);
       set(va, xa - 0.2, xa - 0.2 + a * 0.35, 0.86 + (p.ma > 3 ? 0.2 : 0), 0); set(vb, xb - 0.2, xb - 0.2 + b * 0.35, 0.86 + (p.mb > 3 ? 0.2 : 0), 0); va.visible &&= A.visible; vb.visible &&= B.visible;
       if ((clock += dt) < 0.1) return; clock = 0; const sg = (v) => `${v < -0.005 ? '−' : ''}${fmt(Math.abs(v), 1)}`; la.set(A.visible ? `${sg(a)} m/s` : ''); lb.set(B.visible ? `${sg(b)} m/s` : '');
-      s.read('a', `${fmt(p.ma)} × ${sg(VA)} + ${fmt(p.mb)} × ${sg(p.vb)} = ${sg(p.ma * VA + p.mb * p.vb)} kg·m/s`); s.read('b', hit ? `${fmt(p.ma)} × ${sg(a)} + ${fmt(p.mb)} × ${sg(b)} = ${sg(p.ma * a + p.mb * b)} kg·m/s` : '—');
+      s.read('a', `${fmt(p.ma)} × ${sg(VA)} + ${fmt(p.mb)} × ${sg(p.vb)} = ${sg(p.ma * VA + p.mb * p.vb)} kg·m/s`); s.read('b', hit ? `${fmt(p.ma)} × ${sg(a)} + ${fmt(p.mb)} × ${sg(b)} = ${sg(p.ma * a + p.mb * b)} kg·m/s` : 'Not yet');
       const e0 = p.ma * VA ** 2 + p.mb * p.vb ** 2, e1 = p.ma * a * a + p.mb * b * b; s.read('c', !hit ? 'On their way' : stuck ? `They stick together. ${fmt(100 - (100 * e1) / e0)} % of the motion energy became heat` : p.spring === 1 ? 'A perfect bounce: no motion energy is lost' : `${fmt(100 - (100 * e1) / e0)} % of the motion energy became heat`);
     },
   };
@@ -159,7 +159,7 @@ function crash(s) {
       const L = Math.max(0.16, Math.min(ZONE, WALL - cx)); cell.position.x = cx; roll += vc * dt / SLOW; rear.forEach((q) => { q.rotation.z = -roll / (0.19 * M); }); wheels.forEach((q) => { q.position.x = Math.min(cx + body.position.x + 0.58 * M, WALL - 0.19 * M); q.rotation.z = -roll / (0.19 * M); }); if (Math.abs(L - folded) > 0.0008) { folded = L; crush(L); }
       seat.position.x = -1.12 + rel * 0.55; who.joints.body.rotation.x = -0.12 + rel * 1.25; who.joints.head.rotation.x = rel * 0.9; for (const k of ['lLeg', 'rLeg']) who.joints[k].rotation.x = -1.45 - rel * 1.25; strap.show(p.belt); if (p.belt) strap.set([[-1.36, 1.24, 0.6], [-0.95 + rel * 0.95, 1.0, 0.43], [-1.0 + rel * 0.4, 0.68, 0.16]]);
       push.visible = F > 0.5; if (push.visible) push.set([cx - 0.9 + rel, 1.12, 0.92], [cx - 0.9 + rel - clamp(F * 0.035, 0.2, 2.2), 1.12, 0.92]);
-      if ((clock += dt) < 0.1) return; clock = 0; const f = p.belt ? (BODY * v * v) / (2 * (D + SLACK)) / 1000 : peak, ms = p.belt ? (2 * (D + SLACK)) / v * 1000 : null; tf.set(`${fmt(F)} kN`); s.read('a', `${fmt(p.kmh)} km/h, dummy of ${BODY} kg`); s.read('b', T === 0 ? '—' : p.belt ? `Stopped in ${fmt(ms)} thousandths of a second` : peak ? 'Stopped by the dashboard in about 12 thousandths' : 'Still flying forward'); if (!p.belt && peak) s.read('b', `Stopped by the dashboard in ${fmt((2 * DASH / Math.max(1, v)) * 1000)} thousandths of a second`);
+      if ((clock += dt) < 0.1) return; clock = 0; const f = p.belt ? (BODY * v * v) / (2 * (D + SLACK)) / 1000 : peak, ms = p.belt ? (2 * (D + SLACK)) / v * 1000 : null; tf.set(`${fmt(F)} kN`); s.read('a', `${fmt(p.kmh)} km/h, dummy of ${BODY} kg`); s.read('b', T === 0 ? 'Not yet' : p.belt ? `Stopped in ${fmt(ms)} thousandths of a second` : peak ? 'Stopped by the dashboard in about 12 thousandths' : 'Still flying forward'); if (!p.belt && peak) s.read('b', `Stopped by the dashboard in ${fmt((2 * DASH / Math.max(1, v)) * 1000)} thousandths of a second`);
       s.read('c', T === 0 ? 'Driving' : p.belt || peak ? `Force ${fmt(f)} kN, ${fmt((f * 1000) / (BODY * G))} times the dummy’s weight` : 'The car slows down, the dummy does not');
     },
   };
@@ -173,8 +173,8 @@ function cradle(s) {
   const balls = s.many('ball', N, 'white', { r: R, metal: 0.7, rough: 0.2 }), strings = Array.from({ length: N }, () => { const r = s.rope(3, 'muted', { r: 0.012 }); root.add(r.bodies.mesh, r.joints.mesh); return r; }); root.add(balls.mesh); const arrows = Array.from({ length: N }, () => { const a = s.arrow('accent', { r: 0.04 }); root.add(a); return a; });
   // Two glass columns: what went into the last hit, and what came out.
   const col = (x, name) => { const g = s.group(s.box(0.42, 2.4, 0.42, 'glass', { opacity: 0.2, at: [0, 1.2, 0], cast: false }), s.box(0.55, 0.06, 0.55, 'wood', { at: [0, 0.03, 0] })), ok = s.box(0.35, 1, 0.35, 'good'), over = s.box(0.35, 1, 0.35, 'bad'), line = s.box(0.5, 0.035, 0.5, 'ink', { cast: false }); g.add(ok, over, line); g.position.set(x, 0, 0); root.add(g); s.label(name, () => root.visible && [x, 2.44, 0], { side: 'top' }); return { ok, over, line, set(a, b) { const u = 0.55; line.position.y = 0.06 + a * u; ok.scale.y = Math.max(0.002, Math.min(a, b) * u); ok.position.y = 0.06 + ok.scale.y / 2; const e = Math.max(0, b - a) * u; over.visible = e > 0.02; over.scale.y = Math.max(0.001, e); over.position.y = 0.06 + Math.min(a, b) * u + e / 2; } }; }, cm = col(3.15, 'momentum'), ce = col(4.05, 'energy');
-  let q = [], v = [], T = 0, clock = 1, hits = 0, touching = 0, Fc = [0, 0, 0, 0], inn = 0, sample = 0, data = [], glow = [0, 0, 0, 0, 0], drops = 0, out = 1, armed = true; const A0 = () => (p.cheat ? 0.3 : 0.52), slip = 0.012;
-  function again() { q = Array.from({ length: N }, (_, i) => (i < p.lift ? -A0() * L : 0)); v = new Array(N).fill(0); T = -0.7; hits = 0; data = []; inn = 0; out = 1; armed = true; glow = glow.map(() => 0); }
+  let q = [], v = [], T = 0, clock = 1, hits = 0, touching = 0, Fc = [0, 0, 0, 0], inn = 0, sample = 0, data = [], glow = [0, 0, 0, 0, 0], drops = 0, out = 1, armed = true, all = false, joint = 0; const A0 = () => (p.cheat ? 0.3 : 0.52), slip = 0.03;
+  function again() { q = Array.from({ length: N }, (_, i) => (i < p.lift ? -A0() * L : 0)); v = new Array(N).fill(0); T = -0.7; hits = 0; data = []; inn = 0; out = 1; armed = true; all = false; joint = 0; glow = glow.map(() => 0); }
   s.anchor('middle', () => root.visible && [X(2) + L * Math.sin(q[2] / L), TOP - L * Math.cos(q[2] / L) + 0.08, R]); s.anchor('firstball', () => root.visible && [X(0) + L * Math.sin(q[0] / L), TOP - L * Math.cos(q[0] / L), R]); s.anchor('lastball', () => root.visible && [X(4) + L * Math.sin(q[4] / L), TOP - L * Math.cos(q[4] / L), R]); s.anchor('energy', () => root.visible && [4.05, 0.06 + (p.cheat ? p.lift : 1) * 0.55 - 0.08, 0.22]); s.anchor('momentum', () => root.visible && [3.15, 0.53, 0.22]); again();
   const force = (i) => { const d = q[i] - q[i + 1]; if (d <= 0) return 0; return K * d ** 1.5 * (1 + slip * (v[i] - v[i + 1])); };
   return {
@@ -190,10 +190,10 @@ function cradle(s) {
         for (let i = 0; i < N; i++) { v[i] += (-W2 * L * Math.sin(q[i] / L) + (i ? f[i - 1] : 0) - (i < N - 1 ? f[i] : 0) - 0.02 * v[i]) * h; if (p.cheat && !armed && i < 4) v[i] = 0; glow[i] = Math.max(glow[i] * (1 - Math.min(1, (h / rate) * 9)), Math.min(1, Math.max(i ? f[i - 1] : 0, i < N - 1 ? f[i] : 0) / 1400)); } for (let i = 0; i < N; i++) q[i] += v[i] * h; T += h; left -= h / rate;
       }
       const cool = s.tone('steel'), hot = s.tone('orange'); for (let i = 0; i < N; i++) { const th = q[i] / L, x = X(i) + L * Math.sin(th), y = TOP - L * Math.cos(th); balls.at(i, x, y, 0); balls.tint(i, cool.clone().lerp(hot, clamp(glow[i], 0, 1))); strings[i].set([[X(i), TOP, -0.75], [x, y + R * 0.95, 0], [X(i), TOP, 0.75]]); const sp = v[i] / vmax, a = arrows[i]; a.visible = Math.abs(sp) > 0.12; if (a.visible) a.set([x, y - R - 0.16, 0], [x + sp * 0.75, y - R - 0.16, 0]); } balls.done();
-      const now = hits > 0; cm.set(1, now ? 1 : 0); ce.set(1, now ? (p.cheat ? p.lift : 1) : 0); // shares of what the balls brought in
+      const now = hits > 0, top = Math.max(...v.map(Math.abs)); if (top > 0.06 * vmax) joint += ((!p.cheat && now && v.every((x) => x * v[2] > 0 && Math.abs(x) > 0.5 * top) ? 1 : 0) - joint) * Math.min(1, dt * 0.6); if (joint > 0.55) all = true; cm.set(1, now ? 1 : 0); ce.set(1, now ? (p.cheat ? p.lift : 1) : 0); // shares of what the balls brought in
       if (T - (data.length ? data[data.length - 1][0] : -1) > (p.slow ? 0.002 : 0.03)) { data.push([T, v[0] / vmax, v[4] / vmax]); if (data.length > 900) data.shift(); }
-      if ((clock += dt || 0.02) < 0.1) return; clock = 0; const name = (n) => `${n} ball${n > 1 ? 's' : ''}`; s.read('a', `${name(p.lift)} in at speed 1`); s.read('b', !now ? '—' : p.cheat ? `1 ball out at speed ${p.lift}` : `${name(p.lift)} out at speed 1`);
-      s.read('c', !now ? 'On the way down' : p.cheat && p.lift > 1 ? `Momentum fits, but there is ${p.lift} times too much energy` : touching && p.slow ? 'The push runs from ball to ball' : 'Momentum fits and energy fits');
+      if ((clock += dt || 0.02) < 0.1) return; clock = 0; const name = (n) => `${n} ball${n > 1 ? 's' : ''}`; s.read('a', `${name(p.lift)} in at speed 1`); s.read('b', !now ? 'Not yet' : p.cheat ? `1 ball out at speed ${p.lift}` : all ? 'No single ball flies off any more' : `${name(p.lift)} out at speed 1`);
+      s.read('c', !now ? 'On the way down' : p.cheat && p.lift > 1 ? `Momentum fits, but there is ${p.lift} times too much energy` : all ? 'All five swing together: the clicks have used up energy' : touching && p.slow ? 'The push runs from ball to ball' : 'Momentum fits and energy fits');
     },
   };
 }
