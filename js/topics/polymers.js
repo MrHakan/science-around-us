@@ -72,7 +72,7 @@ export default {
     meaning: 'Many ethylene monomer molecules (n can be tens of thousands) open their double bonds and join end to end to form one long polyethylene chain.',
   },
   tryThis: [
-    'Press “Run the experiment”. A weight of one kilogram pulls the band from 10 to 34 cm, then it comes off and the band snaps back. Watch the chains below.',
+    'Press “Run the experiment”. A weight of one kilogram pulls the band from 10 to 33 cm, then it comes off and the band snaps back. Watch the chains below.',
     'Hang on 1000 g and slide “Temperature of the band” from 20 to 90 °C. The loaded band gets shorter, and the weight rises.',
     'Show “Plastic waste” and move “Time that passes” to one year. Paper and apple core are gone. Go on to 100 years, then choose “Deep sea floor” and compare.',
     'Show “Nappy”, pour in 300 mL and switch on “Sit on it”. Then choose “Only fluff” and watch what runs out.',

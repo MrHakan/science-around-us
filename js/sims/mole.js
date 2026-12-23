@@ -33,7 +33,7 @@ export default {
     litres: { label: 'Size of your breath', min: 0.5, max: 3, step: 0.5, value: 0.5, unit: 'L', digits: 1, hint: 'A quiet breath is about half a litre.', when: (p) => p.mode === 'breath' },
   },
   actions: { ten: 'Weigh ten nuts', heap: 'Weigh the heap', stack: 'Count to check', breathe: { label: 'Take a breath', primary: true }, reset: 'Start again' },
-  readouts: { a: 'Reading', b: 'Counted', c: 'One of them', d: 'Also' },
+  readouts: { a: { mole: 'On the scale', nuts: 'On the scale', ball: 'The ball', breath: 'This breath' }, b: { mole: 'Number', nuts: 'Counted', ball: 'Its atoms', breath: 'It holds' }, c: { mole: 'One of them', nuts: 'One nut', ball: 'One small cube', breath: 'Of all the air' }, d: { mole: 'Room', nuts: 'Check', ball: 'One mole', breath: 'On average' } },
   notes: {
     scale: { title: 'The scale', text: 'It never counts anything. It weighs, and the count follows from that.' },
     sugar: { title: 'Same number', text: 'Every sample here holds the same number of particles. A sugar molecule has 45 atoms, so its mole is the biggest.' },
@@ -108,7 +108,7 @@ function moles(s) {
       scale.tag.set(`${fmt(grams, 1)} g`);
       if ((clock += dt) < 0.12) return; clock = 0;
       const [name, M, rho] = STUFF[p.what];
-      s.read('a', `${fmt(grams, 1)} g of ${name.toLowerCase()}`); s.read('b', `${sci(p.amount * 6.02214e23)} particles`); s.read('c', `${sci(M / 6.02214e23)} g each`); s.read('d', `It fills ${fmt((p.amount * M) / rho, 0)} cm³`);
+      s.read('a', `${fmt(grams, 1)} g of ${name.toLowerCase()}`); s.read('b', `${sci(p.amount * 6.02214e23)} particles`); s.read('c', `${sci(M / 6.02214e23)} g each`); s.read('d', `${fmt((p.amount * M) / rho, 0)} cm³`);
     },
   };
 }
@@ -173,7 +173,7 @@ function ball(s) {
       block.rotation.y = -0.42 + Math.sin(t * 0.35) * 0.16; edge.visible = p.cube;
       if (was !== p.cube) { was = p.cube; atoms.forEach((e, i) => { m.tint(i, was && e.own ? orange : grey); m.at(i, ...at3(e.v), was && e.own ? 1.3 : 1); }); m.done(); }
       if ((clock += dt) < 0.2) return; clock = 0;
-      s.read('a', '1 kilogram, 93.7 mm across'); s.read('b', `8 atoms × 2.69 × 10${sup(24)} cubes = 2.15 × 10${sup(25)}`); s.read('c', '0.000 000 543 mm for the side of a cube'); s.read('d', `28 g of it is one mole: 6.02 × 10${sup(23)}`);
+      s.read('a', '1 kilogram, 93.7 mm across'); s.read('b', `8 atoms × 2.69 × 10${sup(24)} cubes = 2.15 × 10${sup(25)}`); s.read('c', '0.000 000 543 mm along its side'); s.read('d', `28 g of it: 6.02 × 10${sup(23)} atoms`);
     },
   };
 }
@@ -213,13 +213,13 @@ function breath(s) {
   const Q = Array.from({ length: N }, mk), gold = Array.from({ length: 40 }, mk), pt = new THREE.Vector3();
   const go = (o, u, t, size) => { const m1 = [0, 3.02, 0.62], m2 = [0, 2.5, 0.03], s4 = u * 4, i = Math.min(3, Math.floor(s4)), f = s4 - i, path = [o.out, m1, m2, [o.k * 0.3, 1.9, 0.04], o.in], A = path[i], B = path[i + 1]; const w = u < 0.03 || u > 0.97 ? 0.04 : 0; return pt.set(lerp(A[0], B[0], f) + Math.sin(t * 1.3 + o.f) * w, lerp(A[1], B[1], f) + Math.cos(t * 1.1 + o.f) * w, lerp(A[2], B[2], f)); };
   // Molecules in a breath²/molecules in the air: (1.23 × 10²²)² ÷ 1.07 × 10⁴⁴ = 1.4 for half a litre each.
-  let phase = -1, hit = 0, taken = 0, sum = 0, clock = 1, last = -1, drawn = s.rng(5);
+  let phase = -1, hit = 0, taken = 0, sum = 0, clock = 1, last = -1, size = p.litres, drawn = s.rng(5);
   const poisson = (m) => { let k = 0, q = Math.exp(-m), P = q; const u = drawn(); while (u > P && k < 39) { k += 1; q *= m / k; P += q; } return k; };
   s.anchor('earth', () => root.visible && [-2.0, 3.1, 1.6]); s.anchor('rome', () => { E.updateMatrixWorld(); return root.visible && dots.mesh.localToWorld(pt.set(...spot(41.9, 12.5, 0.14))); }); s.anchor('chest', () => root.visible && [3.15, 1.1, 0.5]); s.anchor('mouth', () => root.visible && [2.35, 3.02, 0.6]);
   s.anchor('marked', () => root.visible && hit > 0 && phase > 2.9 && [2.35 + gold[0].in[0], gold[0].in[1] + 0.08, gold[0].in[2] + 0.06]);
   place(p.time); last = p.time;
   return {
-    root, breathe() { phase = 0; hit = poisson(1.415 * (p.litres / 0.5)); taken += 1; sum += hit; gold.forEach((o) => Object.assign(o, mk())); }, reset() { s.set('time', 10); s.set('litres', 0.5); phase = -1; hit = 0; taken = sum = 0; drawn = s.rng(5); },
+    root, breathe() { if (size !== p.litres) { size = p.litres; taken = sum = 0; } phase = 0; hit = poisson(1.415 * (p.litres / 0.5)); taken += 1; sum += hit; gold.forEach((o) => Object.assign(o, mk())); }, reset() { s.set('time', 10); s.set('litres', 0.5); phase = -1; hit = 0; taken = sum = 0; drawn = s.rng(5); },
     update(dt, t) {
       earth.rotation.y = 0; E.rotation.y = lerp(-1.65, -1.65 + ((t * 0.12) % 6.283), clamp((p.time - 6) / 2, 0, 1)); if (Math.abs(last - p.time) > 0.005) { last = p.time; place(last); }
       if (phase >= 0) phase += dt; const full = clamp(p.litres / 0.5, 1, 6), show = Math.round(N * lerp(0.4, 1, (full - 1) / 5));
@@ -227,7 +227,7 @@ function breath(s) {
       gold.forEach((o, i) => { if (i >= hit) { mark.hide(i); return; } const u = clamp((phase - o.d * 2) / 1.7, 0, 1), v = go(o, u, t); mark.at(i, v.x, v.y, v.z, 1 + 0.12 * Math.sin(t * 4 + i)); }); mark.done();
       const swell = phase < 0 ? 0 : clamp(phase / 2.6, 0, 1) * (0.05 + 0.012 * full); for (const l of lungs) l.scale.setScalar(1 + swell); chest.scale.set(1 + swell * 0.6, 1 + swell * 0.3, 1 + swell);
       if ((clock += dt) < 0.12) return; clock = 0;
-      s.read('a', phase < 0 ? 'Press “Take a breath”' : phase < 2.9 ? 'Breathing in' : `${hit} of his molecules in this breath`); s.read('b', `${sci((p.litres / 24.465) * 6.02214e23, 1)} molecules in your breath`); s.read('c', p.time < 7 ? 'Not yet mixed through all the air' : `1 in ${sci(8.7e21, 1)} was in his`); s.read('d', taken ? `Average over ${taken} breath${taken > 1 ? 's' : ''}: ${fmt(sum / taken, 1)}` : `Expect about ${fmt(1.415 * p.litres / 0.5, 1)} per breath`);
+      s.read('a', phase < 0 ? 'Press “Take a breath”' : phase < 2.9 ? 'Breathing in' : `${hit} of his molecules`); s.read('b', `${sci((p.litres / 24.465) * 6.02214e23, 1)} molecules`); s.read('c', p.time < 7 ? 'Not yet mixed through all the air' : `1 in ${sci(8.7e21, 1)} was in his`); s.read('d', taken ? `${fmt(sum / taken, 1)} so far, after ${taken} breath${taken > 1 ? 's' : ''}` : `Expect about ${fmt(1.415 * p.litres / 0.5, 1)} in each breath`);
     },
   };
 }

@@ -35,7 +35,7 @@ export default {
     press: { label: 'Pressure', min: 20, max: 400, step: 10, value: 200, unit: 'atm', hint: 'One atmosphere is the ordinary pressure of the air.', when: (p) => p.mode === 'plant' },
   },
   actions: { add: 'Add 20 pairs', take: 'Take singles out', mint: 'Drop in a mint', again: { label: 'Start again', primary: true } },
-  readouts: { a: 'Amounts', b: 'Both ways', c: 'State', d: 'Also' },
+  readouts: { a: { pairs: 'Amounts', soda: 'In the drink', plant: 'In each round' }, b: { pairs: 'Both ways', soda: 'Both ways', plant: 'At most' }, c: { pairs: 'Balance', soda: 'The bottle', plant: 'Settings' }, d: { pairs: 'Brown colour', soda: 'The fizz', plant: 'In the tank' } },
   chart: { height: 132, label: 'Amounts against time, or the yield of ammonia against temperature' },
   notes: {
     single: { title: 'A single', text: 'One nitrogen and two oxygen atoms. Singles make the gas brown.' },
@@ -118,7 +118,7 @@ function pairs(s) {
       haze.scale.y = top; haze.position.y = Y0 + top / 2; haze.material.opacity = clamp((one / 120) * (100 / p.room) * 0.55, 0.01, 0.6);
       time += dt; if (!hist.length || time - hist[hist.length - 1][0] > 0.3) { hist.push([time, one, two]); while (hist.length && time - hist[0][0] > 60) hist.shift(); }
       if ((clock += dt) < 0.2) return; clock = 0; const lean = (fwd - back) / Math.max(0.5, fwd + back);
-      gauge.set(((one + two) / 60) * ((p.temp + 273) / 298) * (100 / p.room) / 10); s.read('a', `${one} singles, ${two} pairs`); s.read('b', `${fmt(fwd, 1)} pairs split, ${fmt(back, 1)} form each second`); s.read('c', Math.abs(lean) < 0.16 ? 'Balanced, but never at rest' : lean > 0 ? 'More pairs split than form' : 'More pairs form than split'); s.read('d', `Brown colour: ${one * (100 / p.room) < 22 ? 'pale' : one * (100 / p.room) < 60 ? 'medium' : 'deep'}`);
+      gauge.set(((one + two) / 60) * ((p.temp + 273) / 298) * (100 / p.room) / 10); s.read('a', `${one} singles, ${two} pairs`); s.read('b', `${fmt(fwd, 1)} pairs split, ${fmt(back, 1)} form each second`); s.read('c', Math.abs(lean) < 0.16 ? 'Balanced, but never at rest' : lean > 0 ? 'More pairs split than form' : 'More pairs form than split'); s.read('d', one * (100 / p.room) < 22 ? 'Pale' : one * (100 / p.room) < 60 ? 'Medium' : 'Deep');
     },
     chart(ctx, w, h, c) {
       const t0 = Math.max(0, time - 60), hi = 100, { mx, my } = plot(ctx, { x: 40, y: 12, w: w - 120, h: h - 38, xmin: t0, xmax: t0 + 60, ymin: 0, ymax: hi, c, xlabel: 'the last minute', series: [{ data: hist.map((q) => [q[0], q[1]]), color: c.warn, width: 2.5 }, { data: hist.map((q) => [q[0], q[2]]), color: c.cold, width: 2.5 }] });
@@ -258,7 +258,7 @@ function plant(s) {
         for (let j = 0; j < 8; j++) { const X = lerp(A[j][0], Z[j][0], g.done) * near * hold, Y = lerp(A[j][1], Z[j][1], g.done) * near * hold, W = lerp(A[j][2], Z[j][2], g.done) * near * hold; m.at(i * 8 + j, pos.x + X * ca + W * sa, pos.y + Y, pos.z - X * sa + W * ca, ATOM[EL[j]][1] * k * near); }
       }); m.done(); leaves.forEach((l, i) => { l.rotation.z = Math.sin(t * 1.1 + i) * 0.03; });
       if ((clock += dt) < 0.2) return; clock = 0; const eq = balance(p.heat, p.press);
-      s.read('a', `${fmt(x * 100, 0)} % of the nitrogen turns into ammonia per round`); s.read('b', `The balance would allow ${fmt(eq * 100, 0)} %`); s.read('c', pace(p.heat) < 0.35 ? 'Too cool: the reaction crawls' : eq < 0.24 ? 'Too hot: ammonia falls apart again' : 'A good compromise'); s.read('d', `${made * 2} ammonia molecules collected`);
+      s.read('a', `${fmt(x * 100, 0)} % of the nitrogen becomes ammonia`); s.read('b', `${fmt(eq * 100, 0)} %: more falls apart again`); s.read('c', pace(p.heat) < 0.35 ? 'Too cool: the reaction crawls' : eq < 0.24 ? (p.heat > 480 ? 'Too hot: ammonia falls apart again' : 'Good heat, but too little pressure') : 'A good compromise'); s.read('d', `${made * 2} molecules of ammonia`);
     },
     chart(ctx, w, h, c) {
       const L = Array.from({ length: 61 }, (_, i) => 300 + i * 5), { mx, my } = plot(ctx, { x: 48, y: 12, w: w - 190, h: h - 38, xmin: 300, xmax: 600, ymin: 0, ymax: 100, c, xlabel: 'reactor temperature (°C)', series: [{ data: L.map((T) => [T, balance(T, p.press) * 100]), color: c.muted, dash: [5, 4] }, { data: L.map((T) => [T, balance(T, p.press) * pace(T) * 100]), color: c.accent, width: 2.5 }] });

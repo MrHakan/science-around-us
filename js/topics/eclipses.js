@@ -83,7 +83,7 @@ export default {
       'None, because the Moon would never be in line',
     ],
     answer: 1,
-    check: 'Choose “One year” and set “Tilt of the Moon’s path” to 0°. Then read “In numbers”.',
+    check: 'Choose “One year” and set “Tilt of the Moon’s path” to 0°. Then read “In this year”.',
     explain: 'Without the tilt, every new Moon would stand exactly between us and the Sun, and its shadow would hit the Earth each time. The tilt of 5 degrees is the only reason why eclipses are rare.',
   },
   quiz: [

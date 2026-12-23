@@ -57,7 +57,7 @@ export default {
     suit: { label: 'Space suit', min: 0, max: 120, step: 5, value: 0, unit: 'kg', digits: 0, when: (p) => p.mode === 'jump' },
   },
   actions: { cloud: 'Start with a cloud', skip: 'Skip to the planets', jump: { label: 'Jump', primary: true }, reset: 'Reset' },
-  readouts: { a: 'Now', b: 'Direction or height', c: 'Shape or time', d: 'In numbers' },
+  readouts: { a: { planets: 'Now', cloud: 'Now', jump: 'On Mars you weigh' }, b: { planets: 'Direction', cloud: 'Direction', jump: 'You jump' }, c: { planets: 'Paths', cloud: 'Thickness', jump: 'In the air' }, d: { planets: 'Since 2026', cloud: 'In the middle', jump: 'On Mars' } },
   notes: {
     order: { title: 'Earth', text: 'It takes one year for one round. The nearer a planet is to the Sun, the faster it moves.' },
     edge: { title: 'Neptune', text: 'The farthest planet needs 165 years for one round. It was found in 1846 and has finished only one since.' },
@@ -156,9 +156,9 @@ export default {
     let clock = 0;
     const tell = () => {
       const gone = Math.max(years - START, 0);
-      if (now.visible) { s.read('a', `Year ${Math.floor(2000 + years)}`); s.read('b', p.comet ? '8 planets one way, the comet the other' : 'All 8 planets go the same way'); s.read('c', 'Nearly flat: paths tilted by 7° at most'); s.read('d', `Earth ${fmt(gone, 1)} rounds, Neptune ${fmt(gone / 164.8, 2)}`); }
-      else if (past.visible) { s.read('a', alive < 9 ? 'All has fallen into the middle' : born ? 'Planets are growing' : thick < 0.15 ? 'A flat disc' : 'A cloud'); s.read('b', alive < 9 ? '—' : `${fmt(share * 100, 0)} % go the same way`); s.read('c', alive < 9 ? '—' : `${fmt(clamp(thick * 100, 0, 100), 0)} % as thick as it is wide`); s.read('d', `${fmt((total / N) * 100, 0)} % is in the middle`); }
-      else { const v2 = speed() ** 2 / 2; s.read('a', `On Mars you weigh ${fmt((BODY + p.suit) * 0.378, 0)} kg`); s.read('b', `Mars ${fmt(v2 / 3.71, 2)} m, Earth ${fmt(v2 / 9.81, 2)} m`); s.read('c', `In the air: Mars ${fmt(air(men[1]), 1)} s, Earth ${fmt(air(men[2]), 1)} s`); s.read('d', `${fmt(9.81 / 3.71, 1)} times as high as on Earth`); }
+      if (now.visible) { s.read('a', `Year ${Math.floor(2000 + years)}`); s.read('b', p.comet ? '8 planets one way, the comet the other' : 'All 8 planets go the same way'); s.read('c', 'Nearly in one plane: tilted by 7° at most'); s.read('d', `Earth ${fmt(gone, 1)} rounds, Neptune ${fmt(gone / 164.8, 2)}`); }
+      else if (past.visible) { s.read('a', alive < 9 ? 'All has fallen into the middle' : born ? 'Planets are growing' : thick < 0.2 ? 'A flat disc' : thick < 0.4 && share > 0.95 ? 'A cloud that gets flatter' : 'A cloud'); s.read('b', alive < 9 ? '—' : `${fmt(share * 100, 0)} % go the same way`); s.read('c', alive < 9 ? '—' : `${fmt(clamp(thick * 100, 0, 100), 0)} % as thick as it is wide`); s.read('d', `${fmt((total / N) * 100, 0)} % of the grains`); }
+      else { const v2 = speed() ** 2 / 2; s.read('a', `${fmt((BODY + p.suit) * 0.378, 0)} kg${p.suit ? ', with the suit' : ''}`); s.read('b', `Mars ${fmt(v2 / 3.71, 2)} m, Earth ${fmt(v2 / 9.81, 2)} m`); s.read('c', `Mars ${fmt(air(men[1]), 1)} s, Earth ${fmt(air(men[2]), 1)} s`); s.read('d', `${fmt(9.81 / 3.71, 1)} times as high as at home`); }
     };
     const show = () => { const m = p.mode; now.visible = m === 'planets'; past.visible = m === 'cloud'; field.visible = m === 'jump'; lamp.visible = m !== 'jump'; s.key.position.set(4, 7, 9); s.key.intensity = m === 'jump' ? 2.8 : 0; s.hemi.intensity = m === 'jump' ? 1 : 0.5; if (m === 'cloud' && !P.length) gather(); if (now.visible) drawNow(); if (past.visible) paintCloud(); if (field.visible) weigh(); tell(); };
     return {

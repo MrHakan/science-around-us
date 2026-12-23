@@ -68,7 +68,7 @@ export default {
   },
   tryThis: [
     'Choose “Europa” and press “Drop a stone”. Compare it with the pale stone that falls as on the Earth.',
-    'Go through all five worlds and read “In numbers”. Where would you feel lightest?',
+    'Go through all five worlds and read “Gravity”. Where would you feel lightest?',
     'Choose “Mercury and Venus” and switch on “Night”. One thermometer falls, the other does not move.',
     'Choose “A river on Mars” and press “Let the river run”. Stop at 3.5 billion years and switch on “Cut the delta open”.',
     'Choose “Saturn’s rings”, press “Mark a line across the rings” and switch on “Turn like one solid plate”.',

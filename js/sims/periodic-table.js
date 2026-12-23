@@ -38,7 +38,7 @@ export default {
     years: { label: 'Years in the rain', min: 0, max: 20, step: 0.1, value: 0, digits: 0, when: (p) => p.mode === 'rust' },
   },
   actions: { helium: 'Find helium', gold: 'Find gold', gaps: 'Mendeleev’s gaps', hand: 'Warm to 32 °C', flame: { label: 'Bring a flame', primary: true }, reset: 'Reset' },
-  readouts: { a: 'Showing', b: 'Family', c: 'State', d: 'Value' },
+  readouts: { a: { table: 'Showing', balloon: 'Now', rust: 'Time' }, b: 'Family', c: { table: 'State', balloon: 'State', rust: 'Iron' }, d: { table: 'Value', balloon: 'They can lift', rust: 'Gold' } },
   notes: {
     tile: { title: 'One element', text: 'Click any tile, or use the Element slider. The number is the count of protons in its nucleus.' },
     column: { title: 'A column', text: 'Elements above each other have the same number of outer electrons, so they behave alike.' },
@@ -184,7 +184,7 @@ function balloons(s) {
       up.forEach((x, i) => { const b = skins[i].position; x.set([b.x, b.y + 1.1 * r, 0], [b.x, b.y + 1.1 * r + Math.min(1.5, lift[i] * 0.05), 0]); if (burn >= 0) x.visible = false; });
       if ((clock += dt) < 0.1) return; clock = 0;
       lab.forEach((l, i) => l.set(`${fmt(lift[i], 1)} g`)); tags.forEach((l) => l.show(true));
-      s.read('a', burn < 0 ? 'Two balloons of the same size' : burn < 2 ? 'A flame comes near' : burn < 7 ? 'Hydrogen burns to water' : 'Helium only escapes'); s.read('b', 'Hydrogen: non-metal. Helium: noble gas'); s.read('c', 'Both are gases'); s.read('d', `They can lift ${fmt(lift[0], 1)} g and ${fmt(lift[1], 1)} g`);
+      s.read('a', burn < 0 ? 'Two balloons of the same size' : burn < 2 ? 'A flame comes near' : burn < 7 ? 'Hydrogen burns to water' : 'Helium only escapes'); s.read('b', 'Hydrogen: non-metal. Helium: noble gas'); s.read('c', 'Both are gases'); s.read('d', burn < 2 ? `${fmt(lift[0], 1)} g and ${fmt(lift[1], 1)} g` : burn < 7 ? `Only the helium: ${fmt(lift[1], 1)} g` : 'Nothing any more');
     },
   };
 }
@@ -233,7 +233,7 @@ function rust(s) {
       }); cloud.done();
       skin.color.copy(steel).lerp(red, clamp(done * 1.6, 0, 1)); C.forEach(([x, y, z, k], i) => (done * 1.3 > i / 70 ? crumbs.at(i, x, y, z, k * Math.min(1, (done * 1.3 - i / 70) * 9)) : crumbs.hide(i))); crumbs.done();
       if ((clock += dt) < 0.1) return; clock = 0;
-      s.read('a', `${fmt(now, 0)} years in wet air`); s.read('b', 'Two transition metals'); s.read('c', `Iron: ${fmt(done * 100)} % of these atoms rusted`); s.read('d', 'Gold: 0 % changed');
+      s.read('a', `${fmt(now, 0)} years in wet air`); s.read('b', 'Two transition metals'); s.read('c', `${fmt(done * 100)} % of these atoms rusted`); s.read('d', 'Unchanged');
     },
   };
 }

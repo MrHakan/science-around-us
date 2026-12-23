@@ -72,7 +72,7 @@ export default {
     slime: { label: 'Algae may grow on them', value: true, when: (p) => p.mode === 'land' },
   },
   actions: { best: { label: 'Find the strongest swing', primary: true }, dust: 'Put dust on the leaf', rain: 'Let it rain', again: 'Start again' },
-  readouts: { a: 'What', b: 'Measured', c: 'Why', d: 'Result' },
+  readouts: { a: { gold: 'Gold and light', cube: 'Gold cubes', leaf: 'Surface', land: 'Plastic' }, b: { gold: 'It swallows', cube: 'Their surface', leaf: 'The drop', land: 'Weight' }, c: { gold: 'Strongest at', cube: 'All together', leaf: 'Why', land: 'In the sea' }, d: { gold: 'Result', cube: 'Atoms', leaf: 'Result', land: 'Where it is now' } },
   notes: {
     flask: { title: 'The same gold in each', text: 'All five flasks hold equally much gold. Only the size of the balls differs.' },
     swing: { title: 'Loose electrons', text: 'Blue: electrons that belong to the whole ball. Light pushes them back and forth.' },
@@ -143,7 +143,7 @@ function gold(s) {
       const len = 0.5 + (p.nm / 700) * 0.75, k = (Math.PI * 2) / len, through = Math.sqrt(Math.max(0, 1 - 0.92 * strength(p.nm))), y = (x, a) => C[1] + a * Math.sin(k * (x - C[0]) - t * w); const inW = [], outW = []; for (let i = 0; i <= 90; i++) { const x = C[0] - R - 0.1 - 1.9 * (1 - i / 90); inW.push([x, y(x, 0.34), 0]); } for (let i = 0; i <= 60; i++) { const x = C[0] + R + 0.1 + 1.35 * (i / 60); outW.push([x, y(x, 0.34 * through), 0]); }
       wave.set(inW).tint(col); after.set(outW).tint(col); after.show(through > 0.05);
       if ((clock += dt) < 0.15) return; clock = 0; const [q, sc] = mie(p.nm, p.dia), top = this.peak();
-      s.read('a', `Gold balls of ${fmt(p.dia)} nm, light of ${fmt(p.nm)} nm`); s.read('b', `Takes out ${fmt(q, 2)} times its own shadow`); s.read('c', `Strongest at ${top} nm${top < 545 ? ', green' : top < 585 ? ', yellow-green' : ', orange and red'}`); s.read('d', p.dia < 75 ? 'Green is missing: the water looks red' : p.dia < 105 ? 'Yellow is missing too: purple' : `Red is missing: blue. ${fmt((sc / q) * 100)} % bounces off, so it looks cloudy`);
+      s.read('a', `Balls of ${fmt(p.dia)} nm, light of ${fmt(p.nm)} nm`); s.read('b', `${fmt(q, 2)} times its own shadow`); s.read('c', `${top} nm${top < 545 ? ', green' : top < 585 ? ', yellow-green' : ', orange and red'}`); s.read('d', p.dia < 75 ? 'Green is missing: the water looks red' : p.dia < 105 ? 'Yellow is missing too: purple' : `Red is missing: blue. ${fmt((sc / q) * 100)} % bounces off, so it looks cloudy`);
     },
   };
 }
@@ -170,7 +170,7 @@ function cube(s) {
       const want = seen(); if (want !== n) { n = want; gap = 0; } gap += (0.55 - gap) * Math.min(1, dt * 2.2); const cell = SIDE / n, open = n > 1 ? gap : 0, step = cell * (1 + open * 0.42), k = cell * 0.98; let i = 0; const a = Math.sin(t * 0.25) * 0.25 + 0.35, ca = Math.cos(a), sa = Math.sin(a), q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), a);
       const h = ((n - 1) * step) / 2 + cell / 2; for (let x = 0; x < n; x++) for (let y = 0; y < n; y++) for (let z = 0; z < n; z++) { if (n > 4 && x > 0 && x < n - 1 && y > 0 && y < n - 1 && z > 0 && z < n - 1) continue; const X = (x - (n - 1) / 2) * step, Z = (z - (n - 1) / 2) * step; crowd.turn(i++, C[0] + X * ca + Z * sa, Math.max(h + 0.02, C[1]) + (y - (n - 1) / 2) * step, -X * sa + Z * ca, k, q); } crowd.show(i).done();
       const cuts = Math.round(p.cuts); zoom.set(2 ** cuts > MAX ? `each block shown stands for ${fmt((2 ** cuts / MAX) ** 3) .replace(/\B(?=(\d{3})+(?!\d))/g, ' ')} cubes` : `${n ** 3} ${n > 1 ? 'cubes' : 'cube'}`);
-      if ((clock += dt) < 0.15) return; clock = 0; const A = area(), share = skinShare(); s.read('a', `Gold cubes of ${unit(side())}, like ${like(side())}`); s.read('b', `Surface together: ${field(A)}, like ${sizeOf(A)}`); s.read('c', `Still 1 cm³ and 19 g of gold`); s.read('d', share < 0.001 ? 'Nearly all atoms are inside' : `${fmt(share * 100, share < 0.1 ? 1 : 0)} % of all atoms sit on the surface`);
+      if ((clock += dt) < 0.15) return; clock = 0; const A = area(), share = skinShare(); s.read('a', `${unit(side())[0].toUpperCase()}${unit(side()).slice(1)}, like ${like(side())}`); s.read('b', `${field(A)}, like ${sizeOf(A)}`); s.read('c', `Still 1 cm³ and 19 g of gold`); s.read('d', share < 0.001 ? 'Nearly all of them are inside' : `${fmt(share * 100, share < 0.1 ? 1 : 0)} % of them sit on the surface`);
     },
   };
 }
@@ -232,7 +232,7 @@ function lotus(s) {
       sag += ((kind === 'lotus' ? 0 : 1) - sag) * Math.min(1, dt * 1.6); const under = (x, z) => { let near = 9; for (const [bx, bz] of at) near = Math.min(near, Math.hypot(x - bx, z - bz)); const lie = 0.6 - 0.12 * clamp(near / 0.4, 0, 1) ** 2 + 0.012 * Math.sin(t * 2 + x * 4); return kind === 'flat' ? 0.03 : lie * (1 - sag) + 0.04 * sag; }; belly.set(under); body.scale.y = 1.62 - (kind === 'flat' ? 0.03 : 0.52 * (1 - sag)); body.position.y = 1.62 - body.scale.y / 2;
       for (let i = 0; i < 40; i++) { const on = kind !== 'flat' && sag > 0.05 && sag < 0.97; const f = (i / 40 + t * 0.5) % 1; if (on) bubbles.at(i, ((i * 0.37) % 1 - 0.5) * W * 1.9, 0.1 + f * 1.4, ((i * 0.61) % 1 - 0.5) * D * 1.9); else bubbles.hide(i); } bubbles.done();
       const b0 = B.find((o) => o.on && o.fall <= 0 && o.x < 1.4) || { x: 0, z: 0 }, w0 = leaf.localToWorld(v.set(b0.x + 0.1, ground(b0.x, b0.z) + 0.02, b0.z + 0.1)).toArray(); tie[0].set([w0, [Z[0] - W, Z[1] + 1.62, D]]); tie[1].set([w0, [Z[0] - W, Z[1] - 0.34, D]]); tag.set('under the drop, 5000 times larger');
-      if ((clock += dt) < 0.15) return; clock = 0; s.read('a', SURF[kind].name); s.read('b', `Edge angle ${fmt(edgeOf(kind))}°, touches ${fmt(SURF[kind].touch * 100)} % of the area below it`); s.read('c', kind === 'lotus' ? 'Wax and air under the drop' : kind === 'flat' ? 'Wax, but no bumps and no air' : 'Soap lets the water in between the bumps'); s.read('d', `A 4 mm drop lets go at ${fmt(letGo)}°. Leaf ${fmt(clean * 100)} % free of dust`);
+      if ((clock += dt) < 0.15) return; clock = 0; s.read('a', SURF[kind].name); s.read('b', `Edge at ${fmt(edgeOf(kind))}°, touches ${fmt(SURF[kind].touch * 100)} % of the area below it`); s.read('c', kind === 'lotus' ? 'Wax and air under the drop' : kind === 'flat' ? 'Wax, but no bumps and no air' : 'Soap lets the water in between the bumps'); s.read('d', `A 4 mm drop lets go at ${letGo < 3 ? fmt(letGo, 1) : fmt(letGo)}°. Leaf ${fmt(clean * 100)} % free of dust`);
     },
   };
 }
@@ -286,7 +286,7 @@ function land(s) {
         const still = o.where === 'floor' || o.where === 'soil'; if (!still) { o.r[0] += dt * 0.8; o.r[1] += dt * 0.5; } q.setFromEuler(e.set(...o.r)); m.turn(o.id, o.x, o.y, o.z, 0.75 + 0.5 * p.bit ** 0.3, q); m.tint(o.id, p.slime && o.slime > 0.05 ? col.copy(tone).lerp(slimeOn, o.slime * 0.75) : tone);
       }
       m.done(); for (const k of Object.keys(count)) share[k] = seen ? count[k] / seen : 0;
-      if ((clock += dt) < 0.2) return; clock = 0; const S = STUFF[p.stuff], w = sink(S.rho, p.bit), days = 4000 / Math.abs(w) / 86400; s.read('a', `${S.name}, ${fmt(p.bit, 2)} mm`); s.read('b', `${S.rho} kg/m³; sea water: 1026`); s.read('c', w > 0 ? `Sinks. Down through 4 km of sea in about ${days < 1.5 ? `${fmt(days * 24)} hours` : days < 700 ? `${fmt(days)} days` : `${fmt(days / 365)} years`}` : p.slime ? 'Floats at first. Algae make it heavier until it sinks' : 'Floats, and drifts with the currents'); s.read('d', `On land ${fmt((share.land || 0) * 100)} %, sea floor ${fmt((share.floor || 0) * 100)} %`);
+      if ((clock += dt) < 0.2) return; clock = 0; const S = STUFF[p.stuff], w = sink(S.rho, p.bit), days = 4000 / Math.abs(w) / 86400; s.read('a', `${S.name}, ${fmt(p.bit, 2)} mm`); s.read('b', `${S.rho} kg/m³ (sea water 1026)`); s.read('c', w > 0 ? `Sinks. Down through 4 km of sea in about ${days < 1.5 ? `${fmt(days * 24)} hours` : days < 700 ? `${fmt(days)} days` : `${fmt(days / 365)} years`}` : p.slime ? 'Floats at first. Algae make it heavier until it sinks' : 'Floats, and drifts with the currents'); s.read('d', ['land', 'floor', 'air', 'top', 'mid'].filter((k) => share[k] > 0.005 || k === 'land' || k === 'floor').slice(0, 4).map((k) => `${{ land: 'land', floor: 'sea floor', air: 'blown away', top: 'on the surface', mid: 'in the water' }[k]} ${fmt((share[k] || 0) * 100)} %`).join(', ').replace(/^l/, 'L'));
     },
   };
 }

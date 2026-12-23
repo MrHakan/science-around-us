@@ -41,7 +41,7 @@ export default {
     inside: { label: 'Look into the bag', value: true, when: (p) => p.mode === 'bag' },
   },
   actions: { build: { label: 'Put together', primary: true }, tip: 'Tip the soda in', cover: 'Cover the candle', crash: 'Crash', again: 'Start again' },
-  readouts: { a: 'Recipe', b: 'Now', c: 'Runs out first', d: 'Result' },
+  readouts: { a: 'Recipe', b: { parts: 'You have', row: 'In each bottle', candle: 'Time', bag: 'Powder and gas' }, c: { parts: 'Runs out first', row: 'Runs out first', candle: 'Oxygen', bag: 'For the bag' }, d: { parts: 'You get', row: 'Result', candle: 'What happens', bag: 'What happens' } },
   notes: {
     trayA: { title: 'First ingredient', text: 'Each one needs a fixed number of parts from the next tray. Half a car does not count.' },
     trayB: { title: 'Second ingredient', text: 'Divide by the number in the recipe, and you know for how many products it is enough.' },
@@ -281,8 +281,8 @@ function candle(s) {
       bits.done();
       for (let i = 0; i < 28; i++) { const c = both[i % 2], a = c.out && T - c.out < 9 ? T / SPEED - c.out / SPEED - (i >> 1) * 0.13 : -1; if (a > 0 && a < 1.5 && c.g.visible) smoke.at(i, c.x + Math.sin(a * 5 + i) * 0.05, c.h + 0.2 + a * 0.7, c.z + Math.cos(a * 4) * 0.04, 0.5 + a); else smoke.hide(i); } smoke.done();
       if ((clock += dt) < 0.15) return; clock = 0;
-      s.read('a', 'Wax C₂₅H₅₂ + 38 O₂ → 25 CO₂ + 26 H₂O'); s.read('b', covered ? `${fmt(T, 0)} s under the glass (shown three times faster)` : 'Open air: 21 of 100 bits are oxygen');
-      s.read('c', !covered ? 'Nothing, the room is large' : ended ? `The oxygen, but ${fmt(mean * 100, 0)} of 100 are still there` : `Oxygen: ${fmt(mean * 100, 1)} of 100 left`); s.read('d', ended ? `Out after ${fmt(short.out || ended, 0)} s${p.tall ? `, the taller one after ${fmt(long.out, 0)} s` : ''}. Water up ${fmt(rise * 5, 1)} cm` : covered ? `Gas ${fmt(22 + warm, 0)} °C, warm gas bubbles out` : 'Burns for hours');
+      s.read('a', 'Wax C₂₅H₅₂ + 38 O₂ → 25 CO₂ + 26 H₂O'); s.read('b', covered ? `${fmt(T, 0)} s under the glass (shown three times faster)` : 'As long as you like, in open air');
+      s.read('c', !covered ? '21 of 100, and fresh air flows in' : ended ? `${fmt(mean * 100, 0)} of 100 are still there` : `${fmt(mean * 100, 1)} of 100 left`); s.read('d', ended ? `Out after ${fmt(short.out || ended, 0)} s${p.tall ? `, the taller one after ${fmt(long.out, 0)} s` : ''}. Water up ${fmt(rise * 5, 1)} cm` : covered ? `Gas ${fmt(22 + warm, 0)} °C, warm gas bubbles out` : 'Burns for hours');
     },
   };
 }
@@ -368,7 +368,7 @@ function airbag(s) {
       const load = Math.round((p.grams / 200) * 96); pillAt.forEach(([x, y, z, q], i) => { const k = i < load ? 1 - burnt : 0; if (k > 0.02) pills.turn(i, x, y, z, k ** 0.33, q); else pills.hide(i); }); pills.done();
       if ((clock += dt) < 0.1) return; clock = 0; time.set(`${fmt(Math.max(0, T) * 1000, 0)} thousandths of a second`);
       const m = total(), L = m * WARM; s.read('a', '2 NaN₃ → 2 Na + 3 N₂'); s.read('b', `${fmt(p.grams)} g = ${fmt(p.grams / AZIDE, 2)} mol powder → ${fmt(m, 2)} mol gas = ${fmt(L, 0)} L`);
-      s.read('c', L < 52 ? 'Gas: too little for a 60 litre bag' : L > 88 ? 'Nothing: the bag gets hard as a ball' : 'About right for a 60 litre bag'); s.read('d', T < 0 ? 'Driving at 50 km/h' : hit === 'wheel' ? 'The head hits the steering wheel' : T > 0.11 ? `The bag stops the head, at most ${fmt(peak, 0)} times gravity` : 'The car stops, the head flies on');
+      s.read('c', L < 52 ? 'Too little for 60 litres' : L > 88 ? 'Too much: it gets as hard as a ball' : 'About right for 60 litres'); s.read('d', T < 0 ? 'Driving at 50 km/h' : hit === 'wheel' ? 'The head hits the steering wheel' : T > 0.11 ? `The bag stops the head, at most ${fmt(peak, 0)} times gravity` : 'The car stops, the head flies on');
     },
   };
 }

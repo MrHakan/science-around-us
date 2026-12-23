@@ -103,7 +103,7 @@ export default {
     hydro: { label: 'Add hydrogen (straighten the chains)', value: false, when: (p) => p.mode === 'fat' },
   },
   actions: { join: { label: 'Join them', primary: true } },
-  readouts: { a: 'This is', b: 'Smell or contents', c: 'Measured', d: 'Also' },
+  readouts: { a: { kit: 'Molecule', wine: 'In the barrel', scent: 'Molecule', fat: 'Fat' }, b: { kit: 'Smell', wine: 'Sugar', scent: 'Smell', fat: 'Chains' }, c: { kit: 'Boils at', wine: 'Alcohol and acid', scent: 'Boils at', fat: 'Solid part' }, d: { kit: 'Found in', wine: 'Gas set free', scent: 'Recipe', fat: 'It is' } },
   notes: {
     tailAt: { title: 'The chain', text: 'Dark balls are carbon, white ones hydrogen. This part is the same in petrol, wine and butter.' },
     groupAt: { title: 'The group', text: 'A few other atoms at the end. They decide what the molecule is like: its smell, its taste, whether it mixes with water.' },
@@ -179,7 +179,7 @@ function kit(s) {
       let mid = 0; for (let i = 0; i < planOf(n, g).length; i++) if (Math.abs(A[i][1]) < Math.abs(A[mid][1]) || (Math.abs(A[i][1]) === Math.abs(A[mid][1]) && A[i][2] < A[mid][2])) mid = i; const [rx, ry] = own(mid); foot.position.x = rod.position.x = rx + dx; rod.scale.y = Y0 + ry - 0.36; rod.position.y = 0.36 + rod.scale.y / 2;
       mate.traverse((m) => { if (m.isMesh) { m.material = m.material.clone(); m.material.transparent = true; m.material.opacity = 0.5; m.castShadow = false; } });
       const c = FAMILY[g].boil[n - 1], sm8 = FAMILY[g].smell[n - 1]; goal = scale(c); tag.set(`boils at ${fmt(c)} °C`); jar.level(c < 20 ? 0.001 : 0.42); state.set(c < 20 ? 'a gas in your room' : 'a liquid in your room');
-      s.read('a', `${FAMILY[g].name[n - 1]} (${KIND[g].toLowerCase()})`); s.read('b', `Smell: ${sm8}`); s.read('c', `Boils at ${fmt(c)} °C`); s.read('d', `Found in ${FAMILY[g].where[n - 1]}`);
+      s.read('a', `${FAMILY[g].name[n - 1]} (${KIND[g].toLowerCase()})`); s.read('b', `${sm8[0].toUpperCase()}${sm8.slice(1)}`); s.read('c', `${fmt(c)} °C`); s.read('d', `${FAMILY[g].where[n - 1][0].toUpperCase()}${FAMILY[g].where[n - 1].slice(1)}`);
     },
     update(dt, t) {
       mark += (goal - mark) * Math.min(1, dt * 3); glass.set(mark * 0.985); const boil = FAMILY[p.group].boil[p.chain - 1], gasIn = boil < 20;
@@ -246,7 +246,7 @@ function barrel(s) {
       d.begin(); for (let k = 0; k < 3; k++) { const u = (turn + k / 3) % 1, come = seg(u, 0, 0.45), go = seg(u, 0.5, 1), a = 2.3 + k * 0.45; if (!live) { if (!acidic && E < 20) sugar(-0.9 + k * 0.9, 0.85, 0.1, 0.8); else if (acidic) sour(-0.8 + k * 0.8, 0.85, 0.1, 1.2); else drink(-0.8 + k * 0.8, 0.85, 0.1, 1.2); continue; } 
         if (!acidic) { const x = lerp(Math.cos(a) * 1.4, -0.25, come), y = lerp(Math.sin(a) * 1.4, 0.05, come); if (u < 0.46) sugar(x, y, 0.45, (0.35 + 0.65 * Math.min(1, u * 8)) * (1 - seg(u, 0.38, 0.46))); if (u > 0.5) { const q = Math.min(1, (u - 0.5) * 9) * (1 - seg(u, 0.92, 1)); for (const m of [0, 1]) { const b = -0.75 - m * 0.5 - k * 0.12; drink(Math.cos(b) * lerp(0.4, 1.3, go), Math.sin(b) * lerp(0.4, 1.25, go), 0.4, 1.25 * q); const e = 0.55 + m * 0.42 + k * 0.1; puff(Math.cos(e) * lerp(0.45, 1.35, go), Math.sin(e) * lerp(0.4, 1.35, go), 0.4, 1.1 * q); } } } else { const x = lerp(-1.25, -0.2, come), y = lerp(-0.95 + k * 0.2, 0, come); if (u < 0.46) { const q = Math.min(1, u * 8) * (1 - seg(u, 0.38, 0.46)); drink(x, y, 0.4, 1.3 * q); const ox = lerp(-0.7 + k * 0.4, -0.05, come), oy = lerp(1.35, 0.1, come); d.put(ox - 0.07, oy, 0.4, 0.09 * q, ATOM.O[0]); d.put(ox + 0.07, oy, 0.4, 0.09 * q, ATOM.O[0]); } if (u > 0.5) { const q = Math.min(1, (u - 0.5) * 9) * (1 - seg(u, 0.92, 1)); sour(lerp(0.2, 1.2, go), lerp(0, -0.7 + k * 0.15, go), 0.4, 1.3 * q); const wx = lerp(0.1, 0.85, go), wy = lerp(0, 0.95, go); d.put(wx, wy, 0.4, 0.09 * q, ATOM.O[0]); d.put(wx + 0.09, wy - 0.05, 0.4, 0.055 * q, ATOM.H[0]); d.put(wx - 0.09, wy - 0.05, 0.4, 0.055 * q, ATOM.H[0]); } } } d.end();
       if ((clock += dt) < 0.12) return; clock = 0; what.set(acidic ? 'acetic acid bacteria' : 'yeast');
-      s.read('a', stage === 2 ? 'Vinegar' : stage === 1 ? 'Wine' : E > 25 ? 'Juice, half fermented' : 'Grape juice'); s.read('b', `${fmt(S, 0)} g of sugar in a litre`); s.read('c', `${fmt(E / VOL, 1)} % alcohol, ${fmt(A / 10, 1)} % acid`); s.read('d', p.warm > 40 ? 'Too hot: the yeast has died' : `One litre has set free ${fmt(((GLASS.sugar - S) * 0.47 * 24.4) / 46, 0)} litres of carbon dioxide`);
+      s.read('a', stage === 2 ? (E > 45 ? 'Wine that is turning sour' : 'Vinegar') : stage === 1 ? 'Wine' : E > 25 ? 'Juice, half fermented' : 'Grape juice'); s.read('b', `${fmt(S, 0)} g in a litre`); s.read('c', `${fmt(E / VOL, 1)} % alcohol, ${fmt(A / 10, 1)} % acid`); s.read('d', p.warm > 40 ? 'Too hot: the yeast has died' : `${fmt(((GLASS.sugar - S) * 0.47 * 24.4) / 46, 0)} litres of carbon dioxide from a litre`);
     },
     chart(ctx, w, h, c) {
       const { mx, my } = plot(ctx, { x: 58, y: 12, w: w - 82, h: h - 38, xmin: 0, xmax: DAYS, ymin: 0, ymax: 200, grid: 4, c, xlabel: `${DAYS} days`, series: [[1, '#8d5aa8'], [2, c.physics], [3, c.hot]].map(([k, color]) => ({ data: line.map((q) => [q[0], q[k]]), color, width: 2.5 })) });
@@ -286,7 +286,7 @@ function scents(s) {
       const tailA = p.acid === 'acetic' ? 'C' : 'CCC', tailB = { methyl: 'C', ethyl: 'CC', isoamyl: 'CCYC', octyl: 'CCCCCCCC' }[p.alcohol]; acid.show(build(`${tailA}KO`), K); alc.show(build(`O${tailB}`), K); spec = build(`${tailA}KO${tailB}`); ester.show(spec, K);
       // Where the pieces stand in the finished ester.
       const x = (i) => spec.atoms[i][1] * K, nA = tailA.length; join = [x(nA + 1), Y0 + spec.atoms[nA + 1][2] * K, 0.45]; off = [(x(0) + x(nA + 1)) / 2, (x(nA + 1) + x(nA + 1 + tailB.length)) / 2, -(nA + 2) * 1.27 * K / 2, (tailB.length + 1) * 1.27 * K / 2]; names[2].set(now()[0]); u = 1;
-      s.read('a', `${now()[0]} (ester)`); s.read('b', `Smells of ${now()[1]}`); s.read('c', `Boils at ${now()[2]} °C`); s.read('d', 'Alcohol + acid → ester + water');
+      s.read('a', `${now()[0]} (ester)`); s.read('b', `${now()[1][0].toUpperCase()}${now()[1].slice(1)}`); s.read('c', `${now()[2]} °C`); s.read('d', 'Alcohol + acid → ester + water');
     },
     join() { u = 0; },
     update(dt, t) {
@@ -347,7 +347,7 @@ function fats(s) {
       const soft = 1 - share; if (p.fat === 'butter') { const k = p.hydro ? 0 : clamp((soft - 0.8) / 0.2, 0, 1), left = 1 - sm(k); block.scale.set(1 + 0.14 * k, Math.max(0.02, left), 1 + 0.2 * k); block.position.y = 0.36 * left; block.visible = left > 0.03; slab.visible = left > 0.35; pool.visible = k > 0.08; pool.scale.set(1.25 * sm(k * 1.4), 1, 0.82 * sm(k * 1.4)); pool.material.color.lerpColors(cold, melted, k); }
       if (p.fat === 'olive') { for (const v of [oil, bowl]) { v.liquid.material.color.lerpColors(oilClear, oilHard, clamp(share * 1.6, 0, 1)); v.liquid.material.opacity = lerp(0.62, 0.97, clamp(share * 2.5, 0, 1)); } } if (p.fat === 'coconut') { jar.liquid.material.color.lerpColors(clear, waxy, clamp(share * 2, 0, 1)); jar.liquid.material.opacity = lerp(0.45, 0.98, clamp(share * 2, 0, 1)); }
       mercury.set(clamp((p.temp + 20) / 80, 0.01, 1)); if ((clock += dt) < 0.12) return; clock = 0; deg.set(`${fmt(p.temp)} °C`);
-      const v = solid * 100; s.read('a', p.hydro ? `${FATS[p.fat].name}, hydrogen added` : FATS[p.fat].name); s.read('b', p.hydro ? 'All chains straight' : `${fmt(FATS[p.fat].bent * 100)} of 100 chains are bent`); s.read('c', `${fmt(v)} % solid at ${fmt(p.temp)} °C`); s.read('d', v > 60 ? 'Hard' : v > 35 ? 'Firm, hard to spread' : v > 12 ? 'Soft, easy to spread' : v > 1 ? (mostly ? 'Runny and cloudy' : 'Nearly melted') : 'A clear liquid');
+      const v = solid * 100; s.read('a', p.hydro ? `${FATS[p.fat].name}, hydrogen added` : FATS[p.fat].name); s.read('b', p.hydro ? 'All straight' : `${fmt(FATS[p.fat].bent * 100)} of 100 are bent`); s.read('c', `${fmt(v)} % at ${fmt(p.temp)} °C`); s.read('d', v > 60 ? 'Hard' : v > 35 ? 'Firm, hard to spread' : v > 12 ? 'Soft, easy to spread' : v > 1 ? (mostly ? 'Runny and cloudy' : 'Nearly melted') : 'A clear liquid');
     },
     chart(ctx, w, h, c) {
       const tone = { butter: c.warn, coconut: c.muted, olive: c.good }, { mx, my } = plot(ctx, { x: 58, y: 12, w: w - 82, h: h - 38, xmin: -20, xmax: 60, ymin: 0, ymax: 100, grid: 4, c, series: [...Object.entries(FATS).map(([k, f]) => ({ data: f.solid, color: tone[k], width: k === p.fat && !p.hydro ? 3.2 : 1.5 })), ...(p.hydro ? [{ data: HARD, color: c.accent, width: 3.2 }] : []), { data: [[p.temp, 0], [p.temp, 100]], color: c.ink, width: 1.2, dash: [3, 4] }] });

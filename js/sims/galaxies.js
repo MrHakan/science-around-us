@@ -32,7 +32,7 @@ export default {
     colour: { label: 'Colour by', value: 'star', options: [{ value: 'star', label: 'Star light' }, { value: 'shift', label: 'Doppler shift' }], when: (p) => p.mode === 'one' },
   },
   actions: { restart: 'Start again', sun: 'Find the Sun' },
-  readouts: { a: 'Time', b: 'Speed at the Sun’s distance', c: 'Speed near the rim', d: 'Distance between the two' },
+  readouts: { a: 'Time', b: { one: 'Speed at the Sun’s distance', two: 'They' }, c: { one: 'Speed near the rim', two: 'Stars that crash' }, d: { one: 'One lap of the Sun', two: 'Distance' } },
   notes: {
     centre: { title: 'The centre', text: 'Old, reddish stars crowd here, around a black hole of about four million Suns.' },
     rim: { title: 'The rim', text: 'Stars out here should crawl if only the visible matter pulled on them. They do not.' },
@@ -150,8 +150,8 @@ export default {
         vMeasured += (speed(3.9, p.dark) - vMeasured) * Math.min(1, dt * 2);
         if ((clock += dt) < 0.2) return; clock = 0;
         s.read('a', `${fmt(t * 16.6, 0)} million years`); // Without the halo the stars keep the speed they had: say how much the visible matter alone could hold.
-        const pace = (r) => (p.mode !== 'one' ? '—' : `${fmt(speed(r, true) * 210, 0)} km/s${p.dark ? '' : `, but only ${fmt(speed(r, false) * 210, 0)} can be held`}`);
-        s.read('b', pace(2.3)); s.read('c', pace(3.9)); s.read('d', p.mode === 'two' ? `${fmt(a.distanceTo(b) * 11.7, 0)} thousand light years` : '—');
+        const pace = (r) => (`${fmt(speed(r, true) * 210, 0)} km/s${p.dark ? '' : `, but only ${fmt(speed(r, false) * 210, 0)} can be held`}`);
+        if (p.mode === 'two') { const far = a.distanceTo(b) * 11.7, v = va.clone().sub(vb).dot(a.clone().sub(b)) / Math.max(0.1, a.distanceTo(b)) * 210, one = far < 2; s.read('b', one ? 'Have become one galaxy' : `${v < 0 ? 'Come closer' : 'Move apart'} at ${fmt(Math.abs(v), 0)} km/s`); s.read('c', 'Practically none'); s.read('d', one ? 'Merged' : `${fmt(far, 0)} thousand light years`); } else { s.read('b', pace(2.3)); s.read('c', pace(3.9)); s.read('d', p.dark ? 'About 230 million years' : 'None: its path leads outwards'); }
       },
       chart(ctx, w, h, c) {
         const X = (r) => 46 + (r / 5) * (w - 66), Y = (v) => h - 26 - (v / 1.35) * (h - 44);

@@ -82,7 +82,7 @@ export default {
       'Both of them do',
     ],
     answer: 0,
-    check: 'Choose “Falling in” and press “Let go”, once for each mass. Read “Pull or sharpness”.',
+    check: 'Choose “Falling in” and press “Let go”, once for each mass. Read “Feet against head”.',
     explain: 'What counts is the difference in pull between your feet and your head. The giant’s edge is so far from its centre that your own length hardly matters. The small hole tears you apart more than a thousand kilometres before its edge.',
   },
   quiz: [

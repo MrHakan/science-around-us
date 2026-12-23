@@ -44,9 +44,11 @@ export function colors(field, el = document.documentElement) {
   };
 }
 
-/** Formats a number with a fixed number of digits and a thin space before the unit. */
+/** Formats a number for reading: fixed digits, a comma in 10,000 and more, a real minus sign, a thin space before the unit. */
 export function fmt(value, digits = 0, unit = '') {
-  const text = Number.isFinite(value) ? value.toFixed(digits) : '—';
+  let text = Number.isFinite(value) ? value.toFixed(digits) : '—';
+  if (Math.abs(value) >= 1e4 && Math.abs(value) < 1e21) text = text.replace(/^-?\d+/, (n) => n.replace(/\B(?=(\d{3})+$)/g, ','));
+  text = text.replace(/^-(?=[0.]+$)/, '').replace('-', '−');
   return unit ? `${text}\u2009${unit}` : text;
 }
 

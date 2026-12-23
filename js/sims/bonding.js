@@ -45,7 +45,7 @@ export default {
     mark: { label: 'Mark one atom’s neighbours', value: false, when: (p) => p.mode === 'carbon' },
   },
   actions: { burn: { label: 'Burn sodium in chlorine', primary: true }, crystal: 'Finished salt crystal', again: 'Start again' },
-  readouts: { a: 'Bond', b: 'Measured', c: 'Electrons', d: 'Energy' },
+  readouts: { a: { pair: 'Bond', metal: 'Bond', salt: 'Now', carbon: 'Bonds' }, b: { pair: 'Distance', metal: 'Layers', salt: 'Ions', carbon: 'Under the push' }, c: 'Electrons', d: { pair: 'Energy', metal: 'Energy', salt: 'Heat', carbon: 'Push' } },
   notes: {
     cloud: { title: 'The shared pair', text: 'Each dot is a place where the two shared electrons may be found. The denser the dots, the more often they are there.' },
     valley: { title: 'The energy valley', text: 'The ball shows the energy at this distance. It takes work to push it up and out of the valley.' },
@@ -144,7 +144,7 @@ function metal(s) {
       now += (p.slide - now) * Math.min(1, dt * 4); let i = 0; for (let k = 0; k < NY; k++) for (let a = 0; a < NX; a++) for (let b = 0; b < NZ; b++, i++) ions.at(i, (a - 3) * d + X(k) + Math.sin(t * 9 + i * 1.7) * 0.012, 0.75 + k * (H + lift()) + Math.cos(t * 8 + i) * 0.012, (b - 1.5) * d + (k % 2) * d / 2); ions.done();
       E.forEach((e, j) => { for (let c = 0; c < 3; c++) { if (rand() < dt * 2.2) e.v[c] = rand.gauss() * (c ? 0.8 : 0.5); e.at[c] += e.v[c] * dt * 1.2; const lo = c === 1 ? 0 : -1; if (e.at[c] < lo) { e.at[c] = lo; e.v[c] = Math.abs(e.v[c]); } else if (e.at[c] > 1) { e.at[c] = 1; e.v[c] = -Math.abs(e.v[c]); } } const k = e.at[1] * 3; el.at(j, e.at[0] * 2.5 + X(k), 0.6 + e.at[1] * (3 * H + 0.35), e.at[2] * 1.5 + 0.1); }); el.done();
       push.set([-3.3 + X(3), 0.75 + 3 * H, 0], [-2.35 + X(3) - 0.1, 0.75 + 3 * H, 0]); push.visible = p.slide > 0.02;
-      if ((clock += dt) < 0.1) return; clock = 0; s.read('a', 'Metallic: held by shared electrons'); s.read('b', p.slide > 0.05 ? 'Each layer has moved on, still attached' : 'Layers at rest'); s.read('c', 'About one free electron per copper atom'); s.read('d', 'Sliding costs little, tearing apart a lot');
+      if ((clock += dt) < 0.1) return; clock = 0; s.read('a', 'Metallic: held by shared electrons'); s.read('b', p.slide > 0.05 ? 'Each has moved on, still attached' : 'At rest'); s.read('c', 'About one free electron per copper atom'); s.read('d', 'Sliding costs little, tearing apart a lot');
     },
   };
 }
@@ -189,7 +189,7 @@ function salt(s) {
       } atoms.done(); dots.done();
       fire.visible = hot > 0.02; fire.flicker(t, hot * 1.1); glow.visible = fire.visible; glow.material.opacity = 0.5 * hot; lump.scale.setScalar(Math.max(0.05, 1 - w * 0.95)); lump.visible = w < 0.98; gas.material.opacity = 0.5 * (1 - w) + 0.02; heap.scale.y = 0.02 + w * 0.26; heap.position.y = -0.38 + heap.scale.y / 2; heap.visible = w > 0.08;
       F.forEach((g, i) => { const k = (t * g.v + g.ph) % 1, on = hot > 0.05 && i < NF * Math.min(1, T); if (!on) { fume.hide(i); return; } const up = k < 0.25 ? k / 0.25 : 1; fume.at(i, JX + Math.cos(g.a + k * 2) * g.r * 0.95 * up, k < 0.25 ? 1.6 + up * 0.75 : 2.35 - ((k - 0.25) / 0.75) * 2.6, Math.sin(g.a + k * 2) * g.r * 0.95 * up); }); fume.done();
-      if ((clock += dt) < 0.1) return; clock = 0; const n = Math.round(given); s.read('a', T < 0 ? 'Metal and gas, not yet touching' : n < 32 ? 'Burning' : 'Ionic: opposite charges attract'); s.read('b', `${n * 2} of 64 atoms have become ions`); s.read('c', `${n} of 32 handed over`); s.read('d', n ? `${fmt((n / 32) * 7, 1)} kJ of heat per gram of salt` : 'No heat yet');
+      if ((clock += dt) < 0.1) return; clock = 0; const n = Math.round(given); s.read('a', T < 0 ? 'Metal and gas, not yet touching' : n < 32 ? 'Burning' : 'Ionic: opposite charges attract'); s.read('b', `${n * 2} of 64 atoms`); s.read('c', `${n} of 32 handed over`); s.read('d', n ? `${fmt((n / 32) * 7, 1)} kJ per gram of salt` : 'None yet');
     },
   };
 }
@@ -232,7 +232,7 @@ function carbon(s) {
       const L = 0.35 + p.push * 0.05; arrows[0].set([CD[0] - 1.7 - L, CD[1] + 1.3, 0], [CD[0] - 1.6, CD[1] + 1.3, 0]); arrows[1].set([CG[0] - 1.75 - L + off * 3, CG[1] + 1.8, 0], [CG[0] - 1.65 + off * 3, CG[1] + 1.8, 0]); arrows.forEach((a) => { a.visible = p.push > 0; });
       turn = (turn + dt / 9) % 1; const k = Math.min(1, turn / 0.8), away = smooth((turn - 0.85) / 0.1) * 0.5; tipAt = [-3.8 + k * 2.6, -0.37, 2.3]; tool.position.set(tipAt[0], tipAt[1] + 0.07 + away, tipAt[2]); cut.set([[-3.8, -0.375, 2.3], [Math.max(-3.79, tipAt[0]), -0.375, 2.3]]);
       const pts = []; for (let i = 0; i <= 88 * k; i++) pts.push(path(i / 88)); pts.push(path(k)); penAt = path(k); pen.position.set(penAt[0], penAt[1] + away, penAt[2]); line.set(pts); FL.forEach((f, i) => { const m = (i + 0.5) / 40; if (m > k) { flakes.hide(i); return; } const q = path(m); flakes.turn(i, q[0] + f[0], q[1] + 0.02, q[2] + f[1], 1, quat.setFromAxisAngle(Y, f[2])); }); flakes.done();
-      if ((clock += dt) < 0.1) return; clock = 0; s.read('a', 'Shared pairs of electrons in both'); s.read('b', `Diamond bends by ${fmt(strain * 100, 1)} %; graphite ${off > 0.02 ? 'layers slide' : 'holds'}`); s.read('c', 'Shared with 4 neighbours in diamond, 3 in graphite'); s.read('d', `Push: ${fmt(p.push, 1)} GPa. Graphite slips above ${fmt(SLIP, 2)}`);
+      if ((clock += dt) < 0.1) return; clock = 0; s.read('a', 'Shared pairs of electrons in both'); s.read('b', `Diamond bends by ${fmt(strain * 100, 1)} %; graphite ${off > 0.02 ? 'has slipped' : 'holds'}`); s.read('c', 'Shared with 4 neighbours in diamond, 3 in graphite'); s.read('d', `${fmt(p.push, 1)} GPa. Graphite slips above ${fmt(SLIP, 2)}`);
     },
   };
 }

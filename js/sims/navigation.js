@@ -5,6 +5,7 @@ import { fmt, clamp } from '../kit.js';
 import { globe, latLon, ship, plane, satellite, sun } from '../sim/props.js';
 
 const RAD = Math.PI / 180, KM = 6371, C = 299.792; // light: km per millisecond
+const km = (v) => `${Math.round(v).toLocaleString('en-US')} km`;
 const ROUTES = {
   nyc: { a: [41.3, 28.8, 'Istanbul'], b: [40.6, -73.8, 'New York'] }, lax: { a: [51.5, -0.5, 'London'], b: [33.9, -118.4, 'Los Angeles'] },
   tyo: { a: [51.5, -0.5, 'London'], b: [35.8, 140.4, 'Tokyo'] }, syd: { a: [-26.1, 28.2, 'Johannesburg'], b: [-33.9, 151.2, 'Sydney'] },
@@ -38,7 +39,7 @@ export default {
     flat: { label: 'Unroll the globe into a map', min: 0, max: 1, step: 0.01, value: 0, format: (v) => `${Math.round(v * 100)} %`, when: (p) => p.mode === 'route' },
   },
   actions: { race: 'Fly both routes', istanbul: 'Sail to Istanbul', reset: 'Reset' },
-  readouts: { a: 'Place', b: 'Pole Star or satellites', c: 'Sun time or clock', d: 'Distance' },
+  readouts: { a: { grid: 'Place', gps: 'Place', route: 'Flight' }, b: { grid: 'Pole Star', gps: 'Satellites', route: 'The short way' }, c: { grid: 'Sun time', gps: 'Your clock', route: 'In the air' }, d: { grid: 'To Istanbul', gps: 'Distance', route: 'Straight on the map' } },
   notes: {
     pole: { title: 'Toward the Pole Star', text: 'The star is so far away that this direction is the same from everywhere on Earth. Only your horizon tilts.' },
     zero: { title: 'Greenwich', text: 'East and west are counted from this line through London. A conference chose it in 1884.' },
@@ -126,7 +127,7 @@ export default {
       world.updateMatrixWorld(); const dir = W(latLon(0, noon, 1)); lamp.position.copy(dir).multiplyScalar(4.3); beam.set(dir.clone().multiplyScalar(3.85), dir.clone().multiplyScalar(2.4)); s.key.position.copy(dir).multiplyScalar(10); shiner.position.copy(s.key.position);
       latTag.set(deg(p.lat, 'N', 'S')); lonTag.set(deg(p.lon, 'E', 'W'));
       const local = (p.clock + p.lon / 15 + 24) % 24;
-      s.read('a', `${deg(p.lat, 'north', 'south')}, ${deg(p.lon, 'east', 'west')}`); s.read('b', p.lat > 0 ? `Pole Star ${fmt(p.lat, 0)}° high` : 'Pole Star below the horizon'); s.read('c', `${hhmm(local)} by the Sun at the ship`); s.read('d', `${fmt(latLon(p.lat, p.lon).angleTo(latLon(41, 29)) * KM, 0)} km to Istanbul`);
+      s.read('a', `${deg(p.lat, 'north', 'south')}, ${deg(p.lon, 'east', 'west')}`); s.read('b', p.lat > 0 ? `${fmt(p.lat, 0)}° high` : 'Below the horizon'); s.read('c', `${hhmm(local)} at the ship`); s.read('d', km(latLon(p.lat, p.lon).angleTo(latLon(41, 29)) * KM));
     };
     const show = () => {
       const m = p.mode; world.visible = m !== 'route'; map.visible = m === 'route'; grid.visible = lamp.visible = beam.visible = m === 'grid'; sky.visible = m === 'gps';
@@ -147,7 +148,7 @@ export default {
           // Both planes fly at 900 km/h; the one with the longer way comes later.
           trip = trip > way.km[1] + 2600 ? 0 : trip + dt * 1150; [way.great, way.rhumb].forEach((f, i) => steer(jets[i], f, trip / way.km[i]));
           if ((clock += dt) < 0.1) return; clock = 0; const [g, r] = way.km;
-          s.read('a', `${ROUTES[p.route].a[2]} to ${ROUTES[p.route].b[2]}`); s.read('b', '—'); s.read('c', `${fmt(Math.min(trip, r) / 900, 1)} hours in the air`); s.read('d', `${fmt(g, 0)} km the short way, ${fmt(r, 0)} km along the straight line`); return;
+          s.read('a', `${ROUTES[p.route].a[2]} to ${ROUTES[p.route].b[2]}`); s.read('b', km(g)); s.read('c', `${fmt(Math.min(trip, r) / 900, 1)} hours`); s.read('d', km(r)); return;
         }
         if (p.mode !== 'gps') return;
         orbit += dt * 0.035; fly(); const n = latLon(p.lat, p.lon); foot.copy(n).multiplyScalar(RE);
@@ -166,7 +167,7 @@ export default {
         ring.done(); pulses.done();
         if ((clock += dt) < 0.15) return; clock = 0; const off = p.sats < 4 && Math.abs(p.err) > 0.05;
         s.read('a', p.sats < 2 ? 'Anywhere on one ring' : off ? (p.sats > 2 ? 'The rings no longer meet' : 'Wrong place') : p.sats < 3 ? 'One of two crossings' : 'One place: here'); s.read('b', `${p.sats} heard`);
-        s.read('c', p.sats > 3 ? 'Clock error found and removed' : `Clock off by ${fmt(p.err, 1)} ms`); s.read('d', off ? `Each distance is wrong by ${fmt(Math.abs(p.err) * C, 0)} km` : `${fmt((satPos[heard[0]].distanceTo(foot) / RE) * KM, 0)} km to the first one`);
+        s.read('c', p.sats > 3 ? 'Error found and removed' : Math.abs(p.err) < 0.05 ? 'Exactly right' : `Wrong by ${fmt(p.err, 1)} ms`); s.read('d', off ? `Each is wrong by ${km(Math.abs(p.err) * C)}` : `${km((satPos[heard[0]].distanceTo(foot) / RE) * KM)} to the first one`);
       },
     };
   },

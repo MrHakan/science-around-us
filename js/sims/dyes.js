@@ -83,7 +83,7 @@ export default {
     shirt: { label: 'T-shirt', value: 'white', options: [{ value: 'white', label: 'White' }, { value: 'blue', label: 'Dyed blue' }], when: (p) => p.mode === 'stain' },
   },
   actions: { white: 'White carrot', dip: 'Dip the yarn', rub: 'Wear them', pour: 'Bleach it', rinse: 'Rinse', fresh: 'Fresh stain' },
-  readouts: { a: 'Molecule', b: 'Swallows most at', c: 'Colour left over', d: 'Now' },
+  readouts: { a: 'Molecule', b: 'Swallows most at', c: { chain: 'Colour left over', vat: 'The yarn is', jeans: 'The knee is', stain: 'The stain is' }, d: 'Now' },
   chart: { height: 142, label: 'How strongly each wavelength is swallowed, the light that is left over, and its colour' },
   notes: {
     moleculeAt: { title: 'One molecule', text: 'Dark balls are carbon, white ones hydrogen. Real length: about three millionths of a millimetre.' },
@@ -426,7 +426,7 @@ function jeansScene(s) {
       if (rubbing) { const w = Math.min(100, p.wear + dt * 14); s.set('wear', w); if (w >= 100) rubbing = 0; } if (worn !== p.wear || dyed !== p.coats) { if (worn >= 0 && p.wear > worn) busy = 1; paint(); } busy = Math.max(0, busy - dt * 0.8);
       xs += dt * (0.5 + 5 * busy); const x = 0.15 + 0.62 * Math.sin(xs), h = YR * (1 - 0.3 * (p.wear / 100)) + 0.24; pumice.position.set(x, h, 0); pumice.rotation.z = 0.05 * Math.cos(xs); 
       fluff.forEach((o, i) => { o.u += dt * 0.8; if (o.u > 1) { o.u -= 1; o.on = busy > 0.15 && p.wear < 100 || rubbing; const q = wv(x + rand.range(-0.4, 0.4), YR * 0.75, rand.range(0.2, 0.55)); o.x = q[0]; o.y = q[1]; o.z = q[2]; } if (!o.on) { lint.hide(i); return; } lint.at(i, o.x + 0.15 * Math.sin(i + o.u * 4), Math.max(0.16, o.y - 1.6 * o.u * o.u), o.z + 0.35 * o.u, 1); }); lint.done(); pants.rotation.y = 0.05 * Math.sin(t * 0.7); pants.rotation.x = 0.0;
-      if ((tickAt += dt) > 0.15) { tickAt = 0; s.read('a', 'Indigo'); s.read('b', '660 nm (red)'); s.read('c', `Knee: ${named(face)}`); s.read('d', `${fmt(100 * (1 - Math.exp((-p.wear / 100) * 2.73)))} % of the dye at the knee is gone`); }
+      if ((tickAt += dt) > 0.15) { tickAt = 0; s.read('a', 'Indigo'); s.read('b', '660 nm (red)'); s.read('c', named(face)); s.read('d', `${fmt(100 * (1 - Math.exp((-p.wear / 100) * 2.73)))} % of the dye at the knee is gone`); }
     },
     chart(ctx, w, h, c) { const k = load(p.coats) * Math.exp((-p.wear / 100) * 2.73) ** 1.4; spectrum(ctx, w, h, c, { take: (l) => 1 - back(k * indigo(l)), ghost: (l) => 1 - back(load(p.coats) * indigo(l)), left: (l) => back(COTTON(l) + k * indigo(l)), colour: face, marks: [[660, 'indigo', true]], text: 'the knee' }); },
   };
@@ -489,7 +489,7 @@ function stainScene(s) {
       });
       for (let i = 0; i < 9; i++) { const a = i * 2.4 + t * 0.13 * (i % 2 ? 1 : -1), d = 0.6 + 0.9 * ((i * 0.37) % 1), X = Math.cos(a) * d + 0.1 * Math.sin(t * 1.7 + i), Y = Math.sin(a) * d + 0.1 * Math.cos(t * 1.4 + i), v = show && flush < 0.3 ? seg(R - Math.hypot(X, Y), 0.08, 0.25) : 0, q = t * 1.5 + i, c = Math.cos(q) * 0.066, n = Math.sin(q) * 0.066; if (p.cleaner === 'chlorine') { chl.at(cl++, X + c, Y + n, 0.55, v || 0.0001); caps.at(e, X - c, Y - n, 0.55, v || 0.0001).tint(e++, redT); } else { caps.at(e, X + c, Y + n, 0.55, v || 0.0001).tint(e++, redT); caps.at(e, X - c, Y - n, 0.55, v || 0.0001).tint(e++, redT); } }
       bead.done(); rods.done(); caps.show(e); caps.done(); chl.show(cl); chl.done(); tone.setRGB(...(s.c.dark ? [0.2, 0.27, 0.3] : [0.74, 0.83, 0.87])); glass.back.material.color.copy(tone);
-      if ((tickAt += dt) > 0.12) { tickAt = 0; const k = whole(p.cleaner, p.minutes); s.read('a', k > 0.5 ? 'Lycopene, whole' : 'Lycopene, mostly cut'); s.read('b', k > 0.5 ? '470 nm (blue)' : 'ultraviolet'); s.read('c', `Stain: ${named(rgb)}`); s.read('d', `${fmt(100 * k)} % whole · ${flush > 0.95 ? 'pieces rinsed out' : `${fmt(100 * (1 - k))} % cut, still in the cloth`}`); }
+      if ((tickAt += dt) > 0.12) { tickAt = 0; const k = whole(p.cleaner, p.minutes); s.read('a', k > 0.5 ? 'Lycopene, whole' : 'Lycopene, mostly cut'); s.read('b', k > 0.5 ? '470 nm (blue)' : 'ultraviolet'); s.read('c', named(rgb)); s.read('d', `${fmt(100 * k)} % whole · ${flush > 0.95 ? 'pieces rinsed out' : `${fmt(100 * (1 - k))} % cut, still in the cloth`}`); }
     },
     chart(ctx, w, h, c) { const k = whole(p.cleaner, p.minutes), cl = p.shirt === 'blue' ? load(3) * (p.cleaner === 'chlorine' ? 0.5 ** (p.minutes / 1.8) : 1) : 0; spectrum(ctx, w, h, c, { take: (l) => k * RED(l) + (1 - k) * (1 - flush) * 0.55 * PIECE(l), ghost: RED, left: (l) => stainLight(cl, 0.85 * (k + (1 - k) * (1 - flush)), k / Math.max(1e-6, k + (1 - k) * (1 - flush)), l), colour: rgb, marks: [[470, 'whole', k > 0.5], [345, 'pieces', k <= 0.5]] }); },
   };

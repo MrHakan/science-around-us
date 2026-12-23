@@ -51,7 +51,7 @@ export default {
     boost: { label: 'Faster than the Earth by', min: 0, max: 6, step: 0.005, value: 2.94, unit: 'km/s', digits: 2, when: (p) => p.mode === 'mars' },
   },
   actions: { launch: { label: 'Launch', primary: true }, circle: 'Speed for a circle', january: 'Go to January', july: 'Go to July', window: 'Find a good day for Mars', reset: 'Reset' },
-  readouts: { a: 'Speed', b: 'Distance', c: 'Time', d: 'What happens' },
+  readouts: { a: 'Speed', b: { launch: 'Height', year: 'From the Sun', mars: 'To Mars' }, c: 'Time', d: { launch: 'The Earth pulls', year: 'Counted', mars: 'What happens' } },
   notes: {
     craft: { title: 'Always falling', text: 'The only force on it is the pull of the Earth. Its engine is off. Drawn about 100,000 times too big.' },
     fall: { title: 'One fall', text: 'White: where it would go without the pull. Red: how far it has fallen towards the Earth by the next point.' },
@@ -184,9 +184,9 @@ function launch(s) {
     },
     tell() {
       const r = Math.hypot(...q), h = r - RE, g = (GM / (r * r)) * 1000;
-      s.read('a', state === 'hit' ? '0 km/s' : `${fmt(Math.hypot(...v), 2)} km/s`); s.read('b', `${big(Math.max(0, h))} km above the ground`);
+      s.read('a', state === 'hit' ? '0 km/s' : `${fmt(Math.hypot(...v), 2)} km/s`); s.read('b', `${big(Math.max(0, h))} km`);
       s.read('c', crash ? `${fmt((state === 'hit' ? t : line.at(-1)[0]) / 60, 0)} min from start to crash` : period ? `One round in ${period < 36000 ? `${fmt(period / 60, 0)} min` : period < 172800 ? `${fmt(period / 3600, 1)} hours` : period < 8.64e6 ? `${fmt(period / 86400, 0)} days` : 'more than 100 days'}` : 'It never comes back');
-      s.read('d', `The Earth pulls with ${fmt(g, 1)} m/s², ${fmt((g / 9.82) * 100, 0)} % of the pull on the ground`);
+      s.read('d', `With ${fmt((g / 9.82) * 100, 0)} % of the pull on the ground (${fmt(g, 1)} m/s²)`);
     },
     chart(ctx, w, h, c) {
       const { L, R, T, B } = frame(ctx, w, h, c), tm = line.at(-1)[0], top = Math.max(600, ...line.map((x) => x[1])) * 1.12, X = (a) => L + (a / tm) * (R - L), Y = (b) => B - (clamp(b, 0, top) / top) * (B - T);
@@ -238,7 +238,7 @@ function year(s) {
     root, shape, show: draw, jump(d) { m = d / YEAR; draw(); }, go() { m = -34 / YEAR; draw(); },
     update(dt) { m += (dt * 22) / YEAR; earth.rotation.y += dt * 2.2; draw(); }, // 22 days a second; the turning of the Earth is slowed down
     tell() {
-      const H = halves(); s.read('a', `${fmt(speed(m), 1)} km/s`); s.read('b', `${fmt(distance(m) * AU, 1)} million km from the Sun`); s.read('c', day(m));
+      const H = halves(); s.read('a', `${fmt(speed(m), 1)} km/s`); s.read('b', `${fmt(distance(m) * AU, 1)} million km`); s.read('c', day(m));
       s.read('d', p.areas === 'half' ? `Winter half ${fmt(H.winter, 0)} days, summer half ${fmt(YEAR - H.winter, 0)} days` : `Both slices: ${fmt((30 / YEAR) * 100, 1)} % of the whole area`);
     },
     chart(ctx, w2, h, c) {
@@ -287,7 +287,7 @@ function mars(s) {
   s.anchor('probe', on(() => probe.position)); s.anchor('target', on(() => ghost.visible && ghost.position)); s.anchor('marsNow', on(() => red.position)); s.anchor('angle', on(() => wedge.visible && mid));
   s.label('Earth', on(() => earth.position), { side: 'bottom', plain: true }); s.label('Mars', on(() => red.position), { side: 'top', plain: true }); s.label('Mars on arrival day', on(() => ghost.visible && red.position.distanceTo(ghost.position) > 0.5 && ghost.position), { side: 'top', tone: 'warn' });
   function tell() {
-    const km = gap * AU; s.read('a', `${fmt(Math.hypot(...v) * KMS, 1)} km/s around the Sun`); s.read('b', state === 'home' ? 'At Mars' : `${fmt(km, 0)} million km to Mars`); s.read('c', `${date(d0 + t)}${t ? `, day ${fmt(t, 0)}` : ''}`);
+    const km = gap * AU; s.read('a', `${fmt(Math.hypot(...v) * KMS, 1)} km/s around the Sun`); s.read('b', state === 'home' ? 'Arrived' : `${fmt(km, 0)} million km`); s.read('c', `${date(d0 + t)}${t ? `, day ${fmt(t, 0)}` : ''}`);
     s.read('d', state === 'wait' ? `Mars is ${fmt(ahead(d0), 0)}° ahead of the Earth` : state === 'home' ? `Arrived after ${fmt(arrive, 0)} days` : t > arrive + 3 ? `Missed Mars by ${fmt(miss * AU, 0)} million km` : 'On the way, engine off');
   }
   return {

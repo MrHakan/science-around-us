@@ -66,7 +66,7 @@ export default {
     after: { label: 'Time', min: -1, max: 9, step: 0.01, value: -0.8, format: since, when: (p) => p.mode === 'impact' },
   },
   actions: { pass: 'Let the comet come', fall: { label: 'Shooting star', primary: true }, hit: 'Impact', reset: 'Reset' },
-  readouts: { a: 'Now', b: 'Speed or temperature', c: 'Height, distance or size', d: 'In numbers' },
+  readouts: { a: { comet: 'Time', nucleus: 'The comet is', meteor: 'What happens', impact: 'Time' }, b: { comet: 'Speed', nucleus: 'Ice in the Sun', meteor: 'Speed', impact: 'What happens' }, c: { comet: 'From the Sun', nucleus: 'From the Sun', meteor: 'Brightest', impact: 'Size' }, d: { comet: 'Sunlit ice loses', nucleus: 'Sunlit ice loses', meteor: 'Mass and energy', impact: 'For the Earth' } },
   notes: {
     head: { title: 'The head', text: 'A cloud of gas and dust around a lump of ice of only a few kilometres. Drawn far too big.' },
     ions: { title: 'Gas tail', text: 'Charged gas, blown straight away from the Sun by the solar wind at about 400 kilometres per second.' },
@@ -171,7 +171,7 @@ function comet(s) {
     root, seed, start() { s.set('day', -124); day = -124; seed(); draw(); }, jump(v) { if (Math.abs(v - day) < 1.6) return; day = v; seed(); if (root.visible) draw(); },
     show() { s.key.intensity = 0; s.hemi.intensity = 0.25; home.visible = p.stream; if (!G.some((g) => g.on)) seed(); draw(); },
     update(dt) { let left = dt * 13; while (left > 1e-6) { const d = Math.min(0.5, left); step(d); left -= d; } if (day > 125) { day = -125; seed(); } s.set('day', Math.round(day)); draw(); }, // 13 days a second
-    tell() { const v = Math.hypot(now.u, now.v) * KMS, D = Math.round(Math.abs(day)); s.read('a', D ? `${D} days ${day < 0 ? 'before' : 'after'} the closest point` : 'Closest to the Sun'); s.read('b', `${fmt(v, 0)} km/s`); s.read('c', `${fmt(now.r * AU, 0)} million km from the Sun`); s.read('d', `Sunlit ice loses ${fmt(ice(now.r).gas, 0)} kg per m² and day`); },
+    tell() { const v = Math.hypot(now.u, now.v) * KMS, D = Math.round(Math.abs(day)); s.read('a', D ? `${D} days ${day < 0 ? 'before' : 'after'} the closest point` : 'Closest to the Sun'); s.read('b', `${fmt(v, 0)} km/s`); s.read('c', `${fmt(now.r * AU, 0)} million km`); s.read('d', `${fmt(ice(now.r).gas, 0)} kg per m² and day`); },
     chart(ctx, w, h, k) {
       const { L, R, T, B } = frame(ctx, w, h, k), X = (d) => L + ((d + 125) / 250) * (R - L), top = ice(0.587).gas * 1.08, Y = (g) => B - (g / top) * (B - T);
       ctx.fillStyle = k.muted; ctx.fillText('gas from one square metre of sunlit ice (kg per day)', L, 12); ctx.textAlign = 'right'; ctx.fillText('100', L - 5, Y(100) + 4); ctx.fillText('0', L - 5, B + 3); ctx.textAlign = 'center'; for (const d of [-100, 0, 100]) ctx.fillText(d ? `${d > 0 ? '+' : '−'}100 days` : 'closest', X(d), h - 4);
@@ -211,7 +211,7 @@ function nucleus(s) {
       }
       J.forEach((g, k) => { if (!g.on) return gas.hide(k); g.age += dt; if (g.age > g.life) { g.on = false; return gas.hide(k); } g.v.addScaledVector(away, dt * 0.42); g.q.addScaledVector(g.v, dt); const f = g.age / g.life; gas.put(k, g.q.x, g.q.y, g.q.z, 0.06 + 0.42 * f, 0.8, 0.9, 1, 0.2 * (1 - f) * Math.min(1, g.age * 6)); }); gas.done();
     },
-    tell() { const i = ice(p.dist); s.read('a', p.dist > 3.2 ? 'Frozen and quiet' : p.dist > 2.2 ? 'Waking up' : 'Active'); s.read('b', `Ice in the Sun: ${fmt(i.T - 273.15, 0)} °C`); s.read('c', `${fmt(p.dist * AU, 0)} million km from the Sun`); s.read('d', i.gas < 0.5 ? `Loses ${fmt(i.gas * 1000, 0)} g of ice per m² and day` : `Loses ${fmt(i.gas, 0)} kg of ice per m² and day`); },
+    tell() { const i = ice(p.dist); s.read('a', p.dist > 3.2 ? 'Frozen and quiet' : p.dist > 2.2 ? 'Waking up' : 'Active'); s.read('b', `${fmt(i.T - 273.15, 0).replace('-', '−')} °C`); s.read('c', `${fmt(p.dist * AU, 0)} million km`); s.read('d', i.gas < 0.5 ? `${fmt(i.gas * 1000, 0)} g per m² and day` : `${fmt(i.gas, 0)} kg per m² and day`); },
     chart(ctx, W, h, k) {
       const { L, R, T, B } = frame(ctx, W, h, k), X = (d) => L + ((d - 0.6) / 5.4) * (R - L), top = ice(0.6).gas * 1.05, Y = (g) => B - (g / top) * (B - T);
       ctx.fillStyle = k.muted; ctx.fillText('gas from one square metre of sunlit ice (kg per day)', L, 12); ctx.textAlign = 'right'; ctx.fillText('100', L - 5, Y(100) + 4); ctx.textAlign = 'center'; for (const [d, t] of [[1, 'Earth'], [1.52, 'Mars'], [5.2, 'Jupiter']]) ctx.fillText(t, X(d), h - 4);
@@ -280,8 +280,8 @@ function meteor(s) {
     root, plan, go, show() { night.visible = !p.close; near.visible = p.close; s.key.position.set(p.close ? 6 : -4, 5, 7); s.key.intensity = p.close ? 2.6 : 1.5; s.key.color.set(p.close ? '#fff6e8' : '#b9ccff'); s.hemi.intensity = 0.6; go(); draw(); },
     update(dt) { if (p.close) return spray(dt); t += dt; if (t > 6.2) t = 0; jet.position.x = 3.1 - ((t * 0.02) % 1); draw(); },
     tell() {
-      const T = t * slow, q = run.find((o) => o.t > T) || info.end, kg = info.m0; s.read('a', p.close ? 'The grain shrinks atom by atom' : T >= info.end.t ? (info.left < 0.001 ? 'Burnt up completely' : `${fmt(info.left * 100, 0)} % is left and falls to the ground`) : 'On its way through the air'); s.read('b', `${fmt(q.v / 1000, 0)} km/s`); s.read('c', `Brightest ${fmt(info.top, 0)} km up`);
-      const E = info.E / 1000; s.read('d', `${kg < 0.001 ? `${fmt(kg * 1e6, kg * 1e6 < 10 ? 1 : 0)} mg` : kg < 1 ? `${fmt(kg * 1000, 0)} g` : `${fmt(kg, 0)} kg`}, energy ${E < 1000 ? `${fmt(E, E < 10 ? 1 : 0)} kJ` : E < 1e6 ? `${fmt(E / 1000, 0)} MJ` : `${fmt(E / 4.184e6, 1)} t of explosive`}`);
+      const T = t * slow, q = run.find((o) => o.t > T) || info.end, kg = info.m0; s.read('a', p.close ? 'The grain shrinks atom by atom' : T >= info.end.t ? (info.left < 0.001 ? 'Burnt up completely' : `${fmt(info.left * 100, 0)} % is left and falls to the ground`) : 'On its way through the air'); s.read('b', `${fmt(q.v / 1000, 0)} km/s`); s.read('c', `${fmt(info.top, 0)} km up`);
+      const E = info.E / 1000; s.read('d', `${kg < 0.001 ? `${fmt(kg * 1e6, kg * 1e6 < 10 ? 1 : 0)} mg` : kg < 1 ? `${fmt(kg * 1000, 0)} g` : `${fmt(kg, 0)} kg`}, ${E < 1000 ? `${fmt(E, E < 10 ? 1 : 0)} kJ` : E < 1e6 ? `${fmt(E / 1000, 0)} MJ` : `${fmt(E / 4.184e6, 1)} t of explosive`}`);
     },
     chart(ctx, w, h, k) {
       const { L, R, T, B } = frame(ctx, w, h, k), X = (a) => L + (1 - a / 125) * (R - L), t0 = t * slow; ctx.fillStyle = k.hot; ctx.fillText('brightness', L, 12); ctx.fillStyle = k.accent; ctx.fillText('speed', L + 70, 12); ctx.fillStyle = k.muted; ctx.textAlign = 'right'; ctx.fillText('height above the ground →', R, 12); ctx.textAlign = 'center'; for (const a of [120, 100, 80, 60, 40, 20]) ctx.fillText(`${a} km`, X(a), h - 4);
@@ -303,7 +303,7 @@ function impact(s) {
     update(dt, t) { if (going) { const u = p.after; s.set('after', Math.min(3, u + dt * (u < 0 ? 0.22 : u < 1.2 ? 0.42 : 0.2))); if (p.after >= 3) going = false; } now().update(dt, t); },
     tell() {
       const u = p.after, t = 10 ** u, L = lightAt(u), C = coldAt(u); s.read('a', since(u)); s.read('b', u < 0 ? '20 km/s, 60 times as fast as sound' : u < 3 ? 'Rock flies up at several km/s' : `${C > -0.5 ? 'As warm as before' : `${fmt(-C, 0)} °C colder on land`}`);
-      s.read('c', u < 0 ? 'Asteroid: about 12 km wide' : u < 3 ? `Crater: ${fmt(looks.ground.wide(t) * 2, 0)} km wide, ${fmt(looks.ground.deep(t), 0)} km deep` : 'Crater: 180 km wide'); s.read('d', u < 0 ? 'A normal day for everyone' : u < 3.3 ? 'Energy of several billion Hiroshima bombs' : `${L < 0.02 ? 'About 1' : fmt(L * 100, 0)} % of the sunlight reaches the ground`);
+      s.read('c', u < 0 ? 'Asteroid: about 12 km wide' : u < 3 ? t > 90 ? `Crater: ${fmt(looks.ground.wide(t) * 2, 0)} km wide, with a peak in the middle` : `Crater: ${fmt(looks.ground.wide(t) * 2, 0)} km wide, ${fmt(looks.ground.deep(t), 0)} km deep` : 'Crater: 180 km wide'); s.read('d', u < 0 ? 'A normal day for everyone' : u < 3.3 ? 'Energy of several billion Hiroshima bombs' : `${L < 0.02 ? 'About 1' : fmt(L * 100, 0)} % of the sunlight reaches the ground`);
     },
     chart(ctx, w, h, k) {
       const { L, R, T, B } = frame(ctx, w, h, k), X = (u) => L + ((u + 1) / 10) * (R - L), Y = (f) => B - f * (B - T) * 0.9; ctx.fillStyle = k.warn; ctx.fillText('sunlight at the ground', L, 12); ctx.fillStyle = k.cold; ctx.fillText('temperature on land', L + 140, 12);

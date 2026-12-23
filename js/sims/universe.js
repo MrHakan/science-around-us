@@ -37,7 +37,7 @@ export default {
     radio: { label: 'See microwaves', value: false, when: (p) => p.mode === 'sky' },
   },
   actions: { play: { label: 'Play from the start', primary: true }, today: 'Today', reset: 'Reset' },
-  readouts: { a: 'Now', b: 'Size of space or sky', c: 'Speed or light', d: 'In numbers' },
+  readouts: { a: { space: 'Now', sky: 'The sky' }, b: { space: 'Distances', sky: 'Bright part' }, c: { space: 'Speed', sky: 'The light' }, d: { space: 'You see', sky: 'In numbers' } },
   notes: {
     you: { title: 'You are here', text: 'Click any other galaxy to stand there instead. The picture stays the same: everything moves away from you.' },
     farther: { title: 'A far galaxy', text: 'Twice as far away means twice as fast, because twice as much growing space lies in between.' },
@@ -79,7 +79,7 @@ export default {
       // A light wave on its way: it is stretched with the space it travels through.
       const on = p.wave && a > 0.12; ribbon.show(on); if (on) { const l = 0.3 * a, L = 3.4, pts = Array.from({ length: 181 }, (_, i) => { const x = -L + (i / 180) * (L - 0.32); return [x, Math.sin((x / l) * Math.PI * 2) * 0.16 - 0.9 * (x / L) * -0.35, 1.1 * (x / -L)]; }); ribbon.set(pts); const u = clamp((a - 0.35) / 1.1, 0, 1); waveColour.setHSL(0.72 * (1 - u), 0.85, 0.62); ribbon.bodies.mesh.material.color.copy(waveColour); }
       ringMark.visible = a > 0.1; s.read('a', p.age < 0.07 ? 'The beginning: hot, dense gas everywhere' : p.age < 0.25 ? 'Dark, cooling gas, no galaxies known yet' : `${fmt(p.age, 1)} billion years after the start`); s.read('b', `${fmt(a * 100, a < 0.1 ? 1 : 0)} % of today’s distances`);
-      s.read('c', `${fmt(rate(a) / 3.262, 0)} km/s for each million light-years`); s.read('d', p.wave ? `Light wave: ${fmt((a / size(NOW)) * 550, 0)} nm if today 550` : p.age < 0.25 ? `The gas of ${n - 1} later galaxies` : `${n - 1} galaxies in this part of space`);
+      s.read('c', `${fmt(rate(a) / 3.262, 0)} km/s for each million light-years`); s.read('d', p.wave ? `A light wave of ${fmt((a / size(NOW)) * 550, 0)} nm (today 550)` : p.age < 0.25 ? `The gas of ${n - 1} later galaxies` : `${n - 1} galaxies in this part of space`);
     };
     const settle = (v) => { here.set(...HOMES[v]); custom = null; place(); };
     s.onClick(discs.mesh, (pt) => { const q = pt?.point ?? pt; if (!q?.isVector3) return; space.worldToLocal(q); const o = shown.reduce((x, y) => (Math.hypot(x[2] - q.x, x[3] - q.y, x[4] - q.z) < Math.hypot(y[2] - q.x, y[3] - q.y, y[4] - q.z) ? x : y)); custom = o[0]; here.copy(spots[custom].x); place(); s.lab.redraw(); });
@@ -102,7 +102,7 @@ export default {
         ink.fillStyle = '#e8a04c'; ink.fillRect(0, 0, W, H); const r2 = s.rng(4); for (let i = 0; i < 2600; i++) { const x = 26 + r2() * (W - 52), y = r2() * H, r = 5 + r2() ** 2 * 26, g = ink.createRadialGradient(x, y, 0, x, y, r), c = r2() < 0.5 ? '214,92,40' : '250,214,140'; g.addColorStop(0, `rgba(${c},.5)`); g.addColorStop(1, `rgba(${c},0)`); ink.fillStyle = g; ink.fillRect(x - r, y - r, 2 * r, 2 * r); }
       } else { const from = wasRadio || n < painted || painted < 0 ? 0 : painted; if (!from) { ink.fillStyle = '#070b18'; ink.fillRect(0, 0, W, H); } for (let i = from; i < n; i++) { const o = stars[i]; ink.fillStyle = o.c; for (const x of o.x < 24 ? [o.x, o.x + W] : o.x > W - 24 ? [o.x, o.x - W] : [o.x]) { ink.beginPath(); ink.arc(x, o.y, o.r, 0, 7); ink.fill(); } } }
       painted = n; wasRadio = p.radio; tex.needsUpdate = true; const f = p.radio ? 0 : share(p.time); s.hemi.intensity = p.mode === 'sky' ? 0.35 + 2.6 * f : 1.1; s.key.intensity = p.mode === 'sky' ? 0.35 + 2 * f : 1.4;
-      s.read('a', p.radio ? 'The glow of the hot beginning' : f < 0.25 ? 'A dark night' : f < 0.8 ? 'The sky fills with stars' : 'Day and night bright as the Sun'); s.read('b', p.radio ? '100 % of the sky glows' : p.time < 0.02 ? 'Stars cover far less than a billionth' : `Stars cover ${fmt(f * 100, 0)} % of the sky`); s.read('c', p.radio ? 'Waves of about 1 to 2 mm' : `Light has travelled ${manyTimes(p.time).replace(' (real)', '')}`); s.read('d', p.radio ? '2.7 degrees above absolute zero' : 'The universe is 13.8 billion years old');
+      s.read('a', p.radio ? 'The glow of the hot beginning' : f < 0.25 ? 'A dark night' : f < 0.8 ? 'The sky fills with stars' : 'Day and night bright as the Sun'); s.read('b', p.radio ? '100 % of the sky' : p.time < 0.02 ? 'Stars cover far less than a billionth' : `Stars cover ${fmt(f * 100, 0)} % of the sky`); s.read('c', p.radio ? 'Waves of about 1 to 2 mm' : `Has travelled ${manyTimes(p.time).replace(' (real)', '')}`); s.read('d', p.radio ? '2.7 degrees above absolute zero' : 'The universe is 13.8 billion years old');
     };
 
     const on = (g, f) => () => g.visible && f(), find = (key) => on(space, () => { const q = HOMES[key], x = wrap(q[0] - here.x, 0) * Math.max(a, NEAR), y = wrap(q[1] - here.y, 1) * Math.max(a, NEAR), z = wrap(q[2] - here.z, 2) * Math.max(a, NEAR); return rim(x, y, z) < 0.95 && [x, y, z]; });

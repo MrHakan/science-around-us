@@ -48,7 +48,7 @@ export default {
     rounds: { label: 'Times recycled', min: 0, max: 10, step: 1, value: 0, when: (p) => p.mode === 'can' },
   },
   actions: { tap: { label: 'Open the tap hole', primary: true }, press: 'Press again' },
-  readouts: { a: 'Measured', b: 'Result', c: 'Needs', d: 'Also' },
+  readouts: { a: { iron: 'Hottest place', bronze: 'Dents', can: 'Energy' }, b: { iron: 'What comes out', bronze: 'Hardness', can: 'Saved' }, c: { iron: 'It takes', bronze: 'Tin', can: 'Petrol for a can' }, d: { iron: 'Oxygen', bronze: 'To bend it', can: 'The cans' } },
   notes: {
     layers: { title: 'Ore and coke in layers', text: 'Red-brown is iron ore, black is coke, pale is limestone. The pile sinks slowly, for several hours, before it reaches the bottom.' },
     gasAt: { title: 'Inside the ore, enlarged', text: 'Orange is iron, red is oxygen. Carbon monoxide comes, takes one oxygen atom and leaves as carbon dioxide.' },
@@ -188,7 +188,7 @@ function furnace(s) {
       for (let k = 0; k < 4; k++) { const u = (t * 0.09 + k / 4) % 1, x = -1.1 + u * 2.2, y = 0.85 + Math.sin(k * 2 + t * 0.6) * 0.22, f = C.fade(x, y) * (fire ? 1 : 0), a = t + k; d.put(x, y, -0.12, 0.1 * f, ATOM.C[0]); d.put(x + Math.cos(a) * 0.14, y + Math.sin(a) * 0.14, -0.12, 0.09 * f, ATOM.O[0]); } d.end();
       if ((clock += dt) < 0.12) return; clock = 0; for (const [l, y] of tags) l.set(`${fmt(Math.round(tempAt(y) / 50) * 50 || 25, 0)} °C`);
       const day = liquid && fire ? 10000 * now : 0;
-      s.read('a', !p.coke ? 'Cold: nothing can burn' : now < 0.03 ? 'Without air the fire dies' : `${fmt(Math.round(tempAt(2.5) / 50) * 50, 0)} °C where the air comes in`); s.read('b', day ? `${fmt(day / 24, 0)} tonnes of liquid iron an hour` : lump > 0.1 && fire ? 'A spongy lump of solid iron' : 'Still ore, no iron'); s.read('c', day ? `${fmt((day / 24) * 1.6, 0)} tonnes of ore and ${fmt((day / 24) * 0.45, 0)} of coke an hour` : 'Ore, coke and a strong wind'); s.read('d', day ? 'Every tonne of iron sends out about 1.5 tonnes of carbon dioxide' : 'Iron ore is iron that holds on to oxygen');
+      s.read('a', !p.coke ? 'Cold: nothing can burn' : now < 0.03 ? 'Without air the fire dies' : `${fmt(Math.round(tempAt(2.5) / 50) * 50, 0)} °C where the air comes in`); s.read('b', day ? `${fmt(day / 24, 0)} tonnes of liquid iron an hour` : lump > 0.1 && fire ? 'A spongy lump of solid iron' : 'Still ore, no iron'); s.read('c', day ? `${fmt((day / 24) * 1.6, 0)} tonnes of ore and ${fmt((day / 24) * 0.45, 0)} of coke an hour` : 'Ore, coke and a strong wind'); s.read('d', day ? 'Leaves as carbon dioxide: 1.5 tonnes for each tonne of iron' : 'Iron ore is iron that holds on to it');
     },
     chart(ctx, w, h, c) {
       const line = [], left = []; for (let i = 0; i <= 114; i++) { const y = TOPY - i * 0.05; line.push([i, tempAt(y) / 22]); if (y > 2.75) left.push([i, 100 * (1 - R[i])]); }
@@ -272,7 +272,7 @@ function hardnessTest(s) {
         d.end(); for (const a of arr[q]) { const k = a.k, l = pushing ? 0.35 + 0.0009 * p.load : 0.001; a.set([-k * 0.35, k * 1.36, 0.25], [-k * 0.35 + k * l, k * 1.36, 0.25]); }
       });
       if ((clock += dt) < 0.12) return; clock = 0;
-      const w = (hbx) => { const h = dentOf(p.load, hbx); return 2 * Math.sqrt(Math.max(0, h * (10 - h))); }; s.read('a', p.load ? `Dents: copper ${fmt(w(hb.copper), 1)} mm, tin ${fmt(Math.min(10, w(hb.tin)), 1)} mm, bronze ${fmt(w(hb.bronze), 1)} mm wide` : 'No weight, no dent'); s.read('b', p.tin ? `Bronze is ${fmt(hb.bronze / hb.copper, 1)} times as hard as copper` : 'Without tin both blocks are the same'); s.read('c', p.tin ? `One atom in ${fmt(1 / atomShare(p.tin), 0)} is tin` : 'Tin'); s.read('d', `It takes ${fmt(yieldAt(p.tin) / yieldAt(0), 1)} times the force of copper to bend it for good`);
+      const w = (hbx) => { const h = dentOf(p.load, hbx); return 2 * Math.sqrt(Math.max(0, h * (10 - h))); }; s.read('a', p.load ? `Copper ${fmt(w(hb.copper), 1)} mm, tin ${fmt(Math.min(10, w(hb.tin)), 1)} mm, bronze ${fmt(w(hb.bronze), 1)} mm wide` : 'No weight, no dent'); s.read('b', p.tin ? `Bronze is ${fmt(hb.bronze / hb.copper, 1)} times as hard as copper` : 'Without tin both are the same'); s.read('c', p.tin ? `One atom in ${fmt(1 / atomShare(p.tin), 0)} is tin` : 'None'); s.read('d', `${fmt(yieldAt(p.tin) / yieldAt(0), 1)} times the force of copper`);
     },
     chart(ctx, w, h, c) {
       const data = Array.from({ length: 41 }, (_, i) => [i / 4, hardness(i / 4)]), { mx, my } = plot(ctx, { x: 58, y: 12, w: w - 82, h: h - 38, xmin: 0, xmax: 10, ymin: 0, ymax: 100, grid: 4, c, xlabel: '10 % tin', series: [{ data, color: c.accent, width: 2.6 }, { data: [[0, 5], [10, 5]], color: c.muted, width: 1.4, dash: [4, 5] }] });
@@ -332,7 +332,7 @@ function aluminium(s) {
       flames.forEach((g, i) => { g.scale.setScalar(0.6 + 0.12 * Math.sin(t * 11 + i * 2)); });
       fall.forEach((g, i) => { const u = (t * 0.16 + i / 5) % 1; g.visible = u < 0.72; const v = u / 0.72; g.position.set(lerp(1.05, 0, sm(v * 1.6)) + Math.sin(i * 3) * 0.12, v < 0.62 ? lerp(2.1, 2.5, Math.sin(v / 0.62 * Math.PI)) : lerp(2.1, 1.25, ((v - 0.62) / 0.38) ** 2), Math.cos(i * 5) * 0.12); g.rotation.set(t * 1.3 + i, 0, t * 0.9 + i * 2); g.scale.setScalar(v > 0.9 ? 1 - (v - 0.9) * 5 : Math.min(1, v * 8)); });
       const n = left(); for (let i = 0; i < 100; i++) { const goal = rank[i] < Math.round(n) ? 1 : 0; up[i] += clamp(goal - up[i], -dt * 1.8, dt * 1.8); const x = PX - 1.49 + (i % 10) * 0.33, z = -1.49 + Math.floor(i / 10) * 0.33; if (up[i] > 0.02) { body.at(i, x, 0.225, z, up[i]); lid.at(i, x, 0.225, z, up[i]); } else { body.hide(i); lid.hide(i); } ghost.at(i, x, 0.232, z, 1); } body.done(); lid.done(); ghost.done(); hero.rotation.y = t * 0.3;
-      if ((clock += dt) < 0.12) return; clock = 0; s.read('a', `${fmt(mix(), 0)} MJ for one kilogram of metal, which makes about 75 cans`); s.read('b', `${fmt((1 - mix() / NEW) * 100, 0)} % less energy than with new metal only`); s.read('c', `${fmt((mix() / 75) * 1000 / 32, 0)} ml of petrol for each can, counted as energy`); s.read('d', p.rounds ? `${fmt(n, 0)} of 100 cans are left after ${p.rounds} round${p.rounds > 1 ? 's' : ''}` : 'The metal itself never wears out');
+      if ((clock += dt) < 0.12) return; clock = 0; s.read('a', `${fmt(mix(), 0)} MJ for a kilogram, about 75 cans`); s.read('b', p.share ? `${fmt((1 - mix() / NEW) * 100, 0)} % of the energy for new metal` : 'Nothing: all of it is new metal'); s.read('c', `${fmt((mix() / 75) * 1000 / 32, 0)} ml, counted as energy`); s.read('d', p.rounds ? `${fmt(n, 0)} of 100 are left after ${p.rounds} round${p.rounds > 1 ? 's' : ''}` : 'Their metal never wears out');
     },
     chart(ctx, w, h, c) {
       const x0 = 52, bw = (w - x0 - 24) / 11, Y = (v) => h - 28 - (v / 100) * (h - 48); ctx.strokeStyle = c.rule; ctx.lineWidth = 1; for (const v of [0, 50, 100]) { ctx.beginPath(); ctx.moveTo(x0, Y(v)); ctx.lineTo(w - 20, Y(v)); ctx.stroke(); label(ctx, String(v), x0 - 7, Y(v) + 4, { color: c.muted, size: 11, align: 'right' }); }
