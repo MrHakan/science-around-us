@@ -133,6 +133,8 @@ export function createOverlay(frame, { lab, calm }) {
   const side = (ax, ay, bx, by, cx, cy) => Math.sign((bx - ax) * (cy - ay) - (by - ay) * (cx - ax));
   const crosses = (ax, ay, bx, by, cx, cy, dx, dy) => side(ax, ay, bx, by, cx, cy) !== side(ax, ay, bx, by, dx, dy) && side(cx, cy, dx, dy, ax, ay) !== side(cx, cy, dx, dy, bx, by);
 
+  let keep = [], kept = []; // pairs of opposite corners in the scene, and the same as boxes on the screen
+
   /** How bad is this place for the card? Covering another card or an anchor is worst. */
   function costOf(m, at, box, others, { w: W, h: H }, tags) {
     let cost = 0;
@@ -146,6 +148,7 @@ export function createOverlay(frame, { lab, calm }) {
     // The model usually fills the middle of the stage: keep it visible.
     cost += overlap(box, { x: W * 0.3, y: H * 0.22, w: W * 0.4, h: H * 0.6 }, 0) * 0.0025;
     cost += overlap(box, { x: W - 116, y: H - 46, w: 116, h: 46 }, 0) * 0.03; // the zoom buttons
+    for (const k of kept) cost += overlap(box, k, 0) * 0.02; // what the lab wants to stay in sight
     // Prefer the side away from the middle, where the action usually is.
     const dx = box.x + m.w / 2 - at.x, dy = box.y + m.h / 2 - at.y;
     return cost - ((box.x + m.w / 2 - W / 2) * dx > 0 ? 10 : 0) - ((box.y + m.h / 2 - H / 2) * dy > 0 ? 5 : 0);
@@ -169,6 +172,7 @@ export function createOverlay(frame, { lab, calm }) {
   }
 
   function placeMemos(view3d, dt, tags) {
+    kept = keep.map((k) => k.map((t) => project(t, view3d))).filter(([a, b]) => a && b).map(([a, b]) => ({ x: Math.min(a.x, b.x), y: Math.min(a.y, b.y), w: Math.abs(a.x - b.x), h: Math.abs(a.y - b.y) }));
     const narrow = view3d.w < NARROW;
     const done = [];
     memos.forEach((m, i) => {
@@ -243,6 +247,7 @@ export function createOverlay(frame, { lab, calm }) {
 
   return {
     label, spot, tools,
+    keepClear: (a, b) => { keep.push([a, b]); },
     pin: (text, url, target, opts) => label(text, target, { ...opts, url }),
     memos: (list) => { if (openSpot) { openSpot.el.setAttribute('aria-expanded', 'false'); openSpot = null; } showMemos(list); },
     showSpots(on) { spotsOn = on; if (!on) closeSpot(); },
@@ -261,7 +266,7 @@ export function createOverlay(frame, { lab, calm }) {
     clear() {
       labels.forEach((l) => l.el.remove()); labels = [];
       spots.forEach((s) => s.el.remove()); spots = [];
-      openSpot = null;
+      openSpot = null; keep = [];
       showMemos([]);
     },
     dispose() { layer.remove(); },

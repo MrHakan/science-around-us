@@ -54,10 +54,18 @@ export const TOPICS = [
 
   // physics: Water and flight
   { id: 'pressure-buoyancy', field: 'physics', title: 'Pressure and buoyancy', short: 'Why a steel ship floats and a pebble sinks: Archimedes’ principle.', keywords: 'archimedes density floating ship plimsoll fluid hydrostatic sink', related: ['forces-motion', 'atoms', 'water'] },
-  { id: 'ship-stability', field: 'physics', title: 'Why ships stay upright', short: 'Weight pulls down through one point, buoyancy pushes up through another — their tug-of-war rights the ship.', keywords: 'ship stability metacentre metacentric height gm centre of gravity buoyancy heel roll capsize free surface cargo ballast', related: ['pressure-buoyancy', 'levers', 'sea-waves'] },
   { id: 'fluid-flow', field: 'physics', title: 'Flowing liquids and gases', short: 'Where a pipe gets narrow, the flow gets faster and its pressure drops.', keywords: 'bernoulli continuity hydraulic pascal brake hose viscosity laminar turbulent pipe flow', related: ['pressure-buoyancy', 'flight', 'circulation'] },
   { id: 'surface-tension', field: 'physics', title: 'Drops, bubbles and surface tension', short: 'Water molecules pull together so tightly that water grows a stretchy skin.', keywords: 'surface tension drop bubble capillary meniscus water strider wetting cohesion adhesion', related: ['water', 'soap', 'pressure-buoyancy', 'plants'] },
   { id: 'flight', field: 'physics', title: 'How wings and sails work', short: 'A wing pushes air down, so the air pushes the wing up — sails use the same trick sideways.', keywords: 'lift drag wing aerofoil airplane sail stall magnus bernoulli propeller wind turbine flying', related: ['forces-motion', 'pressure-buoyancy', 'atmosphere'] },
+
+  // physics: Ships
+  { id: 'ship-stability', field: 'physics', title: 'Why ships stay upright', short: 'Weight pulls down through one point, buoyancy pushes up through another — their tug-of-war rights the ship.', keywords: 'ship stability metacentre metacentric height gm centre of gravity buoyancy heel roll capsize free surface cargo ballast', related: ['pressure-buoyancy', 'levers', 'sea-waves'] },
+  { id: 'ship-loading', field: 'physics', title: 'Loading a ship without breaking it', short: 'Weight presses down where the cargo is, water pushes up where the hull is; the steel in between must hold the difference.', keywords: 'cargo tanker hogging sagging bending moment ballast load line plimsoll draught inert gas tank trim', related: ['ship-stability', 'bridges', 'pressure-buoyancy'] },
+  { id: 'ship-speed', field: 'physics', title: 'How water holds a ship back', short: 'A ship drags water along and piles up waves; going a little faster costs much more fuel.', keywords: 'resistance hull wave making froude bulbous bow slow steaming fuel friction wake knots', related: ['drag', 'sea-waves', 'ship-stability'] },
+  { id: 'propellers', field: 'physics', title: 'Propellers, rudders and stopping', short: 'A propeller throws water back and the ship goes forward; stopping it takes kilometres.', keywords: 'propeller thrust screw cavitation bubbles rudder turning stopping distance crash stop pitch', related: ['forces-motion', 'flight', 'ship-speed'] },
+  { id: 'anchoring', field: 'physics', title: 'Anchors and ropes', short: 'An anchor alone would slip; the heavy chain on the sea floor and a few turns of rope do the holding.', keywords: 'anchor chain catenary scope holding power mooring rope bollard capstan friction knot', related: ['friction', 'ship-stability', 'forces-motion'] },
+  { id: 'canals', field: 'physics', title: 'Locks and narrow waters', short: 'Locks lift ships with nothing but falling water; in a narrow canal the water itself pulls a ship to the bank.', keywords: 'canal lock panama suez bank effect squat shallow water gate sluice bernoulli', related: ['pressure-buoyancy', 'fluid-flow', 'propellers'] },
+  { id: 'radar-sonar', field: 'physics', title: 'Seeing with echoes: radar and sonar', short: 'Send out a pulse and wait for the echo: the time tells you how far away things are.', keywords: 'radar sonar echo sounder pulse range bearing multibeam seabed depth fog bat submarine ais', related: ['signals', 'sound', 'navigation'] },
 
   // physics: Waves and sound
   { id: 'waves', field: 'physics', title: 'Waves carry energy, not matter', short: 'Sound, ripples and light all move as waves that can add up or cancel out.', keywords: 'frequency wavelength amplitude interference superposition hertz ripple', related: ['sound', 'light-color', 'quantum'] },
@@ -203,6 +211,7 @@ export const TOPICS = [
   // earth: Air and weather
   { id: 'atmosphere', field: 'earth', title: 'The air above us', short: 'We live at the bottom of an ocean of air that gets thinner and colder as you climb.', keywords: 'atmosphere altitude air pressure troposphere stratosphere layers mountain oxygen weather balloon twinkle', related: ['pressure-buoyancy', 'heat', 'ozone', 'water-cycle'] },
   { id: 'water-cycle', field: 'earth', title: 'Weather and the water cycle', short: 'The Sun lifts water into the air; rising air cools it into clouds and rain.', keywords: 'weather water cycle evaporation condensation clouds rain wind air pressure humidity', related: ['heat', 'water', 'atoms', 'greenhouse'] },
+  { id: 'sea-fog', field: 'earth', title: 'Fog, horizon and mirages at sea', short: 'Warm air over cold water turns to fog, and bent light can hang a ship in the sky.', keywords: 'fog advection dew point visibility horizon distance curvature mirage fata morgana refraction lighthouse', related: ['water-cycle', 'atmosphere', 'optics'] },
   { id: 'winds', field: 'earth', title: 'Winds and climate zones', short: 'The Sun heats the middle of the Earth most; the wind is how the planet shares it out.', keywords: 'wind pressure hadley cell trade wind jet stream desert monsoon coriolis front weather map', related: ['storms', 'atmosphere', 'water-cycle'] },
   { id: 'storms', field: 'earth', title: 'Hurricanes and spinning storms', short: 'Warm sea water feeds the storm; the spin of the Earth gives it its twist.', keywords: 'hurricane cyclone typhoon coriolis eye storm wind low pressure tornado spin', related: ['ocean', 'water-cycle', 'atmosphere', 'spin'] },
   { id: 'lightning', field: 'earth', title: 'Thunder and lightning', short: 'Colliding ice in a cloud builds up charge until the air itself breaks down.', keywords: 'lightning thunder storm charge spark faraday cage bolt cloud ice electric field plasma', related: ['electric-charge', 'sound', 'water-cycle'] },
@@ -236,7 +245,7 @@ export const TOPICS = [
 
 // Sub-headings for the long lists: each group starts at the idea named here and runs to the next one.
 export const GROUPS = {
-  physics: { scale: 'Size and evidence', 'forces-motion': 'Motion and forces', heat: 'Heat and gases', 'pressure-buoyancy': 'Water and flight', waves: 'Waves and sound', 'light-color': 'Light', 'electric-charge': 'Electricity and magnetism', photons: 'Quanta, nuclei and spacetime' },
+  physics: { scale: 'Size and evidence', 'forces-motion': 'Motion and forces', heat: 'Heat and gases', 'pressure-buoyancy': 'Water and flight', 'ship-stability': 'Ships', waves: 'Waves and sound', 'light-color': 'Light', 'electric-charge': 'Electricity and magnetism', photons: 'Quanta, nuclei and spacetime' },
   chemistry: { 'atomic-structure': 'Atoms and bonds', mixtures: 'Water and mixtures', materials: 'Materials', reactions: 'Reactions', carbon: 'Carbon and the kitchen' },
   biology: { cells: 'Cells', 'dna-protein': 'Genes and growth', digestion: 'The body', neurons: 'Brain and senses', microbes: 'Living things', evolution: 'Evolution and ecosystems' },
   earth: { seasons: 'Sun, Moon and planets', atmosphere: 'Air and weather', 'sea-waves': 'Sea, rivers and ice', greenhouse: 'Climate and energy', rocks: 'Land and deep time', stars: 'Stars and the universe' },
@@ -256,8 +265,8 @@ export const START_PATH = [
 
 // Science at sea: a second path for readers who work on or love the sea.
 export const SEA_PATH = [
-  'pressure-buoyancy', 'levers', 'ship-stability', 'moon-tides', 'sea-waves', 'ocean',
-  'water-cycle', 'magnetism', 'navigation',
+  'pressure-buoyancy', 'ship-stability', 'ship-loading', 'ship-speed', 'propellers', 'levers', 'anchoring', 'canals',
+  'moon-tides', 'sea-waves', 'ocean', 'water-cycle', 'sea-fog', 'magnetism', 'navigation', 'radar-sonar',
 ];
 
 export const isBasic = (id) => START_PATH.includes(id);

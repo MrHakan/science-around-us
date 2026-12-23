@@ -181,7 +181,7 @@ ${review}
       <section class="section" aria-labelledby="sea-title">
         <div class="section-head">
           <h2 id="sea-title">Science at sea</h2>
-          <p>Why ships float and stay upright, what drives tides, waves and currents, and how a ship finds its way: ${SEA_PATH.length} ideas for anyone who works on or loves the sea.</p>
+          <p>Why ships float, how they are loaded, driven, stopped and moored, what drives tides, waves and fog, and how a ship finds its way: ${SEA_PATH.length} ideas for anyone who works on or loves the sea.</p>
         </div>
         <ol class="sea-path">${sea}</ol>
       </section>
