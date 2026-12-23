@@ -43,6 +43,8 @@ async function openPage({ renderer = 'webgl', ...options } = {}, owner = browser
   // Software rendering: fewer particles, smaller shadows.
   await context.addInitScript((r) => { localStorage.setItem('around-us:quality', 'low'); localStorage.setItem('around-us:renderer', r); }, renderer);
   const page = await context.newPage();
+  // Two pages share one software renderer: a heavy neighbour (the 40,000 stars of the galaxies) can hold up a plain click for longer than the usual 30 s.
+  page.setDefaultTimeout(T(20000));
   page.where = 'start';
   page.on('pageerror', (e) => failures.push(`${page.where}: ${e.message}`));
   page.on('console', (m) => {
