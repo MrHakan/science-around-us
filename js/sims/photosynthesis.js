@@ -290,7 +290,7 @@ function barrel(s) {
   const lowest = (L) => L.indexOf(Math.min(...L)); let lim = limits(), key = '';
   front.forEach((m, i) => s.label(WORD[NAMES[i]], () => root.visible && [B[0] + Math.sin((i - 1) * W3) * 1.05, hAt[i] + 0.02, B[2] + Math.cos((i - 1) * W3) * 1.05], { side: 'top' }));
   s.anchor('level', () => root.visible && [B[0], lv, B[2] + 0.1]); s.anchor('low', () => root.visible && [B[0] + Math.sin((lowest(lim) - 1) * W3) * 1.1, hAt[lowest(lim)] * 0.62, B[2] + Math.cos((lowest(lim) - 1) * W3) * 1.1]); s.anchor('cubes', () => root.visible && [-0.35, 1.3, -0.5]); s.anchor('plant', () => root.visible && [-1.75, 2.75, -0.5]);
-  const why = () => { const i = lowest(lim); return i === 0 ? 'Too little light' : i === 1 ? 'Too little carbon dioxide' : p.temp < 28 ? 'Too cold for the enzymes' : 'Too hot for the enzymes'; };
+  const why = () => { const i = lowest(lim); if (Math.min(...lim) > 0.8 * Math.max(...lim)) return 'Light, air and warmth are about equally good'; return i === 0 ? 'Too little light' : i === 1 ? 'Too little carbon dioxide' : p.temp < 28 ? 'Too cold for the enzymes' : 'Too hot for the enzymes'; };
   return {
     root,
     update(dt, t) {

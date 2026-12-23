@@ -36,7 +36,7 @@ export default {
     differ: { label: 'Differences between their clocks', min: 0, max: 20, step: 1, value: 3, unit: '%', when: (p) => p.mode === 'flies' },
   },
   actions: { go: { label: 'Turn the flock', primary: true }, brake: 'One driver brakes', mix: 'Mix up the fireflies', start: 'Start again' },
-  readouts: { a: 'Together', b: 'Now', c: 'Result' },
+  readouts: { a: { birds: 'Together', cars: 'Speed', flies: 'Together' }, b: 'Now', c: 'Result' },
   chart: { height: 120, label: 'How well the birds agree on a direction, where each car is over time, or when each firefly flashes' },
   notes: {
     marked: { title: 'No leader', text: 'Every bird follows the same simple rules and only looks at a few birds next to it.' },

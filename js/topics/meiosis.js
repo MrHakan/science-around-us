@@ -61,7 +61,7 @@ export default {
   everyday: [
     'Two sisters can have different hair, noses and blood groups although they have the same parents.',
     'A test for relatives can tell a sister from a cousin: about half of the DNA in common against about an eighth.',
-    'Apple trees grown from seed never taste like the apple they came from, so growers graft branches instead.',
+    'Apple trees grown from seed hardly ever bear the same apple as the one they came from, so growers graft branches instead.',
     'Dog breeders cannot simply repeat a champion: the next litter of the same parents is dealt anew.',
   ],
   misconception: {
@@ -88,7 +88,7 @@ export default {
   },
   quiz: [
     {
-      q: 'Two brothers have the same parents. One has blood group A, the other blood group 0. What is the simplest explanation?',
+      q: 'Two brothers have the same parents. One has blood group A, the other blood group O. What is the simplest explanation?',
       options: ['They got different copies of a gene', 'One of them changed as he grew', 'They must have different fathers'],
       answer: 0,
       why: 'Each parent has two copies of the gene and passes on one of them by chance. Two brothers can easily get different ones.',

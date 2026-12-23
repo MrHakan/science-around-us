@@ -33,7 +33,7 @@ export default {
     day: { label: 'Days since 1 September', min: 0, max: 75, step: 1, value: 0, when: (p) => p.mode === 'autumn' },
   },
   actions: { dry: 'A dry, windy hour', turn: 'Move the lamp', hours: { label: 'Two more hours', primary: true }, week: 'A week later', reset: 'Start again' },
-  readouts: { a: 'Now', b: 'What it costs', c: 'Inside', d: 'What you see' },
+  readouts: { a: 'Now', b: { tree: 'Water', bend: 'Lean', autumn: 'Green' }, c: { tree: 'Pull', bend: 'Auxin', autumn: 'Yellow and red' }, d: 'What you see' },
   chart: { height: 140, label: 'Pressure up the trunk, bend over hours, or pigments over the autumn' },
   notes: {
     pore: { title: 'Pores', text: 'Mostly on the underside. Two guard cells open a slit to let carbon dioxide in, and water vapour leaves through it.' },
@@ -144,8 +144,8 @@ function trunk(s) {
       if ((clock += dt) < 0.12) return; clock = 0;
       s.read('a', `${p.height} m tall${gust > 0.05 ? ', dry wind' : p.damp ? ', damp still air' : ''}`);
       s.read('b', p.pores ? `About ${fmt(litres())} litres of water a day` : 'Pores shut: no water lost, and no food made either');
-      s.read('c', `Pull at the top: ${fmt(pull(), 2)} MPa (${fmt(pull() / 0.1, 1)} atmospheres)`);
-      s.read('d', !p.pores ? 'The threads hang still: nothing is moving' : pull() > 2.2 ? 'Close to the pull at which threads snap' : p.height > 115 ? 'Taller than any tree alive today' : `Suction lifts water 10 m at most. This tree lifts it ${fmt(p.height / 10, 1)} times as far.`);
+      s.read('c', `${fmt(pull(), 2)} MPa at the top (${fmt(pull() / 0.1, 1)} atmospheres)`);
+      s.read('d', !p.pores ? 'The threads hang still: nothing is moving' : pull() > 2.2 ? 'Close to the pull at which threads snap' : p.height > 115 ? 'Taller than any tree alive today' : `Suction lifts water 10 m at most. This tree lifts it ${fmt(p.height / 10, p.height % 10 ? 1 : 0)} times as far.`);
     },
     chart(ctx, w, h, c) {
       const x = 60, W = w - 76, H = p.height, top = -pull(), lo = Math.min(-2.6, top - 0.2), data = [];
@@ -213,8 +213,8 @@ function bending(s) {
       if ((clock += dt) < 0.12) return; clock = 0;
       const deg = (Math.abs(bend) * 180) / Math.PI, share = w ? 67 : 50;
       s.read('a', hours > 0.05 ? 'Growing, hour by hour' : p.lamp === 'above' ? 'Light from straight above' : `Light from the ${p.lamp}`);
-      s.read('b', `Leaning ${fmt(deg)}°${p.lamp === 'above' ? ' from upright' : ' towards the lamp'}`);
-      s.read('c', w ? `Auxin: ${share} % of it on the shaded side` : 'Auxin: evenly spread, both sides alike');
+      s.read('b', `${fmt(deg)}°${p.lamp === 'above' ? ' from upright' : ' towards the lamp'}`);
+      s.read('c', w ? `${share} % of it on the shaded side` : 'Evenly spread, both sides alike');
       s.read('d', !w ? 'Light all round, so it grows straight up' : deg < 8 ? 'Nothing visible yet' : deg < 30 ? 'The shaded side is getting longer' : 'The shaded flank is clearly the longer one');
     },
     chart(ctx, w, h, c) {
@@ -301,7 +301,7 @@ function autumn(s) {
       const a = chl(d), b = car(d), e = ant(d, p.kind, p.sunny), gone = fall.filter((f) => f > 0.5).length;
       s.read('a', `${Math.round(d)} days in: ${d < 18 ? 'still full summer' : d < 50 ? 'the green is being taken apart' : 'the leaves are letting go'}`);
       s.read('b', `Chlorophyll ${fmt(a * 100)} % of its summer level`);
-      s.read('c', `Yellow pigment ${fmt((b / 0.3) * 100)} %, new red ${fmt((e / 0.8) * 100)} %${gone ? `, ${gone} leaf${gone > 1 ? 'ves' : ''} down` : ''}`);
+      s.read('c', `Yellow pigment ${fmt((b / 0.3) * 100)} %, new red ${fmt((e / 0.8) * 100)} %${gone ? `, ${gone} ${gone > 1 ? 'leaves' : 'leaf'} down` : ''}`);
       s.read('d', a > 0.6 ? 'Green' : a > 0.25 ? 'Turning' : e > 0.3 ? 'Red and orange' : 'Yellow and brown');
     },
     chart(ctx, w, h, c) {

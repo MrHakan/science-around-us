@@ -35,7 +35,7 @@ export default {
     sry: { label: 'The SRY gene', value: 'on', options: [{ value: 'on', label: 'In its place on the Y' }, { value: 'off', label: 'Broken' }, { value: 'moved', label: 'Slipped onto the X' }], when: (p) => p.mode === 'switch' },
   },
   actions: { deal: { label: 'Deal again', primary: true }, births: '1,000 births' },
-  readouts: { a: 'Now', b: 'Counted', c: 'Result' },
+  readouts: { a: 'Now', b: { swap: 'This deal', kids: 'Counted', race: 'Births', switch: 'Chromosomes' }, c: 'Result' },
   notes: {
     mum: { title: 'Two of each', text: 'You have every chromosome twice: one copy from your mother (red) and one from your father (blue).' },
     child: { title: 'First child', text: 'Her chromosomes stand above the line. Those of the second child hang below it, like a mirror image.' },
@@ -166,7 +166,7 @@ function dealing(s) {
       const key = `${p.stage}|${hands}`; if (key !== last || p.stage < 1.1 || (p.stage > 1.2 && p.stage < 2.45)) lay(t); last = key;
       if ((clock += dt) < 0.15) return; clock = 0; const g = p.stage;
       s.read('a', g < 0.6 ? 'Every chromosome is copied' : g < 1.3 ? 'Partners lie side by side' : g < 2.2 ? 'Pieces have changed places' : g < 3.1 ? 'First split: partners part' : g < 3.95 ? 'Second split: copies part' : 'Four eggs or sperm to be');
-      s.read('b', g < 3 ? `Deal number ${hands}` : `${side.map((x) => (x > 0 ? 'blue' : 'red')).join(', ')} went up`); s.read('c', g < 3.95 ? '3 pairs: 8 ways to deal. 23 pairs: 8,388,608' : `Four different sets. Top right: ${inCell(1, 1).join(', ')}`);
+      s.read('b', g < 3 ? `Number ${hands}` : `${side.map((x) => (x > 0 ? 'blue' : 'red')).join(', ')} went up`); s.read('c', g < 3.95 ? '3 pairs: 8 ways to deal. 23 pairs: 8,388,608' : `Four different sets. Top right: ${inCell(1, 1).join(', ')}`);
     },
     // How many ways there are to deal n pairs: a straight line on this scale.
     chart(ctx, w, h, c) {
@@ -284,7 +284,7 @@ function race(s) {
       heads.done(); tails.done(); { const k = Math.max(0.01, ramp(took, 0.7, 1)); given.scale.set(k, k * tall, k); } shell.material.opacity = lerp(0.22, 0.42, ramp(took, 0, 0.6));
       for (let i = 0; i < 12 && todo > 0 && dt > 0; i++, todo--) count(rand() < 0.512);
       if ((clock += dt) < 0.15) return; clock = 0; const n = boys + girls;
-      s.read('a', win < 0 ? 'Half carry an X, half a Y' : W[win].y ? 'A Y got in: the child is XY' : 'An X got in: the child is XX'); s.read('b', n ? `${boys} boys, ${girls} girls` : 'No births counted yet'); s.read('c', n < 20 ? 'Too few to say anything' : `${fmt((100 * boys) / n, 1)} % boys`);
+      s.read('a', win < 0 ? 'Half carry an X, half a Y' : W[win].y ? 'A Y got in: the child is XY' : 'An X got in: the child is XX'); s.read('b', n ? `${boys} ${boys === 1 ? 'boy' : 'boys'}, ${girls} ${girls === 1 ? 'girl' : 'girls'}` : 'No births counted yet'); s.read('c', n < 20 ? 'Too few to say anything' : `${fmt((100 * boys) / n, 1)} % boys`);
     },
     chart(ctx, w, h, c) {
       const X1 = Math.max(100, boys + girls), { mx, my } = plot(ctx, { x: 48, y: 12, w: w - 190, h: h - 38, xmin: 0, xmax: X1, ymin: 30, ymax: 70, grid: 4, c, xlabel: `births counted, 0 to ${X1.toLocaleString('en')}`, series: [{ data: [[0, 51.2], [X1, 51.2]], color: c.muted, dash: [4, 4], width: 1.2 }, { data: trail.map(([n, v]) => [n, clamp(v, 30, 70)]), color: c.accent, width: 2.2 }] });
@@ -331,7 +331,7 @@ function gland(s) {
       cells.done(); light.material.opacity = 0.75 * R; light.visible = R > 0.02;
       for (let i = 0; i < 14; i++) { const u = (t * 0.35 + i / 14) % 1, on = R > 0.08 ? 1 : 0; beam.at(i, lerp(gene.position.x + 0.15, C[0] - 1.1, u), lerp(gene.position.y, C[1] + 0.3, u) + 0.35 * Math.sin(u * Math.PI), 0.25, on * (0.5 + R * 0.8)); } beam.done();
       if ((clock += dt) < 0.12) return; clock = 0; const y = p.sperm === 'y', name = toT > 0.4 ? 'testis' : toO > 0.4 ? (stuck ? 'undeveloped' : 'ovary') : 'undecided'; tag.set(p.sry === 'off' ? 'SRY, broken' : 'SRY'); pairTag.set(y ? 'XY' : 'XX'); what.set(name);
-      s.read('a', R > 0.1 ? 'SRY is on for a few days' : S > 0.35 ? 'SOX9 keeps itself on' : w < 6.2 ? 'Nothing decided yet' : stuck ? 'No push came: no testis' : 'No push came: the other path wins'); s.read('b', `Chromosomes ${y ? 'XY' : 'XX'}`); s.read('c', name === 'undecided' ? 'Gland can still become either' : name === 'undeveloped' ? 'Gland usually stays small, without egg cells' : `Gland becomes ${name === 'testis' ? 'a testis' : 'an ovary'}`);
+      s.read('a', R > 0.1 ? 'SRY is on for a few days' : S > 0.35 ? 'SOX9 keeps itself on' : w < 6.2 ? 'Nothing decided yet' : stuck ? 'No push came: no testis' : 'No push came: the other path wins'); s.read('b', y ? 'XY' : 'XX'); s.read('c', name === 'undecided' ? 'Gland can still become either' : name === 'undeveloped' ? 'Gland usually stays small, without egg cells' : `Gland becomes ${name === 'testis' ? 'a testis' : 'an ovary'}`);
     },
     chart(ctx, w, h, c) {
       const { mx, my } = plot(ctx, { x: 48, y: 12, w: w - 210, h: h - 38, xmin: 4, xmax: 14, ymin: 0, ymax: 1.1, grid: 2, c, xlabel: 'weeks after fertilisation, 4 to 14', series: [{ data: curve.map((q) => [q[0], q[3]]), color: c.warn, width: 2 }, { data: curve.map((q) => [q[0], q[1]]), color: c.cold, width: 2.5 }, { data: curve.map((q) => [q[0], q[2]]), color: c.hot, width: 2.5 }, { data: [[p.week, 0], [p.week, 1.1]], color: c.muted, dash: [3, 4], width: 1 }] }), end = curve.at(-1), apart = Math.abs(end[1] - end[2]) > 0.2;
