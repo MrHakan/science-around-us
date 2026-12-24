@@ -1830,6 +1830,15 @@ export const SOURCES = {
     {"title":"Bath-Tub Vortex","by":"A. H. Shapiro","year":1962,"url":"https://doi.org/10.1038/1961080b0"},
     {"title":"The Bath-Tub Vortex in the Southern Hemisphere","by":"L. M. Trefethen et al.","year":1965,"url":"https://doi.org/10.1038/2071084a0"},
   ],
+  "weather-maps": [
+    {"title":"Getting a Handle on the Wind (METEO 3 course notes)","by":"Penn State University","year":2024,"url":"https://courses.ems.psu.edu/meteo3/node/2226"},
+    {"title":"JetStream: Air Pressure","by":"National Oceanic and Atmospheric Administration","year":2024,"url":"https://www.noaa.gov/jetstream/atmosphere/air-pressure"},
+    {"title":"JetStream: Air Masses","by":"National Oceanic and Atmospheric Administration","year":2024,"url":"https://www.noaa.gov/jetstream/synoptic/air-masses"},
+    {"title":"JetStream: The Norwegian Cyclone Model","by":"National Oceanic and Atmospheric Administration","year":2024,"url":"https://www.noaa.gov/jetstream/synoptic/norwegian-cyclone-model"},
+    {"title":"Aviation Weather, Advisory Circular 00-6A, chapter 4: Wind","by":"Federal Aviation Administration","year":1975,"url":"https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC%2000-6A%20Chap%204-6.pdf"},
+    {"title":"Short-term impacts of cold front passage on coastal water quality and material transport","by":"A. Katkar et al.","year":2025,"url":"https://doi.org/10.1038/s41598-025-27299-w"},
+    {"title":"JetStream: Synoptic Meteorology","by":"National Oceanic and Atmospheric Administration","year":2024,"url":"https://www.noaa.gov/jetstream/synoptic"},
+  ],
   "lightning": [
     {"title":"The physics of lightning","by":"J. R. Dwyer, M. A. Uman","year":2014,"url":"https://doi.org/10.1016/j.physrep.2013.09.004"},
     {"title":"Severe Weather 101: Lightning Basics","by":"NOAA National Severe Storms Laboratory","year":2025,"url":"https://www.nssl.noaa.gov/education/svrwx101/lightning/"},

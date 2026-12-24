@@ -26,7 +26,7 @@ const SHORT = {
   'home-electricity': 'Mains power', soap: 'Soap', crystals: 'Crystals', materials: 'Materials', batteries: 'Batteries',
   cooking: 'Cooking', ozone: 'Ozone', nutrition: 'Nutrition', 'gene-editing': 'Gene editing', embryo: 'Embryo', muscles: 'Muscles',
   plants: 'Plants', vision: 'Vision', learning: 'Memory', 'body-clock': 'Sleep', flocking: 'Flocks', 'solar-system': 'Planets',
-  eclipses: 'Eclipses', navigation: 'Navigation', atmosphere: 'Air', storms: 'Hurricanes', lightning: 'Lightning',
+  eclipses: 'Eclipses', navigation: 'Navigation', atmosphere: 'Air', storms: 'Hurricanes', 'weather-maps': 'Weather maps', lightning: 'Lightning',
   'sea-waves': 'Sea waves', ocean: 'Currents', 'ice-ages': 'Ice ages', aurora: 'Aurora', rocks: 'Rocks', 'black-holes': 'Black holes',
   galaxies: 'Galaxies',
   'ship-loading': 'Cargo', 'ship-speed': 'Ship speed', propellers: 'Propellers', anchoring: 'Anchors', canals: 'Canals', 'radar-sonar': 'Radar & sonar', 'sea-fog': 'Sea fog',

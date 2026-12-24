@@ -240,3 +240,20 @@ What the numbers on these pages rest on, checked in December 2026. Trivial numbe
 | Deepest hole 12 km; 1889, 1906, 1926, 1936, 1935, 1979, 2021 | textbook; the papers cited | ok |
 | Magnitude 7: two months of electricity for a million people | calculated: 550 GWh, 8.2 kWh a day each | ok |
 | 10 × 10 km and 50 × 20 km, 1.3 m of slip | calculated from the moment | averages, said on the page |
+
+## weather-maps
+
+| Claim (short) | Basis | Result |
+|---|---|---|
+| Isobars four hectopascal apart; 1013 hPa at sea level | [NOAA JetStream: Air Pressure](https://www.noaa.gov/jetstream/atmosphere/air-pressure); the 4 hPa step is the usual one on surface maps | ok |
+| Geostrophic wind 54 km/h for 4 hPa per 200 km at 50° | calculated: (1/ρf)(Δp/Δn) with ρ = 1.2 and f = 1.12 × 10⁻⁴ | ok |
+| Wind crosses the isobars by about 30° over land, about 10° over water, 45° or more over hills | [Penn State METEO 3](https://courses.ems.psu.edu/meteo3/node/2226); [FAA AC 00-6A, ch. 4](https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC%2000-6A%20Chap%204-6.pdf): about 10° over water | ok |
+| Drag k = f·tan(angle), so the lab reaches those angles | our choice; in truth the drag does not follow the latitude, and the page says so | model value, said on the page |
+| Around a low: push = V²/R + fV + kV, with R = 600 km | calculated (gradient-wind balance); R is chosen to fit the drawn low | model value, said on the page |
+| Air rises in a low (cloud, rain) and sinks in a high (clear) | [NOAA JetStream: Air Masses](https://www.noaa.gov/jetstream/synoptic/air-masses) | ok |
+| Cold fronts are steep and give a narrow band of showers; warm fronts are gentle and give wide, layered cloud and light rain | [NOAA JetStream: Air Masses](https://www.noaa.gov/jetstream/synoptic/air-masses) | ok |
+| Slopes of 1:70 (cold) and 1:200 (warm); front speeds 35 and 20 km/h; a rain band of 20 to 30 km | typical textbook values, inside the usual ranges (cold 1:50–1:100, warm 1:100–1:300) | model value, said on the page |
+| Temperature, pressure and wind traces in the town | curves fitted by us to the typical passage; not one measured day | model value, said on the page |
+| The cold front catches up with the warm front and makes an occlusion | [NOAA JetStream: Norwegian Cyclone Model](https://www.noaa.gov/jetstream/synoptic/norwegian-cyclone-model) | ok; only named on the page |
+| Torricelli 1643; maps after the telegraph; Bjerknes and the Bergen school after 1918 | encyclopaedia and agency histories; no paper opened | ok |
+| Field work on a passing cold front | [Katkar et al. 2025](https://doi.org/10.1038/s41598-025-27299-w) | ok |

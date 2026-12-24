@@ -32,7 +32,7 @@ export const TEXTBOOKS = [
       ['21 Viruses', 'viruses immunity'], ['22–24 Prokaryotes, protists and fungi', 'microbes tree-of-life soil'], ['25–26 Seedless plants and seed plants', 'plants flowers'], ['27–29 Animal diversity', 'animal-bodies animal-senses tree-of-life'], ['30–31 Plant form, soil and plant nutrition', 'plants soil nutrient-cycles'],
       ['32 Plant reproduction', 'flowers'], ['33 The animal body', 'homeostasis animal-bodies'], ['34 Animal nutrition and the digestive system', 'digestion nutrition'], ['35 The nervous system', 'neurons brain learning'], ['36 Sensory systems', 'vision hearing smell-taste skin animal-senses pain'],
       ['37 The endocrine system', 'hormones homeostasis'], ['38 The musculoskeletal system', 'skeleton muscles'], ['39 The respiratory system', 'breathing'], ['40 The circulatory system', 'circulation blood'], ['41 Osmotic regulation and excretion', 'kidneys membranes'],
-      ['42 The immune system', 'immunity allergies viruses'], ['43 Animal reproduction and development', 'embryo meiosis'], ['44 Ecology and the biosphere', 'ecosystems winds'], ['45 Population and community ecology', 'populations flocking ecosystems'], ['46 Ecosystems', 'nutrient-cycles ecosystems'], ['47 Conservation and biodiversity', 'ecosystems evolution'],
+      ['42 The immune system', 'immunity allergies viruses'], ['43 Animal reproduction and development', 'embryo meiosis'], ['44 Ecology and the biosphere', 'ecosystems winds weather-maps'], ['45 Population and community ecology', 'populations flocking ecosystems'], ['46 Ecosystems', 'nutrient-cycles ecosystems'], ['47 Conservation and biodiversity', 'ecosystems evolution'],
     ],
   },
   {
@@ -89,7 +89,7 @@ export const TEXTBOOKS = [
   {
     id: 'meb-cografya', title: 'Coğrafya 9–12: doğal sistemler', by: 'MEB, Türkiye', lang: 'tr', level: 'Lise', url: 'https://tymm.meb.gov.tr/ogretim-programlari/ders/cografya-dersi', free: 'Resmî program',
     units: [
-      ['9 Haritalar ve coğrafi konum', 'navigation'], ['9 Hava olayları, iklim sistemi ve iklim türleri', 'winds water-cycle atmosphere greenhouse ocean chaos sea-fog'], ['9 Nüfusun değişimi ve geleceği', 'populations'], ['9–10 Tehlike, risk ve afetler', 'plate-tectonics earth-interior storms soil'], ['10 Tektonik süreçler', 'plate-tectonics earth-interior'], ['10 Aşınım, birikim ve yeryüzü şekilleri', 'rivers glaciers rocks sea-waves'],
+      ['9 Haritalar ve coğrafi konum', 'navigation'], ['9 Hava olayları, iklim sistemi ve iklim türleri', 'winds weather-maps water-cycle atmosphere greenhouse ocean chaos sea-fog'], ['9 Nüfusun değişimi ve geleceği', 'populations'], ['9–10 Tehlike, risk ve afetler', 'plate-tectonics earth-interior storms soil'], ['10 Tektonik süreçler', 'plate-tectonics earth-interior'], ['10 Aşınım, birikim ve yeryüzü şekilleri', 'rivers glaciers rocks sea-waves'],
       ['11 Su kaynakları', 'rivers water-cycle clean-water'], ['11 Madenler ve enerji kaynakları', 'metals clean-power carbon'], ['11 Küresel iklim değişikliği', 'greenhouse ice-ages glaciers'], ['12 Toprak oluşumu ve kullanımı', 'soil nutrient-cycles'],
     ],
   },
