@@ -668,6 +668,16 @@ export const SOURCES = {
     {"title":"A Mathematical Theory of Communication","by":"C. E. Shannon","year":1948,"url":"https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf"},
     {"title":"Fiftieth Anniversary of First Digital Image Marked","by":"National Institute of Standards and Technology","year":2007,"url":"https://www.nist.gov/news-events/news/2007/05/fiftieth-anniversary-first-digital-image-marked"},
   ],
+  "growth": [
+    {"title":"College Algebra 2e, section 6.7: Exponential and Logarithmic Models","by":"OpenStax","url":"https://openstax.org/books/college-algebra-2e/pages/6-7-exponential-and-logarithmic-models"},
+    {"title":"Wheat and Chessboard Problem","by":"E. W. Weisstein, MathWorld","url":"https://mathworld.wolfram.com/WheatandChessboardProblem.html"},
+    {"title":"Anticipating trajectories of exponential growth","by":"F. Hutzler et al.","year":2021,"url":"https://doi.org/10.1098/rsos.201574"},
+    {"title":"How to better communicate the exponential growth of infectious diseases","by":"M. Schonger, D. Sele","year":2020,"url":"https://doi.org/10.1371/journal.pone.0242839"},
+    {"title":"Earthquake Magnitude, Energy Release, and Shaking Intensity","by":"US Geological Survey","url":"https://www.usgs.gov/programs/earthquake-hazards/earthquake-magnitude-energy-release-and-shaking-intensity"},
+    {"title":"FAO Cereal Supply and Demand Brief","by":"Food and Agriculture Organization of the United Nations","url":"https://www.fao.org/worldfoodsituation/csdb/en/"},
+    {"title":"Early Transmission Dynamics in Wuhan, China, of Novel Coronavirus–Infected Pneumonia","by":"Q. Li et al.","year":2020,"url":"https://doi.org/10.1056/NEJMoa2001316"},
+    {"title":"Log or Linear? Distinct Intuitions of the Number Scale in Western and Amazonian Indigene Cultures","by":"S. Dehaene et al.","year":2008,"url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC2610411/"},
+  ],
   "photons": [
     {"title":"University Physics Volume 3, section 6.1: Blackbody Radiation","by":"OpenStax","url":"https://openstax.org/books/university-physics-volume-3/pages/6-1-blackbody-radiation"},
     {"title":"University Physics Volume 3, section 6.2: Photoelectric Effect","by":"OpenStax","url":"https://openstax.org/books/university-physics-volume-3/pages/6-2-photoelectric-effect"},

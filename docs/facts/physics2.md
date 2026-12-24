@@ -530,3 +530,23 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | There is a floor for packing without loss | [Shannon 1948](https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf) | ok |
 | First scanned picture 1957, 176 points a side, a three-month-old | [NIST 2007](https://www.nist.gov/news-events/news/2007/05/fiftieth-anniversary-first-digital-image-marked) | ok |
 | Huffman 1952; sensor filters; HEIC, WebP and AVIF need about half; PNG halves a photo; television of eight million points | general knowledge, no source opened | ok |
+
+## growth
+
+| Claim | Basis | Result |
+|---|---|---|
+| 2⁶³ = 9.2 million million million grains on the last square, twice that less one in all | calculated; [MathWorld](https://mathworld.wolfram.com/WheatandChessboardProblem.html) | ok |
+| A grain weighs 25 milligrams, a litre of rice 0.8 kilograms | [rice from Nepal, 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7450303/): 13 to 26 g for 1,000 grains, 0.81 to 0.88 g/cm³; we take the upper end and a loose heap | ok, said on the page |
+| Heaps: 48 cm to 5 km high, slope 34 degrees | calculated as a cone; the slope is chosen | model value, said on the page |
+| 553 million tonnes of rice a year; the last square is 417 harvests | [FAO](https://www.fao.org/worldfoodsituation/csdb/en/), December 2026: 552.7 million tonnes, milled; calculated | ok; the brief changes every month |
+| Square 41: 27,500 tonnes, a cargo ship; Everest 8,849 m; highest building 828 m | calculated; heights are general knowledge | ok |
+| Pond: full after ten doublings, half one doubling before | calculated | ok |
+| Brake (doubling takes twice as long) from day 24: full on day 36; from day 12: day 48; taking half away wins one doubling | calculated by the lab | ok |
+| People guess exponential growth far too low; a scale in tens helps | [Hutzler et al. 2021](https://doi.org/10.1098/rsos.201574) | ok |
+| Telling the doubling time instead of the growth rate helps | [Schonger & Sele 2020](https://doi.org/10.1371/journal.pone.0242839) | ok |
+| Covid-19 at first doubled about once a week | [Li et al. 2020](https://doi.org/10.1056/NEJMoa2001316): 7.4 days in Wuhan | ok |
+| Rule of 70; 2 per cent 35 years, 7 per cent 10, 20 per cent 3.8 | calculated: ln 2 / ln(1 + r); [OpenStax College Algebra 6.7](https://openstax.org/books/college-algebra-2e/pages/6-7-exponential-and-logarithmic-models) for the doubling time | ok |
+| One step of magnitude: ten times the swing, 32 times the energy | [USGS](https://www.usgs.gov/programs/earthquake-hazards/earthquake-magnitude-energy-release-and-shaking-intensity) | ok |
+| Mundurucu people space numbers as on a scale in tens; disputed | [Dehaene et al. 2008](https://pmc.ncbi.nlm.nih.gov/articles/PMC2610411/), abstract and part of the text read; a [comment](https://doi.org/10.1126/science.1164773) (abstract read) offers another reason | ok, said in the story |
+| Weights from bee to airliner | general knowledge, typical values | ok |
+| Napier 1614, slide rule; paper, rumour and piano | general knowledge and calculation, no source opened | ok |
