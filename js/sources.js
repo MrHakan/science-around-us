@@ -1910,6 +1910,15 @@ export const SOURCES = {
     {"title":"Kepler’s Differential Equations","by":"M. Holder","year":2011,"url":"https://arxiv.org/abs/1105.3964"},
     {"title":"Earth Fact Sheet","by":"NASA","url":"https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"},
   ],
+  "spaceflight": [
+    {"title":"Ideal Rocket Equation","by":"NASA Glenn Research Center","url":"https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/ideal-rocket-equation/"},
+    {"title":"Saturn Launch Vehicles (press information)","by":"NASA","url":"https://www.nasa.gov/wp-content/uploads/static/history/alsj/02_Saturn_Launch_Vehicles_pp8-14.pdf"},
+    {"title":"Core Area of Expertise: Entry Systems","by":"NASA Ames Research Center","url":"https://www.nasa.gov/ames/core-area-of-expertise-entry-systems/"},
+    {"title":"Autonomous Precision Landing of Space Rockets","by":"L. Blackmore","year":2016,"url":"https://www.nae.edu/164334/Autonomous-Precision-Landing-of-Space-Rockets"},
+    {"title":"Looking Closer at the Saturn V","by":"Smithsonian National Air and Space Museum","year":2018,"url":"https://airandspace.si.edu/stories/editorial/looking-closer-saturn-v"},
+    {"title":"A Short History of Reentry and Recovery from Space","by":"R. Launius","year":2014,"url":"https://launiusr.wordpress.com/2014/12/01/a-short-history-of-reentry-and-recovery-from-space-in-less-than-1000-words/"},
+    {"title":"SpaceX Falcon 9 Returns to Flight, Sticks Landing at Cape Canaveral","by":"The Planetary Society","year":2015,"url":"https://www.planetary.org/articles/20151221-spacex-rtf-sticks-landing"},
+  ],
   "calendar": [
     {"title":"Leap Years","by":"U.S. Naval Observatory","url":"https://aa.usno.navy.mil/faq/leap_years"},
     {"title":"Introduction to Calendars","by":"U.S. Naval Observatory","url":"https://aa.usno.navy.mil/faq/calendars"},

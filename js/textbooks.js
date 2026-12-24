@@ -46,7 +46,7 @@ export const TEXTBOOKS = [
   {
     id: 'openstax-astronomy', title: 'Astronomy 2e', by: 'OpenStax', level: 'First year of university', url: 'https://openstax.org/details/books/astronomy-2e', free: 'Free, CC BY-NC-SA',
     units: [
-      ['1 Science and the universe', 'scale universe'], ['2 Observing the sky', 'navigation solar-system'], ['3 Orbits and gravity', 'orbits gravity'], ['4 Earth, Moon and sky', 'seasons moon-tides eclipses calendar'], ['5 Radiation and spectra', 'spectra photons waves'], ['6 Astronomical instruments', 'lenses'], ['7 Introduction to the Solar System', 'solar-system'],
+      ['1 Science and the universe', 'scale universe'], ['2 Observing the sky', 'navigation solar-system'], ['3 Orbits and gravity', 'orbits gravity spaceflight'], ['4 Earth, Moon and sky', 'seasons moon-tides eclipses calendar'], ['5 Radiation and spectra', 'spectra photons waves'], ['6 Astronomical instruments', 'lenses'], ['7 Introduction to the Solar System', 'solar-system'],
       ['8 Earth as a planet', 'plate-tectonics atmosphere greenhouse'], ['9 Cratered worlds', 'comets moon-tides'], ['10 Venus and Mars', 'other-worlds'], ['11–12 Giant planets, rings and moons', 'other-worlds'], ['13–14 Comets, asteroids and meteorites', 'comets deep-time'], ['15–16 The Sun', 'stars nuclear-energy aurora'],
       ['17–19 Starlight, a census of stars and distances', 'star-distances spectra'], ['20–21 The birth of stars, exoplanets', 'exoplanets stars'], ['22–23 The lives and deaths of stars', 'stars'], ['24 Black holes and curved spacetime', 'black-holes relativity'], ['25–28 The Milky Way and other galaxies', 'galaxies'], ['29 The Big Bang', 'universe'], ['30 Life in the universe', 'exoplanets'],
     ],

@@ -332,3 +332,20 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | Summer hour 68, winter hour 52 minutes | own calculation for 26° north, sunrise to sunset | ok |
 | Order of days with 25 hours | own calculation | ok |
 | Countries: Italy, Spain, Portugal, Poland 1582, Britain 1752, Russia 1918, Greece 1923; ten-day week in France; Chinese New Year; Egyptian week of ten days | the last from Cockcroft and Symons, the others general knowledge | ok |
+
+## spaceflight
+
+| Claim | Basis | Result |
+|---|---|---|
+| Rocket equation | [NASA Glenn](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/ideal-rocket-equation/), read | ok |
+| Saturn V: first part 4,792,000 lb with 4,492,000 lb of fuel, second 1,037,000 / 942,000, third 262,000 / 228,000; 150 s; whole weight 6.2 million lb | [NASA press information](https://www.nasa.gov/wp-content/uploads/static/history/alsj/02_Saturn_Launch_Vehicles_pp8-14.pdf), excerpt with the table read | ok, in rounded tonnes; ship 45 t |
+| First and second part fell into the ocean | [Smithsonian](https://airandspace.si.edu/stories/editorial/looking-closer-saturn-v), passage read | ok |
+| Exhaust 2.8 and 4.13 km/s, 9.4 km/s to reach an orbit | general values, no source opened | rounded, said on the page |
+| 12.3 against 8.4 km/s | our sum with the rocket equation | ok, named as our sum |
+| Heat comes from squeezed air | [NASA Ames](https://www.nasa.gov/ames/core-area-of-expertise-entry-systems/), read (up to 7,000 °F); Blackmore and Launius loosely write “friction” | ok |
+| Blunt shape by H. Julian Allen, shock wave stands off, ablating shields | [Launius 2014](https://launiusr.wordpress.com/2014/12/01/a-short-history-of-reentry-and-recovery-from-space-in-less-than-1000-words/), read; year 1951 in an encyclopedia excerpt | “early 1950s” |
+| Front edge of the Apollo shield above 2,500 °C; F9R about 80 t, up to 6 g; cannot hover well, zero speed at zero height; fins, legs, boostback and landing burn | [Blackmore 2016](https://www.nae.edu/164334/Autonomous-Precision-Landing-of-Space-Rockets); the page itself was closed to us, passages read in a copy on scribd.com | ok |
+| Glow by q = 1.74·10⁻⁴·√(ρ/R)·v³ and radiation | Sutton–Graves formula from general knowledge, no source opened | estimate, said on the page |
+| First stage back after a satellite launch on 21 December 2015 | [Planetary Society](https://www.planetary.org/articles/20151221-spacex-rtf-sticks-landing), excerpt read | ok |
+| Booster model: 26 t empty, 9 t fuel, 850 kN, weakest thrust 42 % | chosen by us, close to published values | said on the page |
+| Tsiolkovsky 1903; shooting stars; the energy of a kilogram would melt it several times over | general knowledge; the last: 30 MJ against about 1–1.3 MJ to heat and melt a kilogram of steel or aluminium | ok |
