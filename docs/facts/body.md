@@ -1,4 +1,4 @@
-Which facts and numbers of the 20 ideas about the body were checked, against what, and what changed (December 2026). “Textbook” means common textbook knowledge; no paper was opened for it.
+Which facts and numbers of the ideas about the body were checked, against what, and what changed (December 2026). “Textbook” means common textbook knowledge; no paper was opened for it.
 
 ## Bones and joints (`skeleton`)
 
@@ -325,3 +325,26 @@ Which facts and numbers of the 20 ideas about the body were checked, against wha
 | Sugar in an onion | calculated: 4.2 against 10.4 g in 100 g | corrected: now “a little less than half” |
 | Patterns of the foods and scents | invented | model value, said on the page |
 | Hänig 1901, Ikeda 1908, Buck and Axel 1991, Julius 1997 | textbook | ok |
+
+## Pain, warmth and cold (`pain`)
+
+Written in December 2026. The three scenes are models: the values named “chosen” are ours and the page says so.
+
+| Claim | Basis | Result |
+|---|---|---|
+| Touch near a laser pulse makes it hurt less, most strongly close by | [Mancini et al. 2014](https://doi.org/10.1016/j.pain.2013.12.024): lower ratings with touch (P = 0.007); the bias falls with distance up to 9 cm | ok |
+| Touch fibres excite inhibitory cells in the dorsal horn; Melzack and Wall 1965; the first wiring diagram was corrected | [Comitato & Bardoni 2021](https://doi.org/10.3390/ijms22010414) | ok |
+| Rubbing halves the signals (28 to 14 a second) | our choice: leaky counter with push 0.6, leak 30 ms, brake 0.5 fading in 30 ms, ten fibres with 9 signals a second at most; no measured size was found that could be used | model value, said on the page |
+| Comfort from a partner lowers pain | [von Mohr et al. 2018](https://doi.org/10.1093/scan/nsy085) | ok |
+| People without pain get badly hurt, some die young | [Drissi et al. 2020](https://doi.org/10.1093/bmb/ldaa003): “very considerable morbidity and mortality”, bitten lips and tongue, joint damage | ok |
+| Neutral zone about 30–36 °C; cool fibres most active at 25 °C, warm fibres at 45 °C; adaptation complete in about 25 minutes between 28 and 37.5 °C on the forearm | [Jones 2009](https://doi.org/10.4249/scholarpedia.7955), citing Kenshalo & Scott 1966 | ok |
+| Skin follows the water in 25 s, zero point in 4 min, words for the feelings | our choice, so that adaptation is complete after about 20 to 25 minutes | model value, said on the page |
+| Healthy skin hurts from 44 °C; 2.6 to 4.5 °C less after two reddening doses of UVB | [Siebenga et al. 2019](https://doi.org/10.1002/ejp.1353): 44.0 ± 3.6 °C before; difference from 13 hours on | ok |
+| Pain limit with a light (41.6 °C) and a strong burn (40.0 °C) | our curve 4.5 × (1 − e^(−0.75 × dose)) through the measured range; the gain from 2 to 3 doses is small in [Rother & Rother 2011](https://doi.org/10.2147/jpr.s24821) | model value, said on the page |
+| Painkiller undoes half of the shift | our choice; ibuprofen raised the limit only in the second period of Rother & Rother 2011 | model value, said on the page |
+| Heat channel TRPV1 opens at about 43 °C; prostaglandins bring it down below 35 °C in cells | [Moriyama et al. 2005](https://doi.org/10.1186/1744-8069-1-3): 40.7 to 30.6 °C in one cell line | ok, page says “some degrees earlier” |
+| No ice on sunburn; cool shower | [NHS](https://www.nhs.uk/conditions/sunburn/) | ok |
+| Locke 1690: same water cold and warm | [text at Project Gutenberg](https://www.gutenberg.org/ebooks/10615), book II, chapter 8, § 21 | ok |
+| Julius: gene library, chilli, one gene, heat sensor; late 1990s | [Nobel press release 2021](https://www.nobelprize.org/prizes/medicine/2021/press-release/) | ok |
+| Itch: signals of scratching or cooling hold it back in the spinal cord | [Kardon et al. 2014](https://doi.org/10.1016/j.neuron.2014.02.046) | ok |
+| Vibration during a dentist’s injection | [Hegde et al. 2019](https://doi.org/10.17245/jdapm.2019.19.3.143) and others; trials in children | ok |
