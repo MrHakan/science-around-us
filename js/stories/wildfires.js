@@ -1,0 +1,61 @@
+export default [
+  {
+    slug: 'why-does-a-wildfire-run-uphill',
+    q: 'How does a wildfire spread, and why faster uphill?',
+    path: ['wildfires', 'reaction-energy', 'winds'],
+    answer: 'A fire heats and dries what lies ahead of it until that burns as well. Wind bends the flames forward and brings fresh oxygen. On a slope the plants above lie closer to the flames and are warmed from below. As a rule of thumb, a fire runs twice as fast for every ten degrees of slope.',
+    steps: [
+      { title: 'A calm day', text: 'A dry pine wood, level ground, no wind. The flames stand upright and heat mainly the air above them. The fire creeps outwards in all directions, less than three metres a minute. So in this lab it needs more than six hours for one kilometre.', view: 'spread', set: { mode: 'spread', wind: 0, slope: 0, wet: 6, embers: false }, act: 'run', speed: 3, hold: 15, memos: [{ at: 'flames', title: 'Creeping', text: 'Each plant has to be heated by its neighbour.' }] },
+      { title: 'Wind comes up', text: 'Now a strong wind of 40 kilometres an hour blows. It presses the flames forward onto the dry needles, and the fire becomes a long tongue. As a rule of thumb it runs at a tenth of the wind speed, so about as fast as somebody walking.', view: 'spread', set: { wind: 40 }, act: 'run', hold: 16, memos: [{ at: 'flames', title: 'Leaning forward', text: 'The flames touch what will burn next.' }] },
+      { title: 'And now uphill', text: 'The same wind, but the ground rises by ten degrees. What lies above comes closer to the flames, and hot air streams up the slope. The front runs about twice as fast. Nobody can count on outrunning a fire uphill.', view: 'front', set: { slope: 10 }, act: 'run', speed: 0.6, hold: 16, memos: [{ at: 'ahead', title: 'Warmed from below', text: 'Up here all dries out before the flames arrive.' }] },
+      { title: 'Damp needles', text: 'If the dead needles hold more water, the fire must first drive it out. That costs heat. With 20 percent of water the front gets much slower, and above about 28 percent it goes out in this lab. That is why hot, dry weeks are dangerous.', view: 'spread', set: { slope: 0, wet: 20 }, act: 'run', speed: 1.5, hold: 15, memos: [{ at: 'flames', title: 'Water first', text: 'Only when it is gone do the needles get hot enough.' }] },
+      { title: 'Flying embers', text: 'Burning bark and cones rise with the hot air. The wind carries them ahead, where they start new fires. In California in 2018 most landed one to five kilometres ahead. So a road or a river alone does not stop such a fire.', view: 'spread', set: { wind: 50, wet: 6, embers: true }, act: 'run', speed: 0.7, hold: 16, memos: [{ at: 'spot', title: 'A new fire', text: 'It burns before the front has come.' }] },
+      { title: 'What that means', text: 'A fire can change its direction and speed within minutes. So if you are told to leave, go early, and do as the authorities say. If you see smoke in a wood, keep away and call the emergency number.', view: 'spread', set: { wind: 30, slope: 10 }, act: 'run', speed: 0.6, hold: 15, memos: [{ at: 'black', title: 'Burnt', text: 'Even here embers can glow for days.' }] },
+    ],
+    sources: [
+      { title: 'The 10% wind speed rule of thumb for estimating a wildfire’s forward rate of spread in forests and shrublands', by: 'M. G. Cruz and M. E. Alexander', year: 2019, url: 'https://doi.org/10.1007/s13595-019-0829-8' },
+      { title: 'The Vesta Mk 2 rate of fire spread model: a user’s guide', by: 'M. G. Cruz et al., CSIRO', year: 2021, url: 'https://research.csiro.au/vestamk2/wp-content/uploads/sites/443/2021/12/Vesta-Mk-2-users-guide-2021-1.pdf' },
+      { title: 'Plume-Coupled Long-Range Spotting Drove the Explosive Spread of the 2018 Camp Fire', by: 'Journal of Geophysical Research: Atmospheres', url: 'https://doi.org/10.1029/2025JD045798' },
+    ],
+  },
+  {
+    slug: 'how-can-a-forest-need-fire',
+    q: 'How can a forest need fire?',
+    path: ['wildfires', 'plants', 'ecosystems'],
+    answer: 'Some trees live with fire. The Turkish pine and the Aleppo pine keep part of their cones closed for years. In the heat of a fire these open, and seeds fall onto bare, bright ground. Other plants sprout again from the root. But if the next fire comes too soon, the young pines have no seed yet, and the wood is lost.',
+    steps: [
+      { title: 'A pine wood by the sea', text: 'Here stands a wood of Turkish pines, as they grow around the eastern Mediterranean. Between them live low oak bushes. In front lie a closed cone and a trunk that has been cut through. Many plants here have ways to get through a fire.', view: 'need', set: { mode: 'need', gap: 40 }, hold: 14, memos: [{ at: 'wood', title: 'Turkish pine', text: 'It grows from Greece and Türkiye to Lebanon.' }] },
+      { title: 'A cone that waits', text: 'Resin glues the scales of these cones together. So they hang on the tree for years, with the seeds safe inside. When it gets very hot the resin melts. The scales bend open, and winged seeds sail down onto the ash.', view: 'cone', act: 'heat', speed: 0.8, hold: 15, memos: [{ at: 'seed', title: 'Winged seeds', text: 'They fall when the fire has passed.' }] },
+      { title: 'Thick bark', text: 'Some trees go another way. Where fires only creep along the ground, a thick bark protects them. Beneath it lies a thin green living layer that must not get too hot. If the fire climbs into the crowns, bark alone does not help.', view: 'bark', hold: 14, memos: [{ at: 'bark', title: 'A coat', text: 'Black outside, alive underneath.' }] },
+      { title: 'A fire every 40 years', text: 'Now 128 years go by. Every 40 years a big fire kills all the pines. But thousands of seeds lie in their cones. In the light and ash the young ones come up densely. Bushes sprout from the root, and flowers bloom for a few years.', view: 'need', set: { gap: 40 }, act: 'decades', speed: 1.2, hold: 18, memos: [{ at: 'bush', title: 'From the root', text: 'The bush was burnt only above the ground.' }] },
+      { title: 'A fire every ten years', text: 'The same wood, but it burns every ten years. The first time all goes well. Then the young pines burn before they carry enough ripe seed. That takes about 15 years. After a few fires only bushes and grass are left.', view: 'need', set: { gap: 10 }, act: 'decades', speed: 1.7, hold: 18, memos: [{ at: 'wood', title: 'Too soon', text: 'No seed, no young trees.' }] },
+      { title: 'So does it need fire?', text: 'Not every forest does. A rainforest or a beech wood has hardly any defence. And this pine also grows without fire, only with fewer young. It is made for a fire now and then. For people and animals each one is still a disaster.', view: 'need', set: { gap: 130 }, act: 'decades', hold: 18, memos: [{ at: 'wood', title: 'Without fire', text: 'Old trees fall, and some young ones follow.' }] },
+    ],
+    sources: [
+      { title: 'Is the Reproduction Capacity of Pinus brutia Stands 20 Years after Wildfire Efficient to Secure Forest Restoration in the Case of a Fire Re-Occurrence?', by: 'P. Ganatsas et al.', year: 2021, url: 'https://pdfs.semanticscholar.org/efc6/006759f049b9a8da7569d30922c1ba52557e.pdf' },
+      { title: 'Fire frequency, as well as stress response and developmental gene control serotiny level variation in Pinus halepensis', by: 'B. Romero et al.', year: 2023, url: 'https://doi.org/10.1002/ece3.9919' },
+      { title: 'Site quality effects on post-fire regeneration of Pinus brutia forest on a Greek island', by: 'I. A. Spanos et al.', year: 2001, url: 'https://doi.org/10.1111/j.1654-109X.2001.tb00491.x' },
+      { title: 'Bark thickness and fire regime', by: 'J. G. Pausas', year: 2015, url: 'https://doi.org/10.1111/1365-2435.12372' },
+    ],
+  },
+  {
+    slug: 'how-do-you-stop-a-huge-wildfire',
+    q: 'How do you stop a fire that is bigger than any hose?',
+    path: ['wildfires', 'reaction-energy', 'weather-maps'],
+    answer: 'Not with water alone. Crews take away what the fire lives on: they clear strips down to bare soil and put out what flies across. Sometimes professionals burn a strip on purpose before the front arrives. In very strong wind even that fails. Then all that helps is to get people away and wait for calmer weather.',
+    steps: [
+      { title: 'A strip without fuel', text: 'Across the wood runs a strip 50 metres wide where nothing can burn. The wind blows at 40 kilometres an hour. The front reaches the strip, but embers fly over it, and behind it burns on. By itself such a strip seldom stops a strong fire.', view: 'stop', set: { mode: 'stop', wind: 40, wide: 50, crew: false, heap: false }, act: 'run', hold: 18, memos: [{ at: 'gapline', title: 'The fuel break', text: 'Bare soil. But embers do not care.' }] },
+      { title: 'With people it works', text: 'Now a crew waits behind the strip. It puts out each small fire as soon as it starts. In the lab this holds most of twenty such fires. In southern California fires stopped at 46 of 100 such meetings, almost always because crews were there.', view: 'line', set: { crew: true }, act: 'run', hold: 18, memos: [{ at: 'engine', title: 'The crew', text: 'The strip gives them a place to work and a way out.' }] },
+      { title: 'Fire against fire', text: 'Shortly before the front arrives, the crew burns the wood just in front of the strip. When the big fire comes, it finds only ash there. This is called a backfire. Only trained crews may do it, for it can go wrong itself.', view: 'line', set: { back: true }, act: 'run', hold: 18, memos: [{ at: 'gapline', title: 'Already burnt', text: 'The bare strip has grown wider.' }] },
+      { title: 'When the wind is too strong', text: 'With 60 kilometres an hour hardly anything helps. Embers fly further than any strip is wide, and there are too many of them. Crews then pull back, protect what they can, and wait until the wind drops. Many great fires end only with rain.', view: 'stop', set: { wind: 60, back: false }, act: 'run', hold: 16, memos: [{ at: 'gapline', title: 'Too weak', text: 'In this lab hardly any of twenty is held.' }] },
+      { title: 'When dead wood piles up', text: 'In some dry forests small fires once cleared the ground every few years. If all of them are put out, dead wood gathers. The next fire burns hotter and throws more embers. In the lab the same break then holds far fewer fires.', view: 'line', set: { wind: 40, back: false, heap: true }, act: 'run', hold: 17, memos: [{ at: 'gapline', title: 'More fuel', text: 'Same wind, same strip, a stronger fire.' }] },
+      { title: 'Not true everywhere', text: 'This does not hold for all forests. In California’s shrublands fires have not grown larger since 1910, although people fight them. And in southern Europe less area burned from 1985 to 2011, probably also because fires were fought better. What helps depends on the land.', view: 'stop', set: { heap: false, wind: 20, crew: true }, act: 'run', speed: 2, hold: 16, memos: [{ at: 'engine', title: 'Small fires', text: 'In light wind a crew holds nearly all of them.' }] },
+    ],
+    sources: [
+      { title: 'Factors affecting fuel break effectiveness in the control of large fires on the Los Padres National Forest, California', by: 'A. D. Syphard, J. E. Keeley and T. J. Brennan', year: 2011, url: 'https://pubs.usgs.gov/publication/70006146' },
+      { title: 'Fire suppression makes wildfires more severe and accentuates impacts of climate change and fuel accumulation', by: 'M. R. Kreider et al.', year: 2024, url: 'https://doi.org/10.1038/s41467-024-46702-0' },
+      { title: 'Reexamining fire suppression impacts on brushland fire regimes', by: 'J. E. Keeley, C. J. Fotheringham and M. Morais', year: 1999, url: 'https://doi.org/10.1126/science.284.5421.1829' },
+      { title: 'Decreasing Fires in Mediterranean Europe', by: 'M. Turco et al.', year: 2016, url: 'https://doi.org/10.1371/journal.pone.0150663' },
+    ],
+  },
+];
