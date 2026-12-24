@@ -409,3 +409,16 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | People understand "out of a thousand" better than percentages | [Hoffrage et al. 2015](https://doi.org/10.3389/fpsyg.2015.01473): natural frequencies raise correct inferences by about 37 points | ok |
 | Screening programmes are judged on more than this one number; a positive needs a second test | [EUSOBI position paper 2017](https://doi.org/10.1007/s00330-016-4612-z) | ok |
 | Pascal and Fermat 1654; Bernoulli's law of large numbers 1713; de Moivre 1733; Galton's quincunx; Bayes 1763 | [Galton 1889](https://archive.org/details/naturalinherita01galtgoog), pp. 63–65 (the board with pins in quincunx order); [Bayes & Price 1763](https://zenodo.org/records/1432246), pp. 370–382 (Price’s letter, propositions 1–6); the other dates are encyclopaedia knowledge | ok |
+
+## mechanisms
+
+| Claim | Basis | Result |
+|---|---|---|
+| Pins in two pieces, pressed down by springs, right key brings them to the right position; idea used in Egypt about 4,000 years ago; father and son Linus Yale; flat key, patent of 1861 | [Lemelson-MIT](https://lemelson.mit.edu/resources/linus-yale), read; [Abetta](https://abetta.com.au/history-of-yale-pin-tumbler-lock/), excerpt read, which gives patents of 1865 | ok; the page says “the 1860s” |
+| Not explained on purpose: how locks are opened without a key | — | — |
+| 8 depths for each pin, 8ⁿ keys | our assumption and sum | said to be more than real |
+| Freely chosen pace of the legs, about 60–100 turns a minute | [Schmidt et al. 2022](https://doi.org/10.70252/PQEW7182), abstract; [Dunst et al. 2024](https://doi.org/10.3389/fphys.2024.1343601), abstract; “above 80” in Hebisz 2024; band 70–100 in a manufacturer's guide | rule of thumb |
+| 22 km/h with 100 W, 5 km/h on 8 %, push of 6.5 and 29 kg | our sum: 85 kg, rolling 0.006, air ½·1.2·0.5·v², cranks 17 cm, wheel 2.1 m | ok |
+| Eye-pointed needle, second thread by a shuttle, patent 1846, claim upheld in court | [Smithsonian, Howe](https://www.si.edu/object/1846-elias-howe-jrs-sewing-machine-patent-model%3Anmah_630930), read | ok |
+| Turning hook 1851, stationary bobbin 1852 | [Smithsonian, Wilson](https://www.si.edu/object/1851-allen-b-wilsons-patent-model-sewing-machine%3Anmah_1071027), read | ok |
+| Loop bulges as the needle rises, hook turns twice a stitch in many machines, several hundred stitches a minute, loops below with a loose upper thread, chain loses a few percent, electric cars mostly with one gear | general knowledge, no source opened | ok |

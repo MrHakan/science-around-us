@@ -155,6 +155,14 @@ export const SOURCES = {
     {"title":"OpenStax College Physics 2e, 9.6 — Forces and Torques in Muscles and Joints","url":"https://openstax.org/books/college-physics-2e/pages/9-6-forces-and-torques-in-muscles-and-joints"},
     {"title":"University Physics Volume 1, section 10.6: Torque","by":"OpenStax","url":"https://openstax.org/books/university-physics-volume-1/pages/10-6-torque"},
   ],
+  "mechanisms": [
+    {"title":"Linus Yale: Cylinder Lock","by":"Lemelson-MIT Program","url":"https://lemelson.mit.edu/resources/linus-yale"},
+    {"title":"1846: Elias Howe Jr.’s Sewing Machine Patent Model","by":"Smithsonian, National Museum of American History","url":"https://www.si.edu/object/1846-elias-howe-jrs-sewing-machine-patent-model%3Anmah_630930"},
+    {"title":"1851: Allen B. Wilson’s Patent Model of a Sewing Machine","by":"Smithsonian, National Museum of American History","url":"https://www.si.edu/object/1851-allen-b-wilsons-patent-model-sewing-machine%3Anmah_1071027"},
+    {"title":"Freely Chosen Cadence is Increased during Repeated Bouts of Submaximal Ergometer Pedalling","by":"A. Schmidt et al.","year":2022,"url":"https://doi.org/10.70252/PQEW7182"},
+    {"title":"Yale & the Modern Pin-Tumbler Lock","by":"Abetta Locksmiths","url":"https://abetta.com.au/history-of-yale-pin-tumbler-lock/"},
+    {"title":"Understanding optimal cadence dynamics: a systematic analysis of the power-velocity relationship in track cyclists","by":"A. K. Dunst et al.","year":2024,"url":"https://doi.org/10.3389/fphys.2024.1343601"},
+  ],
   "bridges": [
     {"title":"College Physics 2e, section 9.3: Stability","by":"OpenStax","url":"https://openstax.org/books/college-physics-2e/pages/9-3-stability"},
     {"title":"University Physics Volume 1, section 12.2: Examples of Static Equilibrium","by":"OpenStax","url":"https://openstax.org/books/university-physics-volume-1/pages/12-2-examples-of-static-equilibrium"},
