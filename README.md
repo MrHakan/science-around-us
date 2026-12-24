@@ -8,13 +8,13 @@ notes that pop up beside the thing they explain. Then take the model over and tr
 
 ## What is inside
 
-- **405 everyday questions**, each with its own address and a short animated explanation on a 3D model: the camera moves,
+- **408 everyday questions**, each with its own address and a short animated explanation on a 3D model: the camera moves,
   the model changes, memos appear on the spot, and every answer lists its sources. Play, pause, step back or have it read aloud.
-- **168 ideas** in four fields — physics (61), chemistry (31), biology (43), Earth & space (33) — chosen by comparing the main
+- **169 ideas** in four fields — physics (61), chemistry (31), biology (44), Earth & space (33) — chosen by comparing the main
   "big ideas of science" frameworks (Harlen's *Big Ideas of Science Education*, the NGSS core ideas,
   Atkins' *Galileo's Finger*, the AP course frameworks, Project 2061 and Feynman). The research and the brief
   for the pages are in [`docs/curriculum.md`](docs/curriculum.md).
-- **A 3D lab on every page**: 168 models built with three.js on WebGPU (WebGL 2 where WebGPU is missing), with controls, live
+- **A 3D lab on every page**: 169 models built with three.js on WebGPU (WebGL 2 where WebGPU is missing), with controls, live
   readouts and "i" notes. They compute what they show: particles, orbits, circuits, cells, waves, populations.
 - **Real things to look at**: organs and bones from open anatomy atlases that can be cut open, planets from NASA maps, scanned wood,
   stone and soil, and about 100 shared models of people, animals, houses, ships, machines and lab glass.

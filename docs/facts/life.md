@@ -1,6 +1,6 @@
 # Life: where the numbers come from
 
-Notes for maintainers: the measured facts, chosen values and corrections in the 22 ideas about living things, and what each one rests on. Checked in December 2026. Trivial numbers and plain arithmetic that was right are not listed.
+Notes for maintainers: the measured facts, chosen values and corrections in the ideas about living things, and what each one rests on. Checked in December 2026. Trivial numbers and plain arithmetic that was right are not listed.
 
 Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `model value, said on the page`. "Textbook" means that it stands in every introductory textbook; no paper was opened for it.
 | 17 million bacteria weigh 17 millionths of a gram | calculated: one thousandth of a billionth of a gram each | corrected: the lab said “less than a grain of dust” beside a grain of salt |
@@ -299,3 +299,29 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | Beef: a few percent of the energy in the feed | [Shepon 2016](https://doi.org/10.1088/1748-9326/11/10/105002): 3 % | corrected: was "about 10 percent … the rest is burned"; dung is now named, also in the short points; source added |
 | An oak feeds thousands of caterpillars, one brood needs thousands | [Audubon](https://www.audubon.org/magazine/new-research-further-proves-native-plants-offer-more-bugs-birds): 6,000 to 9,000 for a brood of chickadees; the number per oak is an order of magnitude, no count found | corrected: was "dozens of songbirds" on one tree |
 | 1911, 1925 to 1926, 1942, 1995 | textbook | ok |
+
+## animal-senses
+
+| Claim (short) | Basis | Result |
+|---|---|---|
+| Up to about 200 calls a second at the end; superfast throat muscles | [Ratcliffe et al. 2013](https://doi.org/10.1098/rsbl.2012.1031) (abstract read): up to 220 | ok |
+| Calls at each distance: 18 ms per metre, between 5 and 70 ms | our rule | model value, said on the page |
+| Air takes 1.7 dB per metre at 50 kHz | [Jakobsen et al. 2013](https://doi.org/10.3389/fphys.2013.00089): 1.7 dB/m at 20 °C, 50 % humidity | ok |
+| Echo from 3 m is 388 times weaker than from 1 m | calculated: 40 log 3 + 2 × 2 × 1.7 = 25.9 dB; the 1/d⁴ law is for a small target | ok |
+| Echo back after 17 ms (3 m) and 6 ms (1 m); ears at most about 50 µs apart | calculated with 343 m/s and 18 mm between the ears | ok |
+| Moths have ears and dive; tiger moths jam | [Wakefield et al. 2015](https://doi.org/10.1098/rsos.150291); [Corcoran et al. 2009](https://doi.org/10.1126/science.1174096) (abstract read, not free) | ok |
+| Pit notices 0.003 °C and 10.75 µW/cm²; mouse noticed up to 66 cm; pit 1–5 mm wide, membrane 15 µm, about 7,000 nerve endings | [Moon 2011](https://doi.org/10.5115/acb.2011.44.1.8) | ok |
+| Lab: a mouse at 18 °C is noticed up to about 64 cm | calculated: heat rays of a disc of 3 cm radius, fur 45 % of the way from air to 37 °C (chosen), pit 1.7 mm deep (chosen), heat loss fitted to the line above | model value, said on the page |
+| The pit’s picture is blurred | [Clark et al. 2022](https://doi.org/10.1242/jeb.244478) (abstract read) | ok |
+| Covered eyes or pits: fewer hits | [Chen et al. 2012](https://doi.org/10.1371/journal.pone.0034989) | ok |
+| A strike lasts less than a tenth of a second | [Higham et al. 2017](https://doi.org/10.1038/srep40412): 78 ms for one strike from close by | ok |
+| Snake channel is TRPA1, the wasabi and mustard receptor | [Gracheva et al. 2010](https://doi.org/10.1038/nature08943) | ok |
+| Robins read the tilt, not north and south; work in ultraviolet to green light, lost in yellow and red | [Wiltschko & Wiltschko 2019](https://doi.org/10.1098/rsif.2019.0295) | ok |
+| Magnetic protein in the eye is likely, not proved | [Nießner & Winklhofer 2017](https://doi.org/10.1007/s00359-017-1189-1) | ok |
+| Tilt 67° at 50° north | calculated: tan I = 2 tan φ | ok |
+| Scatter of the hops, strongest at medium tilt | our choice (von Mises distribution) | model value, said on the page |
+| The tilt counts, not the polarity (1972) | [Wiltschko & Wiltschko 1972](https://doi.org/10.1126/science.176.4030.62) (abstract read) | ok |
+| Blind people click and use the echo | [Thaler 2013](https://doi.org/10.3389/fphys.2013.00098) | ok |
+| Bees and ultraviolet marks on yellow flowers | [Horth et al. 2014](https://doi.org/10.1242/bio.20146445) | ok |
+| Bats have eyes; colour vision genes differ from family to family | [Simões et al. 2019](https://doi.org/10.1093/molbev/msy192) | ok |
+| Spallanzani and Jurine in the 1790s; Griffin with a physicist’s ultrasound equipment in 1938 | [Wikipedia: Animal echolocation](https://en.wikipedia.org/wiki/Animal_echolocation), Donald Griffin | ok |
