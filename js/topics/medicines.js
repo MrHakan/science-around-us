@@ -37,7 +37,7 @@ export default {
       title: 'Why some tablets must be swallowed whole',
       body: [
         '<p>The shape around the drug does a job. A hard <span class="term" data-def="A thin skin around a tablet that does not dissolve in acid, so the tablet opens only in the gut.">coat</span> survives the stomach acid and opens only further down. It protects a drug that acid would destroy, or protects the stomach from the drug.</p>',
-        '<p>A slow-release tablet holds a whole day’s dose in a sponge that lets it seep out over hours. Crush it, and the whole load enters the blood within an hour. The peak can be several times the safe one. People have died this way.</p>',
+        '<p>A slow-release tablet holds a whole day’s dose in a sponge that lets it seep out over hours. Crush it, and the whole load enters the blood within an hour. The peak can be several times the safe one.</p>',
         '<p>Which tablets may be crushed or opened is written down for every drug. If swallowing is hard, a pharmacist can usually find a liquid or another form.</p>',
       ].join(''),
     },

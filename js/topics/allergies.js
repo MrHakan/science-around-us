@@ -110,7 +110,7 @@ export default {
     { title: 'Allergic Rhinitis: A Clinical and Pathophysiological Overview', by: 'S. M. Nur Husna et al.', year: 2022, url: 'https://doi.org/10.3389/fmed.2022.874114' },
     { title: 'Allergic rhinitis', by: 'P. Small, P. K. Keith, H. Kim', year: 2018, url: 'https://doi.org/10.1186/s13223-018-0280-7' },
     { title: 'Epinephrine: the drug of choice for anaphylaxis — a statement of the World Allergy Organization', by: 'S. F. Kemp et al.', year: 2008, url: 'https://doi.org/10.1097/wox.0b013e31817c9338' },
-    { title: 'Structural basis for recognition of antihistamine drug by human histamine receptor', by: 'X. Peng et al.', year: 2022, url: 'https://doi.org/10.1038/s41467-022-33880-y' },
+    { title: 'Antihistaminic, anti-inflammatory, and antiallergic properties of the nonsedating second-generation antihistamine desloratadine: a review of the evidence', by: 'G. W. Canonica, M. Blaiss', year: 2011, url: 'https://doi.org/10.1097/WOX.0b013e3182093e19' },
     { title: 'The global burden of illness of peanut allergy: A comprehensive literature review', by: 'J. A. Lieberman et al.', year: 2021, url: 'https://doi.org/10.1111/all.14666' },
   ],
 };

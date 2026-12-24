@@ -31,8 +31,8 @@ export default {
     forces: { from: [0.4, 6.0, 5.6], at: [0, 2.0, 0] },
     turn: { from: [0.2, 4.6, 4.2], at: [-0.3, 2.0, 0.4] },
     front: { from: [0.3, 3.2, 12.0], at: [0.2, 2.1, 0] },
-    town: { from: [-2.4, 2.4, 5.2], at: [-2.9, 1.5, 0.4] },
-    wedge: { from: [1.4, 3.0, 7.0], at: [1.2, 1.9, 0] },
+    town: { from: [2.0, 2.7, 6.4], at: [2.1, 2.0, 0.3] },
+    wedge: { from: [0.2, 3.0, 7.4], at: [-0.2, 2.2, 0] },
   },
   params: {
     mode: { label: 'Show', value: 'map', options: [{ value: 'map', label: 'The map from above', view: 'home' }, { value: 'forces', label: 'One parcel of air', view: 'forces' }, { value: 'front', label: 'A front goes past', view: 'front' }] },
@@ -197,8 +197,8 @@ function parcel(s) {
 
 // ---------- a slice through a front ----------
 
-// The town sits at x = −2.9. The front comes from the left at 35 km/h for a cold front, 20 km/h for a warm one.
-const TOWN = -2.9, SPEED = { cold: 35, warm: 20 }, SLOPE = { cold: 1 / 70, warm: 1 / 200 }, START = { cold: 5.5, warm: 6.5 }, KM = 12; // one scene unit is 12 km
+// West is on the left. The front starts 101 (cold) or 113 km (warm) west of the town and travels to the right, with the new air behind it.
+const TOWN = 2.6, SPEED = { cold: 35, warm: 20 }, SLOPE = { cold: 1 / 70, warm: 1 / 200 }, START = { cold: 101, warm: 113 }, KM = 12; // one scene unit is 12 km
 function slice(s) {
   const { p, THREE } = s, { root, take, on } = own(s), rand = s.rng(19);
   const W = 13;
@@ -208,18 +208,18 @@ function slice(s) {
   const home = take(house(s, { w: 0.9, h: 0.6, d: 0.8, wall: 'plaster', roof: 'brick' }), TOWN, 1.5, 0.3);
   const mast = take(s.cyl(0.03, 0.9, 'steel'), TOWN + 0.75, 1.95, 0.3); const vane = s.group(s.box(0.32, 0.02, 0.1, 'white', { r: 0 }), s.cone(0.08, 0.18, 'red', { at: [0.2, 0, 0], rot: [0, 0, -Math.PI / 2] })); take(vane, TOWN + 0.75, 2.42, 0.3);
   // Cold air as a see-through wedge, warm air above and ahead of it.
-  const cold = s.mesh(new THREE.BoxGeometry(0.01, 0.01, 0.01), '#4f8fc4', { opacity: 0.45, side: 'double', rough: 0.2, cast: false }); take(cold); const edge = s.rope(3, 'blue', { r: 0.035, plain: true, cast: false }); root.add(edge.bodies.mesh, edge.joints.mesh);
+  const cold = s.mesh(new THREE.BoxGeometry(0.01, 0.01, 0.01), '#4f8fc4', { opacity: 0.45, side: 'double', rough: 0.2, cast: false }); take(cold); const edge = s.rope(42, 'blue', { r: 0.03, plain: true, cast: false }); root.add(edge.bodies.mesh, edge.joints.mesh);
   const warm = s.mesh(new THREE.PlaneGeometry(W, 2.4), '#e8b48c', { opacity: 0.16, side: 'double', plain: true, cast: false }); take(warm, 0, 2.9, -1.9);
   const clouds = Array.from({ length: 9 }, (_, i) => { const m = cloud(s, { size: rand.range(1.0, 1.7), opacity: 0.85, seed: i + 1 }); take(m); return { m, u: i / 9 }; });
   const NR = s.low ? 60 : 160, rain = take(s.many(new THREE.CylinderGeometry(0.012, 0.012, 0.16, 5), NR, '#9fd0e8', { cast: false, opacity: 0.8 })), drops = Array.from({ length: NR }, () => ({ x: 0, y: rand.range(0, 1), u: rand() }));
-  s.label('warm air', on(() => [W / 2 - 2.2, 3.1, 0]), { side: 'top', plain: true }); s.label('cold air', on(() => [-W / 2 + 1.6, 1.9, 0]), { side: 'top', plain: true });
-  s.anchor('nose', on(() => [front() + 0.1, 1.62, 0.4])); s.anchor('vane', on(() => [TOWN + 0.75, 2.5, 0.35])); s.anchor('cloudtop', on(() => [front() + (p.kind === 'cold' ? 0.3 : 2.2), 3.4, 0])); s.anchor('rain', on(() => [front() + (p.kind === 'cold' ? 0.1 : 1.6), 2.0, 0.3])); s.anchor('warm', on(() => [W / 2 - 2.0, 2.6, 0])); s.anchor('scene', on(() => [0, 1.7, 1.4]));
+  s.label('warm air', on(() => (p.kind === 'cold' ? front() < W / 2 - 1.8 && [inside(front() + 2.6), 2.9, 0] : [inside(front() - 1.6), 2.9, 0])), { side: 'top', plain: true }); s.label('cold air', on(() => { const x = inside(front() + (p.kind === 'cold' ? -1.9 : 4.6)); return chilly(x) && [x, 1.72, 0.5]; }), { side: 'top', plain: true });
+  s.anchor('nose', on(() => Math.abs(front()) < W / 2 && [front() - 0.15, 1.56, 0.45])); s.anchor('vane', on(() => [TOWN + 0.75, 2.5, 0.35])); s.anchor('cloudtop', on(() => [front() + (p.kind === 'cold' ? 0.3 : 2.2), 3.4, 0])); s.anchor('rain', on(() => [front() + (p.kind === 'cold' ? 0.1 : 1.6), 2.0, 0.3])); s.anchor('warm', on(() => [W / 2 - 0.9, 3.7, 0])); s.anchor('scene', on(() => [0, 1.7, 1.4]));
   /** Where the line between the two air masses meets the ground, in scene units. */
-  const front = () => START[p.kind] - (p.hour * SPEED[p.kind]) / KM;
+  const ahead = (hour) => START[p.kind] - hour * SPEED[p.kind], front = () => TOWN - ahead(p.hour) / KM, inside = (x) => clamp(x, -W / 2 + 0.6, W / 2 - 0.6), chilly = (x) => p.kind === 'cold' ? x < front() : x > front();
   const log = []; let clock = 0, drawn = '';
   // What the town measures. Cold front: a sharp drop and a jump in the wind; warm front: a slow rise.
   const weather = (hour) => {
-    const x = START[p.kind] - (hour * SPEED[p.kind]) / KM, d = (x - TOWN) * KM; // kilometres of the front ahead of the town, negative once it has passed
+    const d = ahead(hour); // kilometres of the front ahead of the town, negative once it has passed
     if (p.kind === 'cold') { const u = smooth(-d, -12, 25); return { T: lerp(21, 12, u), P: 1006 + 8 * Math.abs(d) / 60 + (d < 0 ? 4 * smooth(-d, 0, 70) : 0), wind: lerp(200, 290, smooth(-d, -8, 12)), rain: Math.exp(-((d / 18) ** 2)), cloudy: smooth(-d, -60, 10) * (1 - smooth(-d, 25, 110)) }; }
     const u = smooth(-d, -160, 20); return { T: lerp(8, 16, u), P: 1004 + 10 * Math.abs(d) / 220 + (d < 0 ? 1 * smooth(-d, 0, 80) : 0), wind: lerp(130, 215, smooth(-d, -60, 30)), rain: 0.55 * smooth(-d, -260, -10) * smooth(d, -35, 15), cloudy: smooth(-d, -340, 20) };
   };
@@ -228,15 +228,16 @@ function slice(s) {
     update(dt, t) {
       const x0 = front(), w = weather(p.hour), key = `${p.kind}|${(Math.round(x0 / 0.08) * 0.08).toFixed(2)}`;
       if (key !== drawn) { drawn = key;
-        // The wedge: the ground line, up the slope, and back along the top.
-        const top = p.kind === 'cold' ? 2.4 : 2.6, far = x0 - (top - 1.5) / (SLOPE[p.kind] * KM * (p.kind === 'cold' ? 1 : 1)), pts = [[x0, 1.5], [far, top], [-W / 2, top], [-W / 2, 1.5]];
-        const shape = new THREE.Shape(pts.map(([x, y]) => new THREE.Vector2(x, y))); cold.geometry.dispose(); cold.geometry = new THREE.ExtrudeGeometry(shape, { depth: 3.0, bevelEnabled: false }).translate(0, 0, -1.9); edge.set([[x0, 1.52, 0.45], [(x0 + far) / 2, (1.5 + top) / 2, 0.45], [far, top, 0.45]]);
+        // Cold front: the cold air lies behind the line, on the left. Warm front: it lies ahead, and the warm air climbs over it.
+        const top = p.kind === 'cold' ? 2.6 : 2.4, way = p.kind === 'cold' ? -1 : 1, height = (x) => Math.min(top, 1.5 + Math.max(0, (x - x0) * way) * SLOPE[p.kind] * KM), from = p.kind === 'cold' ? -W / 2 : clamp(x0, -W / 2, W / 2 - 0.02), to = p.kind === 'cold' ? clamp(x0, -W / 2 + 0.02, W / 2) : W / 2;
+        const roof = Array.from({ length: 41 }, (_, i) => { const x = lerp(from, to, i / 40); return [x, height(x) + 0.002]; }), shape = new THREE.Shape([[from, 1.5], ...roof, [to, 1.5]].map(([x, y]) => new THREE.Vector2(x, y)));
+        cold.geometry.dispose(); cold.geometry = new THREE.ExtrudeGeometry(shape, { depth: 3.0, bevelEnabled: false }).translate(0, 0, -1.9); edge.set(roof.map(([x, y]) => [x, y + 0.02, 0.45]));
         log.length = 0; for (let hh = 0; hh <= 12; hh += 0.1) { const q = weather(hh); log.push([hh, q.T, q.P, q.wind]); }
       }
       clouds.forEach((q, i) => { const base = p.kind === 'cold' ? x0 + lerp(-0.6, 0.9, q.u) : x0 + lerp(0.4, 5.5, q.u), hgt = p.kind === 'cold' ? lerp(2.3, 3.6, Math.sin(q.u * Math.PI)) : lerp(2.2, 3.4, q.u); q.m.position.set(base + 0.1 * Math.sin(t * 0.3 + i), hgt, lerp(-1.2, 0.4, (i % 3) / 2)); q.m.scale.setScalar(p.kind === 'cold' ? lerp(1.3, 0.8, q.u) : lerp(1.1, 0.7, q.u)); });
-      let k = 0; for (const d of drops) { d.u += dt * 0.9; if (d.u > 1) { d.u = 0; d.x = x0 + (p.kind === 'cold' ? rand.range(-0.5, 0.9) : rand.range(0.4, 4.4)); d.y = rand.range(-0.2, 0.3); } const wet = p.kind === 'cold' ? 1 : 0.6; if (k < Math.round(NR * w.rain * wet)) rain.at(k++, d.x, lerp(2.9, 1.55, d.u) + d.y, lerp(-1.2, 0.5, (k % 5) / 4), 1); } rain.show(k).done();
+      let k = 0; for (const d of drops) { d.u += dt * 0.9; if (d.u > 1) { d.u = 0; d.x = (p.kind === 'cold' ? rand.range(-0.5, 0.9) : rand.range(0.4, 4.4)); d.y = rand.range(-0.2, 0.3); } const wet = p.kind === 'cold' ? 1 : 0.6; if (k < Math.round(NR * w.rain * wet)) rain.at(k++, x0 + d.x, lerp(2.9, 1.55, d.u) + d.y, lerp(-1.2, 0.5, (k % 5) / 4), 1); } rain.show(k).done();
       vane.rotation.y = -(w.wind - 180) * DEG; void home;
-      if ((clock -= dt) < 0) { clock = 0.12; const d = (x0 - TOWN) * KM; s.read('a', Math.abs(d) < 3 ? 'going over the town now' : d > 0 ? `${fmt(d)} km away, coming` : `${fmt(-d)} km past the town`); s.read('b', `${fmt(w.T, 1)} °C`); s.read('c', `${fmt(w.P)} hPa`); s.read('d', w.rain > 0.45 ? (p.kind === 'cold' ? 'a short, heavy shower' : 'steady light rain') : w.cloudy > 0.6 ? 'grey and windy' : d > 0 ? 'still fine, cloud in the west' : 'clearing, cooler, brisk wind'); }
+      if ((clock -= dt) < 0) { clock = 0.12; const d = ahead(p.hour); s.read('a', Math.abs(d) < 3 ? 'going over the town now' : d > 0 ? `${fmt(d)} km away, coming` : `${fmt(-d)} km past the town`); s.read('b', `${fmt(w.T, 1)} °C`); s.read('c', `${fmt(w.P)} hPa`); s.read('d', w.rain > 0.45 ? (p.kind === 'cold' ? 'a short, heavy shower' : 'steady light rain') : w.cloudy > 0.6 ? 'grey and windy' : d > 0 ? 'still fine, cloud in the west' : 'clearing, cooler, brisk wind'); }
     },
     chart(ctx, w, h, c) {
       const { mx, my } = plot(ctx, { x: 60, y: 10, w: w - 100, h: h - 34, c, grid: 3, xmin: 0, xmax: 12, ymin: 0, ymax: 24, series: [{ data: log.map((d) => [d[0], d[1]]), color: c.hot, width: 2.8 }, { data: log.map((d) => [d[0], (d[2] - 996) * 1.1]), color: c.cold, width: 2.4, dash: [6, 4] }] });

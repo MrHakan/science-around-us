@@ -106,10 +106,10 @@ export default {
     },
   ],
   sources: [
-    { title: 'Getting a Handle on the Wind (METEO 3 course notes)', by: 'Penn State University', year: 2024, url: 'https://courses.ems.psu.edu/meteo3/node/2226' },
-    { title: 'JetStream: Air Pressure', by: 'National Oceanic and Atmospheric Administration', year: 2024, url: 'https://www.noaa.gov/jetstream/atmosphere/air-pressure' },
-    { title: 'JetStream: Air Masses', by: 'National Oceanic and Atmospheric Administration', year: 2024, url: 'https://www.noaa.gov/jetstream/synoptic/air-masses' },
-    { title: 'JetStream: The Norwegian Cyclone Model', by: 'National Oceanic and Atmospheric Administration', year: 2024, url: 'https://www.noaa.gov/jetstream/synoptic/norwegian-cyclone-model' },
+    { title: 'Getting a Handle on the Wind (METEO 3 course notes)', by: 'Penn State University', url: 'https://courses.ems.psu.edu/meteo3/node/2226' },
+    { title: 'JetStream: Air Pressure', by: 'National Oceanic and Atmospheric Administration', url: 'https://www.noaa.gov/jetstream/atmosphere/air-pressure' },
+    { title: 'JetStream: Air Masses', by: 'National Oceanic and Atmospheric Administration', url: 'https://www.noaa.gov/jetstream/synoptic/air-masses' },
+    { title: 'JetStream: The Norwegian Cyclone Model', by: 'National Oceanic and Atmospheric Administration', url: 'https://www.noaa.gov/jetstream/synoptic/norwegian-cyclone-model' },
     { title: 'Aviation Weather, Advisory Circular 00-6A, chapter 4: Wind', by: 'Federal Aviation Administration', year: 1975, url: 'https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC%2000-6A%20Chap%204-6.pdf' },
   ],
 };

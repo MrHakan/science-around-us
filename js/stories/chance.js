@@ -13,7 +13,7 @@ export default [
       { title: 'But chance has no memory', text: 'Five balls to the left in a row do not make the next one go right. The heap evens out because later balls are added, not because earlier ones are made up for. People get this wrong at roulette tables.', view: 'pegs', set: { rate: 3 }, hold: 14, memos: [{ at: 'peg', title: 'Every time fresh', text: 'The peg does not know what the last ball did.' }] },
     ],
     sources: [
-      { title: 'Statistics, section 3.1: Terminology (the long-run relative frequency)', by: 'OpenStax', year: 2022, url: 'https://openstax.org/books/statistics/pages/3-1-terminology' },
+      { title: 'Statistics, section 3.1: Terminology (the long-run relative frequency)', by: 'OpenStax', url: 'https://openstax.org/books/statistics/pages/3-1-terminology' },
       { title: 'Natural Inheritance (the quincunx)', by: 'F. Galton', year: 1889, url: 'https://archive.org/details/naturalinherita01galtgoog' },
     ],
   },
@@ -31,7 +31,7 @@ export default [
       { title: 'Why this matters', text: 'A coincidence that would be unlikely for one chosen pair becomes likely once you allow every pair. Fingerprint and DNA databases, or a run of illnesses in one street, are judged with exactly this care.', view: 'class', set: { size: 23 }, ease: 2, act: 'newClass', hold: 14, memos: [{ at: 'match', title: 'Looks like a sign', text: 'It is only arithmetic.' }] },
     ],
     sources: [
-      { title: 'Statistics, section 3.1: Terminology', by: 'OpenStax', year: 2022, url: 'https://openstax.org/books/statistics/pages/3-1-terminology' },
+      { title: 'Statistics, section 3.1: Terminology', by: 'OpenStax', url: 'https://openstax.org/books/statistics/pages/3-1-terminology' },
       { title: 'Quantifying bacterial evolution in the wild: A birthday problem for Campylobacter lineages', by: 'J. K. Calland et al.', year: 2021, url: 'https://doi.org/10.1371/journal.pgen.1009829' },
     ],
   },
@@ -51,7 +51,7 @@ export default [
     sources: [
       { title: 'Natural frequencies improve Bayesian reasoning in simple and complex inference tasks', by: 'U. Hoffrage et al.', year: 2015, url: 'https://doi.org/10.3389/fpsyg.2015.01473' },
       { title: 'Position paper on screening for breast cancer by the European Society of Breast Imaging', by: 'F. Sardanelli et al.', year: 2017, url: 'https://doi.org/10.1007/s00330-016-4612-z' },
-      { title: 'Statistics, section 3.1: Terminology', by: 'OpenStax', year: 2022, url: 'https://openstax.org/books/statistics/pages/3-1-terminology' },
+      { title: 'Statistics, section 3.1: Terminology', by: 'OpenStax', url: 'https://openstax.org/books/statistics/pages/3-1-terminology' },
     ],
   },
 ];

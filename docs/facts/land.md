@@ -256,4 +256,3 @@ What the numbers on these pages rest on, checked in December 2026. Trivial numbe
 | Temperature, pressure and wind traces in the town | curves fitted by us to the typical passage; not one measured day | model value, said on the page |
 | The cold front catches up with the warm front and makes an occlusion | [NOAA JetStream: Norwegian Cyclone Model](https://www.noaa.gov/jetstream/synoptic/norwegian-cyclone-model) | ok; only named on the page |
 | Torricelli 1643; maps after the telegraph; Bjerknes and the Bergen school after 1918 | encyclopaedia and agency histories; no paper opened | ok |
-| Field work on a passing cold front | [Katkar et al. 2025](https://doi.org/10.1038/s41598-025-27299-w) | ok |

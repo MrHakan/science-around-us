@@ -358,7 +358,7 @@ Written in December 2026. The three scenes are models; the values marked “chos
 | IgE on mast cells; an allergen must bridge two of them; histamine is ready-made in the bags | [Nur Husna et al. 2022](https://doi.org/10.3389/fmed.2022.874114); [Small et al. 2018](https://doi.org/10.1186/s13223-018-0280-7) | ok |
 | Early phase within about 20 minutes, late phase hours later; tablets work less on the late one | [Nur Husna et al. 2022](https://doi.org/10.3389/fmed.2022.874114) (early phase “within 20 min”); [Small et al. 2018](https://doi.org/10.1186/s13223-018-0280-7) | ok; the lab's late peak at about four hours is our choice |
 | Histamine widens vessels, makes them leak, and causes itching | [Small et al. 2018](https://doi.org/10.1186/s13223-018-0280-7) | ok |
-| An antihistamine sits in the H1 dock instead of histamine | [Peng et al. 2022](https://doi.org/10.1038/s41467-022-33880-y): structure of the receptor with the drug in it | ok |
+| An antihistamine sits in the H1 dock instead of histamine | [Canonica & Blaiss 2011](https://doi.org/10.1097/WOX.0b013e3182093e19) | ok |
 | About one person in five has hay fever | textbook; prevalence differs widely between countries and studies | said as “about one in five”, not from one source |
 | 7 litres of air a minute, 60 % of the grains stick, so 150 grains/m³ give about one grain every two minutes | calculated; the 60 % is chosen | model value, said on the page |
 | Cells empty and fill again with a time of 25 minutes; how strongly a grain fires a cell; the strength of the antihistamine (80 % of the docks) | our choice, fitted so that the picture matches what people describe | model value, said on the page |
@@ -385,6 +385,6 @@ Written in December 2026. The lab is a one-compartment model of a painkiller of 
 | A painkiller blocks cyclooxygenase, and the messengers make nerve endings touchy | [Theken et al. 2019](https://doi.org/10.1002/cpt.1446); [Moriyama et al. 2005](https://doi.org/10.1186/1744-8069-1-3) | ok |
 | The same enzyme family protects the stomach lining | textbook | ok |
 | Nine messengers a second in the sore knee, 1.1 in the healthy one, 85 % blocked | our numbers, to show the difference | model value, said on the page |
-| Crushing a slow tablet gives the whole load at once; which tablets may be crushed is written down | [Sus et al. 2024](https://doi.org/10.1111/cts.13752); [Thong et al. 2018](https://doi.org/10.1371/journal.pone.0193683); [Al-Hashimi et al. 2018](https://doi.org/10.3390/pharmaceutics10040176) | ok; the 800 mg tablet and its peak are the lab's |
+| Crushing a slow tablet gives the whole load at once; which tablets may be crushed is written down | [Sus et al. 2024](https://doi.org/10.1111/cts.13752); [Al-Hashimi et al. 2018](https://doi.org/10.3390/pharmaceutics10040176) | ok; the 800 mg tablet and its peak are the lab's |
 | Grapefruit juice raises the level of some drugs; caffeine half-life about 5 h | textbook | ok |
 | Elixir sulfanilamide 1937, more than a hundred dead, law in 1938; thalidomide 1961 | encyclopaedia and agency histories; no paper opened | ok |

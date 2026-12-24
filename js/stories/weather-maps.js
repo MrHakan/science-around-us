@@ -13,9 +13,9 @@ export default [
       { title: 'Why lows are wet and highs are dry', text: 'What flows in has to go somewhere, and it goes up. Rising air cools and its water turns to cloud. In the high the opposite happens: air sinks, warms and dries. That is the weather in one picture.', view: 'low', hold: 14, memos: [{ at: 'high', title: 'The high', text: 'Sinking air, dissolving cloud, fair weather.' }] },
     ],
     sources: [
-      { title: 'Getting a Handle on the Wind (METEO 3 course notes)', by: 'Penn State University', year: 2024, url: 'https://courses.ems.psu.edu/meteo3/node/2226' },
+      { title: 'Getting a Handle on the Wind (METEO 3 course notes)', by: 'Penn State University', url: 'https://courses.ems.psu.edu/meteo3/node/2226' },
       { title: 'Aviation Weather, Advisory Circular 00-6A, chapter 4: Wind', by: 'Federal Aviation Administration', year: 1975, url: 'https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC%2000-6A%20Chap%204-6.pdf' },
-      { title: 'JetStream: Air Masses', by: 'National Oceanic and Atmospheric Administration', year: 2024, url: 'https://www.noaa.gov/jetstream/synoptic/air-masses' },
+      { title: 'JetStream: Air Masses', by: 'National Oceanic and Atmospheric Administration', url: 'https://www.noaa.gov/jetstream/synoptic/air-masses' },
     ],
   },
   {
@@ -24,7 +24,7 @@ export default [
     path: ['weather-maps', 'water-cycle', 'winds'],
     answer: 'A wedge of cold air pushes in under the warm air and lifts it fast. The lifted air cools, its water turns to cloud, and a narrow band of heavy showers goes over. Behind it the wind swings round, the air is colder and the sky clears.',
     steps: [
-      { title: 'A warm afternoon', text: 'A slice through the air, twelve kilometres wide at the bottom. It is 21 degrees in the town, the wind is from the south, and far to the west a line of cold air is coming at about 35 kilometres an hour.', view: 'front', set: { mode: 'front', kind: 'cold', hour: 0 }, ease: 0, hold: 12, memos: [{ at: 'vane', title: 'The town', text: 'Thermometer, barometer and wind vane. Their traces are drawn below.' }] },
+      { title: 'A warm afternoon', text: 'A slice through the air, about 150 kilometres long and stretched upwards. It is 21 degrees in the town, the wind is from the south, and far to the west a line of cold air is coming at about 35 kilometres an hour.', view: 'front', set: { mode: 'front', kind: 'cold', hour: 0 }, ease: 0, hold: 12, memos: [{ at: 'vane', title: 'The town', text: 'Thermometer, barometer and wind vane. Their traces are drawn below.' }] },
       { title: 'A wedge, not a wall', text: 'Cold air is heavier, so it does not push the warm air sideways. It slides underneath and lifts it. The blue wedge rises about one metre in seventy along its front.', view: 'wedge', set: { hour: 2 }, ease: 3, hold: 13, memos: [{ at: 'nose', title: 'The cold nose', text: 'Steep, and that is why the lifting is sudden.' }] },
       { title: 'Towers of cloud', text: 'The lifted air cools as it rises. Its water turns to drops, and the cloud grows upwards in towers. The rain band of a cold front is narrow: often only twenty or thirty kilometres wide.', view: 'front', set: { hour: 2.5 }, ease: 2, hold: 13, memos: [{ at: 'cloudtop', title: 'Straight up', text: 'These towers can reach ten kilometres and bring thunder.' }] },
       { title: 'The shower, and the swing', text: 'The front goes over the town. In half an hour the temperature falls by several degrees, the pressure stops falling and starts to rise, and the wind swings from south to west.', view: 'town', set: { hour: 3.2 }, ease: 2.5, hold: 14, memos: [{ at: 'vane', title: 'It swings', text: 'The vane turns clockwise. Sailors call that veering.' }] },
@@ -32,9 +32,8 @@ export default [
       { title: 'A warm front is the other way round', text: 'Here warm air climbs over cold air, and the slope is three times gentler. So the cloud comes hours earlier, flat and grey, and the rain is light and lasts for hours. On the map both are lines, with triangles or half-circles.', view: 'front', set: { kind: 'warm', hour: 4 }, ease: 3, hold: 15, memos: [{ at: 'rain', title: 'Long and light', text: 'Drizzle for half a day instead of a sharp shower.' }] },
     ],
     sources: [
-      { title: 'JetStream: Air Masses', by: 'National Oceanic and Atmospheric Administration', year: 2024, url: 'https://www.noaa.gov/jetstream/synoptic/air-masses' },
-      { title: 'JetStream: The Norwegian Cyclone Model', by: 'National Oceanic and Atmospheric Administration', year: 2024, url: 'https://www.noaa.gov/jetstream/synoptic/norwegian-cyclone-model' },
-      { title: 'Short-term impacts of cold front passage on coastal water quality and material transport', by: 'A. Katkar et al.', year: 2025, url: 'https://doi.org/10.1038/s41598-025-27299-w' },
+      { title: 'JetStream: Air Masses', by: 'National Oceanic and Atmospheric Administration', url: 'https://www.noaa.gov/jetstream/synoptic/air-masses' },
+      { title: 'JetStream: The Norwegian Cyclone Model', by: 'National Oceanic and Atmospheric Administration', url: 'https://www.noaa.gov/jetstream/synoptic/norwegian-cyclone-model' },
     ],
   },
   {
@@ -51,9 +50,9 @@ export default [
       { title: 'What a forecaster does with it', text: 'Today a computer takes the measurements, chops the air into a grid and works out every box an hour ahead, over and over. The map stays, because it tells a person in one glance where the wind and the rain will be.', view: 'home', set: { lat: 50, gap: 200 }, ease: 3, hold: 15, memos: [{ at: 'table', title: 'Still drawn', text: 'Lines and fronts are a summary made for human eyes.' }] },
     ],
     sources: [
-      { title: 'JetStream: Air Pressure', by: 'National Oceanic and Atmospheric Administration', year: 2024, url: 'https://www.noaa.gov/jetstream/atmosphere/air-pressure' },
-      { title: 'Getting a Handle on the Wind (METEO 3 course notes)', by: 'Penn State University', year: 2024, url: 'https://courses.ems.psu.edu/meteo3/node/2226' },
-      { title: 'JetStream: Synoptic Meteorology', by: 'National Oceanic and Atmospheric Administration', year: 2024, url: 'https://www.noaa.gov/jetstream/synoptic' },
+      { title: 'JetStream: Air Pressure', by: 'National Oceanic and Atmospheric Administration', url: 'https://www.noaa.gov/jetstream/atmosphere/air-pressure' },
+      { title: 'Getting a Handle on the Wind (METEO 3 course notes)', by: 'Penn State University', url: 'https://courses.ems.psu.edu/meteo3/node/2226' },
+      { title: 'JetStream: Synoptic Meteorology', by: 'National Oceanic and Atmospheric Administration', url: 'https://www.noaa.gov/jetstream/synoptic' },
     ],
   },
 ];

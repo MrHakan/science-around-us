@@ -108,7 +108,7 @@ export default {
     },
   ],
   sources: [
-    { title: 'Statistics, section 3.1: Terminology', by: 'OpenStax', year: 2022, url: 'https://openstax.org/books/statistics/pages/3-1-terminology' },
+    { title: 'Statistics, section 3.1: Terminology', by: 'OpenStax', url: 'https://openstax.org/books/statistics/pages/3-1-terminology' },
     { title: 'Natural frequencies improve Bayesian reasoning in simple and complex inference tasks', by: 'U. Hoffrage et al.', year: 2015, url: 'https://doi.org/10.3389/fpsyg.2015.01473' },
     { title: 'Natural Inheritance (the quincunx)', by: 'F. Galton', year: 1889, url: 'https://archive.org/details/naturalinherita01galtgoog' },
     { title: 'An Essay towards solving a Problem in the Doctrine of Chances', by: 'T. Bayes, R. Price', year: 1763, url: 'https://doi.org/10.1098/rstl.1763.0053' },
