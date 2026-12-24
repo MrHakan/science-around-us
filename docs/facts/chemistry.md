@@ -413,3 +413,21 @@ Which numbers and claims of the 31 chemistry ideas were checked, on what basis, 
 | Wöhler "ended" the idea of a vital force in 1828 | [McKie 1944](https://doi.org/10.1038/153608a0): chemists went on asserting it; [Chemistry 2e, 20](https://openstax.org/books/chemistry-2e/pages/20-introduction): "one of the early chemists to refute" it | corrected: he shook it, it faded slowly; source added |
 | Receptor OR1A1 prefers the spearmint twin | [study](https://doi.org/10.1007/s00018-017-2576-z) | ok |
 | Four bonds, chains, groups | [Chemistry 2e, 20.1](https://openstax.org/books/chemistry-2e/pages/20-1-hydrocarbons), [Biology 2e, 2.3](https://openstax.org/books/biology-2e/pages/2-3-carbon) | sources replaced (were chapter opening pages) |
+
+## glue
+
+| Claim | Basis | Result |
+|---|---|---|
+| Glue must wet the surface and fill its valleys; attraction works only over tiny distances; grease and low surface energy stop it; glue hooks into pores | [von Fraunhofer 2012](https://pmc.ncbi.nlm.nih.gov/articles/PMC3296218/), passages read | ok |
+| Energies: epoxy 44.5, acrylic glass 37.5, polyethylene 31.6, PTFE 19.4, paraffin 24.8 (for grease) | [table of Diversified Enterprises](https://www.accudynetest.com/polytable_01.html), rows read | ok |
+| Clean glass is so high that glue spreads completely | [3M white paper](https://multimedia.3m.com/mws/media/755526O/innovations-in-bonding-to-low-surface-energy-white-paper.pdf), first three pages read: glass about 1,000 | ok |
+| Angles 0°, 33°, 47°, 71° and 60° with grease; 21 % and 36 % of the hold on glass | calculated by the lab with the rule of Girifalco and Good and our own rule for the time | model value, said on the page |
+| Superglue reacts when it meets the film of water on surfaces; sold as a liquid with stabilisers | [Duffy et al. 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC6017548/), passages read; [review of 2024](https://www.pcbiochemres.com/article_192843.html), passages read: moisture starts it, thin layers hold best | ok |
+| Hard after 5.9, 12, 23 and 2.6 seconds; chains of 14 to 100 links | calculated by the lab for 420 molecules with a chosen speed | model value, said on the page |
+| A hundred million million million molecules in a drop | 0.03 g with 125 g per mole: 1.4 × 10²⁰ | ok |
+| Coover 1942, again in 1951, on sale in 1958 | [Lemelson-MIT](https://lemelson.mit.edu/resources/harry-coover), read | ok |
+| Sticky notes: sparse single layer of small balls, limited contact, dust; 1968, 1974, United States 1980 | [Halford 2004](https://cen.acs.org/articles/82/i14/STICKY-NOTES.html), read | ok |
+| Balls of 50 to 75 thousandths of a millimetre that flatten and spring back | [Lam, Science Focus](https://sciencefocus.hkust.edu.hk/how-do-sticky-notes-work), read | ok |
+| Share of the paper that touches (16 %), loss with each use (4.5 %) | own estimate | model value, said on the page |
+| Pull = G b / (1 − cos φ) | [Kendall 1975](http://bdml.stanford.edu/twiki/pub/Rise/AdhesionModels/Kendall75peeling.pdf), read; [Li et al. 2018](https://www.frontiersin.org/articles/10.3389/fmech.2018.00022/full), abstract read | ok |
+| Birch tar of the Neanderthals, white glue, labels, plasters, soapy water for stuck fingers | general knowledge, no source opened | ok |

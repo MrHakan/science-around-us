@@ -1,0 +1,60 @@
+export default [
+  {
+    slug: 'how-does-a-machine-learn-to-read-digits',
+    q: 'How does a machine learn to read handwritten digits?',
+    path: ['machine-learning', 'algorithms', 'learning'],
+    answer: 'Nobody tells it the rules. It gets thousands of pictures, each with the right answer. Inside are thousands of dials, at first set by chance. After each picture every dial is turned a tiny bit, in the direction that would have made the answer better. Step by step patterns appear in it that tell a 3 from an 8.',
+    steps: [
+      { title: 'A beginner', text: 'On the left is a 3, drawn by the lab as if by hand, made of 144 dots. In the middle sit sixteen small cells, on the right ten answers. Every line between them has a dial, 2,490 in all, set by chance. So the machine is guessing: it gets about ten of a hundred pictures right.', view: 'read', set: { mode: 'read', seen: 0, digit: 3, messy: 60, size: '16' }, hold: 15, memos: [{ at: 'picture', title: 'Only numbers', text: 'For the machine this is a list of 144 numbers.' }] },
+      { title: 'The first lessons', text: 'Now it is really learning, here in your browser. It sees a picture, guesses, and is told the right answer. Then each dial is turned a very little, so that next time the guess would be a bit better. After 400 pictures it already gets most of them right.', view: 'read', set: { seen: 400 }, ease: 9, hold: 16, memos: [{ at: 'wires', title: 'Dials', text: 'Blue lines speak for an answer, red ones against it.' }] },
+      { title: 'Patterns nobody drew', text: 'Look at the cells after 4,000 pictures. At first there was only noise in them. Now you see blots and arcs. Each cell looks for something else: a stroke at the top, a gap on the left. Nobody planned this. It is what helped.', view: 'cells', set: { seen: 4000 }, ease: 9, hold: 16, memos: [{ at: 'cell', title: 'A taste of its own', text: 'Blue: I like it dark here. Red: I want it light.' }] },
+      { title: 'The exam', text: 'What counts are pictures that it has never studied. It is tested on 300 new ones and gets about 96 of a hundred right. A machine that only knew its lessons by heart would fail here. The curve below shows how the learning gets slower.', view: 'read', set: { digit: 7 }, hold: 15, memos: [{ at: 'verdict', title: 'A new picture', text: 'It has never seen this 7 before.' }] },
+      { title: 'Too untidy', text: 'Now the 7 is written worse and worse. The bars show how the machine hesitates. In the end it takes the 7 for a 1, and is quite sure of it. It can only be as good as its lessons, and nothing it studied was as crooked as this.', view: 'read', set: { messy: 150 }, ease: 7, hold: 14, memos: [{ at: 'verdict', title: 'The right answer', text: 'This bar should be the longest.' }] },
+      { title: 'Cat or dog?', text: 'Machines that tell cats from dogs work in the same way, only with millions of dials and real photos. They too get no rule such as “cats have pointed ears”. They get examples. So everything depends on which examples somebody has chosen.', view: 'read', set: { digit: 3, messy: 60 }, hold: 14, memos: [{ at: 'cell', title: 'Just larger', text: 'The turning of the dials is the same.' }] },
+    ],
+    sources: [
+      { title: 'CS231n: Neural Networks Part 1, Setting up the Architecture', by: 'Stanford University', url: 'https://cs231n.github.io/neural-networks-1/' },
+      { title: 'CS231n: Optimization, Stochastic Gradient Descent', by: 'Stanford University', url: 'https://cs231n.github.io/optimization-1/' },
+      { title: 'Shortcut Learning in Deep Neural Networks', by: 'R. Geirhos et al.', year: 2020, url: 'https://arxiv.org/abs/2004.07780' },
+    ],
+  },
+  {
+    slug: 'how-can-you-fool-a-machine-that-sees',
+    q: 'How can a few specks make a machine see the wrong thing?',
+    path: ['machine-learning', 'digital-images', 'vision'],
+    answer: 'The machine does not see a digit. It adds up numbers from every dot. If many dots are changed a little, each in exactly the direction that hurts most, the small changes add up and the answer flips. To your eye it is still a 3 with some grey dirt. The same amount of dirt spread by chance does no harm.',
+    steps: [
+      { title: 'A clear case', text: 'This machine has studied 6,000 digits. On the left it is shown a 3 and is almost completely sure. There are no specks yet, so the picture on the right is the same.', view: 'fool', set: { mode: 'fool', trick: 'random', digit: 3, nudge: 0 }, hold: 13, memos: [{ at: 'plain', title: 'A plain 3', text: 'The green bar below is its answer.' }] },
+      { title: 'Dirt does not matter', text: 'Now we lay grey specks over it, dot by dot lighter or darker by chance. The picture looks dirty, but the machine stays with its 3. Chance pushes it a little this way and a little that way, and that cancels out.', view: 'fool', set: { nudge: 25 }, ease: 4, hold: 14, memos: [{ at: 'specks', title: 'By chance', text: 'Blue dots get darker, red ones lighter.' }] },
+      { title: 'Aimed specks', text: 'These specks are no stronger. But for every dot we have asked the machine which direction would hurt its answer most. Now all 144 small pushes work together. It is quite sure that it sees an 8.', view: 'fool', set: { trick: 'aimed' }, hold: 15, memos: [{ at: 'result', title: 'An 8?', text: 'You still read a 3 without trouble.' }] },
+      { title: 'How little is enough', text: 'Weaker and weaker specks: at about a tenth of the way from white to black the machine is still right, at a fifth it falls over. The red curve below plunges, the grey one with random specks hardly moves.', view: 'fool', set: { nudge: 10 }, ease: 7, hold: 15, memos: [{ at: 'specks', title: 'Hardly visible', text: 'In large photos such specks can be too faint for the eye.' }] },
+      { title: 'On its side', text: 'It does not take a mean trick. Lay the 3 on its side, and the machine takes it for something else. You would tilt your head. The machine has never met a digit lying down, and nobody told it that turning changes nothing.', view: 'fool', set: { trick: 'turned' }, hold: 14, memos: [{ at: 'result', title: 'Never studied', text: 'It knows only what was in its lessons.' }] },
+      { title: 'It must answer', text: 'And if we show it a little house? It has ten answers and must spread its hundred per cent over them. So it names a digit. It hesitates here, but it cannot say: that is no digit at all. With other pictures such machines have been wrong and completely sure.', view: 'fool', set: { trick: 'house' }, hold: 15, memos: [{ at: 'result', title: 'Which digit is this?', text: 'A question that it cannot refuse.' }] },
+    ],
+    sources: [
+      { title: 'Explaining and Harnessing Adversarial Examples', by: 'I. J. Goodfellow et al.', year: 2014, url: 'https://arxiv.org/abs/1412.6572' },
+      { title: 'Deep Neural Networks are Easily Fooled: High Confidence Predictions for Unrecognizable Images', by: 'A. Nguyen et al.', year: 2014, url: 'https://arxiv.org/abs/1412.1897' },
+      { title: 'Shortcut Learning in Deep Neural Networks', by: 'R. Geirhos et al.', year: 2020, url: 'https://arxiv.org/abs/2004.07780' },
+    ],
+  },
+  {
+    slug: 'how-does-a-chat-program-pick-its-next-word',
+    q: 'How does a chat program pick its next word?',
+    path: ['machine-learning', 'chance', 'learning'],
+    answer: 'It works out for each word how likely it is to come next, given the text so far. Then it draws one, mostly a likely one, and starts again. It has learned these chances from enormous amounts of text. That gives fluent sentences. It does not guarantee that they are true, because likely and true are not the same.',
+    steps: [
+      { title: 'What comes after “the”?', text: 'This little machine has read just sixty sentences about a cat, a dog, a ship and the sea. It stands at the word “the”. The towers show which words came next in its text, and how often. That is all it knows.', view: 'talk', set: { mode: 'talk', memory: '1', daring: 50 }, hold: 14, memos: [{ at: 'towers', title: 'Candidates', text: 'Six of them. The chart below has more.' }] },
+      { title: 'It draws a word', text: 'Now it draws one of the words, like a ticket from a drum. Frequent words have more tickets. The word goes on the shelf, and the game begins again with the longer text. So a sentence grows word by word, without a plan.', view: 'talk', act: 'write', hold: 16, memos: [{ at: 'shelf', title: 'The text so far', text: 'The frame shows what it looks at: one word only.' }] },
+      { title: 'Look back further', text: 'With one word to go by, the sentences soon wander off. Now it looks back four words, and they make sense. But read the last number: long pieces are copied from its text. With so little to read, a good memory only repeats.', view: 'talk', set: { memory: '4' }, act: 'write', hold: 17, memos: [{ at: 'shelf', title: 'Four words back', text: 'Often only one next word is left.' }] },
+      { title: 'Without daring', text: 'Here it always takes the likeliest word. That sounds clever, but it runs in circles. Large programs do that too if you let them. So a little chance is mixed in, and that is why the same question gets a different answer each time.', view: 'talk', set: { memory: '1', daring: 0 }, act: 'write', hold: 17, memos: [{ at: 'last', title: 'Again and again', text: 'The same loop, for ever.' }] },
+      { title: 'The large ones', text: 'A real chat program does not count words. It is a network like the one that reads digits, with thousands of millions of dials. It looks back over many pages and has read more than a person could in many lifetimes. But it ends in the same way: a list of chances, and a draw.', view: 'talk', set: { memory: '2', daring: 50 }, act: 'write', hold: 16, memos: [{ at: 'towers', title: 'One word at a time', text: 'One well-known program of 2020 had 175 thousand million dials.' }] },
+      { title: 'Likely is not true', text: 'Our machine may write that the captain ate the bone. That stands nowhere in its text, it only sounds like it. Large programs also invent things in fluent sentences, names and books included. For anything that matters, check the answer elsewhere.', view: 'talk', set: { daring: 100 }, act: 'write', hold: 16, memos: [{ at: 'shelf', title: 'Fluent, not checked', text: 'It has no idea of a captain or of a bone.' }] },
+    ],
+    sources: [
+      { title: 'Language Models are Few-Shot Learners', by: 'T. B. Brown et al.', year: 2020, url: 'https://arxiv.org/abs/2005.14165' },
+      { title: 'The Curious Case of Neural Text Degeneration', by: 'A. Holtzman et al.', year: 2019, url: 'https://arxiv.org/abs/1904.09751' },
+      { title: 'Why Language Models Hallucinate', by: 'A. T. Kalai et al.', year: 2025, url: 'https://arxiv.org/abs/2509.04664' },
+      { title: 'A Mathematical Theory of Communication', by: 'C. E. Shannon', year: 1948, url: 'https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf' },
+    ],
+  },
+];

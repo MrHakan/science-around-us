@@ -38,7 +38,7 @@ const SHORT = {
   breathing: 'Lungs', kidneys: 'Kidneys', skeleton: 'Bones', skin: 'Skin', hearing: 'Hearing', 'smell-taste': 'Smell & taste', pain: 'Pain', hormones: 'Hormones', blood: 'Blood', brain: 'Brain', meiosis: 'Egg & sperm',
   photosynthesis: 'Photosynthesis', flowers: 'Flowers', 'dna-copying': 'Copying DNA', viruses: 'Viruses', populations: 'Populations', 'nutrient-cycles': 'Carbon cycle', 'animal-bodies': 'Animals', 'animal-senses': 'Bat & snake',
   orbits: 'Orbits', comets: 'Comets', 'other-worlds': 'Mars & Venus', 'star-distances': 'Star distances', exoplanets: 'Exoplanets', rivers: 'Rivers', glaciers: 'Glaciers', soil: 'Soil',
-  'earth-interior': 'Earth’s core', 'deep-time': 'Deep time', winds: 'Winds', 'clean-power': 'Wind & solar',
+  'earth-interior': 'Earth’s core', 'deep-time': 'Deep time', winds: 'Winds', 'clean-power': 'Wind & solar', 'machine-learning': 'Learning machines', maps: 'Maps', caves: 'Caves', glue: 'Glue', voice: 'Voice', balance: 'Balance',
 };
 const nameOf = (n) => SHORT[n.id] || n.t.title;
 const BAND = { physics: 0.12, chemistry: 0.37, biology: 0.63, earth: 0.88 };

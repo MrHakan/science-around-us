@@ -396,3 +396,40 @@ Written in December 2026. The lab is a one-compartment model of a painkiller of 
 | Elixir sulfanilamide 1937, more than a hundred dead, law in 1938 | [FDA](https://www.fda.gov/about-fda/histories-product-regulation/sulfanilamide-disaster): “many of them children” | corrected: said “most of them children” |
 | Thalidomide 1961 | encyclopaedia; no paper opened | ok |
 | Piling up with ten hours of half-life and a tablet every eight | calculated: 1/(1 − 2^−0.8) = 2.35 | corrected: said 2.6; the story now says that the level leaves the helpful band |
+
+## balance
+
+| Claim | Basis | Result |
+|---|---|---|
+| Chalk grains are heavier than what is round them and lag behind; one pad flat, one upright; tilt and push feel alike with closed eyes | [Purves et al. 2001](https://www.ncbi.nlm.nih.gov/books/NBK10792/), section read | ok |
+| Ear and eyes report different things; horizon helps; up to 80 % of astronauts in the first three days | [Leung & Hon 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC7048153/), passages read | ok |
+| Worst at about 0.16 hertz; cars push slowly and sideways; drivers seldom sick; without balance organs nobody gets sick | [Bertolini & Straumann 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC4753518/), passages read | ok |
+| Share of people who vomit = ⅓ · a · √T | formula of ISO 2631-1 as quoted by [Reuten et al. 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9510117/), footnote 2; the standard itself was not opened | ok |
+| Weighting by rhythm (Wf) | the filter was written from general knowledge of the standard; its peak agrees with the 0.175 hertz in [Taylor et al. 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12138477/) and the 0.16 hertz above | ok, "about 20 of 100" |
+| Reflex in under 10 milliseconds, eyes that follow what they see over 100; sight suffers from a slip of about 3° a second | [Ramaioli et al. 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6467074/), passages read | ok |
+| Eyes follow a swing of 2 hertz by about half and late; a slow one (0.25 hertz) without delay | [Porrill & Dean 2007](https://pmc.ncbi.nlm.nih.gov/articles/PMC2041974/) and [Brostek et al. 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5446489/), passages read; the curve between is our own | ok, said on the page |
+| The reflex makes up for 98 % of the turn; limits for sharp (3.2° a second) and unreadable (12°) | own choice; normal is "near one" in Ramaioli et al. | model value, said on the page |
+| One leg under 40: 43 of 45 seconds with open eyes, 9.4 with closed; 2.0 in the seventies | [Springer et al. 2007](https://geriatrictoolkit.missouri.edu/balance/Normative_Values_for_the_Unipedal_Stance_Test_Springer-JGPT.pdf), table read | ok |
+| Light touch of about 40 grams halves the sway; people without balance organs fall within 5 seconds with closed eyes | [Lackner 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8160084/), passages read (heel to toe, not one leg) | ok |
+| Eyes, balance organ and ankle are weighed against each other | [Peterka 2002](https://doi.org/10.1152/jn.2002.88.3.1097), abstract read | ok |
+| Averages in the lab: 9 to 10, 43, 42 and 3 seconds; foot 7.2 cm wide, delay 0.12 s | own model, senses fitted to the two studies | model value, said on the page |
+| Lift, film, land that sways, plane that seems to climb | general knowledge, no source opened | ok |
+
+## voice
+
+| Claim | Basis | Result |
+|---|---|---|
+| The folds are pushed apart and spring back; the push is larger on the way out because the lower edge leads; suction plays a minor part | [Zhang 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC5412481/), passages read | ok |
+| Two weights of 0.125 and 0.025 g, springs, 8 cm of water, length 14 mm | [Döllinger et al. 2017](https://doi.org/10.1371/journal.pone.0187486), table 1 (after Ishizaka & Flanagan 1972 and Steinecke & Herzel 1995, not opened) | ok |
+| Men 100 to 150, women 200 to 250, children 200 to 350 beats a second | same paper, introduction | ok |
+| 136 beats a second, shut 35 % of the time, silent below about 3 cm of water, 313 when stretched | calculated by the lab with these values | model value |
+| Quiet breathing about 500 cm³ a second; gap of a whisper | chosen; the flow follows from the pressure | own choice, said on the page |
+| Folds 6, 10 and 17 mm in a child of 8 to 10, a woman and a man; longer folds give the lower voice | [Zhang 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8716178/), abstract and introduction read | ok |
+| Boys drop by about an octave, girls by 3 to 4 semitones; sudden changes and jumps while the voice breaks; 16 and 10 mm | [Zamponi et al. 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8594207/), passages read | ok |
+| 223 hertz falls to 206 (girls) and 102 (boys), fastest at 13.5 years | [Berger et al. 2019](https://doi.org/10.1016/j.jvoice.2018.01.006), abstract read | ok, the curves between are our own |
+| Sentence with slips | random numbers, more the faster the folds grow | model value, said on the page |
+| First and second resonance of ah, eh, ee, oh, oo in 45 men | [Hillenbrand et al. 1995](https://doi.org/10.1121/1.411872), table V, read as copied in a [lecture handout](https://www.acsu.buffalo.edu/~jsawusch/PSY719/Vowels.pdf); the paper itself is not free | ok |
+| Shapes of the passage | typical shapes, adjusted by us until the calculated resonances matched; an even pipe of 17.5 cm gives 474, 1,428 and 2,383 hertz in the lab, with the open end | model value, said on the page |
+| A whisper has no beat of the folds and still carries the vowel | [Smith 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC5051627/), abstract read | ok |
+| Helium, a cold, yawning, hoarseness | general knowledge, no source opened | ok |
+| García 1854 with mirror and sunlight; Kempelen's talking machine | [Wikipedia](https://en.wikipedia.org/wiki/Manuel_Garc%C3%ADa_(baritone)) and [Wikipedia](https://en.wikipedia.org/wiki/Wolfgang_von_Kempelen%27s_speaking_machine), read | ok |
