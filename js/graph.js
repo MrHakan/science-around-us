@@ -14,7 +14,7 @@ const SHORT = {
   reactions: 'Reactions', 'reaction-rates': 'Rates', equilibrium: 'Equilibrium', 'acids-bases': 'pH',
   redox: 'Redox', carbon: 'Carbon', cells: 'Cells', membranes: 'Osmosis', 'dna-protein': 'DNA',
   inheritance: 'Inheritance', evolution: 'Evolution', enzymes: 'Enzymes', 'cell-energy': 'Cell energy',
-  homeostasis: 'Homeostasis', neurons: 'Neurons', immunity: 'Immunity', ecosystems: 'Ecosystems',
+  homeostasis: 'Homeostasis', neurons: 'Neurons', immunity: 'Immunity', allergies: 'Allergies', ecosystems: 'Ecosystems',
   scale: 'Scale', heat: 'Heat', circuits: 'Circuits', magnetism: 'Magnets', sound: 'Sound', optics: 'Refraction',
   mixtures: 'Mixtures', 'reaction-energy': 'Fire', mole: 'The mole', polymers: 'Plastics',
   microbes: 'Microbes', digestion: 'Digestion', circulation: 'Heart', 'cell-division': 'Cell division',

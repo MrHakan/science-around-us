@@ -1393,6 +1393,17 @@ export const SOURCES = {
     {"title":"Human Rhinoviruses","by":"S. E. Jacobs et al.","year":2013,"url":"https://doi.org/10.1128/CMR.00077-12"},
     {"title":"Microbiology, ch. 22.3: Viral Infections of the Respiratory Tract","by":"OpenStax","year":2016,"url":"https://openstax.org/books/microbiology/pages/22-3-viral-infections-of-the-respiratory-tract"},
   ],
+  "allergies": [
+    {"title":"Allergic Rhinitis: A Clinical and Pathophysiological Overview","by":"S. M. Nur Husna et al.","year":2022,"url":"https://doi.org/10.3389/fmed.2022.874114"},
+    {"title":"Allergic rhinitis","by":"P. Small, P. K. Keith, H. Kim","year":2018,"url":"https://doi.org/10.1186/s13223-018-0280-7"},
+    {"title":"Epinephrine: the drug of choice for anaphylaxis — a statement of the World Allergy Organization","by":"S. F. Kemp et al.","year":2008,"url":"https://doi.org/10.1097/wox.0b013e31817c9338"},
+    {"title":"Structural basis for recognition of antihistamine drug by human histamine receptor","by":"X. Peng et al.","year":2022,"url":"https://doi.org/10.1038/s41467-022-33880-y"},
+    {"title":"The global burden of illness of peanut allergy: A comprehensive literature review","by":"J. A. Lieberman et al.","year":2021,"url":"https://doi.org/10.1111/all.14666"},
+    {"title":"Atopic dermatitis increases the effect of exposure to peanut antigen in dust on peanut sensitization and likely peanut allergy","by":"H. A. Brough et al.","year":2015,"url":"https://doi.org/10.1016/j.jaci.2014.10.007"},
+    {"title":"Primary prevention of food allergy: beyond early introduction","by":"E. S. Chan et al.","year":2024,"url":"https://doi.org/10.1186/s13223-024-00924-5"},
+    {"title":"Overview on the pathomechanisms of allergic rhinitis","by":"R. Pawankar et al.","year":2011,"url":"https://doi.org/10.5415/apallergy.2011.1.3.157"},
+    {"title":"The atopic march: progression from atopic dermatitis to allergic rhinitis and asthma","by":"T. Zheng et al.","year":2011,"url":"https://doi.org/10.4168/aair.2011.3.2.67"},
+  ],
   "neurons": [
     {"title":"Biology 2e, section 35.2: How Neurons Communicate","by":"OpenStax","url":"https://openstax.org/books/biology-2e/pages/35-2-how-neurons-communicate"},
     {"title":"Nobel Prize in Physiology or Medicine 1963 — Eccles, Hodgkin and Huxley","url":"https://www.nobelprize.org/prizes/medicine/1963/summary/"},

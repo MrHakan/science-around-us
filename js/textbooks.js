@@ -32,14 +32,14 @@ export const TEXTBOOKS = [
       ['21 Viruses', 'viruses immunity'], ['22–24 Prokaryotes, protists and fungi', 'microbes tree-of-life soil'], ['25–26 Seedless plants and seed plants', 'plants flowers'], ['27–29 Animal diversity', 'animal-bodies animal-senses tree-of-life'], ['30–31 Plant form, soil and plant nutrition', 'plants soil nutrient-cycles'],
       ['32 Plant reproduction', 'flowers'], ['33 The animal body', 'homeostasis animal-bodies'], ['34 Animal nutrition and the digestive system', 'digestion nutrition'], ['35 The nervous system', 'neurons brain learning'], ['36 Sensory systems', 'vision hearing smell-taste skin animal-senses pain'],
       ['37 The endocrine system', 'hormones homeostasis'], ['38 The musculoskeletal system', 'skeleton muscles'], ['39 The respiratory system', 'breathing'], ['40 The circulatory system', 'circulation blood'], ['41 Osmotic regulation and excretion', 'kidneys membranes'],
-      ['42 The immune system', 'immunity viruses'], ['43 Animal reproduction and development', 'embryo meiosis'], ['44 Ecology and the biosphere', 'ecosystems winds'], ['45 Population and community ecology', 'populations flocking ecosystems'], ['46 Ecosystems', 'nutrient-cycles ecosystems'], ['47 Conservation and biodiversity', 'ecosystems evolution'],
+      ['42 The immune system', 'immunity allergies viruses'], ['43 Animal reproduction and development', 'embryo meiosis'], ['44 Ecology and the biosphere', 'ecosystems winds'], ['45 Population and community ecology', 'populations flocking ecosystems'], ['46 Ecosystems', 'nutrient-cycles ecosystems'], ['47 Conservation and biodiversity', 'ecosystems evolution'],
     ],
   },
   {
     id: 'openstax-anatomy', title: 'Anatomy and Physiology 2e', by: 'OpenStax', level: 'University, health sciences', url: 'https://openstax.org/details/books/anatomy-and-physiology-2e', free: 'Free, CC BY-NC-SA',
     units: [
       ['Unit 1 Levels of organization', 'cells homeostasis medical-imaging'], ['5 The integumentary system', 'skin'], ['6–8 Bone tissue and the skeleton', 'skeleton'], ['9 Joints', 'skeleton levers'], ['10–11 Muscle tissue and the muscular system', 'muscles'], ['12–13 Nervous tissue and the nervous system', 'neurons brain'],
-      ['14 The somatic nervous system', 'hearing smell-taste vision skin pain'], ['15 The autonomic nervous system', 'hormones neurons'], ['17 The endocrine system', 'hormones body-clock'], ['18 Blood', 'blood'], ['19–20 The heart, blood vessels and circulation', 'circulation'], ['21 The lymphatic and immune system', 'immunity'],
+      ['14 The somatic nervous system', 'hearing smell-taste vision skin pain'], ['15 The autonomic nervous system', 'hormones neurons'], ['17 The endocrine system', 'hormones body-clock'], ['18 Blood', 'blood'], ['19–20 The heart, blood vessels and circulation', 'circulation'], ['21 The lymphatic and immune system', 'immunity allergies'],
       ['22 The respiratory system', 'breathing'], ['23 The digestive system', 'digestion'], ['24 Metabolism and nutrition', 'nutrition cell-energy'], ['25 The urinary system', 'kidneys'], ['26 Fluid, electrolyte and acid–base balance', 'titration kidneys membranes'], ['27–28 Reproduction, development and inheritance', 'meiosis embryo inheritance'],
     ],
   },
@@ -83,7 +83,7 @@ export const TEXTBOOKS = [
     id: 'meb-biyoloji', title: 'Biyoloji 9–12', by: 'MEB, Türkiye', lang: 'tr', level: 'Lise', url: 'https://tymm.meb.gov.tr/ogretim-programlari/ders/biyoloji-dersi', free: 'Resmî program',
     units: [
       ['9.1 Yaşam: temel bileşenler', 'water carbon enzymes dna-protein nutrition'], ['9.2 Organizasyon: hücre, sınıflandırma, biyoçeşitlilik', 'cells membranes tree-of-life microbes viruses'], ['10.1 Enerji: fotosentez, sindirim, solunum', 'photosynthesis cell-energy digestion breathing circulation'], ['10.2 Ekoloji: ekosistemler, popülasyonlar, madde döngüleri', 'ecosystems populations nutrient-cycles'],
-      ['11.1 Tepki: bitkiler, sinir sistemi, duyu organları', 'plants neurons brain vision hearing smell-taste skin pain muscles skeleton'], ['11.2 Homeostazi: hormonlar, dolaşım, boşaltım, bağışıklık', 'homeostasis hormones blood kidneys immunity'], ['12.1 Üreme: mitoz, mayoz, gelişme', 'cell-division meiosis flowers embryo'], ['12.2 Gen: replikasyon, gen ifadesi, kalıtım, biyoteknoloji', 'dna-copying dna-protein inheritance gene-editing evolution'],
+      ['11.1 Tepki: bitkiler, sinir sistemi, duyu organları', 'plants neurons brain vision hearing smell-taste skin pain muscles skeleton'], ['11.2 Homeostazi: hormonlar, dolaşım, boşaltım, bağışıklık', 'homeostasis hormones blood kidneys immunity allergies'], ['12.1 Üreme: mitoz, mayoz, gelişme', 'cell-division meiosis flowers embryo'], ['12.2 Gen: replikasyon, gen ifadesi, kalıtım, biyoteknoloji', 'dna-copying dna-protein inheritance gene-editing evolution'],
     ],
   },
   {

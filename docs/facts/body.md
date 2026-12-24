@@ -348,3 +348,25 @@ Written in December 2026. The three scenes are models: the values named “chose
 | Julius: gene library, chilli, one gene, heat sensor; late 1990s | [Nobel press release 2021](https://www.nobelprize.org/prizes/medicine/2021/press-release/) | ok |
 | Itch: signals of scratching or cooling hold it back in the spinal cord | [Kardon et al. 2014](https://doi.org/10.1016/j.neuron.2014.02.046) | ok |
 | Vibration during a dentist’s injection | [Hegde et al. 2019](https://doi.org/10.17245/jdapm.2019.19.3.143) and others; trials in children | ok |
+
+## Allergies (`allergies`)
+
+Written in December 2026. The three scenes are models; the values marked “chosen” are ours and the page says so. Nothing on the page is medical advice.
+
+| Claim | Basis | Result |
+|---|---|---|
+| IgE on mast cells; an allergen must bridge two of them; histamine is ready-made in the bags | [Nur Husna et al. 2022](https://doi.org/10.3389/fmed.2022.874114); [Small et al. 2018](https://doi.org/10.1186/s13223-018-0280-7) | ok |
+| Early phase within about 20 minutes, late phase hours later; tablets work less on the late one | [Nur Husna et al. 2022](https://doi.org/10.3389/fmed.2022.874114) (early phase “within 20 min”); [Small et al. 2018](https://doi.org/10.1186/s13223-018-0280-7) | ok; the lab's late peak at about four hours is our choice |
+| Histamine widens vessels, makes them leak, and causes itching | [Small et al. 2018](https://doi.org/10.1186/s13223-018-0280-7) | ok |
+| An antihistamine sits in the H1 dock instead of histamine | [Peng et al. 2022](https://doi.org/10.1038/s41467-022-33880-y): structure of the receptor with the drug in it | ok |
+| About one person in five has hay fever | textbook; prevalence differs widely between countries and studies | said as “about one in five”, not from one source |
+| 7 litres of air a minute, 60 % of the grains stick, so 150 grains/m³ give about one grain every two minutes | calculated; the 60 % is chosen | model value, said on the page |
+| Cells empty and fill again with a time of 25 minutes; how strongly a grain fires a cell; the strength of the antihistamine (80 % of the docks) | our choice, fitted so that the picture matches what people describe | model value, said on the page |
+| Anaphylaxis: vessels leak everywhere, pressure falls, airways tighten; adrenaline into the thigh muscle; then an ambulance, because it can come back | [Kemp et al. 2008](https://doi.org/10.1097/wox.0b013e31817c9338) | ok |
+| Peanut allergy in about 2 % of people in Western countries | [Lieberman et al. 2021](https://doi.org/10.1111/all.14666) | ok ("about one in fifty") |
+| A whole peanut holds about 250 mg of protein | calculated: a peanut of about 1 g with 25 % protein | ok |
+| Pressure falls as dose/(dose + 60 mg), at most 70 mmHg; adrenaline takes back nine tenths in six minutes | our model | model value, said on the page |
+| Eczema with peanut dust in the house raises the risk; early eating lowers it | [Brough et al. 2015](https://doi.org/10.1016/j.jaci.2014.10.007); [Chan et al. 2024](https://doi.org/10.1186/s13223-024-00924-5) | ok |
+| A positive test alone is not an allergy | [Small et al. 2018](https://doi.org/10.1186/s13223-018-0280-7) | ok |
+| Fewer allergies among farm children; the rise cannot be genes alone | textbook | said as open, with no number |
+| Richet and Portier 1902, Nobel Prize 1913; IgE found in 1966 | textbook and encyclopaedia; no paper opened | ok |
