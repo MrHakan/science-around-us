@@ -277,3 +277,18 @@ What the numbers on these pages rest on, checked in December 2026. Trivial numbe
 | Water between grains; metres in a day to centimetres in a century; springs; wells fill from the water table; pumping lowers it | USGS Water Science School: [aquifers](https://www.usgs.gov/water-science-school/science/aquifers-and-groundwater), [springs](https://www.usgs.gov/water-science-school/science/springs-and-water-cycle), passages read; [wells](https://www.usgs.gov/water-science-school/science/groundwater-wells), passages read | ok |
 | Well 5.3 m of water, 155 m³ a day to the river, 32 m a year; with a pump 2 m, in dry years 0.8 m | calculated with Darcy's law; K, gaps and rain are typical values chosen by us | model value, said on the page |
 | Hard water, spring temperature, statues, lava tubes, layers as climate record | general knowledge, no source opened, except the layers (Szymczak et al.) | ok |
+
+## maps
+
+| Claim | Basis | Result |
+|---|---|---|
+| Greenland 2.2, Africa 30 million km², a ratio of about 14; on Mercator's map 110 % of Africa | calculated by the lab from the Natural Earth coast (2.2 and about 30 with squares of one degree); [Lukiv 2026](https://www.bbc.com/news/articles/cly5r60v4mro) says about 14 times | ok |
+| Mercator 1569, for sailors; straight lines for a steady course; poles at infinity | [Snyder 1987](https://pubs.usgs.gov/pp/1395/report.pdf), passages read | ok |
+| Areas grow by 1/cos²: 4 at 60°, 10 at 72° | calculated | ok |
+| Equal Earth (2018); vote of the United Nations in September 2026 | [Lukiv 2026](https://www.bbc.com/news/articles/cly5r60v4mro), read; formula checked: it keeps areas to 0.1 % up to 85° | ok |
+| Phone maps use Mercator because angles stay right | [Wikipedia](https://en.wikipedia.org/wiki/Mercator_projection), search excerpt read | ok |
+| Contour lines join equal heights, are brown, close together where it is steep | [USGS, Topographic Map Symbols](https://pubs.usgs.gov/gip/TopographicMapSymbols/topomapsymbols.pdf) and [symbol guide](https://www.usgs.gov/ngp-standards-and-specifications/us-topo-cartographic-specifications-map-symbol-guide), passages read | ok |
+| Mountain, paths of 1.5 and about 5 km, steepness | invented land, calculated by the lab | model value |
+| Coast of Australia between 19,320 and 59,681 km; Richardson; D = 1.25, 1.13 | [Husain et al. 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC7973742/), passages read; [Mandelbrot 1967](https://doi.org/10.1126/science.156.3775.636), abstract read | ok |
+| Island: 866 to 2,246 km, D about 1.2 | invented coast, measured by the lab | model value |
+| Alaska smaller than Mexico; Oslo at 60°; scale bars, sea charts | general knowledge, no source opened | ok |

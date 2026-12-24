@@ -1854,6 +1854,15 @@ export const SOURCES = {
     {"title":"Mercator’s Projection – a Breakthrough in Maritime Navigation","by":"D. Smetanová et al.","year":2016,"url":"https://doi.org/10.17818/nm/2016/si19"},
     {"title":"Great Circles on Mercator’s Chart","by":"J. Snyder","year":2007,"url":"https://doi.org/10.3840/07000702"},
   ],
+  "maps": [
+    {"title":"Map Projections: A Working Manual (USGS Professional Paper 1395)","by":"J. P. Snyder","year":1987,"url":"https://pubs.usgs.gov/pp/1395/report.pdf"},
+    {"title":"What different world maps get right - and what they get wrong","by":"J. Lukiv (BBC News)","year":2026,"url":"https://www.bbc.com/news/articles/cly5r60v4mro"},
+    {"title":"Topographic Map Symbols","by":"USGS","url":"https://pubs.usgs.gov/gip/TopographicMapSymbols/topomapsymbols.pdf"},
+    {"title":"Fractal dimension of coastline of Australia","by":"A. Husain et al.","year":2021,"url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC7973742/"},
+    {"title":"How Long Is the Coast of Britain? Statistical Self-Similarity and Fractional Dimension","by":"B. Mandelbrot","year":1967,"url":"https://doi.org/10.1126/science.156.3775.636"},
+    {"title":"The Mercator Projections","by":"P. Osborne","year":2013,"url":"https://doi.org/10.5281/zenodo.35392"},
+    {"title":"US Topo Cartographic Specifications: Map Symbol Guide","by":"USGS","url":"https://www.usgs.gov/ngp-standards-and-specifications/us-topo-cartographic-specifications-map-symbol-guide"},
+  ],
   "aurora": [
     {"title":"NOAA Space Weather Prediction Center — Aurora Tutorial","url":"https://www.spaceweather.gov/content/aurora-tutorial"},
     {"title":"NASA Science — Auroras","url":"https://science.nasa.gov/sun/auroras/"},
