@@ -314,3 +314,21 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | The lowest layer is the oldest | [Law of superposition](https://en.wikipedia.org/wiki/Law_of_superposition): "in undeformed stratigraphic sequences" | corrected: the text names the exception, the quiz says "undisturbed layers" |
 | Skull in the sandstone of 40 to 55 million years | the model was the skull of a person; people like us are 0.3 million years old | corrected (model): now an early hoofed mammal |
 | Dinosaur on 13 December | the model was a Tyrannosaurus, which lived 68 to 66 million years ago, on 26 December | corrected (model): now a small, slender early dinosaur |
+
+## calendar
+
+| Claim | Basis | Result |
+|---|---|---|
+| Seasons 365.2422 days; without leap days 24 days off in a century; Caesar’s calendar of 46 BC, 365.25 days; spring moved to 11 March by the 16th century; 97 leap days in 400 years, 365.2425 days, one day out in about 3,300 years | [U.S. Naval Observatory, Leap Years](https://aa.usno.navy.mil/faq/leap_years), read whole | ok |
+| Ten days dropped, 4 October followed by 15 October 1582; 21 March of the year 325 as the aim | [Wikipedia on the bull Inter gravissimas](https://en.wikipedia.org/wiki/Inter_gravissimas), passage read; not cited on the page | ok |
+| Church rule for Easter, 22 March to 25 April, full moon from tables; Gregorian tables in the West, Julian ones in many Eastern churches | [U.S. Naval Observatory, The Date of Easter](https://aa.usno.navy.mil/faq/easter), read | ok |
+| Easter dates in the lab | usual whole-number recipes; limits 22 March and 25 April come out for 1600–5000, both dates for 2020–2033 compared with those we know | ok |
+| Islamic calendar purely lunar, round once in about 33 years, months by the first crescent, tables for other uses; Jewish and Chinese calendars follow Moon and Sun; 235 moons in 19 years | [U.S. Naval Observatory, Introduction to Calendars](https://aa.usno.navy.mil/faq/calendars), read | ok |
+| Crescent about a day after new moon, depends on place and weather | [U.S. Naval Observatory, Crescent Moon Visibility](https://aa.usno.navy.mil/faq/crescent), read in part | ok |
+| Ramadan dates in the lab | 30-year table with 11 leap years; 2024: 11 March, 2025: 1 March, 2026: 18 February | table, said on the page |
+| Hours: star tables in coffin lids about 2000 BC, 12 hours of day and of night by the New Kingdom, unequal lengths, why twelve is open, perhaps the ten-day week | [Cockcroft and Symons 2023](https://theconversation.com/ancient-egyptians-measured-the-first-hour-and-changed-how-we-related-to-time-203659), read whole | ok |
+| 24 equal hours with Greek astronomers, common only with mechanical clocks from the 14th century | [Lombardi 2007](https://www.scientificamerican.com/article/experts-time-division-days-hours-minutes/), passages read | ok |
+| Week: only early source the Hebrew Bible, no evidence for Mesopotamia or Egypt; planetary week in Italy in the late first century BC; names from the first hour of the day; merger in the first or second century, spread in the fourth; Roman cycle of eight days | [Bultrighini and Stern 2021](https://discovery.ucl.ac.uk/id/eprint/10126925/), beginning and the passages used read, not the whole chapter | ok; the common story of a Babylonian origin is named as unproven |
+| Summer hour 68, winter hour 52 minutes | own calculation for 26° north, sunrise to sunset | ok |
+| Order of days with 25 hours | own calculation | ok |
+| Countries: Italy, Spain, Portugal, Poland 1582, Britain 1752, Russia 1918, Greece 1923; ten-day week in France; Chinese New Year; Egyptian week of ten days | the last from Cockcroft and Symons, the others general knowledge | ok |

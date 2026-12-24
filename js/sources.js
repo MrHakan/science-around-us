@@ -1830,6 +1830,15 @@ export const SOURCES = {
     {"title":"Kepler’s Differential Equations","by":"M. Holder","year":2011,"url":"https://arxiv.org/abs/1105.3964"},
     {"title":"Earth Fact Sheet","by":"NASA","url":"https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"},
   ],
+  "calendar": [
+    {"title":"Leap Years","by":"U.S. Naval Observatory","url":"https://aa.usno.navy.mil/faq/leap_years"},
+    {"title":"Introduction to Calendars","by":"U.S. Naval Observatory","url":"https://aa.usno.navy.mil/faq/calendars"},
+    {"title":"The Date of Easter","by":"U.S. Naval Observatory","url":"https://aa.usno.navy.mil/faq/easter"},
+    {"title":"Ancient Egyptians measured the first hour, and changed how we related to time","by":"R. Cockcroft, S. Symons","year":2023,"url":"https://theconversation.com/ancient-egyptians-measured-the-first-hour-and-changed-how-we-related-to-time-203659"},
+    {"title":"The seven-day week in the Roman Empire: origins, standardization, and diffusion","by":"I. Bultrighini, S. Stern","year":2021,"url":"https://discovery.ucl.ac.uk/id/eprint/10126925/"},
+    {"title":"Crescent Moon Visibility","by":"U.S. Naval Observatory","url":"https://aa.usno.navy.mil/faq/crescent"},
+    {"title":"Why is a minute divided into 60 seconds, an hour into 60 minutes, yet there are only 24 hours in a day?","by":"M. A. Lombardi","year":2007,"url":"https://www.scientificamerican.com/article/experts-time-division-days-hours-minutes/"},
+  ],
   "comets": [
     {"title":"Astronomy 2e, section 13.3: The “Long-Haired” Comets","by":"OpenStax","url":"https://openstax.org/books/astronomy-2e/pages/13-3-the-long-haired-comets"},
     {"title":"Astronomy 2e, section 14.3: Formation of the Solar System","by":"OpenStax","url":"https://openstax.org/books/astronomy-2e/pages/14-3-formation-of-the-solar-system"},
