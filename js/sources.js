@@ -1547,6 +1547,18 @@ export const SOURCES = {
     {"title":"Noise-Induced Hearing Loss","by":"N. Natarajan et al.","year":2023,"url":"https://doi.org/10.3390/jcm12062347"},
     {"title":"Deafness and hearing loss: Safe listening","by":"World Health Organization","url":"https://www.who.int/news-room/questions-and-answers/item/deafness-and-hearing-loss-safe-listening"},
   ],
+  "balance": [
+    {"title":"The Otolith Organs: The Utricle and Sacculus (Neuroscience, 2nd edition)","by":"D. Purves et al.","year":2001,"url":"https://www.ncbi.nlm.nih.gov/books/NBK10792/"},
+    {"title":"Moving in a Moving World: A Review on Vestibular Motion Sickness","by":"G. Bertolini, D. Straumann","year":2016,"url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC4753518/"},
+    {"title":"Self-motion perception without sensory motion","by":"A. J. C. Reuten et al.","year":2022,"url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC9510117/"},
+    {"title":"Vestibulo-Ocular Responses and Dynamic Visual Acuity During Horizontal Rotation and Translation","by":"C. Ramaioli et al.","year":2019,"url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC6467074/"},
+    {"title":"Normative values for the unipedal stance test with eyes open and closed","by":"B. A. Springer et al.","year":2007,"url":"https://geriatrictoolkit.missouri.edu/balance/Normative_Values_for_the_Unipedal_Stance_Test_Springer-JGPT.pdf"},
+    {"title":"The Importance of Being in Touch","by":"J. R. Lackner","year":2021,"url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC8160084/"},
+    {"title":"Motion sickness: an overview","by":"A. K. C. Leung, K. L. Hon","year":2019,"url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC7048153/"},
+    {"title":"Cerebellar Motor Learning: When Is Cortical Plasticity Not Enough?","by":"J. Porrill, P. Dean","year":2007,"url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC2041974/"},
+    {"title":"Gain Control in Predictive Smooth Pursuit Eye Movements: Evidence for an Acceleration-Based Predictive Mechanism","by":"L. Brostek et al.","year":2017,"url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC5446489/"},
+    {"title":"Sensorimotor integration in human postural control","by":"R. J. Peterka","year":2002,"url":"https://doi.org/10.1152/jn.2002.88.3.1097"},
+  ],
   "smell-taste": [
     {"title":"Biology 2e, ch. 36.3: Taste and Smell","by":"OpenStax","year":2018,"url":"https://openstax.org/books/biology-2e/pages/36-3-taste-and-smell"},
     {"title":"The receptors and cells for mammalian taste","by":"J. Chandrashekar et al.","year":2006,"url":"https://doi.org/10.1038/nature05401"},
