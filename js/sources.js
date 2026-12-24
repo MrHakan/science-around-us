@@ -2088,6 +2088,16 @@ export const SOURCES = {
     {"title":"The variability of root cohesion as an influence on shallow landslide susceptibility in the Oregon Coast Range","by":"K. M. Schmidt et al.","year":2001,"url":"https://doi.org/10.1139/t01-031"},
     {"title":"The Landslide Handbook: A Guide to Understanding Landslides","by":"L. M. Highland, P. Bobrowsky (US Geological Survey)","year":2008,"url":"https://doi.org/10.3133/cir1325"},
   ],
+  "caves": [
+    {"title":"Geology of Caves","by":"W. E. Davies, I. M. Morgan (USGS)","url":"https://pubs.usgs.gov/gip/7000072/report.pdf"},
+    {"title":"Aquifers and Groundwater","by":"USGS Water Science School","url":"https://www.usgs.gov/water-science-school/science/aquifers-and-groundwater"},
+    {"title":"Stalactite Growth as a Free-Boundary Problem: A Geometric Law and Its Platonic Ideal","by":"M. B. Short et al.","year":2005,"url":"https://doi.org/10.1103/PhysRevLett.94.018501"},
+    {"title":"Shapes of ideal stalagmites","by":"P. Szymczak et al.","year":2025,"url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC12557760/"},
+    {"title":"Geology of Carlsbad Caverns National Park","by":"USGS","url":"https://www.usgs.gov/geology-and-ecology-of-national-parks/geology-carlsbad-caverns-national-park"},
+    {"title":"Geology of Mammoth Cave National Park","by":"USGS","url":"https://www.usgs.gov/geology-and-ecology-of-national-parks/geology-mammoth-cave-national-park"},
+    {"title":"Groundwater Wells","by":"USGS Water Science School","url":"https://www.usgs.gov/water-science-school/science/groundwater-wells"},
+    {"title":"Springs and the Water Cycle","by":"USGS Water Science School","url":"https://www.usgs.gov/water-science-school/science/springs-and-water-cycle"},
+  ],
   "plate-tectonics": [
     {"title":"USGS — This Dynamic Earth: The Story of Plate Tectonics","url":"https://pubs.usgs.gov/gip/dynamic/dynamic.html"},
     {"title":"USGS — The Science of Earthquakes","url":"https://www.usgs.gov/programs/earthquake-hazards/science-earthquakes"},

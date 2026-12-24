@@ -1,0 +1,60 @@
+export default [
+  {
+    slug: 'how-does-a-cave-form',
+    q: 'How does a cave form in solid rock?',
+    path: ['caves', 'solubility', 'rivers'],
+    answer: 'Rain dissolves it. On its way through the soil the water takes up carbon dioxide and becomes a very weak acid. In fine cracks of limestone it carries a little stone away. The crack that lets most water through grows fastest. After ten thousands to millions of years it is a passage. When the river outside cuts deeper, the passage runs dry.',
+    steps: [
+      { title: 'A hill full of cracks', text: 'This limestone hill is sawn open. Fine cracks run through it, thinner than a hair and drawn much thicker here. Rain trickles down until every crack is full of water. From there it creeps slowly to the river on the right.', view: 'dig', set: { mode: 'dig', years: 0, soil: true, cut: true }, hold: 14, memos: [{ at: 'fissure', title: 'Hardly a gap', text: 'But there are thousands of them.' }] },
+      { title: 'The soil makes it sour', text: 'In the soil roots and tiny creatures breathe out carbon dioxide. The rain takes it up on its way down and turns into a weak acid, much weaker than lemon juice. Now a litre can dissolve about 400 milligrams of limestone, a good pinch.', view: 'dig', set: { years: 45 }, ease: 8, hold: 14, memos: [{ at: 'grass', title: 'Breathing soil', text: 'Without it the water could carry only about an eighth as much.' }] },
+      { title: 'The winner takes all', text: 'All cracks widen, but not equally. A slightly wider one lets more fresh water through and so grows faster. Then it takes even more. After some 100,000 years in the lab a few passages carry nearly all the water, and most cracks are still cracks.', view: 'passage', set: { years: 132 }, ease: 9, hold: 16, memos: [{ at: 'upper', title: 'A passage', text: 'In this first stage it is full of water to the roof.' }] },
+      { title: 'The river goes deeper', text: 'Outside the river cuts its valley down, and the water table in the hill sinks with it. The passages at the top run dry and fill with air. Only now could somebody walk in. Further down the water begins with the next level.', view: 'dig', set: { years: 210 }, ease: 8, hold: 15, memos: [{ at: 'upper', title: 'Now a cave', text: 'Dark brown means air, blue means water.' }, { at: 'river', title: 'Down here now', text: 'The river has sunk by almost 20 metres.' }] },
+      { title: 'Two storeys', text: 'After 300,000 years a second level has grown at the height of the new river. Many large caves have such storeys, the oldest at the top. They tell how the valley outside became deeper.', view: 'dig', set: { years: 300 }, ease: 6, hold: 13, memos: [{ at: 'table', title: 'Wet below, dry above', text: 'The line between them follows the river.' }] },
+      { title: 'Bare rock', text: 'What if there were no soil? Rain then holds only the little carbon dioxide from the air. After the same 300,000 years the gaps are still too narrow to crawl through. Not every cave was made like this: some were dissolved by sulphuric acid from below, others were left by lava.', view: 'dig', set: { soil: false }, hold: 15, memos: [{ at: 'fissure', title: 'Still narrow', text: 'The same rain, the same time, no soil.' }] },
+    ],
+    sources: [
+      { title: 'Geology of Caves', by: 'W. E. Davies, I. M. Morgan (USGS)', url: 'https://pubs.usgs.gov/gip/7000072/report.pdf' },
+      { title: 'Geology of Mammoth Cave National Park', by: 'USGS', url: 'https://www.usgs.gov/geology-and-ecology-of-national-parks/geology-mammoth-cave-national-park' },
+      { title: 'Geology of Carlsbad Caverns National Park', by: 'USGS', url: 'https://www.usgs.gov/geology-and-ecology-of-national-parks/geology-carlsbad-caverns-national-park' },
+      { title: 'Shapes of ideal stalagmites', by: 'P. Szymczak et al.', year: 2025, url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12557760/' },
+    ],
+  },
+  {
+    slug: 'how-does-a-stalactite-grow',
+    q: 'How does a stalactite grow from the roof of a cave?',
+    path: ['caves', 'solubility', 'crystals'],
+    answer: 'Drop by drop. The water has dissolved limestone on its way through the rock. While a drop hangs from the roof, carbon dioxide escapes from it, and the water can no longer keep all of its stone. A trace stays behind at the edge of the drop. In a hundred years that adds up to about one centimetre.',
+    steps: [
+      { title: 'A drop on the roof', text: 'We are in a cave. A drop hangs from the roof. It has seeped through metres of limestone and carries dissolved stone, as invisible as the sugar in your tea. It falls after a few seconds, and the next one swells.', view: 'drip', set: { mode: 'drip', time: 0, drip: 8, fresh: true }, hold: 13, memos: [{ at: 'drop', title: 'Eight drops a minute', text: 'They fall in real time here.' }] },
+      { title: 'It goes flat like lemonade', text: 'In the soil the water took up a lot of carbon dioxide. The cave air holds much less. So the gas escapes from the hanging drop, as from an opened bottle. Without the gas the water cannot keep all its stone, and a thin ring of it settles at the edge.', view: 'drop', set: { time: 1000 }, ease: 5, hold: 16, memos: [{ at: 'air', title: 'Out it goes', text: 'Black and red: carbon dioxide, much enlarged.' }] },
+      { title: 'A straw, then a cone', text: 'Ring grows on ring, and first there is a hollow straw as wide as a drop. Once it clogs, water runs down the outside and makes it thicker at the top. At the tip the water is thickest, so it grows fastest there. That makes the slender point.', view: 'drip', set: { time: 6000 }, ease: 9, hold: 16, memos: [{ at: 'tip', title: 'Sixty centimetres', text: 'After 6,000 years. We draw it a little too thick.' }] },
+      { title: 'The partner from below', text: 'The drop lands with some of its stone still in it. On the floor it splashes, loses more gas, and leaves the rest. So a stalagmite grows towards the stalactite. It is broader and blunt, because the water spreads out.', view: 'drip', set: { time: 11000 }, ease: 6, hold: 15, memos: [{ at: 'foot', title: 'Stalagmite', text: 'More drops a minute make it wider, hardly taller.' }] },
+      { title: 'Grown together', text: 'After about 17,000 years the two meet in this cave of three metres. From now on there is one column. More than seventy thousand million drops have fallen for it. Break off a tip as a souvenir, and it takes centuries to come back.', view: 'drip', set: { time: 18000 }, ease: 6, hold: 14, memos: [{ at: 'foot', title: 'One column', text: 'Now water runs down it and only thickens it.' }] },
+      { title: 'Stuffy air stops it', text: 'If no fresh air comes in, the cave air fills up with carbon dioxide until it holds as much as the soil. Then nothing escapes from the drop, and no stone is left behind. The same drops fall, the same years pass, and the roof stays bare.', view: 'drip', set: { fresh: false }, hold: 14, memos: [{ at: 'drop', title: 'Only wet', text: 'In real caves growth can change with the seasons for this reason.' }] },
+    ],
+    sources: [
+      { title: 'Stalactite Growth as a Free-Boundary Problem: A Geometric Law and Its Platonic Ideal', by: 'M. B. Short et al.', year: 2005, url: 'https://doi.org/10.1103/PhysRevLett.94.018501' },
+      { title: 'Shapes of ideal stalagmites', by: 'P. Szymczak et al.', year: 2025, url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12557760/' },
+      { title: 'Geology of Caves', by: 'W. E. Davies, I. M. Morgan (USGS)', url: 'https://pubs.usgs.gov/gip/7000072/report.pdf' },
+    ],
+  },
+  {
+    slug: 'where-does-the-water-in-a-well-come-from',
+    q: 'Where does the water in a well come from?',
+    path: ['caves', 'water-cycle', 'soil'],
+    answer: 'From rain that has seeped into the ground. It sinks until it meets a layer it cannot pass, and fills all the gaps between the grains above it. A well is only a hole that reaches into this wet zone, and water trickles in from the sides. If more is pumped than seeps in, the well can run dry.',
+    steps: [
+      { title: 'Rain goes down', text: 'A valley sawn open: a hill on the left, a river on the right, sand in between and dense clay below. Part of the rain runs off or dries up. The rest seeps through the sand, slowly and out of sight.', view: 'well', set: { mode: 'well', rain: 300, pump: 0, ground: 'sand' }, hold: 13, memos: [{ at: 'tableWell', title: 'The water table', text: 'Below this line the ground is full.' }] },
+      { title: 'No lake, no river', text: 'Look through the lens. The water does not lie in a cave or a lake. It fills the gaps between the grains, as in a wet beach. Above the line there is mostly air in the gaps, below it only water.', view: 'pores', hold: 14, memos: [{ at: 'grains', title: 'Between the grains', text: 'About a fifth of this sand is gaps that can run empty.' }] },
+      { title: 'A hole fills up by itself', text: 'The well reaches below the line. Water trickles in from all sides until it stands as high as in the ground around. Nobody has to strike a hidden vein. In sand like this nearly every hole that is deep enough finds water.', view: 'shaft', hold: 14, memos: [{ at: 'well', title: 'Level with the ground water', text: 'Here about five metres of water.' }] },
+      { title: 'It feeds the river', text: 'The water table slopes gently towards the river, and the water creeps that way, here some tens of metres in a year. It comes out in springs and in the river bed. That is why rivers still flow after weeks without rain.', view: 'well', hold: 14, memos: [{ at: 'riverWell', title: 'Fed from below', text: 'About 150 cubic metres a day on this stretch.' }] },
+      { title: 'Now we pump', text: 'The pump takes 300 cubic metres a day, more than seeps in here. Around the well the water table sinks into a hollow. Now water even flows back from the river into the ground. Neighbouring wells feel it too.', view: 'well', set: { pump: 300 }, ease: 3, hold: 16, memos: [{ at: 'well', title: 'A hollow', text: 'In reality it is a wide funnel around the well.' }] },
+      { title: 'Dry years', text: 'Now hardly any rain seeps in, and the pump runs on. The line sinks further and the chart falls. In the end hardly any water is left, and the pump sucks in air. When the rain returns, it takes years until the ground has filled up again.', view: 'shaft', set: { rain: 0, pump: 400 }, ease: 3, hold: 18, memos: [{ at: 'well', title: 'Nearly at the bottom', text: 'Ground water is like savings: you may spend what comes in.' }] },
+    ],
+    sources: [
+      { title: 'Aquifers and Groundwater', by: 'USGS Water Science School', url: 'https://www.usgs.gov/water-science-school/science/aquifers-and-groundwater' },
+      { title: 'Groundwater Wells', by: 'USGS Water Science School', url: 'https://www.usgs.gov/water-science-school/science/groundwater-wells' },
+      { title: 'Springs and the Water Cycle', by: 'USGS Water Science School', url: 'https://www.usgs.gov/water-science-school/science/springs-and-water-cycle' },
+    ],
+  },
+];
