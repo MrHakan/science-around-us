@@ -1,0 +1,61 @@
+export default [
+  {
+    slug: 'how-does-a-bat-catch-a-moth-in-the-dark',
+    q: 'How does a bat catch a moth in the dark?',
+    path: ['animal-senses', 'sound', 'radar-sonar'],
+    answer: 'It shouts and listens. Its calls are too high for our ears. They bounce off the moth and come back as faint echoes. The later the echo, the farther away the moth. As the bat gets closer, it calls more and more often, up to about 200 times a second, until it has caught its prey.',
+    steps: [
+      { title: 'A shout in the dark', text: 'A bat has eyes, but at night they do not show it much. So it shouts. The call is so high that we cannot hear it. The blue arc shows the sound on its way, eighty times slower than in life.', view: 'home', set: { mode: 'bat', dist: 3 }, hold: 12, memos: [{ at: 'mouth', title: 'Loud, but not for us', text: 'Our ears stop where the voice of the bat begins.' }] },
+      { title: 'The moth sends it back', text: 'The sound hits the moth, and a little of it bounces off, drawn in orange. This echo is very faint. At three metres it is almost 400 times weaker than at one metre.', view: 'home', hold: 13, memos: [{ at: 'moth', title: 'An echo of wings', text: 'The beating wings change the echo a little. That tells the bat: something is alive here.' }] },
+      { title: 'Time tells the distance', text: 'Now the moth is only one metre away. The echo needs 6 thousandths of a second instead of 17. The bat’s brain feels this difference as near and far. A ship measures the depth of the sea in the same way.', view: 'home', set: { dist: 1 }, ease: 2, hold: 13, memos: [{ at: 'echo', title: 'Back sooner', text: 'Compare the gap between the blue and the orange mark in the chart.' }] },
+      { title: 'Left or right?', text: 'A bat has two ears a small distance apart. If the moth is on the left, the left ear hears the echo a tiny bit earlier and louder. The difference is at most some 50 millionths of a second, and yet the brain can use it.', view: 'ears', hold: 13, memos: [{ at: 'ear', title: 'Large ears', text: 'Their folds also change the sound and help to tell above from below.' }] },
+      { title: 'The final buzz', text: 'The bat attacks. The closer it gets, the faster things change, so it calls more and more often. In the end there are about 200 calls a second. This is called the final buzz. Then the moth is in its wings or its mouth.', view: 'end', act: 'hunt', hold: 18, memos: [{ at: 'mouth', title: 'Faster and faster', text: 'Special throat muscles make this possible, among the fastest in any mammal.' }] },
+      { title: 'The moth fights back', text: 'Many moths have simple ears that hear bats. When the calls come close, they fold their wings and drop like stones. Some tiger moths even click loudly and disturb the bat’s hearing. Hunter and prey have shaped each other.', view: 'home', set: { dist: 2.5 }, ease: 0, hold: 14, memos: [{ at: 'moth', title: 'Hunted, but not helpless', text: 'Often the moth gets away.' }] },
+    ],
+    sources: [
+      { title: 'How the bat got its buzz', by: 'J. M. Ratcliffe et al.', year: 2013, url: 'https://doi.org/10.1098/rsbl.2012.1031' },
+      { title: 'Intensity and directionality of bat echolocation signals', by: 'L. Jakobsen et al.', year: 2013, url: 'https://doi.org/10.3389/fphys.2013.00089' },
+      { title: 'Light-emitting diode street lights reduce last-ditch evasive manoeuvres by moths to bat echolocation calls', by: 'A. Wakefield et al.', year: 2015, url: 'https://doi.org/10.1098/rsos.150291' },
+      { title: 'Tiger Moth Jams Bat Sonar', by: 'A. J. Corcoran et al.', year: 2009, url: 'https://doi.org/10.1126/science.1174096' },
+    ],
+  },
+  {
+    slug: 'how-does-a-rattlesnake-find-a-mouse-in-the-dark',
+    q: 'How does a rattlesnake find a mouse in the dark?',
+    path: ['animal-senses', 'heat', 'pain'],
+    answer: 'It feels the mouse’s warmth from a distance. Between each eye and nostril it has a small pit with a very thin skin inside. The heat rays from a warm mouse warm this skin by a few thousandths of a degree. That is enough for a blurred picture of where to strike.',
+    steps: [
+      { title: 'Pitch dark', text: 'A rattlesnake lies coiled on the ground. In front of it, 45 centimetres away, sits a mouse. It is too dark to see it. But everything warm sends out heat rays, and the fur of the mouse is about nine degrees warmer than the ground.', view: 'snake', set: { mode: 'snake', away: 0.45, air: 18, hole: 1.2 }, hold: 13, memos: [{ at: 'mouse', title: 'It glows', text: 'We drew the heat rays as a red shimmer. Neither you nor the snake’s eyes can see it.' }] },
+      { title: 'A pit between eye and nostril', text: 'This hollow is not a nostril. A skin is stretched across it, several times thinner than a hair, with air on both sides. So it warms up very easily. Thousands of nerve endings sit in it and notice a few thousandths of a degree.', view: 'pit', hold: 14, memos: [{ at: 'membrane', title: 'Heat pit', text: 'One on each side of the head.' }] },
+      { title: 'A blurred picture', text: 'The heat rays enter through the opening, as light enters a camera without a lens. The board shows what arrives inside. It is only a soft spot, but its place says where the mouse is. The brain adds it to what the eyes see.', view: 'picture', hold: 13, memos: [{ at: 'board', title: 'No sharp edges', text: 'A smaller opening would give a sharper picture, but then too little heat would get in.' }] },
+      { title: 'Too far away', text: 'The mouse runs off to 90 centimetres. The spot gets faint, and in the chart the point drops below the dashed line. In experiments, a mouse was noticed up to about 65 centimetres. Farther away, the pit is no help.', view: 'snake', set: { away: 0.9 }, ease: 3, hold: 13, memos: [{ at: 'mouse', title: 'Out of range', text: 'Twice as far means about a quarter of the heat.' }] },
+      { title: 'The strike', text: 'Now the mouse comes back, to 40 centimetres. The snake shoots forward. In life this takes less than a tenth of a second. The heat picture is good enough to aim by, even in complete darkness.', view: 'snake', set: { away: 0.4 }, ease: 0, act: 'strike', hold: 11, memos: [{ at: 'hollow', title: 'Aimed by warmth', text: 'Snakes with covered eyes and with covered pits both hit less often.' }] },
+      { title: 'On a hot evening', text: 'At 36 degrees the ground is almost as warm as the mouse’s fur. There is hardly any contrast, and the picture is empty. So the pit does not measure how warm the mouse is, but how much warmer than its surroundings.', view: 'snake', set: { away: 0.4, air: 36 }, ease: 3, hold: 13, memos: [{ at: 'board', title: 'Nothing to see', text: 'A heat camera has the same trouble.' }] },
+    ],
+    sources: [
+      { title: 'Infrared-sensitive pit organ and trigeminal ganglion in the crotaline snakes', by: 'C. Moon', year: 2011, url: 'https://doi.org/10.5115/acb.2011.44.1.8' },
+      { title: 'Pit viper thermography: the pit organ used by crotaline snakes to detect thermal contrast has poor spatial resolution', by: 'R. W. Clark et al.', year: 2022, url: 'https://doi.org/10.1242/jeb.244478' },
+      { title: 'Reduced Performance of Prey Targeting in Pit Vipers with Contralaterally Occluded Infrared and Visual Senses', by: 'Q. Chen et al.', year: 2012, url: 'https://doi.org/10.1371/journal.pone.0034989' },
+      { title: 'Rattlesnakes are extremely fast and variable when striking at kangaroo rats in nature', by: 'T. E. Higham et al.', year: 2017, url: 'https://doi.org/10.1038/srep40412' },
+    ],
+  },
+  {
+    slug: 'how-does-a-robin-know-which-way-is-south',
+    q: 'How does a robin know which way is south?',
+    path: ['animal-senses', 'magnetism', 'navigation'],
+    answer: 'It senses the Earth’s magnetic field, but not as a compass needle does. A robin reads the tilt of the field lines. They slope down towards the nearer pole. In autumn it flies the other way, towards the equator. The sense seems to sit in the eye and needs light, but how it works is not yet proved.',
+    steps: [
+      { title: 'A restless bird', text: 'It is autumn, and this robin wants to travel. In a round cage without a view of the sky it hops against the wall again and again. Each orange dot is one hop. Soon most of the dots are in the south.', view: 'cage', set: { mode: 'robin', lat: 50, field: 'real', season: 'autumn', red: false }, act: 'hops', hold: 15, memos: [{ at: 'marks', title: 'Hop marks', text: 'Not every hop is right. The crowd of dots shows the wish.' }] },
+      { title: 'Invisible lines', text: 'The Earth is a large magnet. Its field lines run from the south of the globe to the north. In Europe they do not lie flat: they dive steeply into the ground, here at 67 degrees. The blue arrows show them in the cage.', view: 'robin', hold: 14, memos: [{ at: 'pin', title: 'Here we are', text: 'The white arrow is the field at 50 degrees north.' }, { at: 'line', title: 'Steep', text: 'Down towards the north, up towards the south.' }] },
+      { title: 'Swap north and south', text: 'With coils around the cage, researchers can change the field. Here it runs exactly backwards. The compass needle turns round. The robin does not care: it still hops to the south. So it does not feel north and south as a needle does.', view: 'cage', set: { field: 'swap' }, act: 'hops', hold: 15, memos: [{ at: 'needle', title: 'Turned round', text: 'The red end now points to the south.' }] },
+      { title: 'Turn the tilt over', text: 'Now the arrows slope the other way: down towards the south. The needle shows north as usual. But the robin is fooled and hops to the north. It reads the slope: where the lines go down, there is the pole.', view: 'cage', set: { field: 'tilt' }, act: 'hops', hold: 15, memos: [{ at: 'marks', title: 'Wrong way', text: 'The bird flies away from the pole. Only we have moved the pole.' }] },
+      { title: 'Lost at the equator', text: 'On the equator the lines lie flat. There is no slope to read, and the hops go in all directions. Birds that cross the equator need other signs here, such as the Sun and the stars.', view: 'robin', set: { field: 'real', lat: 0 }, act: 'hops', hold: 14, memos: [{ at: 'line', title: 'Level', text: 'It could be this way or that way.' }] },
+      { title: 'It needs light', text: 'Back in Europe, but under red light only. The robin is lost again, while blue or green light is enough. This points to the eye. A protein there might react to light and to magnetism. Many researchers think so, but the proof is still missing.', view: 'cage', set: { lat: 50, red: true }, act: 'hops', hold: 15, memos: [{ at: 'robin', title: 'A sense in the eye?', text: 'Nobody knows what the bird feels or sees.' }] },
+    ],
+    sources: [
+      { title: 'Magnetoreception in birds', by: 'R. Wiltschko, W. Wiltschko', year: 2019, url: 'https://doi.org/10.1098/rsif.2019.0295' },
+      { title: 'Light-dependent magnetoreception in birds: the crucial step occurs in the dark', by: 'R. Wiltschko et al.', year: 2016, url: 'https://doi.org/10.1098/rsif.2015.1010' },
+      { title: 'Radical-pair-based magnetoreception in birds: radio-frequency experiments and the role of cryptochrome', by: 'C. Nießner, M. Winklhofer', year: 2017, url: 'https://doi.org/10.1007/s00359-017-1189-1' },
+    ],
+  },
+];

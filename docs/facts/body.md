@@ -1,4 +1,4 @@
-Which facts and numbers of the 20 ideas about the body were checked, against what, and what changed (December 2026). “Textbook” means common textbook knowledge; no paper was opened for it.
+Which facts and numbers of the ideas about the body were checked, against what, and what changed (December 2026). “Textbook” means common textbook knowledge; no paper was opened for it.
 
 ## Bones and joints (`skeleton`)
 
@@ -325,3 +325,66 @@ Which facts and numbers of the 20 ideas about the body were checked, against wha
 | Sugar in an onion | calculated: 4.2 against 10.4 g in 100 g | corrected: now “a little less than half” |
 | Patterns of the foods and scents | invented | model value, said on the page |
 | Hänig 1901, Ikeda 1908, Buck and Axel 1991, Julius 1997 | textbook | ok |
+
+## Pain, warmth and cold (`pain`)
+
+Written in December 2026. The three scenes are models: the values named “chosen” are ours and the page says so.
+
+| Claim | Basis | Result |
+|---|---|---|
+| Touch near a laser pulse makes it hurt less, most strongly close by | [Mancini et al. 2014](https://doi.org/10.1016/j.pain.2013.12.024): lower ratings with touch (P = 0.007); the bias falls with distance up to 9 cm | ok |
+| Touch fibres excite inhibitory cells in the dorsal horn; Melzack and Wall 1965; the first wiring diagram was corrected | [Comitato & Bardoni 2021](https://doi.org/10.3390/ijms22010414) | ok |
+| Rubbing halves the signals (28 to 14 a second) | our choice: leaky counter with push 0.6, leak 30 ms, brake 0.5 fading in 30 ms, ten fibres with 9 signals a second at most; no measured size was found that could be used | model value, said on the page |
+| Comfort from a partner lowers pain | [von Mohr et al. 2018](https://doi.org/10.1093/scan/nsy085) | ok |
+| People without pain get badly hurt, some die young | [Drissi et al. 2020](https://doi.org/10.1093/bmb/ldaa003): “very considerable morbidity and mortality”, bitten lips and tongue, joint damage | ok |
+| Neutral zone about 30–36 °C; cool fibres most active at 25 °C, warm fibres at 45 °C; adaptation complete in about 25 minutes between 28 and 37.5 °C on the forearm | [Jones 2009](https://doi.org/10.4249/scholarpedia.7955), citing Kenshalo & Scott 1966 | ok |
+| Skin follows the water in 25 s, zero point in 4 min, words for the feelings | our choice, so that adaptation is complete after about 20 to 25 minutes | model value, said on the page |
+| Healthy skin hurts from 44 °C; 2.6 to 4.5 °C less after two reddening doses of UVB | [Siebenga et al. 2019](https://doi.org/10.1002/ejp.1353): 44.0 ± 3.6 °C before; difference from 13 hours on | ok |
+| Pain limit with a light (41.6 °C) and a strong burn (40.0 °C) | our curve 4.5 × (1 − e^(−0.75 × dose)) through the measured range; the gain from 2 to 3 doses is small in [Rother & Rother 2011](https://doi.org/10.2147/jpr.s24821) | model value, said on the page |
+| Painkiller undoes half of the shift | our choice; ibuprofen raised the limit only in the second period of Rother & Rother 2011 | model value, said on the page |
+| Heat channel TRPV1 opens at about 43 °C; prostaglandins bring it down below 35 °C in cells | [Moriyama et al. 2005](https://doi.org/10.1186/1744-8069-1-3): 40.7 to 30.6 °C in one cell line | ok, page says “some degrees earlier” |
+| No ice on sunburn; cool shower | [NHS](https://www.nhs.uk/conditions/sunburn/) | ok |
+| Locke 1690: same water cold and warm | [text at Project Gutenberg](https://www.gutenberg.org/ebooks/10615), book II, chapter 8, § 21 | ok |
+| Julius: gene library, chilli, one gene, heat sensor; late 1990s | [Nobel press release 2021](https://www.nobelprize.org/prizes/medicine/2021/press-release/) | ok |
+| Itch: signals of scratching or cooling hold it back in the spinal cord | [Kardon et al. 2014](https://doi.org/10.1016/j.neuron.2014.02.046) | ok |
+| Vibration during a dentist’s injection | [Hegde et al. 2019](https://doi.org/10.17245/jdapm.2019.19.3.143) and others; trials in children | ok |
+
+## Allergies (`allergies`)
+
+Written in December 2026. The three scenes are models; the values marked “chosen” are ours and the page says so. Nothing on the page is medical advice.
+
+| Claim | Basis | Result |
+|---|---|---|
+| IgE on mast cells; an allergen must bridge two of them; histamine is ready-made in the bags | [Nur Husna et al. 2022](https://doi.org/10.3389/fmed.2022.874114); [Small et al. 2018](https://doi.org/10.1186/s13223-018-0280-7) | ok |
+| Early phase within about 20 minutes, late phase hours later; tablets work less on the late one | [Nur Husna et al. 2022](https://doi.org/10.3389/fmed.2022.874114) (early phase “within 20 min”); [Small et al. 2018](https://doi.org/10.1186/s13223-018-0280-7) | ok; the lab's late peak at about four hours is our choice |
+| Histamine widens vessels, makes them leak, and causes itching | [Small et al. 2018](https://doi.org/10.1186/s13223-018-0280-7) | ok |
+| An antihistamine sits in the H1 dock instead of histamine | [Canonica & Blaiss 2011](https://doi.org/10.1097/WOX.0b013e3182093e19) | ok |
+| About one person in five has hay fever | textbook; prevalence differs widely between countries and studies | said as “about one in five”, not from one source |
+| 7 litres of air a minute, 60 % of the grains stick, so 150 grains/m³ give about one grain every two minutes | calculated; the 60 % is chosen | model value, said on the page |
+| Cells empty and fill again with a time of 25 minutes; how strongly a grain fires a cell; the strength of the antihistamine (80 % of the docks) | our choice, fitted so that the picture matches what people describe | model value, said on the page |
+| Anaphylaxis: vessels leak everywhere, pressure falls, airways tighten; adrenaline into the thigh muscle; then an ambulance, because it can come back | [Kemp et al. 2008](https://doi.org/10.1097/wox.0b013e31817c9338) | ok |
+| Peanut allergy in about 2 % of people in Western countries | [Lieberman et al. 2021](https://doi.org/10.1111/all.14666) | ok ("about one in fifty") |
+| A whole peanut holds about 250 mg of protein | calculated: a peanut of about 1 g with 25 % protein | ok |
+| Pressure falls as dose/(dose + 60 mg), at most 70 mmHg; adrenaline takes back nine tenths in six minutes | our model | model value, said on the page |
+| Eczema with peanut dust in the house raises the risk; early eating lowers it | [Brough et al. 2015](https://doi.org/10.1016/j.jaci.2014.10.007); [Chan et al. 2024](https://doi.org/10.1186/s13223-024-00924-5) | ok |
+| A positive test alone is not an allergy | [Small et al. 2018](https://doi.org/10.1186/s13223-018-0280-7) | ok |
+| Fewer allergies among farm children; the rise cannot be genes alone | textbook | said as open, with no number |
+| Richet and Portier 1902, Nobel Prize 1913; IgE found in 1966 | textbook and encyclopaedia; no paper opened | ok |
+
+## What a pill does in you (`medicines`)
+
+Written in December 2026. The lab is a one-compartment model of a painkiller of the ibuprofen kind. Nothing on the page is medical advice.
+
+| Claim | Basis | Result |
+|---|---|---|
+| Half-life about 2 h for ibuprofen, about 2.4 h for paracetamol | [Atkinson et al. 2015](https://doi.org/10.1007/s40261-015-0320-8), table 2: 1.87–1.99 h and 2.38–2.51 h after intravenous and oral doses | ok |
+| Food makes the peak later and lower | [Moore et al. 2015](https://doi.org/10.1111/bcp.12628): fed t_max 1.30–2.80 times longer, C_max 44–85 % of fasted | ok, named in the text, not in the lab |
+| Helpful band 10 to 50 mg per litre, spread through about 10 litres | textbook values for ibuprofen; the band and the volume are the lab's choice | model value, said on the page |
+| Absorption rate 1.9 per hour (plain), 0.22 (slow release); the coat opens after 1.6 h | chosen so that the peak falls where measurements put it (1–2 h) | model value, said on the page |
+| Piling up by 1/(1 − ½^(τ/t½)) | calculated; standard result for repeated doses | ok |
+| A painkiller blocks cyclooxygenase, and the messengers make nerve endings touchy | [Theken et al. 2019](https://doi.org/10.1002/cpt.1446); [Moriyama et al. 2005](https://doi.org/10.1186/1744-8069-1-3) | ok |
+| The same enzyme family protects the stomach lining | textbook | ok |
+| Nine messengers a second in the sore knee, 1.1 in the healthy one, 85 % blocked | our numbers, to show the difference | model value, said on the page |
+| Crushing a slow tablet gives the whole load at once; which tablets may be crushed is written down | [Sus et al. 2024](https://doi.org/10.1111/cts.13752); [Al-Hashimi et al. 2018](https://doi.org/10.3390/pharmaceutics10040176) | ok; the 800 mg tablet and its peak are the lab's |
+| Grapefruit juice raises the level of some drugs; caffeine half-life about 5 h | textbook | ok |
+| Elixir sulfanilamide 1937, more than a hundred dead, law in 1938; thalidomide 1961 | encyclopaedia and agency histories; no paper opened | ok |

@@ -388,3 +388,20 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | Free kick without spin: the wall or a miss | calculated with the lab at 26 m/s: wall up to 5°, goal at 6 to 8°, wide from 9° | corrected: the narrow gap is now named |
 | Free kick with 8 turns a second bends by four metres | calculated: side force 7.6 m/s², lift number 0.21 | model value |
 | Cayley 1799, Lilienthal's 2,000 glides, Wrights' 200 wings, Magnus 1852 | textbook | ok |
+
+## chance
+
+| Claim (short) | Basis | Result |
+|---|---|---|
+| The share settles on the chance in the long run | [OpenStax Statistics 3.1](https://openstax.org/books/statistics/pages/3-1-terminology) | ok |
+| One way to the far bin, 252 to the middle with ten rows | calculated: C(10,0) = 1, C(10,5) = 252 | ok |
+| Three middle bins: 66 in 100 with ten rows, 58 with fourteen | calculated from the binomial | ok |
+| Four times as many measurements halve the spread | calculated: the spread of a mean falls with √N | ok |
+| Birthdays: 11.7 % for 10 people, 50.7 % for 23, 97.0 % for 50, 99.9 % for 70; 253 pairs out of 23 | calculated: 1 − 365!/((365−n)! 365ⁿ) | ok |
+| About 70 in 100 for 30 people, 435 pairs | calculated | ok |
+| Even birthdays, no leap day, no twins | our simplification; all of them make a match a little likelier | said on the page |
+| Test: 1 ill in 1,000, finds 99 %, clears 95 % → 51 positives, 1 ill, about 2 in 100 | calculated with Bayes's rule | ok |
+| Clearing 99.5 % instead: about 18 in 100 | calculated | ok |
+| People understand "out of a thousand" better than percentages | [Hoffrage et al. 2015](https://doi.org/10.3389/fpsyg.2015.01473): natural frequencies raise correct inferences by about 37 points | ok |
+| Screening programmes are judged on more than this one number; a positive needs a second test | [EUSOBI position paper 2017](https://doi.org/10.1007/s00330-016-4612-z) | ok |
+| Pascal and Fermat 1654; Bernoulli's law of large numbers 1713; de Moivre 1733; Galton's quincunx; Bayes 1763 | [Galton 1889](https://archive.org/details/naturalinherita01galtgoog); [Bayes & Price 1763](https://doi.org/10.1098/rstl.1763.0053); the other dates are encyclopaedia knowledge | ok |

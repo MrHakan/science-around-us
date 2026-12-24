@@ -616,3 +616,24 @@ can be shown on a model, and open-access sources.
 - **aurora** — Northern lights and Earth’s magnetic shield. Particles from the Sun follow Earth’s magnetic field down and make the air glow. Builds on: magnetism, quantum, atmosphere, stars.
 - **black-holes** — Black holes. Squeeze enough matter into a small enough space and nothing gets out, not even light. Builds on: gravity, relativity, stars.
 - **galaxies** — Galaxies and dark matter. Billions of stars turn together — held by far more matter than we can see. Builds on: gravity, stars, universe.
+
+## Added in the fourth round: six gaps in the body, the air and chance
+
+Six ideas that the earlier rounds left out, each with its own 3D lab and two to three everyday questions. The neighbouring
+ideas were read first, so that nothing is told twice: the sense of touch stays in `skin`, chilli and mint in `smell-taste`,
+the limits of a forecast in `chaos`, and "does a medicine really work" in `evidence`.
+
+### Biology
+
+- **pain** — Pain, warmth and cold. A gate in the spinal cord decides how much of the alarm reaches the brain, and the skin reports change rather than degrees. Builds on: skin, neurons, smell-taste, heat.
+- **animal-senses** — Senses we do not have. A bat measures with echoes, a rattlesnake feels heat, a robin reads the tilt of the magnetic field. Builds on: animal-bodies, radar-sonar, magnetism, pain.
+- **allergies** — Allergies: a false alarm. IgE on mast cells, histamine in the nose, and a peanut that drops the blood pressure. Builds on: immunity, blood, microbes, pain.
+- **medicines** — What a pill does in you. Dose, half-life and "every eight hours", an enzyme plugged by a painkiller, and tablets that must stay whole. Builds on: digestion, kidneys, pain, enzymes.
+
+### Earth & space
+
+- **weather-maps** — Highs, lows and fronts. Isobars, the balance that makes the wind circle a low, and what a cold front does when it passes. Builds on: winds, storms, water-cycle, chaos.
+
+### Physics
+
+- **chance** — Chance and probability. A Galton board, the birthday surprise, and why a positive test for a rare illness is often wrong. Builds on: evidence, entropy, chaos, populations.
