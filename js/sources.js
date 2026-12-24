@@ -2108,6 +2108,16 @@ export const SOURCES = {
     {"title":"The variability of root cohesion as an influence on shallow landslide susceptibility in the Oregon Coast Range","by":"K. M. Schmidt et al.","year":2001,"url":"https://doi.org/10.1139/t01-031"},
     {"title":"The Landslide Handbook: A Guide to Understanding Landslides","by":"L. M. Highland, P. Bobrowsky (US Geological Survey)","year":2008,"url":"https://doi.org/10.3133/cir1325"},
   ],
+  "dunes": [
+    {"title":"The physics of wind-blown sand and dust","by":"J. F. Kok et al.","year":2012,"url":"https://arxiv.org/abs/1201.4353"},
+    {"title":"Selection of dune shapes and velocities. Part 1: Dynamics of sand, wind and barchans","by":"B. Andreotti et al.","year":2002,"url":"https://arxiv.org/abs/cond-mat/0201103"},
+    {"title":"Direct numerical simulations of aeolian sand ripples","by":"O. Durán et al.","year":2014,"url":"https://arxiv.org/abs/1411.1959"},
+    {"title":"Singing-sand avalanches without dunes","by":"S. Dagois-Bohy et al.","year":2012,"url":"https://doi.org/10.1029/2012GL052540"},
+    {"title":"Booming Sand Dunes","by":"M. L. Hunt, N. M. Vriend","year":2010,"url":"https://doi.org/10.1146/annurev-earth-040809-152336"},
+    {"title":"Aeolian sand ripples: experimental study of saturated states","by":"B. Andreotti et al.","year":2005,"url":"https://arxiv.org/abs/cond-mat/0506758"},
+    {"title":"Fragility of Aeolian Ripples","by":"C. Rein et al.","year":2026,"url":"https://arxiv.org/abs/2611.14739"},
+    {"title":"Solving the mystery of booming sand dunes","by":"N. M. Vriend et al.","year":2007,"url":"https://doi.org/10.1029/2007GL030276"},
+  ],
   "caves": [
     {"title":"Geology of Caves","by":"W. E. Davies, I. M. Morgan (USGS)","url":"https://pubs.usgs.gov/gip/7000072/report.pdf"},
     {"title":"Aquifers and Groundwater","by":"USGS Water Science School","url":"https://www.usgs.gov/water-science-school/science/aquifers-and-groundwater"},

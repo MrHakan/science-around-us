@@ -89,7 +89,7 @@ export const TEXTBOOKS = [
   {
     id: 'meb-cografya', title: 'Coğrafya 9–12: doğal sistemler', by: 'MEB, Türkiye', lang: 'tr', level: 'Lise', url: 'https://tymm.meb.gov.tr/ogretim-programlari/ders/cografya-dersi', free: 'Resmî program',
     units: [
-      ['9 Haritalar ve coğrafi konum', 'navigation maps'], ['9 Hava olayları, iklim sistemi ve iklim türleri', 'winds weather-maps water-cycle atmosphere greenhouse ocean chaos sea-fog'], ['9 Nüfusun değişimi ve geleceği', 'populations'], ['9–10 Tehlike, risk ve afetler', 'plate-tectonics earth-interior storms soil'], ['10 Tektonik süreçler', 'plate-tectonics earth-interior'], ['10 Aşınım, birikim ve yeryüzü şekilleri', 'rivers glaciers rocks sea-waves caves'],
+      ['9 Haritalar ve coğrafi konum', 'navigation maps'], ['9 Hava olayları, iklim sistemi ve iklim türleri', 'winds weather-maps water-cycle atmosphere greenhouse ocean chaos sea-fog'], ['9 Nüfusun değişimi ve geleceği', 'populations'], ['9–10 Tehlike, risk ve afetler', 'plate-tectonics earth-interior storms soil'], ['10 Tektonik süreçler', 'plate-tectonics earth-interior'], ['10 Aşınım, birikim ve yeryüzü şekilleri', 'rivers glaciers rocks sea-waves caves dunes'],
       ['11 Su kaynakları', 'rivers water-cycle clean-water caves'], ['11 Madenler ve enerji kaynakları', 'metals clean-power carbon'], ['11 Küresel iklim değişikliği', 'greenhouse ice-ages glaciers'], ['12 Toprak oluşumu ve kullanımı', 'soil nutrient-cycles'],
     ],
   },
