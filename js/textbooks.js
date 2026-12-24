@@ -5,7 +5,7 @@ export const TEXTBOOKS = [
   {
     id: 'openstax-physics', title: 'Physics', by: 'OpenStax', level: 'High school', url: 'https://openstax.org/details/books/physics', free: 'Free, CC BY',
     units: [
-      ['1 What is physics?', 'evidence scale'], ['2 Motion in one dimension', 'motion-graphs'], ['3 Acceleration', 'motion-graphs forces-motion'], ['4 Forces and Newton’s laws', 'forces-motion friction bridges anchoring propellers'],
+      ['1 What is physics?', 'evidence scale chance'], ['2 Motion in one dimension', 'motion-graphs'], ['3 Acceleration', 'motion-graphs forces-motion'], ['4 Forces and Newton’s laws', 'forces-motion friction bridges anchoring propellers'],
       ['5 Motion in two dimensions', 'projectiles springs friction'], ['6 Circular and rotational motion', 'circular-motion spin levers'], ['7 Newton’s law of gravitation', 'gravity orbits'], ['8 Momentum', 'collisions forces-motion'],
       ['9 Work, energy and simple machines', 'energy levers ship-speed'], ['10 Special relativity', 'relativity'], ['11 Thermal energy, heat and work', 'heat phase-changes thermal-expansion'], ['12 Thermodynamics', 'entropy engines gas-laws'],
       ['13 Waves and their properties', 'waves springs'], ['14 Sound', 'sound musical-sounds hearing resonance radar-sonar'], ['15 Light', 'light-color signals'], ['16 Mirrors and lenses', 'lenses optics'], ['17 Diffraction and interference', 'wave-optics thin-films'],
@@ -16,7 +16,7 @@ export const TEXTBOOKS = [
   {
     id: 'openstax-chemistry', title: 'Chemistry 2e', by: 'OpenStax', level: 'First year of university', url: 'https://openstax.org/details/books/chemistry-2e', free: 'Free, CC BY-NC-SA',
     units: [
-      ['1 Essential ideas', 'evidence scale mixtures'], ['2 Atoms, molecules and ions', 'atomic-structure periodic-table atoms'], ['3 Composition of substances and solutions', 'mole mixtures'], ['4 Stoichiometry of chemical reactions', 'recipes reactions titration'],
+      ['1 Essential ideas', 'evidence scale chance mixtures'], ['2 Atoms, molecules and ions', 'atomic-structure periodic-table atoms'], ['3 Composition of substances and solutions', 'mole mixtures'], ['4 Stoichiometry of chemical reactions', 'recipes reactions titration'],
       ['5 Thermochemistry', 'reaction-energy'], ['6 Electronic structure and periodic properties', 'spectra quantum periodic-table'], ['7 Chemical bonding and molecular geometry', 'bonding molecular-shapes'], ['8 Advanced theories of covalent bonding', 'molecular-shapes carbon'],
       ['9 Gases', 'gas-laws atoms'], ['10 Liquids and solids', 'surface-tension phase-changes crystals materials'], ['11 Solutions and colloids', 'solubility colloids membranes soap'], ['12 Kinetics', 'reaction-rates enzymes'], ['13 Fundamental equilibrium concepts', 'equilibrium'],
       ['14 Acid–base equilibria', 'acids-bases titration'], ['15 Equilibria of other reaction classes', 'solubility'], ['16 Thermodynamics', 'entropy reaction-energy'], ['17 Electrochemistry', 'batteries electrolysis redox'],
@@ -65,7 +65,7 @@ export const TEXTBOOKS = [
   {
     id: 'meb-fizik', title: 'Fizik 9–12', by: 'MEB, Türkiye', lang: 'tr', level: 'Lise', url: 'https://tymm.meb.gov.tr/ogretim-programlari/ders/fizik-dersi', free: 'Resmî program',
     units: [
-      ['9.1 Fizik bilimi ve kariyer keşfi', 'evidence scale'], ['9.2 Kuvvet ve hareket: vektörler, temel kuvvetler', 'forces-motion particles'], ['9.3 Akışkanlar: basınç, kaldırma kuvveti, Bernoulli', 'pressure-buoyancy fluid-flow flight canals'], ['9.4 Enerji: ısı, öz ısı, hâl değişimi, ısı aktarımı', 'heat phase-changes thermal-expansion'],
+      ['9.1 Fizik bilimi ve kariyer keşfi', 'evidence scale chance'], ['9.2 Kuvvet ve hareket: vektörler, temel kuvvetler', 'forces-motion particles'], ['9.3 Akışkanlar: basınç, kaldırma kuvveti, Bernoulli', 'pressure-buoyancy fluid-flow flight canals'], ['9.4 Enerji: ısı, öz ısı, hâl değişimi, ısı aktarımı', 'heat phase-changes thermal-expansion'],
       ['10.1 Kuvvet ve hareket: sabit hızlı ve ivmeli hareket', 'motion-graphs'], ['10.2 Enerji: iş, güç, mekanik enerji, enerji kaynakları', 'energy clean-power'], ['10.3 Elektrik: akım, Ohm yasası, devreler', 'resistance circuits home-electricity'], ['10.4 Dalgalar, rezonans ve deprem', 'waves springs resonance earth-interior'],
       ['11.1 Serbest düşme, atışlar, limit hız, çembersel hareket', 'projectiles drag circular-motion forces-motion friction'], ['11.2 Elektrik ve manyetizma, indüksiyon, transformatörler', 'electric-charge magnetism induction electric-motors capacitors'], ['11.3 Optik: aynalar, kırılma, fiber optik, mercekler', 'lenses optics light-color'],
       ['12.1 Tork, denge, momentum, açısal momentum', 'levers bridges collisions spin ship-stability ship-loading'], ['12.2 Enerji: yaylar, enerjinin korunumu, verim', 'springs energy engines'], ['12.3 Kırınım, girişim, elektromanyetik dalgalar', 'wave-optics thin-films signals radar-sonar'], ['12.4 Siyah cisim ışıması, fotoelektrik, yarı ve süper iletkenler, standart model, nükleer enerji', 'photons semiconductors resistance particles spectra nuclear-energy'],

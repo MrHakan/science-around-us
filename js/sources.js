@@ -23,6 +23,14 @@ export const SOURCES = {
     {"title":"Manual timing in physics experiments: Error and uncertainty","by":"D. A. Faux, J. Godolphin","year":2019,"url":"https://doi.org/10.1119/1.5085437"},
     {"title":"Impact of a course transformation on students’ reasoning about measurement uncertainty","by":"B. Pollard et al.","year":2020,"url":"https://doi.org/10.1103/PhysRevPhysEducRes.16.020160"},
   ],
+  "chance": [
+    {"title":"Statistics, section 3.1: Terminology","by":"OpenStax","year":2022,"url":"https://openstax.org/books/statistics/pages/3-1-terminology"},
+    {"title":"Natural frequencies improve Bayesian reasoning in simple and complex inference tasks","by":"U. Hoffrage et al.","year":2015,"url":"https://doi.org/10.3389/fpsyg.2015.01473"},
+    {"title":"Natural Inheritance (the quincunx)","by":"F. Galton","year":1889,"url":"https://archive.org/details/naturalinherita01galtgoog"},
+    {"title":"An Essay towards solving a Problem in the Doctrine of Chances","by":"T. Bayes, R. Price","year":1763,"url":"https://doi.org/10.1098/rstl.1763.0053"},
+    {"title":"Position paper on screening for breast cancer by the European Society of Breast Imaging","by":"F. Sardanelli et al.","year":2017,"url":"https://doi.org/10.1007/s00330-016-4612-z"},
+    {"title":"Quantifying bacterial evolution in the wild: A birthday problem for Campylobacter lineages","by":"J. K. Calland et al.","year":2021,"url":"https://doi.org/10.1371/journal.pgen.1009829"},
+  ],
   "atoms": [
     {"title":"Feynman Lectures on Physics, Vol. I, ch. 1 — Atoms in Motion","url":"https://www.feynmanlectures.caltech.edu/I_01.html"},
     {"title":"Chemistry 2e, section 10.1: Intermolecular Forces","by":"OpenStax","url":"https://openstax.org/books/chemistry-2e/pages/10-1-intermolecular-forces"},

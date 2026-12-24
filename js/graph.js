@@ -20,7 +20,7 @@ const SHORT = {
   microbes: 'Microbes', digestion: 'Digestion', medicines: 'Medicines', circulation: 'Heart', 'cell-division': 'Cell division',
   'tree-of-life': 'Tree of life', seasons: 'Seasons', 'moon-tides': 'Moon & tides', 'water-cycle': 'Weather',
   greenhouse: 'Climate', 'plate-tectonics': 'Plates', stars: 'Stars', universe: 'Universe',
-  evidence: 'Fair tests', levers: 'Levers', collisions: 'Collisions', friction: 'Friction', spin: 'Spin', flight: 'Flight',
+  evidence: 'Fair tests', chance: 'Chance', levers: 'Levers', collisions: 'Collisions', friction: 'Friction', spin: 'Spin', flight: 'Flight',
   'ship-stability': 'Ships', 'surface-tension': 'Bubbles', 'phase-changes': 'Boiling & freezing', engines: 'Engines & fridges',
   resonance: 'Resonance', 'thin-films': 'Shimmer', semiconductors: 'Chips & LEDs', chaos: 'Chaos', signals: 'Wi-Fi',
   'home-electricity': 'Mains power', soap: 'Soap', crystals: 'Crystals', materials: 'Materials', batteries: 'Batteries',
