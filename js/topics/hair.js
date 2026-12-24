@@ -26,7 +26,7 @@ export default {
       title: 'Growing by the clock',
       body: [
         '<p>A hair grows for a time, then the root shrinks and rests. Later the old hair falls out, and a new one begins. On the head the growing time lasts several years, on the eyelid four to ten weeks. The final length is growing time times speed.</p>',
-        '<p>On the head 100 to 200 hairs a day fall out in the course of this. Their roots stay and start again. If much more hair than usual falls out over some time, a doctor can look for the cause.</p>',
+        '<p>On the head about 100 hairs a day fall out in the course of this, on some days more. Their roots stay and start again. If much more hair than usual falls out over some time, a doctor can look for the cause.</p>',
       ].join(''),
     },
     {

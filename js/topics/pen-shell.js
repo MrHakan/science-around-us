@@ -27,7 +27,7 @@ export default {
       title: 'Where some live on',
       body: [
         '<p>The disease breaks out above all in warm water with the usual salt of the open sea. In deltas and lagoons with more or less salt, or with cool winters, shells were spared at first. Some of these beds have died since.</p>',
-        '<p>The Thau lagoon in France is the best news so far. Counts from summer 2025 point to more than a million living shells there. Elsewhere it looks worse. In April 2026 the parasite was confirmed for the southern Sea of Marmara, which had been seen as a refuge.</p>',
+        '<p>The Thau lagoon in France is the best news so far. The parasite reached it too, and in 2020 many shells died in one part of it. But young ones have come up since, and counts from summer 2025 point to more than a million living shells. Elsewhere it looks worse. In April 2026 the parasite was confirmed for the southern Sea of Marmara, which had been seen as a refuge.</p>',
         '<p>Such news changes from year to year. What is written here is as of the end of 2026.</p>',
       ].join(''),
     },

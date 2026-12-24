@@ -49,7 +49,7 @@ export default {
     {
       title: 'What helps reefs', deeper: true,
       body: [
-        '<p>The heat of the sea comes from the warming of the Earth. So the most important help is to put out less greenhouse gas. Clean water and fewer fishing pressures near the coast help corals to recover between two hot summers.</p>',
+        '<p>The heat of the sea comes from the warming of the Earth. So the most important help is to put out less greenhouse gas. Clean water and less fishing near the coast help corals to recover between two hot summers.</p>',
         '<p>In many places people raise coral pieces and plant them out. That can repair small areas. It cannot replace whole reefs as long as the heat keeps coming back.</p>',
       ].join(''),
     },

@@ -1825,6 +1825,7 @@ export const SOURCES = {
     {"title":"The byssus threads of Pinna nobilis: A histochemical and ultrastructural study","by":"A. Diana et al.","year":2017,"url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC5695422/"},
     {"title":"Seagrass Meadows Modify Drag Forces on the Shell of the Fan Mussel Pinna nobilis","by":"I. E. Hendriks et al.","year":2011,"url":"https://doi.org/10.1007/s12237-010-9309-y"},
     {"title":"Tracking a mass mortality outbreak of pen shell Pinna nobilis populations: A collaborative effort of scientists and citizens","by":"M. Cabanellas-Reboredo et al.","year":2019,"url":"https://doi.org/10.1038/s41598-019-49808-4"},
+    {"title":"Population status of the Critically Endangered fan mussel Pinna nobilis in Thau Lagoon (France)","by":"M. Foulquié et al.","year":2024,"url":"https://www.int-res.com/articles/esr2024/55/n055p021.pdf"},
     {"title":"Chasing Pinna nobilis Survivors: Current Status in Spanish Open Coastal Waters","by":"F. Maresca et al.","year":2025,"url":"https://doi.org/10.3390/ani15213075"},
   ],
   "corals": [

@@ -57,7 +57,7 @@ export default {
     'A bicycle pump gets warm when you pump fast. That is squeezed air, as in front of a capsule.',
     'Shooting stars glow for the same reason. They are mostly grains no larger than a pea.',
     'Balance a broom on your hand: you have to move the hand under it all the time. The engine of a booster does the same.',
-    'On a long hike you too leave behind what is empty, or you eat the heavy food first.',
+    'On a long hike it pays to eat the heavy food first. Then you carry less for the rest of the way.',
   ],
   misconception: {
     wrong: 'A capsule glows because the air rubs along it.',

@@ -11,7 +11,7 @@ export default {
     {
       title: 'Plants that went back to the sea',
       body: [
-        '<p>What lies dark on the sea floor near many Mediterranean beaches is mostly no seaweed. It is a meadow of <span class="term" data-def="A flowering plant that lives entirely under salt water, with roots, stems and leaves.">seagrass</span>. The most important kind there is <i>Posidonia oceanica</i>. It grows nowhere else in the world.</p>',
+        '<p>What lies dark on the sea floor near many Mediterranean beaches is mostly not seaweed. It is a meadow of <span class="term" data-def="A flowering plant that lives entirely under salt water, with roots, stems and leaves.">seagrass</span>. The most important kind there is <i>Posidonia oceanica</i>. It grows nowhere else in the world.</p>',
         '<p>A seaweed holds on to a rock and has neither roots nor flowers. Seagrass has both. Its creeping stem, the <span class="term" data-def="A stem that creeps along or under the ground and sends up shoots; the plant spreads with it.">rhizome</span>, runs through the sand and sends up bundles of ribbon leaves. Now and then it flowers, and its fruits float away.</p>',
         '<p>All this needs light. In cloudy water the light runs out sooner, and the lower edge of the meadow moves up.</p>',
       ].join(''),

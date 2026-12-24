@@ -359,6 +359,7 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | Parasite in other shells at least three years before; bacteria in healthy ones too | [Scarpa et al. 2020](https://doi.org/10.3390/life10100238), abstract read | ok, cause called open |
 | Virus that attacks immune cells | abstracts by Carella and Iaria, 2024–2026 | ok |
 | Thau lagoon: over 1.4 million shells in 180 ha, counted June–August 2025; salt 34–40 | [Foulquié et al., April 2026](https://doi.org/10.1038/s41598-026-48614-z), passages read; a further paper of October 2026 calls the bed stable | ok; extrapolated from 89 strips |
+| The parasite reached the Thau lagoon; local mass dying at the end of 2020 in one part (Eaux blanches), new shells there by January 2024 | [Foulquié et al. 2024](https://www.int-res.com/articles/esr2024/55/n055p021.pdf), abstract and first pages read | added: the page had not said so |
 | Sea of Marmara: parasite confirmed in shells of 23 November 2024 | [Karadurmuş et al., April 2026](https://doi.org/10.3354/dao03912), abstract read | ok |
 | Off Spain few survivors, almost half found by citizens | [Maresca et al. 2025](https://doi.org/10.3390/ani15213075), abstract read | ok |
 | Holding forces, 10 litres an hour, 8 of 10 bits caught, speed of the disease | chosen or estimated by us; published pumping figures range from some litres to 2,000 litres a day | said on the page |
