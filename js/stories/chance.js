@@ -14,7 +14,7 @@ export default [
     ],
     sources: [
       { title: 'Statistics, section 3.1: Terminology (the long-run relative frequency)', by: 'OpenStax', url: 'https://openstax.org/books/statistics/pages/3-1-terminology' },
-      { title: 'Natural Inheritance (the quincunx)', by: 'F. Galton', year: 1889, url: 'https://archive.org/details/naturalinherita01galtgoog' },
+      { title: 'Natural Inheritance (the board with pins, page 63)', by: 'F. Galton', year: 1889, url: 'https://archive.org/details/naturalinherita01galtgoog' },
     ],
   },
   {
@@ -43,7 +43,7 @@ export default [
     steps: [
       { title: 'A thousand people', text: 'Each dot is a person. The illness is rare: one in a thousand has it, shown in red. Everybody is tested. The test is good: it finds 99 of 100 ill people.', view: 'board', set: { mode: 'test', prev: 10, sens: 99, spec: 95 }, ease: 0, hold: 13, memos: [{ at: 'sick', title: 'The ill', text: 'One red dot among a thousand.' }] },
       { title: 'The small mistake', text: 'The test also clears 95 of 100 healthy people, which sounds good. But five in a hundred healthy people get a positive answer by mistake, and there are 999 healthy people here.', view: 'ill', hold: 13, memos: [{ at: 'wrong', title: 'Wrongly positive', text: 'Five per cent of a large number is a large number.' }] },
-      { title: 'Rings for every positive', text: 'Every ring is somebody the test says yes to. Fifty rings sit on healthy people, one on the ill person. Of all the rings, only one in fifty-one is right.', view: 'rings', hold: 14, memos: [{ at: 'sure', title: 'Count them', text: 'The bar below splits the positives in two.' }] },
+      { title: 'Rings for every positive', text: 'Every ring is somebody the test says yes to. Fifty rings sit on healthy people, one on the ill person. Of all the rings, only one in fifty-one is right.', view: 'rings', hold: 14, memos: [{ at: 'sick', title: 'Count them', text: 'The bar below splits the positives in two.' }] },
       { title: 'A better test', text: 'Make the test much pickier: it now clears 99.5 of 100 healthy people. Five healthy people are still wrongly positive, so a positive answer means about one chance in six. Better, but still not a verdict.', view: 'board', set: { spec: 99.5 }, ease: 3, hold: 14, memos: [{ at: 'grid', title: 'Fewer rings', text: 'Ten times fewer mistakes among the healthy.' }] },
       { title: 'A common illness', text: 'Now the same test where one person in ten is ill. The ill are many, the healthy are fewer, and a positive answer is right in most cases. The same test, a different question.', view: 'board', set: { prev: 1000, spec: 95 }, ease: 3, hold: 14, memos: [{ at: 'sick', title: 'Many red dots', text: 'How common the illness is decides what a yes is worth.' }] },
       { title: 'What doctors do about it', text: 'They test people with symptoms, where the illness is not rare, and they confirm a positive with a second, different test. If you ever get a positive result from a screening test, this is why the next step is another test, not a diagnosis.', view: 'board', set: { prev: 10 }, ease: 3, hold: 15, memos: [{ at: 'grid', title: 'Think in people', text: 'Of a thousand, how many, is easier than per cent.' }] },

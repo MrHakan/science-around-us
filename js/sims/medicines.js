@@ -95,14 +95,14 @@ function level(ctx, w, h, c, line, now, p, { marks = [] } = {}) {
   ctx.strokeStyle = c.ink; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(mx(now), 10); ctx.lineTo(mx(now), h - 26); ctx.stroke();
   for (const m of marks) { ctx.fillStyle = c.accent; ctx.beginPath(); ctx.arc(mx(m), h - 28, 3.5, 0, TAU); ctx.fill(); }
   for (const t of [0, 12, 24, 36, 48]) label(ctx, t ? `${t} h` : '0', mx(t), h - 9, { color: c.muted, size: 11, align: 'center' });
-  label(ctx, `${fmt(at(line, now), 1)} mg per litre`, w - 18, 24, { color: c.ink, size: 12, align: 'right' }); void p;
+  const words = `${fmt(at(line, now), 1)} mg per litre`, wide = words.length * 6.6; ctx.fillStyle = c.paper; ctx.globalAlpha = 0.85; ctx.fillRect(w - 24 - wide, 11, wide + 8, 18); ctx.globalAlpha = 1; label(ctx, words, w - 20, 24, { color: c.ink, size: 12, align: 'right' }); void p;
 }
 
 // ---------- the drug in the body ----------
 
 function inside(s) {
   const { p, THREE } = s, { root, take, on } = own(s), rand = s.rng(5);
-  const glassy = s.mat('skin', { opacity: 0.17, rough: 0.3 });
+  const glassy = s.mat(s.c.dark ? 'skin' : '#8a6a58', { opacity: s.c.dark ? 0.17 : 0.24, rough: 0.3 });
   const you = take(person(s, { h: 3.6, shirt: glassy, trousers: glassy, skin: glassy, hair: glassy, hairstyle: 'bald' }), -1.7, 0, 0);
   you.traverse((m) => { if (m.isMesh) m.castShadow = false; });
   const inner = s.group(); take(inner, -1.7, 0, 0);
@@ -152,7 +152,7 @@ function joint(s) {
   const plug = s.sculpt([{ ball: [0, 0, 0], r: 0.13 }, { limb: [[0, 0, 0], [0.02, 0.0, 0.3]], r: [0.1, 0.085] }], 'blue', { cell: 0.02, melt: 0.04, rough: 0.4 }); glass.add(plug);
   const NM = 26, msg = s.many('ball', NM, 'orange', { r: 0.07, cast: false }); glass.add(msg.mesh); const mm = Array.from({ length: NM }, () => ({ live: false, x: 0, y: 0, vx: 0, vy: 0 }));
   const NP = 14, pills = s.many('ball', NP, 'blue', { r: 0.075, cast: false }); glass.add(pills.mesh); const pp = Array.from({ length: NP }, () => ({ x: rand.range(-1.2, 1.2), y: rand.range(-1.2, 1.2), vx: rand.range(-0.3, 0.3), vy: rand.range(-0.3, 0.3) }));
-  s.label('the enzyme', on(() => [O[0] - 0.1, O[1] + 1.1, O[2]]), { side: 'top', plain: true }); s.label('knee', on(() => [-0.9, 2.95, 0.2]), { side: 'top', plain: true });
+  s.label('the enzyme', on(() => [O[0] - 0.1, O[1] + 1.1, O[2]]), { side: 'top', plain: true }); s.label('knee', on(() => [-0.9, 3.15, 0.2]), { side: 'top' });
   s.anchor('cox', on(() => [O[0], O[1] + 0.45, O[2] + 0.3])); s.anchor('tunnel', on(() => [O[0] + 0.02, O[1] + 0.3, O[2] + 0.35])); s.anchor('sore', on(() => [-0.78, 2.3, 0.4])); s.anchor('knee', on(() => [-0.9, 2.1, 0.45]));
   let clock = 0, made = 0, plugged = 0, log = [], t0 = 0;
   return {
@@ -172,7 +172,7 @@ function joint(s) {
       if ((clock -= dt) < 0) { clock = 0.12; s.read('a', p.pill ? 'about 25 mg per litre' : 'none'); s.read('b', p.place === 'sore' ? 'switched on by the injury' : 'ticking over quietly'); s.read('c', `${fmt(rate, 1)} a second, of ${fmt(busy * 9, 1)} without the drug`); s.read('d', p.place === 'well' ? 'Nothing: there was no pain here' : p.pill ? 'The sore knee hurts much less' : 'The knee throbs'); }
     },
     chart(ctx, w, h, c) {
-      const X = 86, W = w - X - 90, H = h - 40, here = p.place === 'sore' ? (p.pill ? 1 : 0) : 2, bars = [['the sore knee', 1, c.hot], ['with the painkiller', 1 - 0.85, c.good], ['the healthy knee', 0.12, c.muted]];
+      const X = 128, W = w - X - 90, H = h - 40, here = p.place === 'sore' ? (p.pill ? 1 : 0) : 2, bars = [['the sore knee', 1, c.hot], ['with the painkiller', 1 - 0.85, c.good], ['the healthy knee', 0.12, c.muted]];
       bars.forEach(([name, v, col], i) => { const y = 18 + i * 34; ctx.globalAlpha = i === here ? 1 : 0.35; ctx.fillStyle = col; ctx.fillRect(X, y, Math.max(2, W * v), 20); label(ctx, name, X - 8, y + 15, { color: c.ink, size: 12, align: 'right' }); label(ctx, `${fmt(v * 9, 1)} a second`, X + Math.max(2, W * v) + 8, y + 15, { color: c.muted, size: 11 }); ctx.globalAlpha = 1; if (i === here) { ctx.strokeStyle = c.ink; ctx.lineWidth = 1.5; ctx.strokeRect(X - 1.5, y - 2.5, Math.max(2, W * v) + 3, 25); } });
       label(ctx, 'messengers of pain made in this tissue', X + W, h - 8, { color: c.muted, size: 11, align: 'right' }); void H;
     },
@@ -193,7 +193,7 @@ function desk(s) {
   const spoon = s.group(s.lathe([[0.001, 0], [0.18, 0.02], [0.2, 0.09], [0.0, 0.09]], 'steel', { rough: 0.25, metal: 0.8 }), s.cyl(0.035, 0.7, 'steel', { at: [0.42, 0.03, 0], rot: [0, 0, Math.PI / 2], rough: 0.25, metal: 0.8 })); take(spoon, -0.1, 1.6, 0.55); spoon.rotation.y = -0.4;
   const mug = take(cup(s, { r: 0.26, h: 0.4, drink: 'water', level: 0.65 }), 1.5, 1.58, 0.3);
   s.label('stomach acid', on(() => false), { plain: true });
-  s.anchor('pill', on(() => [-0.9, 1.85, 0.2])); s.anchor('crushed', on(() => [-0.9, 1.68, 0.2])); s.anchor('spoon', on(() => [-0.1, 1.72, 0.55])); s.anchor('coat', on(() => [-0.72, 1.74, 0.35])); s.anchor('matrix', on(() => [-0.9, 1.76, 0.42]));
+  s.anchor('pill', on(() => [-0.9, 1.85, 0.2])); s.anchor('crushed', on(() => [-0.9, 1.68, 0.2])); s.anchor('spoon', on(() => [-0.1, 1.72, 0.55])); s.anchor('coat', on(() => [-0.58, 1.7, 0.2])); s.anchor('matrix', on(() => [-1.22, 1.7, 0.2]));
   let line = curve({ dose: 400, every: 24, half: 2, food: false, form: 'coated' }), key = '', clock = 0;
   const redo = () => { const k = `${p.half}|${p.form}|${p.crush}`; if (k === key) return; key = k; line = curve({ dose: p.form === 'slow' ? 800 : 400, every: 24, half: p.half, food: false, form: p.form, crush: p.crush }); };
   return {
