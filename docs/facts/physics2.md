@@ -473,3 +473,26 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | A web without a centre survives losses, 1964 | [Baran 1964](https://www.rand.org/pubs/research_memoranda/RM3420.html) | ok |
 | Davies and the word packet, four computers in 1969, Cerf and Kahn 1974 | [Leiner et al.](https://www.internetsociety.org/internet/history-internet/brief-history-internet/) | ok |
 | A way across a continent passes ten to twenty routers; a good line loses far fewer than one in a hundred | general knowledge, no source opened | ok |
+
+## encryption
+
+| Claim | Basis | Result |
+|---|---|---|
+| Two people can agree on a secret in public; one needs no carrier for keys | [Diffie & Hellman 1976](https://ee.stanford.edu/~hellman/publications/24.pdf) | ok |
+| Open lock from two primes: m to the power e, remainder by n; the signature is the lock in reverse | [Rivest et al. 1978](https://people.csail.mit.edu/rivest/Rsapaper.pdf), abstract and the passages used | ok |
+| 61 × 53 = 3,233 with 17 and 2,753; 1,234 becomes 2,183 and back | calculated, and again by the lab | ok |
+| The browser agrees on a fresh key by Diffie-Hellman, the site proves itself with a certificate; the length of the data stays visible | [RFC 8446](https://www.rfc-editor.org/rfc/rfc8446) | ok |
+| Mixing: powers of 2 divided by 2,579 | calculated; prime and start are chosen; colours are only a picture and follow the secret numbers | model value, said on the page |
+| Search prime after prime: 30 digits 29 seconds, 60 digits 459 million years | calculated with √n / ln √n primes and 10¹² tries a second (chosen) | model value, said on the page |
+| 240 digits split in 2020, 250 soon after | [Boudot et al. 2020](https://eprint.iacr.org/2020/697), abstract read | ok |
+| 617 digits | calculated: a key of 2,048 binary digits | ok |
+| 160 thousand million guesses a second against an old rule | [measured with hashcat on one RTX 4090](https://gist.github.com/Chick3nman/32e662a5bb63bc4f51b847bb422222fd): MD5 164 GH/s | ok |
+| 140 thousand a second against a slow rule | [Hive Systems](https://www.hivesystems.com/blog/are-your-passwords-in-the-green): 138,675 a second on 16 cards, bcrypt cost 10 | ok |
+| 8 letters under a second, 8 of 94 signs 5 hours, 16 letters 4,300 years, 6 words 22,000 years | calculated: half of all possible ones at that rate | ok |
+| Length instead of rules about signs, compare with a list of known passwords, at most 100 wrong tries | [NIST SP 800-63B-4](https://pages.nist.gov/800-63-4/sp800-63b.html) | ok |
+| 7,776 words drawn by five dice | [EFF 2016](https://www.eff.org/deeplinks/2016/07/new-wordlists-random-passphrases) | ok |
+| Ten thousand million passwords on the lists of known ones | order of magnitude, chosen; Hive Systems counts 2.6 thousand million new ones for 2025 | model value |
+| A browser shows another sign than a padlock since 2023 | [Chromium Blog](https://blog.chromium.org/2023/05/an-update-on-lock-icon.html) | ok |
+| New standards against quantum computers in 2024 | [NIST](https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards) | ok |
+| Kerckhoffs 1883; Ellis and Cocks, made public in 1997 | [Kerckhoffs](https://www.petitcolas.net/kerckhoffs/index.html); [Ellis](https://cryptome.org/jya/ellisdoc.htm) | ok |
+| Caesar's shift, bank card, car key, messenger | general knowledge, no source opened | ok |

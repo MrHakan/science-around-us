@@ -26,7 +26,7 @@ export const TOPICS = [
   // physics: Size and evidence
   { id: 'scale', field: 'physics', title: 'Size and scale', short: 'From atoms to galaxies in steps of ten — the first tool for making sense of anything.', keywords: 'powers of ten scientific notation units metre measurement microscope big small', related: ['atoms', 'cells', 'universe'] },
   { id: 'evidence', field: 'physics', title: 'How we know: measuring and testing', short: 'Every measurement has an error bar, and a fair test changes one thing at a time.', keywords: 'evidence measurement uncertainty error fair test experiment average variable control placebo science method', related: ['scale', 'forces-motion', 'immunity', 'chance'] },
-  { id: 'chance', field: 'physics', title: 'Chance and probability', short: 'One throw is luck; a thousand throws make a shape. And why a positive test can still mean little.', keywords: 'chance probability random luck coin dice galton board bell curve average birthday problem false positive screening test statistics', related: ['evidence', 'entropy', 'chaos', 'populations'] },
+  { id: 'chance', field: 'physics', title: 'Chance and probability', short: 'One throw is luck; a thousand throws make a shape. And why a positive test can still mean little.', keywords: 'chance probability random luck coin dice galton board bell curve average birthday problem false positive screening test statistics', related: ['evidence', 'entropy', 'chaos', 'populations', 'encryption'] },
   { id: 'atoms', field: 'physics', title: 'Everything is made of atoms', short: 'Tiny particles in endless motion, pulling together when close and pushing apart when squeezed.', keywords: 'particles states of matter solid liquid gas temperature melting boiling feynman', related: ['atomic-structure', 'energy', 'heat', 'water'] },
 
   // physics: Motion and forces
@@ -94,7 +94,8 @@ export const TOPICS = [
   { id: 'semiconductors', field: 'physics', title: 'Chips, LEDs and solar cells', short: 'Silicon sits between metal and glass; a pinch of other atoms turns it into a one-way street for charge.', keywords: 'semiconductor silicon diode transistor led solar cell photovoltaic chip logic doping band gap', related: ['circuits', 'quantum', 'materials', 'internet'] },
 
   // physics: Information and numbers
-  { id: 'internet', field: 'physics', title: 'How the internet carries a message', short: 'Your picture is cut into pieces, and each piece finds its own way across land and sea.', keywords: 'internet packet router network cable submarine fibre satellite latency streaming video buffering wifi web', related: ['signals', 'optics', 'semiconductors'] },
+  { id: 'internet', field: 'physics', title: 'How the internet carries a message', short: 'Your picture is cut into pieces, and each piece finds its own way across land and sea.', keywords: 'internet packet router network cable submarine fibre satellite latency streaming video buffering wifi web', related: ['signals', 'optics', 'semiconductors', 'encryption'] },
+  { id: 'encryption', field: 'physics', title: 'Secrets in the open: encryption', short: 'A lock that anyone can close but only one person can open, made of nothing but numbers.', keywords: 'encryption cipher key password padlock https browser rsa prime public key secret code security hacker', related: ['internet', 'chance'] },
 
   // physics: Quanta, nuclei and spacetime
   { id: 'photons', field: 'physics', title: 'Light in packets', short: 'Hot things glow by a rule nobody understood until light turned out to come in portions.', keywords: 'photon photoelectric effect planck blackbody glow ultraviolet sunburn camera sensor energy', related: ['light-color', 'quantum', 'semiconductors'] },

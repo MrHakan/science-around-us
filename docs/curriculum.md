@@ -645,3 +645,4 @@ day without seeing inside. The neighbours were read first: radio waves and walls
 of switches in `semiconductors`, bacteria and people that multiply in `populations` and `microbes`.
 
 - **internet** — How the internet carries a message. Packets and routers, cables on the sea floor against satellites, and why a film stops to load. Builds on: signals, optics, semiconductors.
+- **encryption** — Secrets in the open. A padlock anyone can close, a secret mixed in public, the number that is hard to split, and a password guessed wheel by wheel. Builds on: internet, chance.
