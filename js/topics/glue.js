@@ -66,7 +66,7 @@ export default {
     'Labels come off a jam jar in hot water: the glue softens and water creeps under the edge.',
     'A plaster hurts less if you pull it back flat over itself than if you pull it straight up. The skin is lifted less.',
     'Archives do not allow sticky notes on old papers. A faint trace stays behind, too thin to see, and dust collects on it.',
-    'Bicycle tyres are sanded before patching. That takes off dirt and gives the glue fresh rubber to hold on to.',
+    'Bicycle tubes are sanded before patching. That takes off dirt and gives the glue fresh rubber to hold on to.',
   ],
   misconception: {
     wrong: 'The more glue, the better it holds.',

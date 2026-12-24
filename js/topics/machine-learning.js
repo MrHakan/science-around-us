@@ -20,7 +20,7 @@ export default {
       body: [
         '<p>The machine in the lab is a small <span class="term" data-def="Many simple adders in layers; each multiplies its inputs by its own dials, adds them up and passes the sum on.">neural network</span>. It takes the 144 dots of a picture, multiplies each by a dial and adds up. Sixteen cells do this, each with its own dials. Ten more add up what the cells say. The largest sum wins.</p>',
         '<p>At first all dials stand by chance, and the machine guesses. After each picture one can work out for every dial: would a bit more have made the answer better or worse? Then all are turned a tiny step in the better direction. That is the whole of <span class="term" data-def="Showing the machine examples and adjusting its dials after each one.">training</span>. Repeated thousands of times, it leads from guessing to reading.</p>',
-        '<p>The name comes from the brain, but do not take it too far. The cells are nothing but sums, and a child does not need four thousand threes and eights.</p>',
+        '<p>The name comes from the brain, but do not take it too far. The cells are nothing but sums, and a child does not need thousands of pictures to know a 3.</p>',
       ].join(''),
     },
     {
