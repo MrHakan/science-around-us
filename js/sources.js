@@ -688,6 +688,17 @@ export const SOURCES = {
     {"title":"Algorithms, 4th edition, section 1.1: Basic Programming Model (binary search)","by":"R. Sedgewick, K. Wayne","url":"https://algs4.cs.princeton.edu/11model/"},
     {"title":"Algorithms, 4th edition, section 3.1: Symbol Tables","by":"R. Sedgewick, K. Wayne","url":"https://algs4.cs.princeton.edu/31elementary/"},
   ],
+  "machine-learning": [
+    {"title":"CS231n: Neural Networks Part 1, Setting up the Architecture","by":"Stanford University","url":"https://cs231n.github.io/neural-networks-1/"},
+    {"title":"CS231n: Optimization, Stochastic Gradient Descent","by":"Stanford University","url":"https://cs231n.github.io/optimization-1/"},
+    {"title":"Explaining and Harnessing Adversarial Examples","by":"I. J. Goodfellow et al.","year":2014,"url":"https://arxiv.org/abs/1412.6572"},
+    {"title":"Shortcut Learning in Deep Neural Networks","by":"R. Geirhos et al.","year":2020,"url":"https://arxiv.org/abs/2004.07780"},
+    {"title":"Language Models are Few-Shot Learners","by":"T. B. Brown et al.","year":2020,"url":"https://arxiv.org/abs/2005.14165"},
+    {"title":"A Mathematical Theory of Communication","by":"C. E. Shannon","year":1948,"url":"https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf"},
+    {"title":"Deep Neural Networks are Easily Fooled: High Confidence Predictions for Unrecognizable Images","by":"A. Nguyen et al.","year":2014,"url":"https://arxiv.org/abs/1412.1897"},
+    {"title":"The Curious Case of Neural Text Degeneration","by":"A. Holtzman et al.","year":2019,"url":"https://arxiv.org/abs/1904.09751"},
+    {"title":"Why Language Models Hallucinate","by":"A. T. Kalai et al.","year":2025,"url":"https://arxiv.org/abs/2509.04664"},
+  ],
   "photons": [
     {"title":"University Physics Volume 3, section 6.1: Blackbody Radiation","by":"OpenStax","url":"https://openstax.org/books/university-physics-volume-3/pages/6-1-blackbody-radiation"},
     {"title":"University Physics Volume 3, section 6.2: Photoelectric Effect","by":"OpenStax","url":"https://openstax.org/books/university-physics-volume-3/pages/6-2-photoelectric-effect"},

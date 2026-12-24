@@ -578,3 +578,20 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | Nobody knows a fast recipe for the shortest round trip; open question | [Clay Mathematics Institute](https://www.claymath.org/millennium/p-vs-np/) lists it as unsolved | ok |
 | Dijkstra on the café terrace in Amsterdam, twenty minutes, no pencil | [interview, Charles Babbage Institute](https://conservancy.umn.edu/server/api/core/bitstreams/7a97387c-e045-4647-925c-d6d94a312f6e/content) | ok |
 | Al-Khwarizmi, Euclid, Lovelace, von Neumann | general knowledge, no source opened | ok |
+
+## machine-learning
+
+| Claim | Basis | Result |
+|---|---|---|
+| Layers of adders with dials, turned step by step in the direction that makes the error smaller; a hiker who feels the way downhill | Stanford CS231n: [neural networks](https://cs231n.github.io/neural-networks-1/) and [optimization](https://cs231n.github.io/optimization-1/), passages read | ok |
+| 2,490 dials; 10, 88, 96 and 98 of 100 right after 0, 400, 4,000 and 6,000 pictures | trained live by the lab on digits that it draws itself, test on 300 others | model value, said on the page |
+| A 7 taken for a 1 with 97 %, a 3 for an 8 with aimed specks of 25 %, for a 4 on its side with 91 %, a house for a 0 with 33 % | calculated by the lab, the same on every visit | model value |
+| Small aimed changes flip the answer with high confidence; the many small pushes add up | [Goodfellow et al. 2014](https://arxiv.org/abs/1412.6572), abstract read | ok |
+| Pictures of nothing recognised with 99.99 % | [Nguyen et al. 2014](https://arxiv.org/abs/1412.1897), abstract read | ok |
+| Machines pick up side features of their examples | [Geirhos et al. 2020](https://arxiv.org/abs/2004.07780), abstract read; the cow on the beach and the wolf in the snow are told as made-up cases | ok |
+| A program of 2020 with 175 thousand million dials that predicts text | [Brown et al. 2020](https://arxiv.org/abs/2005.14165), abstract read | ok |
+| Always taking the likeliest word gives dull, repeating text | [Holtzman et al. 2019](https://arxiv.org/abs/1904.09751), abstract read | ok |
+| Programs invent plausible falsehoods | [Kalai et al. 2025](https://arxiv.org/abs/2509.04664), abstract read | ok |
+| Shannon wrote sentences word by word from a book in 1948 | [Shannon 1948](https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf), section 3, passage read | ok |
+| 58 words, 60 sentences; chances and copied pieces | counted by the lab in a text written for this page | ok |
+| Networks of the 1950s, 1986, three reasons for the leap after 2010; face unlock, X-rays, job letters | general knowledge; 1986 seen in the [Wikipedia article](https://en.wikipedia.org/wiki/Backpropagation) on backpropagation | ok |
