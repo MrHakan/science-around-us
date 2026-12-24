@@ -387,3 +387,20 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | Wall 2.28, 2.00, 1.86 for area 1 | our sum: half of 4.56, 4, 3.72 | ok |
 | 81 of 100 lab colonies choose the short way at 2 : 1 (243 of 300), 67 at 1.4 : 1, half at 1 : 1 | our own test runs of the model | named as the lab's |
 | Bees eat honey to make wax; the queen gives no orders; honeycomb panels; wiping a trail | general knowledge, no source opened | ok |
+
+## corals
+
+| Claim | Basis | Result |
+|---|---|---|
+| Polyps 1–3 mm wide, lime skeleton, mouth is the only opening; algae pass up to 90 % of what they produce; massive corals 0.3–2 cm a year, branching ones up to 10 cm; up to 10,000 years for a reef | [NOAA coral tutorial](https://oceanservice.noaa.gov/education/tutorial_corals/coral04_reefs.html), four pages read in passages | ok |
+| Great Barrier Reef: about 3,000 reefs, 2,300 km long, seen by satellites | [GBRMPA](https://www.gbrmpa.gov.au/learn/fascinating-facts-about-great-barrier-reef) and [ESA](https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/earth-from-space-the-great-barrier-reef), excerpts read | ok; the page says satellites, not the naked eye |
+| Bleached corals are not dead at first | [NOAA](https://oceanservice.noaa.gov/facts/coral_bleach.html), passage read | ok |
+| Harmful forms of oxygen play a central part, details open | [Weis 2008](https://doi.org/10.1242/jeb.009597), abstract read | ok |
+| Heat counted from 1 °C above the usual maximum; from 4 °C-weeks reef-wide bleaching, from 8 deaths of sensitive corals | [NOAA Coral Reef Watch](https://coralreefwatch.noaa.gov/product/5km/tutorial/crw10a_dhw_product.php), passage read | ok; the lab does not limit the sum to 12 weeks |
+| Global events 1998, 2010, 2014–2017, early 2023 to mid-2025; heat of bleaching strength on 84 % of the reef area | [NOAA, June 2026](https://www.nesdis.noaa.gov/news/worlds-fourth-mass-coral-bleaching-event-likely-ended-2025), read | ok; the page says this is heat, not deaths |
+| Darwin 1842; ring by sinking | Droxler & Jorry 2021, abstract | ok |
+| Volcanic rock under 4,158 and 4,610 feet (1,267 and 1,405 m) of limestone on Enewetak, drilled in 1952 | [Schlanger 1963](https://pubs.usgs.gov/pp/0260bb/report.pdf), passage read | ok |
+| Atolls of today shaped by sea level: flat banks, rain dissolves the middle, corals grow on the rim; swings of 120 m or more in the last half million years | [Droxler & Jorry 2021](https://doi.org/10.1146/annurev-marine-122414-034137), abstract, and the [report of Rice University](https://phys.org/news/2020-10-scientists-evidence-atolls-cyclic-sea.html), read | ok, given as a view held by many |
+| Many islands do not follow Darwin's row; sinking, growth and sea level together | [Toomey et al. 2013](https://doi.org/10.1130/G34109.1), abstract read | ok |
+| Loss of light with depth, speed of losing and regaining algae, reserves, sinking 150 m in a million years, dissolving 0.17 m in a thousand years | chosen by us | said on the page |
+| Beach sand, touching corals, red coral, reefs in limestone hills, planting out | general knowledge, no source opened | ok |
