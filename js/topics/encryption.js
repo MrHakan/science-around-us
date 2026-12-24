@@ -36,7 +36,7 @@ export default {
       title: 'Why length beats tricks',
       body: [
         '<p>A good site does not store your password. It stores a scrambled form, called a <span class="term" data-def="A scrambled fingerprint of a password. It can be worked out from the password but not turned back.">hash</span>, that cannot be turned back. A thief who steals the list has to guess: scramble a word, compare, try the next.</p>',
-        '<p>One fast graphics card can test 160 thousand million guesses a second if the site used a quick old rule. If the site used a rule that is slow on purpose, the same thief gets some thousand a second for each card. That is the difference between seconds and weeks.</p>',
+        '<p>One fast graphics card can test 160 thousand million guesses a second if the site used a quick old rule. If the site used a rule that is slow on purpose, the same card manages less than ten thousand a second. For eight small letters that is the difference between a blink and several months.</p>',
         '<p>What you can do is make the pile of possible passwords larger. A richer set of signs makes each place count more. An extra place multiplies everything again. All this holds only if chance has chosen. People choose names, years and football clubs, and thieves know it.</p>',
         '<p>So let a password manager draw long random ones, a different one for each site. And switch on the second step, a code on your phone, where it is offered.</p>',
       ].join(''),
@@ -47,7 +47,7 @@ export default {
       body: [
         '<p><strong>The box and the paint</strong> show the real rules with tiny numbers. The lock is the textbook example of 61 × 53 with the pair 3,233 and 17. The message <i>m</i> becomes <i>m</i><sup>17</sup>, divided by 3,233, and only the remainder travels. The mixing uses powers of 2, divided by 2,579. Any phone could break both at once. Real locks also add random padding, which we leave out.</p>',
         '<p>Colours can in truth be measured and unmixed; the numbers cannot, as far as anybody knows. The colours in the lab are worked out from the secret numbers only to look at.</p>',
-        '<p><strong>The tiles</strong> show the simplest search, prime after prime. We assume a million million tries a second. The best known methods are far better: a number of 240 digits was split in 2020, with a great deal of computing. That is why real locks have 617 digits or more, or use curves instead of primes.</p>',
+        '<p><strong>The tiles</strong> show the simplest search, prime after prime. We assume a million million tries a second. The best known methods are far better: a record published in 2020 split a number of 240 digits. It took as much work as one processor core does in about a thousand years. That is why real locks have 617 digits or more, or use curves instead of primes.</p>',
         '<p>A large quantum computer could split such numbers quickly. None that can do it exists yet. New locks that should withstand it were published as standards in 2024, and browsers have begun to use them.</p>',
         '<p><strong>The password lab</strong> counts blind guessing at 1.6 × 10<sup>11</sup> or 1.4 × 10<sup>5</sup> tries a second. The first is measured for one graphics card and an old rule, the second for sixteen cards and a slow one. Clever thieves try likely words first, so a password made up by a person falls much sooner than the lab says.</p>',
       ].join(''),

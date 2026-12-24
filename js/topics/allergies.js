@@ -36,7 +36,7 @@ export default {
     {
       title: 'The maths', deeper: true,
       body: [
-        '<p>Pollen counts are given in grains per cubic metre of air. You breathe in about 7 litres a minute, and the lab lets 60 % of the grains stick in the nose. At 150 grains per cubic metre that is about one grain a minute: enough, because one grain carries many thousands of allergen molecules.</p>',
+        '<p>Pollen counts are given in grains per cubic metre of air. You breathe in about 7 litres a minute, and the lab lets 60 % of the grains stick in the nose. At 150 grains per cubic metre that is about one grain breathed in every minute, and one caught every hundred seconds. That is enough, because one grain carries many thousands of allergen molecules.</p>',
         '<p>In the lab the histamine follows the share of cells that fire. They empty and fill up again with a time of about 25 minutes, so a steady cloud of pollen gives a burst first and a lower, steady level after it. The late swelling is a bell curve that peaks about four hours after the first alarm.</p>',
         '<p>For the peanut the fall in blood pressure follows dose/(dose + 60 mg), up to 70 mmHg at the worst. Adrenaline takes back nine tenths of it within about six minutes.</p>',
       ].join(''),
@@ -44,7 +44,7 @@ export default {
     {
       title: 'How we found out', deeper: true,
       body: [
-        '<p>In 1902 Charles Richet and Paul Portier tried to make dogs used to a jellyfish poison with small doses. A second dose weeks later killed the dogs within minutes. They called it anaphylaxis, the opposite of protection, and Richet received a Nobel Prize for it in 1913.</p>',
+        '<p>In 1902 Charles Richet and Paul Portier tried to make dogs used to the poison of a sea anemone with small doses. A second dose weeks later killed the dogs within minutes. They called it anaphylaxis, the opposite of protection, and Richet received a Nobel Prize for it in 1913.</p>',
         '<p>IgE itself was found only in 1966, by Kimishige and Teruko Ishizaka and, independently, by Gunnar Johansson and Hans Bennich. It is the rarest antibody in the blood, which is why it took so long.</p>',
       ].join(''),
     },

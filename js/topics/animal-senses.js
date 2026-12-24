@@ -82,7 +82,7 @@ export default {
     'Pull “Distance of the moth” from 4 m down to 0.5 m. The marks in the chart move together, and there are more of them.',
     'Press “Catch the moth” and watch the calls crowd together shortly before the end.',
     'Choose “Snake: heat” and pull “Opening of the pit” to its smallest value. The picture gets sharper, but too faint to notice.',
-    'Raise “Air and ground” to 37 °C. The mouse disappears from the picture, although it is as warm as before.',
+    'Raise “Air and ground” to 37 °C. The mouse disappears from the picture, although it is warmer than ever.',
     'Choose “Robin: magnetism” and set “Where on Earth” to 50° south. The robin now hops to the north, away from its nearer pole.',
   ],
   predict: {

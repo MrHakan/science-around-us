@@ -217,7 +217,7 @@ function burn(s) {
   const part = (rings, m) => { const o = s.loft(rings.map(([x, y, a, b]) => ({ at: [x, y, 0], r: [a, b] })), 'skin', { steps: 6, seg: 40 }); o.material = m; arm.add(o); return o; };
   part([[-5.4, 0.2, 0.5, 0.52], [-4.4, 0.14, 0.47, 0.5], [-3.35, 0.1, 0.44, 0.46]], pale); part([[-3.36, 0.1, 0.44, 0.46], [-2.8, 0.09, 0.43, 0.45], [-2.0, 0.08, 0.45, 0.45], [-1.2, 0.04, 0.38, 0.4], [-0.5, 0.0, 0.28, 0.31], [-0.05, 0, 0.23, 0.24], [0.12, 0, 0.21, 0.2]], red);
   const h = hand(s, { size: 1.75 }); h.rotation.set(-Math.PI / 2, 0, Math.PI / 2, 'ZXY'); h.position.set(0.3, 0, 0); arm.add(h); h.curl(0.2); h.traverse((m) => { if (m.isMesh) m.material = red; });
-  const mark = s.label('covered by the shirt', on(() => [-4.15, 2.62, 0.3]), { side: 'top', plain: true }); void mark; s.label('burnt', on(() => p.dose > 0.5 && [-2.35, 2.5, 0.3]), { side: 'top', tone: 'hot' });
+  const mark = s.label('covered by the shirt', on(() => [-4.15, 2.62, 0.3]), { side: 'top' }); void mark; s.label('burnt', on(() => p.dose > 0.5 && [-2.35, 2.5, 0.3]), { side: 'top', tone: 'hot' });
   // Water: drops fall, hit the arm and run off.
   const ND = s.low ? 90 : 220, drops = take(s.many(new THREE.SphereGeometry(0.03, 8, 6).scale(1, 2.6, 1), ND, '#7fc0da', { cast: false, opacity: 0.8 })), seeds = Array.from({ length: ND }, () => ({ x: rand.range(-1, 1), z: rand.range(-0.5, 0.5), u: rand(), v: rand.range(0.85, 1.15) })), top = (x) => 1.95 + 0.06 + 0.42 * clamp(1 - (x + 1.6) * 0.12, 0.6, 1);
   const steam = Array.from({ length: 6 }, () => { const m = s.glow(s.c.dark ? '#d8dde0' : '#ffffff', 1.2, { opacity: 0, add: false }); take(m); m.userData = { u: rand(), x: rand.range(-1.2, 1.2), z: rand.range(-0.2, 0.8) }; return m; });

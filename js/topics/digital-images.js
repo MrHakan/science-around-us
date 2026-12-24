@@ -40,7 +40,7 @@ export default {
         '<p><strong>The photo</strong> is a made-up one. The lab calculates a lighthouse with clouds, waves and grass, 72 by 48 points. In a real camera each point of the sensor sees only one colour through a tiny filter, and the two missing numbers are guessed from the neighbours.</p>',
         '<p><strong>The JPEG</strong> follows the real steps: brightness and two colour parts, the colours at half the fineness, blocks of eight by eight, the usual rounding tables of the standard, and the best Huffman code for the result. We compared it with a common program. The sizes differ by a few per cent. We leave out the header of the file, about 340 bytes, which hardly matters for a large photo but would for this tiny one.</p>',
         '<p>A share <i>F</i> of a pattern is stored as the whole number nearest to <i>F</i>/<i>q</i>. The step <i>q</i> is 16 for the coarsest pattern and about 100 for the finest at quality 50.</p>',
-        '<p>Newer formats such as HEIC, WebP and AVIF guess each square from its neighbours and store only the difference. They need about half the room and smooth the seams afterwards.</p>',
+        '<p>Newer formats such as HEIC, WebP and AVIF guess each square from its neighbours and store only the difference. They need a quarter to a half less room and smooth the seams afterwards.</p>',
         '<p><strong>The rods</strong> use a simple packing: runs in each row and one Huffman code for colours and one for lengths. PNG and ZIP also find longer repeated patterns, and PNG first subtracts neighbours from each other. Real photos shrink a little in this way, to about half.</p>',
       ].join(''),
     },

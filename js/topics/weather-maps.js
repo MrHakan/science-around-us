@@ -90,7 +90,7 @@ export default {
       q: 'You stand in Europe with your back to the wind. Where is the low pressure?',
       options: ['Somewhere to your left', 'Straight ahead of you', 'Somewhere to your right'],
       answer: 0,
-      why: 'In the northern half of the world the wind travels with the low on its left. With the wind at your back, that is your left hand, a little behind it because of friction.',
+      why: 'In the northern half of the world the wind travels with the low on its left. With the wind at your back, that is on your left, and a little in front of you because of friction.',
     },
     {
       q: 'A cold front is forecast for the afternoon. What will you notice as it passes?',
