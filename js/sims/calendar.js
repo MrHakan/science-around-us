@@ -84,8 +84,8 @@ function orbit(s) {
   return {
     root, start() { u = 0; run = 0; pass = 0; }, round() { u = 0; run = 0.0001; pass = 0; }, pass() { s.set('years', 0); mine = 0; pass = 1; run = 0; u = 0; },
     update(dt) {
-      if (pass && Math.abs(p.years - mine) > 1.5) pass = 0; if (seen !== p.years) { if (seen >= 0 && u >= 1) { run = 0; u = 0; } seen = p.years; }
-      if (pass) { const top = p.rule === 'none' ? 365 : 2000, next = Math.min(top, p.years + dt * (p.rule === 'none' ? 24 : 160)); s.set('years', next); mine = next; if (next >= top) pass = 0; }
+      if (pass && Math.abs(p.years - mine) > 8) pass = 0; if (seen !== p.years) { if (seen >= 0 && u >= 1) { run = 0; u = 0; } seen = p.years; }
+      if (pass) { const top = p.rule === 'none' ? 1508 : 2000, next = Math.min(top, p.years + dt * 130); s.set('years', next); mine = next; if (next >= top) pass = 0; }
       // One year takes ten seconds; it ends slowly and stands still for a while.
       if (run > 0) { run += dt; const q = clamp(run / 10, 0, 1); u = 1 - (1 - q) ** 1.8; if (run > 40) { run = 0; u = 0; } }
       const want = -angle(SPRING + off()); shift += (want - shift) * Math.min(1, dt * 6); if (Math.abs(want - shift) > 3) shift = want; months.rotation.y = shift; for (const h of months.children) if (h.text) h.text.rotation.z = Math.cos(h.mid + shift) < -0.05 ? Math.PI : 0; const a = u * TAU; ball.position.set(R * Math.sin(a), Y, R * Math.cos(a)); const days = u * YEAR; ball.rotation.set(0.41, 0, 0); hutG.rotation.y = a + Math.PI + TAU * ((u * (12 + (YEAR % 1))) % 1); beam.set([R * Math.sin(a) * 0.3, Y + 0.12, R * Math.cos(a) * 0.3], [R * Math.sin(a) * 0.82, Y + 0.03, R * Math.cos(a) * 0.82]); count.set(`day ${fmt(Math.floor(days))}${u >= 1 ? ' and almost 6 hours' : ''}`);

@@ -76,7 +76,7 @@ export default {
   },
   tryThis: [
     'Press “Once round the Sun”. The Earth is back at the green mark after 365 days and almost 6 hours.',
-    'Set “Leap days” to “None” and press “Let the years pass”. The months slide right round the seasons.',
+    'Set “Leap days” to “None” and press “Let the years pass”. In about 1,500 years the months slide once round the seasons.',
     'Choose “Every 4th year”, set “Years gone by” to 1257 and switch on “Ten days dropped”.',
     'Choose “Moon and Sun” and press “Let the years pass”. Ramadan winds round, Easter goes to and fro.',
     'Choose “Hours and weekdays”, press “Run through a week”, then set “Hours in a day” to 25 and do it again.',
