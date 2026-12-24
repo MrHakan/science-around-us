@@ -928,6 +928,15 @@ export const SOURCES = {
     {"title":"Challenges and opportunities in corrosion of steel in concrete","by":"U. M. Angst","year":2018,"url":"https://doi.org/10.1617/s11527-017-1131-6"},
     {"title":"College Physics 2e, section 5.3: Elasticity: Stress and Strain","by":"OpenStax","url":"https://openstax.org/books/college-physics-2e/pages/5-3-elasticity-stress-and-strain"},
   ],
+  "ceramics": [
+    {"title":"Firing Clay: The Lowdown on the Ceramic Firing Process","by":"L. Bloomfield, Ceramic Arts Network","url":"https://ceramicartsnetwork.org/daily/article/Firing-Clay-The-Lowdown-on-the-Ceramic-Firing-Process"},
+    {"title":"Chemistry of glass","by":"Pilkington","url":"https://www.pilkington.com/en-us/united-states-and-canada/knowledge-hub-selection/architectural-and-technical-glass-knowledge-hub/learn-about-glass-technology/chemistry-of-glass"},
+    {"title":"Concrete: Scientific Principles","by":"University of Illinois, Materials Science and Technology Teacher’s Workshop","url":"https://matse1.matse.illinois.edu/concrete/prin.html"},
+    {"title":"Mineralized carbonates contribute to the millennial durability of Roman concrete","by":"X. Zhu et al.","year":2026,"url":"https://doi.org/10.1126/sciadv.aeb0754"},
+    {"title":"Early pottery at 20,000 years ago in Xianrendong Cave, China","by":"X. Wu et al.","year":2012,"url":"https://doi.org/10.1126/science.1218643"},
+    {"title":"Float glass process: an overview","by":"ScienceDirect Topics","url":"https://www.sciencedirect.com/topics/engineering/float-glass-process"},
+    {"title":"Hydration of Portland Cement","by":"Pennsylvania State University","url":"https://www.engr.psu.edu/ce/courses/ce584/concrete/library/construction/curing/Hydration.htm"},
+  ],
   "crystals": [
     {"title":"OpenStax Chemistry 2e, 10.6 — Lattice Structures in Crystalline Solids","url":"https://openstax.org/books/chemistry-2e/pages/10-6-lattice-structures-in-crystalline-solids"},
     {"title":"Kenneth G. Libbrecht (2019) — Snow Crystals","url":"https://arxiv.org/abs/1910.06389"},

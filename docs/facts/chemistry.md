@@ -431,3 +431,19 @@ Which numbers and claims of the 31 chemistry ideas were checked, on what basis, 
 | Share of the paper that touches (16 %), loss with each use (4.5 %) | own estimate | model value, said on the page |
 | Pull = G b / (1 − cos φ) | [Kendall 1975](http://bdml.stanford.edu/twiki/pub/Rise/AdhesionModels/Kendall75peeling.pdf), read; [Li et al. 2018](https://www.frontiersin.org/articles/10.3389/fmech.2018.00022/full), abstract read | ok |
 | Birch tar of the Neanderthals, white glue, labels, plasters, soapy water for stuck fingers | general knowledge, no source opened | ok |
+
+## ceramics
+
+| Claim | Basis | Result |
+|---|---|---|
+| Water between the plates leaves up to 100 °C, bound water up to about 550 °C, then no way back; 700–900 °C particles weld; above 900 °C shrinking and melting; needles of mullite from 1,050 °C; quartz grows by 1 % at 573 °C | [Bloomfield, Ceramic Arts Network](https://ceramicartsnetwork.org/daily/article/Firing-Clay-The-Lowdown-on-the-Ceramic-Firing-Process), read | ok |
+| Oldest pottery 20,000–19,000 years old, Xianrendong Cave | [Wu et al. 2012](https://doi.org/10.1126/science.1218643), abstract read | ok, “oldest known” |
+| Pure silica melts near 1,700 °C, soda lowers this, melt gets thick before crystals form | [Pilkington](https://www.pilkington.com/en-us/united-states-and-canada/knowledge-hub-selection/architectural-and-technical-glass-knowledge-hub/learn-about-glass-technology/chemistry-of-glass), read (it calls sodium a network former; usually it is counted among the modifiers, as on our page) | ok |
+| About 73 % sand, furnace 1,500 °C, onto the tin at 1,100 °C, off at 600 °C, tin melts at 232 °C | [ScienceDirect Topics, float glass](https://www.sciencedirect.com/topics/engineering/float-glass-process), excerpts read | ok |
+| Float process from England in the 1950s, most window glass today | general knowledge (Pilkington's page could not be opened in full) | ok |
+| Concrete needs no drying; stops gaining strength when dry; hydration goes on as long as there is water | [University of Illinois](https://matse1.matse.illinois.edu/concrete/prin.html), read | ok |
+| Calcium silicate hydrates, lime and heat | [Penn State](https://www.engr.psu.edu/ce/courses/ce584/concrete/library/construction/curing/Hydration.htm), excerpt read | ok |
+| 28 days: most of the strength | ScienceDirect Topics, cement hydration, excerpt: about 90 % of the wanted strength | ok |
+| Roman concrete: lime and volcanic ash, sea water in harbours, calcite fills pores and cracks | [Zhu et al. 2026](https://doi.org/10.1126/sciadv.aeb0754), abstract and passages read | ok |
+| Pores 26–38 %, shrinkage 6 + 7 %, line for the furnace, reaction speed and strength 110·x³ N/mm² | chosen by us (x is the gel–space ratio after Powers, from general knowledge) | said on the page, not for building |
+| Cement kiln at 1,450 °C, a quarter of a kilogram of water, carbon dioxide from cement, recycling of jars, cement hurts skin | general knowledge, no source opened | ok |
