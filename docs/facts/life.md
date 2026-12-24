@@ -326,3 +326,42 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | Bees and ultraviolet marks on yellow flowers | [Horth et al. 2014](https://doi.org/10.1242/bio.20146445) | ok |
 | Bats have eyes; colour vision genes differ from family to family | [Simões et al. 2019](https://doi.org/10.1093/molbev/msy192) | ok |
 | Spallanzani and Jurine in the 1790s; Griffin with a physicist’s ultrasound equipment in 1938 | [Wikipedia: Animal echolocation](https://en.wikipedia.org/wiki/Animal_echolocation), Donald Griffin | ok |
+
+## seagrass
+
+| Claim | Basis | Result |
+|---|---|---|
+| Posidonia oceanica only in the Mediterranean, from the surface to 20–40 m, more rarely 45 m, depending on clear water; creeping and upright stems; mat of stems, roots and sand; leaf banks protect beaches, up to 2.5 m thick | [Boudouresque et al. 2016](https://doi.org/10.1007/s10750-015-2333-y), passages read in an open copy | ok |
+| Older studies: the mat rises 10–100 cm a century; dead mat can last for decades and centuries; phenols and lack of oxygen slow the rotting | same review | ok |
+| Mat east of Corsica 2.5 m thick on average, at most 8.7 m; top metre 1,656 ± 528 years old; 403.5 million m³ with 15.6 million t of carbon | [Monnier et al. 2021](https://doi.org/10.1016/j.marenvres.2021.105415), abstract read; 0.6 mm a year, 39 kg per m³, 97 kg per m² are our sums | ok |
+| Burial worldwide: geometric mean 25 ± 3, area-weighted 33 ± 9, arithmetic mean 44 g per m² a year; total a quarter of earlier figures; six to eight times forest soils; old value 138 ± 38 and “30 times forests” from few, mixed data; 332 cores | [Arias-Ortiz et al., November 2026](https://doi.org/10.1038/s41467-026-79168-3) and the comment by [Liu et al. 2026](https://doi.org/10.1038/s41467-026-79150-z), passages read | ok, spread named on the page |
+| Forest soil 4–6 g per m² a year | our sum from the six to eight times | estimate |
+| Fruits float for up to hundreds of kilometres, flowering rare, new plants from seed about every 3 years at some place | [Balestri et al. 2017](https://doi.org/10.3389/fpls.2017.01067), passages read | ok |
+| Runners 1–5 or 1–6 cm a year; plants of hundreds to thousands of years, copies over up to 15 km | [Charras-Ferroussier et al. 2025](https://doi.org/10.1016/j.xplc.2025.101574), [WWF 2025](https://wwfeu.awsassets.panda.org/downloads/safeguarding-mediterranean-seagrass-blue-forests-from-anchoring-damage-full-report.pdf), [Arnaud-Haond et al. 2012](https://doi.org/10.1371/journal.pone.0030454), passages read | ok |
+| Pulling the anchor up does the most harm | [Milazzo et al. 2004](https://www.vliz.be/imisdocs/publications/54789.pdf), passages read | ok |
+| Sant’Amanza Bay: 72.9 ha, about 11 % lost to yachts; scars seen for 10–15 years and longer, some never close | WWF 2025, which cites Pergent-Martini et al. 2022; that paper itself could not be opened | second-hand |
+| A tenth of the light as the limit, clearness of the three waters, wear of 2 cm a year on a dead mat | chosen by us, limit fits 40 m | said on the page |
+| Fibre balls on the beach (aegagropilae) from seagrass remains | [Sanchez-Vidal et al. 2021](https://doi.org/10.1038/s41598-020-79370-3), abstract read | ok |
+| Flowering plants that went back to the sea, at least three times | [Olsen et al. 2016](https://doi.org/10.1038/nature16548), abstract read | ok |
+| Bright patches sand, dark patches often meadow | general knowledge, no source opened | ok |
+
+## pen-shell
+
+| Claim | Basis | Result |
+|---|---|---|
+| Largest bivalve of the Mediterranean, only there; up to one metre (other papers: over 120 cm); 0.5–60 m deep; 45–50 years; 20,000–30,000 threads on sand, pebbles and roots; food 95 % detritus in one study; shrimp Pontonia pinnophylax and crab Nepinnotheres pinnotheres, relation poorly understood | [Azzena et al. 2025](https://doi.org/10.3390/ani15142044), passages read | ok |
+| A fifth to a third of the shell in the ground | García-March et al. 2007, read as search excerpt | ok |
+| Thread about 50 × 25 thousandths of a mm | [Diana et al. 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5695422/), abstract read | ok |
+| Meadow brakes steady currents, but large shells feel more drag in waves | [Hendriks et al. 2011](https://doi.org/10.1007/s12237-010-9309-y), abstract read | ok |
+| Dying since early autumn 2016 in Spain, nearly the whole sea by 2019, 80–100 % in most places, critically endangered since 2019; fewer than ten beds free of the parasite then | [IUCN 2019](https://www.iucnredlist.org/species/160075998/160081499), text of the assessment read | ok |
+| Up to 100 % dead within three months in one place | IUCN 2019 citing Panarese et al. 2019 | ok |
+| Disease mostly above 13.5 °C and at 36.5–39.7 g of salt; spread by currents | [Cabanellas-Reboredo et al. 2019](https://doi.org/10.1038/s41598-019-49808-4), abstract read | ok |
+| Parasite in other shells at least three years before; bacteria in healthy ones too | [Scarpa et al. 2020](https://doi.org/10.3390/life10100238), abstract read | ok, cause called open |
+| Virus that attacks immune cells | abstracts by Carella and Iaria, 2024–2026 | ok |
+| Thau lagoon: over 1.4 million shells in 180 ha, counted June–August 2025; salt 34–40 | [Foulquié et al., April 2026](https://doi.org/10.1038/s41598-026-48614-z), passages read; a further paper of October 2026 calls the bed stable | ok; extrapolated from 89 strips |
+| Sea of Marmara: parasite confirmed in shells of 23 November 2024 | [Karadurmuş et al., April 2026](https://doi.org/10.3354/dao03912), abstract read | ok |
+| Off Spain few survivors, almost half found by citizens | [Maresca et al. 2025](https://doi.org/10.3390/ani15213075), abstract read | ok |
+| Holding forces, 10 litres an hour, 8 of 10 bits caught, speed of the disease | chosen or estimated by us; published pumping figures range from some litres to 2,000 litres a day | said on the page |
+| Sea silk from Taranto and Sardinia; a pound of raw threads gives about three ounces of yarn (von Salis-Marschlins, 1793); protected in the EU since 1992; in 2016 several women in Sant’Antioco still knew the craft | [Maeder 2016](https://costume.mini.icom.museum/wp-content/uploads/sites/10/2018/12/Milan_2016_Proceedings_-_Maeder.pdf), passages read; golden colour: Pasche et al. 2019, abstract | ok |
+| Waves tear shells loose and kill them | IUCN 2019 | ok; whether a loose shell can bury itself again: no source found, so not said |
+| The crab as a watchman | Latin dictionary entry *pinoteres*, citing Cicero and Pliny; the authors themselves were not read | ok, told as a fable |
