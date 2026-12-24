@@ -405,3 +405,27 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | Many islands do not follow Darwin's row; sinking, growth and sea level together | [Toomey et al. 2013](https://doi.org/10.1130/G34109.1), abstract read | ok |
 | Loss of light with depth, speed of losing and regaining algae, reserves, sinking 150 m in a million years, dissolving 0.17 m in a thousand years | chosen by us | said on the page |
 | Beach sand, touching corals, red coral, reefs in limestone hills, planting out | general knowledge, no source opened | ok |
+
+## cooperation
+
+| Claim | Basis | Result |
+|---|---|---|
+| Red squirrels: 5 adoptions among 2,230 litters in 19 years, all of relatives, and only where r·b > c | [Gorrell et al. 2010](https://doi.org/10.1038/ncomms1022), abstract read | ok |
+| Nowak, Tarnita and Wilson 2010: kin selection brought little; ordinary selection suffices | [Nature 2010](https://doi.org/10.1038/nature09205), abstract read | ok, told as a dispute |
+| The reply of 2011 calls this a misunderstanding | [Abbot et al. 2011](https://doi.org/10.1038/nature09831), abstract read | ok, “a large group” |
+| 43 models said to work without relatedness; in each relatives meet more often | [Kay, Keller & Lehmann 2020](https://doi.org/10.1073/pnas.2013596117), abstract read | ok |
+| “Most researchers in the field stand by it” | our reading of the reply of 2011 and the review of 2020 | a judgement, not a count |
+| Vampire bats: food received 8.5 times as important as relatedness; 64 % of sharing pairs unrelated | [Carter & Wilkinson 2013](https://doi.org/10.1098/rspb.2012.2573), abstract and passages read | ok |
+| The same authors: proof of reciprocity still needs a test with bats that do not give back | [Carter & Wilkinson 2013](https://doi.org/10.4161/cib.25783), abstract and passages read | ok, on the page |
+| Good evidence for paying back is rare among animals | [Clutton-Brock 2009](https://doi.org/10.1038/nature08366), abstract read | ok |
+| Tit for tat won both of Axelrod's tournaments; points 5, 3, 1, 0; a single error starts a chain of paying back; milder rules do better then | [Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/entries/prisoner-dilemma/), passages read; [Axelrod & Hamilton 1981](https://doi.org/10.1126/science.7466396), abstract read | ok |
+| Win-stay, lose-shift can beat tit for tat | [Nowak & Sigmund 1993](https://doi.org/10.1038/364056a0), abstract read | source of the story; the rule itself is not in the lab |
+| Cleaner wrasse: about 2,300 fish inspected and 1,200 parasites a day; likes slime better; hardly ever cheats predators | [Grutter 2010](https://doi.org/10.1016/j.cub.2010.04.013), read in full | ok |
+| Bitten clients flee or chase; cleaners learn to eat against their liking | [Bshary & Grutter 2005](https://doi.org/10.1098/rsbl.2005.0344), passages read | ok |
+| Onlookers stay longer near cleaners that work honestly | [Bshary & Grutter 2006](https://doi.org/10.1038/nature04755), abstract read | ok |
+| No effect six months after cleaners were removed | [Grutter 1997](https://doi.org/10.1007/s004420050217), abstract read | ok |
+| After 8.5 years 37 % fewer resident fish, two damselfish species smaller, Lizard Island | [Waldie et al. 2011](https://doi.org/10.1371/journal.pone.0021201), abstract and passages read | ok |
+| Honeyguide: call raises guiding from 33 to 66 % (Mozambique) | [Spottiswoode et al. 2016](https://doi.org/10.1126/science.aaf4885), abstract read | ok |
+| Birds in Tanzania and Mozambique respond more to the local call | Spottiswoode & Wood 2023, doi 10.1126/science.adh4129, abstract read | “it seems the birds learn it” |
+| Survival in the nest, strength of selection, 1 % newcomers, points of slime, times on the reef | chosen by us | said on the page |
+| Lions, cats, crows, bees in the everyday part | general knowledge | ok |

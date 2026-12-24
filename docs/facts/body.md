@@ -491,7 +491,9 @@ Written in December 2026. The lab is a one-compartment model of a painkiller of 
 | Greenland shark: largest 392 ± 120 years, at least 272; mature at 156 ± 22; bomb carbon only in small ones | [Nielsen et al. 2016](https://doi.org/10.1126/science.aaf1703), abstract read | ok, range on the page |
 | Its heart shows many marks of age | Chiavacci et al. 2026, doi 10.1111/acel.70505, abstract read | ok |
 | Bowhead cells mend DNA well; maximum over 200 years | [Firsanov et al. 2025](https://doi.org/10.1038/s41586-025-09694-5), passages read | ok, “in cells in the lab” |
-| Age of bowheads from the eye lens; old whaling tools found in five whales | George et al. 1999, doi 10.1139/z99-015, abstract read | ok |
+| Age of bowheads from the eye lens; old whaling tools found in some whales | George et al. 1999, doi 10.1139/z99-015, abstract read | ok |
 | Bats live far longer than their size suggests | [Wilkinson & Adams 2019](https://doi.org/10.1098/rsbl.2018.0860), passages read | ok |
 | The herd: 25 % harm, 30 % new faults, 240 animals; all percentages and times of the skin model | chosen by us | said on the page |
+| The killifish is mature within 14 days of hatching in the wild | Vrtílek et al. 2018, doi 10.1016/j.cub.2018.06.031, abstract read | ok, “within weeks” |
+| In people, inherited faults that make telomeres very long raise the risk of several cancers | Savage et al. 2024, doi 10.1111/bjh.19851, abstract read | ok, added as the other side |
 | Pinch test, hamster and parrot, mice eaten in their first year, bathing wrinkles from nerves | general knowledge; the last is on the page “Why do your fingers wrinkle in water?” | ok |
