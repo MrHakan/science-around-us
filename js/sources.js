@@ -1342,6 +1342,17 @@ export const SOURCES = {
     {"title":"Red cell function at extreme altitude on Mount Everest","by":"R. M. Winslow, M. Samaja, J. B. West","year":1984,"url":"https://doi.org/10.1152/jappl.1984.56.1.109"},
     {"title":"Simple, accurate equations for human blood O2 dissociation computations","by":"J. W. Severinghaus","year":1979,"url":"https://doi.org/10.1152/jappl.1979.46.3.599"},
   ],
+  "voice": [
+    {"title":"Mechanics of human voice production and control","by":"Z. Zhang","year":2016,"url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC5412481/"},
+    {"title":"Biomechanical simulation of vocal fold dynamics in adults based on laryngeal high-speed videoendoscopy","by":"M. Döllinger et al.","year":2017,"url":"https://doi.org/10.1371/journal.pone.0187486"},
+    {"title":"Effect of sex hormones on human voice physiology: from childhood to senescence","by":"V. Zamponi et al.","year":2021,"url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC8594207/"},
+    {"title":"Contribution of laryngeal size to differences between male and female voice production","by":"Z. Zhang","year":2021,"url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC8716178/"},
+    {"title":"Speaking Voice in Children and Adolescents: Normative Data and Associations with BMI, Tanner Stage, and Singing Activity","by":"T. Berger et al.","year":2019,"url":"https://doi.org/10.1016/j.jvoice.2018.01.006"},
+    {"title":"Acoustic characteristics of American English vowels","by":"J. Hillenbrand et al.","year":1995,"url":"https://doi.org/10.1121/1.411872"},
+    {"title":"Anatomy and Physiology 2e, section 22.1: Organs and Structures of the Respiratory System","by":"OpenStax","year":2022,"url":"https://openstax.org/books/anatomy-and-physiology-2e/pages/22-1-organs-and-structures-of-the-respiratory-system"},
+    {"title":"Speaker-Sex Discrimination for Voiced and Whispered Vowels at Short Durations","by":"D. R. R. Smith","year":2016,"url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC5051627/"},
+    {"title":"Vocal tract modes based on multiple area function sets from one speaker","by":"B. H. Story","year":2009,"url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC2677261/"},
+  ],
   "circulation": [
     {"title":"Biology 2e, section 40.3: Mammalian Heart and Blood Vessels","by":"OpenStax","url":"https://openstax.org/books/biology-2e/pages/40-3-mammalian-heart-and-blood-vessels"},
     {"title":"Biology 2e, section 39.2: Gas Exchange across Respiratory Surfaces","by":"OpenStax","url":"https://openstax.org/books/biology-2e/pages/39-2-gas-exchange-across-respiratory-surfaces"},

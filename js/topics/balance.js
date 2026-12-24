@@ -74,7 +74,7 @@ export default {
     'Move “Time from wave to wave” from 6 down to 1 and watch how many people would be sick.',
     'Set “The eyes are on” to “The horizon” and compare the two arrows.',
     'Choose “A head that shakes”, then set “What shakes” to “The page”. The word turns into a grey smear.',
-    'Choose “On one leg” and switch on “Eyes open”. The average climbs from about 10 seconds to more than 40.',
+    'Choose “On one leg” and switch on “Eyes open”. The average climbs from about 9 seconds to more than 40.',
     'Switch on “A soft mat under the foot” with “Eyes open” off. Hardly anybody lasts longer than a few seconds.',
   ],
   predict: {
@@ -82,7 +82,7 @@ export default {
     options: ['As long as before, the finger holds nothing', 'A little longer', 'Several times as long'],
     answer: 2,
     check: 'Choose “On one leg”, note the average, then switch on “One fingertip touches the wall” and compare.',
-    explain: 'The finger carries no weight, but it feels which way the body drifts. That news is nearly as good as open eyes. The average rises from about 10 seconds to more than 40.',
+    explain: 'The finger carries no weight, but it feels which way the body drifts. That news is nearly as good as open eyes. The average rises from about 9 seconds to more than 40.',
   },
   quiz: [
     {
