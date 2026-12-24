@@ -31,7 +31,7 @@ const TINT = [17, 18, 24, 47, 99, 99, 99, 99, 18, 21, 26, 66, 99, 99, 99, 99, 24
 const ZIG = Array.from({ length: 64 }, (_, i) => i).sort((a, b) => { const [r, c, q, d] = [Math.floor(a / 8), a % 8, Math.floor(b / 8), b % 8], s1 = r + c, s2 = q + d; return s1 - s2 || (s1 % 2 ? r - q : c - d); });
 const COS = Array.from({ length: 8 }, (_, x) => Array.from({ length: 8 }, (_, k) => Math.cos(((2 * x + 1) * k * Math.PI) / 16) * (k ? 0.5 : Math.SQRT1_2 / 2)));
 const forward = (b) => { const t = Array(64).fill(0), o = Array(64).fill(0); for (let y = 0; y < 8; y++) for (let k = 0; k < 8; k++) for (let x = 0; x < 8; x++) t[y * 8 + k] += b[y * 8 + x] * COS[x][k]; for (let m = 0; m < 8; m++) for (let k = 0; k < 8; k++) for (let y = 0; y < 8; y++) o[m * 8 + k] += t[y * 8 + k] * COS[y][m]; return o; };
-const inverse = (f) => { const t = Array(64).fill(0), o = Array(64).fill(0); for (let m = 0; m < 8; m++) for (let x = 0; x < 8; x++) for (let k = 0; k < 8; k++) t[m * 8 + x] += f[m * 8 + k] * COS[x][k]; for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) for (let m = 0; m < 8; m++) o[y * 8 + x] += t[m * 8 + x] * COS[y][m]; return o; };
+const inverse = (f) => { const t = Array(64).fill(0), o = Array(64).fill(0); for (let m = 0; m < 8; m++) for (let k = 0; k < 8; k++) { const v = f[m * 8 + k]; if (v) for (let x = 0; x < 8; x++) t[m * 8 + x] += v * COS[x][k]; } for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) for (let m = 0; m < 8; m++) o[y * 8 + x] += t[m * 8 + x] * COS[y][m]; return o; };
 const divisor = (table, quality) => { const s = quality < 50 ? 5000 / quality : 200 - 2 * quality; return table.map((q) => clamp(Math.floor((q * s + 50) / 100), 1, 255)); };
 const toYcc = ([r, g, b]) => [0.299 * r + 0.587 * g + 0.114 * b, 128 - 0.1687 * r - 0.3313 * g + 0.5 * b, 128 + 0.5 * r - 0.4187 * g - 0.0813 * b];
 const toRgb = ([y, b, r]) => [y + 1.402 * (r - 128), y - 0.34414 * (b - 128) - 0.71414 * (r - 128), y + 1.772 * (b - 128)].map((q) => clamp(Math.round(q), 0, 255));
@@ -124,12 +124,12 @@ const kilo = (b) => (b < 1000 ? `${fmt(b)} bytes` : b < 1e6 ? `${fmt(b / 1000, b
 
 function relief(s) {
   const { p, THREE } = s, { root, take, on } = own(s), WIDE = 7.2, DEEP = 4.8; root.add(s.ground(0)); const plate = take(s.box(WIDE + 0.5, 0.12, DEEP + 0.5, 'darkwood', { at: [0, 0.06, 0], r: 0.03 }));
-  const cols = take(s.many(new THREE.BoxGeometry(1, 1, 1), W * H * 3, 'white', { rough: 0.75, cast: false })), tint = new THREE.Color(), at = new THREE.Matrix4(); let key = '', data = [], n = W, m = H, clock = 0, mid = [];
+  const cols = take(s.many(new THREE.BoxGeometry(1, 1, 1), W * H * 3, 'white', { rough: 0.75, cast: false })), tint = new THREE.Color(), at = new THREE.Matrix4(); const shots = {}; let key = '', data = [], n = W, m = H, clock = 0, mid = [];
   // Pulled apart, the three colour pictures lie side by side at half their size.
   const small = () => (p.split > 0.01 ? lerp(1, 0.52, p.split) : 1), slot = (x, y, k = 0) => { const f = small(), apart = p.split > 0.01; return [(((x + 0.5) / n - 0.5) * WIDE) * f + (apart ? (k - 1) * 3.95 * p.split : 0), 0.13 + (apart ? (2 - k) * 0.9 * Math.sin(Math.PI * p.split) : 0), ((y + 0.5) / m - 0.5) * DEEP * f]; };
   const step = (v) => { const q = +p.shades - 1; return Math.round((Math.round((v / 255) * q) / q) * 255); };
   const build = () => {
-    n = +p.fine; m = (n * 2) / 3; data = shot(n, m).map((c) => c.map(step)); plate.scale.x = 1 + 0.56 * p.split; const f = small(), cell = (WIDE / n) * f, apart = p.split > 0.01; let i = 0;
+    n = +p.fine; m = (n * 2) / 3; data = (shots[n] ??= shot(n, m)).map((c) => c.map(step)); plate.scale.x = 1 + 0.56 * p.split; const f = small(), cell = (WIDE / n) * f, apart = p.split > 0.01; let i = 0;
     for (let y = 0; y < m; y++) for (let x = 0; x < n; x++) { const c = data[y * n + x]; for (const k of apart ? [0, 1, 2] : [0]) { const v = apart ? c[k] : 0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2], h = 0.03 + (v / 255) * 0.75 * lerp(1, 0.8, p.split), [px, py, pz] = slot(x, y, k); at.makeScale(cell * 0.94, h, cell * 0.94).setPosition(px, py + h / 2, pz); cols.mesh.setMatrixAt(i, at); if (apart) tint.setRGB(k === 0 ? c[0] / 255 : 0.02, k === 1 ? c[1] / 255 : 0.02, k === 2 ? c[2] / 255 : 0.02, THREE.SRGBColorSpace); else tint.setRGB(c[0] / 255, c[1] / 255, c[2] / 255, THREE.SRGBColorSpace); cols.tint(i, tint); i += 1; } }
     cols.show(i).done(); mid = Array.from({ length: n }, (_, x) => data[Math.floor(m * 0.34) * n + x]);
   };
@@ -151,12 +151,12 @@ function relief(s) {
 
 // ---------- the JPEG ----------
 
-const PX = 8, BLOCK = { sky: [2, 1], edge: [6, 2], grass: [5, 5] };
+const BLOCK = { sky: [2, 1], edge: [6, 2], grass: [5, 5] };
 function jpeg(s) {
   const { p, THREE } = s, { root, take, on } = own(s); root.add(s.ground(0));
   const PW = 4.8, PH = 3.2, C = [-1.45, 2.25], src = shot(W, H), parts = waves(src, W, H), raw = W * H * 3;
   take(s.box(PW + 0.24, PH + 0.24, 0.08, 'darkwood', { at: [C[0], C[1], -0.06], r: 0.02 })); for (const x of [-1, 1]) take(s.box(0.1, C[1], 0.1, 'darkwood', { at: [C[0] + x * 1.9, C[1] / 2, -0.15], r: 0.02 }));
-  const tex = s.paint(W * PX, H * PX, () => {}); take(s.textured(new THREE.PlaneGeometry(PW, PH), tex, { plain: true }), C[0], C[1], 0.0);
+  const tex = s.paint(W, H, () => {}); tex.magFilter = THREE.NearestFilter; tex.generateMipmaps = false; tex.minFilter = THREE.LinearFilter; const dots = tex.image.getContext('2d').createImageData(W, H);  take(s.textured(new THREE.PlaneGeometry(PW, PH), tex, { plain: true }), C[0], C[1], 0.0);
   const small = s.paint(160, 160, () => {}); take(s.box(1.5, 1.5, 0.08, 'darkwood', { at: [2.9, 3.0, -0.56], r: 0.02 })); take(s.textured(new THREE.PlaneGeometry(1.38, 1.38), small, { plain: true }), 2.9, 3.0, -0.51); take(s.box(0.1, 2.3, 0.1, 'darkwood', { at: [2.9, 1.15, -0.65], r: 0.02 }));
   const frame = s.group(...[[0, 1, 1, 0], [0, -1, 1, 0], [1, 0, 0, 1], [-1, 0, 0, 1]].map(([x, y, a, b]) => s.box(a ? 0.58 : 0.035, b ? 0.58 : 0.035, 0.03, 'warn', { at: [x * 0.27, y * 0.27, 0.03], r: 0, plain: true }))); take(frame);
   // The 64 patterns lie on a table, a bar on each says how much of it the block needs.
@@ -168,7 +168,7 @@ function jpeg(s) {
   s.anchor('frame', on(corner)); s.anchor('wave', on(() => [T[0] + 0.45, T[1] + 0.12, T[2] - 0.2])); s.anchor('low', on(() => [T[0] - 1.05, T[1] + 0.5, T[2] - 1.05])); s.anchor('enlarged', on(() => [2.9, 2.7, -0.45])); s.anchor('corner', on(() => [C[0] - PW / 2 + 0.6, C[1] + PH / 2 - 0.6, 0.05]));
   let key = '', state = null, clock = 0, auto = -1; const curve = Array.from({ length: 24 }, (_, i) => 2 + i * 4).map((q) => [q, squeeze(parts, W, H, q, false).bytes]);
   const work = () => {
-    state = squeeze(parts, W, H, Math.round(p.quality)); const ctx = tex.image.getContext('2d'); state.out.forEach(([r, g, b], i) => { ctx.fillStyle = `rgb(${r},${g},${b})`; ctx.fillRect((i % W) * PX, Math.floor(i / W) * PX, PX, PX); }); tex.needsUpdate = true;
+    state = squeeze(parts, W, H, Math.round(p.quality)); const ctx = tex.image.getContext('2d'); state.out.forEach(([r, g, b], i) => { dots.data[i * 4] = r; dots.data[i * 4 + 1] = g; dots.data[i * 4 + 2] = b; dots.data[i * 4 + 3] = 255; }); ctx.putImageData(dots, 0, 0); tex.needsUpdate = true;
     const [bx, by] = BLOCK[p.block], sm = small.image.getContext('2d'); for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) { const [r, g, b] = state.out[(by * 8 + y) * W + bx * 8 + x]; sm.fillStyle = `rgb(${r},${g},${b})`; sm.fillRect(x * 20, y * 20, 20, 20); } small.needsUpdate = true;
     const f = parts[0].blocks[by * (W / 8) + bx], q = divisor(LUMA, Math.round(p.quality)); f.forEach((v, i) => { const c = Math.round(v / q[i]) * q[i], h = c ? 0.05 + Math.min(1.1, Math.sqrt(Math.abs(c)) * 0.045) : 0, [x, , z] = [T[0] + ((i % 8) - 3.5) * CELL, 0, T[2] + (Math.floor(i / 8) - 3.5) * CELL]; M.makeScale(h ? CELL * 0.42 : 0, h, h ? CELL * 0.42 : 0).setPosition(x, T[1] + h / 2, z); bars.mesh.setMatrixAt(i, M); bars.tint(i, c < 0 ? red : blue); }); bars.show(64).done(); frame.position.set(...corner());
   };
