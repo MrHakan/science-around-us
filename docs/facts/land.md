@@ -285,7 +285,7 @@ What the numbers on these pages rest on, checked in December 2026. Trivial numbe
 | Greenland 2.2, Africa 30 million km², a ratio of about 14; on Mercator's map 110 % of Africa | calculated by the lab from the Natural Earth coast (2.2 and about 30 with squares of one degree); [Lukiv 2026](https://www.bbc.com/news/articles/cly5r60v4mro) says about 14 times | ok |
 | Mercator 1569, for sailors; straight lines for a steady course; poles at infinity | [Snyder 1987](https://pubs.usgs.gov/pp/1395/report.pdf), passages read | ok |
 | Areas grow by 1/cos²: 4 at 60°, 10 at 72° | calculated | ok |
-| Equal Earth (2018); vote of the United Nations in September 2026 | [Lukiv 2026](https://www.bbc.com/news/articles/cly5r60v4mro), read; formula checked: it keeps areas to 0.1 % up to 85° | ok |
+| Equal Earth (2018); the General Assembly asks for equal-area maps where the size of continents matters, 164 to 1, September 2026 | [UN press release GA/12779](https://press.un.org/en/2026/ga12779.doc.htm), excerpt read; [Lukiv 2026](https://www.bbc.com/news/articles/cly5r60v4mro), read; formula checked: it keeps areas to 0.1 % up to 85° | ok |
 | Phone maps use Mercator because angles stay right | [Wikipedia](https://en.wikipedia.org/wiki/Mercator_projection), search excerpt read | ok |
 | Contour lines join equal heights, are brown, close together where it is steep | [USGS, Topographic Map Symbols](https://pubs.usgs.gov/gip/TopographicMapSymbols/topomapsymbols.pdf) and [symbol guide](https://www.usgs.gov/ngp-standards-and-specifications/us-topo-cartographic-specifications-map-symbol-guide), passages read | ok |
 | Mountain, paths of 1.5 and about 5 km, steepness | invented land, calculated by the lab | model value |

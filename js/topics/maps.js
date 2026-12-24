@@ -56,7 +56,7 @@ export default {
       title: 'Who decides?', deeper: true,
       body: [
         '<p>In 1569 nobody meant to make Africa small. The map was a tool for ships. It became a picture of the world later, on the walls of schools, and there it gave a wrong idea of who is large.</p>',
-        '<p>In 2018 three map makers published the “Equal Earth” map, which the lab uses for true sizes. In 2026 the General Assembly of the United Nations voted for it as the usual map of the world.</p>',
+        '<p>In 2018 three map makers published the “Equal Earth” map, which the lab uses for true sizes. In 2026 the General Assembly of the United Nations asked, by 164 votes to 1, for maps of this kind wherever the sizes of continents matter.</p>',
       ].join(''),
     },
   ],

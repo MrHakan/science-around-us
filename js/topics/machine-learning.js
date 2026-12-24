@@ -4,7 +4,7 @@ export default {
   field: 'physics',
   simple: [
     'A learning machine gets no rules. It gets examples with the right answers and turns its many dials until its own answers fit.',
-    'What it can do later depends on its examples. It has no idea what a digit, a cat or a word means.',
+    'What it can do later depends on its examples. It finds patterns in them, and nobody tells it what a digit or a cat is.',
     'You meet it when your phone unlocks at the sight of your face, sorts photos, translates or suggests your next word.',
   ],
   sections: [

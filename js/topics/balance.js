@@ -51,7 +51,7 @@ export default {
       body: [
         '<p><strong>Below deck</strong> the chalk pad moves thousands of times more than in reality, and the ship’s rise is drawn smaller than the cabin. The number of sick people is for up and down only. A real ship also rolls and pitches, and people differ a lot. How much the horizon helps is not calculated.</p>',
         '<p><strong>The shaking head</strong> swings evenly. The share of the turn that the eyes make up for, 98 per cent, is our choice within the range measured in healthy people. How well eyes follow a swinging page is a rough curve through two measured points. Real eyes also catch up in jumps. The limits for “sharp” and “blurred” are simplified.</p>',
-        '<p><strong>On one leg</strong> only the ankle works, and only sideways. You also use hips, arms and the other leg. How much each sense is worth was fitted, so that the average times come close to those of the study with open and closed eyes, and to what was seen in people without balance organs. The lean is drawn three times too large.</p>',
+        '<p><strong>On one leg</strong> only the ankle works, and only sideways. You also use hips, arms and the other leg. How much each sense is worth was fitted, so that the average times come close to those of the study with open and closed eyes, and to what was seen in people without balance organs. The fingertip was measured in people who stood heel to toe; that it helps as much on one leg is our assumption. The lean is drawn three times too large.</p>',
       ].join(''),
     },
   ],
@@ -78,7 +78,7 @@ export default {
     'Switch on “A soft mat under the foot” with “Eyes open” off. Hardly anybody lasts longer than a few seconds.',
   ],
   predict: {
-    question: 'Someone stands on one leg with closed eyes. Now one fingertip touches the wall, far too lightly to lean on. How long do they last?',
+    question: 'Someone stands on one leg with closed eyes. Now one fingertip touches the wall, far too lightly to lean on. How long do they last in the lab?',
     options: ['As long as before, the finger holds nothing', 'A little longer', 'Several times as long'],
     answer: 2,
     check: 'Choose “On one leg”, note the average, then switch on “One fingertip touches the wall” and compare.',
