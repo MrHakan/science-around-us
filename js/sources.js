@@ -651,6 +651,15 @@ export const SOURCES = {
     {"title":"New Wordlists for Random Passphrases","by":"J. Bonneau, Electronic Frontier Foundation","year":2016,"url":"https://www.eff.org/deeplinks/2016/07/new-wordlists-random-passphrases"},
     {"title":"The 2026 Password Table: How Fast Can a Hacker Crack Your Password?","by":"Hive Systems","url":"https://www.hivesystems.com/blog/are-your-passwords-in-the-green"},
   ],
+  "error-codes": [
+    {"title":"Error Detecting and Error Correcting Codes","by":"R. W. Hamming","year":1950,"url":"https://archive.org/details/bstj29-2-147"},
+    {"title":"A Mathematical Theory of Communication","by":"C. E. Shannon","year":1948,"url":"https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf"},
+    {"title":"Error Correction Feature (QRcode.com)","by":"DENSO WAVE","url":"https://www.qrcode.com/en/about/error_correction.html"},
+    {"title":"How to calculate a check digit manually","by":"GS1","url":"https://www.gs1.org/services/how-calculate-check-digit-manually"},
+    {"title":"A History of Channel Coding in Aeronautical Mobile Telemetry and Deep-Space Telemetry","by":"M. D. Rice","year":2024,"url":"https://doi.org/10.3390/e26080694"},
+    {"title":"Creating a QR Code step by step","by":"Project Nayuki","url":"https://www.nayuki.io/page/creating-a-qr-code-step-by-step"},
+    {"title":"History of QR Code","by":"DENSO WAVE","url":"https://www.qrcode.com/en/history/"},
+  ],
   "photons": [
     {"title":"University Physics Volume 3, section 6.1: Blackbody Radiation","by":"OpenStax","url":"https://openstax.org/books/university-physics-volume-3/pages/6-1-blackbody-radiation"},
     {"title":"University Physics Volume 3, section 6.2: Photoelectric Effect","by":"OpenStax","url":"https://openstax.org/books/university-physics-volume-3/pages/6-2-photoelectric-effect"},

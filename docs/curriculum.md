@@ -646,3 +646,4 @@ of switches in `semiconductors`, bacteria and people that multiply in `populatio
 
 - **internet** — How the internet carries a message. Packets and routers, cables on the sea floor against satellites, and why a film stops to load. Builds on: signals, optics, semiconductors.
 - **encryption** — Secrets in the open. A padlock anyone can close, a secret mixed in public, the number that is hard to split, and a password guessed wheel by wheel. Builds on: internet, chance.
+- **error-codes** — Codes that repair themselves. A real QR code under a sticker, the check digit of a barcode as cubes in rows of ten, and Hamming's three rings. Builds on: internet, chance.

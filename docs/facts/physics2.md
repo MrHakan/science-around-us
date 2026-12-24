@@ -496,3 +496,22 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | New standards against quantum computers in 2024 | [NIST](https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards) | ok |
 | Kerckhoffs 1883; Ellis and Cocks, made public in 1997 | [Kerckhoffs](https://www.petitcolas.net/kerckhoffs/index.html); [Ellis](https://cryptome.org/jya/ellisdoc.htm) | ok |
 | Caesar's shift, bank card, car key, messenger | general knowledge, no source opened | ok |
+
+## error-codes
+
+| Claim | Basis | Result |
+|---|---|---|
+| The pattern in the lab is a real QR code | built by the rules in [Nayuki](https://www.nayuki.io/page/creating-a-qr-code-step-by-step); all four levels were read by an independent program (ZXing) as “Hello, world!”; 600 random tests: 4, 8, 11 and 14 damaged numbers always repaired, one or two more never | ok |
+| Four levels, about 7 to 30 per cent; groups of eight tiles; the usual level is 15 per cent | [DENSO WAVE](https://www.qrcode.com/en/about/error_correction.html) | ok |
+| 44 numbers, 16 for the text at the strongest level, 34 at the weakest | standard tables for size 2; checked by the independent reader | ok |
+| A sticker on 12 per cent damages 9 numbers, on 25 per cent 19 | calculated by the lab for this pattern and this sticker | model value |
+| Not found when a big square is covered | [DENSO WAVE](https://www.qrcode.com/en/history/): the squares are for finding the code; the limit of three hidden tiles is chosen | model value, said on the page |
+| Weights 1 and 3 from the left, sum a multiple of ten | [GS1](https://www.gs1.org/services/how-calculate-check-digit-manually) | ok |
+| Every single wrong digit shows; a swap of neighbours that differ by five does not, one in nine of the unequal pairs | calculated: 10 of 90 pairs; places 1 to 12 tried | ok |
+| The barcode and the QR code on the boards can really be read | pictures of the lab given to ZXing: 4006381333931; “Hello, world!” without a sticker and with 12 per cent covered; nothing with 25 per cent, with few spare tiles, or with a big square hidden, as the story says | ok |
+| Four signs with three guards repair one mistake; the computer that gave up at weekends | [Hamming 1950](https://archive.org/details/bstj29-2-147) | ok |
+| Shares of wrong messages for 4, 7 and 12 balls | calculated, formulas on the page | ok |
+| Fewest mistakes below a certain speed | [Shannon 1948](https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf) | ok |
+| Voyager 2 used Reed-Solomon codes at Uranus and Neptune; turbo codes, close to the limit, came in 1993 | [Rice 2024](https://doi.org/10.3390/e26080694) | ok |
+| Four hours to Neptune | calculated: 30 times 8.3 minutes | ok |
+| Bank accounts, books, discs, digital television | general knowledge, no source opened | ok |
