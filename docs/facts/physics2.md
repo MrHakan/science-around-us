@@ -550,3 +550,20 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | Mundurucu people space numbers as on a scale in tens; disputed | [Dehaene et al. 2008](https://pmc.ncbi.nlm.nih.gov/articles/PMC2610411/), abstract and part of the text read; a [comment](https://doi.org/10.1126/science.1164773) (abstract read) offers another reason | ok, said in the story |
 | Weights from bee to airliner | general knowledge, typical values | ok |
 | Napier 1614, slide rule; paper, rumour and piano | general knowledge and calculation, no source opened | ok |
+
+## algorithms
+
+| Claim | Basis | Result |
+|---|---|---|
+| Spread from the start, settle the nearest crossing, note where it was reached from | [Dijkstra 1959](https://ir.cwi.nl/pub/9256), read in full (three pages); [Sedgewick & Wayne 4.4](https://algs4.cs.princeton.edu/44sp/) | ok |
+| Prepared maps answer in milliseconds or less for a continent | [Bast et al. 2015](https://arxiv.org/abs/1504.05140), abstract read | ok |
+| Town: 83 of 96 crossings, 17.7 minutes; with a jam 20.2; aimed 72 | calculated by the lab on a made-up map | model value, said on the page |
+| 13,953 ways to the station with at most four streets more than the fewest | counted by the lab, no crossing twice | model value |
+| One by one about n²/4 comparisons, backwards n²/2, best case n − 1 | [Sedgewick & Wayne 2.1](https://algs4.cs.princeton.edu/21elementary/); average of 300 random decks of 32 cards in the lab: 265 | ok |
+| Pile by pile between ½ n log₂ n and n log₂ n; no comparing recipe can do much better | [Sedgewick & Wayne 2.2](https://algs4.cs.princeton.edu/22mergesort/); average in the lab: 121 | ok |
+| 16 cards: 88 against 45; 32 cards: 281 against 121; 8 cards: 15 against 16 | calculated by the lab for its own mixed decks | model value |
+| A million cards: 4 minutes against 19 thousandths of a second | calculated with a thousand million comparisons a second (chosen) | model value, said on the page |
+| Halving: 10 looks for 1,024, 20 for a million, 33 for all people | calculated; [Sedgewick & Wayne 1.1](https://algs4.cs.princeton.edu/11model/) and [3.1](https://algs4.cs.princeton.edu/31elementary/) for the method | ok |
+| Nobody knows a fast recipe for the shortest round trip; open question | [Clay Mathematics Institute](https://www.claymath.org/millennium/p-vs-np/) lists it as unsolved | ok |
+| Dijkstra on the café terrace in Amsterdam, twenty minutes, no pencil | [interview, Charles Babbage Institute](https://conservancy.umn.edu/server/api/core/bitstreams/7a97387c-e045-4647-925c-d6d94a312f6e/content) | ok |
+| Al-Khwarizmi, Euclid, Lovelace, von Neumann | general knowledge, no source opened | ok |

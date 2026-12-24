@@ -678,6 +678,16 @@ export const SOURCES = {
     {"title":"Early Transmission Dynamics in Wuhan, China, of Novel Coronavirus–Infected Pneumonia","by":"Q. Li et al.","year":2020,"url":"https://doi.org/10.1056/NEJMoa2001316"},
     {"title":"Log or Linear? Distinct Intuitions of the Number Scale in Western and Amazonian Indigene Cultures","by":"S. Dehaene et al.","year":2008,"url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC2610411/"},
   ],
+  "algorithms": [
+    {"title":"A Note on Two Problems in Connexion with Graphs","by":"E. W. Dijkstra","year":1959,"url":"https://ir.cwi.nl/pub/9256"},
+    {"title":"Route Planning in Transportation Networks","by":"H. Bast et al.","year":2015,"url":"https://arxiv.org/abs/1504.05140"},
+    {"title":"Oral History Interview with Edsger W. Dijkstra","by":"P. L. Frana, Charles Babbage Institute","year":2001,"url":"https://conservancy.umn.edu/server/api/core/bitstreams/7a97387c-e045-4647-925c-d6d94a312f6e/content"},
+    {"title":"Algorithms, 4th edition, section 2.2: Mergesort","by":"R. Sedgewick, K. Wayne","url":"https://algs4.cs.princeton.edu/22mergesort/"},
+    {"title":"Algorithms, 4th edition, section 2.1: Elementary Sorts","by":"R. Sedgewick, K. Wayne","url":"https://algs4.cs.princeton.edu/21elementary/"},
+    {"title":"Algorithms, 4th edition, section 4.4: Shortest Paths","by":"R. Sedgewick, K. Wayne","url":"https://algs4.cs.princeton.edu/44sp/"},
+    {"title":"Algorithms, 4th edition, section 1.1: Basic Programming Model (binary search)","by":"R. Sedgewick, K. Wayne","url":"https://algs4.cs.princeton.edu/11model/"},
+    {"title":"Algorithms, 4th edition, section 3.1: Symbol Tables","by":"R. Sedgewick, K. Wayne","url":"https://algs4.cs.princeton.edu/31elementary/"},
+  ],
   "photons": [
     {"title":"University Physics Volume 3, section 6.1: Blackbody Radiation","by":"OpenStax","url":"https://openstax.org/books/university-physics-volume-3/pages/6-1-blackbody-radiation"},
     {"title":"University Physics Volume 3, section 6.2: Photoelectric Effect","by":"OpenStax","url":"https://openstax.org/books/university-physics-volume-3/pages/6-2-photoelectric-effect"},
