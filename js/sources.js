@@ -951,6 +951,16 @@ export const SOURCES = {
     {"title":"Predicting the Swelling Behavior of Acrylic Superabsorbent Polymers Used in Diapers","by":"S. Zhang et al.","year":2021,"url":"https://doi.org/10.1155/2021/9999826"},
     {"title":"Superabsorbent Polymer Hydrogels for Sustainable Agriculture: A Review","by":"Y. Oladosu et al.","year":2022,"url":"https://doi.org/10.3390/horticulturae8070605"},
   ],
+  "glue": [
+    {"title":"Adhesion and Cohesion","by":"J. A. von Fraunhofer","year":2012,"url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC3296218/"},
+    {"title":"Critical Surface Tension and Contact Angle with Water for Various Polymers","by":"Diversified Enterprises","url":"https://www.accudynetest.com/polytable_01.html"},
+    {"title":"Radical Polymerization of Alkyl 2-Cyanoacrylates","by":"C. Duffy et al.","year":2018,"url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC6017548/"},
+    {"title":"Sticky Notes (Chemical & Engineering News)","by":"B. Halford","year":2004,"url":"https://cen.acs.org/articles/82/i14/STICKY-NOTES.html"},
+    {"title":"Spring Contact Model of Tape Peeling: A Combination of the Peel-Zone Approach and the Kendall Approach","by":"Y. Li et al.","year":2018,"url":"https://www.frontiersin.org/articles/10.3389/fmech.2018.00022/full"},
+    {"title":"Innovations in Bonding to Low Surface Energy Surfaces","by":"3M","url":"https://multimedia.3m.com/mws/media/755526O/innovations-in-bonding-to-low-surface-energy-white-paper.pdf"},
+    {"title":"Cyanoacrylate Chemistry and Polymerization Mechanisms","by":"H. S. Samuel et al.","year":2024,"url":"https://www.pcbiochemres.com/article_192843.html"},
+    {"title":"How Do Sticky Notes Work?","by":"A. Lam","url":"https://sciencefocus.hkust.edu.hk/how-do-sticky-notes-work"},
+  ],
   "nano": [
     {"title":"Syntheses of gold and silver dichroic nanoparticles; looking at the Lycurgus cup colors","by":"F. Dekker et al.","year":2020,"url":"https://doi.org/10.1515/cti-2019-0011"},
     {"title":"Mie theory and the dichroic effect for spherical gold nanoparticles: an experimental approach","by":"E. G. Wrigglesworth, J. H. Johnston","year":2021,"url":"https://doi.org/10.1039/d1na00148e"},
