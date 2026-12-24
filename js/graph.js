@@ -17,7 +17,7 @@ const SHORT = {
   homeostasis: 'Homeostasis', neurons: 'Neurons', immunity: 'Immunity', allergies: 'Allergies', ecosystems: 'Ecosystems',
   scale: 'Scale', heat: 'Heat', circuits: 'Circuits', magnetism: 'Magnets', sound: 'Sound', optics: 'Refraction',
   mixtures: 'Mixtures', 'reaction-energy': 'Fire', mole: 'The mole', polymers: 'Plastics',
-  microbes: 'Microbes', digestion: 'Digestion', circulation: 'Heart', 'cell-division': 'Cell division',
+  microbes: 'Microbes', digestion: 'Digestion', medicines: 'Medicines', circulation: 'Heart', 'cell-division': 'Cell division',
   'tree-of-life': 'Tree of life', seasons: 'Seasons', 'moon-tides': 'Moon & tides', 'water-cycle': 'Weather',
   greenhouse: 'Climate', 'plate-tectonics': 'Plates', stars: 'Stars', universe: 'Universe',
   evidence: 'Fair tests', levers: 'Levers', collisions: 'Collisions', friction: 'Friction', spin: 'Spin', flight: 'Flight',

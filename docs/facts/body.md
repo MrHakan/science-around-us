@@ -370,3 +370,21 @@ Written in December 2026. The three scenes are models; the values marked “chos
 | A positive test alone is not an allergy | [Small et al. 2018](https://doi.org/10.1186/s13223-018-0280-7) | ok |
 | Fewer allergies among farm children; the rise cannot be genes alone | textbook | said as open, with no number |
 | Richet and Portier 1902, Nobel Prize 1913; IgE found in 1966 | textbook and encyclopaedia; no paper opened | ok |
+
+## What a pill does in you (`medicines`)
+
+Written in December 2026. The lab is a one-compartment model of a painkiller of the ibuprofen kind. Nothing on the page is medical advice.
+
+| Claim | Basis | Result |
+|---|---|---|
+| Half-life about 2 h for ibuprofen, about 2.4 h for paracetamol | [Atkinson et al. 2015](https://doi.org/10.1007/s40261-015-0320-8), table 2: 1.87–1.99 h and 2.38–2.51 h after intravenous and oral doses | ok |
+| Food makes the peak later and lower | [Moore et al. 2015](https://doi.org/10.1111/bcp.12628): fed t_max 1.30–2.80 times longer, C_max 44–85 % of fasted | ok, named in the text, not in the lab |
+| Helpful band 10 to 50 mg per litre, spread through about 10 litres | textbook values for ibuprofen; the band and the volume are the lab's choice | model value, said on the page |
+| Absorption rate 1.9 per hour (plain), 0.22 (slow release); the coat opens after 1.6 h | chosen so that the peak falls where measurements put it (1–2 h) | model value, said on the page |
+| Piling up by 1/(1 − ½^(τ/t½)) | calculated; standard result for repeated doses | ok |
+| A painkiller blocks cyclooxygenase, and the messengers make nerve endings touchy | [Theken et al. 2019](https://doi.org/10.1002/cpt.1446); [Moriyama et al. 2005](https://doi.org/10.1186/1744-8069-1-3) | ok |
+| The same enzyme family protects the stomach lining | textbook | ok |
+| Nine messengers a second in the sore knee, 1.1 in the healthy one, 85 % blocked | our numbers, to show the difference | model value, said on the page |
+| Crushing a slow tablet gives the whole load at once; which tablets may be crushed is written down | [Sus et al. 2024](https://doi.org/10.1111/cts.13752); [Thong et al. 2018](https://doi.org/10.1371/journal.pone.0193683); [Al-Hashimi et al. 2018](https://doi.org/10.3390/pharmaceutics10040176) | ok; the 800 mg tablet and its peak are the lab's |
+| Grapefruit juice raises the level of some drugs; caffeine half-life about 5 h | textbook | ok |
+| Elixir sulfanilamide 1937, more than a hundred dead, law in 1938; thalidomide 1961 | encyclopaedia and agency histories; no paper opened | ok |

@@ -20,7 +20,7 @@ export const TEXTBOOKS = [
       ['5 Thermochemistry', 'reaction-energy'], ['6 Electronic structure and periodic properties', 'spectra quantum periodic-table'], ['7 Chemical bonding and molecular geometry', 'bonding molecular-shapes'], ['8 Advanced theories of covalent bonding', 'molecular-shapes carbon'],
       ['9 Gases', 'gas-laws atoms'], ['10 Liquids and solids', 'surface-tension phase-changes crystals materials'], ['11 Solutions and colloids', 'solubility colloids membranes soap'], ['12 Kinetics', 'reaction-rates enzymes'], ['13 Fundamental equilibrium concepts', 'equilibrium'],
       ['14 Acid–base equilibria', 'acids-bases titration'], ['15 Equilibria of other reaction classes', 'solubility'], ['16 Thermodynamics', 'entropy reaction-energy'], ['17 Electrochemistry', 'batteries electrolysis redox'],
-      ['18 Representative metals, metalloids and nonmetals', 'metals periodic-table ozone'], ['19 Transition metals and coordination chemistry', 'metals nano'], ['20 Organic chemistry', 'organic-families carbon polymers dyes cooking'], ['21 Nuclear chemistry', 'nuclear nuclear-energy'],
+      ['18 Representative metals, metalloids and nonmetals', 'metals periodic-table ozone'], ['19 Transition metals and coordination chemistry', 'metals nano'], ['20 Organic chemistry', 'organic-families carbon polymers dyes cooking medicines'], ['21 Nuclear chemistry', 'nuclear nuclear-energy'],
     ],
   },
   {
@@ -40,7 +40,7 @@ export const TEXTBOOKS = [
     units: [
       ['Unit 1 Levels of organization', 'cells homeostasis medical-imaging'], ['5 The integumentary system', 'skin'], ['6–8 Bone tissue and the skeleton', 'skeleton'], ['9 Joints', 'skeleton levers'], ['10–11 Muscle tissue and the muscular system', 'muscles'], ['12–13 Nervous tissue and the nervous system', 'neurons brain'],
       ['14 The somatic nervous system', 'hearing smell-taste vision skin pain'], ['15 The autonomic nervous system', 'hormones neurons'], ['17 The endocrine system', 'hormones body-clock'], ['18 Blood', 'blood'], ['19–20 The heart, blood vessels and circulation', 'circulation'], ['21 The lymphatic and immune system', 'immunity allergies'],
-      ['22 The respiratory system', 'breathing'], ['23 The digestive system', 'digestion'], ['24 Metabolism and nutrition', 'nutrition cell-energy'], ['25 The urinary system', 'kidneys'], ['26 Fluid, electrolyte and acid–base balance', 'titration kidneys membranes'], ['27–28 Reproduction, development and inheritance', 'meiosis embryo inheritance'],
+      ['22 The respiratory system', 'breathing'], ['23 The digestive system', 'digestion medicines'], ['24 Metabolism and nutrition', 'nutrition cell-energy'], ['25 The urinary system', 'kidneys'], ['26 Fluid, electrolyte and acid–base balance', 'titration kidneys membranes'], ['27–28 Reproduction, development and inheritance', 'meiosis embryo inheritance'],
     ],
   },
   {

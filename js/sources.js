@@ -1404,6 +1404,15 @@ export const SOURCES = {
     {"title":"Overview on the pathomechanisms of allergic rhinitis","by":"R. Pawankar et al.","year":2011,"url":"https://doi.org/10.5415/apallergy.2011.1.3.157"},
     {"title":"The atopic march: progression from atopic dermatitis to allergic rhinitis and asthma","by":"T. Zheng et al.","year":2011,"url":"https://doi.org/10.4168/aair.2011.3.2.67"},
   ],
+  "medicines": [
+    {"title":"Pharmacokinetics and Bioavailability of a Fixed-Dose Combination of Ibuprofen and Paracetamol after Intravenous and Oral Administration","by":"H. C. Atkinson et al.","year":2015,"url":"https://doi.org/10.1007/s40261-015-0320-8"},
+    {"title":"Effects of food on pharmacokinetics of immediate release oral formulations of aspirin, dipyrone, paracetamol and NSAIDs: a systematic review","by":"R. A. Moore et al.","year":2015,"url":"https://doi.org/10.1111/bcp.12628"},
+    {"title":"Variability in the Analgesic Response to Ibuprofen Is Associated With Cyclooxygenase Activation in Inflammatory Pain","by":"K. N. Theken et al.","year":2019,"url":"https://doi.org/10.1002/cpt.1446"},
+    {"title":"Crushing tablets or sprinkling capsules: Implications for clinical strategy and study performance","by":"J. Sus et al.","year":2024,"url":"https://doi.org/10.1111/cts.13752"},
+    {"title":"Oral Modified Release Multiple-Unit Particulate Systems: Compressed Pellets, Microparticles and Nanoparticles","by":"N. Al-Hashimi et al.","year":2018,"url":"https://doi.org/10.3390/pharmaceutics10040176"},
+    {"title":"Sensitization of TRPV1 by EP1 and IP reveals peripheral nociceptive mechanism of prostaglandins","by":"T. Moriyama et al.","year":2005,"url":"https://doi.org/10.1186/1744-8069-1-3"},
+    {"title":"Drug loss while crushing tablets: Comparison of 24 tablet crushing devices","by":"M. Y. Thong et al.","year":2018,"url":"https://doi.org/10.1371/journal.pone.0193683"},
+  ],
   "neurons": [
     {"title":"Biology 2e, section 35.2: How Neurons Communicate","by":"OpenStax","url":"https://openstax.org/books/biology-2e/pages/35-2-how-neurons-communicate"},
     {"title":"Nobel Prize in Physiology or Medicine 1963 — Eccles, Hodgkin and Huxley","url":"https://www.nobelprize.org/prizes/medicine/1963/summary/"},
