@@ -1,0 +1,61 @@
+export default [
+  {
+    slug: 'how-does-a-hole-in-a-tooth-form',
+    q: 'How does a hole in a tooth form?',
+    path: ['teeth', 'microbes', 'acids-bases'],
+    answer: 'Bacteria in the film on your teeth turn sugar into acid. The acid pulls minerals out of the enamel. Between meals saliva brings minerals back. If acid comes too often, more is lost than comes back. First there is a white spot, which can still mend. When its surface breaks in, there is a hole, and that stays.',
+    steps: [
+      { title: 'A tooth, sawn open', text: 'Outside is enamel, almost pure mineral and the hardest thing in your body. Below it lies yellowish dentine, and in the middle the soft pulp with nerves. In the groove on top sits a pale film that brushing has not removed. We enlarge that spot.', view: 'hole', set: { mode: 'hole', times: 8, care: 'none' }, act: 'sound', hold: 14, memos: [{ at: 'enamel', title: 'Only a few millimetres', text: 'At most about two and a half on a back tooth.' }] },
+      { title: 'Sugar turns into acid', text: 'The film is full of bacteria. They live on sugar and starch from your food and give off acid. Within minutes the pH on the tooth falls, from nearly 7 to below 5. At about 5.5 the enamel begins to dissolve. It takes some 40 minutes to climb above that again.', view: 'plaque', act: 'sound', speed: 0.35, hold: 16, memos: [{ at: 'acid', title: 'Acid', text: 'The red dots. The blue ones are minerals on their way.' }] },
+      { title: 'Give and take', text: 'As soon as the pH is higher, minerals from saliva settle in the enamel again. So a tooth loses and gains all day long. With something sweet three times a day the long breaks are enough in this lab, even for a neglected tooth. Do not count on that in a real mouth.', view: 'plaque', set: { times: 3 }, act: 'go', speed: 1, hold: 15, memos: [{ at: 'crystals', title: 'It mends itself', text: 'What is lost comes back in the breaks.' }] },
+      { title: 'All day long', text: 'Now eight times a day: sweets, juice, biscuits, a sip of cola. Again and again the pH drops into the red. After some months minerals are missing under the surface, and a chalky white spot appears. At this stage it can still mend.', view: 'hole', set: { times: 8 }, act: 'go', hold: 9, memos: [{ at: 'spot', title: 'A white spot', text: 'The surface is still closed.' }] },
+      { title: 'It breaks in', text: 'The same again, but now for longer. At some point the weakened surface gives way. Bacteria sit in the hole, no brush reaches them, and it gets deeper, soon through the softer dentine. No cells live in enamel, so nothing can grow back. A dentist has to fill it.', view: 'hole', act: 'go', hold: 21, memos: [{ at: 'spot', title: 'First spot, then hole', text: 'In real teeth this mostly takes longer than here.' }] },
+      { title: 'What tips the balance', text: 'The same eight times, but with teeth brushed twice a day with fluoride toothpaste. The film is thin, less is lost and more comes back. Fewer sweet moments help too. Whether how often or how much counts more is still discussed. Both hang together.', view: 'hole', set: { care: 'fluor' }, act: 'go', hold: 16, memos: [{ at: 'spot', title: 'Sound', text: 'Nothing is lost for good.' }] },
+    ],
+    sources: [
+      { title: 'The Tooth Decay Process: How to Reverse It and Avoid a Cavity', by: 'National Institute of Dental and Craniofacial Research', url: 'https://www.nidcr.nih.gov/health-info/tooth-decay/more-info/tooth-decay-process' },
+      { title: 'Tooth Enamel Demineralization: Caries and Erosion from the Viewpoint of Chemistry', by: 'J. Enax et al.', year: 2026, url: 'https://doi.org/10.3390/dj14060387' },
+      { title: 'Sugar Restriction for Caries Prevention: Amount and Frequency. Which Is More Important?', by: 'C. van Loveren', year: 2019, url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6425816/' },
+    ],
+  },
+  {
+    slug: 'why-do-we-get-only-two-sets-of-teeth',
+    q: 'Why do we get only two sets of teeth?',
+    path: ['teeth', 'evolution', 'embryo'],
+    answer: 'A child’s jaw is too small for grown-up teeth, and a finished tooth cannot grow. So small teeth come first and larger ones follow. After that the strip of tissue from which teeth arise breaks down. Alligators keep theirs and grow new teeth all their lives. Why mammals gave that up is not settled.',
+    steps: [
+      { title: 'Ten below, ten above', text: 'The lower jaw of a child of three, seen from the front and above. Ten milk teeth stand in it, and ten more in the upper jaw. The bone is drawn see-through. Look below the row: something is already waiting there.', view: 'jaw', set: { mode: 'jaw', whose: 'child', age: 3 }, hold: 13, memos: [{ at: 'milk', title: 'A milk tooth', text: 'Small and very white.' }] },
+      { title: 'The second set is growing', text: 'At five the row above looks the same. But deep in the bone the second teeth grow larger. Each begins with its crown and gets its root last. A molar has no milk tooth above it. It waits further back, where the jaw still has to grow.', view: 'side', set: { age: 5 }, ease: 3, hold: 14, memos: [{ at: 'germ', title: 'Not yet its turn', text: 'This one will come through at about eleven.' }] },
+      { title: 'From birth to twenty-one', text: 'Now the years run. The first tooth comes at about half a year, in front at the bottom. From six on, the milk teeth fall out one after the other. The jaw grows longer at the back and makes room for the molars. The wisdom teeth come last, and in some people never.', view: 'jaw', act: 'grow', hold: 18, memos: [{ at: 'back', title: 'Room at the back', text: 'The front of the arch hardly changes in length.' }] },
+      { title: 'Why not one set?', text: 'Once a crown is finished, it cannot grow. Its enamel is dead mineral. Teeth of the right size for a baby would be far too small and too few for a grown-up. Two sets solve that: one for the small jaw, one for the large one.', view: 'jaw', set: { age: 21 }, ease: 3, hold: 13, memos: [{ at: 'wisdom', title: 'A wisdom tooth', text: 'Sixteen teeth stand here now, with wisdom teeth.' }] },
+      { title: 'An alligator never stops', text: 'This is a piece of an alligator’s jaw. Under every tooth the next one is growing, and under that a tiny third. Each place gets a new tooth about once a year. In a long life that can make fifty teeth in one place.', view: 'gator', set: { whose: 'gator' }, act: 'grow', hold: 16, memos: [{ at: 'stack', title: 'Always one in reserve', text: 'When the top one falls, the next moves up.' }] },
+      { title: 'Why ours stops', text: 'In us the strip of tissue that makes teeth mostly breaks down once the second set is laid out. Why evolution took this road is not settled. Teeth that stay can fit together exactly, and mammals chew with such teeth. Finds of jaws point to two sets about 225 million years ago. Researchers are testing whether a third can be woken.', view: 'side', set: { whose: 'child', age: 21 }, hold: 18, memos: [{ at: 'nextTooth', title: 'None left', text: 'After the second set nothing waits below, unlike in the alligator.' }] },
+    ],
+    sources: [
+      { title: 'Specialized stem cell niche enables repetitive renewal of alligator teeth', by: 'P. Wu et al.', year: 2013, url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3670376/' },
+      { title: 'Diphyodont tooth replacement of Brasilodon: A Late Triassic eucynodont that challenges the time of origin of mammals', by: 'S. F. Cabreira et al.', year: 2022, url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9644961/' },
+      { title: 'Eruption Charts', by: 'American Dental Association', url: 'https://www.mouthhealthy.org/all-topics-a-z/eruption-charts' },
+      { title: 'Anti-USAG-1 therapy for tooth regeneration through enhanced BMP signaling', by: 'A. Murashima-Suginami et al.', year: 2021, url: 'https://doi.org/10.1126/sciadv.abf1798' },
+    ],
+  },
+  {
+    slug: 'why-does-a-tooth-hurt-with-ice-cream',
+    q: 'Why can a tooth hurt when you eat ice cream?',
+    path: ['teeth', 'pain', 'thermal-expansion'],
+    answer: 'Below the enamel lies dentine with countless fine channels full of fluid. Cold makes the fluid move outwards. That tugs at nerve endings inside, and you feel a short, sharp pain. This is the leading explanation. Cells inside the tooth that sense cold seem to play a part too. It is worst where dentine lies bare.',
+    steps: [
+      { title: 'A cold spoon', text: 'Ice cream touches a tooth near the gum, where the enamel is thin. On the right is a piece of the wall, greatly enlarged. On its left is the mouth, on its right the pulp with the nerves. The colour shows how warm it is. All this runs at half speed.', view: 'cold', set: { mode: 'cold', warm: 2, enamel: 1, shut: false }, act: 'touch', speed: 0.5, hold: 13, memos: [{ at: 'scoop', title: 'About 2 degrees', text: 'The tooth has about 35.' }] },
+      { title: 'Channels full of fluid', text: 'Dentine is no solid wall. Fine channels run through it from the outside to the pulp. We draw three of a huge number. Nerve endings reach a little way into them, beside the thin arms of the cells that once made the dentine.', view: 'channel', act: 'touch', speed: 0.5, hold: 14, memos: [{ at: 'channel', title: 'A channel', text: 'Far finer than a hair.' }] },
+      { title: 'The fluid moves', text: 'The outer part cools within a second. Fluid shrinks more than the walls around it, and more flows in from the pulp. So the fluid moves outwards and tugs at the nerve ending. The place where the nerve sits is still warm at that moment. That fits how fast the pain comes.', view: 'channel', act: 'touch', speed: 0.5, hold: 15, memos: [{ at: 'nerve', title: 'It is tugged', text: 'Not by the cold itself, by the moving fluid.' }] },
+      { title: 'Bare dentine', text: 'Here the gum has drawn back or the enamel is worn away. The cold strikes the dentine directly, and in the first second the fluid moves about twice as fast. That is why necks of teeth and worn places are often so touchy. A hole can be a reason too.', view: 'channel', set: { enamel: 0 }, act: 'touch', speed: 0.5, hold: 14, memos: [{ at: 'bare', title: 'No cover', text: 'Nothing slows the cold down.' }] },
+      { title: 'Cells that sense cold', text: 'After some seconds the cold reaches the cells at the pulp. In 2021 researchers found in mice that these cells carry a sensor for cold. Mice without it reacted less. Human teeth have it too. So the moving fluid may be only one part of the story.', view: 'channel', act: 'touch', speed: 0.5, hold: 15, memos: [{ at: 'cell', title: 'A second way', text: 'Slower, but it lasts as long as the cold does.' }] },
+      { title: 'What helps', text: 'Some toothpastes close the openings of the channels. Then the fluid can hardly move, however cold it is. Others calm the nerves. If a tooth hurts often, for long or without any reason, a dentist should look at it. There may be a hole behind it.', view: 'channel', set: { shut: true }, act: 'touch', speed: 0.5, hold: 14, memos: [{ at: 'bare', title: 'Closed', text: 'The cold still comes in, but the fluid stays.' }] },
+    ],
+    sources: [
+      { title: 'The anatomy, neurophysiology, and cellular mechanisms of intradental sensation', by: 'E. A. Ronan et al.', year: 2024, url: 'https://doi.org/10.3389/fpain.2024.1376564' },
+      { title: 'Odontoblast TRPC5 channels signal cold pain in teeth', by: 'L. Bernal et al.', year: 2021, url: 'https://doi.org/10.1126/sciadv.abf5567' },
+      { title: 'Dentin Hypersensitivity: Etiology, Diagnosis and Treatment; A Literature Review', by: 'A. Davari et al.', year: 2013, url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3927677/' },
+      { title: 'Sensitive Teeth', by: 'American Dental Association', url: 'https://www.mouthhealthy.org/all-topics-a-z/sensitive-teeth' },
+    ],
+  },
+];

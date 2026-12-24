@@ -292,3 +292,22 @@ What the numbers on these pages rest on, checked in December 2026. Trivial numbe
 | Coast of Australia between 19,320 and 59,681 km; Richardson; D = 1.25, 1.13 | [Husain et al. 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC7973742/), passages read; [Mandelbrot 1967](https://doi.org/10.1126/science.156.3775.636), abstract read | ok |
 | Island: 866 to 2,246 km, D about 1.2 | invented coast, measured by the lab | model value |
 | Alaska smaller than Mexico; Oslo at 60°; scale bars, sea charts | general knowledge, no source opened | ok |
+
+## dunes
+
+| Claim | Basis | Result |
+|---|---|---|
+| Speed c = Q/(H + H₀), Q ≈ 85 m² a year, H₀ = 1.8 m; 3 m high: 15–60 m a year, 15 m high: 4–15; length 10.8 + 5.5 H, width 8.8 + 8.6 H, horns about 9 H | [Andreotti, Claudin, Douady 2002](https://arxiv.org/abs/cond-mat/0201103), section 2 read; H₀ is 1.8 m in one survey and 10.9 m in another | ok |
+| A hop is about 2.5 cm high and 50 cm long in a wind of 10 m/s, a knocked-out grain goes about 8 mm | same paper, table of typical values | ok |
+| Slip face about 34°; sheltered, calm air behind the crest; small dunes run into large ones | [Kok et al. 2012](https://arxiv.org/abs/1201.4353), section 3, passages read | ok |
+| Horns drawn 0.8 times as long as measured, smooth profile, steady wind | our choice | said on the page |
+| Ripples show after about a minute, stop growing after about ten; height about 4 % of the distance; distance grows with the wind | [Andreotti et al. 2005](https://arxiv.org/abs/cond-mat/0506758), read whole | ok |
+| Simple sums give about 1 cm; hops that fit the distance drive the ripples; ripples from splash do not form under water | [Durán et al. 2014](https://arxiv.org/abs/1411.1959) and Kok et al. 2012, passages read | ok |
+| Why storms erase ripples is argued about | [Rein et al. 2026](https://arxiv.org/abs/2611.14739), abstract read | ok |
+| 13 cm and 6 mm at 9 m/s, 21 cm and 11 mm at 12 m/s, none at 60° | lab model; hop length, share of the hail that follows the slope (35 %), rolling and time scale fitted by us | model value, said on the page |
+| The hum: 70–105 Hz, at least 40 places, up to a minute and more, builds up over some seconds, dry sand only; beach squeaks near 1,000 Hz | [Hunt and Vriend 2010](https://doi.org/10.1146/annurev-earth-040809-152336), passages read in an author's copy; [Vriend et al. 2007](https://doi.org/10.1029/2007GL030276), read except the end | ok |
+| f = 0.4 √(g/d); sand sings on a plate without a dune; mixed grains give many notes, sieved ones a clear one | [Dagois-Bohy et al. 2012](https://doi.org/10.1029/2012GL052540), read up to the laboratory part and its table | ok, disputed by the group of 2007, both named |
+| A review of 2012 rejects the layer explanation | Andreotti, “Sonic sands”, abstract read; not on the page, because its author is a party to the dispute | background |
+| Sixty grains that fall into step, limit near 45 % spread of sizes | our own sketch (coupled beats), strength chosen | said on the page |
+| Bagnold in Libya about 1930, wind tunnel, book 1941 | book cited in all papers above; the rest general knowledge | ok |
+| Marram grass, sand fences, sandstone layers | general knowledge, no source opened | ok |
