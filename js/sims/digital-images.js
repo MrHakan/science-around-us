@@ -118,7 +118,7 @@ export default {
   },
 };
 
-const kilo = (b) => (b < 1000 ? `${fmt(b)} bytes` : b < 1e6 ? `${fmt(b / 1000, b < 1e4 ? 1 : 0)} thousand bytes` : `${fmt(b / 1e6, 1)} million bytes`);
+const kilo = (b) => (b < 1e4 ? `${fmt(Math.round(b))} bytes` : b < 1e6 ? `${fmt(b / 1000)} thousand bytes` : `${fmt(b / 1e6, 1)} million bytes`);
 
 // ---------- the relief ----------
 

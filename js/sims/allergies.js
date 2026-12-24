@@ -236,7 +236,7 @@ function lunch(s) {
       const using = shotAt > 0 && min - shotAt < 2; pen.position.set(using ? you.position.x + 0.2 : 1.55, using ? 2.05 : 1.61, using ? -0.75 : 0.5); pen.rotation.z = using ? 1.45 : 0;
       void t; void held;
       if ((clock -= dt) < 0) {
-        clock = 0.12; s.read('a', `${fmt(p.dose)} mg, about ${p.dose < 10 ? 'a crumb' : p.dose < 120 ? 'half a peanut or less' : `${fmt(p.dose / 250, 1)} of a peanut`}`); s.read('b', `${fmt(100 * clamp(p.dose / (p.dose + HALF), 0, 1))} in 100`); s.read('c', `${fmt(bp)} mmHg${bp < 90 ? ', too low' : ''}`);
+        clock = 0.12; s.read('a', !run ? `none yet; ${fmt(p.dose)} mg are in the biscuit` : `${fmt(p.dose)} mg, about ${p.dose < 10 ? 'a crumb' : p.dose < 120 ? 'half a peanut or less' : `${fmt(p.dose / 250, 1)} of a peanut`}`); s.read('b', !run ? 'none' : `${fmt(100 * clamp(p.dose / (p.dose + HALF), 0, 1))} in 100`); s.read('c', `${fmt(bp)} mmHg${bp < 90 ? ', too low' : ''}`);
         s.read('d', !run ? 'Nothing eaten yet' : p.dose < 2 ? 'Too little to matter' : shotAt > 0 && min > shotAt + 2 ? 'The adrenaline is working' : bp < 80 ? 'Shock: this needs the pen and an ambulance' : bp < 95 ? 'Blood pressure falling' : min < 3 ? 'The first itch in the mouth' : p.dose < 20 ? 'An itchy mouth and a rash' : 'Rash and swelling, so far no shock');
       }
     },

@@ -451,6 +451,7 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | Uranium-238 in "A crowd of atoms" turns into thorium-234 | textbook: thorium-234 has a half-life of 24 days, the chain ends as lead-206, as the page says | corrected in the readout; "One nucleus" keeps thorium-234 |
 | Method ends "up to 50,000" years | the lab says so only past 50,000 | corrected: now "past 50,000" |
 | Chest X-ray 14 µSv | [UK government](https://www.gov.uk/government/publications/ionising-radiation-dose-comparisons/ionising-radiation-dose-comparisons): 0.014 mSv, two average days | ok |
+| All steps of the three stories | read step by step in the lab, at four moments of each step | ok; the step with lost pieces now lasts until the picture is complete |
 
 ## internet
 
@@ -464,7 +465,7 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | Over 1.5 million km of cable, about 200 faults a year | [TeleGeography](https://www2.telegeography.com/submarine-cable-faqs-frequently-asked-questions); Clare et al. give 1.7 million km | ok |
 | Layers of a cable; amplifiers about every 70 km, fed through copper; first glass cable across the Atlantic 1988 | [Carter et al. 2009](https://www.iscpc.org/documents/?id=132) | ok |
 | 12 pairs of 25 Tbit/s = 300 Tbit/s (Dunant, in use since 2021) | [Papapavlou et al. 2022](https://doi.org/10.3390/telecom3020015); 60 million films calculated with 5 Mbit/s each | ok |
-| London–New York 6,600 km of cable, 66 ms there and back | calculated along eight points at sea plus 12 % slack (chosen); Papapavlou et al. give about 6,250 km for New York–Bude alone | model value, said on the page |
+| London–New York 6,600 km of cable, 66 ms there and back | calculated along eight points at sea plus 12 % slack (chosen); Papapavlou et al. give about 6,250 km for New York–Bude, and Bude lies about 330 km from London: together 6,580 km, so the slack fits | model value, said on the page |
 | Satellite at 35,786 km: 78,000 km one way, 520 ms there and back | calculated from the geometry, satellite above the equator half-way between the two places | ok |
 | Low satellites at 550 km | [Pan et al. 2023](https://arxiv.org/abs/2307.06863); the way of 6,440 km and 43 ms are calculated for a relay from satellite to satellite | ok; the page says that this is not yet the rule |
 | Under 150 ms one way hardly disturbs a talk, 400 ms is the limit | [ITU-T G.114](https://www.itu.int/rec/T-REC-G.114-200305-I/en) | ok; the lab's words "slight delay" from 150 ms there and back are our choice |
@@ -473,6 +474,8 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | A web without a centre survives losses, 1964 | [Baran 1964](https://www.rand.org/pubs/research_memoranda/RM3420.html) | ok |
 | Davies and the word packet, four computers in 1969, Cerf and Kahn 1974 | [Leiner et al.](https://www.internetsociety.org/internet/history-internet/brief-history-internet/) | ok |
 | A way across a continent passes ten to twenty routers; a good line loses far fewer than one in a hundred | general knowledge, no source opened | ok |
+| All steps of the three stories; 1,234 to 2,183 and back | read step by step in the lab, at four moments of each step; calculated again | ok; the lab now gives the first digit of large numbers (“about 6 with 15 zeros”) |
+| Eight small letters: a blink against several months on the same card | calculated: 138,675 a second on 16 cards make 8,667 for one, so 139 days | corrected: said “some thousand” and “weeks” |
 
 ## encryption
 
@@ -484,7 +487,7 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | The browser agrees on a fresh key by Diffie-Hellman, the site proves itself with a certificate; the length of the data stays visible | [RFC 8446](https://www.rfc-editor.org/rfc/rfc8446) | ok |
 | Mixing: powers of 2 divided by 2,579 | calculated; prime and start are chosen; colours are only a picture and follow the secret numbers | model value, said on the page |
 | Search prime after prime: 30 digits 29 seconds, 60 digits 459 million years | calculated with √n / ln √n primes and 10¹² tries a second (chosen) | model value, said on the page |
-| 240 digits split in 2020, 250 soon after | [Boudot et al. 2020](https://eprint.iacr.org/2020/697), abstract read | ok |
+| A record published in 2020 split 240 digits with about 1,000 years of work of one core; 250 digits took 2,700 | [Boudot et al. 2020](https://eprint.iacr.org/2020/697), full text in the copy on [arXiv](https://arxiv.org/abs/2006.06197), introduction and last page read | ok; the work is now named on the page |
 | 617 digits | calculated: a key of 2,048 binary digits | ok |
 | 160 thousand million guesses a second against an old rule | [measured with hashcat on one RTX 4090](https://gist.github.com/Chick3nman/32e662a5bb63bc4f51b847bb422222fd): MD5 164 GH/s | ok |
 | 140 thousand a second against a slow rule | [Hive Systems](https://www.hivesystems.com/blog/are-your-passwords-in-the-green): 138,675 a second on 16 cards, bcrypt cost 10 | ok |
@@ -496,6 +499,8 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | New standards against quantum computers in 2024 | [NIST](https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards) | ok |
 | Kerckhoffs 1883; Ellis and Cocks, made public in 1997 | [Kerckhoffs](https://www.petitcolas.net/kerckhoffs/index.html); [Ellis](https://cryptome.org/jya/ellisdoc.htm) | ok |
 | Caesar's shift, bank card, car key, messenger | general knowledge, no source opened | ok |
+| 10 spare numbers repair only 4 at the weakest level | table of the standard for size 2: some capacity is kept back against wrong readings | the page now says why it is not 5 |
+| All steps of the three stories; sums of the barcode | read step by step in the lab, at four moments of each step; calculated again | ok |
 
 ## error-codes
 
@@ -515,6 +520,7 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | Voyager 2 used Reed-Solomon codes at Uranus and Neptune; turbo codes, close to the limit, came in 1993 | [Rice 2024](https://doi.org/10.3390/e26080694) | ok |
 | Four hours to Neptune | calculated: 30 times 8.3 minutes | ok |
 | Bank accounts, books, discs, digital television | general knowledge, no source opened | ok |
+| All steps of the three stories | read step by step in the lab, at four moments of each step | ok; small files are now given in exact bytes, before a photo shrank from 2.6 to “2.6 thousand” |
 
 ## digital-images
 
@@ -529,7 +535,10 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | Drawing 94, photo 2,572, chance 4,625 of 2,592 bytes | calculated: runs in rows, one Huffman code for colours, one for lengths, and the list of colours | model value, said on the page |
 | There is a floor for packing without loss | [Shannon 1948](https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf) | ok |
 | First scanned picture 1957, 176 points a side, a three-month-old | [NIST 2007](https://www.nist.gov/news-events/news/2007/05/fiftieth-anniversary-first-digital-image-marked) | ok |
-| Huffman 1952; sensor filters; HEIC, WebP and AVIF need about half; PNG halves a photo; television of eight million points | general knowledge, no source opened | ok |
+| Newer formats need a quarter to a half less room | [Google](https://developers.google.com/speed/webp): WebP 25 to 34 % less than JPEG; about half for HEIC and AVIF is general knowledge | corrected: said “about half the room” for all |
+| Huffman 1952; sensor filters; PNG halves a photo; television of eight million points | general knowledge, no source opened | ok |
+| 54 tonnes fill two large lorries | a large lorry carries some 25 tonnes | corrected: said one |
+| All steps of the three stories | read step by step in the lab, at four moments of each step | ok |
 
 ## growth
 
@@ -550,13 +559,15 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | Mundurucu people space numbers as on a scale in tens; disputed | [Dehaene et al. 2008](https://pmc.ncbi.nlm.nih.gov/articles/PMC2610411/), abstract and part of the text read; a [comment](https://doi.org/10.1126/science.1164773) (abstract read) offers another reason | ok, said in the story |
 | Weights from bee to airliner | general knowledge, typical values | ok |
 | Napier 1614, slide rule; paper, rumour and piano | general knowledge and calculation, no source opened | ok |
+| Dijkstra 1959 has three pages | pages 269 to 271 | corrected: said a page and a half |
+| All steps of the three stories; eight cards: 16 against 15 comparisons | read step by step in the lab, at four moments of each step; tried in the lab | ok |
 
 ## algorithms
 
 | Claim | Basis | Result |
 |---|---|---|
 | Spread from the start, settle the nearest crossing, note where it was reached from | [Dijkstra 1959](https://ir.cwi.nl/pub/9256), read in full (three pages); [Sedgewick & Wayne 4.4](https://algs4.cs.princeton.edu/44sp/) | ok |
-| Prepared maps answer in milliseconds or less for a continent | [Bast et al. 2015](https://arxiv.org/abs/1504.05140), abstract read | ok |
+| Prepared maps answer in milliseconds or less for a continent | [Bast et al. 2015](https://arxiv.org/abs/1504.05140), the comparison in the section on experiments read: all approaches “in milliseconds or less” | ok |
 | Town: 83 of 96 crossings, 17.7 minutes; with a jam 20.2; aimed 72 | calculated by the lab on a made-up map | model value, said on the page |
 | 13,953 ways to the station with at most four streets more than the fewest | counted by the lab, no crossing twice | model value |
 | One by one about n²/4 comparisons, backwards n²/2, best case n − 1 | [Sedgewick & Wayne 2.1](https://algs4.cs.princeton.edu/21elementary/); average of 300 random decks of 32 cards in the lab: 265 | ok |

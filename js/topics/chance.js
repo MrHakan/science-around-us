@@ -53,7 +53,7 @@ export default {
       title: 'What the lab leaves out', deeper: true,
       body: [
         '<p>The board uses an evenly balanced left-or-right choice at every peg and no bouncing: a real quincunx has slightly unfair pegs and balls that jostle. The bins hold at most a few hundred balls on screen, although the count goes on.</p>',
-        '<p>The birthdays are drawn evenly from 365 days. In reality births are not spread evenly over the year, there are leap days, and twins sit in the same class. All of these make a match a little more likely, not less.</p>',
+        '<p>The birthdays are drawn evenly from 365 days. In reality births are not spread evenly over the year, and twins sit in the same class. Both make a match a little more likely. Leap days change the chance by almost nothing.</p>',
         '<p>The test scene rounds to whole people, so the numbers jump a little as you drag the sliders. A real test is not one number either: it can be made to find more of the ill at the cost of more wrong alarms. And a screening programme is judged on much more than this one figure.</p>',
       ].join(''),
     },

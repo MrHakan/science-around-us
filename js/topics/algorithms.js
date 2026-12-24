@@ -19,7 +19,7 @@ export default {
     {
       title: 'The fastest way',
       body: [
-        '<p>In 1959 Edsger Dijkstra published a page and a half on how to find the shortest way through a net. Imagine water that spreads through the streets from the start, at the speed at which one could drive. Wherever it arrives first is settled: no quicker way to that crossing can turn up later. When the water reaches the goal, you are done.</p>',
+        '<p>In 1959 Edsger Dijkstra published three pages on how to find the shortest way through a net. Imagine water that spreads through the streets from the start, at the speed at which one could drive. Wherever it arrives first is settled: no quicker way to that crossing can turn up later. When the water reaches the goal, you are done.</p>',
         '<p>The recipe looks at each crossing only once. So the work grows with the size of the map and not with the number of ways, which is beyond all counting.</p>',
         '<p>If you also know roughly how far each crossing is from the goal, the water can be pulled in the right direction. This works without mistakes as long as the guess is never too high. Real route planners go further. They prepare the map beforehand and mark the important long roads. After that a way across a whole continent takes them about a thousandth of a second.</p>',
       ].join(''),

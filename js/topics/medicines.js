@@ -28,7 +28,7 @@ export default {
     {
       title: 'How a painkiller finds the pain',
       body: [
-        '<p>It does not look for it. The drug is everywhere, but it blocks an <span class="term" data-def="A protein that speeds up one chemical step in the body. A drug that plugs it stops that step.">enzyme</span>, called cyclooxygenase that is only busy where tissue is hurt.</p>',
+        '<p>It does not look for it. The drug is everywhere, but it blocks an <span class="term" data-def="A protein that speeds up one chemical step in the body. A drug that plugs it stops that step.">enzyme</span>, called cyclooxygenase, that is only busy where tissue is hurt.</p>',
         '<p>Damaged cells switch this enzyme on. It makes small messengers that turn up the sensitivity of nerve endings. Ibuprofen and aspirin sit in its tunnel, so fewer messengers are made, and the sore place quietens down. In a healthy knee that enzyme is hardly working, so nothing much changes there.</p>',
         '<p>The same enzyme family also keeps the lining of the stomach safe. Blocking it for weeks can damage that lining. No drug works only where you want it.</p>',
       ].join(''),
@@ -45,14 +45,14 @@ export default {
       title: 'The maths', deeper: true,
       body: [
         '<p>The lab uses the simplest model that works: the drug leaves the gut at a rate proportional to what is left there, spreads at once through a volume <i>V</i>, and leaves the blood at a rate <i>k</i><sub>e</sub> = ln 2 / <i>t</i><sub>½</sub>. In symbols, d<i>A</i>/d<i>t</i> = −<i>k</i><sub>a</sub><i>A</i> and <i>V</i> d<i>C</i>/d<i>t</i> = <i>k</i><sub>a</sub><i>A</i> − <i>k</i><sub>e</sub><i>VC</i>.</p>',
-        '<p>With doses every <i>τ</i> hours the level piles up by the factor 1/(1 − ½<sup><i>τ</i>/<i>t</i>½</sup>). For eight hours and a half-life of two, that is 1.07: almost nothing. For eight hours and a half-life of ten, it is 2.6.</p>',
+        '<p>With doses every <i>τ</i> hours the level piles up by the factor 1/(1 − ½<sup><i>τ</i>/<i>t</i>½</sup>). For eight hours and a half-life of two, that is 1.07: almost nothing. For eight hours and a half-life of ten, it is 2.35.</p>',
         '<p>The lab takes <i>V</i> = 10 litres and a helpful band of 10 to 50 milligrams per litre, which fit ibuprofen.</p>',
       ].join(''),
     },
     {
       title: 'How we found out', deeper: true,
       body: [
-        '<p>In 1937 a company sold a sulfa drug dissolved in sweet-tasting antifreeze. More than a hundred people died, most of them children. The next year the United States gave its medicines agency the power to demand proof of safety before a sale. Europe followed after the thalidomide disaster of 1961.</p>',
+        '<p>In 1937 a company sold a sulfa drug dissolved in sweet-tasting antifreeze. More than a hundred people died, many of them children. The next year the United States gave its medicines agency the power to demand proof of safety before a sale. Europe followed after the thalidomide disaster of 1961.</p>',
         '<p>Measuring what a drug does in the body became its own field, pharmacokinetics, in the 1950s and 1960s, when blood samples could be analysed in small amounts. Today a new medicine is measured in this way long before it is tested for effect.</p>',
       ].join(''),
     },

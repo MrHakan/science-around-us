@@ -348,6 +348,8 @@ Written in December 2026. The three scenes are models: the values named “chose
 | Julius: gene library, chilli, one gene, heat sensor; late 1990s | [Nobel press release 2021](https://www.nobelprize.org/prizes/medicine/2021/press-release/) | ok |
 | Itch: signals of scratching or cooling hold it back in the spinal cord | [Kardon et al. 2014](https://doi.org/10.1016/j.neuron.2014.02.046) | ok |
 | Vibration during a dentist’s injection | [Hegde et al. 2019](https://doi.org/10.17245/jdapm.2019.19.3.143) and others; trials in children | ok |
+| All steps of the three stories | read step by step in the lab, at four moments of each step | ok |
+| Middle bowl at 28 and at 36 °C | tried in the lab: at 28 only the hand from the warm water feels a change, at 36 only the other | corrected: the page said that “both hands agree more often” |
 
 ## Allergies (`allergies`)
 
@@ -369,7 +371,11 @@ Written in December 2026. The three scenes are models; the values marked “chos
 | Eczema with peanut dust in the house raises the risk; early eating lowers it | [Brough et al. 2015](https://doi.org/10.1016/j.jaci.2014.10.007); [Chan et al. 2024](https://doi.org/10.1186/s13223-024-00924-5) | ok |
 | A positive test alone is not an allergy | [Small et al. 2018](https://doi.org/10.1186/s13223-018-0280-7) | ok |
 | Fewer allergies among farm children; the rise cannot be genes alone | textbook | said as open, with no number |
-| Richet and Portier 1902, Nobel Prize 1913; IgE found in 1966 | textbook and encyclopaedia; no paper opened | ok |
+| Richet and Portier 1902, Nobel Prize 1913 | [Richet's Nobel lecture](https://www.nobelprize.org/prizes/medicine/1913/richet/lecture/): the dogs got the poison of sea anemones; the Physalia came first, on the voyage | corrected: said a jellyfish |
+| IgE found in 1966 | textbook and encyclopaedia; no paper opened | ok |
+| 150 grains per cubic metre: one breathed in a minute, one caught every hundred seconds | calculated: 7 litres a minute, 60 % stick | corrected: the page gave one grain a minute as caught |
+| The step on why some people get the allergy | read step by step in the lab, at four moments of each step | corrected: the person fell into shock while the text spoke of babies; now nothing has been eaten yet, and the readings say so |
+| Mast cells empty their bags, they do not burst | Nur Husna et al. 2022 | corrected: said “burst open” |
 
 ## What a pill does in you (`medicines`)
 
@@ -387,4 +393,6 @@ Written in December 2026. The lab is a one-compartment model of a painkiller of 
 | Nine messengers a second in the sore knee, 1.1 in the healthy one, 85 % blocked | our numbers, to show the difference | model value, said on the page |
 | Crushing a slow tablet gives the whole load at once; which tablets may be crushed is written down | [Sus et al. 2024](https://doi.org/10.1111/cts.13752); [Al-Hashimi et al. 2018](https://doi.org/10.3390/pharmaceutics10040176) | ok; the 800 mg tablet and its peak are the lab's |
 | Grapefruit juice raises the level of some drugs; caffeine half-life about 5 h | textbook | ok |
-| Elixir sulfanilamide 1937, more than a hundred dead, law in 1938; thalidomide 1961 | encyclopaedia and agency histories; no paper opened | ok |
+| Elixir sulfanilamide 1937, more than a hundred dead, law in 1938 | [FDA](https://www.fda.gov/about-fda/histories-product-regulation/sulfanilamide-disaster): “many of them children” | corrected: said “most of them children” |
+| Thalidomide 1961 | encyclopaedia; no paper opened | ok |
+| Piling up with ten hours of half-life and a tablet every eight | calculated: 1/(1 − 2^−0.8) = 2.35 | corrected: said 2.6; the story now says that the level leaves the helpful band |

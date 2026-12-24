@@ -209,7 +209,7 @@ const RATE = { login: 1, slow: 1.4e5, fast: 1.6e11 }; // tries a second: by hand
 const LISTED = 1e10; // passwords on the lists of common and stolen ones (order of magnitude, chosen)
 const WORDS = ['apple', 'river', 'stone', 'cloud', 'tiger', 'lamp', 'violin', 'onion', 'ladder', 'moss', 'kettle', 'harbor', 'pencil', 'comet', 'basil', 'glove', 'walnut', 'signal'];
 const time = (sec) => sec < 1 ? 'less than a second' : sec < 90 ? `${fmt(sec)} seconds` : sec < 5400 ? `${fmt(sec / 60)} minutes` : sec < 1.7e5 ? `${fmt(sec / 3600)} hours` : sec < 6.3e7 ? `${fmt(sec / 86400)} days` : sec < 3.156e11 ? `${fmt(sec / 3.156e7)} years` : sec < 3.156e13 ? `${fmt(Math.round(sec / 3.156e10))} thousand years` : sec < 3.156e16 ? `${fmt(Math.round(sec / 3.156e13))} million years` : 'more than a thousand million years';
-const big = (n) => n < 1e6 ? fmt(n) : n < 1e9 ? `${fmt(n / 1e6, 1)} million` : `1 with ${Math.floor(Math.log10(n))} zeros`;
+const big = (n) => n < 1e6 ? fmt(n) : n < 1e9 ? `${fmt(n / 1e6, 1)} million` : ((z) => `about ${Math.round(n / 10 ** z)} with ${z} zeros`)(Math.floor(Math.log10(n) + 0.0223));
 /** Seconds until half of all possible passwords have been tried. */
 const half = (p) => (p.known ? LISTED : SIGNS[p.kind] ** p.len) / 2 / RATE[p.who];
 function guess(s) {

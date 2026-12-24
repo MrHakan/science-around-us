@@ -388,6 +388,10 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | Free kick without spin: the wall or a miss | calculated with the lab at 26 m/s: wall up to 5°, goal at 6 to 8°, wide from 9° | corrected: the narrow gap is now named |
 | Free kick with 8 turns a second bends by four metres | calculated: side force 7.6 m/s², lift number 0.21 | model value |
 | Cayley 1799, Lilienthal's 2,000 glides, Wrights' 200 wings, Magnus 1852 | textbook | ok |
+| One ball, pure luck | read step by step in the lab, at four moments of each step | corrected: 132 balls fell in this step; now 11 |
+| Half of the classes of 23 | read step by step in the lab, at four moments of each step | corrected: no match was in sight where the text showed one, and the count mixed classes of different sizes |
+| Leap days | calculated: they make a match less likely, by almost nothing | corrected: said more likely |
+| The lab starts with an illness of one in a thousand | the question to predict asks for it | corrected: it was one in 910 |
 
 ## chance
 

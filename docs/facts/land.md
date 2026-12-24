@@ -240,6 +240,10 @@ What the numbers on these pages rest on, checked in December 2026. Trivial numbe
 | Deepest hole 12 km; 1889, 1906, 1926, 1936, 1935, 1979, 2021 | textbook; the papers cited | ok |
 | Magnitude 7: two months of electricity for a million people | calculated: 550 GWh, 8.2 kWh a day each | ok |
 | 10 × 10 km and 50 × 20 km, 1.3 m of slip | calculated from the moment | averages, said on the page |
+| With your back to the wind the low lies to the left and a little in front | calculated: the wind crosses the lines inwards by about 30°, so the low stands about 60° from straight ahead | corrected: said “a little behind” |
+| Words for the wind | scale of Beaufort | corrected: 57 km/h was “a brisk wind”, 26 km/h “a light breeze” |
+| A forecast takes steps of some minutes | general knowledge | corrected: said an hour |
+| All steps of the three stories | read step by step in the lab, at four moments of each step | ok; a parcel that sways back is now called so, before it had a minus sign |
 
 ## weather-maps
 

@@ -32,11 +32,11 @@ export default {
     rows: { label: 'Rows of pegs', min: 4, max: 14, step: 1, value: 10, digits: 0, when: (p) => p.mode === 'board' },
     rate: { label: 'Balls a second', min: 1, max: 40, step: 1, value: 12, digits: 0, when: (p) => p.mode === 'board' },
     size: { label: 'People in the class', min: 2, max: 50, step: 1, value: 23, digits: 0, when: (p) => p.mode === 'class' },
-    prev: { label: 'How common the illness is', min: 1, max: 1000, step: 1, value: 100, format: (v) => `1 in ${fmt(Math.round(1010 - v))}`, when: (p) => p.mode === 'test' },
+    prev: { label: 'How common the illness is', min: 1, max: 1000, step: 1, value: 10, format: (v) => `1 in ${fmt(Math.round(1010 - v))}`, when: (p) => p.mode === 'test' },
     sens: { label: 'The test finds the ill', min: 80, max: 100, step: 1, value: 99, unit: '%', digits: 0, when: (p) => p.mode === 'test' },
     spec: { label: 'The test clears the healthy', min: 80, max: 100, step: 0.5, value: 95, unit: '%', digits: 1, when: (p) => p.mode === 'test' },
   },
-  actions: { drop: { label: 'Drop a handful', primary: true }, newClass: 'A new class', again: 'Start again' },
+  actions: { drop: { label: 'Drop a handful', primary: true }, newClass: 'A new class', match: 'New classes until two match', again: 'Start again' },
   readouts: {
     a: { board: 'Balls fallen', class: 'People in the class', test: 'People tested' },
     b: { board: 'In the middle bin', class: 'Pairs to compare', test: 'Ill among them' },
@@ -57,11 +57,12 @@ export default {
   build(s) {
     const { p } = s, scenes = { board: galton(s), class: room(s), test: screen(s) };
     return {
-      on: { mode(v) { for (const [k, m] of Object.entries(scenes)) m.root.visible = k === v; }, rows() { scenes.board.start(); }, size() { scenes.class.deal(); } },
+      on: { mode(v) { for (const [k, m] of Object.entries(scenes)) m.root.visible = k === v; }, rows() { scenes.board.start(); }, size() { scenes.class.start(); } },
       act: {
         drop() { if (p.mode !== 'board') s.set('mode', 'board'); scenes.board.handful(); },
         newClass() { if (p.mode !== 'class') s.set('mode', 'class'); scenes.class.deal(); },
-        again() { for (const [k, v] of Object.entries({ rows: 10, rate: 12, size: 23, prev: 100, sens: 99, spec: 95 })) s.set(k, v); for (const m of Object.values(scenes)) m.start(); },
+        match() { if (p.mode !== 'class') s.set('mode', 'class'); for (let i = 0; i < 60 && !scenes.class.deal(); i++); },
+        again() { for (const m of Object.values(scenes)) m.start(); },
       },
       update(dt, t) { scenes[p.mode].update(dt, t); },
       chart(ctx, w, h, c) { scenes[p.mode].chart(ctx, w, h, c); },
@@ -105,7 +106,7 @@ function galton(s) {
       let j = Math.min(MAXB - live.length, heap.mesh.count); for (const b of live) heap.at(j++, b.x, b.y, 0.12, 1); heap.show(Math.max(heap.mesh.count, j)).done();
       void front; void back; void funnel; void t;
       if ((clock -= dt) < 0) { clock = 0.15; const mid = bins[Math.round((NB - 1) / 2)].n, three = bins.slice(6, 9).reduce((q, b) => q + b.n, 0), ideal = [-1, 0, 1].reduce((q, d) => q + choose(p.rows, Math.round(p.rows / 2) + d) / 2 ** p.rows, 0);
-        s.read('a', `${fmt(count)}`); s.read('b', `${fmt(mid)}`); s.read('c', count ? `${fmt((100 * three) / count)} in 100, ideal ${fmt(100 * ideal)}` : '—'); s.read('d', count < 30 ? 'still ragged' : count < 150 ? 'a heap is forming' : 'the same bell as the ideal curve'); }
+        s.read('a', `${fmt(count)}`); s.read('b', `${fmt(mid)}`); s.read('c', count ? `${fmt((100 * three) / count)} in 100, ideal ${fmt(100 * ideal)}` : `no ball yet, ideal ${fmt(100 * ideal)} in 100`); s.read('d', count < 30 ? 'still ragged' : count < 300 ? 'a heap is forming' : 'the same bell as the ideal curve'); }
     },
     chart(ctx, w, h, c) {
       const total = bins.reduce((q, b) => q + b.n, 0) || 1, X = 54, W = w - X - 18, H = h - 36, bw = (W / NB) * 0.72;
@@ -134,7 +135,7 @@ function room(s) {
     for (let i = 0; i < MAX; i++) { const q = people[i]; q.day = rand.int(0, YEAR - 1); q.match = false; }
     for (let i = 0; i < p.size; i++) { const q = people[i]; if (seen.has(q.day) && !hit) hit = [seen.get(q.day), q]; else if (!seen.has(q.day)) seen.set(q.day, q); }
     if (hit) { hit[0].match = hit[1].match = true; }
-    tally.push(hit ? 1 : 0); if (tally.length > 400) tally.shift(); lit = 1;
+    tally.push(hit ? 1 : 0); if (tally.length > 400) tally.shift(); lit = 1; return !!hit;
   };
   deal();
   return {
@@ -147,7 +148,7 @@ function room(s) {
       const m = people.filter((q) => q.match && people.indexOf(q) < p.size);
       link.show(m.length === 2); if (m.length === 2) link.set([[m[0].x, 1.3, m[0].z], [m[1].x, 1.3, m[1].z]]);
       if ((clock -= dt) < 0) { clock = 0.15; const pairs = (p.size * (p.size - 1)) / 2, hits = tally.reduce((q, v) => q + v, 0);
-        s.read('a', `${fmt(p.size)}`); s.read('b', `${fmt(pairs)}`); s.read('c', m.length === 2 ? `yes: ${fmt(m[0].day + 1)}th day of the year` : 'not in this class'); s.read('d', `${fmt(100 * shared(p.size))} in 100 classes; here ${fmt(hits)} of ${fmt(tally.length)}`); }
+        s.read('a', `${fmt(p.size)}`); s.read('b', `${fmt(pairs)}`); s.read('c', m.length === 2 ? `yes: day ${m[0].day + 1} of the year` : 'not in this class'); s.read('d', `${fmt(100 * shared(p.size))} in 100 classes; here ${fmt(hits)} of ${fmt(tally.length)}`); }
     },
     chart(ctx, w, h, c) {
       const data = Array.from({ length: 49 }, (_, i) => [i + 2, 100 * shared(i + 2)]), { mx, my } = plot(ctx, { x: 58, y: 10, w: w - 74, h: h - 34, c, grid: 2, xmin: 2, xmax: 50, ymin: 0, ymax: 100, series: [{ data, color: c.accent, width: 2.8 }] });

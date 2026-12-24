@@ -82,8 +82,8 @@ export default {
     'Press “Bump the knee”, then pull “Rubbing” up to “firmly”. Fewer lines appear in the row “to the brain”, although the pain fibres are as busy as before.',
     'Switch off “Gate cell at work”. The hand goes on rubbing, but it no longer helps.',
     'Choose “Three bowls”, wait until the lines in the chart are nearly flat, and then choose “Both in the middle”.',
-    'Set “Water in the middle bowl” to 28 °C, then to 36 °C. Now both hands agree more often.',
-    'Choose “Sunburn” and raise “Water of the shower” step by step. Burnt skin starts to hurt at about 40 degrees, healthy skin at 44.',
+    'Set “Water in the middle bowl” to 28 °C, then to 36 °C. At 28 only the hand from the warm water feels a change, at 36 only the other one.',
+    'Choose “Sunburn” and raise “Water of the shower” step by step. Burnt skin starts to hurt between 40 and 41 degrees, healthy skin at 44.',
   ],
   predict: {
     question: 'One hand was in cold water, the other in warm water. Now both go into the same lukewarm bowl. What do they feel?',

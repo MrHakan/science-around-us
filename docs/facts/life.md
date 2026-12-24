@@ -299,6 +299,7 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | Beef: a few percent of the energy in the feed | [Shepon 2016](https://doi.org/10.1088/1748-9326/11/10/105002): 3 % | corrected: was "about 10 percent … the rest is burned"; dung is now named, also in the short points; source added |
 | An oak feeds thousands of caterpillars, one brood needs thousands | [Audubon](https://www.audubon.org/magazine/new-research-further-proves-native-plants-offer-more-bugs-birds): 6,000 to 9,000 for a brood of chickadees; the number per oak is an order of magnitude, no count found | corrected: was "dozens of songbirds" on one tree |
 | 1911, 1925 to 1926, 1942, 1995 | textbook | ok |
+| A robin in red light hops in all directions | read step by step in the lab, at four moments of each step | corrected: after 17 hops the lab said “mostly to the north”; it now asks for more than chance would give (test of Rayleigh) |
 
 ## animal-senses
 

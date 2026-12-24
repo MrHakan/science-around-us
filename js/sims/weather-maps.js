@@ -9,6 +9,8 @@ const own = (s) => { const root = s.add(s.group()); return { root, on: (f) => ()
 const OMEGA = 7.292e-5, RHO = 1.2, STEP = 400; // turn of the Earth per second, density of air at the ground, 4 hectopascal between isobars, in pascal
 // The drag is chosen so that the wind crosses the isobars by the measured angle: about 30° over land, about 10° over water, more in hills.
 const TILT = { sea: 10, land: 30, hills: 45 };
+const feels = (v) => (v < 12 ? 'a light breeze' : v < 29 ? 'a moderate breeze' : v < 39 ? 'a fresh breeze' : v < 62 ? 'a strong wind' : v < 89 ? 'a gale' : v < 118 ? 'a storm' : 'a hurricane'); // km/h, after Beaufort
+const slant = (a) => (Math.abs(a) < 1 ? 'along the lines' : `${fmt(Math.abs(a))}° across the lines${a < 0 ? ', back outwards' : ''}`);
 const fOf = (lat) => 2 * OMEGA * Math.sin(Math.abs(lat) * DEG);
 const push = (gap) => STEP / (RHO * gap * 1000); // the push of the pressure, m/s² , for isobars `gap` kilometres apart
 /** Steady wind near the ground: speed and the angle by which it crosses the isobars, for a straight or a curved flow. */
@@ -137,7 +139,7 @@ function chartTable(s) {
       for (const [i, q] of trails.entries()) { const [vx, vz] = flow(q.x, q.z); const k = dt * 0.35; q.x += vx * k * 0.06; q.z += vz * k * 0.06; if (Math.hypot(q.x - LOW[0], q.z - LOW[1]) < 0.25 || Math.abs(q.x) > MW / 2 || Math.abs(q.z) > MD / 2) { q.x = LOW[0] + (i ? -2.6 : 2.4); q.z = LOW[1] + (i ? 1.4 : -1.6); q.pts = []; }
         q.pts.push([q.x, 1.58, q.z]); if (q.pts.length > 70) q.pts.shift(); q.r.set(q.pts.length > 1 ? q.pts : [[q.x, 1.58, q.z], [q.x, 1.58, q.z]]); balls[i].position.set(q.x, 1.62, q.z); }
       air.position.set(LOW[0], 2.3 + 0.08 * Math.sin(t * 0.6), LOW[1]); sunny.position.set(HIGH[0], 2.5 + 0.06 * Math.sin(t * 0.8), HIGH[1]);
-      if ((clock -= dt) < 0) { clock = 0.15; s.read('a', `${fmt(w.P * 1000, 2)} thousandths of a m/s²`); s.read('b', `${fmt(w.geo * 3.6)} km/h`); s.read('c', `${fmt(w.V * 3.6)} km/h, like ${Math.round(w.V * 3.6 / 10) * 10 >= 65 ? 'a gale' : w.V > 8 ? 'a brisk wind' : 'a light breeze'}`); s.read('d', `${fmt(w.angle)}°, inwards`); }
+      if ((clock -= dt) < 0) { clock = 0.15; s.read('a', `${fmt(w.P * 1000, 2)} thousandths of a m/s²`); s.read('b', `${fmt(w.geo * 3.6)} km/h`); s.read('c', `${fmt(w.V * 3.6)} km/h, like ${feels(w.V * 3.6)}`); s.read('d', `${fmt(w.angle)}°, inwards`); }
     },
     chart(ctx, w, h, c) { speedChart(ctx, w, h, c, p); },
   };
@@ -191,7 +193,7 @@ function parcel(s) {
       A.fric.set(from, [from[0] - k * v[0] * S, from[1], from[2] - k * v[1] * S]); A.fric.visible = Math.hypot(v[0], v[1]) > 1;
       const sp = Math.hypot(v[0], v[1]), vs = 0.9 / Math.max(6, w.V); A.wind.set([at[0], Y + 0.1, at[1]], [at[0] + v[0] * vs, Y + 0.1, at[1] + v[1] * vs]); A.wind.visible = sp > 1;
       void tags; void rand; void t;
-      if ((clock -= dt) < 0) { clock = 0.15; s.read('a', `${fmt(w.P * 1000, 2)} thousandths of a m/s², towards the low`); s.read('b', p.spin ? `${fmt(w.f * sp * 1000, 2)} thousandths, to the ${p.lat < 0 ? 'left' : 'right'} of its path` : 'switched off'); s.read('c', `${fmt(k * sp * 1000, 2)} thousandths, straight backwards`); s.read('d', !p.spin ? 'going straight into the low' : `${fmt(sp * 3.6)} km/h, ${fmt(Math.atan2(-v[1], Math.abs(v[0])) / DEG)}° across the lines`); }
+      if ((clock -= dt) < 0) { clock = 0.15; s.read('a', `${fmt(w.P * 1000, 2)} thousandths of a m/s², towards the low`); s.read('b', p.spin ? `${fmt(w.f * sp * 1000, 2)} thousandths, to the ${p.lat < 0 ? 'left' : 'right'} of its path` : 'switched off'); s.read('c', `${fmt(k * sp * 1000, 2)} thousandths, straight backwards`); s.read('d', !p.spin ? 'going straight into the low' : `${fmt(sp * 3.6)} km/h, ${slant(Math.atan2(-v[1], Math.abs(v[0])) / DEG)}`); }
     },
     chart(ctx, w, h, c) { speedChart(ctx, w, h, c, p); },
   };
