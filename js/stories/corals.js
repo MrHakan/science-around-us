@@ -1,0 +1,60 @@
+export default [
+  {
+    slug: 'how-can-tiny-animals-build-a-reef-seen-from-space',
+    q: 'How can tiny animals build a reef that can be seen from space?',
+    path: ['corals', 'ocean', 'photosynthesis'],
+    answer: 'By being many and having time. A coral animal is only millimetres wide, but it lays down lime under itself all its life. Its offspring sit next to it and build on top. The energy comes mostly from algae in its skin. After thousands of years the lime has become a reef kilometres long.',
+    steps: [
+      { title: 'An animal in a cup', text: 'A coral looks like a plant or a stone, but it is an animal, a relative of the jellyfish. This one is cut open and drawn hugely enlarged: it is about three millimetres wide. It has a mouth, a stomach and tentacles that sting. Below it sits its cup of lime.', view: 'polyp', set: { mode: 'build', kind: 'dome', years: 60, depth: 5 }, hold: 15, memos: [{ at: 'mouth', title: 'Mouth and exit', text: 'There is only this one opening.' }] },
+      { title: 'Lodgers with a kitchen', text: 'The brown specks in its skin are algae, each a single cell. They catch light and make sugar, and up to 90 percent of what they make goes to the coral. With so much energy it can lay down lime quickly. In return the algae get shelter and fertiliser.', view: 'polyp', hold: 15, memos: [{ at: 'algae', title: 'Living solar cells', text: 'They also give the coral its brown colour.' }] },
+      { title: 'A hundred years', text: 'We let a colony grow. The animals divide and stay together, and each builds upwards. A dome like this gains about a centimetre a year, branching kinds up to ten. In a cut dome you can see bands, as in a tree.', view: 'colony', act: 'age', hold: 16, memos: [{ at: 'top', title: 'Only the skin lives', text: 'Inside there is nothing but old lime.' }] },
+      { title: 'It needs light', text: 'Now the same colony stands 45 metres deep. There is little light left there, the algae make less sugar, and the coral grows slowly. That is why reefs grow in clear, shallow, warm water. Some corals live in the dark deep sea, but without algae.', view: 'colony', set: { depth: 45, years: 100 }, ease: 5, hold: 15, memos: [{ at: 'top', title: 'After 100 years', text: 'Not even half as high as in shallow water.' }] },
+      { title: 'From colony to reef', text: 'Millions of colonies grow, die and break. Sand and red algae cement the pieces, and new corals settle on top. In up to 10,000 years a reef comes about. Off Australia some 3,000 of them form the Great Barrier Reef, 2,300 kilometres long. Satellites see it as a bright band in the sea.', view: 'build', set: { depth: 5, years: 100 }, ease: 4, hold: 17, memos: [{ at: 'tentacle', title: 'All from this', text: 'Three millimetres wide, but billions of them.' }] },
+    ],
+    sources: [
+      { title: 'Corals tutorial: Zooxanthellae, and How do coral reefs form?', by: 'NOAA National Ocean Service', url: 'https://oceanservice.noaa.gov/education/tutorial_corals/coral04_reefs.html' },
+      { title: 'Facts about the Great Barrier Reef', by: 'Great Barrier Reef Marine Park Authority', url: 'https://www.gbrmpa.gov.au/learn/fascinating-facts-about-great-barrier-reef' },
+      { title: 'Earth from Space: the Great Barrier Reef', by: 'European Space Agency', url: 'https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/earth-from-space-the-great-barrier-reef' },
+    ],
+  },
+  {
+    slug: 'why-do-corals-turn-white',
+    q: 'Why do corals turn white?',
+    path: ['corals', 'photosynthesis', 'greenhouse'],
+    answer: 'Because they lose the algae that live in their skin. When the water is too warm for weeks, the partnership breaks down and the coral pushes the algae out. Its skin is clear, so the white skeleton shows through. It is still alive then, but it is starving. If it cools down soon, the algae can come back.',
+    steps: [
+      { title: 'A healthy patch', text: 'These coral animals are full of brown algae. The colour of most corals comes from them. The sea is as warm as in a usual summer. Corals feel well there, but they live close to the greatest heat they can bear.', view: 'skin', set: { mode: 'heat', warm: 0, lasts: 5 }, act: 'summer', hold: 13, memos: [{ at: 'skin', title: 'Brown means fed', text: 'The dark specks are the algae.' }] },
+      { title: 'Two degrees too warm', text: 'Now a hot spell of five weeks begins, two degrees above the usual summer. The algae’s light machine gets out of step and makes harmful substances. The coral pushes the algae out. In the model we count heat as researchers do: degrees above the limit times weeks.', view: 'heat', set: { warm: 2, lasts: 5 }, act: 'summer', speed: 0.6, hold: 15, memos: [{ at: 'patch', title: 'Leaving', text: 'The brown specks drift away.' }] },
+      { title: 'White, but alive', text: 'We watch the same weeks again from close up. In the end hardly any algae are left. We look through the clear skin at the white lime. The animals still catch food with their tentacles, but most of their sugar is missing. They live on their reserves and stop growing.', view: 'skin', act: 'summer', speed: 0.4, hold: 16, memos: [{ at: 'skin', title: 'Bleached', text: 'Clear skin over a white skeleton.' }] },
+      { title: 'Just in time', text: 'The heat is over after five weeks. A few algae have stayed, and they multiply. After some months the patch is brown again. Real corals often need longer, and they are weak and have hardly any offspring for a while.', view: 'heat', act: 'summer', speed: 1.3, hold: 16, memos: [{ at: 'patch', title: 'Coming back', text: 'Colour means sugar again.' }] },
+      { title: 'Too long', text: 'Now the same heat lasts for ten weeks. The reserves run out before the algae return, and the animals starve. Seaweed soon grows over the bare lime. From 2023 to 2025 there was heat of bleaching strength on 84 percent of the world’s reef area, more than ever measured.', view: 'heat', set: { lasts: 10 }, act: 'summer', speed: 1.3, hold: 17, memos: [{ at: 'patch', title: 'Starved', text: 'A dead reef can regrow, but it takes many years.' }] },
+    ],
+    sources: [
+      { title: 'World’s Fourth Mass Coral Bleaching Event Likely Ended in 2025', by: 'NOAA', year: 2026, url: 'https://www.nesdis.noaa.gov/news/worlds-fourth-mass-coral-bleaching-event-likely-ended-2025' },
+      { title: 'What is coral bleaching?', by: 'NOAA National Ocean Service', url: 'https://oceanservice.noaa.gov/facts/coral_bleach.html' },
+      { title: 'Cellular mechanisms of Cnidarian bleaching: stress causes the collapse of symbiosis', by: 'V. M. Weis', year: 2008, url: 'https://doi.org/10.1242/jeb.009597' },
+      { title: 'Degree Heating Week product', by: 'NOAA Coral Reef Watch', url: 'https://coralreefwatch.noaa.gov/product/5km/tutorial/crw10a_dhw_product.php' },
+      { title: 'Severe and widespread coral reef damage during the 2014-2017 Global Coral Bleaching Event', by: 'C. M. Eakin et al.', year: 2026, url: 'https://doi.org/10.1038/s41467-025-67506-w' },
+    ],
+  },
+  {
+    slug: 'how-does-a-ring-shaped-island-form',
+    q: 'How does a ring-shaped island form in the middle of the sea?',
+    path: ['corals', 'plate-tectonics', 'ice-ages'],
+    answer: 'Darwin thought: a volcano sinks slowly, while the corals around it grow upwards. In the end only the ring is left. Drilling did find volcanic rock far below. But the shape of today’s atolls comes mostly from the ice ages, many researchers say now. The sea fell, rain hollowed out the dry reef, and corals grew on the rim.',
+    steps: [
+      { title: 'A volcano in the sea', text: 'In front we have cut a quarter out of the island. Dark is the volcanic rock, light the lime of the corals. The corals begin at the shore, where the water is bright. Heights are drawn about eleven times too steep, or you would hardly see them.', view: 'isle', set: { mode: 'isle', how: 'sink', sink: 150, time: 6 }, ease: 3, hold: 14, memos: [{ at: 'basalt', title: 'Volcanic rock', text: 'The island stands on the deep sea floor.' }] },
+      { title: 'Darwin’s idea', text: 'The volcano is dead. The sea floor under it cools and sinks, and the island sinks with it. The corals must stay in the light, so they build upwards. They grow best on the outside, where waves bring fresh water. Between reef and island a lagoon opens.', view: 'isle', act: 'form', speed: 0.55, hold: 16, memos: [{ at: 'ring', title: 'The rim keeps up', text: 'It grows as fast as the ground sinks.' }] },
+      { title: 'Only the ring is left', text: 'The last peak has gone under. A ring of reef remains round a lagoon: an atoll. In 1952 a drill on Enewetak in the Pacific went through more than 1,200 metres of limestone and then hit volcanic rock. So the island really had sunk that far.', view: 'cut', set: { time: 100 }, ease: 4, hold: 16, memos: [{ at: 'lime', title: 'A thick cap of lime', text: 'All of it was once living reef at the surface.' }] },
+      { title: 'But the sea does not stand still', text: 'Darwin did not know about the ice ages. In the last half million years the sea fell by about 120 metres several times, because the water was locked up in ice. We start with a flat bank of limestone. The sea sinks, and the bank stands dry like a table.', view: 'isle', set: { how: 'sea', swing: 120, time: 0 }, act: 'form', speed: 0.12, hold: 16, memos: [{ at: 'peak', title: 'High and dry', text: 'Now rain falls on the old reef.' }] },
+      { title: 'Rain makes the bowl', text: 'Rainwater dissolves limestone. It stands longest in the middle and hollows it out. When the ice melts, the sea comes back. Corals settle first on the high rim and build it up. With every ice age the bowl gets deeper and the ring clearer.', view: 'above', act: 'form', speed: 0.75, hold: 17, memos: [{ at: 'ring', title: 'Built on the rim', text: 'Five times dry, five times flooded.' }] },
+      { title: 'Which is right?', text: 'The slow sinking is real, and it explains the thick limestone. But a study of 2020 says that the rings of today were shaped by the sea level, not by the volcano. Models show that sinking, growth and sea level work together. On few islands does it go just as Darwin drew it.', view: 'above', set: { time: 100 }, ease: 3, hold: 17, memos: [{ at: 'lagoon', title: 'The lagoon', text: 'In the lab about 60 metres deep after five ice ages.' }] },
+    ],
+    sources: [
+      { title: 'The Origin of Modern Atolls: Challenging Darwin’s Deeply Ingrained Theory', by: 'A. W. Droxler and S. J. Jorry', year: 2021, url: 'https://doi.org/10.1146/annurev-marine-122414-034137' },
+      { title: 'Profiles of ocean island coral reefs controlled by sea-level history and carbonate accumulation rates', by: 'M. Toomey et al.', year: 2013, url: 'https://doi.org/10.1130/G34109.1' },
+      { title: 'Subsurface Geology of Eniwetok Atoll', by: 'S. O. Schlanger, US Geological Survey', year: 1963, url: 'https://pubs.usgs.gov/pp/0260bb/report.pdf' },
+      { title: 'Scientists compile new evidence that atolls are formed by cyclic changes in sea level', by: 'Rice University', year: 2020, url: 'https://phys.org/news/2020-10-scientists-evidence-atolls-cyclic-sea.html' },
+    ],
+  },
+];
