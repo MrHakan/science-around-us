@@ -433,3 +433,23 @@ Written in December 2026. The lab is a one-compartment model of a painkiller of 
 | A whisper has no beat of the folds and still carries the vowel | [Smith 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC5051627/), abstract read | ok |
 | Helium, a cold, yawning, hoarseness | general knowledge, no source opened | ok |
 | García 1854 with mirror and sunlight; Kempelen's talking machine | [Wikipedia](https://en.wikipedia.org/wiki/Manuel_Garc%C3%ADa_(baritone)) and [Wikipedia](https://en.wikipedia.org/wiki/Wolfgang_von_Kempelen%27s_speaking_machine), read | ok |
+
+## teeth
+
+| Claim | Basis | Result |
+|---|---|---|
+| Bacteria make acid from sugar and starch; minerals lost and regained all day; white spot can mend, a hole cannot; frequent snacks | [NIDCR, The Tooth Decay Process](https://www.nidcr.nih.gov/health-info/tooth-decay/more-info/tooth-decay-process), passages read | ok |
+| pH falls to 4.5–5 within minutes, above 5.5 again after about 40 min, back near 6.5 after about 140 min; limit about 5.5, between people 5 to 5.5 and no fixed number | [Enax et al. 2026](https://doi.org/10.3390/dj14060387), passages read (it reports a laboratory biofilm there) | ok |
+| How often against how much sugar is still discussed; fluoride toothpaste matters | [van Loveren 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6425816/), passages read | ok |
+| Balance tips between 4 and 5 sweet moments a day unbrushed, between 6 and 7 brushed, between 9 and 10 with fluoride; white spot at 15 % loss, break-in at 50 %, times in months | chosen by us | said on the page, no advice |
+| Ages at which lower teeth come and go; 20 and 32 teeth | [ADA eruption charts](https://www.mouthhealthy.org/all-topics-a-z/eruption-charts) and the ADA table behind them, middle of each range; beginning of tooth formation from the AAPD table, read as search excerpt | ok |
+| Widths of teeth, length of the jaw | rounded textbook values from general knowledge, jaw drawn to fit | drawn roughly, said on the page |
+| Alligator: each tooth about once a year, about 50 times, three teeth in a family; our dental lamina mostly breaks down | [Wu et al. 2013](https://pmc.ncbi.nlm.nih.gov/articles/PMC3670376/), passages read | ok |
+| Two sets go with exact fit, limited growth and suckling, order and cause open; oldest find 225 million years | [Cabreira et al. 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9644961/), introduction and discussion read in part; [a find of 2026 with more than two sets](https://pmc.ncbi.nlm.nih.gov/articles/PMC13620158/) calls the link unresolved | ok |
+| Extra tooth in ferrets after an antibody; tests in people under way | [Murashima-Suginami et al. 2021](https://doi.org/10.1126/sciadv.abf1798), passage read; [review of 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC12867463/), passage read | ok |
+| Moving fluid is the leading of several theories; enamel up to 2.5 mm; cooling makes fluid flow outwards, heating inwards | [Ronan et al. 2024](https://doi.org/10.3389/fpain.2024.1376564) and [Davari et al. 2013](https://pmc.ncbi.nlm.nih.gov/articles/PMC3927677/), passages read | ok |
+| The flow comes before the temperature inside changes, pain within a second fits it; bending walls act faster than shrinking fluid | Lin et al. 2011, [doi 10.1016/j.archoralbio.2011.02.011](https://doi.org/10.1016/j.archoralbio.2011.02.011), abstract read | ok |
+| Cold sensor TRPC5 in the dentine cells of mice; the same cells in human teeth have it | [Bernal et al. 2021](https://doi.org/10.1126/sciadv.abf5567), passages read | ok |
+| Heat spreads at 0.45 mm²/s in enamel, 0.2 mm²/s in dentine | ranges in [a paper with thermal maps of teeth](https://pmc.ncbi.nlm.nih.gov/articles/PMC5506188/), read as search excerpt | ok |
+| Flow of about 1 thousandth of a mm a second at 1 mm of enamel, twice that in the first second on bare dentine; limit for “is tugged” 0.7 | own calculation from the shrinking of water against the walls; limit chosen | said on the page |
+| Channels 1–2 thousandths of a mm wide, some toothpastes close them, others calm the nerves; Stephan 1940s, Brännström 1960s; chewing gum and saliva | general knowledge, the names also stand in the papers above | ok |
