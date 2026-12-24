@@ -365,3 +365,25 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | Sea silk from Taranto and Sardinia; a pound of raw threads gives about three ounces of yarn (von Salis-Marschlins, 1793); protected in the EU since 1992; in 2016 several women in Sant’Antioco still knew the craft | [Maeder 2016](https://costume.mini.icom.museum/wp-content/uploads/sites/10/2018/12/Milan_2016_Proceedings_-_Maeder.pdf), passages read; golden colour: Pasche et al. 2019, abstract | ok |
 | Waves tear shells loose and kill them | IUCN 2019 | ok; whether a loose shell can bury itself again: no source found, so not said |
 | The crab as a watchman | Latin dictionary entry *pinoteres*, citing Cicero and Pliny; the authors themselves were not read | ok, told as a fable |
+
+## insect-colonies
+
+| Claim | Basis | Result |
+|---|---|---|
+| Angle of the waggle run against gravity = angle of the food against the Sun; duration grows with distance; bees that never followed dances dance untidily, distance stays wrong for life | [Dong et al. 2023, method paper](https://doi.org/10.21769/BioProtoc.4789), passages read; [Science paper](https://doi.org/10.1126/science.ade1702), abstract read | ok |
+| About one second of waggling for a kilometre | [The Apiarist](https://theapiarist.org/the-waggle-dance/), passage read; proportional: Schürch et al. 2019 only as an excerpt; differs between populations: [A K et al. 2024](https://doi.org/10.1242/jeb.247510), abstract | ok as a rule of thumb |
+| Distance measured mainly by the stream of images past the eyes, landscape memory plays a part | [Menzel & Galizia 2024](https://doi.org/10.1242/jeb.248162), abstract read | ok |
+| Followers touched by and touching with antennae | Hadjitofi & Webb 2024, summary by the Eva Crane Trust read | ok |
+| Radar tracks of bees that had followed a dance | [Riley et al. 2005](https://doi.org/10.1038/nature03526), abstract read | ok, no numbers given |
+| Von Frisch, Nobel Prize 1973 | The Apiarist names the prize; year from general knowledge | ok |
+| Double bridge: short branch in 14 of 14 trials at 2 : 1, 15 of 18 at 1.4 : 1; opened late, 2 of 18; rule of choice with k = 20 | [Goss et al. 1989](https://doi.org/10.1007/BF00462870), excerpts of the paper read, not the whole | ok |
+| Argentine ants adapt in a changing maze, earlier exploration helps | [Reid et al. 2011](https://doi.org/10.1242/jeb.048173), abstract read | ok |
+| Heat speeds up the loss of trail scent | [van Oudenhove et al. 2011](https://doi.org/10.1007/s00114-011-0852-6), abstract read | ok |
+| Ant-like programs for delivery routes | [Chu et al. 2026](https://doi.org/10.3390/s26020401), abstract read, as an example | ok |
+| Cells start round; surface tension or shaping by bees undecided; Bartholin, Thompson | [Nazzi 2016](https://doi.org/10.1038/srep28341), passages read | ok, called open |
+| Warm wax flows at the triple junction | [Karihaloo et al. 2013](https://doi.org/10.1098/rsif.2013.0299), abstract read | ok |
+| Wax at 33.6–37.6 °C, bees shape the cells directly | [Bauer & Bienefeld 2013](https://doi.org/10.1007/s00114-012-0992-3), abstract read | ok |
+| Cells of in-between size, five- and seven-sided cells where worker and drone comb meet | [Smith et al. 2021](https://doi.org/10.1073/pnas.2103605118), passages read | ok |
+| Wall 2.28, 2.00, 1.86 for area 1 | our sum: half of 4.56, 4, 3.72 | ok |
+| 81 of 100 lab colonies choose the short way at 2 : 1 (243 of 300), 67 at 1.4 : 1, half at 1 : 1 | our own test runs of the model | named as the lab's |
+| Bees eat honey to make wax; the queen gives no orders; honeycomb panels; wiping a trail | general knowledge, no source opened | ok |
