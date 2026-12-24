@@ -38,7 +38,7 @@ export const TEXTBOOKS = [
   {
     id: 'openstax-anatomy', title: 'Anatomy and Physiology 2e', by: 'OpenStax', level: 'University, health sciences', url: 'https://openstax.org/details/books/anatomy-and-physiology-2e', free: 'Free, CC BY-NC-SA',
     units: [
-      ['Unit 1 Levels of organization', 'cells homeostasis medical-imaging'], ['5 The integumentary system', 'skin'], ['6–8 Bone tissue and the skeleton', 'skeleton'], ['9 Joints', 'skeleton levers'], ['10–11 Muscle tissue and the muscular system', 'muscles'], ['12–13 Nervous tissue and the nervous system', 'neurons brain'],
+      ['Unit 1 Levels of organization', 'cells homeostasis medical-imaging'], ['5 The integumentary system', 'skin hair'], ['6–8 Bone tissue and the skeleton', 'skeleton'], ['9 Joints', 'skeleton levers'], ['10–11 Muscle tissue and the muscular system', 'muscles'], ['12–13 Nervous tissue and the nervous system', 'neurons brain'],
       ['14 The somatic nervous system', 'hearing smell-taste vision skin pain balance'], ['15 The autonomic nervous system', 'hormones neurons'], ['17 The endocrine system', 'hormones body-clock'], ['18 Blood', 'blood'], ['19–20 The heart, blood vessels and circulation', 'circulation'], ['21 The lymphatic and immune system', 'immunity allergies'],
       ['22 The respiratory system', 'breathing'], ['23 The digestive system', 'digestion medicines'], ['24 Metabolism and nutrition', 'nutrition cell-energy'], ['25 The urinary system', 'kidneys'], ['26 Fluid, electrolyte and acid–base balance', 'titration kidneys membranes'], ['27–28 Reproduction, development and inheritance', 'meiosis embryo inheritance'],
     ],

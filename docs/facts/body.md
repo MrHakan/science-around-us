@@ -453,3 +453,21 @@ Written in December 2026. The lab is a one-compartment model of a painkiller of 
 | Heat spreads at 0.45 mm²/s in enamel, 0.2 mm²/s in dentine | ranges in [a paper with thermal maps of teeth](https://pmc.ncbi.nlm.nih.gov/articles/PMC5506188/), read as search excerpt | ok |
 | Flow of about 1 thousandth of a mm a second at 1 mm of enamel, twice that in the first second on bare dentine; limit for “is tugged” 0.7 | own calculation from the shrinking of water against the walls; limit chosen | said on the page |
 | Channels 1–2 thousandths of a mm wide, some toothpastes close them, others calm the nerves; Stephan 1940s, Brännström 1960s; chewing gum and saliva | general knowledge, the names also stand in the papers above | ok |
+
+## hair
+
+| Claim | Basis | Result |
+|---|---|---|
+| Curved follicle, hooked at the bulb, gives curly hair; straight, upright one gives straight hair; cells and proteins spread unequally on the two sides; several theories of how curl arises | [Cloete et al. 2019](https://doi.org/10.1098/rspa.2019.0516), passages read | ok, the open part is named |
+| In wool the cells on the outside of the curl are longer; more cells on one side is contradicted | [Harland et al. 2018](https://doi.org/10.1242/jeb.172312), abstract read | ok, named as wool |
+| Wigs on a heated dummy: hair keeps the Sun's heat off, tightly curled hair most | [Lasisi et al. 2023](https://doi.org/10.1073/pnas.2301760120), abstract read | ok; use for early humans called an idea |
+| Pigment cells are renewed from a stem cell reserve in the bulge; with age cells get stranded there (mice) | [Sun et al. 2023](https://doi.org/10.1038/s41586-023-05960-6), [Chen et al. 2026](https://doi.org/10.3389/fcell.2026.1815236), passages read | ok, named as mice |
+| 4,192 people: 6–23 % have at least half grey hair at 50 | [Panhard et al. 2012](https://doi.org/10.1111/j.1365-2133.2012.11095.x), abstract read | ok |
+| Stress empties the reserve of many follicles within 5 days in mice | [Zhang et al. 2020](https://doi.org/10.1038/s41586-020-1935-3), passage read (it is about an injection that causes pain; restraint also worked) | ok |
+| 14 people, single hairs turned grey and dark again; threshold idea; not after years of grey | [Rosenberg et al. 2021](https://doi.org/10.7554/eLife.67437), passages read | ok |
+| Scalp 0.35 mm a day, about 1 cm a month, growing time several years, 100–200 hairs shed a day | [StatPearls 2023](https://www.ncbi.nlm.nih.gov/books/NBK499948/), passages read | ok |
+| Lash 0.12–0.14 mm a day, growing time 4–10 weeks, whole cycle 4–11 months, rarely longer than 12 mm | [Aumond & Bitton 2018](https://doi.org/10.1016/j.optom.2018.05.003), passage read | ok |
+| Lashes of 22 mammals a third of the eye's width; best length in a wind tunnel | [Amador et al. 2015](https://doi.org/10.1098/rsif.2014.1294), abstract read | ok |
+| Perm breaks and rejoins disulfide bonds | Cloete et al. 2019 | ok |
+| Shaving does not make hair thicker; two kinds of melanin; hair can change its curl in life | general knowledge; follows partly from the dead shaft, no study opened (Lynfield & Macwilliams 1970 only as a title) | ok |
+| Stiffness 4.1 nN m², weight 49 µN per metre, 12 reserve cells, limit of 5, a new hair every 5 years, resting times | chosen by us | said on the page |
