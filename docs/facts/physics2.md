@@ -451,3 +451,119 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | Uranium-238 in "A crowd of atoms" turns into thorium-234 | textbook: thorium-234 has a half-life of 24 days, the chain ends as lead-206, as the page says | corrected in the readout; "One nucleus" keeps thorium-234 |
 | Method ends "up to 50,000" years | the lab says so only past 50,000 | corrected: now "past 50,000" |
 | Chest X-ray 14 µSv | [UK government](https://www.gov.uk/government/publications/ionising-radiation-dose-comparisons/ionising-radiation-dose-comparisons): 0.014 mSv, two average days | ok |
+
+## internet
+
+| Claim (short) | Basis | Result |
+|---|---|---|
+| Every piece travels on its own, with address and time to live; the ends number, confirm and repeat | [RFC 791](https://www.rfc-editor.org/rfc/rfc791), [RFC 9293](https://www.rfc-editor.org/rfc/rfc9293), read in the passages used | ok |
+| About 1,500 bytes in a piece | [RFC 894](https://www.rfc-editor.org/rfc/rfc894): the largest data field on Ethernet is 1,500 bytes | ok |
+| Routers find the shortest way from tables, exchange news with neighbours, need seconds to minutes after a break | [Peterson & Davie, 3.4](https://book.systemsapproach.org/internetworking/routing.html) | ok |
+| Light: 200,000 km/s in glass, 300,000 in space | [Peterson & Davie, 1.5](https://book.systemsapproach.org/foundation/performance.html) | ok |
+| Over 99 % of data between continents by cable; 17–22 mm thick; damage mostly by fishing and anchors | [Clare et al. 2025](https://doi.org/10.1007/s00445-025-01832-1) | ok |
+| Over 1.5 million km of cable, about 200 faults a year | [TeleGeography](https://www2.telegeography.com/submarine-cable-faqs-frequently-asked-questions); Clare et al. give 1.7 million km | ok |
+| Layers of a cable; amplifiers about every 70 km, fed through copper; first glass cable across the Atlantic 1988 | [Carter et al. 2009](https://www.iscpc.org/documents/?id=132) | ok |
+| 12 pairs of 25 Tbit/s = 300 Tbit/s (Dunant, in use since 2021) | [Papapavlou et al. 2022](https://doi.org/10.3390/telecom3020015); 60 million films calculated with 5 Mbit/s each | ok |
+| London–New York 6,600 km of cable, 66 ms there and back | calculated along eight points at sea plus 12 % slack (chosen); Papapavlou et al. give about 6,250 km for New York–Bude alone | model value, said on the page |
+| Satellite at 35,786 km: 78,000 km one way, 520 ms there and back | calculated from the geometry, satellite above the equator half-way between the two places | ok |
+| Low satellites at 550 km | [Pan et al. 2023](https://arxiv.org/abs/2307.06863); the way of 6,440 km and 43 ms are calculated for a relay from satellite to satellite | ok; the page says that this is not yet the rule |
+| Under 150 ms one way hardly disturbs a talk, 400 ms is the limit | [ITU-T G.114](https://www.itu.int/rec/T-REC-G.114-200305-I/en) | ok; the lab's words "slight delay" from 150 ms there and back are our choice |
+| 5 million bits a second for Full HD, 15 for 4K | [Netflix](https://help.netflix.com/en/node/306); 1.5 for the small picture is chosen | ok |
+| The player plays one second a second from a store; choosing the quality by the store prevents stops; a store of 240 s | [Huang et al. 2014](https://arxiv.org/abs/1401.2209) | ok; 30 s, the start at 4 s and the steps at 12 and 22 s are our choice |
+| A web without a centre survives losses, 1964 | [Baran 1964](https://www.rand.org/pubs/research_memoranda/RM3420.html) | ok |
+| Davies and the word packet, four computers in 1969, Cerf and Kahn 1974 | [Leiner et al.](https://www.internetsociety.org/internet/history-internet/brief-history-internet/) | ok |
+| A way across a continent passes ten to twenty routers; a good line loses far fewer than one in a hundred | general knowledge, no source opened | ok |
+
+## encryption
+
+| Claim | Basis | Result |
+|---|---|---|
+| Two people can agree on a secret in public; one needs no carrier for keys | [Diffie & Hellman 1976](https://ee.stanford.edu/~hellman/publications/24.pdf) | ok |
+| Open lock from two primes: m to the power e, remainder by n; the signature is the lock in reverse | [Rivest et al. 1978](https://people.csail.mit.edu/rivest/Rsapaper.pdf), abstract and the passages used | ok |
+| 61 × 53 = 3,233 with 17 and 2,753; 1,234 becomes 2,183 and back | calculated, and again by the lab | ok |
+| The browser agrees on a fresh key by Diffie-Hellman, the site proves itself with a certificate; the length of the data stays visible | [RFC 8446](https://www.rfc-editor.org/rfc/rfc8446) | ok |
+| Mixing: powers of 2 divided by 2,579 | calculated; prime and start are chosen; colours are only a picture and follow the secret numbers | model value, said on the page |
+| Search prime after prime: 30 digits 29 seconds, 60 digits 459 million years | calculated with √n / ln √n primes and 10¹² tries a second (chosen) | model value, said on the page |
+| 240 digits split in 2020, 250 soon after | [Boudot et al. 2020](https://eprint.iacr.org/2020/697), abstract read | ok |
+| 617 digits | calculated: a key of 2,048 binary digits | ok |
+| 160 thousand million guesses a second against an old rule | [measured with hashcat on one RTX 4090](https://gist.github.com/Chick3nman/32e662a5bb63bc4f51b847bb422222fd): MD5 164 GH/s | ok |
+| 140 thousand a second against a slow rule | [Hive Systems](https://www.hivesystems.com/blog/are-your-passwords-in-the-green): 138,675 a second on 16 cards, bcrypt cost 10 | ok |
+| 8 letters under a second, 8 of 94 signs 5 hours, 16 letters 4,300 years, 6 words 22,000 years | calculated: half of all possible ones at that rate | ok |
+| Length instead of rules about signs, compare with a list of known passwords, at most 100 wrong tries | [NIST SP 800-63B-4](https://pages.nist.gov/800-63-4/sp800-63b.html) | ok |
+| 7,776 words drawn by five dice | [EFF 2016](https://www.eff.org/deeplinks/2016/07/new-wordlists-random-passphrases) | ok |
+| Ten thousand million passwords on the lists of known ones | order of magnitude, chosen; Hive Systems counts 2.6 thousand million new ones for 2025 | model value |
+| A browser shows another sign than a padlock since 2023 | [Chromium Blog](https://blog.chromium.org/2023/05/an-update-on-lock-icon.html) | ok |
+| New standards against quantum computers in 2024 | [NIST](https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards) | ok |
+| Kerckhoffs 1883; Ellis and Cocks, made public in 1997 | [Kerckhoffs](https://www.petitcolas.net/kerckhoffs/index.html); [Ellis](https://cryptome.org/jya/ellisdoc.htm) | ok |
+| Caesar's shift, bank card, car key, messenger | general knowledge, no source opened | ok |
+
+## error-codes
+
+| Claim | Basis | Result |
+|---|---|---|
+| The pattern in the lab is a real QR code | built by the rules in [Nayuki](https://www.nayuki.io/page/creating-a-qr-code-step-by-step); all four levels were read by an independent program (ZXing) as “Hello, world!”; 600 random tests: 4, 8, 11 and 14 damaged numbers always repaired, one or two more never | ok |
+| Four levels, about 7 to 30 per cent; groups of eight tiles; the usual level is 15 per cent | [DENSO WAVE](https://www.qrcode.com/en/about/error_correction.html) | ok |
+| 44 numbers, 16 for the text at the strongest level, 34 at the weakest | standard tables for size 2; checked by the independent reader | ok |
+| A sticker on 12 per cent damages 9 numbers, on 25 per cent 19 | calculated by the lab for this pattern and this sticker | model value |
+| Not found when a big square is covered | [DENSO WAVE](https://www.qrcode.com/en/history/): the squares are for finding the code; the limit of three hidden tiles is chosen | model value, said on the page |
+| Weights 1 and 3 from the left, sum a multiple of ten | [GS1](https://www.gs1.org/services/how-calculate-check-digit-manually) | ok |
+| Every single wrong digit shows; a swap of neighbours that differ by five does not, one in nine of the unequal pairs | calculated: 10 of 90 pairs; places 1 to 12 tried | ok |
+| The barcode and the QR code on the boards can really be read | pictures of the lab given to ZXing: 4006381333931; “Hello, world!” without a sticker and with 12 per cent covered; nothing with 25 per cent, with few spare tiles, or with a big square hidden, as the story says | ok |
+| Four signs with three guards repair one mistake; the computer that gave up at weekends | [Hamming 1950](https://archive.org/details/bstj29-2-147) | ok |
+| Shares of wrong messages for 4, 7 and 12 balls | calculated, formulas on the page | ok |
+| Fewest mistakes below a certain speed | [Shannon 1948](https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf) | ok |
+| Voyager 2 used Reed-Solomon codes at Uranus and Neptune; turbo codes, close to the limit, came in 1993 | [Rice 2024](https://doi.org/10.3390/e26080694) | ok |
+| Four hours to Neptune | calculated: 30 times 8.3 minutes | ok |
+| Bank accounts, books, discs, digital television | general knowledge, no source opened | ok |
+
+## digital-images
+
+| Claim | Basis | Result |
+|---|---|---|
+| Points, three numbers of 0 to 255, brightness and two colour parts, eye less good at colour, blocks of 8 × 8, 64 patterns, rounding, zigzag, runs of zeros | [Peterson & Davie, 7.2](https://book.systemsapproach.org/data/multimedia.html); [ITU-T T.81](https://www.w3.org/Graphics/JPEG/itu-t81.pdf), read in the passages used | ok |
+| The lab's JPEG is a real one | same tables and steps; compared with the library Pillow at seven qualities: size of the picture data 110 against 99 bytes (quality 5), 840 against 823 (75), 1,948 against 1,913 (95); mean difference of the points 1.5 to 3 of 255 | ok; header of about 340 bytes left out, said on the page |
+| Quality 75: 823 of 10,368 bytes, one 13th; 17.5 of 64 patterns; quality 10: 4.6; quality 5: one 105th | calculated by the lab for this picture | model value |
+| 12 million points × 3 = 36 million bytes; the file on a phone is about ten times smaller | calculated; the factor is an order of magnitude, matching the lab | ok |
+| 256 steps, 17 million colours | calculated: 2²⁴ = 16.8 million | ok |
+| Runs and short signs for frequent things in PNG and ZIP | [PNG](https://www.w3.org/TR/png-3/), [RFC 1951](https://www.rfc-editor.org/rfc/rfc1951) | ok |
+| Drawing 94, photo 2,572, chance 4,625 of 2,592 bytes | calculated: runs in rows, one Huffman code for colours, one for lengths, and the list of colours | model value, said on the page |
+| There is a floor for packing without loss | [Shannon 1948](https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf) | ok |
+| First scanned picture 1957, 176 points a side, a three-month-old | [NIST 2007](https://www.nist.gov/news-events/news/2007/05/fiftieth-anniversary-first-digital-image-marked) | ok |
+| Huffman 1952; sensor filters; HEIC, WebP and AVIF need about half; PNG halves a photo; television of eight million points | general knowledge, no source opened | ok |
+
+## growth
+
+| Claim | Basis | Result |
+|---|---|---|
+| 2⁶³ = 9.2 million million million grains on the last square, twice that less one in all | calculated; [MathWorld](https://mathworld.wolfram.com/WheatandChessboardProblem.html) | ok |
+| A grain weighs 25 milligrams, a litre of rice 0.8 kilograms | [rice from Nepal, 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7450303/): 13 to 26 g for 1,000 grains, 0.81 to 0.88 g/cm³; we take the upper end and a loose heap | ok, said on the page |
+| Heaps: 48 cm to 5 km high, slope 34 degrees | calculated as a cone; the slope is chosen | model value, said on the page |
+| 553 million tonnes of rice a year; the last square is 417 harvests | [FAO](https://www.fao.org/worldfoodsituation/csdb/en/), December 2026: 552.7 million tonnes, milled; calculated | ok; the brief changes every month |
+| Square 41: 27,500 tonnes, a cargo ship; Everest 8,849 m; highest building 828 m | calculated; heights are general knowledge | ok |
+| Pond: full after ten doublings, half one doubling before | calculated | ok |
+| Brake (doubling takes twice as long) from day 24: full on day 36; from day 12: day 48; taking half away wins one doubling | calculated by the lab | ok |
+| People guess exponential growth far too low; a scale in tens helps | [Hutzler et al. 2021](https://doi.org/10.1098/rsos.201574) | ok |
+| Telling the doubling time instead of the growth rate helps | [Schonger & Sele 2020](https://doi.org/10.1371/journal.pone.0242839) | ok |
+| Covid-19 at first doubled about once a week | [Li et al. 2020](https://doi.org/10.1056/NEJMoa2001316): 7.4 days in Wuhan | ok |
+| Rule of 70; 2 per cent 35 years, 7 per cent 10, 20 per cent 3.8 | calculated: ln 2 / ln(1 + r); [OpenStax College Algebra 6.7](https://openstax.org/books/college-algebra-2e/pages/6-7-exponential-and-logarithmic-models) for the doubling time | ok |
+| One step of magnitude: ten times the swing, 32 times the energy | [USGS](https://www.usgs.gov/programs/earthquake-hazards/earthquake-magnitude-energy-release-and-shaking-intensity) | ok |
+| Mundurucu people space numbers as on a scale in tens; disputed | [Dehaene et al. 2008](https://pmc.ncbi.nlm.nih.gov/articles/PMC2610411/), abstract and part of the text read; a [comment](https://doi.org/10.1126/science.1164773) (abstract read) offers another reason | ok, said in the story |
+| Weights from bee to airliner | general knowledge, typical values | ok |
+| Napier 1614, slide rule; paper, rumour and piano | general knowledge and calculation, no source opened | ok |
+
+## algorithms
+
+| Claim | Basis | Result |
+|---|---|---|
+| Spread from the start, settle the nearest crossing, note where it was reached from | [Dijkstra 1959](https://ir.cwi.nl/pub/9256), read in full (three pages); [Sedgewick & Wayne 4.4](https://algs4.cs.princeton.edu/44sp/) | ok |
+| Prepared maps answer in milliseconds or less for a continent | [Bast et al. 2015](https://arxiv.org/abs/1504.05140), abstract read | ok |
+| Town: 83 of 96 crossings, 17.7 minutes; with a jam 20.2; aimed 72 | calculated by the lab on a made-up map | model value, said on the page |
+| 13,953 ways to the station with at most four streets more than the fewest | counted by the lab, no crossing twice | model value |
+| One by one about n²/4 comparisons, backwards n²/2, best case n − 1 | [Sedgewick & Wayne 2.1](https://algs4.cs.princeton.edu/21elementary/); average of 300 random decks of 32 cards in the lab: 265 | ok |
+| Pile by pile between ½ n log₂ n and n log₂ n; no comparing recipe can do much better | [Sedgewick & Wayne 2.2](https://algs4.cs.princeton.edu/22mergesort/); average in the lab: 121 | ok |
+| 16 cards: 88 against 45; 32 cards: 281 against 121; 8 cards: 15 against 16 | calculated by the lab for its own mixed decks | model value |
+| A million cards: 4 minutes against 19 thousandths of a second | calculated with a thousand million comparisons a second (chosen) | model value, said on the page |
+| Halving: 10 looks for 1,024, 20 for a million, 33 for all people | calculated; [Sedgewick & Wayne 1.1](https://algs4.cs.princeton.edu/11model/) and [3.1](https://algs4.cs.princeton.edu/31elementary/) for the method | ok |
+| Nobody knows a fast recipe for the shortest round trip; open question | [Clay Mathematics Institute](https://www.claymath.org/millennium/p-vs-np/) lists it as unsolved | ok |
+| Dijkstra on the café terrace in Amsterdam, twenty minutes, no pencil | [interview, Charles Babbage Institute](https://conservancy.umn.edu/server/api/core/bitstreams/7a97387c-e045-4647-925c-d6d94a312f6e/content) | ok |
+| Al-Khwarizmi, Euclid, Lovelace, von Neumann | general knowledge, no source opened | ok |

@@ -28,8 +28,9 @@ export default {
   views: {
     home: { from: [0.2, 7.0, 8.2], at: [0, 1.6, 0] },
     low: { from: [-1.6, 4.6, 4.6], at: [-1.9, 1.5, -0.3] },
+    high: { from: [2.2, 4.8, 5.2], at: [2.2, 1.5, 0.3] },
     forces: { from: [0.4, 6.0, 5.6], at: [0, 2.0, 0] },
-    turn: { from: [0.2, 4.6, 4.2], at: [-0.3, 2.0, 0.4] },
+    turn: { from: [-0.1, 5.4, 5.2], at: [-0.1, 2.0, 0.3] },
     front: { from: [0.3, 3.2, 12.0], at: [0.2, 2.1, 0] },
     town: { from: [2.0, 2.7, 6.4], at: [2.1, 2.0, 0.3] },
     wedge: { from: [0.2, 3.0, 7.4], at: [-0.2, 2.2, 0] },
@@ -48,7 +49,7 @@ export default {
     a: { map: 'Push of the pressure', forces: 'Push of the pressure', front: 'Where the front is' },
     b: { map: 'Wind without friction', forces: 'Turn of the Earth', front: 'Temperature in the town' },
     c: { map: 'Wind at the ground', forces: 'Friction of the ground', front: 'Air pressure there' },
-    d: { map: 'It crosses the isobars by', forces: 'The parcel ends up', front: 'What it is like outside' },
+    d: { map: 'It crosses the isobars by', forces: 'The parcel now', front: 'What it is like outside' },
   },
   notes: {
     low: { title: 'The low', text: 'Air rises in the middle. Rising air cools, its water turns to cloud, and it rains.' },
@@ -80,7 +81,7 @@ export default {
 
 // ---------- the map from above ----------
 
-// The map is 1,200 km wide; one scene unit is 150 km. The low sits on the left, the high on the right.
+// The map is 1,350 km wide; one scene unit is 150 km. The low sits on the left, the high on the right.
 const U = 150, LOW = [-1.9, -0.3], HIGH = [2.4, 0.4], MW = 9, MD = 6;
 /** Pressure in hectopascal at a point of the map, from a low and a high of the same strength. */
 const press = (x, z, gap) => { const d1 = Math.hypot(x - LOW[0], z - LOW[1]) * U, d2 = Math.hypot(x - HIGH[0], z - HIGH[1]) * U, k = 4 / gap; return 1013 - 28 * Math.exp(-((d1 / (gap * 2.6)) ** 2)) + 28 * Math.exp(-((d2 / (gap * 2.6)) ** 2)) + 0 * k; };
@@ -122,10 +123,10 @@ function chartTable(s) {
   const G = [], NX = 7, NZ = 5; for (let i = 0; i < NX; i++) for (let j = 0; j < NZ; j++) { const a = s.arrow('accent', { r: 0.022 }); root.add(a); G.push({ a, x: -MW / 2 + 0.9 + (i * (MW - 1.8)) / (NX - 1), z: -MD / 2 + 0.7 + (j * (MD - 1.4)) / (NZ - 1) }); }
   const trails = [0, 1].map((i) => { const r = s.rope(70, i ? 'warn' : 'hot', { r: 0.028, plain: true, cast: false }); root.add(r.bodies.mesh, r.joints.mesh); return { r, pts: [], x: LOW[0] + (i ? -2.6 : 2.4), z: LOW[1] + (i ? 1.4 : -1.6) }; });
   const balls = [0, 1].map((i) => take(s.ball(0.11, i ? 'warn' : 'hot', { glow: 0.3 })));
-  const air = take(cloud(s, { size: 1.5, opacity: 0.55 }), LOW[0], 2.5, LOW[1]); const sunny = take(s.ball(0.3, 'sun', { glow: 0.5, plain: true }), HIGH[0], 2.6, HIGH[1]);
+  const air = take(cloud(s, { size: 1.5, opacity: 0.85, name: '#c3ccd6' }), LOW[0], 2.5, LOW[1]); const sunny = take(s.ball(0.3, 'sun', { glow: 0.5, plain: true }), HIGH[0], 2.6, HIGH[1]);
   s.anchor('low', on(() => [LOW[0], 1.75, LOW[1]])); s.anchor('high', on(() => [HIGH[0], 1.7, HIGH[1]])); s.anchor('isobar', on(() => [LOW[0] + 1.5, 1.56, LOW[1] + 0.9])); s.anchor('table', on(() => [0, 1.6, 1.6])); s.anchor('red', on(() => balls[0].position)); s.anchor('yellow', on(() => balls[1].position));
   let clock = 0;
-  const flow = (x, z) => { const [gx, gz] = slopeAt(x, z, p.gap), g = Math.hypot(gx, gz) || 1e-9, w = windAt(p), t = (w.angle + (p.lat < 0 ? -1 : 1) * 90) * DEG * (p.lat < 0 ? -1 : 1); // the wind blows along the isobars, turned in by the friction angle
+  const flow = (x, z) => { const [gx, gz] = slopeAt(x, z, p.gap), g = Math.hypot(gx, gz) || 1e-9, w = windAt(p), t = (90 - w.angle) * DEG * (p.lat < 0 ? -1 : 1); // from the push (towards the low) round to the right in the north, short of a right angle by the friction angle
     const ax = -gx / g, az = -gz / g, c = Math.cos(t), sn = Math.sin(t); return [(ax * c - az * sn) * w.V, (ax * sn + az * c) * w.V]; };
   return {
     root, start() { for (const q of trails) { q.pts = []; q.x = LOW[0] + (q === trails[0] ? 2.4 : -2.6); q.z = LOW[1] + (q === trails[0] ? -1.6 : 1.4); } },
@@ -136,7 +137,7 @@ function chartTable(s) {
       for (const [i, q] of trails.entries()) { const [vx, vz] = flow(q.x, q.z); const k = dt * 0.35; q.x += vx * k * 0.06; q.z += vz * k * 0.06; if (Math.hypot(q.x - LOW[0], q.z - LOW[1]) < 0.25 || Math.abs(q.x) > MW / 2 || Math.abs(q.z) > MD / 2) { q.x = LOW[0] + (i ? -2.6 : 2.4); q.z = LOW[1] + (i ? 1.4 : -1.6); q.pts = []; }
         q.pts.push([q.x, 1.58, q.z]); if (q.pts.length > 70) q.pts.shift(); q.r.set(q.pts.length > 1 ? q.pts : [[q.x, 1.58, q.z], [q.x, 1.58, q.z]]); balls[i].position.set(q.x, 1.62, q.z); }
       air.position.set(LOW[0], 2.3 + 0.08 * Math.sin(t * 0.6), LOW[1]); sunny.position.set(HIGH[0], 2.5 + 0.06 * Math.sin(t * 0.8), HIGH[1]);
-      if ((clock -= dt) < 0) { clock = 0.15; s.read('a', `${fmt(w.P * 1000, 2)} thousandths of a m/s²`); s.read('b', `${fmt(w.geo * 3.6)} km/h`); s.read('c', `${fmt(w.V * 3.6)} km/h, like ${Math.round(w.V * 3.6 / 10) * 10 >= 60 ? 'a gale' : w.V > 8 ? 'a brisk wind' : 'a light breeze'}`); s.read('d', `${fmt(w.angle)}°, inwards`); }
+      if ((clock -= dt) < 0) { clock = 0.15; s.read('a', `${fmt(w.P * 1000, 2)} thousandths of a m/s²`); s.read('b', `${fmt(w.geo * 3.6)} km/h`); s.read('c', `${fmt(w.V * 3.6)} km/h, like ${Math.round(w.V * 3.6 / 10) * 10 >= 65 ? 'a gale' : w.V > 8 ? 'a brisk wind' : 'a light breeze'}`); s.read('d', `${fmt(w.angle)}°, inwards`); }
     },
     chart(ctx, w, h, c) { speedChart(ctx, w, h, c, p); },
   };
@@ -160,36 +161,37 @@ function parcel(s) {
   const W = 7, D = 4.6, Y = 1.9;
   const tex = s.paint(700, 460, () => {}), plate = s.textured(new THREE.PlaneGeometry(W, D).rotateX(-Math.PI / 2), tex, { rough: 0.85 }); take(plate, 0, Y + 0.02, 0);
   take(s.box(W + 0.25, 0.14, D + 0.25, 'darkwood', { at: [0, Y - 0.08, 0], r: 0.03 })); for (const [x, z] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) take(s.cyl(0.1, Y - 0.15, 'darkwood'), x * (W / 2 - 0.4), (Y - 0.15) / 2, z * (D / 2 - 0.4));
-  const draw = () => { const ctx = tex.image.getContext('2d'), WW = 700, HH = 460; ctx.fillStyle = s.c.dark ? '#20262e' : '#f3efe4'; ctx.fillRect(0, 0, WW, HH); ctx.lineWidth = 3; ctx.strokeStyle = s.c.dark ? '#9fb4c9' : '#5b6b7d';
-    for (let i = 0; i < 7; i++) { const y = 40 + i * 64; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(WW, y); ctx.stroke(); } tex.needsUpdate = true; };
+  const SC = 250e3, FAST = 4500; // one unit of the plate is 250 km, and the clock runs 4,500 times faster
+  let drawnGap = 0;
+  const draw = () => { drawnGap = p.gap; const ctx = tex.image.getContext('2d'), WW = 700, HH = 460, apart = (p.gap * 1000 / SC) * (HH / D); ctx.fillStyle = s.c.dark ? '#20262e' : '#f3efe4'; ctx.fillRect(0, 0, WW, HH); ctx.lineWidth = 3; ctx.strokeStyle = s.c.dark ? '#9fb4c9' : '#5b6b7d';
+    for (let y = HH * 0.5 - Math.floor((HH * 0.5 - 6) / apart) * apart; y < HH - 4; y += apart) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(WW, y); ctx.stroke(); } tex.needsUpdate = true; };
   draw(); s.lab.on(window, 'themechange', draw);
-  s.label('low pressure', on(() => [-W / 2 + 1.2, Y + 0.05, -D / 2 + 0.25]), { side: 'top', tone: 'hot' }); s.label('high pressure', on(() => [-W / 2 + 1.2, Y + 0.05, D / 2 - 0.25]), { side: 'bottom', tone: 'cold' });
+  s.label('low pressure', on(() => [0.4, Y + 0.05, -D / 2 + 0.2]), { side: 'top', tone: 'hot' }); s.label('high pressure', on(() => [0.4, Y + 0.05, D / 2 - 0.2]), { side: 'bottom', tone: 'cold' });
   const dot = take(s.ball(0.15, 'accent', { glow: 0.25 }), 1.6, Y + 0.2, 1.5);
   const trail = s.rope(140, 'faint', { r: 0.018, plain: true, cast: false }); root.add(trail.bodies.mesh, trail.joints.mesh);
   const A = { pgf: s.arrow('hot', { r: 0.05 }), cor: s.arrow('violet', { r: 0.05 }), fric: s.arrow('muted', { r: 0.045 }), wind: s.arrow('accent', { r: 0.055 }) }; for (const a of Object.values(A)) root.add(a);
   const tags = { pgf: s.label('push of the pressure', on(() => A.pgf.visible && A.pgf.tip), { side: 'top', tone: 'hot' }), cor: s.label('turn of the Earth', on(() => A.cor.visible && A.cor.tip), { side: 'right', tone: 'violet' }), fric: s.label('friction', on(() => A.fric.visible && A.fric.tip), { side: 'bottom' }), wind: s.label('the wind', on(() => A.wind.visible && A.wind.tip), { side: 'left', tone: 'accent' }) };
   s.anchor('pgf', on(() => A.pgf.tip)); s.anchor('cor', on(() => A.cor.tip)); s.anchor('drag', on(() => A.fric.tip)); s.anchor('parcel', on(() => dot.position)); s.anchor('path', on(() => [dot.position.x - 0.6, Y + 0.1, dot.position.z + 0.6]));
-  // The parcel really is pushed: 1 unit on the plate is 40 km, and the clock runs 900 times faster.
-  const SC = 40e3, FAST = 900; let v = [0, 0], at = [1.6, 1.5], pts = [], clock = 0;
+  const begin = () => { at = [p.lat < 0 ? 1.9 : -1.9, 1.5]; v = [0, 0]; pts = []; }; let v = [0, 0], at = [-1.9, 1.5], pts = [], clock = 0, side = 1;
   return {
-    root, start() { at = [1.6, 1.5]; v = [0, 0]; pts = []; },
+    root, start: begin,
     update(dt, t) {
-      const w = windAt({ ...p, mode: 'forces' }), f = p.spin ? w.f * (p.lat < 0 ? -1 : 1) : 0, k = w.k;
-      let left = dt * FAST; while (left > 0) { const h = Math.min(60, left); left -= h;
-        const ax = 0, az = -w.P; // the push points towards the low, which lies at −z
-        v = [v[0] + (ax + f * v[1] - k * v[0]) * h, v[1] + (az - f * v[0] - k * v[1]) * h];
+      if (drawnGap !== p.gap) draw(); const w = windAt({ ...p, mode: 'forces' }), f = p.spin ? w.f * (p.lat < 0 ? -1 : 1) : 0, k = w.k;
+      let left = dt * FAST; while (left > 0) { const h = Math.min(300, left); left -= h;
+        const az = -w.P; // the push points towards the low, which lies at −z; +x is a turn to the right of it
+        v = [v[0] + (-f * v[1] - k * v[0]) * h, v[1] + (az + f * v[0] - k * v[1]) * h];
         at = [at[0] + (v[0] * h) / SC, at[1] + (v[1] * h) / SC];
       }
-      if (Math.abs(at[0]) > W / 2 - 0.2 || Math.abs(at[1]) > D / 2 - 0.2) { at = [1.6, 1.5]; v = [0, 0]; pts = []; }
+      if (Math.abs(at[0]) > W / 2 - 0.2 || Math.abs(at[1]) > D / 2 - 0.2 || (p.lat < 0 ? -1 : 1) !== side) { side = p.lat < 0 ? -1 : 1; begin(); }
       dot.position.set(at[0], Y + 0.2, at[1]); pts.push([at[0], Y + 0.06, at[1]]); if (pts.length > 140) pts.shift();
       trail.set(pts.length > 1 ? pts : [[at[0], Y + 0.06, at[1]], [at[0], Y + 0.06, at[1]]]);
       const S = 1 / Math.max(1e-4, w.P * 1.6), from = [at[0], Y + 0.22, at[1]];
       A.pgf.set(from, [from[0], from[1], from[2] - w.P * S]);
-      A.cor.set(from, [from[0] + f * v[1] * S, from[1], from[2] - f * v[0] * S]); A.cor.visible = p.spin && Math.hypot(v[0], v[1]) > 1;
+      A.cor.set(from, [from[0] - f * v[1] * S, from[1], from[2] + f * v[0] * S]); A.cor.visible = p.spin && Math.hypot(v[0], v[1]) > 1;
       A.fric.set(from, [from[0] - k * v[0] * S, from[1], from[2] - k * v[1] * S]); A.fric.visible = Math.hypot(v[0], v[1]) > 1;
       const sp = Math.hypot(v[0], v[1]), vs = 0.9 / Math.max(6, w.V); A.wind.set([at[0], Y + 0.1, at[1]], [at[0] + v[0] * vs, Y + 0.1, at[1] + v[1] * vs]); A.wind.visible = sp > 1;
       void tags; void rand; void t;
-      if ((clock -= dt) < 0) { clock = 0.15; s.read('a', `${fmt(w.P * 1000, 2)} thousandths of a m/s², towards the low`); s.read('b', p.spin ? `turns it ${p.lat < 0 ? 'left' : 'right'}, ${fmt(w.f * 1e5, 1)} hundred-thousandths per second` : 'switched off'); s.read('c', `holds it back, angle ${fmt(TILT[p.ground])}°`); s.read('d', !p.spin ? 'straight into the low' : `at ${fmt(sp * 3.6)} km/h, ${fmt(w.angle)}° across the lines`); }
+      if ((clock -= dt) < 0) { clock = 0.15; s.read('a', `${fmt(w.P * 1000, 2)} thousandths of a m/s², towards the low`); s.read('b', p.spin ? `${fmt(w.f * sp * 1000, 2)} thousandths, to the ${p.lat < 0 ? 'left' : 'right'} of its path` : 'switched off'); s.read('c', `${fmt(k * sp * 1000, 2)} thousandths, straight backwards`); s.read('d', !p.spin ? 'going straight into the low' : `${fmt(sp * 3.6)} km/h, ${fmt(Math.atan2(-v[1], Math.abs(v[0])) / DEG)}° across the lines`); }
     },
     chart(ctx, w, h, c) { speedChart(ctx, w, h, c, p); },
   };
@@ -220,8 +222,8 @@ function slice(s) {
   // What the town measures. Cold front: a sharp drop and a jump in the wind; warm front: a slow rise.
   const weather = (hour) => {
     const d = ahead(hour); // kilometres of the front ahead of the town, negative once it has passed
-    if (p.kind === 'cold') { const u = smooth(-d, -12, 25); return { T: lerp(21, 12, u), P: 1006 + 8 * Math.abs(d) / 60 + (d < 0 ? 4 * smooth(-d, 0, 70) : 0), wind: lerp(200, 290, smooth(-d, -8, 12)), rain: Math.exp(-((d / 18) ** 2)), cloudy: smooth(-d, -60, 10) * (1 - smooth(-d, 25, 110)) }; }
-    const u = smooth(-d, -160, 20); return { T: lerp(8, 16, u), P: 1004 + 10 * Math.abs(d) / 220 + (d < 0 ? 1 * smooth(-d, 0, 80) : 0), wind: lerp(130, 215, smooth(-d, -60, 30)), rain: 0.55 * smooth(-d, -260, -10) * smooth(d, -35, 15), cloudy: smooth(-d, -340, 20) };
+    if (p.kind === 'cold') { const u = smooth(-d, -12, 25); return { T: lerp(21, 12, u), P: d > 0 ? 1006 + 8 * (1 - Math.exp(-d / 80)) : 1006 + 12 * (1 - Math.exp(d / 120)), wind: lerp(200, 290, smooth(-d, -8, 12)), rain: Math.exp(-((d / 18) ** 2)), cloudy: smooth(-d, -60, 10) * (1 - smooth(-d, 25, 110)) }; }
+    const u = smooth(-d, -160, 20); return { T: lerp(8, 16, u), P: d > 0 ? 1004 + 8 * (1 - Math.exp(-d / 100)) : 1004, wind: lerp(130, 215, smooth(-d, -60, 30)), rain: 0.55 * smooth(-d, -260, -10) * smooth(d, -35, 15), cloudy: smooth(-d, -340, 20) };
   };
   return {
     root, start() { log.length = 0; },
@@ -236,11 +238,12 @@ function slice(s) {
       }
       clouds.forEach((q, i) => { const base = p.kind === 'cold' ? x0 + lerp(-0.6, 0.9, q.u) : x0 + lerp(0.4, 5.5, q.u), hgt = p.kind === 'cold' ? lerp(2.3, 3.6, Math.sin(q.u * Math.PI)) : lerp(2.2, 3.4, q.u); q.m.position.set(base + 0.1 * Math.sin(t * 0.3 + i), hgt, lerp(-1.2, 0.4, (i % 3) / 2)); q.m.scale.setScalar(p.kind === 'cold' ? lerp(1.3, 0.8, q.u) : lerp(1.1, 0.7, q.u)); });
       let k = 0; for (const d of drops) { d.u += dt * 0.9; if (d.u > 1) { d.u = 0; d.x = (p.kind === 'cold' ? rand.range(-0.5, 0.9) : rand.range(0.4, 4.4)); d.y = rand.range(-0.2, 0.3); } const wet = p.kind === 'cold' ? 1 : 0.6; if (k < Math.round(NR * w.rain * wet)) rain.at(k++, x0 + d.x, lerp(2.9, 1.55, d.u) + d.y, lerp(-1.2, 0.5, (k % 5) / 4), 1); } rain.show(k).done();
-      vane.rotation.y = -(w.wind - 180) * DEG; void home;
+      vane.rotation.y = (90 - w.wind) * DEG; // north lies at −z, east at +x; the arrow points to where the wind comes from
+      void home;
       if ((clock -= dt) < 0) { clock = 0.12; const d = ahead(p.hour); s.read('a', Math.abs(d) < 3 ? 'going over the town now' : d > 0 ? `${fmt(d)} km away, coming` : `${fmt(-d)} km past the town`); s.read('b', `${fmt(w.T, 1)} °C`); s.read('c', `${fmt(w.P)} hPa`); s.read('d', w.rain > 0.45 ? (p.kind === 'cold' ? 'a short, heavy shower' : 'steady light rain') : w.cloudy > 0.6 ? 'grey and windy' : d > 0 ? 'still fine, cloud in the west' : 'clearing, cooler, brisk wind'); }
     },
     chart(ctx, w, h, c) {
-      const { mx, my } = plot(ctx, { x: 60, y: 10, w: w - 100, h: h - 34, c, grid: 3, xmin: 0, xmax: 12, ymin: 0, ymax: 24, series: [{ data: log.map((d) => [d[0], d[1]]), color: c.hot, width: 2.8 }, { data: log.map((d) => [d[0], (d[2] - 996) * 1.1]), color: c.cold, width: 2.4, dash: [6, 4] }] });
+      const { mx, my } = plot(ctx, { x: 60, y: 10, w: w - 166, h: h - 34, c, grid: 3, xmin: 0, xmax: 12, ymin: 0, ymax: 24, series: [{ data: log.map((d) => [d[0], d[1]]), color: c.hot, width: 2.8 }, { data: log.map((d) => [d[0], (d[2] - 1000) * 1.2]), color: c.cold, width: 2.4, dash: [6, 4] }] });
       ctx.strokeStyle = c.ink; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(mx(p.hour), 10); ctx.lineTo(mx(p.hour), h - 26); ctx.stroke();
       label(ctx, '24 °C', 54, 20, { color: c.hot, size: 11, align: 'right' }); label(ctx, '0 °C', 54, my(0) + 3, { color: c.hot, size: 11, align: 'right' });
       label(ctx, 'temperature', w - 92, 24, { color: c.hot, size: 12 }); label(ctx, 'pressure', w - 92, 40, { color: c.cold, size: 12 });

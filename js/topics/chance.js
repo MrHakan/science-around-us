@@ -45,8 +45,8 @@ export default {
       title: 'How we found out', deeper: true,
       body: [
         '<p>Probability began with gambling questions in the 1650s, in letters between Blaise Pascal and Pierre de Fermat. Jacob Bernoulli then proved what everyone had assumed: that the measured share settles on the true chance as the throws go on. His book appeared in 1713, eight years after his death.</p>',
-        '<p>The bell-shaped curve came from de Moivre in 1733 and was put to work by Gauss and Laplace. Francis Galton had the board with the pegs built in the 1870s to show the curve to visitors; he called it the quincunx.</p>',
-        '<p>The rule for turning a test result into a chance was written down by Thomas Bayes and published in 1763, two years after his death. Doctors still get it wrong today, unless the numbers are given as people out of a thousand.</p>',
+        '<p>The bell-shaped curve came from de Moivre in 1733 and was put to work by Gauss and Laplace. Francis Galton described the board with the pegs in a book of 1889. He set the pegs in the pattern called a quincunx, like the five dots on a die, and the board still goes by that name.</p>',
+        '<p>How to reason backwards, from what happened to the chances behind it, was worked out by Thomas Bayes. His friend Richard Price found the essay among his papers after his death, and it was printed in 1763. Doctors still get it wrong today, unless the numbers are given as people out of a thousand.</p>',
       ].join(''),
     },
     {
@@ -110,8 +110,8 @@ export default {
   sources: [
     { title: 'Statistics, section 3.1: Terminology', by: 'OpenStax', url: 'https://openstax.org/books/statistics/pages/3-1-terminology' },
     { title: 'Natural frequencies improve Bayesian reasoning in simple and complex inference tasks', by: 'U. Hoffrage et al.', year: 2015, url: 'https://doi.org/10.3389/fpsyg.2015.01473' },
-    { title: 'Natural Inheritance (the quincunx)', by: 'F. Galton', year: 1889, url: 'https://archive.org/details/naturalinherita01galtgoog' },
-    { title: 'An Essay towards solving a Problem in the Doctrine of Chances', by: 'T. Bayes, R. Price', year: 1763, url: 'https://doi.org/10.1098/rstl.1763.0053' },
+    { title: 'Natural Inheritance (the board with pins, page 63)', by: 'F. Galton', year: 1889, url: 'https://archive.org/details/naturalinherita01galtgoog' },
+    { title: 'An Essay towards solving a Problem in the Doctrine of Chances', by: 'T. Bayes, R. Price', year: 1763, url: 'https://zenodo.org/records/1432246' },
     { title: 'Position paper on screening for breast cancer by the European Society of Breast Imaging', by: 'F. Sardanelli et al.', year: 2017, url: 'https://doi.org/10.1007/s00330-016-4612-z' },
   ],
 };

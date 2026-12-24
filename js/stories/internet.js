@@ -1,0 +1,61 @@
+export default [
+  {
+    slug: 'how-does-a-picture-get-to-the-other-side',
+    q: 'How does a picture get from your phone to a friend far away?',
+    path: ['internet', 'signals'],
+    answer: 'In pieces. Your phone cuts the picture into small packets and writes the address and a number on each. Routers on the way read the address and pass each piece on to the next cable. The other side sorts them by number and asks again for any piece that is missing.',
+    steps: [
+      { title: 'Cut into pieces', text: 'The picture leaves the phone on the left as 24 small pieces. Each one carries the address of the goal and its own number. Real pieces are about 1,500 bytes, and they leave one after another.', view: 'home', set: { mode: 'net', cut: '0', loss: 0 }, act: 'send', hold: 12, memos: [{ at: 'phone', title: 'Packets', text: 'No piece knows the way. It only knows where it wants to go.' }] },
+      { title: 'From router to router', text: 'The black boxes are routers. Each one reads the address, looks into its table and sends the piece down the next cable. None of them knows the whole journey. In life one crossing here takes about two hundredths of a second.', view: 'routers', act: 'send', speed: 0.6, hold: 14, memos: [{ at: 'router', title: 'Only the next step', text: 'The table says which cable is best for which address.' }] },
+      { title: 'A digger cuts a cable', text: 'Now a cable is cut. Pieces that run into the gap are lost. The routers notice, tell each other, and work out a new way round. A moment later the pieces take a different road.', view: 'home', act: 'send', set: { cut: '1' }, ease: 0, hold: 18, memos: [{ at: 'cutspot', title: 'Lost here', text: 'Nobody has to repair anything first. The rest of the web still works.' }] },
+      { title: 'Missing pieces come again', text: 'The cable is mended. But on a bad connection some pieces vanish on the way. The other side sees from the numbers which ones are missing, and the phone sends those again. In the chart they are the long lines.', view: 'home', set: { cut: '0', loss: 20 }, act: 'send', hold: 19, memos: [{ at: 'server', title: 'Sorted by number', text: 'Late pieces drop into their empty places.' }] },
+      { title: 'A second cable goes', text: 'Now two cables are cut, and there is still a way. It is a little longer, that is all. The idea is from the 1960s: a web with many ways has no single place where everything breaks.', view: 'home', set: { cut: '2', loss: 0 }, ease: 0, act: 'send', hold: 18, memos: [{ at: 'cutspot', title: 'And around again', text: 'A message fails only when no way at all is left.' }] },
+      { title: 'All there', text: 'With the last piece the picture is complete. The cables carried no picture, only numbers in small parcels. A song, a call and a web page travel in the same way, mixed together on the same cables.', view: 'goal', set: { cut: '0' }, act: 'send', hold: 14, memos: [{ at: 'server', title: 'Put together', text: 'Your friend’s phone never notices the detours.' }] },
+    ],
+    sources: [
+      { title: 'RFC 791: Internet Protocol', by: 'J. Postel', year: 1981, url: 'https://www.rfc-editor.org/rfc/rfc791' },
+      { title: 'RFC 9293: Transmission Control Protocol (TCP)', by: 'W. Eddy', year: 2022, url: 'https://www.rfc-editor.org/rfc/rfc9293' },
+      { title: 'Computer Networks: A Systems Approach, section 3.4: Routing', by: 'L. Peterson, B. Davie', url: 'https://book.systemsapproach.org/internetworking/routing.html' },
+      { title: 'On Distributed Communications: I. Introduction to Distributed Communications Networks', by: 'P. Baran', year: 1964, url: 'https://www.rand.org/pubs/research_memoranda/RM3420.html' },
+    ],
+  },
+  {
+    slug: 'do-messages-to-other-continents-go-through-space',
+    q: 'Do messages to other continents go through space?',
+    path: ['internet', 'optics'],
+    answer: 'Almost never. More than 99 per cent of the data between continents runs through cables on the sea floor, as flashes of light in glass fibres. A satellite that stands still in the sky is so far up that every answer comes half a second late, and it can carry much less.',
+    steps: [
+      { title: 'A cable across the Atlantic', text: 'The blue line is a cable on the sea floor from England to America. A flash of light runs through it to New York and back again. We drew it forty times slower than in life.', view: 'cable', set: { mode: 'cable', goal: 'ny', by: 'sea' }, hold: 13, memos: [{ at: 'pulse', title: 'Light in glass', text: 'It covers 200,000 kilometres in a second, two thirds of the speed in space.' }] },
+      { title: 'Up to a satellite', text: 'This satellite circles exactly as fast as the Earth turns, so a dish can always point at it. That works only at one height: 36,000 kilometres, drawn to scale here. Watch how long the flash is on its way.', view: 'orbit', set: { by: 'geo' }, hold: 21, memos: [{ at: 'far', title: 'Standing still', text: 'Television from space comes from here.' }] },
+      { title: 'Half a second for an answer', text: 'There and back by the high satellite takes half a second, through the cable less than a tenth. In a talk that is long enough for two people to start speaking at the same moment.', view: 'orbit', hold: 14, memos: [{ at: 'pulse', title: 'Not the fault of the satellite', text: 'Nothing is faster than light. The way is too long.' }] },
+      { title: 'Low satellites', text: 'Newer satellites fly only 550 kilometres up, and there are thousands of them. In empty space light is faster than in glass, so this way could even beat the cable. But the cables carry far more data.', view: 'cable', set: { by: 'low' }, hold: 13, memos: [{ at: 'pulse', title: 'Good where no cable goes', text: 'On ships, in deserts, after an earthquake.' }] },
+      { title: 'What lies on the sea floor', text: 'Such a cable is no thicker than a garden hose. Plastic, copper and steel wires protect a few glass fibres as thin as hairs. The copper brings power to amplifiers, which refresh the light about every 70 kilometres.', view: 'inside', set: { mode: 'inside', pairs: 12, shore: false }, hold: 15, memos: [{ at: 'coin', title: 'To scale', text: 'A one-euro coin next to the cable.' }] },
+      { title: 'Millions of films at once', text: 'These 24 fibres carry 300 million million bits every second, enough for 60 million films. Some two hundred times a year a cable is damaged, mostly by anchors and fishing gear. The data then takes another way until a ship has mended it.', view: 'fibres', hold: 15, memos: [{ at: 'glass', title: 'Half there, half back', text: 'One pair is a two-way road.' }] },
+    ],
+    sources: [
+      { title: 'Volcanic eruptions and the global subsea telecommunications network', by: 'M. A. Clare et al.', year: 2025, url: 'https://doi.org/10.1007/s00445-025-01832-1' },
+      { title: 'Submarine cables and the oceans: connecting the world', by: 'L. Carter et al.', year: 2009, url: 'https://www.iscpc.org/documents/?id=132' },
+      { title: 'Toward SDM-Based Submarine Optical Networks: A Review of Their Evolution and Upcoming Trends', by: 'C. Papapavlou et al.', year: 2022, url: 'https://doi.org/10.3390/telecom3020015' },
+      { title: 'Submarine Cable Frequently Asked Questions', by: 'TeleGeography', url: 'https://www2.telegeography.com/submarine-cable-faqs-frequently-asked-questions' },
+      { title: 'Recommendation G.114: One-way transmission time', by: 'International Telecommunication Union', year: 2003, url: 'https://www.itu.int/rec/T-REC-G.114-200305-I/en' },
+      { title: 'Measuring a Low-Earth-Orbit Satellite Network', by: 'J. Pan et al.', year: 2023, url: 'https://arxiv.org/abs/2307.06863' },
+    ],
+  },
+  {
+    slug: 'why-does-a-film-stop-to-load',
+    q: 'Why does a film suddenly stop and load?',
+    path: ['internet', 'signals'],
+    answer: 'Your phone does not show the film as it arrives. It keeps a small store of seconds that have come in early and plays from that. A short gap in the line only empties the store a little. If the line brings less than the film uses, the store runs dry and the picture stops.',
+    steps: [
+      { title: 'A store for bad moments', text: 'Every block is one second of film that has arrived. The film needs 5 million bits a second, the line brings 8. So the store in the glass fills up while the film runs. Everything here runs three times faster than in life.', view: 'video', set: { mode: 'video', line: 8, film: 'hd', gaps: false, smart: false }, act: 'play', hold: 14, memos: [{ at: 'stock', title: 'The store', text: 'It is filled from above and played from below.' }] },
+      { title: 'The line drops out', text: 'Now the line has gaps: for some seconds almost nothing arrives, because you walk behind a wall or others share the line. The store sinks, but the film runs on. You notice nothing.', view: 'video', set: { gaps: true, line: 14 }, act: 'play', hold: 18, memos: [{ at: 'pipe', title: 'A gap', text: 'Watch the store sink in the chart.' }] },
+      { title: 'Too much for the line', text: 'You switch to 4K. This picture needs 15 million bits a second, and the line brings 8. Each second of film takes almost two seconds to arrive. The store empties, and the picture stands still.', view: 'video', set: { gaps: false, line: 8, film: 'uhd' }, act: 'play', hold: 18, memos: [{ at: 'screen', title: 'Waiting', text: 'It starts again when four seconds are in store, and soon stops again.' }] },
+      { title: 'A clever player', text: 'The line still has gaps, and 4K is still chosen. But this player looks at its store and asks for a smaller picture when it gets low. The film turns blurred for a while, but it goes on.', view: 'video', set: { smart: true, gaps: true }, act: 'play', hold: 18, memos: [{ at: 'bottom', title: 'Mixed blocks', text: 'Light blue is a small picture, green is Full HD, violet is 4K.' }] },
+      { title: 'Why the start takes a moment', text: 'At the start the store is empty, so the player waits for the first seconds before it shows anything. For a live match the store must stay small. That is why live pictures stop more easily.', view: 'store', set: { smart: false, gaps: false, film: 'hd', line: 6 }, act: 'play', hold: 14, memos: [{ at: 'stock', title: 'Still low', text: 'The line is hardly faster than the film.' }] },
+    ],
+    sources: [
+      { title: 'Using the Buffer to Avoid Rebuffers: Evidence from a Large Video Streaming Service', by: 'T.-Y. Huang et al.', year: 2014, url: 'https://arxiv.org/abs/1401.2209' },
+      { title: 'Netflix-recommended internet speeds', by: 'Netflix Help Center', url: 'https://help.netflix.com/en/node/306' },
+    ],
+  },
+];

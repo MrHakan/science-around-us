@@ -161,7 +161,7 @@ function hours(ctx, w, h, c, log, state, s) {
 function closeUp(s) {
   const { p, THREE } = s, { root, take, on } = own(s), rand = s.rng(14), state = nose(s);
   const C = [-1.0, 2.5, 0], RC = 1.25;
-  take(s.disc(26, '#f0dfd6', { rough: 1 }), 0, 0, -6); take(s.box(26, 6, 0.2, '#f6e8e2', { r: 0, cast: false }), 0, 3, -6);
+  take(s.disc(26, '#f0dfd6', { rough: 1 }), 0, 0, -6); take(s.box(32, 14, 0.2, '#f6e8e2', { r: 0, cast: false }), 0, 7, -6);
   const cell = s.sculpt([{ ball: [0, 0, 0], r: RC }, { ball: [0.7, 0.5, 0.3], r: 0.55, melt: 0.3 }, { ball: [-0.75, -0.3, 0.2], r: 0.6, melt: 0.3 }], 'violet', { cell: 0.05, melt: 0.15, rough: 0.4, opacity: 0.55 }); take(cell, ...C);
   take(s.ball(0.42, '#6a4b86', { at: [C[0] - 0.1, C[1] - 0.1, C[2] - 0.35] }));
   // Bags of histamine inside.
@@ -173,7 +173,7 @@ function closeUp(s) {
   const V = [2.3, 1.75, 0], vessel = s.mesh(new THREE.CylinderGeometry(0.42, 0.42, 4.4, 24, 1, true).rotateZ(Math.PI / 2), '#b8554c', { side: 'double', rough: 0.5 }); take(vessel, ...V);
   const ND = 9, docks = Array.from({ length: ND }, (_, i) => { const m = s.sculpt([{ limb: [[0, 0, 0], [0, 0.2, 0]], r: [0.12, 0.1] }, { limb: [[0, 0.2, 0], [-0.1, 0.3, 0]], r: [0.07, 0.05] }, { limb: [[0, 0.2, 0], [0.1, 0.3, 0]], r: [0.07, 0.05] }], 'good', { cell: 0.02, melt: 0.03, rough: 0.45 }); take(m, V[0] - 1.8 + i * 0.45, V[1] + 0.4, V[2] + 0.1); m.material = m.material.clone(); return m; });
   const NH2 = 44, flo = s.many('ball', NH2, 'orange', { r: 0.1, cast: false }); take(flo.mesh); const flow = Array.from({ length: NH2 }, () => ({ live: false, x: 0, y: 0, vx: 0, vy: 0, stuck: -1 }));
-  s.label('mast cell', on(() => [C[0] - 0.1, C[1] + RC + 0.45, C[2]]), { side: 'top', plain: true }); s.label('blood vessel', on(() => [V[0] + 1.9, V[1] - 0.1, V[2]]), { side: 'right', plain: true });
+  s.label('mast cell', on(() => [C[0] - 0.1, C[1] + RC + 0.8, C[2]]), { side: 'top' }); s.label('blood vessel', on(() => [V[0] + 0.6, V[1] - 0.45, V[2]]), { side: 'bottom' });
   s.anchor('antenna', on(() => { const q = arms[3]; return [q.g.position.x, q.g.position.y + 0.3, q.g.position.z + 0.1]; })); s.anchor('bags', on(() => [C[0] + 0.1, C[1] - 0.2, C[2] + RC * 0.6])); s.anchor('cell', on(() => [C[0], C[1] + 0.3, C[2] + 0.5])); s.anchor('arm', on(() => { const q = arms[6]; return [q.g.position.x, q.g.position.y + 0.4, q.g.position.z]; })); s.anchor('dock', on(() => [docks[4].position.x, docks[4].position.y + 0.35, docks[4].position.z]));
   const free = s.tone('good'), taken = s.tone('orange'), shut = s.tone('blue'), log = []; let clock = 0, burst = 0;
   return {
@@ -200,7 +200,7 @@ function closeUp(s) {
 
 function lunch(s) {
   const { p, THREE } = s, { root, take, on } = own(s), rand = s.rng(17);
-  take(s.disc(16, '#d9cfc0', { rough: 1, tex: 'tiles', texSize: 2.6 }), 0, 0, -3); take(s.box(14, 6, 0.2, '#efe6d8', { r: 0, cast: false }), 0, 3, -4.4);
+  take(s.disc(16, '#d9cfc0', { rough: 1, tex: 'tiles', texSize: 2.6 }), 0, 0, -3); take(s.box(24, 12, 0.2, '#efe6d8', { r: 0, cast: false }), 0, 6, -4.4);
   const desk = table(s, { w: 5.2, d: 2.6, h: 0.16, y: 1.5, legs: 1.34 }); take(desk); const seat = chair(s, { h: 2.1 }); take(seat, -0.1, 0, -1.45);
   const you = person(s, { h: 3.5, shirt: 'teal', trousers: '#46506a', hairstyle: 'short' }); take(you, -0.1, 0.0, -1.3);
   const rest = { lLeg: [-1.5, 0, 0.07], rLeg: [-1.5, 0, -0.07], lShin: [1.45, 0, 0], rShin: [1.45, 0, 0], body: [0.06, 0, 0] };
@@ -213,8 +213,8 @@ function lunch(s) {
   // Red marks on the skin and a swollen face.
   const NW = 26, welts = s.many('ball', NW, 'red', { r: 0.075, cast: false, opacity: 0.85 }); take(welts.mesh);
   const head = you.joints.head; const flush = s.glow('red', 1.3, { opacity: 0 }); take(flush);
-  s.anchor('gut', on(() => [you.position.x + 0.3, 2.05, -0.85])); s.anchor('thigh', on(() => [you.position.x + 0.42, 1.1, -0.55])); s.anchor('face', on(() => head.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0.12, 0.1, 0.2)))); s.anchor('heart', on(() => [you.position.x + 0.2, 2.6, -0.9]));
-  s.label('adrenaline pen', on(() => [pen.position.x, pen.position.y + 0.2, pen.position.z]), { side: 'top', plain: true });
+  s.anchor('gut', on(() => [you.position.x + 0.02, 2.3, -0.85])); s.anchor('thigh', on(() => [you.position.x + 0.2, 1.78, -0.75])); s.anchor('face', on(() => head.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0.12, 0.1, 0.2)))); s.anchor('heart', on(() => [you.position.x + 0.2, 2.6, -0.9]));
+  s.label('adrenaline pen', on(() => [pen.position.x + 0.1, pen.position.y - 0.05, pen.position.z + 0.15]), { side: 'bottom' });
   const log = []; let t0 = -1, bp = BP0, clock = 0, shotAt = -1, held = 0;
   const fall = () => (SHOCK * p.dose) / (p.dose + HALF);
   return {
@@ -233,7 +233,7 @@ function lunch(s) {
       let wn = 0; for (let i = 0; i < NW; i++) { if (skin < (i + 1) / NW) continue; const a = i * 2.39, y = 2.02 + (i / NW) * 0.92, r = 0.29 * Math.sin(i * 1.1 + 1); welts.at(wn++, you.position.x + r, y, -1.08 + 0.03 * Math.cos(a), 0.5 + 0.3 * Math.abs(Math.sin(i))); } welts.show(wn).done();
       const hp = head.getWorldPosition(new THREE.Vector3()); flush.position.copy(hp).add(new THREE.Vector3(0, 0, 0.12)); flush.material.opacity = skin * 0.5;
       held += dt; const slump = bad * 0.7; you.pose({ ...rest, head: [0.1 + slump * 0.6, 0, 0], body: [0.06 + slump * 0.5, 0, 0], lArm: [-0.2 - slump, 0, 0.12], rArm: [-0.25 - slump * 0.4 + (run && min < 1 ? -1.1 : 0), 0, -0.12], rFore: [-0.3 + (run && min < 1 ? -1.3 : 0), 0, 0], lFore: [-0.3, 0, 0] });
-      const using = shotAt > 0 && min - shotAt < 2; pen.position.set(using ? you.position.x + 0.42 : 1.55, using ? 1.08 : 1.61, using ? -0.55 : 0.5); pen.rotation.z = using ? 1.45 : 0;
+      const using = shotAt > 0 && min - shotAt < 2; pen.position.set(using ? you.position.x + 0.2 : 1.55, using ? 2.05 : 1.61, using ? -0.75 : 0.5); pen.rotation.z = using ? 1.45 : 0;
       void t; void held;
       if ((clock -= dt) < 0) {
         clock = 0.12; s.read('a', `${fmt(p.dose)} mg, about ${p.dose < 10 ? 'a crumb' : p.dose < 120 ? 'half a peanut or less' : `${fmt(p.dose / 250, 1)} of a peanut`}`); s.read('b', `${fmt(100 * clamp(p.dose / (p.dose + HALF), 0, 1))} in 100`); s.read('c', `${fmt(bp)} mmHg${bp < 90 ? ', too low' : ''}`);
@@ -244,7 +244,7 @@ function lunch(s) {
       const { mx, my } = plot(ctx, { x: 62, y: 10, w: w - 78, h: h - 34, c, grid: 3, xmin: 0, xmax: 30, ymin: 40, ymax: 130, series: [{ data: log.map((d) => [Math.min(30, d[0]), d[1]]), color: c.hot, width: 2.8 }] });
       ctx.setLineDash([5, 4]); ctx.strokeStyle = c.muted; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(mx(0), my(90)); ctx.lineTo(mx(30), my(90)); ctx.stroke(); ctx.setLineDash([]);
       label(ctx, 'too low', 56, my(90) + 4, { color: c.muted, size: 11, align: 'right' }); label(ctx, '130', 56, 20, { color: c.muted, size: 11, align: 'right' });
-      if (shotAt > 0) { ctx.strokeStyle = c.good; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(mx(shotAt), 10); ctx.lineTo(mx(shotAt), h - 26); ctx.stroke(); label(ctx, 'pen', mx(shotAt) + 5, 24, { color: c.good, size: 12 }); }
+      if (shotAt > 0) { ctx.strokeStyle = c.good; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(mx(shotAt), 10); ctx.lineTo(mx(shotAt), h - 26); ctx.stroke(); label(ctx, 'pen', mx(shotAt) + 6, my(44), { color: c.good, size: 12 }); }
       for (const m of [0, 10, 20, 30]) label(ctx, `${m} min`, mx(m), h - 9, { color: c.muted, size: 11, align: m === 30 ? 'right' : 'center' });
       label(ctx, 'blood pressure after the bite', w - 16, 24, { color: c.muted, size: 11, align: 'right' });
     },

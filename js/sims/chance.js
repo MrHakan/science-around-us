@@ -171,15 +171,17 @@ function screen(s) {
   const spot = (i) => { const col = i % COLS, row = Math.floor(i / COLS); return [O[0] - W / 2 + 0.12 + col * ((W - 0.24) / (COLS - 1)), O[1] + H / 2 - 0.12 - row * ((H - 0.24) / (N / COLS - 1)), O[2] + 0.02]; };
   const order = Array.from({ length: N }, (_, i) => i); for (let i = N - 1; i > 0; i--) { const j = rand.int(0, i); [order[i], order[j]] = [order[j], order[i]]; }
   s.label('a thousand people', on(() => [O[0], O[1] + H / 2 + 0.25, O[2]]), { side: 'top', plain: true });
-  s.anchor('sick', on(() => spot(order.indexOf(0)))); s.anchor('wrong', on(() => spot(order.indexOf(500)))); s.anchor('grid', on(() => [O[0] - 1.2, O[1], O[2] + 0.2])); s.anchor('sure', on(() => [O[0] + 1.3, O[1], O[2] + 0.2]));
-  const ill = s.tone('red'), well = s.tone(s.c.dark ? '#4a5058' : '#cfc8bb'), hit = s.tone('good'), miss = s.tone('warn');
-  let clock = 0, shown = 0;
+  s.anchor('sick', on(() => spot(order.indexOf(0)))); s.anchor('wrong', on(() => spot(order.indexOf(rung)))); s.anchor('grid', on(() => [O[0] - 1.2, O[1], O[2] + 0.2])); s.anchor('sure', on(() => [O[0] + 1.3, O[1], O[2] + 0.2]));
+  const ill = s.tone('red'), well = s.tone(s.c.dark ? '#4a5058' : '#a39a8a'), hit = s.tone('good'), miss = s.tone('warn');
+  let clock = 0, shown = 0, rung = 20;
   return {
     root, start() { shown = 0; },
     update(dt) {
       shown = Math.min(1, shown + dt * 0.8);
       const prev = 1 / Math.round(1010 - p.prev), sens = p.sens / 100, spec = p.spec / 100;
       const nIll = Math.max(1, Math.round(N * prev)), nTP = Math.round(nIll * sens), nFP = Math.round((N - nIll) * (1 - spec));
+      // The marker for a wrong positive sits on a ring near the middle of the left half.
+      rung = nIll; for (let q = nIll, best = 9; q < nIll + nFP; q++) { const [x, y] = spot(order.indexOf(q)), d = Math.hypot(x + 1.4, y - 2.2); if (d < best) { best = d; rung = q; } }
       let k = 0, r = 0;
       for (let i = 0; i < N; i++) { const q = order[i], sick = q < nIll, pos = sick ? q < nTP : q - nIll < nFP, [x, y, z] = spot(i);
         dots.at(k, x, y, z, sick ? 2.3 : 1).tint(k, sick ? ill : well); k++;
@@ -194,7 +196,7 @@ function screen(s) {
       const X = 92, W2 = w - X - 24, H = 26;
       const bar = (y, parts, name) => { let x = X; label(ctx, name, X - 10, y + 19, { color: c.ink, size: 12, align: 'right' }); for (const [v, col] of parts) { const ww = (v / pos) * W2; ctx.fillStyle = col; ctx.fillRect(x, y, Math.max(1, ww), H); x += ww; } };
       bar(16, [[nTP, c.good], [nFP, c.warn]], 'test says yes');
-      label(ctx, `${fmt(nTP)} really ill`, X + 8, 16 + 44, { color: c.good, size: 12 }); label(ctx, `${fmt(nFP)} healthy, wrongly positive`, X + 8 + 150, 16 + 44, { color: c.warn, size: 12 });
+      label(ctx, `${fmt(nTP)} really ill`, X + 8, 16 + 44, { color: c.good, size: 12 }); label(ctx, `${fmt(nFP)} healthy${w < 520 ? '' : ', wrongly positive'}`, w - 24, 16 + 44, { color: c.warn, size: 12, align: 'right' });
       const line = Array.from({ length: 60 }, (_, i) => { const q = 1 / (2 + i * 16.6); return [1 / q, 100 * truly(q, sens, spec)]; });
       const { mx, my } = plot(ctx, { x: X, y: 78, w: W2, h: h - 100, c, grid: 1, xmin: 2, xmax: 1000, ymin: 0, ymax: 100, series: [{ data: line, color: c.accent, width: 2.4 }] });
       ctx.fillStyle = c.hot; ctx.beginPath(); ctx.arc(mx(clamp(1 / prev, 2, 1000)), my(100 * truly(prev, sens, spec)), 4.5, 0, TAU); ctx.fill();

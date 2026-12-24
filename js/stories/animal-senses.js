@@ -16,7 +16,7 @@ export default [
       { title: 'How the bat got its buzz', by: 'J. M. Ratcliffe et al.', year: 2013, url: 'https://doi.org/10.1098/rsbl.2012.1031' },
       { title: 'Intensity and directionality of bat echolocation signals', by: 'L. Jakobsen et al.', year: 2013, url: 'https://doi.org/10.3389/fphys.2013.00089' },
       { title: 'Light-emitting diode street lights reduce last-ditch evasive manoeuvres by moths to bat echolocation calls', by: 'A. Wakefield et al.', year: 2015, url: 'https://doi.org/10.1098/rsos.150291' },
-      { title: 'Tiger Moth Jams Bat Sonar', by: 'A. J. Corcoran et al.', year: 2009, url: 'https://doi.org/10.1126/science.1174096' },
+      { title: 'High duty cycle moth sounds jam bat echolocation: bats counter with compensatory changes in buzz duration', by: 'Y. Fernández et al.', year: 2022, url: 'https://doi.org/10.1242/jeb.244187' },
     ],
   },
   {
@@ -34,7 +34,7 @@ export default [
     ],
     sources: [
       { title: 'Infrared-sensitive pit organ and trigeminal ganglion in the crotaline snakes', by: 'C. Moon', year: 2011, url: 'https://doi.org/10.5115/acb.2011.44.1.8' },
-      { title: 'Pit viper thermography: the pit organ used by crotaline snakes to detect thermal contrast has poor spatial resolution', by: 'R. W. Clark et al.', year: 2022, url: 'https://doi.org/10.1242/jeb.244478' },
+      { title: 'Infrared-sensing snakes select ambush orientation based on thermal backgrounds', by: 'H. A. Schraft et al.', year: 2019, url: 'https://doi.org/10.1038/s41598-019-40466-0' },
       { title: 'Reduced Performance of Prey Targeting in Pit Vipers with Contralaterally Occluded Infrared and Visual Senses', by: 'Q. Chen et al.', year: 2012, url: 'https://doi.org/10.1371/journal.pone.0034989' },
       { title: 'Rattlesnakes are extremely fast and variable when striking at kangaroo rats in nature', by: 'T. E. Higham et al.', year: 2017, url: 'https://doi.org/10.1038/srep40412' },
     ],

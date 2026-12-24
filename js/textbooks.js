@@ -5,10 +5,10 @@ export const TEXTBOOKS = [
   {
     id: 'openstax-physics', title: 'Physics', by: 'OpenStax', level: 'High school', url: 'https://openstax.org/details/books/physics', free: 'Free, CC BY',
     units: [
-      ['1 What is physics?', 'evidence scale chance'], ['2 Motion in one dimension', 'motion-graphs'], ['3 Acceleration', 'motion-graphs forces-motion'], ['4 Forces and Newton’s laws', 'forces-motion friction bridges anchoring propellers'],
+      ['1 What is physics?', 'evidence scale chance growth'], ['2 Motion in one dimension', 'motion-graphs'], ['3 Acceleration', 'motion-graphs forces-motion'], ['4 Forces and Newton’s laws', 'forces-motion friction bridges anchoring propellers'],
       ['5 Motion in two dimensions', 'projectiles springs friction'], ['6 Circular and rotational motion', 'circular-motion spin levers'], ['7 Newton’s law of gravitation', 'gravity orbits'], ['8 Momentum', 'collisions forces-motion'],
       ['9 Work, energy and simple machines', 'energy levers ship-speed'], ['10 Special relativity', 'relativity'], ['11 Thermal energy, heat and work', 'heat phase-changes thermal-expansion'], ['12 Thermodynamics', 'entropy engines gas-laws'],
-      ['13 Waves and their properties', 'waves springs'], ['14 Sound', 'sound musical-sounds hearing resonance radar-sonar'], ['15 Light', 'light-color signals'], ['16 Mirrors and lenses', 'lenses optics'], ['17 Diffraction and interference', 'wave-optics thin-films'],
+      ['13 Waves and their properties', 'waves springs'], ['14 Sound', 'sound musical-sounds hearing resonance radar-sonar'], ['15 Light', 'light-color signals internet encryption error-codes digital-images algorithms'], ['16 Mirrors and lenses', 'lenses optics'], ['17 Diffraction and interference', 'wave-optics thin-films'],
       ['18 Static electricity', 'electric-charge capacitors lightning'], ['19 Electrical circuits', 'circuits resistance home-electricity'], ['20 Magnetism', 'magnetism electric-motors induction'], ['21 The quantum nature of light', 'photons quantum'],
       ['22 The atom', 'atomic-structure spectra nuclear nuclear-energy medical-imaging'], ['23 Particle physics', 'particles'],
     ],
@@ -65,10 +65,10 @@ export const TEXTBOOKS = [
   {
     id: 'meb-fizik', title: 'Fizik 9–12', by: 'MEB, Türkiye', lang: 'tr', level: 'Lise', url: 'https://tymm.meb.gov.tr/ogretim-programlari/ders/fizik-dersi', free: 'Resmî program',
     units: [
-      ['9.1 Fizik bilimi ve kariyer keşfi', 'evidence scale chance'], ['9.2 Kuvvet ve hareket: vektörler, temel kuvvetler', 'forces-motion particles'], ['9.3 Akışkanlar: basınç, kaldırma kuvveti, Bernoulli', 'pressure-buoyancy fluid-flow flight canals'], ['9.4 Enerji: ısı, öz ısı, hâl değişimi, ısı aktarımı', 'heat phase-changes thermal-expansion'],
+      ['9.1 Fizik bilimi ve kariyer keşfi', 'evidence scale chance growth'], ['9.2 Kuvvet ve hareket: vektörler, temel kuvvetler', 'forces-motion particles'], ['9.3 Akışkanlar: basınç, kaldırma kuvveti, Bernoulli', 'pressure-buoyancy fluid-flow flight canals'], ['9.4 Enerji: ısı, öz ısı, hâl değişimi, ısı aktarımı', 'heat phase-changes thermal-expansion'],
       ['10.1 Kuvvet ve hareket: sabit hızlı ve ivmeli hareket', 'motion-graphs'], ['10.2 Enerji: iş, güç, mekanik enerji, enerji kaynakları', 'energy clean-power'], ['10.3 Elektrik: akım, Ohm yasası, devreler', 'resistance circuits home-electricity'], ['10.4 Dalgalar, rezonans ve deprem', 'waves springs resonance earth-interior'],
       ['11.1 Serbest düşme, atışlar, limit hız, çembersel hareket', 'projectiles drag circular-motion forces-motion friction'], ['11.2 Elektrik ve manyetizma, indüksiyon, transformatörler', 'electric-charge magnetism induction electric-motors capacitors'], ['11.3 Optik: aynalar, kırılma, fiber optik, mercekler', 'lenses optics light-color'],
-      ['12.1 Tork, denge, momentum, açısal momentum', 'levers bridges collisions spin ship-stability ship-loading'], ['12.2 Enerji: yaylar, enerjinin korunumu, verim', 'springs energy engines'], ['12.3 Kırınım, girişim, elektromanyetik dalgalar', 'wave-optics thin-films signals radar-sonar'], ['12.4 Siyah cisim ışıması, fotoelektrik, yarı ve süper iletkenler, standart model, nükleer enerji', 'photons semiconductors resistance particles spectra nuclear-energy'],
+      ['12.1 Tork, denge, momentum, açısal momentum', 'levers bridges collisions spin ship-stability ship-loading'], ['12.2 Enerji: yaylar, enerjinin korunumu, verim', 'springs energy engines'], ['12.3 Kırınım, girişim, elektromanyetik dalgalar', 'wave-optics thin-films signals radar-sonar internet encryption error-codes digital-images algorithms'], ['12.4 Siyah cisim ışıması, fotoelektrik, yarı ve süper iletkenler, standart model, nükleer enerji', 'photons semiconductors resistance particles spectra nuclear-energy'],
     ],
   },
   {

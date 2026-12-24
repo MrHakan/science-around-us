@@ -253,6 +253,7 @@ What the numbers on these pages rest on, checked in December 2026. Trivial numbe
 | Air rises in a low (cloud, rain) and sinks in a high (clear) | [NOAA JetStream: Air Masses](https://www.noaa.gov/jetstream/synoptic/air-masses) | ok |
 | Cold fronts are steep and give a narrow band of showers; warm fronts are gentle and give wide, layered cloud and light rain | [NOAA JetStream: Air Masses](https://www.noaa.gov/jetstream/synoptic/air-masses) | ok |
 | Slopes of 1:70 (cold) and 1:200 (warm); front speeds 35 and 20 km/h; a rain band of 20 to 30 km | typical textbook values, inside the usual ranges (cold 1:50–1:100, warm 1:100–1:300) | model value, said on the page |
+| The turn is to the right of the motion in the north, so the wind leaves the push towards the low by 90° less the friction angle: anticlockwise round a low and slowly inwards | [Penn State METEO 3](https://courses.ems.psu.edu/meteo3/node/2226); corrected after the first version, where the arrows slid outwards and the parcel turned left | ok |
 | Temperature, pressure and wind traces in the town | curves fitted by us to the typical passage; not one measured day | model value, said on the page |
 | The cold front catches up with the warm front and makes an occlusion | [NOAA JetStream: Norwegian Cyclone Model](https://www.noaa.gov/jetstream/synoptic/norwegian-cyclone-model) | ok; only named on the page |
 | Torricelli 1643; maps after the telegraph; Bjerknes and the Bergen school after 1918 | encyclopaedia and agency histories; no paper opened | ok |

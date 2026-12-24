@@ -50,7 +50,7 @@ export default {
     {
       title: 'What the lab leaves out', deeper: true,
       body: [
-        '<p>The map is a made-up pair of a low and a high, 1,200 kilometres across, not a real weather situation. The drag is chosen so that the wind crosses the isobars by the measured angles; in truth the drag does not simply follow the latitude as it does here, so the angle changes less with latitude than the lab suggests.</p>',
+        '<p>The map is a made-up pair of a low and a high, about 1,300 kilometres across, not a real weather situation. The drag is chosen so that the wind crosses the isobars by the measured angles; in truth the drag does not simply follow the latitude as it does here, so the angle changes less with latitude than the lab suggests.</p>',
         '<p>The slice through the front is a cartoon of the Norwegian picture: one slope, one rain band, a town that only feels what passes over it. Real fronts are ragged, their speed changes, and the air above them is doing its own things. Temperature, pressure and wind at the town follow smooth curves that we fitted to the typical traces, not to one measured day.</p>',
         '<p>Nothing here forecasts anything. Where a low will be tomorrow comes out of a computer that solves the equations of the air on a grid, which is a different job from reading a map.</p>',
       ].join(''),
