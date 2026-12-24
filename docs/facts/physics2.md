@@ -451,3 +451,25 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | Uranium-238 in "A crowd of atoms" turns into thorium-234 | textbook: thorium-234 has a half-life of 24 days, the chain ends as lead-206, as the page says | corrected in the readout; "One nucleus" keeps thorium-234 |
 | Method ends "up to 50,000" years | the lab says so only past 50,000 | corrected: now "past 50,000" |
 | Chest X-ray 14 µSv | [UK government](https://www.gov.uk/government/publications/ionising-radiation-dose-comparisons/ionising-radiation-dose-comparisons): 0.014 mSv, two average days | ok |
+
+## internet
+
+| Claim (short) | Basis | Result |
+|---|---|---|
+| Every piece travels on its own, with address and time to live; the ends number, confirm and repeat | [RFC 791](https://www.rfc-editor.org/rfc/rfc791), [RFC 9293](https://www.rfc-editor.org/rfc/rfc9293), read in the passages used | ok |
+| About 1,500 bytes in a piece | [RFC 894](https://www.rfc-editor.org/rfc/rfc894): the largest data field on Ethernet is 1,500 bytes | ok |
+| Routers find the shortest way from tables, exchange news with neighbours, need seconds to minutes after a break | [Peterson & Davie, 3.4](https://book.systemsapproach.org/internetworking/routing.html) | ok |
+| Light: 200,000 km/s in glass, 300,000 in space | [Peterson & Davie, 1.5](https://book.systemsapproach.org/foundation/performance.html) | ok |
+| Over 99 % of data between continents by cable; 17–22 mm thick; damage mostly by fishing and anchors | [Clare et al. 2025](https://doi.org/10.1007/s00445-025-01832-1) | ok |
+| Over 1.5 million km of cable, about 200 faults a year | [TeleGeography](https://www2.telegeography.com/submarine-cable-faqs-frequently-asked-questions); Clare et al. give 1.7 million km | ok |
+| Layers of a cable; amplifiers about every 70 km, fed through copper; first glass cable across the Atlantic 1988 | [Carter et al. 2009](https://www.iscpc.org/documents/?id=132) | ok |
+| 12 pairs of 25 Tbit/s = 300 Tbit/s (Dunant, in use since 2021) | [Papapavlou et al. 2022](https://doi.org/10.3390/telecom3020015); 60 million films calculated with 5 Mbit/s each | ok |
+| London–New York 6,600 km of cable, 66 ms there and back | calculated along eight points at sea plus 12 % slack (chosen); Papapavlou et al. give about 6,250 km for New York–Bude alone | model value, said on the page |
+| Satellite at 35,786 km: 78,000 km one way, 520 ms there and back | calculated from the geometry, satellite above the equator half-way between the two places | ok |
+| Low satellites at 550 km | [Pan et al. 2023](https://arxiv.org/abs/2307.06863); the way of 6,440 km and 43 ms are calculated for a relay from satellite to satellite | ok; the page says that this is not yet the rule |
+| Under 150 ms one way hardly disturbs a talk, 400 ms is the limit | [ITU-T G.114](https://www.itu.int/rec/T-REC-G.114-200305-I/en) | ok; the lab's words "slight delay" from 150 ms there and back are our choice |
+| 5 million bits a second for Full HD, 15 for 4K | [Netflix](https://help.netflix.com/en/node/306); 1.5 for the small picture is chosen | ok |
+| The player plays one second a second from a store; choosing the quality by the store prevents stops; a store of 240 s | [Huang et al. 2014](https://arxiv.org/abs/1401.2209) | ok; 30 s, the start at 4 s and the steps at 12 and 22 s are our choice |
+| A web without a centre survives losses, 1964 | [Baran 1964](https://www.rand.org/pubs/research_memoranda/RM3420.html) | ok |
+| Davies and the word packet, four computers in 1969, Cerf and Kahn 1974 | [Leiner et al.](https://www.internetsociety.org/internet/history-internet/brief-history-internet/) | ok |
+| A way across a continent passes ten to twenty routers; a good line loses far fewer than one in a hundred | general knowledge, no source opened | ok |

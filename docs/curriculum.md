@@ -637,3 +637,11 @@ the limits of a forecast in `chaos`, and "does a medicine really work" in `evide
 ### Physics
 
 - **chance** — Chance and probability. A Galton board, the birthday surprise, and why a positive test for a rare illness is often wrong. Builds on: evidence, entropy, chaos, populations.
+
+## Added in the fifth round: information and numbers
+
+A new group in physics, next to `signals`, `semiconductors` and `chance`. These six ideas explain machines that people use every
+day without seeing inside. The neighbours were read first: radio waves and walls stay in `signals`, the adding machine
+of switches in `semiconductors`, bacteria and people that multiply in `populations` and `microbes`.
+
+- **internet** — How the internet carries a message. Packets and routers, cables on the sea floor against satellites, and why a film stops to load. Builds on: signals, optics, semiconductors.
