@@ -22,7 +22,7 @@ const SHORT = {
   greenhouse: 'Climate', 'plate-tectonics': 'Plates', stars: 'Stars', universe: 'Universe',
   evidence: 'Fair tests', chance: 'Chance', levers: 'Levers', collisions: 'Collisions', friction: 'Friction', spin: 'Spin', flight: 'Flight',
   'ship-stability': 'Ships', 'surface-tension': 'Bubbles', 'phase-changes': 'Boiling & freezing', engines: 'Engines & fridges',
-  resonance: 'Resonance', 'thin-films': 'Shimmer', semiconductors: 'Chips & LEDs', chaos: 'Chaos', signals: 'Wi-Fi', internet: 'Internet', encryption: 'Encryption', 'error-codes': 'QR codes',
+  resonance: 'Resonance', 'thin-films': 'Shimmer', semiconductors: 'Chips & LEDs', chaos: 'Chaos', signals: 'Wi-Fi', internet: 'Internet', encryption: 'Encryption', 'error-codes': 'QR codes', 'digital-images': 'Digital photos',
   'home-electricity': 'Mains power', soap: 'Soap', crystals: 'Crystals', materials: 'Materials', batteries: 'Batteries',
   cooking: 'Cooking', ozone: 'Ozone', nutrition: 'Nutrition', 'gene-editing': 'Gene editing', embryo: 'Embryo', muscles: 'Muscles',
   plants: 'Plants', vision: 'Vision', learning: 'Memory', 'body-clock': 'Sleep', flocking: 'Flocks', 'solar-system': 'Planets',

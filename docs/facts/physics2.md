@@ -515,3 +515,18 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | Voyager 2 used Reed-Solomon codes at Uranus and Neptune; turbo codes, close to the limit, came in 1993 | [Rice 2024](https://doi.org/10.3390/e26080694) | ok |
 | Four hours to Neptune | calculated: 30 times 8.3 minutes | ok |
 | Bank accounts, books, discs, digital television | general knowledge, no source opened | ok |
+
+## digital-images
+
+| Claim | Basis | Result |
+|---|---|---|
+| Points, three numbers of 0 to 255, brightness and two colour parts, eye less good at colour, blocks of 8 × 8, 64 patterns, rounding, zigzag, runs of zeros | [Peterson & Davie, 7.2](https://book.systemsapproach.org/data/multimedia.html); [ITU-T T.81](https://www.w3.org/Graphics/JPEG/itu-t81.pdf), read in the passages used | ok |
+| The lab's JPEG is a real one | same tables and steps; compared with the library Pillow at seven qualities: size of the picture data 110 against 99 bytes (quality 5), 840 against 823 (75), 1,948 against 1,913 (95); mean difference of the points 1.5 to 3 of 255 | ok; header of about 340 bytes left out, said on the page |
+| Quality 75: 823 of 10,368 bytes, one 13th; 17.5 of 64 patterns; quality 10: 4.6; quality 5: one 105th | calculated by the lab for this picture | model value |
+| 12 million points × 3 = 36 million bytes; the file on a phone is about ten times smaller | calculated; the factor is an order of magnitude, matching the lab | ok |
+| 256 steps, 17 million colours | calculated: 2²⁴ = 16.8 million | ok |
+| Runs and short signs for frequent things in PNG and ZIP | [PNG](https://www.w3.org/TR/png-3/), [RFC 1951](https://www.rfc-editor.org/rfc/rfc1951) | ok |
+| Drawing 94, photo 2,572, chance 4,625 of 2,592 bytes | calculated: runs in rows, one Huffman code for colours, one for lengths, and the list of colours | model value, said on the page |
+| There is a floor for packing without loss | [Shannon 1948](https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf) | ok |
+| First scanned picture 1957, 176 points a side, a three-month-old | [NIST 2007](https://www.nist.gov/news-events/news/2007/05/fiftieth-anniversary-first-digital-image-marked) | ok |
+| Huffman 1952; sensor filters; HEIC, WebP and AVIF need about half; PNG halves a photo; television of eight million points | general knowledge, no source opened | ok |

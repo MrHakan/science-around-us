@@ -660,6 +660,14 @@ export const SOURCES = {
     {"title":"Creating a QR Code step by step","by":"Project Nayuki","url":"https://www.nayuki.io/page/creating-a-qr-code-step-by-step"},
     {"title":"History of QR Code","by":"DENSO WAVE","url":"https://www.qrcode.com/en/history/"},
   ],
+  "digital-images": [
+    {"title":"Computer Networks: A Systems Approach, section 7.2: Multimedia Data","by":"L. Peterson, B. Davie","url":"https://book.systemsapproach.org/data/multimedia.html"},
+    {"title":"Digital Compression and Coding of Continuous-Tone Still Images (Recommendation T.81)","by":"International Telecommunication Union","year":1992,"url":"https://www.w3.org/Graphics/JPEG/itu-t81.pdf"},
+    {"title":"Portable Network Graphics (PNG) Specification (Third Edition)","by":"World Wide Web Consortium","year":2025,"url":"https://www.w3.org/TR/png-3/"},
+    {"title":"RFC 1951: DEFLATE Compressed Data Format Specification","by":"P. Deutsch","year":1996,"url":"https://www.rfc-editor.org/rfc/rfc1951"},
+    {"title":"A Mathematical Theory of Communication","by":"C. E. Shannon","year":1948,"url":"https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf"},
+    {"title":"Fiftieth Anniversary of First Digital Image Marked","by":"National Institute of Standards and Technology","year":2007,"url":"https://www.nist.gov/news-events/news/2007/05/fiftieth-anniversary-first-digital-image-marked"},
+  ],
   "photons": [
     {"title":"University Physics Volume 3, section 6.1: Blackbody Radiation","by":"OpenStax","url":"https://openstax.org/books/university-physics-volume-3/pages/6-1-blackbody-radiation"},
     {"title":"University Physics Volume 3, section 6.2: Photoelectric Effect","by":"OpenStax","url":"https://openstax.org/books/university-physics-volume-3/pages/6-2-photoelectric-effect"},
