@@ -26,7 +26,7 @@ export default {
     {
       title: 'Where the fires come from',
       body: [
-        '<p>In Türkiye people caused about 88 of 100 forest fires from 1997 to 2024, by accident, carelessness or on purpose. Lightning caused about 12. In the United States people were behind 84 of 100 wildfires that had to be fought from 1992 to 2012. So most fires need not happen at all.</p>',
+        '<p>In Türkiye lightning caused about 12 of 100 forest fires from 1997 to 2024. The others are put down to people, by accident, carelessness or on purpose. But often nobody can prove it: from 2017 to 2022 the cause of about every second fire stayed unknown. In the United States people were behind 84 of 100 wildfires that had to be fought from 1992 to 2012. So most fires need not happen at all.</p>',
         '<p>Climate plays its part in how such fires develop. In the summer of 2025 hot, dry and windy weather came together in Türkiye, Greece and Cyprus. A team of researchers estimated that global warming made this kind of fire weather there about ten times more likely. That was a quick study, and it speaks of the weather and not of single fires.</p>',
       ].join(''),
     },
@@ -69,7 +69,7 @@ export default {
     meaning: 'v is the speed of the front in dry woods with strong wind. It is a rule of thumb: a tenth of the wind speed, doubled for every ten degrees uphill.',
   },
   tryThis: [
-    'Set “Wind” to 40 and “Slope uphill” to 0, 10 and 20. Press “Start the clock” each time and compare “Speed of the front”.',
+    'Switch “Flying embers” off, set “Wind” to 30 and “Slope uphill” to 0, 10 and 20. Press “Start the clock” each time and compare “Speed of the front”.',
     'Raise “Water in dead needles and grass” step by step. From where on does the fire no longer spread?',
     'Choose “A wood with fires” and press “Let the years pass” with 40, 20, 15 and 10 years between fires. When does the wood vanish?',
     'Press “Heat the cone” and watch the scales and the seeds.',
@@ -99,13 +99,14 @@ export default {
       q: 'What starts most forest fires in Türkiye?',
       options: ['People', 'Lightning', 'Glass lying in the grass'],
       answer: 0,
-      why: 'About 88 of 100 fires go back to people, by accident, carelessness or on purpose. Lightning is behind about 12 of 100.',
+      why: 'Lightning is behind only about 12 of 100 fires. The others are put down to people, by accident, carelessness or on purpose, though the cause of many is never found.',
     },
   ],
   sources: [
     { title: 'Evaluating the 10% Wind Speed Rule of Thumb for Estimating a Wildfire’s Forward Spread Rate', by: 'M. G. Cruz and M. E. Alexander', year: 2021, url: 'https://www.iawfonline.org/article/evaluating-the-10-wind-speed-rule-of-thumb-for-estimating-a-wildfires-forward-spread-rate/' },
     { title: 'Influence of Slope on Fire Spread Rate', by: 'B. W. Butler, W. R. Anderson and E. A. Catchpole', year: 2007, url: 'https://www.fs.usda.gov/rm/pubs/rmrs_p046/rmrs_p046_075_082.pdf' },
     { title: 'Long-term temporal trends in lightning-caused forest fire activity in Türkiye', by: 'M. Göltaş', year: 2026, url: 'https://dergipark.org.tr/en/download/article-file/6119953' },
+    { title: 'İnsan faktörü ve iklim krizi bir araya gelince: orman yangınları (in Turkish)', by: 'B. Özyer, Istanbul Planning Agency', year: 2023, url: 'https://ipa.istanbul/uploads/insan-faktoru-ve-iklim-krizi-bir-araya-gelince-orman-yanginlari-40493-8ef2955f.pdf' },
     { title: 'Weather conditions leading to deadly wildfires in Türkiye, Cyprus and Greece made 10 times more likely due to climate change', by: 'World Weather Attribution', year: 2025, url: 'https://www.worldweatherattribution.org/weather-conditions-leading-to-deadly-wildfires-in-turkiye-cyprus-and-greece-made-10-times-more-likely-due-to-climate-change/' },
     { title: 'Human-started wildfires expand the fire niche across the United States', by: 'J. K. Balch et al.', year: 2017, url: 'https://doi.org/10.1073/pnas.1617394114' },
   ],

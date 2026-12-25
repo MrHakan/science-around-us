@@ -20,7 +20,7 @@ export default {
       title: 'Help among strangers',
       body: [
         '<p>Where animals meet again and again, help can be paid back. This is called <span class="term" data-def="Help that is given because, or as long as, it is returned.">reciprocity</span>. In theory it works well. In nature good evidence is rare, for an animal must recognise others and remember what they did.</p>',
-        '<p>The best-known case are vampire bats. A bat that found no blood is fed by others. In one study what a bat had received before counted 8.5 times as much as relatedness. Two of three such pairs were unrelated. But the same researchers warn that the final proof is missing. Nobody had yet shown that bats stop giving when nothing comes back.</p>',
+        '<p>The best-known case are vampire bats. A bat that found no blood is fed by others. In one study what a bat had received before counted 8.5 times as much as relatedness. Two of three such pairs were unrelated. But in 2013 the same researchers warned that the final proof was missing, and in 2020 it still was. Nobody had clearly shown that bats give less when nothing comes back.</p>',
       ].join(''),
     },
     {
@@ -58,7 +58,7 @@ export default {
     'Two cats lick each other’s heads, at the spot where each cannot reach its own.',
     'Bees in the garden take nectar and carry pollen. Neither side does it as a favour.',
     'Crows and gulls call loudly when a hawk appears. All birds around make use of it.',
-    'In a queue it is easier to push in when nobody is watching.',
+    'Two dogs that play take turns at lying below. If one bites too hard, the other stops playing.',
   ],
   misconception: {
     wrong: 'Animals help each other so that their species survives.',

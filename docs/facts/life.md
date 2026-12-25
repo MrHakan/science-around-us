@@ -417,6 +417,7 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | “Most researchers in the field stand by it” | our reading of the reply of 2011 and the review of 2020 | a judgement, not a count |
 | Vampire bats: food received 8.5 times as important as relatedness; 64 % of sharing pairs unrelated | [Carter & Wilkinson 2013](https://doi.org/10.1098/rspb.2012.2573), abstract and passages read | ok |
 | The same authors: proof of reciprocity still needs a test with bats that do not give back | [Carter & Wilkinson 2013](https://doi.org/10.4161/cib.25783), abstract and passages read | ok, on the page |
+| Still open in 2020 | [Carter et al. 2020](https://www.sciencedirect.com/science/article/pii/S0960982220300993), excerpt of the discussion read | ok |
 | Good evidence for paying back is rare among animals | [Clutton-Brock 2009](https://doi.org/10.1038/nature08366), abstract read | ok |
 | Tit for tat won both of Axelrod's tournaments; points 5, 3, 1, 0; a single error starts a chain of paying back; milder rules do better then | [Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/entries/prisoner-dilemma/), passages read; [Axelrod & Hamilton 1981](https://doi.org/10.1126/science.7466396), abstract read | ok |
 | Win-stay, lose-shift can beat tit for tat | [Nowak & Sigmund 1993](https://doi.org/10.1038/364056a0), abstract read | source of the story; the rule itself is not in the lab |
@@ -428,4 +429,4 @@ Results: `ok`, `corrected: was …`, `source added`, `now "about"`, `removed`, `
 | Honeyguide: call raises guiding from 33 to 66 % (Mozambique) | [Spottiswoode et al. 2016](https://doi.org/10.1126/science.aaf4885), abstract read | ok |
 | Birds in Tanzania and Mozambique respond more to the local call | Spottiswoode & Wood 2023, doi 10.1126/science.adh4129, abstract read | “it seems the birds learn it” |
 | Survival in the nest, strength of selection, 1 % newcomers, points of slime, times on the reef | chosen by us | said on the page |
-| Lions, cats, crows, bees in the everyday part | general knowledge | ok |
+| Lions, cats, dogs, crows, bees in the everyday part | general knowledge | ok |

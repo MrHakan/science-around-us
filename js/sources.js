@@ -2092,6 +2092,7 @@ export const SOURCES = {
     {"title":"Evaluating the 10% Wind Speed Rule of Thumb for Estimating a Wildfire’s Forward Spread Rate","by":"M. G. Cruz and M. E. Alexander","year":2021,"url":"https://www.iawfonline.org/article/evaluating-the-10-wind-speed-rule-of-thumb-for-estimating-a-wildfires-forward-spread-rate/"},
     {"title":"Influence of Slope on Fire Spread Rate","by":"B. W. Butler, W. R. Anderson and E. A. Catchpole","year":2007,"url":"https://www.fs.usda.gov/rm/pubs/rmrs_p046/rmrs_p046_075_082.pdf"},
     {"title":"Long-term temporal trends in lightning-caused forest fire activity in Türkiye","by":"M. Göltaş","year":2026,"url":"https://dergipark.org.tr/en/download/article-file/6119953"},
+    {"title":"İnsan faktörü ve iklim krizi bir araya gelince: orman yangınları (in Turkish)","by":"B. Özyer, Istanbul Planning Agency","year":2023,"url":"https://ipa.istanbul/uploads/insan-faktoru-ve-iklim-krizi-bir-araya-gelince-orman-yanginlari-40493-8ef2955f.pdf"},
     {"title":"Weather conditions leading to deadly wildfires in Türkiye, Cyprus and Greece made 10 times more likely due to climate change","by":"World Weather Attribution","year":2025,"url":"https://www.worldweatherattribution.org/weather-conditions-leading-to-deadly-wildfires-in-turkiye-cyprus-and-greece-made-10-times-more-likely-due-to-climate-change/"},
     {"title":"Human-started wildfires expand the fire niche across the United States","by":"J. K. Balch et al.","year":2017,"url":"https://doi.org/10.1073/pnas.1617394114"},
     {"title":"The 10% wind speed rule of thumb for estimating a wildfire’s forward rate of spread in forests and shrublands","by":"M. G. Cruz and M. E. Alexander","year":2019,"url":"https://doi.org/10.1007/s13595-019-0829-8"},
@@ -2105,6 +2106,7 @@ export const SOURCES = {
     {"title":"Fire suppression makes wildfires more severe and accentuates impacts of climate change and fuel accumulation","by":"M. R. Kreider et al.","year":2024,"url":"https://doi.org/10.1038/s41467-024-46702-0"},
     {"title":"Reexamining fire suppression impacts on brushland fire regimes","by":"J. E. Keeley, C. J. Fotheringham and M. Morais","year":1999,"url":"https://doi.org/10.1126/science.284.5421.1829"},
     {"title":"Decreasing Fires in Mediterranean Europe","by":"M. Turco et al.","year":2016,"url":"https://doi.org/10.1371/journal.pone.0150663"},
+    {"title":"2025 was EU’s most destructive wildfire season on record","by":"European Commission, Joint Research Centre","year":2026,"url":"https://joint-research-centre.ec.europa.eu/jrc-news-and-updates/2025-was-eus-most-destructive-wildfire-season-record-2026-03-31_en"},
   ],
   "storms": [
     {"title":"100 Years of Progress in Tropical Cyclone Research","by":"K. Emanuel","year":2018,"url":"https://doi.org/10.1175/AMSMONOGRAPHS-D-18-0016.1"},
