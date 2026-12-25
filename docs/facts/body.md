@@ -471,3 +471,29 @@ Written in December 2026. The lab is a one-compartment model of a painkiller of 
 | Perm breaks and rejoins disulfide bonds | Cloete et al. 2019 | ok |
 | Shaving does not make hair thicker; two kinds of melanin; hair can change its curl in life | general knowledge; follows partly from the dead shaft, no study opened (Lynfield & Macwilliams 1970 only as a title) | ok |
 | Stiffness 4.1 nN m², weight 49 µN per metre, 12 reserve cells, limit of 5, a new hair every 5 years, resting times | chosen by us | said on the page |
+
+## ageing
+
+| Claim | Basis | Result |
+|---|---|---|
+| Selection weakens with age; late harmful genes pile up (Medawar 1952), genes good early and bad late (Williams), repair against offspring (Kirkwood); more accidents do not always bring faster ageing; Hydra and many plants show no ageing | [Flatt & Partridge 2018](https://doi.org/10.1186/s12915-018-0562-z), passages read | ok, called theories |
+| When accidents matter depends on what limits the number of animals | [de Vries et al. 2022](https://doi.org/10.1101/2022.01.27.478060), abstract of the preprint read | ok; the lab limits the newborn, and the page says so |
+| Risk of death rises, stays or falls with age in different species | [Jones et al. 2014](https://doi.org/10.1038/nature12789), abstract read | ok |
+| Removing p16 cells: median life 24–27 % longer in mice; such cells help wounds heal | [Baker et al. 2016](https://doi.org/10.1038/nature16932), passages read | ok, named as mice |
+| The opposite: removing such cells damaged liver and vessels in mice | [Grosse et al. 2020](https://doi.org/10.1016/j.cmet.2020.05.002), abstract read | ok |
+| Mice with very long telomeres lived longer | [Muñoz-Lorente et al. 2019](https://doi.org/10.1038/s41467-019-12664-x), abstract read | ok, named as mice |
+| Mice about 50 thousand letters of telomere, people 5–15; loss per year fits life span better than length | [Whittemore et al. 2019](https://doi.org/10.1073/pnas.1902452116), passages read | ok |
+| Less and broken collagen; elastic fibres fewer with age, clumped with sun; UV sets off cutting enzymes; fine and deep wrinkles | [Shin et al. 2019](https://doi.org/10.3390/ijms20092126), passages read | ok |
+| Old fibre cells make less collagen and have less hold | [Varani et al. 2006](https://doi.org/10.2353/ajpath.2006.051302), abstract read | ok |
+| Stiff thin layer on a soft one folds; fewer elastic fibres make folding easier | [Kruglikov & Scherer 2018](https://doi.org/10.3233/NHA-170037), abstract and passages read | ok |
+| Killifish 1.1 years, mouse 4, mole-rat 31, Brandt's bat 41 (7 g), elephant 65, human 122.5, bowhead 211 | [AnAge](https://genomics.senescence.info/species/index.html), entries read | records, said on the page |
+| Longest life = 4.88·m^0.153 for mammals | worked out by us from the weights and “longevity residuals” in AnAge (elephant 126 %, bat 624 %, human 463 %) | ok; a study of 2026 finds 0.158 |
+| Greenland shark: largest 392 ± 120 years, at least 272; mature at 156 ± 22; bomb carbon only in small ones | [Nielsen et al. 2016](https://doi.org/10.1126/science.aaf1703), abstract read | ok, range on the page |
+| Its heart shows many marks of age | Chiavacci et al. 2026, doi 10.1111/acel.70505, abstract read | ok |
+| Bowhead cells mend DNA well; maximum over 200 years | [Firsanov et al. 2025](https://doi.org/10.1038/s41586-025-09694-5), passages read | ok, “in cells in the lab” |
+| Age of bowheads from the eye lens; old whaling tools found in some whales | George et al. 1999, doi 10.1139/z99-015, abstract read | ok |
+| Bats live far longer than their size suggests | [Wilkinson & Adams 2019](https://doi.org/10.1098/rsbl.2018.0860), passages read | ok |
+| The herd: 25 % harm, 30 % new faults, 240 animals; all percentages and times of the skin model | chosen by us | said on the page |
+| The killifish is mature within 14 days of hatching in the wild | Vrtílek et al. 2018, doi 10.1016/j.cub.2018.06.031, abstract read | ok, “within weeks” |
+| In people, inherited faults that make telomeres very long raise the risk of several cancers | Savage et al. 2024, doi 10.1111/bjh.19851, abstract read | ok, added as the other side |
+| Pinch test, hamster and parrot, mice eaten in their first year, bathing wrinkles from nerves | general knowledge; the last is on the page “Why do your fingers wrinkle in water?” | ok |

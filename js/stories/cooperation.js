@@ -1,0 +1,60 @@
+export default [
+  {
+    slug: 'why-do-animals-help-each-other',
+    q: 'Why do animals help each other?',
+    path: ['cooperation', 'evolution', 'inheritance'],
+    answer: 'Often they help relatives. Relatives share many genes. So a gene that makes its bearer help can spread when the helped ones carry it too. It pays if the gain, times the degree of relatedness, is larger than the cost. Other help is given because the helper gains from it as well, now or later.',
+    steps: [
+      { title: 'An orphan on the branch', text: 'Red squirrels live alone, and each mother cares only for her own young. Now a neighbour has died, and her child is left behind. Shall this mother take it in? One more mouth means a little less milk for all.', view: 'nest', set: { mode: 'kin', rel: 'niece', pups: 2 }, hold: 14, memos: [{ at: 'orphan', title: 'The orphan', text: 'Without help it will die.' }] },
+      { title: 'What it costs', text: 'The balance weighs it up. On the red side lies what her own young lose, because the milk has to go further. With two young that is little: in this lab 0.07 of a life. With more young of her own it gets heavier.', view: 'kin', hold: 14, memos: [{ at: 'scale', title: 'Cost against gain', text: 'Red is lost, green is won.' }] },
+      { title: 'What it brings', text: 'On the green side lies the chance the orphan gets, times its relatedness. A sister’s child shares a quarter of her genes by descent. So 0.43 of a life counts as 0.11 for her genes. That is more than 0.07. The balance tips to the green side.', view: 'kin', act: 'adopt', hold: 16, memos: [{ at: 'pan', title: 'The green pan wins', text: 'A quarter of 0.43 is 0.11.' }] },
+      { title: 'A stranger’s child', text: 'The same nest, but now the orphan is no relative. Then the green pan is empty, however much the little one would gain. In 19 years researchers in Canada saw only five adoptions among 2,230 litters. All five orphans were relatives.', view: 'kin', set: { rel: 'none', pups: 2 }, hold: 16, memos: [{ at: 'pan', title: 'Nothing in the pan', text: 'For her genes nothing is won.' }] },
+      { title: 'Nobody does sums', text: 'No squirrel works out fractions. Mothers that acted this way left more descendants, and so the habit remained. This rule comes from William Hamilton, 1964. How useful it is for insect colonies has been hotly disputed since 2010. Most researchers in the field stand by it.', view: 'nest', set: { rel: 'cousin', pups: 4 }, hold: 15, memos: [{ at: 'mother', title: 'No arithmetic', text: 'She follows her habits, not a sum.' }] },
+    ],
+    sources: [
+      { title: 'Adopting kin enhances inclusive fitness in asocial red squirrels', by: 'J. C. Gorrell et al.', year: 2010, url: 'https://doi.org/10.1038/ncomms1022' },
+      { title: 'The evolution of eusociality', by: 'M. A. Nowak, C. E. Tarnita and E. O. Wilson', year: 2010, url: 'https://doi.org/10.1038/nature09205' },
+      { title: 'Inclusive fitness theory and eusociality', by: 'P. Abbot et al.', year: 2011, url: 'https://doi.org/10.1038/nature09831' },
+    ],
+  },
+  {
+    slug: 'why-does-cheating-not-always-win',
+    q: 'Why does cheating not always win?',
+    path: ['cooperation', 'populations', 'flocking'],
+    answer: 'Because one often meets again. In a single meeting the cheat comes off best. But whoever is cheated can stop helping next time. Then the cheat gets little, while pairs that help each other do well round after round. Yet this does not always work: with mistakes or too much good nature around, cheats can come back.',
+    steps: [
+      { title: 'A helper and a cheat', text: 'Two birds pick ticks from each other’s heads, round after round. To be cleaned brings points, cleaning costs some. The left one always helps, the right one only lets itself be cleaned. After 40 rounds the cheat has 200 points and the helper none.', view: 'pair', set: { mode: 'pair', left: 'help', right: 'cheat', slip: 0 }, act: 'play', hold: 17, memos: [{ at: 'bead', title: 'Green and red', text: 'Green helped, red cheated.' }] },
+      { title: 'Tit for tat', text: 'Now the left bird follows a short rule: help first, then do what the other did last time. It is cheated once and then stops. The cheat ends with only 44 points. This rule won a famous computer tournament around 1980.', view: 'pair', set: { left: 'tit' }, act: 'play', hold: 17, memos: [{ at: 'bead', title: 'Only once', text: 'From round two on nobody helps any more.' }] },
+      { title: 'One slip, long quarrel', text: 'Two birds, both with tit for tat. That would go well for ever. But now and then a bird makes a mistake. The other pays it back, that is paid back again, and so on. One slip can spoil many rounds.', view: 'beads', set: { left: 'tit', right: 'tit', slip: 3 }, act: 'play', hold: 17, memos: [{ at: 'bead', title: 'Back and forth', text: 'Each pays back what the other has just done.' }] },
+      { title: 'Forgive now and then', text: 'With mistakes in play a milder rule does better. It is tit for tat, but after a bad turn it still helps one time in three. That ends the quarrel. It must not forgive too often, though, or cheats will live off it.', view: 'beads', set: { left: 'kind', right: 'kind' }, act: 'play', hold: 17, memos: [{ at: 'bead', title: 'Peace again', text: 'After a slip both soon help again.' }] },
+      { title: 'A whole flock', text: 'Here all four kinds live together, and whoever gets more points has more young. At first the red cheats grow, because they live off the good-natured ones. When these get rare, cheats find few victims. Then those win who help, but not everyone.', view: 'flock', set: { mode: 'flock', slip: 0, nr: 5 }, act: 'breed', speed: 0.8, hold: 17, memos: [{ at: 'bars', title: 'Up and down again', text: 'Cheats need others who let themselves be cheated.' }] },
+      { title: 'Cheats can come back', text: 'Another flock, now with mistakes. For a long time the forgiving ones rule. But strict tit for tat has died out, and some birds help blindly. By luck a few cheats get through, feed on these, and in the end own the flock. Helping is never won for good.', view: 'flock', set: { slip: 5, nr: 4 }, act: 'breed', speed: 2.8, hold: 18, memos: [{ at: 'crowd', title: 'It can tip over', text: 'Try other flocks: most end differently.' }] },
+    ],
+    sources: [
+      { title: 'The evolution of cooperation', by: 'R. Axelrod and W. D. Hamilton', year: 1981, url: 'https://doi.org/10.1126/science.7466396' },
+      { title: 'A strategy of win-stay, lose-shift that outperforms tit-for-tat in the Prisoner’s Dilemma game', by: 'M. Nowak and K. Sigmund', year: 1993, url: 'https://doi.org/10.1038/364056a0' },
+      { title: 'Prisoner’s Dilemma', by: 'S. Kuhn, Stanford Encyclopedia of Philosophy', url: 'https://plato.stanford.edu/entries/prisoner-dilemma/' },
+      { title: 'Cooperation between non-kin in animal societies', by: 'T. Clutton-Brock', year: 2009, url: 'https://doi.org/10.1038/nature08366' },
+    ],
+  },
+  {
+    slug: 'how-can-two-species-work-together',
+    q: 'How can two different species work together?',
+    path: ['cooperation', 'corals', 'ecosystems'],
+    answer: 'It works when each gives what the other needs and costs it little. On reefs a small wrasse eats parasites off larger fish: it gets food, they get rid of pests. The cleaner would rather bite off slime. But bitten fish leave or chase it, and others are watching. So honest work mostly pays.',
+    steps: [
+      { title: 'A cleaning station', text: 'On a coral reef a small striped fish lives at a fixed place, the cleaner wrasse. Bigger fish come to it on their own. They hold still and even open their mouths. The cleaner searches them and eats small blood-sucking crustaceans.', view: 'reef', set: { mode: 'reef', bite: 0, watch: true }, act: 'open', hold: 15, memos: [{ at: 'station', title: 'At work', text: 'Up to 2,300 inspections and 1,200 parasites on one day.' }] },
+      { title: 'Tempted to cheat', text: 'The cleaner likes the slime on the skin better than the parasites. But the slime protects the fish, and a bite into it hurts. Then the client jerks and swims off. The meal is over before it has really begun.', view: 'clean', set: { bite: 20 }, act: 'open', hold: 15, memos: [{ at: 'station', title: 'It can leave', text: 'One bite too many, and the customer is gone.' }] },
+      { title: 'The others are watching', text: 'Those who wait see it too. In experiments fish stayed longer near cleaners they had seen working honestly. In the lab a cleaner that takes slime with every fifth bite soon has few customers, and gets far less to eat than an honest one.', view: 'reef', set: { bite: 20, watch: true }, speed: 3, hold: 16, memos: [{ at: 'cleaner', title: 'Bad name', text: 'Few come to a fish that is known to bite.' }] },
+      { title: 'And if nobody watches?', text: 'Now the clients know nothing of each other. For every one that is bitten the next comes along unsuspecting. Then cheating brings a little more than honest work. Working together holds only as long as cheating has consequences.', view: 'reef', set: { watch: false }, act: 'open', hold: 16, memos: [{ at: 'cleaner', title: 'Without consequences', text: 'In this lab biting then pays off slightly.' }] },
+      { title: 'Good for the whole reef', text: 'On small reefs in Australia researchers removed all cleaners for over eight years. In the end 37 percent fewer resident fish lived there. After half a year nothing had been seen yet. Such partnerships may take long to show their worth.', view: 'reef', set: { bite: 0, watch: true }, act: 'open', hold: 15, memos: [{ at: 'station', title: 'Fewer pests', text: 'Two kinds of resident fish were also larger where cleaners lived.' }] },
+    ],
+    sources: [
+      { title: 'Cleaner fish', by: 'A. S. Grutter', year: 2010, url: 'https://doi.org/10.1016/j.cub.2010.04.013' },
+      { title: 'Image scoring and cooperation in a cleaner fish mutualism', by: 'R. Bshary and A. S. Grutter', year: 2006, url: 'https://doi.org/10.1038/nature04755' },
+      { title: 'Punishment and partner switching cause cooperative behaviour in a cleaning mutualism', by: 'R. Bshary and A. S. Grutter', year: 2005, url: 'https://doi.org/10.1098/rsbl.2005.0344' },
+      { title: 'Effect of the removal of cleaner fish on the abundance and species composition of reef fish', by: 'A. S. Grutter', year: 1997, url: 'https://doi.org/10.1007/s004420050217' },
+      { title: 'Long-term effects of the cleaner fish Labroides dimidiatus on coral reef fish communities', by: 'P. A. Waldie et al.', year: 2011, url: 'https://doi.org/10.1371/journal.pone.0021201' },
+    ],
+  },
+];

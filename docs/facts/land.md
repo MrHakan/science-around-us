@@ -311,3 +311,31 @@ What the numbers on these pages rest on, checked in December 2026. Trivial numbe
 | Sixty grains that fall into step, limit near 45 % spread of sizes | our own sketch (coupled beats), strength chosen | said on the page |
 | Bagnold in Libya about 1930, wind tunnel, book 1941 | book cited in all papers above; the rest general knowledge | ok |
 | Marram grass, sand fences, sandstone layers | general knowledge, no source opened | ok |
+
+## wildfires
+
+| Claim | Basis | Result |
+|---|---|---|
+| In dry woods and shrubs with strong wind a fire runs at a tenth of the wind speed; 88 fast fires, most within 35 %; far too high below 20 km/h of wind or above 7 % moisture; fastest in the data 12.5 km/h | [Cruz & Alexander 2021](https://www.iawfonline.org/article/evaluating-the-10-wind-speed-rule-of-thumb-for-estimating-a-wildfires-forward-spread-rate/), read in full; [Cruz & Alexander 2019](https://doi.org/10.1007/s13595-019-0829-8), only described there | ok |
+| Twice as fast for every 10° uphill (McArthur) | [Vesta Mk 2 guide, CSIRO 2021](https://research.csiro.au/vestamk2/wp-content/uploads/sites/443/2021/12/Vesta-Mk-2-users-guide-2021-1.pdf), only an excerpt read; same rule in the abstract listing of Innocent et al. 2023 | ok, called a rule of thumb |
+| In the laboratory only 1.0 to 1.4 times as fast at 15°, 1.6 to 5.9 times at 30° | [Butler et al. 2007](https://www.fs.usda.gov/rm/pubs/rmrs_p046/rmrs_p046_075_082.pdf), text and table read | ok, on the page as the other side |
+| The lab against both rules (no embers): 3.0 km/h at 30 km/h of wind, 4.0 at 40, 5.9 at 60; 6.0 at 10° and 12.1 at 20° with 30 km/h | measured in the model, five seeds | agrees within 3 % |
+| Embers: most 1–5 km ahead in the Camp Fire 2018, some 8–10 km; elsewhere over 10 km | [JGR Atmospheres, Camp Fire study](https://doi.org/10.1029/2025JD045798), excerpts of the text read, authors not seen | ok |
+| Turkish pine: closed cones; seed enough from 15–16 years on; no young trees where stands burned while still young | [Ganatsas et al. 2021](https://pdfs.semanticscholar.org/efc6/006759f049b9a8da7569d30922c1ba52557e.pdf), passages read | ok |
+| Heat opens the closed cones of the Aleppo pine | [Romero et al. 2023](https://doi.org/10.1002/ece3.9919), passages read | ok |
+| Thasos: 3,188 young pines per hectare in the burnt wood, 1,124 in the unburnt | [Spanos et al. 2001](https://doi.org/10.1111/j.1654-109X.2001.tb00491.x), abstract read | ok, “almost three times”; also says that it renews itself without fire |
+| Thick bark suits some kinds of fire, not all | [Pausas 2015](https://doi.org/10.1111/1365-2435.12372), abstract read | ok |
+| Fires stopped at fuel breaks 46 % of the time, almost always because of crews | [Syphard et al. 2011](https://pubs.usgs.gov/publication/70006146), abstract read; a sister study of four forests gives 22 to 47 % (excerpt) | ok |
+| Backfire: burning the fuel between the line and the front | [InciWeb terminology](http://inciweb.wildfire.gov/terminology), excerpt read | ok |
+| Whoever puts out all easy fires is left with the worst | [Kreider et al. 2024](https://doi.org/10.1038/s41467-024-46702-0), abstract and passages read; a simulation | ok |
+| Where it does not hold: California shrubland, no growth in fire size from 1910 to the 1990s | [Keeley et al. 1999](https://doi.org/10.1126/science.284.5421.1829), abstract read | ok; the study ends in the 1990s, so the page says so |
+| Mediterranean Europe: burnt area fell by about 66 % of its mean from 1985 to 2011 except in Portugal | [Turco et al. 2016](https://doi.org/10.1371/journal.pone.0150663), passages read | ok, “in southern Europe less area burned” |
+| 2025: 1.08 million hectares burnt in the EU, the most since the EFFIS records began in 2006 | [Joint Research Centre, 31 March 2026](https://joint-research-centre.ec.europa.eu/jrc-news-and-updates/2025-was-eus-most-destructive-wildfire-season-record-2026-03-31_en), read in full | ok, added so that the fall until 2011 does not mislead |
+| Southwestern USA: a fire about every 11.4 years before 1880 | McClure et al. 2024, doi 10.21203/rs.3.rs-3931790/v1, abstract of a preprint | ok |
+| Türkiye 1997–2024: about 12 % of fires by lightning, the other 88 % put down to people | [Göltaş 2026](https://dergipark.org.tr/en/download/article-file/6119953), passages read | ok; up to 29 % lightning around Muğla |
+| … but the cause of many of these is unknown: 29 % in 1997–2016, 41–54 % a year (49 % on average) in 2017–2022 | [İPA report on forest fires](https://ipa.istanbul/uploads/insan-faktoru-ve-iklim-krizi-bir-araya-gelince-orman-yanginlari-40493-8ef2955f.pdf), table from the statistics of the forestry directorate read | corrected: the page first said that people “caused” 88 of 100 |
+| USA 1992–2012: 84 % by people | [Balch et al. 2017](https://doi.org/10.1073/pnas.1617394114), abstract read | ok |
+| Fire weather of summer 2025 in Türkiye, Greece, Cyprus about ten times more likely through warming | [World Weather Attribution 2025](https://www.worldweatherattribution.org/weather-conditions-leading-to-deadly-wildfires-in-turkiye-cyprus-and-greece-made-10-times-more-likely-due-to-climate-change/), read in full; observations alone give a factor of 5 | ok, “a quick study”, “estimated” |
+| More fuel on abandoned land in southern Europe | Keeping et al. 2026, [NHESS 26, 3761](https://nhess.copernicus.org/articles/26/3761/2026/), passages read | ok |
+| Speed in still air, limit of 28 % water, embers, crew, backfire, share of trees lost and renewed | chosen by us | said on the page |
+| Range of the Turkish pine, beech and rainforest, cones closing in damp air | general knowledge | ok |
